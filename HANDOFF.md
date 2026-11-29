@@ -184,6 +184,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-11-29 (mobile, `fix/hud-header-chevron-wishes`)
+- David: puščica profila je v zgornji vrstici otroka za imenom/pasmo (`hud-profile-chevron`), nov gumb darila »Želje« pred zobnikom (`hud-wishes-header`, isti pogoj in handler kot vrstica v Nastavitvah). Samo aplikacija (OTA); ni preverjeno na telefonu — preveri dolga imena na iPhone mini.
+
 ### 2026-11-28 (backend, `feat/command-learned-milestone-v2`, PR #1742)
 - David: mejnik »Kuža zna nov ukaz« (strežnik). Odgovor `POST …/training/finish` + `command_learned` {command, learned_at} | null (samo vaja, ki je ukaz prvič naučila); `training.commands[].learned_at` (stanje, nadzorna plošča, PetUpdated); push `command_learned` samo staršem (enkrat na psa + ukaz, počaka čez tihe ure); vrstica `command_learned` v časovnici (value = koda ukaza 1–4) in `commands_learned` v poročilu; `learned_at` v izvozu. Migracija na obstoječih podatkih (backfill naučenih: natančno iz vaje, ki je prečkala mejo → `created_at`, če znan ob prihodu → sicer `updated_at`). Ponovljen finish vrne isti `command_learned` (samo branje, brez 2. vrstice / pusha); push pride tudi, če je pes ob dostavi zaklenjen. Časovnica nosi tudi `command` (niz) na vrstici `command_learned`. Aplikacija: #1735 (združeno); `schema.ts` regeneriran; `training.ts` bere `learned_at` s tipom iz sheme. PR #1737 nadomeščen z `feat/command-learned-milestone-v2` (QA popravki B1, M1, M2, m1–m3, n2).
 

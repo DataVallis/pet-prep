@@ -505,6 +505,8 @@ export default function ChildHudScreen() {
   const [isSettingsVisible, setSettingsVisible] = useState(false);
   // M6-W04 »Želje«: the catalogue sheet (UI state) and the treat moment (clip or brief hearts).
   const [isWishesVisible, setWishesVisible] = useState(false);
+  /** One opener for both entries: the settings row `hud-wishes-open` and the header gift (David 2026-11-29). */
+  const openWishes = useCallback(() => setWishesVisible(true), []);
   const [treatHearts, setTreatHearts] = useState(false);
   // M6-W03: bowls after a feed / water, the treat clip after »Priboljšek« — once on the stage.
   const itemMoment = useItemMoment(view?.pet.media ?? EMPTY_PET_MEDIA, mediaModeOf(view));
@@ -1107,17 +1109,22 @@ export default function ChildHudScreen() {
               <PawPrint color={palette.mint} size={20} />
             </View>
             <View style={styles.petInfoText}>
-              {pet.name !== null ? (
-                // M5-R08: the parent's name is the title (a label only), the breed stays beside it.
-                <Text style={[styles.petBreedName, styles.petNameTitle]} numberOfLines={pet.profile ? 1 : 2} testID="hud-pet-name">
-                  {isolatePetName(pet.name)}
-                  <Text style={styles.petNameBreed}>{` · ${breedName(pet.breed_type, pet.species)}`}</Text>
-                </Text>
-              ) : (
-                <Text style={styles.petBreedName} numberOfLines={pet.profile ? 1 : 2}>
-                  {breedName(pet.breed_type, pet.species)}
-                </Text>
-              )}
+              {/* David 2026-11-29: the chevron follows the (truncated) title on its line — »Suki · Dobermann ⌄« —
+                  so the pet block reads as one tappable unit; the text shrinks, the chevron never leaves. */}
+              <View style={styles.petTitleRow} testID="hud-pet-title-row">
+                {pet.name !== null ? (
+                  // M5-R08: the parent's name is the title (a label only), the breed stays beside it.
+                  <Text style={[styles.petBreedName, styles.petNameTitle, styles.petTitleText]} numberOfLines={pet.profile ? 1 : 2} testID="hud-pet-name">
+                    {isolatePetName(pet.name)}
+                    <Text style={styles.petNameBreed}>{` · ${breedName(pet.breed_type, pet.species)}`}</Text>
+                  </Text>
+                ) : (
+                  <Text style={[styles.petBreedName, styles.petTitleText]} numberOfLines={pet.profile ? 1 : 2}>
+                    {breedName(pet.breed_type, pet.species)}
+                  </Text>
+                )}
+                {pet.profile && <ChevronDown color={alpha(palette.white, 0.6)} size={16} style={styles.petChevron} testID="hud-profile-chevron" />}
+              </View>
               {pet.profile ? (
                 <>
                   <Text style={styles.petAgeText} numberOfLines={1} testID="hud-stage">
@@ -1130,11 +1137,25 @@ export default function ChildHudScreen() {
               )}
               <PetMoodLabel mood={mood} species={pet.species} theme="dark" style={styles.petMoodLabel} testID="hud-mood" />
             </View>
-            {pet.profile && <ChevronDown color={alpha(palette.white, 0.6)} size={16} />}
           </Pressable>
 
           <View style={styles.topBarRight}>
             <WsOfflineIcon status={wsStatus} />
+            {/* David 2026-11-29: »Želje« straight from the header (the settings row stays) — same
+                condition as the row: shown only when the state carries the wishes block. */}
+            {view.wishes !== null && (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t('wishes:child.entry')}
+                accessibilityHint={t('wishes:child.entryA11y')}
+                testID="hud-wishes-header"
+                hitSlop={5}
+                style={({ pressed }) => [styles.logoutButton, pressed && styles.pressed]}
+                onPress={openWishes}
+              >
+                <Gift color={palette.mint} size={16} />
+              </Pressable>
+            )}
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={
@@ -1539,7 +1560,7 @@ export default function ChildHudScreen() {
             : undefined
         }
         wishes={
-          view.wishes !== null ? { label: t('wishes:child.entry'), hint: t('wishes:child.entryA11y'), onOpen: () => setWishesVisible(true) } : undefined
+          view.wishes !== null ? { label: t('wishes:child.entry'), hint: t('wishes:child.entryA11y'), onOpen: openWishes } : undefined
         }
         exit={{ label: childExit.shared ? PARENTAL_GATE_STRINGS.backToParent : HUD_STRINGS.logout, onPress: handleLogout }}
         timeZone={view.timezone}
@@ -1725,6 +1746,10 @@ const styles = StyleSheet.create({
   petNameTitle: { textTransform: 'none' },
   petNameBreed: { fontSize: 13, fontWeight: '600', textTransform: 'capitalize', color: alpha(palette.white, 0.7) },
   petInfoText: { flex: 1, minWidth: 0 },
+  /** David 2026-11-29: title + chevron on one line; the title shrinks (ellipsis), the chevron stays. */
+  petTitleRow: { flexDirection: 'row', alignItems: 'center', minWidth: 0 },
+  petTitleText: { flexShrink: 1, minWidth: 0 },
+  petChevron: { marginLeft: 4, flexShrink: 0 },
   petMoodLabel: { marginTop: 2 },
   petAgeText: {
     fontSize: 10,

@@ -1,5 +1,5 @@
 /** M6-W04 HUD: »Želje« settings row + »Priboljšek« chip (only with treats; 422 limit text; hidden on an older server). */
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 
 import { ApiError, api } from '@/api/client';
 import ChildHudScreen from '@/screens/ChildHudScreen';
@@ -7,6 +7,7 @@ import { useAppStore } from '@/store/appStore';
 import { i18n } from '@/i18n';
 import { makeLiveChildState, makePet } from '@/test-utils/fixtures';
 import { renderWithQuery } from '@/test-utils/renderWithQuery';
+import { pressHudSettingsRow } from '@/test-utils/hudSettings';
 
 jest.mock('@/api/client', () => {
   const actual = jest.requireActual<typeof import('@/api/client')>('@/api/client');
@@ -39,6 +40,51 @@ it('older server: no »Želje« row and no treat chip', async () => {
   expect(screen.queryByTestId('hud-treat')).toBeNull();
   fireEvent.press(screen.getByTestId('hud-settings-open'));
   expect(screen.queryByTestId('hud-wishes-open')).toBeNull();
+});
+
+// David 2026-11-29: a gift button in the header opens the same wishes sheet as the settings row.
+describe('header gift »Želje«', () => {
+  it('older server (no wishes block): no gift in the header', async () => {
+    (api.getChildPet as jest.Mock).mockResolvedValue(makeLiveChildState());
+    renderWithQuery(<ChildHudScreen />);
+    await screen.findByTestId('action-feed');
+    expect(screen.queryByTestId('hud-wishes-header')).toBeNull();
+  });
+
+  it('sits in the header before the gear, labelled »Želje«, and opens the wishes sheet', async () => {
+    (api.getChildPet as jest.Mock).mockResolvedValue(withWishes(0));
+    renderWithQuery(<ChildHudScreen />);
+    const gift = await screen.findByTestId('hud-wishes-header');
+    expect(gift.props.accessibilityRole).toBe('button');
+    expect(gift.props.accessibilityLabel).toBe('Želje');
+    expect(gift.props.accessibilityHint).toBe('Želje: prosi starša za stvari za ljubljenčka');
+    const header = screen.getByTestId('hud-header');
+    const ids = within(header)
+      .getAllByRole('button')
+      .map((b) => b.props.testID as string | undefined)
+      .filter((id): id is string => id === 'hud-wishes-header' || id === 'hud-settings-open');
+    expect(ids).toEqual(['hud-wishes-header', 'hud-settings-open']);
+    // No price, no badge on the child side.
+    expect(within(gift).queryByText(/€|\d/)).toBeNull();
+    expect(screen.queryByTestId('wishes-sheet')).toBeNull();
+    fireEvent.press(gift);
+    expect(await screen.findByTestId('wishes-sheet')).toBeTruthy();
+  });
+
+  it('the settings row stays and opens the same sheet', async () => {
+    (api.getChildPet as jest.Mock).mockResolvedValue(withWishes(0));
+    renderWithQuery(<ChildHudScreen />);
+    await screen.findByTestId('hud-wishes-header');
+    pressHudSettingsRow('hud-wishes-open');
+    expect(await screen.findByTestId('wishes-sheet')).toBeTruthy();
+  });
+
+  it('English label', async () => {
+    await i18n.changeLanguage('en');
+    (api.getChildPet as jest.Mock).mockResolvedValue(withWishes(0));
+    renderWithQuery(<ChildHudScreen />);
+    expect((await screen.findByTestId('hud-wishes-header')).props.accessibilityLabel).toBe('Wishes');
+  });
 });
 
 it('with treats: the chip shows; the daily limit gives the friendly text', async () => {
