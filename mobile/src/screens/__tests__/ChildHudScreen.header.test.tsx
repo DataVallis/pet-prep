@@ -115,12 +115,33 @@ describe('ChildHudScreen header sheet (M5-F05)', () => {
     expect(screen.queryByTestId('hud-profile-sheet')).toBeNull();
   });
 
+  // David 2026-11-29: »Puščica je tako fejst tja potisnjena« — the chevron follows the title.
+  it('the chevron sits right after the title inside the tappable pet block; a long name truncates, the chevron stays', async () => {
+    await renderHud(
+      makeLiveChildState({ pet: { name: 'Gospodična Sukidora Velika iz Maribora', breed_type: 'dobermann', profile: makePetProfile() } }),
+    );
+    const header = screen.getByTestId('hud-profile-open');
+    const row = within(header).getByTestId('hud-pet-title-row');
+    // Title first, chevron right after it on the same line.
+    const chevron = within(row).getByTestId('hud-profile-chevron');
+    const title = within(row).getByTestId('hud-pet-name');
+    expect(title.props.numberOfLines).toBe(1);
+    expect(StyleSheet.flatten(title.props.style).flexShrink).toBe(1);
+    expect(StyleSheet.flatten(chevron.props.style).flexShrink).toBe(0);
+    expect(StyleSheet.flatten(row.props.style).flexDirection).toBe('row');
+    // Not in the right-hand group next to the gear any more.
+    expect(within(screen.getByTestId('hud-header')).getAllByTestId('hud-profile-chevron')).toHaveLength(1);
+    fireEvent.press(header);
+    expect(screen.getByTestId('hud-profile-sheet')).toBeTruthy();
+  });
+
   it('a legacy pet (no profile) keeps a plain header without a sheet', async () => {
     await renderHud(makeLiveChildState({ pet: { profile: makeLegacyPetProfile() } }));
     const header = screen.getByTestId('hud-profile-open');
     expect(header.props.accessibilityRole).toBeUndefined();
     // No sheet to read it in → the breed name may wrap instead of being cut.
     expect(within(header).getByText('Mešanček').props.numberOfLines).toBe(2);
+    expect(screen.queryByTestId('hud-profile-chevron')).toBeNull();
     fireEvent.press(header);
     expect(screen.queryByTestId('hud-profile-sheet')).toBeNull();
   });
