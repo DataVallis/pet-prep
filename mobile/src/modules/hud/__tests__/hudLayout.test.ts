@@ -7,6 +7,7 @@ import {
   ABOVE_DOCK_HEIGHT_ESTIMATE,
   ABOVE_DOCK_STACK_GAP,
   computeHudLayout,
+  dockFrame,
   DOCK_HEIGHT_ESTIMATE,
   fitMetrics,
   HEADER_HEIGHT_ESTIMATE,
@@ -175,5 +176,24 @@ describe('stackMaxHeightAbove (David 2026-10-31: »Obroki danes« above the dock
   it('never negative', () => {
     const l = computeHudLayout({ screenHeight: 150, insets: { top: 0, bottom: 0 } });
     expect(stackMaxHeightAbove(l, ABOVE_DOCK_HEIGHT_ESTIMATE)).toBe(0);
+  });
+});
+
+describe('dockFrame (David 2026-11-30: a 4-button dock hugs its buttons)', () => {
+  it('keeps the full-width dock with five (or more) buttons', () => {
+    expect(dockFrame(375, 5)).toEqual({ left: 20, right: 20, slotWidth: (375 - 66) / 5 });
+    expect(dockFrame(430, 6)).toMatchObject({ left: 20, right: 20, slotWidth: (430 - 66) / 6 });
+  });
+
+  it('with fewer buttons keeps the 5-button slot width and centres the narrower dock', () => {
+    for (const width of [375, 393, 430]) {
+      const full = dockFrame(width, 5);
+      for (const n of [1, 2, 3, 4]) {
+        const f = dockFrame(width, n);
+        expect(f.slotWidth).toBeCloseTo(full.slotWidth);
+        expect(f.left).toBeCloseTo(f.right);
+        expect(width - f.left - f.right).toBeCloseTo(n * full.slotWidth + 2 * 12 + 2 * 1);
+      }
+    }
   });
 });

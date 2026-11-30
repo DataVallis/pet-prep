@@ -184,6 +184,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-11-30 (mobile, `fix/child-hud-compact-four-action-dock`)
+- David: »ko so 4 gumbi bi lahko to bilo manjše … ko jih je 5 je ok«. Vrstica gumbov za nego s 5 gumbi ostane čez vso širino; s 4 ali manj (odrasel pes, muca) gumbi ohranijo velikost reže iz 5-gumbne vrstice (vsi `compact` 54 pt) in vrstica je ožja ter na sredini (`hudLayout#dockFrame`). Samo aplikacija (OTA); ni preverjeno na telefonu — preveri odraslega psa na iPhone SE in Pro Max.
+
 ### 2026-11-29 (mobile, `fix/hud-header-chevron-wishes`)
 - David: puščica profila je v zgornji vrstici otroka za imenom/pasmo (`hud-profile-chevron`), nov gumb darila »Želje« pred zobnikom (`hud-wishes-header`, isti pogoj in handler kot vrstica v Nastavitvah). Samo aplikacija (OTA); ni preverjeno na telefonu — preveri dolga imena na iPhone mini.
 
