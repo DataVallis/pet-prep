@@ -198,3 +198,29 @@ export function stackMaxHeightAbove(layout: Pick<HudLayout, 'stackMaxHeight'>, a
   if (aboveDockHeight <= 0) return layout.stackMaxHeight;
   return Math.max(0, layout.stackMaxHeight - aboveDockHeight - ABOVE_DOCK_STACK_GAP);
 }
+
+/** Horizontal distance of the full (5-button) dock from each screen edge. */
+export const DOCK_SIDE = 20;
+/** The dock's `paddingHorizontal`. */
+export const DOCK_PADDING_H = 12;
+/** The dock's `borderWidth`. */
+export const DOCK_BORDER = 1;
+/** Slots of the full dock (a puppy: Hrani, Voda, Pelji ven, Sprehod, Očisti). */
+export const DOCK_FULL_SLOTS = 5;
+
+/**
+ * Horizontal frame of the action dock (David 2026-11-30: »ko so 4 gumbi bi lahko to bilo
+ * manjše … ko jih je 5 je ok kot je blo«). Five (or more) buttons keep the full-width dock
+ * (`DOCK_SIDE` from both edges, equal `flex: 1` slots). With fewer buttons (a grown dog without
+ * »Pelji ven«, a cat without litter / wand) every slot keeps the width of a 5-button slot and the
+ * dock hugs its buttons, centred — its insets grow by half a slot per missing button.
+ * Yoga's width is border-box, so the slot width is the inner width / 5.
+ */
+export function dockFrame(windowWidth: number, buttonCount: number): { left: number; right: number; slotWidth: number } {
+  const inner = Math.max(0, windowWidth - 2 * DOCK_SIDE - 2 * DOCK_PADDING_H - 2 * DOCK_BORDER);
+  const fullCount = Math.max(DOCK_FULL_SLOTS, buttonCount);
+  const slotWidth = inner / fullCount;
+  const missing = fullCount - Math.max(1, buttonCount);
+  const inset = DOCK_SIDE + (missing * slotWidth) / 2;
+  return { left: inset, right: inset, slotWidth };
+}

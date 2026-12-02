@@ -136,6 +136,10 @@ import { lockStateFromView, normalizeChildState, type CareAction, type ChildPetV
 import {
   ABOVE_DOCK_HEIGHT_ESTIMATE,
   computeHudLayout,
+  DOCK_BORDER,
+  DOCK_PADDING_H,
+  DOCK_SIDE,
+  dockFrame,
   METRICS_RESERVED_RIGHT,
   METRICS_RIGHT,
   stackMaxHeightAbove,
@@ -280,8 +284,10 @@ function useHudLayout(): {
   /** Measured height of the »Obroki danes« card above the dock (estimate until measured). */
   mealsHeight: number;
   onMealsLayout: (e: LayoutChangeEvent) => void;
+  /** Window width — the dock's horizontal frame (`dockFrame`). */
+  windowWidth: number;
 } {
-  const { height } = useWindowDimensions();
+  const { height, width: windowWidth } = useWindowDimensions();
   const insets = useContext(SafeAreaInsetsContext) ?? ZERO_INSETS;
   const [headerHeight, setHeaderHeight] = useState<number | undefined>(undefined);
   const [dockHeight, setDockHeight] = useState<number | undefined>(undefined);
@@ -309,7 +315,7 @@ function useHudLayout(): {
     const h = Math.round(e.nativeEvent.layout.height);
     if (h > 0) setMealsHeight(h);
   }, []);
-  return { layout, onHeaderLayout, onDockLayout, mealsHeight, onMealsLayout };
+  return { layout, onHeaderLayout, onDockLayout, mealsHeight, onMealsLayout, windowWidth };
 }
 
 /** Server lock → session lock overlay; per-child `awaiting_contract` → contract step. */
@@ -371,7 +377,7 @@ export default function ChildHudScreen() {
   useEffect(() => () => setHudVideoState(null), [setHudVideoState]);
 
   const queryClient = useQueryClient();
-  const { layout, onHeaderLayout, onDockLayout, mealsHeight, onMealsLayout } = useHudLayout();
+  const { layout, onHeaderLayout, onDockLayout, mealsHeight, onMealsLayout, windowWidth } = useHudLayout();
   const petQuery = useChildPet();
   const view = petQuery.data;
   // M5-R06-08b: child texts follow the pet's species ("muca" for a cat). Set while rendering
@@ -813,7 +819,9 @@ export default function ChildHudScreen() {
   const takeOutDisabled = !rules.take_out.enabled;
   // M5-R06-08b: the dock per species (a dog's is unchanged; a cat's has "Pesek" + "Igra").
   const dock = dockKinds(view);
-  const compactDock = dock.length >= 5;
+  // David 2026-11-30: every dock uses the 5-button slot size (compact buttons, 20 pt icons); with
+  // fewer buttons the dock hugs them, centred, instead of stretching (`hudLayout#dockFrame`).
+  const dockX = dockFrame(windowWidth, dock.length);
   const scoop = cat ? scoopDock(view) : null;
   const wand = cat ? wandDock(view) : null;
   // CGP v2 + M5-T20 soft order: the care that is due right now is the ONE solid-mint button —
@@ -827,7 +835,7 @@ export default function ChildHudScreen() {
   // M5-T20 care beat: busy (never disabled) while a care clip plays.
   const beatBusy = careBeat.busy;
   const dockIcon = (due: boolean) => (due ? palette.graphite : palette.white);
-  const iconSize = compactDock ? 20 : 24;
+  const iconSize = 20;
   // The deploy banner replaces the amber "no connection" one (never both).
   const stale = petQuery.isError && !serverUpdating;
   const albumAvailable = hasAlbum(pet.media, mediaModeOf(view));
@@ -1232,7 +1240,7 @@ export default function ChildHudScreen() {
         )}
 
         {/* Bottom floating control dock */}
-        <View style={[styles.bottomDock, { bottom: layout.dockBottom }]} onLayout={onDockLayout} testID="hud-dock">
+        <View style={[styles.bottomDock, { bottom: layout.dockBottom, left: dockX.left, right: dockX.right }]} onLayout={onDockLayout} testID="hud-dock">
           {dock.map((kind: DockKind) => {
             switch (kind) {
               case 'feed':
@@ -1247,7 +1255,7 @@ export default function ChildHudScreen() {
                     due={feedDue}
                     busy={feed.isPending || beatBusy}
                     hint={feedDockHint(view)}
-                    compact={compactDock}
+                    compact
                   />
                 );
               case 'water':
@@ -1262,7 +1270,7 @@ export default function ChildHudScreen() {
                     due={waterDue}
                     busy={water.isPending || beatBusy}
                     hint={waterDockHint(view)}
-                    compact={compactDock}
+                    compact
                   />
                 );
               case 'take_out':
@@ -1295,7 +1303,7 @@ export default function ChildHudScreen() {
                     busy={beatBusy}
                     hint={`${formatSteps(view.steps.steps_today)}/${formatSteps(view.steps.goal)}`}
                     hintSingleLine
-                    compact={compactDock}
+                    compact
                   />
                 );
               case 'scoop':
@@ -1311,7 +1319,7 @@ export default function ChildHudScreen() {
                     due={scoopDue}
                     busy={beatBusy}
                     hint={scoop?.hint ?? null}
-                    compact={compactDock}
+                    compact
                   />
                 );
               case 'wand':
@@ -1327,7 +1335,7 @@ export default function ChildHudScreen() {
                     busy={beatBusy}
                     hint={wand?.hint ?? null}
                     hintSingleLine
-                    compact={compactDock}
+                    compact
                   />
                 );
               case 'clean':
@@ -1342,7 +1350,7 @@ export default function ChildHudScreen() {
                     due={cleanDue}
                     busy={clean.isPending || beatBusy}
                     hint={cleanHint(view)}
-                    compact={compactDock}
+                    compact
                   />
                 );
             }
@@ -1840,19 +1848,20 @@ const styles = StyleSheet.create({
   },
   bottomDock: {
     position: 'absolute',
-    left: 20,
-    right: 20,
+    // left / right come from `dockFrame` (full width with 5 buttons, hugging + centred with fewer).
+    left: DOCK_SIDE,
+    right: DOCK_SIDE,
     zIndex: 20,
     flexDirection: 'row',
     // Top-aligned: buttons with a one- or two-line hint keep their circles in one row.
     alignItems: 'flex-start',
     // Equal slots: every ActionButton is flex: 1 / minWidth: 0.
     backgroundColor: alpha(palette.graphite, 0.85),
-    borderWidth: 1,
+    borderWidth: DOCK_BORDER,
     borderColor: alpha(palette.white, 0.15),
     borderRadius: 30,
     paddingVertical: 14,
-    paddingHorizontal: 12,
+    paddingHorizontal: DOCK_PADDING_H,
     shadowColor: palette.black,
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.5,
