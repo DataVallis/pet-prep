@@ -516,12 +516,13 @@ return [
         | MODEL (David 2026-12-03): google/gemini-3.8-flash, env AI_QUALITY_VISION_MODEL. The earlier
         | google/gemini-2.5-flash was retired on OpenRouter (~2026-12-02, fal answered 422 "no provider
         | serves this model anymore"), so every check failed open and nothing was AI-checked.
-        | `reasoning` is deliberately NOT sent (same request shape as the working 2.5 setup): fal's
-        | bool only says whether reasoning text is included in the answer — it cannot switch thinking
-        | off or lower its effort, and OpenRouter rejects "reasoning disabled" for models whose
-        | thinking is mandatory. Risk: Gemini 3.x thinks by default and thinking tokens count within
-        | max_tokens; an answer cut short shows as ai_status error "Vision answer was not the rubric
-        | JSON" (fails open) — then raise max_tokens together with `usd`.
+        | `reasoning` => true is REQUIRED (live call 2026-12-03): without it fal sends reasoning off
+        | and answers 422 "Reasoning is mandatory for this endpoint and cannot be disabled" for
+        | gemini-3.8-flash. With it the answer is the rubric JSON in a ```json fence (parse() strips
+        | it); the test still check used 1 164 input + 173 output tokens (thinking included) =
+        | usage.cost $0.0015. Thinking tokens count within max_tokens — an answer cut short shows as
+        | ai_status error "Vision answer was not the rubric JSON" (fails open); then raise max_tokens
+        | together with `usd`.
         | PRICE (https://openrouter.ai/google/gemini-3.8-flash, researched 2026-12-03): fal bills per
         | token at the OpenRouter rate — $0.75 / 1M input (images too) + $3.75 / 1M output tokens.
         | OpenRouter shows this as 50 % off a list price of $1.50 / $7.50: if the discount ends, the
@@ -544,6 +545,7 @@ return [
                     'model' => env('AI_QUALITY_VISION_MODEL', 'google/gemini-3.8-flash'),
                     'temperature' => 0,
                     'max_tokens' => 600,
+                    'reasoning' => true,
                 ],
             ],
         ],

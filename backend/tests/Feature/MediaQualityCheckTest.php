@@ -300,6 +300,7 @@ describe('pipeline: candidate → check → servable / one retry / needs review'
         // The vision request: rubric + contact sheet + reference image, no child data.
         $vision = Http::recorded(fn (Request $r) => str_contains($r->url(), 'openrouter/router/vision'))->first()[0];
         expect($vision['model'])->toBe('google/gemini-3.8-flash')
+            ->and($vision['reasoning'])->toBeTrue()
             ->and($vision['image_urls'])->toHaveCount(2)
             ->and($vision['image_urls'][0])->toContain('/api/media/quality-sheets/')
             ->and((string) $vision['prompt'])->toContain('anatomy_ok')->toContain('same dog');
