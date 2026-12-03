@@ -794,7 +794,8 @@ class StillQualityService
 
     /**
      * A vision error of a call that was made (not a budget wait, not a missing contact sheet / stale
-     * start frame — those would only repeat) releases the decided check so the job can run it again, ≤ VISION_ERROR_RETRIES
+     * start frame, not an answer without the rubric JSON (QA PR #1749) — those would only repeat)
+     * releases the decided check so the job can run it again, ≤ VISION_ERROR_RETRIES
      * per generation (cache counter). True = released (the caller answers 'retry').
      */
     private function retryAfterVisionError(ItemMedia $row, ItemMediaQualityCheck $check): bool
@@ -803,6 +804,11 @@ class StillQualityService
         // that never called (no contact sheet, stale start frame, ffmpeg missing) would only repeat.
         $reason = (string) $check->reason;
         if ($check->ai_status !== PetMediaQualityCheck::AI_ERROR || (float) $check->ai_cost_usd <= 0.0) {
+            return false;
+        }
+        // QA PR #1749: an answer that was not the rubric JSON (cut short at max_tokens, prose) would
+        // only repeat at temperature 0 and cost the same again — used »not AI-checked« at once.
+        if (str_contains($reason, MediaVisionCheck::NOT_RUBRIC_JSON)) {
             return false;
         }
 

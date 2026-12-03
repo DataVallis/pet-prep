@@ -20,6 +20,7 @@ use App\Services\Media\MediaVisionCheck;
 use App\Services\Media\PetAppearancePrompt;
 use App\Services\Media\StillQualityService;
 use App\Services\Shop\ItemDesigns;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -121,6 +122,10 @@ function ircFakeFal(?callable $fails = null): void
             if ($bad === ['__malformed']) {
                 // A vision answer without a usable verdict (paid, but no rubric JSON).
                 return Http::response(['output' => 'Sorry, I cannot tell.', 'usage' => ['cost' => 0.0008]]);
+            }
+            if ($bad === ['__timeout']) {
+                // Sent, answer lost: billed (cost kept), no verdict — the error a retry can fix.
+                throw new ConnectionException('cURL error 28: Operation timed out after 30001 milliseconds with 0 bytes received');
             }
             $answer = array_fill_keys(MediaVisionCheck::STILL_KEYS[$rubric], true);
             foreach ($bad as $key) {
@@ -513,7 +518,7 @@ describe('media:item-recheck', function () {
         useQualityCheck('shadow');
 
         $this->artisan('media:item-recheck')->assertSuccessful()
-            ->expectsOutputToContain('1 key image(s), 1 clip(s). To check: 2 × ≈ $0.0050 = ≈ $0.0100')
+            ->expectsOutputToContain('1 key image(s), 1 clip(s). To check: 2 × ≈ $0.0110 = ≈ $0.0220')
             ->expectsOutputToContain('Regenerations if they fail (enforce, at most 10 per run): up to 2 ×')
             ->expectsOutputToContain('Dry run');
         expect(ircVision())->toHaveCount(0)->and(ItemMediaQualityCheck::count())->toBe(0);
@@ -689,20 +694,35 @@ describe('QA #1414', function () {
             ->and($clip->quality_reason)->toBe('Not AI-checked (clip AI call switched off)');
     });
 
-    it('m2: a vision answer without a verdict is checked again (bounded), then used »not AI-checked«; in a recheck it is an error, not a pass, and not re-selected', function () {
+    it('m2: a billed vision error without a verdict is checked again (bounded), then used »not AI-checked«; an answer that is not the rubric JSON is never repeated (QA PR #1749); in a recheck it is an error, not a pass, and not re-selected', function () {
         ircNeedsFfmpeg();
-        $malformed = 1;
-        ircFakeFal(function (ItemMedia $row, string $rubric) use (&$malformed) {
-            if ($rubric === MediaVisionCheck::RUBRIC_ITEM_CLIP && $malformed > 0) {
-                $malformed--;
+        $mode = null;
+        $left = 0;
+        ircFakeFal(function (ItemMedia $row, string $rubric) use (&$mode, &$left) {
+            if ($rubric === MediaVisionCheck::RUBRIC_ITEM_CLIP && $mode !== null && $left > 0) {
+                $left--;
 
-                return ['__malformed'];
+                return [$mode];
             }
 
             return [];
         });
-        $pet = ircPet();
         $stills = app(StillQualityService::class);
+
+        // QA PR #1749: a paid answer that is not the rubric JSON (cut short at max_tokens) would only
+        // repeat at temperature 0 — no second call, the clip is used »not AI-checked« at once.
+        [$mode, $left] = ['__malformed', 99];
+        $cut = ircPet('bed', 'dog_bed_navy_bolster');
+        app(ItemMediaService::class)->ensure($cut);
+        ircComplete();
+        $cutClip = ircRow($cut, 'clip');
+        expect($cutClip->quality)->toBe(PetMedia::QUALITY_UNCHECKED)
+            ->and(ItemMediaQualityCheck::where('item_media_id', $cutClip->id)->sole()->reason)->toContain(MediaVisionCheck::NOT_RUBRIC_JSON)
+            ->and(AiSpendLedger::where('item_media_id', $cutClip->id)->where('purpose', 'quality_check')->count())->toBe(1);
+
+        // A billed timeout once: the check runs again and decides.
+        [$mode, $left] = ['__timeout', 1];
+        $pet = ircPet();
         app(ItemMediaService::class)->ensure($pet);
         ircComplete();
         $clip = ircRow($pet, 'clip');
@@ -712,8 +732,8 @@ describe('QA #1414', function () {
         expect($stills->checkItemCandidate($clip->id))->toBe('promoted')
             ->and($clip->fresh()->quality)->toBe(PetMedia::QUALITY_PASSED);
 
-        // Always malformed: after VISION_ERROR_RETRIES the clip is used unchecked.
-        $malformed = 99;
+        // Always timing out: after VISION_ERROR_RETRIES the clip is used unchecked.
+        [$mode, $left] = ['__timeout', 99];
         $other = ircPet('bed', 'dog_bed_round_grey');
         app(ItemMediaService::class)->ensure($other);
         ircComplete();
@@ -728,12 +748,13 @@ describe('QA #1414', function () {
 
         // A recheck whose vision call errors: »error«, nothing recorded on the file, not audited, not re-selected.
         $old = ircMadeBefore('bed', 'dog_bed_wicker_checked');
-        $malformed = 99;
+        [$mode, $left] = ['__malformed', 99];
         ItemMediaQualityCheck::create(['item_media_id' => ircRow($old, 'image')->id, 'generation' => ircRow($old, 'image')->generation, 'trigger' => 'recheck', 'status' => 'decided', 'rubric' => 'item', 'verdict' => 'pass', 'ai_status' => 'passed', 'decided_at' => now()]);
         $audits = AppSettingChange::where('key', ItemRecheckCommand::AUDIT_KEY)->count();
-        // Two clips: the old bed's and the one used unchecked above (never AI-decided).
-        $this->artisan('media:item-recheck --run')->assertSuccessful()->expectsOutputToContain('error 2');
+        // Three clips: the old bed's and the two used unchecked above (never AI-decided).
+        $this->artisan('media:item-recheck --run')->assertSuccessful()->expectsOutputToContain('error 3');
         expect(ircRow($old, 'clip')->quality)->toBeNull()->and($otherClip->fresh()->quality)->toBe(PetMedia::QUALITY_UNCHECKED)
+            ->and($cutClip->fresh()->quality)->toBe(PetMedia::QUALITY_UNCHECKED)
             ->and(AppSettingChange::where('key', ItemRecheckCommand::AUDIT_KEY)->count())->toBe($audits);
         $this->artisan('media:item-recheck')->assertSuccessful()->expectsOutputToContain('0 key image(s), 0 clip(s)');
     });

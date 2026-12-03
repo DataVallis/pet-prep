@@ -518,19 +518,20 @@ return [
         | serves this model anymore"), so every check failed open and nothing was AI-checked.
         | `reasoning` => true is REQUIRED (live call 2026-12-03): without it fal sends reasoning off
         | and answers 422 "Reasoning is mandatory for this endpoint and cannot be disabled" for
-        | gemini-3.8-flash. With it the answer is the rubric JSON in a ```json fence (parse() strips
-        | it); the test still check used 1 164 input + 173 output tokens (thinking included) =
-        | usage.cost $0.0015. Thinking tokens count within max_tokens — an answer cut short shows as
-        | ai_status error "Vision answer was not the rubric JSON" (fails open); then raise max_tokens
-        | together with `usd`.
+        | gemini-3.8-flash. With it the answer is the rubric JSON in a ```json fence (parse() takes the
+        | last fence / last complete object). Thinking tokens count WITHIN max_tokens.
+        | MEASURED (live fal calls 2026-12-03): a still check (1 image) = 1 164 input + 173 output
+        | tokens, usage.cost $0.0015; a clip check (3 images: contact sheet + reference + end frame,
+        | 6-key rubric) = 3 435 input + 596 output tokens, usage.cost $0.0048 — with max_tokens 600 that
+        | answer was CUT OFF mid-JSON (ai_status error "Vision answer was not the rubric JSON", fails
+        | open, never retried — QA PR #1749). Hence max_tokens 2000.
         | PRICE (https://openrouter.ai/google/gemini-3.8-flash, researched 2026-12-03): fal bills per
         | token at the OpenRouter rate — $0.75 / 1M input (images too) + $3.75 / 1M output tokens.
-        | OpenRouter shows this as 50 % off a list price of $1.50 / $7.50: if the discount ends, the
-        | upper bound below becomes ≈ $0.009 and `usd` must be raised. One still check (1 image ≈
-        | 260–1 100 tokens + ~500 prompt tokens, ≤ 600 output tokens) ≈ $0.001–0.004; a clip check
-        | (3 images) ≈ $0.002–0.005. `usd` is the per-call RESERVATION = the upper bound (≤ 3 000 input
-        | + 600 output tokens = 3 000 × 0.75 / 1M + 600 × 3.75 / 1M = $0.0045 → $0.005); the reported
-        | usage.cost of every call is stored with its check.
+        | `usd` is the per-call RESERVATION = the upper bound: ≤ 4 500 input + 2 000 output tokens =
+        | 4 500 × 0.75 / 1M + 2 000 × 3.75 / 1M = $0.010875 → $0.011; the reported usage.cost of every
+        | call is stored with its check (typical: still ≈ $0.0015, clip ≈ $0.005). OpenRouter shows the
+        | rate as 50 % off a list price of $1.50 / $7.50: if the discount ends, the upper bound becomes
+        | ≈ $0.022 and `usd` must be raised. Raise max_tokens only together with `usd`.
         */
         'vision' => [
             'openrouter_vision_gemini_flash' => [
@@ -540,11 +541,11 @@ return [
                 'verified' => true,
                 'lab' => false,
                 'source' => 'https://fal.ai/models/openrouter/router/vision/api + https://openrouter.ai/google/gemini-3.8-flash (2026-12-03: per token at $0.75 / 1M in, $3.75 / 1M out — 50 % off list $1.50 / $7.50; replaced google/gemini-2.5-flash, retired on OpenRouter ~2026-12-02)',
-                'pricing' => ['unit' => 'request', 'usd' => 0.005],
+                'pricing' => ['unit' => 'request', 'usd' => 0.011],
                 'params' => [
                     'model' => env('AI_QUALITY_VISION_MODEL', 'google/gemini-3.8-flash'),
                     'temperature' => 0,
-                    'max_tokens' => 600,
+                    'max_tokens' => 2000,
                     'reasoning' => true,
                 ],
             ],

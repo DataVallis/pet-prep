@@ -763,7 +763,7 @@ describe('media:still-check', function () {
         config(['media.quality_check.stills_mode' => 'enforce', 'media.quality_check.pet_stills_mode' => 'enforce']);
         $this->artisan('media:still-check --dry-run')->assertSuccessful()
             // One output line = one expectation (each expectation consumes its own write).
-            ->expectsOutputToContain('Unchecked stored stills: 1 item key image(s), 0 pet key / pose image(s) (pets not selected — --pets). To check now: 1 × ≈ $0.0050 = ≈ $0.0050')
+            ->expectsOutputToContain('Unchecked stored stills: 1 item key image(s), 0 pet key / pose image(s) (pets not selected — --pets). To check now: 1 × ≈ $0.0110 = ≈ $0.0110')
             // QA #736 M2: the regeneration spend is in the estimate too.
             ->expectsOutputToContain('Regenerations if they fail (enforce, at most 10 per run): up to 1 ×')
             ->expectsOutputToContain('Dry run');
@@ -847,7 +847,7 @@ describe('prompts and profile', function () {
         $profile = app(MediaProfiles::class)->vision();
         $prompt = app(MediaVisionCheck::class)->stillPrompt(MediaVisionCheck::RUBRIC_ANIMAL, Species::Dog, 'lying curled up asleep on a grey round bed');
 
-        expect($profile)->not->toBeNull()->and($profile->estimatedCostUsd())->toBe(0.005)
+        expect($profile)->not->toBeNull()->and($profile->estimatedCostUsd())->toBe(0.011)
             ->and(config('media.profiles.vision.openrouter_vision_gemini_flash.verified'))->toBeTrue()
             ->and($prompt)->toContain('exactly one dog')->toContain('exactly four legs and four paws')
             ->toContain('semi-transparent, ghost-like')->toContain('no people, children or hands')
