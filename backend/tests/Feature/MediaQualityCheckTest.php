@@ -242,6 +242,25 @@ describe('technical metrics (pure)', function () {
             ->and(MediaVisionCheck::parse('the dog looks fine'))->toBeNull()
             ->and(MediaVisionCheck::parse('{"verdict": "maybe"}'))->toBeNull();
     });
+
+    it('QA PR #1749 m2: takes the LAST ```json fence, else the last complete object — braces in prose do not break it, a cut-short answer is null', function () {
+        $ok = '{"anatomy_ok": true, "same_animal": true, "action_done": true, "artifacts": false, "verdict": "pass", "reason": "fine {really}"}';
+        $bad = str_replace(['"anatomy_ok": true', '"pass"'], ['"anatomy_ok": false', '"fail"'], $ok);
+
+        // Fenced JSON after reasoning prose that itself contains an object and another fence.
+        expect(MediaVisionCheck::parse("I looked at {the frames}.\n```json\n{$bad}\n```\nFinal:\n```json\n{$ok}\n```"))
+            ->toMatchArray(['verdict' => 'pass', 'anatomy_ok' => true, 'reason' => 'fine {really}'])
+            // No fence: prose with braces BEFORE the JSON (greedy first-{ to last-} broke this).
+            ->and(MediaVisionCheck::parse("Frames {1-3} show the dog; legs look {ok}. {$ok}"))->toMatchArray(['verdict' => 'pass'])
+            // Unbalanced brace in prose, then the JSON.
+            ->and(MediaVisionCheck::parse("Hmm :{ let me check. {$bad}"))->toMatchArray(['verdict' => 'fail', 'anatomy_ok' => false])
+            // Cut off at max_tokens mid-JSON (live 2026-12-03) — fenced and unfenced.
+            ->and(MediaVisionCheck::parse('```json'."\n".'{"anatomy_ok": true, "same_animal": true, "action_done": true, "artifacts": false, "verdict": "pass", "reason":'))->toBeNull()
+            ->and(MediaVisionCheck::parse('{"anatomy_ok": true, "same_animal": true, "verdict": "pass", "reason":'))->toBeNull()
+            ->and(MediaVisionCheck::parseStill('animal', "Check {one} first.\n```json\n{\"one_animal\":true,\"legs_ok\":true,\"no_ghost_parts\":true,\"scene_ok\":true,\"clean\":true,\"verdict\":\"pass\",\"reason\":\"x\"}\n```"))
+            ->toMatchArray(['verdict' => 'pass', 'legs_ok' => true])
+            ->and(MediaVisionCheck::parseStill('animal', '{"one_animal":true,"legs_ok":true,"no_ghost_parts":true,"scene_ok":true,"clean":true,"verdict":"pass","reason":"x'))->toBeNull();
+    });
 });
 
 describe('technical metrics on real ffmpeg clips', function () {
@@ -299,7 +318,8 @@ describe('pipeline: candidate → check → servable / one retry / needs review'
 
         // The vision request: rubric + contact sheet + reference image, no child data.
         $vision = Http::recorded(fn (Request $r) => str_contains($r->url(), 'openrouter/router/vision'))->first()[0];
-        expect($vision['model'])->toBe('google/gemini-2.5-flash')
+        expect($vision['model'])->toBe('google/gemini-3.8-flash')
+            ->and($vision['reasoning'])->toBeTrue()
             ->and($vision['image_urls'])->toHaveCount(2)
             ->and($vision['image_urls'][0])->toContain('/api/media/quality-sheets/')
             ->and((string) $vision['prompt'])->toContain('anatomy_ok')->toContain('same dog');
@@ -384,7 +404,7 @@ describe('pipeline: candidate → check → servable / one retry / needs review'
     });
 
     it('budget out for the vision call → the technical result decides, served as »not AI-checked«', function () {
-        // The 5 s video (0.56 $) fits, the 0.003 $ vision reservation does not (price verified 2026-11-04).
+        // The 5 s video (0.56 $) fits, the 0.011 $ vision reservation does not (Gemini 3.8 Flash, max_tokens 2000, measured 2026-12-03).
         config(['media.budget.daily_usd' => 0.562]);
         mqFakeFal(['moving']);
         $pet = mqPet();
@@ -407,6 +427,27 @@ describe('pipeline: candidate → check → servable / one retry / needs review'
 
         expect($slot->fresh()->quality)->toBe('passed_technical')->and(mqVisionCalls())->toBe(0)
             ->and(PetMediaQualityCheck::sole()->ai_status)->toBe('disabled');
+    });
+
+    it('the vision model is google/gemini-3.8-flash by default and AI_QUALITY_VISION_MODEL overrides it (David 2026-12-03)', function () {
+        $model = fn (): mixed => (require config_path('media.php'))['profiles']['vision']['openrouter_vision_gemini_flash']['params']['model'];
+        $set = function (?string $value): void {
+            if ($value === null) {
+                unset($_ENV['AI_QUALITY_VISION_MODEL'], $_SERVER['AI_QUALITY_VISION_MODEL']);
+            } else {
+                $_ENV['AI_QUALITY_VISION_MODEL'] = $_SERVER['AI_QUALITY_VISION_MODEL'] = $value;
+            }
+            putenv($value === null ? 'AI_QUALITY_VISION_MODEL' : "AI_QUALITY_VISION_MODEL={$value}");
+        };
+
+        try {
+            $set(null);
+            expect($model())->toBe('google/gemini-3.8-flash');
+            $set('google/some-other-vision-model');
+            expect($model())->toBe('google/some-other-vision-model');
+        } finally {
+            $set(null);
+        }
     });
 
     it('a duplicate check job never measures or pays twice (the check row is the claim)', function () {

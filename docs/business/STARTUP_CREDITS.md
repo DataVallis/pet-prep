@@ -2,7 +2,7 @@
 
 Pregled 22. 11. 2026 (povod: LinkedIn objava The VC Corner o »compute credits«; njihovi seznami so plačljivi, zato preverjeno neposredno pri ponudnikih). Pogoji se pogosto spreminjajo – pred prijavo preveri stran ponudnika.
 
-Izhodišče: skoraj ves AI strošek gre prek **fal.ai** (slike/video nano-banana-pro itd. + kontrola kakovosti `openrouter/router/vision` / Gemini 2.5 Flash, tudi prek fal). Hosting je Hetzner. Krediti drugih oblakov so zato vredni le, če bi del dela preselili tja.
+Izhodišče: skoraj ves AI strošek gre prek **fal.ai** (slike/video nano-banana-pro itd. + kontrola kakovosti `openrouter/router/vision` / Gemini 3.8 Flash od 3. 12. 2026, tudi prek fal). Hosting je Hetzner. Krediti drugih oblakov so zato vredni le, če bi del dela preselili tja.
 
 ## 1. fal.ai Startup Program (Europe & Asia) – PRIJAVA ODDANA
 

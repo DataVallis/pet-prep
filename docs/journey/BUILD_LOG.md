@@ -8,6 +8,14 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-03 — Ko AI model za preverjanje izgine čez noč
+
+**Kaj:** od ~2. 12. 2026 noben AI pregled kakovosti slik in posnetkov ni uspel: ponudnik (OpenRouter prek fal) je umaknil model Gemini 2.5 Flash in vsak klic je vrnil napako. Sistem je bil narejen tako, da se v tem primeru »odpre« — vsebina se je pokazala z oznako »ni AI-preverjeno«, otroci niso ostali brez ljubljenčka. David je 3. 12. odobril Gemini 3.8 Flash. Pravi klici fal so pokazali: slika ≈ 0,0015 $, posnetek ≈ 0,0048 $ — a prvi preizkus posnetka je bil odrezan sredi odgovora, ker novi model »razmišlja« znotraj omejitve dolžine odgovora. Meja je zdaj 2000 žetonov, rezervacija proračuna 0,011 $ na klic; odrezan odgovor se ne ponavlja (isti odgovor bi stal enako), branje odgovora pa vzame zadnji JSON blok namesto vsega med prvim in zadnjim oklepajem. *Načrt:* ponovno preverjanje vsebin, ki so nastale med izpadom (ROADMAP M5-T18b), po Davidovem OK.
+**Zakaj je pomembno:** kontrola kakovosti je del obljube staršem (»otrok ne vidi pokvarjenih posnetkov«). Izpad zunanjega modela ne sme ustaviti aplikacije in ne sme tiho porabiti denarja za ponovitve, ki ne morejo uspeti.
+**Kako povedati:** 👩 »Vsako sliko in posnetek pred prikazom preveri drug AI model; če ta kdaj ne deluje, vsebino označimo in jo preverimo pozneje.« · 💼 »AI pregled stane ≈ 0,15 centa na sliko in ≈ 0,5 centa na posnetek; ob naslednjem umiku modela ga zamenjamo z eno nastavitvijo (brez nove kode).« · 🛠 »Modeli z razmišljanjem štejejo misli v `max_tokens` — izmerite pravi klic, preden nastavite mejo; neveljaven odgovor pri temperaturi 0 nima smisla ponavljati.«
+
+---
+
 ## 2026-11-28 — Ko kuža odraste, mora biti tudi na sliki večji
 
 **Kaj:** mešanček »Bafo« je opolnoči prešel iz mladička v mladega psa, nova slika pa je še vedno kazala puhastega mladička (velike tace, mladičja dlaka, okrogla glava). AI je sliko ustvaril pravilno po proračunu (≈ 0,15 $), a poziv je bil preblag (»spremeni samo, kar spremeni staranje«) in nič ni preverilo, ali je kuža res videti starejši. Zdaj poziv natančno opiše novo telo (daljše noge in gobec, manjša glava v razmerju, gladka odrasla dlaka, isti prostor in razdalja kamere) in ohrani samo to, kar je »on« (barve, oznake, oči, ušesa). Vsako novo sliko obdobja AI primerja s prejšnjo (»ista žival in vidno starejša«, ≈ 0,003 $); privzeto se rezultat samo zapiše za administratorja, v strogem načinu se slika naredi znova (največ 2-krat).

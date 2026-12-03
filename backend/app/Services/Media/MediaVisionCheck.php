@@ -109,7 +109,7 @@ class MediaVisionCheck
         $verdict = self::parse(is_string($body['output'] ?? null) ? $body['output'] : '');
 
         if ($verdict === null) {
-            return ['status' => PetMediaQualityCheck::AI_ERROR, 'reason' => 'Vision answer was not the rubric JSON', 'verdict' => ['raw' => mb_substr((string) ($body['output'] ?? ''), 0, 500)], 'cost_usd' => $call['cost_usd'], 'reported_cost_usd' => $reported];
+            return ['status' => PetMediaQualityCheck::AI_ERROR, 'reason' => self::NOT_RUBRIC_JSON, 'verdict' => ['raw' => mb_substr((string) ($body['output'] ?? ''), 0, 500)], 'cost_usd' => $call['cost_usd'], 'reported_cost_usd' => $reported];
         }
 
         $failed = self::fails($verdict);
@@ -293,7 +293,7 @@ class MediaVisionCheck
         $verdict = self::parseStill($rubric, is_string($body['output'] ?? null) ? $body['output'] : '');
 
         if ($verdict === null) {
-            return ['status' => PetMediaQualityCheck::AI_ERROR, 'reason' => 'Vision answer was not the rubric JSON', 'verdict' => ['raw' => mb_substr((string) ($body['output'] ?? ''), 0, 500)], 'cost_usd' => $call['cost_usd'], 'reported_cost_usd' => $reported];
+            return ['status' => PetMediaQualityCheck::AI_ERROR, 'reason' => self::NOT_RUBRIC_JSON, 'verdict' => ['raw' => mb_substr((string) ($body['output'] ?? ''), 0, 500)], 'cost_usd' => $call['cost_usd'], 'reported_cost_usd' => $reported];
         }
 
         $failed = self::stillFails($rubric, $verdict);
@@ -346,6 +346,64 @@ class MediaVisionCheck
         };
     }
 
+    /** Reason of a paid vision answer without a usable verdict (cut short, prose, wrong keys). */
+    public const NOT_RUBRIC_JSON = 'Vision answer was not the rubric JSON';
+
+    /**
+     * PURE (QA PR #1749 m2): the JSON text of a vision answer — the content of the LAST closed
+     * ```json (or ```) fence if there is one, then the LAST complete top-level {...} object in it
+     * (string-aware brace matching — never greedy first-{ to last-}, so braces in prose before the
+     * JSON do not break it). An answer cut short (unclosed object) yields no object → the caller's
+     * json_decode fails → null verdict.
+     */
+    public static function jsonText(string $output): string
+    {
+        $text = trim($output);
+        if (preg_match_all('/```(?:json)?[ \t]*\R?(.*?)```/is', $text, $fences) > 0) {
+            $text = trim((string) end($fences[1]));
+        }
+
+        $last = null;
+        $length = strlen($text);
+        for ($start = 0; $start < $length; $start++) {
+            if ($text[$start] !== '{' || ($last !== null && $start < $last[1])) {
+                continue;
+            }
+            $end = self::objectEnd($text, $start);
+            if ($end !== null && json_decode(substr($text, $start, $end - $start + 1)) !== null) {
+                $last = [$start, $end + 1];
+            }
+        }
+
+        return $last === null ? $text : substr($text, $last[0], $last[1] - $last[0]);
+    }
+
+    /** Index of the `}` closing the object that opens at $start (strings and escapes respected), or null. */
+    private static function objectEnd(string $text, int $start): ?int
+    {
+        $depth = 0;
+        $inString = false;
+        $length = strlen($text);
+        for ($i = $start; $i < $length; $i++) {
+            $c = $text[$i];
+            if ($inString) {
+                if ($c === '\\') {
+                    $i++;
+                } elseif ($c === '"') {
+                    $inString = false;
+                }
+            } elseif ($c === '"') {
+                $inString = true;
+            } elseif ($c === '{') {
+                $depth++;
+            } elseif ($c === '}' && --$depth === 0) {
+                return $i;
+            }
+        }
+
+        return null;
+    }
+
     /**
      * PURE: a still rubric's JSON from the model's text (tolerates a ```json fence), or null.
      *
@@ -354,13 +412,10 @@ class MediaVisionCheck
     public static function parseStill(string $rubric, string $output): ?array
     {
         $keys = self::STILL_KEYS[$rubric] ?? null;
-        $text = trim($output);
         if ($keys === null) {
             return null;
         }
-        if (preg_match('/\{.*\}/s', $text, $m) === 1) {
-            $text = $m[0];
-        }
+        $text = self::jsonText($output);
 
         try {
             $json = json_decode($text, true, 8, JSON_THROW_ON_ERROR);
@@ -427,10 +482,7 @@ class MediaVisionCheck
      */
     public static function parse(string $output): ?array
     {
-        $text = trim($output);
-        if (preg_match('/\{.*\}/s', $text, $m) === 1) {
-            $text = $m[0];
-        }
+        $text = self::jsonText($output);
 
         try {
             $json = json_decode($text, true, 8, JSON_THROW_ON_ERROR);
