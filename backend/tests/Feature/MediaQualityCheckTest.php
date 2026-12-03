@@ -299,7 +299,7 @@ describe('pipeline: candidate → check → servable / one retry / needs review'
 
         // The vision request: rubric + contact sheet + reference image, no child data.
         $vision = Http::recorded(fn (Request $r) => str_contains($r->url(), 'openrouter/router/vision'))->first()[0];
-        expect($vision['model'])->toBe('google/gemini-2.5-flash')
+        expect($vision['model'])->toBe('google/gemini-3.8-flash')
             ->and($vision['image_urls'])->toHaveCount(2)
             ->and($vision['image_urls'][0])->toContain('/api/media/quality-sheets/')
             ->and((string) $vision['prompt'])->toContain('anatomy_ok')->toContain('same dog');
@@ -384,7 +384,7 @@ describe('pipeline: candidate → check → servable / one retry / needs review'
     });
 
     it('budget out for the vision call → the technical result decides, served as »not AI-checked«', function () {
-        // The 5 s video (0.56 $) fits, the 0.003 $ vision reservation does not (price verified 2026-11-04).
+        // The 5 s video (0.56 $) fits, the 0.005 $ vision reservation does not (Gemini 3.8 Flash, price 2026-12-03).
         config(['media.budget.daily_usd' => 0.562]);
         mqFakeFal(['moving']);
         $pet = mqPet();
@@ -407,6 +407,27 @@ describe('pipeline: candidate → check → servable / one retry / needs review'
 
         expect($slot->fresh()->quality)->toBe('passed_technical')->and(mqVisionCalls())->toBe(0)
             ->and(PetMediaQualityCheck::sole()->ai_status)->toBe('disabled');
+    });
+
+    it('the vision model is google/gemini-3.8-flash by default and AI_QUALITY_VISION_MODEL overrides it (David 2026-12-03)', function () {
+        $model = fn (): mixed => (require config_path('media.php'))['profiles']['vision']['openrouter_vision_gemini_flash']['params']['model'];
+        $set = function (?string $value): void {
+            if ($value === null) {
+                unset($_ENV['AI_QUALITY_VISION_MODEL'], $_SERVER['AI_QUALITY_VISION_MODEL']);
+            } else {
+                $_ENV['AI_QUALITY_VISION_MODEL'] = $_SERVER['AI_QUALITY_VISION_MODEL'] = $value;
+            }
+            putenv($value === null ? 'AI_QUALITY_VISION_MODEL' : "AI_QUALITY_VISION_MODEL={$value}");
+        };
+
+        try {
+            $set(null);
+            expect($model())->toBe('google/gemini-3.8-flash');
+            $set('google/some-other-vision-model');
+            expect($model())->toBe('google/some-other-vision-model');
+        } finally {
+            $set(null);
+        }
     });
 
     it('a duplicate check job never measures or pays twice (the check row is the claim)', function () {

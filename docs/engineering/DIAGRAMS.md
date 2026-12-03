@@ -2002,7 +2002,7 @@ flowchart TD
   G -->|yes| CL{claim check row<br/>row + generation + trigger}
   AI -->|no usable verdict| UE[used unchecked + Log::error<br/>System health »AI media used unchecked«]
   CL -->|decided| AP[apply that verdict — never a 2nd call]
-  CL -->|ours| AI[ONE picture → FalGateway → openrouter/router/vision · Gemini 2.5 Flash<br/>quality_check, production budget, ≈ $0.001<br/>one_animal · legs_ok · no_ghost_parts · scene_ok · clean]
+  CL -->|ours| AI[ONE picture → FalGateway → openrouter/router/vision · Gemini 3.8 Flash<br/>quality_check, production budget, ≈ $0.002<br/>one_animal · legs_ok · no_ghost_parts · scene_ok · clean]
   AI -->|pass / error| P[promoteCandidate → stored · its video follows]
   AI -->|fail| F{mode}
   F -->|shadow| SH[stored, quality shadow_failed]
@@ -2016,7 +2016,7 @@ flowchart TD
 ```mermaid
 flowchart LR
   CR[media:still-check --items<br/>daily 05:13 Ljubljana] --> SEL[READY item key images whose generation was never checked]
-  SEL --> V[vision check, $0.003 reserved each<br/>estimate + worst-case regenerations · ≤ 10 regenerations per run]
+  SEL --> V[vision check, $0.005 reserved each<br/>estimate + worst-case regenerations · ≤ 10 regenerations per run]
   V -->|fail, enforce| RG[flagged → new chain, fresh seed → pipeline check → clip remade]
   V -->|pass| OK[quality passed]
   PETS[media:still-check --pets — manual only, --dry-run = count × cost] --> REC[verdict recorded only — shadow_failed shown, never regenerated]
@@ -2034,7 +2034,7 @@ flowchart TD
   KR -->|pass| KS[key image stored → its clip is submitted<br/>bowls: + the drinking clip, judged on drinking]
   KS --> CC[item clip candidate]
   CC --> T[free technical check · clip mode, default shadow<br/>+ contact sheet 4 frames]
-  T --> CA{vision · item_clip rubric<br/>contact sheet + start frame · item mode, default enforce<br/>≈ $0.001, $0.003 reserved}
+  T --> CA{vision · item_clip rubric<br/>contact sheet + start frame · item mode, default enforce<br/>≈ $0.002, $0.005 reserved}
   CA -->|no budget| WT[WAIT unclaimed — item sweep re-runs it]
   CA -->|paid call, no verdict| VE[check released · job retries in 120 s · ≤ 2 per generation, then used unchecked]
   CA -->|pass| SHOWN[stored · shown · settle]

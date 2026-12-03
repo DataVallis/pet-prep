@@ -508,30 +508,40 @@ return [
         /*
         | Vision LLM of the quality check (clips since 2026-10-23, still images since 2026-11-04).
         | fal's OpenRouter router: endpoint `openrouter/router/vision` — schema checked on
-        | https://fal.ai/models/openrouter/router/vision/api (2026-10-23, again 2026-11-04): prompt
-        | (required), model (required, e.g. google/gemini-2.5-flash, the page default), system_prompt,
-        | image_urls (list), reasoning (bool), temperature, max_tokens; output `output` (text) +
-        | `usage` {prompt_tokens, completion_tokens, cost}. No JSON mode — the rubric asks for JSON.
-        | PRICE VERIFIED 2026-11-04 (David approved switching it on): fal bills it per token at the
-        | OpenRouter rate of the model — google/gemini-2.5-flash $0.30 / 1M input + $2.50 / 1M output
-        | tokens (https://openrouter.ai/google/gemini-2.5-flash); fal's own sample run reports
-        | usage.cost 0.0008068 for 1856 input + 100 output tokens = exactly 1856 × 0.30 / 1M +
-        | 100 × 2.50 / 1M. One still check (1 image ≈ 260–1 100 tokens + ~500 prompt tokens,
-        | ≤ 600 output tokens) ≈ $0.0005–0.002; a clip check (3 images) ≈ $0.001–0.003. `usd` is the
-        | per-call RESERVATION = the upper bound (≤ 3 000 input + 600 output tokens = $0.0024 → $0.003);
-        | the reported usage.cost of every call is stored with its check.
+        | https://fal.ai/models/openrouter/router/vision/api (2026-10-23, 2026-11-04, again 2026-12-03):
+        | prompt (required), model (required), system_prompt, image_urls (list), pdf_urls, reasoning
+        | (bool, "whether reasoning should be included in the final answer"), temperature, max_tokens,
+        | enable_web_search; output `output` (text) + `usage` {prompt_tokens, completion_tokens, cost}.
+        | No JSON mode — the rubric asks for JSON.
+        | MODEL (David 2026-12-03): google/gemini-3.8-flash, env AI_QUALITY_VISION_MODEL. The earlier
+        | google/gemini-2.5-flash was retired on OpenRouter (~2026-12-02, fal answered 422 "no provider
+        | serves this model anymore"), so every check failed open and nothing was AI-checked.
+        | `reasoning` is deliberately NOT sent (same request shape as the working 2.5 setup): fal's
+        | bool only says whether reasoning text is included in the answer — it cannot switch thinking
+        | off or lower its effort, and OpenRouter rejects "reasoning disabled" for models whose
+        | thinking is mandatory. Risk: Gemini 3.x thinks by default and thinking tokens count within
+        | max_tokens; an answer cut short shows as ai_status error "Vision answer was not the rubric
+        | JSON" (fails open) — then raise max_tokens together with `usd`.
+        | PRICE (https://openrouter.ai/google/gemini-3.8-flash, researched 2026-12-03): fal bills per
+        | token at the OpenRouter rate — $0.75 / 1M input (images too) + $3.75 / 1M output tokens.
+        | OpenRouter shows this as 50 % off a list price of $1.50 / $7.50: if the discount ends, the
+        | upper bound below becomes ≈ $0.009 and `usd` must be raised. One still check (1 image ≈
+        | 260–1 100 tokens + ~500 prompt tokens, ≤ 600 output tokens) ≈ $0.001–0.004; a clip check
+        | (3 images) ≈ $0.002–0.005. `usd` is the per-call RESERVATION = the upper bound (≤ 3 000 input
+        | + 600 output tokens = 3 000 × 0.75 / 1M + 600 × 3.75 / 1M = $0.0045 → $0.005); the reported
+        | usage.cost of every call is stored with its check.
         */
         'vision' => [
             'openrouter_vision_gemini_flash' => [
-                'label' => 'Gemini 2.5 Flash via fal OpenRouter vision (quality check)',
+                'label' => 'Gemini 3.8 Flash via fal OpenRouter vision (quality check)',
                 'endpoint' => env('FAL_MODEL_OPENROUTER_VISION', 'openrouter/router/vision'),
                 'enabled' => filter_var(env('AI_QUALITY_VISION_ENABLED', true), FILTER_VALIDATE_BOOL),
                 'verified' => true,
                 'lab' => false,
-                'source' => 'https://fal.ai/models/openrouter/router/vision/api + https://openrouter.ai/google/gemini-2.5-flash (2026-11-04: per token at $0.30 / 1M in, $2.50 / 1M out; fal sample usage.cost $0.0008068 = 1856 in + 100 out at those rates)',
-                'pricing' => ['unit' => 'request', 'usd' => 0.003],
+                'source' => 'https://fal.ai/models/openrouter/router/vision/api + https://openrouter.ai/google/gemini-3.8-flash (2026-12-03: per token at $0.75 / 1M in, $3.75 / 1M out — 50 % off list $1.50 / $7.50; replaced google/gemini-2.5-flash, retired on OpenRouter ~2026-12-02)',
+                'pricing' => ['unit' => 'request', 'usd' => 0.005],
                 'params' => [
-                    'model' => 'google/gemini-2.5-flash',
+                    'model' => env('AI_QUALITY_VISION_MODEL', 'google/gemini-3.8-flash'),
                     'temperature' => 0,
                     'max_tokens' => 600,
                 ],

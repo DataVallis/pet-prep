@@ -513,7 +513,7 @@ describe('media:item-recheck', function () {
         useQualityCheck('shadow');
 
         $this->artisan('media:item-recheck')->assertSuccessful()
-            ->expectsOutputToContain('1 key image(s), 1 clip(s). To check: 2 × ≈ $0.0030 = ≈ $0.0060')
+            ->expectsOutputToContain('1 key image(s), 1 clip(s). To check: 2 × ≈ $0.0050 = ≈ $0.0100')
             ->expectsOutputToContain('Regenerations if they fail (enforce, at most 10 per run): up to 2 ×')
             ->expectsOutputToContain('Dry run');
         expect(ircVision())->toHaveCount(0)->and(ItemMediaQualityCheck::count())->toBe(0);
