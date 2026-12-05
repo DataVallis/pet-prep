@@ -188,6 +188,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-05 (thread session, opus, docs only, `claude/project-thread-vo07xp`)
+- **5-letna simulacija prihodkov** `docs/business/REVENUE_SIMULATION_5Y.md` + preglednica (zavihek Predpostavke, 3 scenariji, primer družine, 30 naključnih družin) in graf v `docs/business/simulation/`. Osnovno: 3,4 mio € neto v 5 letih (previdno 0,69, optimistično 12,95) — vse predpostavke. Ni verificirano z nobenim merjenjem. Naslednji korak: test pridobivanja (CAC), nato popraviti predpostavke.
+
 ### 2026-12-05 (thread session, opus, docs, `claude/chapters-spec-1796478204`)
 - **CHAPTERS_SPEC.md** (osnutek poglavij 2 in 3, odprta O1–O7 s priporočili), BUSINESS_MODEL §5a projekcija (+17–33 % neto na družino, predpostavke), REVENUE_MODELS R6, INVESTORS + PARENTS (načrt), DECISIONS. Spletna stran (ločen PR v pet-prep-website): cene (poglavja kot načrt), »Moj pravi pes« brez izziva, /investors — čaka Davidov pregled besedil pred merge. **Naslednje:** David odgovori na O1–O7.
 
