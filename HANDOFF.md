@@ -187,6 +187,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-05 (thread session, opus, docs only, `claude/project-thread-tndtcm`)
+- Izračun fal.ai stroška za novo pasmo + barvo: ≈ 15 $ na fazo (pes, ≈ 17 $ mladiček, +20 % ponovitve), zgornja meja ≈ 75–80 $ za vse 4 faze; Davidu priporočeno 1.000 $ začetno + samodejno polnjenje pod 200 $ in višje omejitve v /admin → AI budget. **Dolg:** `config/media.php` ima Kling 3.0 Pro po 0,112 $/s, fal zdaj kaže 0,14 $/s (ocene ≈ 25 % prenizke) — ni popravljeno. Odprto za debato: BUSINESS_MODEL B8 (staranje po izzivu, prihodek na družino). Opravili hrana / veterinarji preklopljeni na mesečno (1. / 2. v mesecu).
+
 ### 2026-12-05 (orchestrator, opus, + subagents sonnet / haiku; website PR #783, #785; docs `claude/admiring-darwin-wxn6zq`)
 - Pregled website PR #782 (PetPrep d.o.o. kot upravljavec; podagent sonnet): vsebina v redu v vseh 15 jezikih, ni prikaza ID za DDV. **CI spletne strani je pokvarjen za vse PR-je:** `next build` (~16 000 strani) traja ~28 min > `timeout-minutes: 25`, z 45 min (#783, haiku) pa runner ostane brez diska (`No space left on device`). Popravek (čiščenje diska + 45 min, nadomesti #783) dela ločena seja v oblaku (sonnet). Nato v2 #782 (cherry-pick, QA krog opus) in v2 #785.
 - `pet-prep` je zaseben → »Registry sync« / »Care sync« na spletni strani padata od 4. 12. Website PR #785 (sonnet) bere z `secrets.PETPREP_READ_TOKEN`; čaka na CI popravek in Davidov žeton (§1b.29). Odločitvi v DECISIONS: žeton; Stripe ostane na s.p. (besedilo o prodajalcu bonov na strani pride po #782).
