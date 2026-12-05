@@ -11,7 +11,9 @@ name: CI & Deploy
 # PR's green run when main moved only elsewhere (D29, ci-plan.sh §3b); a production "Run workflow"
 # diffs against the last production deploy and skips every suite green on its tree (D28/D29, §4).
 # `ci-ok` fails unless every suite either passed or was skipped because plan said so.
-# A push / merge to main runs CI only and deploys NOTHING (David 2026-10-14). Production is
+# A push / merge to main runs CI only and deploys NOTHING (David 2026-10-14). Since D37
+# (David 2026-12-05, Actions minutes) that push run tests nothing either: plan defers every
+# suite to the production "Run workflow" (daily deploy), which tests the tree before deploying. Production is
 # deployed only by "Run workflow" on main with target = production (scripts/ci-deploy-target.sh),
 # which skips the suites already green on the identical tree (D28; input force_tests = test everything): daily at ~03:17 Europe/Ljubljana (GitHub may start it later) by .github/workflows/daily-deploy.yml
 # when main has new commits and their push CI is green (D21, David 2026-10-15), or manually by
@@ -95,6 +97,9 @@ jobs:
           WORKFLOW_FILE: deploy-production.yml
           DEPLOY_TARGET: ${{ steps.target.outputs.target }}
           FORCE_TESTS: ${{ inputs.force_tests == true }}
+          # D37 (David 2026-12-05, Actions minutes): a push to main tests nothing; the daily /
+          # manual production run tests what is not green on its tree. Variable CI_MAIN_PUSH_TESTS=true restores push tests.
+          DEFER_MAIN_PUSH: ${{ vars.CI_MAIN_PUSH_TESTS != 'true' }}
         run: bash scripts/ci-plan.sh
 
       # D29: this tree is proven by the merged PR's green run (main moved only elsewhere).

@@ -188,6 +188,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-05 (thread session, opus, `claude/project-thread-5d1vhw`, Actions minutes — DEPLOYMENT D37)
+- Actions stopped on the spending limit. Measured 12-01→12-05: ~1,660 job-min here (Pest 6 shards ≈ 1,240, of which push to main 747), website ~630 (PR `next build` 29 min). Push to `main` now defers all suites to the daily production run; OTA no-op on push removed. Harness green (395). Not verified on GitHub (Actions blocked until billing is fixed). Website PR does the same for its build. Next: measure minutes for a week after billing is fixed.
+
 ### 2026-12-05 (thread session, opus, docs, odgovori O1–O7)
 - CHAPTERS_SPEC po Davidovih odgovorih: staranje se po poglavju ustavi + nov §2a »želja za naslednje poglavje« (kartica otroku, želja staršu prek Želja, stikalo v Nadzoru), kastracija odstranjena, O3–O7 potrjeni; BUSINESS_MODEL, DECISIONS, ROADMAP. Naslednje: viri + strokovni pregled poglavja 3, potem API pogodba.
 
