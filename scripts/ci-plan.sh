@@ -205,6 +205,7 @@ classify() {
       scripts/ci-install-ffmpeg.sh|scripts/tests/ci-install-ffmpeg.test.sh) need_backend=true need_scripts=true ;; # D24 ffmpeg for the backend test job (Actions only), nothing ships
       scripts/ci-pest-shard.mjs|scripts/tests/ci-pest-shard.test.mjs) need_backend=true need_scripts=true ;; # D29 Pest shard plan (Actions only), nothing ships # D24 ffmpeg for the backend test job (Actions only), nothing ships
       scripts/breeds-index.mjs|scripts/tests/breeds-index.test.mjs|docs/breeds/*) need_scripts=true ;; # docs/breeds index (one doc per breed), nothing ships
+      scripts/youtube-reels.mjs|scripts/tests/youtube-reels.test.mjs|.github/workflows/youtube-reels.yml|brand/marketing/youtube-uploads.json) need_scripts=true ;; # reels Drive → YouTube (Actions only, David 2026-12-05), nothing ships
       scripts/*) need_backend=true need_deploy=true need_scripts=true ;;
       mobile/src/i18n/locales/*/pet.json|mobile/src/i18n/locales/*/family.json) need_mobile=true need_scripts=true ;; # + breed registry labels / names
       mobile/*) need_mobile=true ;;

@@ -179,6 +179,7 @@ pr_case "daily deploy trigger: scripts tests only" "$S_SCRIPTS" scripts/daily-de
 pr_case "CI ffmpeg installer: backend + scripts tests only" "$S_BTSCRIPTS" scripts/ci-install-ffmpeg.sh scripts/tests/ci-install-ffmpeg.test.sh
 pr_case "Pest shard planner: backend + scripts tests only" "$S_BTSCRIPTS" scripts/ci-pest-shard.mjs scripts/tests/ci-pest-shard.test.mjs
 pr_case "breed docs index: scripts tests only" "$S_SCRIPTS" scripts/breeds-index.mjs scripts/tests/breeds-index.test.mjs docs/breeds/hungarian-vizsla.md
+pr_case "YouTube reels uploader: scripts tests only" "$S_SCRIPTS" scripts/youtube-reels.mjs scripts/tests/youtube-reels.test.mjs .github/workflows/youtube-reels.yml brand/marketing/youtube-uploads.json
 pr_case "breed registry output: backend + scripts tests only" "$S_BTSCRIPTS" docs/research/breed-registry.json
 pr_case "breeder checklist: scripts tests only" "$S_SCRIPTS" docs/research/breeder-checklist/data.json docs/research/breeder-checklist/sources.md
 pr_case "breed portraits: scripts tests only" "$S_SCRIPTS" docs/research/breed-portraits/manifest.json docs/research/breed-portraits/dog/border-collie.webp

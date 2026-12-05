@@ -1,0 +1,116 @@
+name: YouTube reels
+
+# David 2026-12-05 (»dej to morma narest da bo avtoamtsko na youtube objavljalo reelse«, chose
+# »javno vsak dan ob 17:00«): a finished reel on Google Drive (CGP/videji/promo,
+# `YYYY-MM-DD_reel-<slug>_vN.mp4` + `.md` with a »## YouTube Shorts« section) is published to
+# YouTube Shorts @petprep-si — at most ONE per day, from 17:00 Europe/Ljubljana.
+# Logic: scripts/youtube-reels.mjs (tests scripts/tests/youtube-reels.test.mjs).
+# Runbook + David's one-time Google setup: docs/engineering/YOUTUBE_REELS.md.
+#
+# Off until David turns it on: the cron does nothing while the repository variable
+# YT_ENABLED is not `true`. Privacy of uploads = variable YT_PRIVACY (private until the
+# YouTube API audit is approved — an unaudited project's uploads are locked private).
+# GitHub cron is UTC and best effort (can start late): 15:07 and 16:07 UTC both run; the script
+# lets a run through only from 17:00 Ljubljana and only if no reel went up that day.
+# Turn it off: Actions → YouTube reels → Disable workflow (or YT_ENABLED = false).
+
+on:
+  schedule:
+    - cron: '7 15 * * *'
+    - cron: '7 16 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only show what would be uploaded (reads Drive and the channel, uploads nothing)'
+        type: boolean
+        default: true
+      privacy:
+        description: 'Privacy of this upload (default = repository variable YT_PRIVACY, else private)'
+        type: choice
+        options: [default, private, unlisted, public]
+        default: default
+      only:
+        description: 'Optional: exact Drive file name to upload (e.g. 2026-12-04_reel-suki-grew-up_v1.mp4) — ignores YT_SINCE'
+        type: string
+        default: ''
+      test:
+        description: 'Test upload (needs »only«): private, title »[TEST] …«, not recorded — the reel still goes out normally later'
+        type: boolean
+        default: false
+
+concurrency:
+  group: youtube-reels
+  cancel-in-progress: false
+
+permissions:
+  contents: write # only to record an upload in brand/marketing/youtube-uploads.json
+
+jobs:
+  publish:
+    name: Publish the next reel
+    if: github.event_name == 'workflow_dispatch' || vars.YT_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Upload the next reel
+        id: upload
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_DRIVE_REFRESH_TOKEN: ${{ secrets.YT_DRIVE_REFRESH_TOKEN }}
+          YT_DRIVE_FOLDER_IDS: ${{ vars.YT_DRIVE_FOLDER_IDS }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY }}
+          YT_SINCE: ${{ vars.YT_SINCE }}
+          EVENT_NAME: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dry_run == true }}
+          PRIVACY_INPUT: ${{ inputs.privacy }}
+          ONLY: ${{ inputs.only }}
+          TEST: ${{ inputs.test == true }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ "$EVENT_NAME" = schedule ]; then args+=(--scheduled); fi
+          if [ "$DRY_RUN" = true ]; then args+=(--dry-run); fi
+          if [ -n "${PRIVACY_INPUT:-}" ] && [ "$PRIVACY_INPUT" != default ]; then args+=(--privacy "$PRIVACY_INPUT"); fi
+          if [ -n "${ONLY:-}" ]; then args+=(--only "$ONLY"); fi
+          if [ "${TEST:-false}" = true ]; then args+=(--test); fi
+          node scripts/youtube-reels.mjs "${args[@]}"
+
+      - name: Record the upload in youtube-uploads.json
+        if: always() && steps.upload.outputs.recorded != ''
+        env:
+          SLUG: ${{ steps.upload.outputs.recorded }}
+          VIDEO_ID: ${{ steps.upload.outputs.video_id }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          cp brand/marketing/youtube-uploads.json "$RUNNER_TEMP/state.json"
+          git add brand/marketing/youtube-uploads.json
+          git commit -q -m "chore(youtube): record reel ${SLUG} ${VIDEO_ID:+→ ${VIDEO_ID} }in youtube-uploads.json [skip ci]"
+          for i in 1 2 3 4; do
+            if git push -q origin HEAD:main; then exit 0; fi
+            sleep $((i * 5))
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            node -e '
+              const fs = require("fs"); const f = "brand/marketing/youtube-uploads.json";
+              const mine = JSON.parse(fs.readFileSync(process.argv[1], "utf8")).uploads;
+              const cur = JSON.parse(fs.readFileSync(f, "utf8"));
+              for (const u of mine) if (!cur.uploads.some((x) => x.slug === u.slug)) cur.uploads.push(u);
+              fs.writeFileSync(f, JSON.stringify(cur, null, 2) + "\n");' "$RUNNER_TEMP/state.json"
+            git add brand/marketing/youtube-uploads.json
+            git commit -q -m "chore(youtube): record reel ${SLUG} ${VIDEO_ID:+→ ${VIDEO_ID} }in youtube-uploads.json [skip ci]"
+          done
+          echo "::error::could not push youtube-uploads.json — the channel title check prevents a duplicate upload"
+          exit 1
