@@ -13,8 +13,7 @@
  * already uploaded is never uploaded again (a new version = a new slug).
  *
  *   node scripts/youtube-reels.mjs [--dry-run] [--only <file.mp4>] [--privacy private|unlisted|public] [--scheduled]
- *   (--fix <videoId> with --only <file.mp4>: (re)sets the cover of an uploaded reel and adds it to the
- *   playlist YT_PLAYLIST (default »PetPrep Reels«), as every upload does;
+ *   (--fix <videoId> with --only <file.mp4>: (re)sets the cover of an uploaded reel, nothing else);
  *   every upload drops a dark lead-in and sets the cover from `Sličica: <s>` in the .md, else the
  *   middle of the longest bright, colourful stretch (pickCover);
  *   --test with --only: upload titled »[TEST] …« (private unless --privacy), not recorded, status re-read after processing — verifies the setup;
@@ -339,41 +338,6 @@ async function coverStep(token, videoId, prepared) {
   }
 }
 
-// ---------------------------------------------------------------- playlist (David 2026-12-05: »ni pa dalo na petprep reels listo«)
-
-export const DEFAULT_PLAYLIST = 'PetPrep Reels';
-const playlistTitle = (env) => env.YT_PLAYLIST || DEFAULT_PLAYLIST;
-
-/** Id of the channel's playlist with this exact title (playlists.list mine=true). */
-async function findPlaylist(token, title) {
-  let pageToken = '';
-  for (let page = 0; page < 10; page++) {
-    const url = `https://www.googleapis.com/youtube/v3/playlists?part=snippet&mine=true&maxResults=50${pageToken ? `&pageToken=${pageToken}` : ''}`;
-    const j = await (await api(url, { headers: { Authorization: `Bearer ${token}` } }, 'YouTube playlists')).json();
-    const hit = (j.items ?? []).find((p) => p.snippet.title.trim().toLowerCase() === title.trim().toLowerCase());
-    if (hit) return hit.id;
-    pageToken = j.nextPageToken ?? '';
-    if (!pageToken) return null;
-  }
-  return null;
-}
-
-/** Adds the video to the playlist (needs the `youtube` scope); a failure only warns. */
-async function playlistStep(token, videoId, env) {
-  const title = playlistTitle(env);
-  try {
-    const id = await findPlaylist(token, title);
-    if (!id) { summary(`- ⚠️ playlist »${title}« not found on the channel — not added`); return; }
-    await api('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet', {
-      method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ snippet: { playlistId: id, resourceId: { kind: 'youtube#video', videoId } } }),
-    }, 'YouTube playlist insert');
-    summary(`- 📃 added to playlist »${title}«`);
-  } catch (e) {
-    summary(`- ⚠️ not added to »${title}«: ${e.message.slice(0, 200)} — the channel token needs the \`youtube\` scope (YOUTUBE_REELS.md §4 step 5)`);
-  }
-}
-
 /** A test upload (--test): private, »[TEST]« title so it never matches the real reel's title. */
 export function testMeta(meta) {
   return { ...meta, title: [...`[TEST] ${meta.title}`].slice(0, 100).join('') };
@@ -453,10 +417,9 @@ async function main() {
     const meta = parseYouTubeSection((await driveDownload(driveToken, md)).toString('utf8'));
     const prepared = prepareVideo(await driveDownload(driveToken, video), meta.cover);
     const ytToken = await accessToken(env.YT_CLIENT_ID, env.YT_CLIENT_SECRET, env.YT_REFRESH_TOKEN, 'YouTube');
-    summary(`### YouTube reels — fix cover + playlist of ${a.fix}`);
-    if (a.dryRun) { summary(`- 🧪 would set the cover from ${prepared.coverAt}s and add it to »${playlistTitle(env)}«`); return; }
+    summary(`### YouTube reels — fix cover of ${a.fix}`);
+    if (a.dryRun) { summary(`- 🧪 would set the cover from ${prepared.coverAt}s`); return; }
     await coverStep(ytToken, a.fix, prepared);
-    await playlistStep(ytToken, a.fix, env);
     return;
   }
   const { queue, skipped } = planUploads(files, state, since, a.only);
@@ -495,7 +458,6 @@ async function main() {
     const prepared = prepareVideo(await driveDownload(driveToken, item.video), meta.cover);
     const v = await youtubeUpload(ytToken, resource, prepared.bytes);
     await coverStep(ytToken, v.id, prepared);
-    if (!a.test) await playlistStep(ytToken, v.id, env);
     const got = v.status?.privacyStatus ?? privacy;
     if (a.test) {
       summary(`- 🧪 test upload \`${item.video.name}\` → https://youtube.com/shorts/${v.id} (${got}) »${meta.title}« — not recorded; delete it in YouTube Studio when checked`);

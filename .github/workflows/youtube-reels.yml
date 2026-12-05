@@ -34,7 +34,7 @@ on:
         type: string
         default: ''
       fix:
-        description: 'Fix an uploaded reel (needs »only«): YouTube video id — sets its cover and adds it to the playlist, uploads nothing'
+        description: 'Fix an uploaded reel (needs »only«): YouTube video id — sets its cover, uploads nothing'
         type: string
         default: ''
       test:
@@ -94,7 +94,6 @@ jobs:
           ONLY: ${{ inputs.only }}
           TEST: ${{ inputs.test == true }}
           FIX: ${{ inputs.fix }}
-          YT_PLAYLIST: ${{ vars.YT_PLAYLIST }}
         run: |
           set -euo pipefail
           args=()
