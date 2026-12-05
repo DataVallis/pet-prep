@@ -20,7 +20,7 @@
         "NSHealthShareUsageDescription": "PetPrep reads only today's step count from Apple Health (or, when a parent turns on Adapted mode, today's wheelchair push count) so your virtual dog gets its daily walk. Nothing else is read and nothing is written.",
         "NSMotionUsageDescription": "PetPrep counts your steps so your virtual dog gets its daily walk.",
         "NSAppTransportSecurity": {
-          "NSAllowsArbitraryLoads": true,
+          "NSAllowsArbitraryLoads": false,
           "NSAllowsLocalNetworking": true
         },
         "ITSAppUsesNonExemptEncryption": false
@@ -43,7 +43,6 @@
         "com.google.android.gms.permission.AD_ID",
         "android.permission.RECORD_AUDIO"
       ],
-      "usesCleartextTraffic": true,
       "package": "com.datavallis.petprep"
     },
     "web": {

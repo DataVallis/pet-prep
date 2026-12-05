@@ -109,7 +109,17 @@ describe('HUD — certificate entry', () => {
     expect(screen.getByTestId('hud-certificate-number')).toHaveTextContent('petprep.si · Št. PP-2026-000031');
     expect(screen.getByTestId('hud-certificate-mark')).toBeTruthy();
 
+    // AUDIT-2026-11-25 §3: the PDF leaves the app → parental gate first.
     fireEvent.press(screen.getByTestId('hud-certificate-open-pdf'));
+    expect(screen.getByTestId('parental-gate')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('parental-gate-cancel'));
+    await settle();
+    expect(openURL).not.toHaveBeenCalled();
+
+    fireEvent.press(screen.getByTestId('hud-certificate-open-pdf'));
+    const [a, b] = (String(screen.getByTestId('parental-gate-question').props.children).match(/\d+/g) ?? []).map(Number);
+    fireEvent.changeText(screen.getByTestId('parental-gate-input'), String(a * b));
+    fireEvent.press(screen.getByTestId('parental-gate-submit'));
     await settle();
     await settle();
     expect(openURL).toHaveBeenCalledWith(fresh);
