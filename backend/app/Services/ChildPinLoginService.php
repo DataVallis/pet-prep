@@ -44,9 +44,15 @@ use Illuminate\Support\Facades\RateLimiter;
  *  - single use, 15 minutes, a new PIN for the child revokes its open one;
  *  - wrong, expired and used PINs get the same 422 `invalid_pin` (no
  *    enumeration of children, families or PIN states);
- *  - failed attempts: MAX_IP_FAILURES per IP and MAX_GLOBAL_FAILURES across
- *    all clients per FAILURE_WINDOW_SECONDS → 429 (successes never reset the
- *    counters, so a parent can't launder an attack with their own PINs);
+ *  - failed attempts per FAILURE_WINDOW_SECONDS (successes never reset the
+ *    counters, so a parent can't launder an attack with their own PINs):
+ *      · MAX_IP_FAILURES per IP → 429 for that IP only;
+ *      · from STRICT_GLOBAL_FAILURES across all clients (a distributed guess
+ *        run) the per-IP allowance drops to MAX_IP_FAILURES_STRICT — an IP with
+ *        no wrong code still signs in, so a handful of IPs can no longer lock
+ *        every child out (AUDIT-2026-11-25 §2, was: 100 → everyone paused);
+ *      · MAX_GLOBAL_FAILURES = last-resort pause for everyone (needs thousands
+ *        of IPs at the strict allowance);
  *    plus the route throttle `pin-login` (per IP per minute).
  */
 class ChildPinLoginService
@@ -55,7 +61,13 @@ class ChildPinLoginService
 
     public const MAX_IP_FAILURES = 10;
 
-    public const MAX_GLOBAL_FAILURES = 100;
+    /** From this many failures across all IPs, each IP gets only MAX_IP_FAILURES_STRICT. */
+    public const STRICT_GLOBAL_FAILURES = 100;
+
+    public const MAX_IP_FAILURES_STRICT = 2;
+
+    /** Last-resort pause for everyone — ≥ 2,500 IPs at the strict allowance. */
+    public const MAX_GLOBAL_FAILURES = 5000;
 
     public const FAILURE_WINDOW_SECONDS = 900;
 
@@ -456,7 +468,11 @@ class ChildPinLoginService
 
     private function assertNotLockedOut(string $ipKey): void
     {
-        foreach ([[$ipKey, self::MAX_IP_FAILURES], [self::GLOBAL_KEY, self::MAX_GLOBAL_FAILURES]] as [$key, $max]) {
+        $ipMax = RateLimiter::attempts(self::GLOBAL_KEY) >= self::STRICT_GLOBAL_FAILURES
+            ? self::MAX_IP_FAILURES_STRICT
+            : self::MAX_IP_FAILURES;
+
+        foreach ([[$ipKey, $ipMax], [self::GLOBAL_KEY, self::MAX_GLOBAL_FAILURES]] as [$key, $max]) {
             if (RateLimiter::tooManyAttempts($key, $max)) {
                 throw new ChildLoginException(
                     'too_many_attempts',
@@ -473,6 +489,12 @@ class ChildPinLoginService
         RateLimiter::hit($ipKey, self::FAILURE_WINDOW_SECONDS);
         $global = RateLimiter::hit(self::GLOBAL_KEY, self::FAILURE_WINDOW_SECONDS);
 
+        if ($global === self::STRICT_GLOBAL_FAILURES) {
+            Log::warning('Child PIN login: many failed attempts across IPs, strict per-IP limit on', [
+                'window_seconds' => self::FAILURE_WINDOW_SECONDS,
+                'last_ip' => $ip,
+            ]);
+        }
         if ($global === self::MAX_GLOBAL_FAILURES) {
             Log::warning('Child PIN login: global failed-attempt limit reached, PIN login paused', [
                 'window_seconds' => self::FAILURE_WINDOW_SECONDS,
