@@ -194,6 +194,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 - YouTube reels: ključi vpisani (OAuth v obstoječem Cloud projektu »petprep«; kanal = petprepsi@gmail.com, Drive = dtacer@gmail.com). Zasebni in unlisted test uspešna; YouTube je potrdil, da revizija za javne objave ni potrebna — unlisted test je ostal unlisted. Politika zasebnosti ima razdelek 14 »YouTube API Services« (website #787, živo). `test` zagon zdaj sprejme `privacy` in po obdelavi znova prebere vidnost (#1758). Docs: YOUTUBE_REELS §3 popravljen. Naslednje: David nastavi `YT_PRIVACY=public`, `YT_ENABLED=true`.
 
 ### 2026-12-05 (thread session, opus, docs only, `claude/project-thread-vo07xp`)
+- (dopolnitev) Preglednica dobila zavihek »Kako brati« in razlage / komentarje v slovenščini (David: »ga slabo razumem«); številke nespremenjene.
 - **5-letna simulacija prihodkov** `docs/business/REVENUE_SIMULATION_5Y.md` + preglednica (zavihek Predpostavke, 3 scenariji, primer družine, 30 naključnih družin) in graf v `docs/business/simulation/`. Osnovno: 3,4 mio € neto v 5 letih (previdno 0,69, optimistično 12,95) — vse predpostavke. Ni verificirano z nobenim merjenjem. Naslednji korak: test pridobivanja (CAC), nato popraviti predpostavke.
 
 ### 2026-12-05 (thread session, opus, docs, `claude/chapters-spec-1796478204`)

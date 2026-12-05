@@ -292,5 +292,6 @@ Z.append(["", "POVPREČJE na družino", round(tot_g/30, 2), round(tot_n/30, 2)])
 for col in "CD": Z[f"{col}{Z.max_row}"].number_format = '#,##0.00 "€"'; Z[f"{col}{Z.max_row}"].font = H
 Z.column_dimensions["B"].width = 95; Z.column_dimensions["C"].width = 14; Z.column_dimensions["D"].width = 18
 
+import explain; explain.apply(wb, R)
 wb.save("/home/user/sim/PetPrep_simulacija_prihodkov_5_let.xlsx")
 print("saved", R['p_ch1'])
