@@ -1,6 +1,6 @@
 # Poglavja — poglavje 2 »Najstnik« in poglavje 3 »Starost« (osnutek specifikacije)
 
-> **Status:** *načrt*. Smer potrdil David 5. 12. 2026 (»to mi je pa zelo všeč, poglavja … odlična ideja«; »razdelaj zdaj poglavja 2 in 3«). To je **osnutek za gradnjo**: pravila v §2–§4 so Claudov predlog na podlagi obstoječih pravil igre; vse, kar mora odločiti David, je v §8 z **priporočenim odgovorom**. Nič od tega še ni zgrajeno. Poslovni okvir: [`BUSINESS_MODEL.md`](../business/BUSINESS_MODEL.md) §3a (odgovor na B8). Faza 2 (»Moj pravi pes«): [`PHASE2_SPEC.md`](PHASE2_SPEC.md).
+> **Status:** *načrt*. Smer potrdil David 5. 12. 2026 (»to mi je pa zelo všeč, poglavja … odlična ideja«; »razdelaj zdaj poglavja 2 in 3«). To je **osnutek za gradnjo**: pravila v §2–§4 so Claudov predlog na podlagi obstoječih pravil igre; vse, kar mora odločiti David, je v §8 z **priporočenim odgovorom**. Nič od tega še ni zgrajeno. Poslovni okvir: [`BUSINESS_MODEL.md`](../business/BUSINESS_MODEL.md) §3a (odgovor na B8). Faza 2 (»Moj pravi ljubljenček«): [`PHASE2_SPEC.md`](PHASE2_SPEC.md).
 
 ## 1. Zamisel
 
@@ -108,7 +108,11 @@ Starš pred nakupom (in kadarkoli do 5. tedna) izbere konec v Nadzoru, s predogl
 
 ## 7. Varnost otroka in pregled vsebine (obvezno pred gradnjo)
 
-- Strokovni pregled besedil in posnetkov poglavja 3 (otroški psiholog + veterinar) in teme kastracije v poglavju 2 (veterinar). Pregled zapisan v DECISIONS.
+- **Strokovni pregled** besedil in posnetkov poglavja 3 in teme kastracije v poglavju 2, zapisan v DECISIONS:
+  - **otroški psiholog** z izkušnjami z žalovanjem otrok (npr. izgube hišnega ljubljenčka) — ali so bolezen, napoved slovesa in spominska stran primerni za starost 8+, kako naj jih povedo starši;
+  - **veterinar** (idealno z izkušnjami v paliativni oskrbi starejših živali) — strokovna pravilnost bolezni starosti, zdravljenja, slovesa in kastracije;
+  - po želji **razvojni / šolski pedagog** — besedila za otroke in vodič za starše.
+- **Javni opis** (spletna stran, trgovine, gradiva) **do pregleda ne omenja bolezni ne slovesa** (David 5. 12. 2026); poglavje 3 se opisuje kot skrb za ljubljenčka v starosti.
 - Vsa besedila v vseh jezikih aplikacije, naravni prevodi; občutljiva besedila pregleda človek za vsak jezik pred objavo.
 - Za starše: kratek vodič »Kako se z otrokom pogovoriti o starosti in slovesu« (na petprep.si, vseh 15 jezikov).
 - Starostna priporočila: poglavje 3 s koncem B priporočeno za otroke od 8 let (predlog), starš vidi opozorilo.

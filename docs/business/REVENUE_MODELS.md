@@ -18,7 +18,7 @@ Simulator kupijo samo družine, ki razmišljajo o živali, in to enkrat. Za veli
 | R3 | **Partnerski prihodek od zavarovalnic** | Da — PetPrep police ne more skleniti, pripelje samo stik; zato **plačilo za posredovan stik ali fiksno sponzorstvo**, ne provizija od sklenjene police |
 | R4 | **Zaslužek prek spletne strani**, ne samo aplikacije | Da — začeti prodajati čim prej (§5) |
 | R5 | Družinski paketi (več ljubljenčkov za en znesek) | Ne zdaj |
-| R6 | **Poglavja** istega simuliranega ljubljenčka (2 »Najstnik«, 3 »Starost«) kot enkratni nakupi + **partnerski priročnik ob certifikatu** (David 5. 12. 2026) | Da — smer; ni naročnina (R2 ostane »ne«). [`BUSINESS_MODEL.md`](BUSINESS_MODEL.md) §3a, [`CHAPTERS_SPEC.md`](../product/CHAPTERS_SPEC.md). R1 (»Moj pravi pes«) se kupi tudi samostojno, brez izziva. |
+| R6 | **Poglavja** istega simuliranega ljubljenčka (2 »Najstnik«, 3 »Starost«) kot enkratni nakupi + **partnerski priročnik ob certifikatu** (David 5. 12. 2026) | Da — smer; ni naročnina (R2 ostane »ne«). [`BUSINESS_MODEL.md`](BUSINESS_MODEL.md) §3a, [`CHAPTERS_SPEC.md`](../product/CHAPTERS_SPEC.md). R1 (»Moj pravi ljubljenček«) se kupi tudi samostojno, brez izziva. |
 
 ## 3. R1 — PetPrep za pravega ljubljenčka
 
