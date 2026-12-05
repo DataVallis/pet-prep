@@ -189,7 +189,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
-### 2026-12-05 (thread session, opus, `fix/security-admin-secrets`)
+### 2026-12-05 (thread session, opus, `claude/project-thread-4c0l0u`)
 - Varnostni popravki §1.1–1.2 revizije: `cheatsheet.md` izbrisan, `SuperadminSeeder` brez gesla (`config('app.superadmin.*')`, v produkciji nič brez obeh env), menjava gesla v adminu (profil + »New password«), IP HTTP samo `/up` (D8 zaprt), `SESSION_SECURE_COOKIE=true`. Testi `SuperadminSeederTest`, `FilamentUserResourceTest` lokalno zeleni; Caddyfile ni lokalno validiran (CI `caddy validate`). CI ne teče (Actions billing) — PR ne spojen. Naslednje: PIN meja + enolična transakcija (ločen PR), mobilni certifikat + ATS, 2FA (M0-16).
 
 ### 2026-12-05 (thread session, opus, docs, odgovori O1–O7)
