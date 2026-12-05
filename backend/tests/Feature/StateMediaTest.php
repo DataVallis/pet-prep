@@ -801,7 +801,7 @@ describe('M5-T08b admin panel', function () {
 
         Livewire::test(MediaRelationManager::class, ['ownerRecord' => $pet, 'pageClass' => EditPet::class])
             ->mountTableAction('upgradeStateMedia')
-            ->assertSee('$5.23')
+            ->assertSee('$6.35')
             ->callMountedTableAction();
         expect($pet->fresh()->state_media_version)->toBe(MediaEntitlementService::CURRENT_MEDIA_VERSION);
         Queue::assertPushed(GeneratePetKeyframe::class);

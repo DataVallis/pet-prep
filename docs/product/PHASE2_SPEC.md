@@ -4,6 +4,7 @@
 > **Poslovni cilj:** LTV uporabnika iz začetnih 3 mesecev (izziv) na 10–15 let (življenjska doba psa).
 
 ## 1. Tranzicija: iz igre v resnično življenje
+> **Posodobljena smer (David 5. 12. 2026, *načrt*):** Faza 2 ne zamenja igre, ampak je **ločen del aplikacije »Moj pravi pes«** ob »Virtualnem ljubljenčku« (poglavja). Ob certifikatu »Dobili smo pravega psa« odpre Fazo 2, virtualni ljubljenček ostane kot spomin (ali igra naprej za mlajšega otroka — dva zavihka); »Še ne« ponudi poglavje 2. **Fazo 2 se da kupiti tudi samostojno, kadarkoli, brez izziva** (družine, ki psa že imajo). Podrobno: [`BUSINESS_MODEL.md`](../business/BUSINESS_MODEL.md) §3a. Spodnji opis preklopa UI velja samo za pravi pes, ne izbriše virtualnega.
 - Starš na nadzorni plošči klikne **"Kupili smo pravo žival"** → UI se spremeni: izginejo virtualni "health bari" in časovni pospešek, aplikacija preide v realni čas.
 - **Prenos zgodovine:** asistent pozna družinske navade iz izziva (ritem šole/službe, običajni koraki). Primer pozdrava: *"Čestitke za prihod pravega Maxa! Glede na vaše treninge vem, da ste zjutraj zelo aktivni. Naj vam pomagam pri vzgoji pravega psa."*
 

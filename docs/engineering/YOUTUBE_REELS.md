@@ -31,16 +31,15 @@ Actions → **YouTube reels** → *Run workflow*:
 - `dry_run` (privzeto vklopljeno): prebere Drive in kanal, pokaže, kaj bi naložil, ne naloži ničesar.
 - `privacy`: za ta zagon namesto `YT_PRIVACY`.
 - `only`: točno ime mp4 (prezre `YT_SINCE`, nikoli ne naloži že objavljenega sluga).
-- `test` (z `only`): zasebna objava z naslovom »[TEST] …«, ki se **ne zapiše** — pravi reel gre pozneje normalno. Testni video po pregledu izbriši v YouTube Studiu.
+- `test` (z `only`): objava z naslovom »[TEST] …« (zasebna, razen če je izbran `privacy`), ki se **ne zapiše** — pravi reel gre pozneje normalno; po obdelavi skripta znova prebere vidnost in opozori, če je YouTube video zaklenil. Testni video po pregledu izbriši v YouTube Studiu (žeton nima pravice za brisanje).
 
 Izklop: Actions → YouTube reels → *Disable workflow* ali spremenljivka `YT_ENABLED` ≠ `true`.
 
-## 3. Revizija YouTube API (pomembno)
+## 3. Revizija YouTube API — ni potrebna (preverjeno 5. 12. 2026)
 
-YouTube vsak video, naložen prek API-ja iz **nerevidiranega** Google Cloud projekta (ustvarjenega po 28. 7. 2020), zaklene kot **zasebnega** — za vedno, tudi po poznejši odobritvi. Zato:
-- do odobritve revizije je `YT_ENABLED` izklopljen, naložen je samo en testni video (`test`),
-- revizijo odda David (§4 korak 8); ko je odobrena: `YT_PRIVACY = public`, `YT_ENABLED = true`.
-- Kvota: nalaganje je svoje vedro (privzeto 100 nalaganj na dan na projekt) — en reel na dan je daleč pod mejo.
+Starejša pravila YouTuba so videe iz nerevidiranih Google Cloud projektov zaklenila kot zasebne. David je 5. 12. oddal obrazec za revizijo; YouTube API Services je odgovoril, da za javne objave revizija ni več potrebna in da je nalaganje v ločenem vedru (1 enota na nalaganje, 100 na dan). Preverjeno: testni »[TEST]« video, naložen kot **unlisted**, je po obdelavi ostal unlisted (zagon 47526867812). Zahtevo za revizijo David umakne z odgovorom »Withdraw«.
+- Vklop: `YT_PRIVACY = public`, `YT_ENABLED = true`.
+- Če bi YouTube kdaj vrnil drugo vidnost, kot je zahtevana, povzetek zagona to označi z ⚠️ — takrat preveri YouTube Studio (»Locked as private« = omejitev kanala, pritožba v Studiu) in obrazec https://support.google.com/youtube/contact/yt_api_form.
 
 ## 4. Enkratna nastavitev (David)
 
@@ -56,7 +55,7 @@ YouTube vsak video, naložen prek API-ja iz **nerevidiranega** Google Cloud proj
    - Zavihek **Secrets** → *New repository secret* (4×): `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` (iz koraka 5), `YT_DRIVE_REFRESH_TOKEN` (iz koraka 6).
    - Zavihek **Variables** → *New repository variable*: `YT_PRIVACY` = `private`. (`YT_ENABLED` še ne nastavi.)
    - Sporoči Claudu → zažene *dry run* in en `test` (zaseben »[TEST]« video) ter preveri, da je vse prav.
-8. **Revizija:** odpri [YouTube API Services – Audit and Quota Extension Form](https://support.google.com/youtube/contact/yt_api_form) → vrsta zahteve *audit* (revizija za odklep javnih objav). Izpolni: podjetje PetPrep d.o.o., Google Cloud *Project number* (Cloud Console → domača stran projekta), opis uporabe: *»Internal tool, single user: a GitHub Actions script uploads our own finished short videos to our own channel @petprep-si once a day (videos.insert, youtube.readonly to avoid duplicates). No other users, no user data stored, no public UI.«* Priloži posnetek zaslona povzetka zagona, če ga zahtevajo. Odgovor pride po e-pošti (lahko nekaj tednov) — vprašanja preusmeri Claudu.
-9. **Po odobritvi:** *Variables* → `YT_PRIVACY` = `public` in nova spremenljivka `YT_ENABLED` = `true`. Od naslednjega dne ob 17:00 gre gor en reel na dan. Testni »[TEST]« video izbriši v YouTube Studiu.
+8. **Revizija:** ni potrebna (§3).
+9. **Vklop:** *Variables* → `YT_PRIVACY` = `public` in nova spremenljivka `YT_ENABLED` = `true`. Od naslednjega zagona ob 17:00 gre gor en reel na dan. Testne »[TEST]« videe izbriši v YouTube Studiu.
 
 Žeton za kanal preklican / geslo spremenjeno → zagon pade z `invalid_grant`: ponovi korak 5 (ali 6) in zamenjaj secret.

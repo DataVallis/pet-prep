@@ -13,7 +13,7 @@
  * already uploaded is never uploaded again (a new version = a new slug).
  *
  *   node scripts/youtube-reels.mjs [--dry-run] [--only <file.mp4>] [--privacy private|unlisted|public] [--scheduled]
- *   (--test with --only: private upload titled »[TEST] …«, not recorded — verifies the setup;
+ *   (--test with --only: upload titled »[TEST] …« (private unless --privacy), not recorded, status re-read after processing — verifies the setup;
  *   --scheduled: the daily cron — only from 17:00 Europe/Ljubljana and only if no reel went up that day)
  *
  * Env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (channel; scopes youtube.upload +
@@ -216,6 +216,18 @@ async function channelTitles(token) {
   return { channel: ch.items[0].snippet.title, titles };
 }
 
+/** Status of an uploaded video once YouTube has processed it (polls up to ~3 min). */
+async function videoStatus(token, id) {
+  let st = {};
+  for (let i = 0; i < 18; i++) {
+    const j = await (await api(`https://www.googleapis.com/youtube/v3/videos?part=status&id=${id}`, { headers: { Authorization: `Bearer ${token}` } }, 'YouTube video status')).json();
+    st = j.items?.[0]?.status ?? {};
+    if (st.uploadStatus && st.uploadStatus !== 'uploaded') break;
+    await new Promise((r) => setTimeout(r, 10000));
+  }
+  return st;
+}
+
 /** A test upload (--test): private, »[TEST]« title so it never matches the real reel's title. */
 export function testMeta(meta) {
   return { ...meta, title: [...`[TEST] ${meta.title}`].slice(0, 100).join('') };
@@ -268,7 +280,7 @@ async function main() {
   const a = args(process.argv.slice(2));
   const env = process.env;
   if (a.test && !a.only) throw new Error('--test needs --only <file.mp4>');
-  const privacy = a.test ? 'private' : a.privacy || env.YT_PRIVACY || 'private';
+  const privacy = a.test ? a.privacy || 'private' : a.privacy || env.YT_PRIVACY || 'private';
   if (!PRIVACY.includes(privacy)) throw new Error(`privacy must be one of ${PRIVACY.join(', ')}`);
   const since = env.YT_SINCE || DEFAULT_SINCE;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(since)) throw new Error('YT_SINCE must be YYYY-MM-DD');
@@ -324,6 +336,8 @@ async function main() {
     const got = v.status?.privacyStatus ?? privacy;
     if (a.test) {
       summary(`- 🧪 test upload \`${item.video.name}\` → https://youtube.com/shorts/${v.id} (${got}) »${meta.title}« — not recorded; delete it in YouTube Studio when checked`);
+      const st = await videoStatus(ytToken, v.id);
+      summary(`- 🧪 after processing: privacy **${st.privacyStatus}**, upload ${st.uploadStatus}${st.rejectionReason ? `, rejected: ${st.rejectionReason}` : ''}${st.failureReason ? `, failed: ${st.failureReason}` : ''}${st.privacyStatus !== privacy ? ' ⚠️ not what was requested (locked?)' : ''}`);
       return;
     }
     state.uploads = [...(state.uploads ?? []), { slug: item.slug, file: item.video.name, driveFileId: item.video.id, videoId: v.id, privacy: got, title: meta.title, uploadedAt: new Date().toISOString() }];
@@ -331,7 +345,7 @@ async function main() {
     out('recorded', item.slug);
     out('video_id', v.id);
     summary(`- ✅ uploaded \`${item.video.name}\` → https://youtube.com/shorts/${v.id} (${got}) »${meta.title}«`);
-    if (got !== privacy) summary(`- ⚠️ requested ${privacy}, YouTube set ${got} — the API project is probably not audited yet (YOUTUBE_REELS.md §3)`);
+    if (got !== privacy) summary(`- ⚠️ requested ${privacy}, YouTube set ${got} — check YouTube Studio (YOUTUBE_REELS.md §3)`);
     return; // one reel per run
   }
   summary('Nothing to upload.');

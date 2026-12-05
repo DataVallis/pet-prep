@@ -366,7 +366,7 @@ describe('pipeline for a dog with its own media', function () {
         // 1 + 5 key images + 5 poses (0.15 $) · 6 loops + 2 transitions + 4 school performing (0.70 $) · 11 phase clips (0.42 $).
         $expected = round(11 * 0.15 + 12 * 0.70 + 11 * 0.42, 2);
         expect(round((float) AiSpendLedger::query()->counted()->sum('cost_usd'), 2))->toBe($expected)
-            ->and($expected)->toBe(12.07)
+            ->and($expected)->toBe(14.67)
             ->and(phcSlot($pet, 'pose', 'sit')->storage_path)->toBe("{$pet->id}/pose-sit-g1.jpg")
             ->and(phcSlot($pet, 'phase', 'school_sit_success')->storage_path)->toBe("{$pet->id}/school_sit_success-g1.mp4");
 
@@ -507,7 +507,7 @@ describe('shared look of breed + colour', function () {
         $first = round((float) AiSpendLedger::query()->counted()->sum('cost_usd'), 2);
         $calls = phcCalls()->count();
 
-        expect($first)->toBe(12.07)
+        expect($first)->toBe(14.67)
             ->and(PetMedia::whereNotNull('pet_look_id')->where('kind', 'pose')->count())->toBe(5)
             ->and(PetMedia::whereNotNull('pet_look_id')->where('kind', 'phase')->count())->toBe(15);
 

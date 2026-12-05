@@ -8,8 +8,8 @@ name: YouTube reels
 # Runbook + David's one-time Google setup: docs/engineering/YOUTUBE_REELS.md.
 #
 # Off until David turns it on: the cron does nothing while the repository variable
-# YT_ENABLED is not `true`. Privacy of uploads = variable YT_PRIVACY (private until the
-# YouTube API audit is approved — an unaudited project's uploads are locked private).
+# YT_ENABLED is not `true`. Privacy of uploads = variable YT_PRIVACY (no API audit needed —
+# verified 2026-12-05 with an unlisted test upload, YOUTUBE_REELS.md §3).
 # GitHub cron is UTC and best effort (can start late): 15:07 and 16:07 UTC both run; the script
 # lets a run through only from 17:00 Ljubljana and only if no reel went up that day.
 # Turn it off: Actions → YouTube reels → Disable workflow (or YT_ENABLED = false).
@@ -34,7 +34,7 @@ on:
         type: string
         default: ''
       test:
-        description: 'Test upload (needs »only«): private, title »[TEST] …«, not recorded — the reel still goes out normally later'
+        description: 'Test upload (needs »only«): title »[TEST] …«, private unless »privacy« is set, not recorded, status re-read after processing — the reel still goes out normally later'
         type: boolean
         default: false
 

@@ -248,11 +248,11 @@ describe('media:regenerate-frozen', function () {
         $plan = app(FrozenClipRegenerator::class)->plan($pet->id);
         expect($plan['loops'])->toBe(8)->and($plan['phases'])->toBe(9)
             ->and($plan['cost_usd'])->toBe(round(8 * 0.70 + 9 * 0.42, 4))
-            ->and($plan['cost_usd'])->toBe(7.504)
+            ->and($plan['cost_usd'])->toBe(9.38)
             ->and($plan['pets'])->toBe([$pet->id])->and($plan['looks'])->toBe([]);
 
         $this->artisan('media:regenerate-frozen', ['--pet' => $pet->id, '--dry-run' => true])
-            ->expectsOutputToContain('Dry run: 8 loop(s) + 9 phase clip(s), estimated $7.50')
+            ->expectsOutputToContain('Dry run: 8 loop(s) + 9 phase clip(s), estimated $9.38')
             ->assertSuccessful();
 
         expect(Http::recorded()->count())->toBe($before)
@@ -271,7 +271,7 @@ describe('media:regenerate-frozen', function () {
 
         Queue::fake([SubmitPetStateVideo::class]);
         $this->artisan('media:regenerate-frozen', ['--pet' => $pet->id])
-            ->expectsOutputToContain('Queued 17 clip(s) (8 loop(s) + 9 phase clip(s)), estimated $7.50')
+            ->expectsOutputToContain('Queued 17 clip(s) (8 loop(s) + 9 phase clip(s)), estimated $9.38')
             ->assertSuccessful();
 
         Queue::assertPushed(SubmitPetStateVideo::class, 17);
