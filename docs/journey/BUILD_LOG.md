@@ -18,9 +18,9 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ## 2026-12-05 — Reeli gredo na YouTube sami
 
-**Kaj:** David je naročil, da se končni reeli objavljajo na YouTube Shorts (@petprep-si) brez ročnega nalaganja. Agent reel in besedila (naslov, opis, hashtagi) odloži na Google Drive, GitHub Actions pa vsak dan od 17:00 objavi enega — z oznako »AI-generated« in »Not made for kids«. Do odobritve Googlove revizije YouTube API je avtomatika izklopljena (*načrt*: vklop po odobritvi).
+**Kaj:** David je naročil, da se končni reeli objavljajo na YouTube Shorts (@petprep-si) brez ročnega nalaganja. Agent reel in besedila (naslov, opis, hashtagi) odloži na Google Drive, GitHub Actions pa vsak dan od 17:00 objavi enega — z oznako »AI-generated« in »Not made for kids«. Googlova revizija API-ja ni bila potrebna (YouTube je to potrdil, test kot »unlisted« je ostal neomejen); avtomatika se vklopi z dvema nastavitvama v GitHubu.
 **Zakaj je pomembno:** reden ritem objav brez Davidovega časa; isti `.md` z besedili za TikTok, Instagram in YouTube ostane edini vir.
-**Kako povedati:** 📣 »Nov PetPrep reel vsak dan ob 17:00.« · 🛠 »Drive → GitHub Actions → YouTube Data API v Node brez knjižnic; en reel na dan, varovalka proti podvajanju po naslovu, nerevidirani API projekti lahko nalagajo samo zasebno.«
+**Kako povedati:** 📣 »Nov PetPrep reel vsak dan ob 17:00.« · 🛠 »Drive → GitHub Actions → YouTube Data API v Node brez knjižnic; en reel na dan, varovalka proti podvajanju po naslovu, za javne objave revizija API-ja ni več potrebna (preverjeno s testom).«
 
 ---
 
