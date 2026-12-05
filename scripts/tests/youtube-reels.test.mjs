@@ -2,7 +2,7 @@
 // Run: node --test scripts/tests/youtube-reels.test.mjs
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DEFAULT_CATEGORY, hashtagTags, parseReelName, parseYouTubeSection, planUploads, readState, videoResource } from '../youtube-reels.mjs';
+import { brightStart, DEFAULT_CATEGORY, hashtagTags, parseLuma, parseReelName, parseYouTubeSection, pickCover, planUploads, readState, videoResource } from '../youtube-reels.mjs';
 
 // Shape of the real Drive file 2026-12-04_reel-suki-grew-up_v1.md (Drive export escapes # and _).
 const SUKI = `\\# Reel »Suki grew up« — TikTok, Instagram, YouTube Shorts — 4. 12. 2026
@@ -139,4 +139,32 @@ test('test uploads get a [TEST] title that never matches the real one, max 100 c
   const { testMeta } = await import('../youtube-reels.mjs');
   assert.equal(testMeta({ title: 'Hello' }).title, '[TEST] Hello');
   assert.equal([...testMeta({ title: 'é'.repeat(100) }).title].length, 100);
+});
+
+test('cover time from the .md: Sličica / Thumbnail label, decimal comma, invalid ignored', () => {
+  const base = '## YouTube Shorts\n\nNaslov: A\n\nOpis: B\n';
+  assert.equal(parseYouTubeSection(base).cover, null);
+  assert.equal(parseYouTubeSection(base.replace('Opis', 'Sličica: 5,5 s\n\nOpis')).cover, 5.5);
+  assert.equal(parseYouTubeSection(base.replace('Opis', '**Thumbnail:** 3\n\nOpis')).cover, 3);
+  assert.equal(parseYouTubeSection(base.replace('Opis', 'Sličica: soon\n\nOpis')).cover, null);
+});
+
+const frame = (t, y, sat = 0) => `frame:0 pts:0 pts_time:${t}\nlavfi.signalstats.YAVG=${y}\nlavfi.signalstats.SATAVG=${sat}\n`;
+
+test('parseLuma reads time, luma and saturation per frame', () => {
+  assert.deepEqual(parseLuma(frame(0, 2.5, 1) + frame(0.04, 80, 20)), [{ t: 0, y: 2.5, sat: 1 }, { t: 0.04, y: 80, sat: 20 }]);
+});
+
+test('brightStart skips a dark lead-in, keeps a reel that starts bright', () => {
+  const fade = [0, 0.2, 0.4, 0.6, 0.8].map((t, i) => ({ t, y: [3, 10, 30, 90, 100][i], sat: 0 }));
+  assert.equal(brightStart(fade), 0.6);
+  assert.equal(brightStart([{ t: 0, y: 70, sat: 0 }, { t: 0.04, y: 72, sat: 0 }]), 0);
+  assert.equal(brightStart([]), 0);
+});
+
+test('pickCover: middle of the longest bright run, never the first 0.5 s or the endcard', () => {
+  const frames = [];
+  for (let t = 0; t <= 17; t += 0.5) frames.push({ t, y: t >= 4 && t <= 7 ? 120 : t === 9 ? 125 : t >= 15 ? 200 : 40, sat: 10 });
+  assert.equal(pickCover(frames, 17), 5.5);
+  assert.equal(pickCover([], 10), 0.5);
 });
