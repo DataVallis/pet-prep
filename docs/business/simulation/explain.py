@@ -62,41 +62,178 @@ SUMMARY = {
 }
 
 GUIDE = [
- ("Kako brati to preglednico", "h1"),
- ("To je računski model: iz predpostavk (koliko družin pride, koliko jih kupi kaj) izračuna denar po mesecih za 5 let (2027–2031). Nič od tega ni izmerjeno — je »kaj, če«.", ""),
- ("", ""),
- ("1. Zavihki", "h2"),
- ("Predpostavke — vse vhodne številke. Rumene celice lahko spremeniš; vse ostalo se samo preračuna. Ob vsaki vrstici je razlaga »Kaj to pomeni«.", ""),
- ("Povzetek — rezultat po letih za vse tri scenarije + grafa. Tu gledaš, ko kaj spremeniš.", ""),
- ("Primer_družine — ena izmišljena družina (Novakovi), nakup za nakupom. Najlažje za razlago drugim.", ""),
- ("Naključne_družine — 30 naključnih poti družin, da se vidi, kako različne so (nekdo samo izziv, nekdo vse).", ""),
- ("Model_Previdno / Model_Osnovno / Model_Optimisticno — računanje mesec za mesecem (60 vrstic). Tega ni treba brati; komentarji v glavi stolpcev povedo, kaj je kje.", ""),
- ("", ""),
- ("2. Trije scenariji", "h2"),
- ("Previdno — malo družin, nizki deleži nakupov, dragi oglasi. »Kaj, če gre počasi.«", ""),
- ("Osnovno — naša najboljša ocena. S to številko se pogovarjaš.", ""),
- ("Optimistično — hitra rast, veliko organskih kupcev, poceni oglasi. »Kaj, če zelo dobro uspe.«", ""),
- ("Scenariji se razlikujejo SAMO po številkah v stolpcih C, D, E zavihka Predpostavke. Cene so v vseh treh enake.", ""),
- ("", ""),
- ("3. Kako teče denar (ena družina)", "h2"),
- ("Družina kupi izziv (49,99 €) → morda kupi želje → če otrok zdrži 12 tednov, dobi certifikat → ponudba za poglavje 2 / paket 2+3 → nekateri dobijo pravo žival → naročnina Moj pravi ljubljenček 3,99 €/mesec, dokler ne odpovejo.", ""),
- ("Poleg tega pridejo družine, ki žival že imajo, in se naročijo na Moj pravi ljubljenček brez izziva.", ""),
- ("", ""),
- ("4. Bruto, neto, prispevek — razlika", "h2"),
- ("Bruto = kar plača kupec (49,99 €).", ""),
- ("Neto = kar dobimo mi: 49,99 € − DDV (≈ 8,33 €) − 15 % Apple/Google (≈ 6,25 €) ≈ 35,41 €.", ""),
- ("Prispevek = neto − stroški (AI, strežnik, orodja, oglasi). Plače in davki od dobička NISO odšteti.", ""),
- ("", ""),
- ("5. Tri številke, ki najbolj premaknejo rezultat", "h2"),
- ("a) Novi kupci izziva na leto (Predpostavke, »Rast«) — vse ostalo raste iz njih.", ""),
- ("b) CAC — koliko stanejo oglasi za eno družino. Če je CAC višji od ~35 € (neto izziva), izziv sam izgublja denar.", ""),
- ("c) Moj pravi ljubljenček — samostojni naročniki in mesečni odpad. Naročnina se nabira iz meseca v mesec, zato v 5. letu prinese največ.", ""),
- ("", ""),
- ("6. Kako to razložiš v enem stavku", "h2"),
- ("»Če pridobimo 47 tisoč družin v petih letih po 15 € oglasov na družino in jih desetina kasneje dobi pravega psa, pride približno 3,4 mio € neto; od tega je tretjina mesečna naročnina, ki raste tudi po koncu izziva.«", ""),
- ("", ""),
- ("7. Preizkusi sam", "h2"),
- ("V Predpostavke zamenjaj CAC v Osnovno (stolpec D) s 15 na 30 € in poglej, kako pade vrstica PRISPEVEK v Povzetku. Potem vrni nazaj.", ""),
+[
+"KAKO BRATI TO SIMULACIJO — preprosto razloženo",
+""
+],
+[
+"Najprej to",
+"Vse številke so PREDPOSTAVKE, nič ni izmerjeno (aplikacija še nima pravih plačil). Simulacija ne napoveduje prihodnosti — odgovori na vprašanje »če se zgodi TO, koliko ostane nam?«. Ko imamo prve prave številke, jih vpišemo in vse se preračuna."
+],
+[
+"",
+""
+],
+[
+"1. ZGODBA V TREH STAVKIH",
+"(to lahko poveš na glas investitorju)"
+],
+[
+"Prvi nakup",
+"Družina kupi 12-tedenski izziv (49,99 €). Del družin, ki pride do certifikata, kupi nadaljevanje istega ljubljenčka (poglavji 2 »Najstnik« in 3 »Starost«) in nekaj želj v aplikaciji (priboljški, postelja …)."
+],
+[
+"Ponavljajoči prihodek",
+"Ko družina dobi pravega psa ali mačko, naroči »Moj pravi ljubljenček« (3,99 €/mesec). Naročijo ga lahko tudi družine, ki žival že imajo, brez izziva — to je največji vir rasti."
+],
+[
+"Rezultat",
+"Osnovni scenarij: 3,4 mio € neto prihodka v 5 letih (previdno 0,69, optimistično 12,95). Največji strošek so oglasi; AI slike in videi so skupni za vse in po ~300 videzih skoraj ne stanejo več."
+],
+[
+"",
+""
+],
+[
+"2. KAKO JE ZGRAJENA",
+"Štiri plasti, od zgoraj navzdol:"
+],
+[
+"Predpostavke",
+"Edini zavihek, kjer kaj spreminjaš (rumene celice). Stolpec C = previdno, D = osnovno, E = optimistično. Stolpec G »Kaj to pomeni« razloži vsako vrstico. Vse ostalo so formule."
+],
+[
+"Model_Previdno / Osnovno / Optimisticno",
+"Ista tabela trikrat: ena vrstica = en mesec (jan 2027 do dec 2031, 60 vrstic). Levo kupci, na sredini prihodek, desno stroški. Komentar na naslovih stolpcev pove, kaj pomenijo (miška čez naslov)."
+],
+[
+"Povzetek",
+"Seštevek modelov po letih in za 5 let. To so številke za deck. Komentar na vsaki vrstici razloži, kako nastane."
+],
+[
+"Primer_družine, Naključne_družine",
+"Ilustracija na eni izmišljeni družini (Novakovi) in na 30 naključnih družinah — da vidiš, kaj se skriva za povprečji."
+],
+[
+"",
+""
+],
+[
+"3. KAJ SE ZGODI V ENEM MESECU",
+"(ena vrstica zavihka Model_Osnovno)"
+],
+[
+"a) Novi kupci",
+"Letni cilj (npr. 3.000 v 2028) ÷ 12 × sezonski faktor. December ×1,6 (darila), poletje ×0,8."
+],
+[
+"b) Certifikat",
+"Tri mesece po nakupu (12 tednov) jih 65 % pride do certifikata."
+],
+[
+"c) Po certifikatu",
+"25 % kupi poglavje 2 (od teh 35 % kar paket 2+3). Od tistih, ki kupijo samo poglavje 2, jih 40 % čez dva meseca kupi še poglavje 3. 10 % gre prek priročnika k partnerju (zavetišče, šola) — partner nam plača 20 €."
+],
+[
+"d) Še en otrok",
+"12 % družin po 4 mesecih kupi še en izziv (mlajši otrok)."
+],
+[
+"e) Moj pravi ljubljenček",
+"10 % družin izziva po 4 mesecih dobi pravo žival in se naroči. Zraven pridejo samostojni naročniki (brez izziva). Vsak mesec 6 % naročnikov odneha."
+],
+[
+"f) Iz bruto v neto",
+"Cena z DDV ÷ 1,20 (DDV) × 0,85 (15 % Apple/Google). Od 49,99 € nam ostane ≈ 35,41 €."
+],
+[
+"g) Stroški",
+"AI mediji (samo ko prvič kdo izbere nov videz), sprotni AI, strežnik + orodja, oglasi (15 € za vsakega novega kupca izziva)."
+],
+[
+"h) Prispevek",
+"Neto prihodek − ti stroški. »Kumulativno« = seštevek od začetka."
+],
+[
+"",
+""
+],
+[
+"4. BESEDNJAK",
+""
+],
+[
+"Bruto",
+"Kar plača družina, z DDV."
+],
+[
+"Neto",
+"Kar dejansko pride na naš račun: brez DDV in brez provizije trgovine."
+],
+[
+"Prispevek",
+"Neto minus neposredni stroški. NI dobiček — plače, davek od dobička, računovodstvo in pravni stroški niso odšteti."
+],
+[
+"CAC",
+"Customer Acquisition Cost — koliko nas stanejo oglasi za enega novega kupca. Tu 15 €; najmanj preverjena številka, izmeri jo test pridobivanja (H7)."
+],
+[
+"Odpad (churn)",
+"Delež naročnikov, ki vsak mesec odneha. 6 % na mesec ≈ povprečni naročnik ostane ~16 mesecev."
+],
+[
+"Videz",
+"Pasma + barva (npr. črno-beli border collie). Slike in videe za videz naredimo enkrat in jih uporabijo vsi kupci tega videza."
+],
+[
+"Scenarij",
+"Isti model z drugimi predpostavkami. Previdno = počasna rast in slabše navade, optimistično = hitra rast."
+],
+[
+"",
+""
+],
+[
+"5. KAJ NI V SIMULACIJI",
+"Plače, davek od dobička, pravni in računovodski stroški, investicija; spletna prodaja (Stripe) je računana kot da gre prek trgovine (malo bolj previdno); poglavji 2–3 in Moj pravi ljubljenček še nista zgrajena."
+],
+[
+"",
+""
+],
+[
+"6. KAJ INVESTITOR NAJVERJETNEJE VPRAŠA",
+""
+],
+[
+"»Od kod 800 kupcev v prvem letu?«",
+"Predpostavka: ~67 na mesec v 15 jezikih, oglasi + organsko. Prvi test pridobivanja (H7) to preveri; cilj iz VALIDATION_PLAN je 100 plačljivih družin v 8 tednih."
+],
+[
+"»Kaj, če je CAC dvakrat višji?«",
+"Vpiši 30 € v Predpostavke!D (cac1) — vidiš, koliko pade prispevek. Pri 15 € in ~35 € neto za izziv se prvi nakup povrne takoj; vse naprej je dodatni zaslužek."
+],
+[
+"»Zakaj naročnina?«",
+"Izziv je enkraten nakup. Moj pravi ljubljenček prinese ponavljajoč prihodek in raste tudi brez izziva — leta 2031 je že ~35 % letnega neto prihodka."
+],
+[
+"»Koliko stane AI?«",
+"AI mediji ≈ 21 k € v 5 letih skupaj (enkrat na videz), sprotni AI ~0,50 € na družino. AI ni glavni strošek, oglasi so."
+],
+[
+"»Kaj najprej izmerite?«",
+"CAC in konverzijo, delež certifikatov, koliko jih kupi poglavje 2, povpraševanje po Mojem pravem ljubljenčku (vprašanje v aplikaciji že meri 2,99 / 5,99 €)."
+],
+[
+"",
+""
+],
+[
+"7. KAKO SE IGRAŠ",
+"V zavihku Predpostavke spremeni rumeno celico (npr. ceno ali delež) → Povzetek in graf se preračunata sama. Če kaj pokvariš: Datoteka → Zgodovina različic."
+]
 ]
 
 def apply(wb, R):
@@ -137,9 +274,11 @@ def apply(wb, R):
             for c in ws[1]:
                 if c.value in COLX: c.comment = Comment(COLX[c.value], "PetPrep", width=280, height=90)
     G = wb.create_sheet("Kako brati", 0)
-    G.column_dimensions["A"].width = 130
-    for i, (t, kind) in enumerate(GUIDE, 1):
-        c = G.cell(i, 1, t); c.alignment = Alignment(wrap_text=True, vertical="top")
-        if kind == "h1": c.font = Font(bold=True, size=15)
-        elif kind == "h2": c.font = Font(bold=True, size=12, color="1B64BE")
+    G.column_dimensions["A"].width = 38; G.column_dimensions["B"].width = 110
+    for i, (a, b) in enumerate(GUIDE, 1):
+        ca = G.cell(i, 1, a); cb = G.cell(i, 2, b)
+        for c in (ca, cb): c.alignment = Alignment(wrap_text=True, vertical="top")
+        if i == 1: ca.font = Font(bold=True, size=15)
+        elif a[:2] in ("1.","2.","3.","4.","5.","6.","7."): ca.font = Font(bold=True, size=12, color="1B64BE")
+        else: ca.font = Font(bold=True)
     wb.active = 0
