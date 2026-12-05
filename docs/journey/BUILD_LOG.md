@@ -8,6 +8,14 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-05 — Reeli gredo na YouTube sami
+
+**Kaj:** David je naročil, da se končni reeli objavljajo na YouTube Shorts (@petprep-si) brez ročnega nalaganja. Agent reel in besedila (naslov, opis, hashtagi) odloži na Google Drive, GitHub Actions pa vsak dan od 17:00 objavi enega — z oznako »AI-generated« in »Not made for kids«. Do odobritve Googlove revizije YouTube API je avtomatika izklopljena (*načrt*: vklop po odobritvi).
+**Zakaj je pomembno:** reden ritem objav brez Davidovega časa; isti `.md` z besedili za TikTok, Instagram in YouTube ostane edini vir.
+**Kako povedati:** 📣 »Nov PetPrep reel vsak dan ob 17:00.« · 🛠 »Drive → GitHub Actions → YouTube Data API v Node brez knjižnic; en reel na dan, varovalka proti podvajanju po naslovu, nerevidirani API projekti lahko nalagajo samo zasebno.«
+
+---
+
 ## 2026-12-03 — Ko AI model za preverjanje izgine čez noč
 
 **Kaj:** od ~2. 12. 2026 noben AI pregled kakovosti slik in posnetkov ni uspel: ponudnik (OpenRouter prek fal) je umaknil model Gemini 2.5 Flash in vsak klic je vrnil napako. Sistem je bil narejen tako, da se v tem primeru »odpre« — vsebina se je pokazala z oznako »ni AI-preverjeno«, otroci niso ostali brez ljubljenčka. David je 3. 12. odobril Gemini 3.8 Flash. Pravi klici fal so pokazali: slika ≈ 0,0015 $, posnetek ≈ 0,0048 $ — a prvi preizkus posnetka je bil odrezan sredi odgovora, ker novi model »razmišlja« znotraj omejitve dolžine odgovora. Meja je zdaj 2000 žetonov, rezervacija proračuna 0,011 $ na klic; odrezan odgovor se ne ponavlja (isti odgovor bi stal enako), branje odgovora pa vzame zadnji JSON blok namesto vsega med prvim in zadnjim oklepajem. *Načrt:* ponovno preverjanje vsebin, ki so nastale med izpadom (ROADMAP M5-T18b), po Davidovem OK.

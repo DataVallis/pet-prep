@@ -481,6 +481,10 @@ jobs:
       - name: Breed facts generator (node --test)
         run: node --test scripts/tests/generate-breed-facts.test.mjs
 
+      # Reels Drive → YouTube Shorts (David 2026-12-05): .md parsing, plan, one per day.
+      - name: YouTube reels uploader (node --test)
+        run: node --test scripts/tests/youtube-reels.test.mjs
+
       - name: Record green tree
         id: green
         run: |
