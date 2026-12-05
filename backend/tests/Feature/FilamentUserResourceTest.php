@@ -3,6 +3,7 @@
 use App\Filament\Resources\UserResource\Pages\EditUser;
 use App\Models\User;
 use App\Models\UserSocialAccount;
+use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
 
 use function Pest\Laravel\actingAs;
@@ -80,4 +81,34 @@ it('M5-R14 – R20 follow-up: shows the app features of the latest request read-
         ->assertHasNoFormErrors();
 
     expect($parent->fresh()->client_features)->toBe(['training', 'care_tasks']);
+});
+
+it('security fix 2026-12-05: sets a new password for an adult account, empty keeps the old one', function () {
+    $parent = User::factory()->create(['role' => 'parent', 'email' => 'pw@example.com', 'password' => 'old-password-123']);
+
+    Livewire::test(EditUser::class, ['record' => $parent->getRouteKey()])
+        ->fillForm(['password' => 'short', 'password_confirmation' => 'short'])
+        ->call('save')
+        ->assertHasFormErrors(['password']);
+
+    Livewire::test(EditUser::class, ['record' => $parent->getRouteKey()])
+        ->fillForm(['password' => 'a-new-long-password', 'password_confirmation' => 'something-else-x'])
+        ->call('save')
+        ->assertHasFormErrors(['password']);
+
+    Livewire::test(EditUser::class, ['record' => $parent->getRouteKey()])
+        ->fillForm(['password' => 'a-new-long-password', 'password_confirmation' => 'a-new-long-password'])
+        ->call('save')
+        ->assertHasNoFormErrors();
+    expect(Hash::check('a-new-long-password', $parent->fresh()->password))->toBeTrue();
+
+    Livewire::test(EditUser::class, ['record' => $parent->getRouteKey()])
+        ->fillForm(['name' => 'Renamed'])
+        ->call('save')
+        ->assertHasNoFormErrors();
+    expect(Hash::check('a-new-long-password', $parent->fresh()->password))->toBeTrue();
+});
+
+it('security fix 2026-12-05: the admin panel has a profile page to change the own password', function () {
+    $this->get('/admin/profile')->assertOk();
 });

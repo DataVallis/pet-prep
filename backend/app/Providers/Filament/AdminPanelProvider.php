@@ -30,6 +30,9 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            // Security fix 2026-12-05: own profile page (name, e-mail, new password) in the user
+            // menu — a superadmin can rotate their own password without the repo / seeder.
+            ->profile(isSimple: false)
             ->brandName('PetPrep Admin')
             ->colors([
                 'primary' => Color::Amber,

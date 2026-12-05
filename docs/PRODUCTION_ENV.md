@@ -50,6 +50,8 @@ This document describes all environment variables used by the PetPrep production
 | `SYSTEM_HEALTH_DISK_ALERT_PERCENT` | Optional (D31) | No | Root disk usage (%) from which `system-health:disk-check` posts one Discord `disk_space` alert per day and the System health disk tile turns yellow | `80` |
 | `SYSTEM_HEALTH_DISK_PATH` | Optional (D31) | No | Path whose file system is measured (must be on the server's root disk) | `storage_path()` (the `app_storage` volume) |
 | `SESSION_DRIVER` | Required | No | Session storage driver | `database` or `redis` |
+| `SESSION_SECURE_COOKIE` | Set by compose | No | Session cookie only over HTTPS (security fix 2026-12-05, AUDIT-2026-11-25 §1.2). `compose.production.yaml` sets `true` for every PHP container; override only for a test server without TLS | `true` |
+| `SUPERADMIN_EMAIL` / `SUPERADMIN_PASSWORD` | Optional | **Yes** (password) | Only for a first `db:seed` on an empty database: `SuperadminSeeder` creates this superadmin if it does not exist. Without both, nothing is created in production; an existing account is never changed. Remove the password from `.env` after the first seed | — |
 
 ---
 
