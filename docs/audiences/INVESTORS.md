@@ -70,4 +70,4 @@ Goal: extend LTV from the 3-month challenge to the dog's 10–15-year life. One 
 | Simulation ≠ reality | Conditional guarantee; certificate tied to 12 weeks of objective data. |
 
 ## Team
-David Tacer — founder (Data Vallis), full-stack developer & entrepreneur, Maribor, Slovenia.
+David Tacer — founder of PetPrep d.o.o., full-stack developer & entrepreneur, Maribor, Slovenia.

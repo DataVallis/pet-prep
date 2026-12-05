@@ -26,4 +26,4 @@ Otrok 12 tednov skrbi za AI psa (hrana, voda, čiščenje, pravi sprehodi). Star
 - Transparenten razvoj: vsak korak dokumentiran (dnevnik razvoja).
 
 ## Pogoji sodelovanja *(v pripravi)*
-Kontakt: David Tacer, Data Vallis.
+Kontakt: David Tacer, PetPrep d.o.o.

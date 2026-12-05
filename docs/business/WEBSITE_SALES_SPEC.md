@@ -17,7 +17,7 @@ Jeziki: **vseh 15 jezikov spletne strani** (pravilo 16. 11. 2026). Cene z DDV **
 
 ## 2. Skupna pravila
 
-- **Plačila: Stripe Managed Payments** **(David 17. 11. 2026)** — račun »David Tacer s.p.«. Prodajalec (merchant of record) je Stripe prek Link: DDV v 80+ državah, račun in potrdilo kupcu, spori, podpora za plačila. Kupec na izpisku vidi `LINK.COM* <opis>`.
+- **Plačila: Stripe Managed Payments** **(David 17. 11. 2026)** — račun »David Tacer s.p.« (ostane na s.p., dokler PetPrep d.o.o. ni zavezanec za DDV in nima svojega Stripe računa; nato nov račun na d.o.o. — DECISIONS 5. 12. 2026). Prodajalec (merchant of record) je Stripe prek Link: DDV v 80+ državah, račun in potrdilo kupcu, spori, podpora za plačila. Kupec na izpisku vidi `LINK.COM* <opis>`.
   - Samo digitalni izdelki. Fizično blago (Curio plišek, puzzle) kasneje na navadnem Stripe.
   - Integracija: **Checkout Session**, ki jo ustvari naš strežnik (`mode=payment`, `managed_payments[enabled]=true`, različica API `2025-03-31.basil`). **Ime in logotip blagajne PetPrep** se nastavita na vsaki seji (`branding_settings`), ker isti račun Stripe uporabljajo tudi druge Davidove prodaje *(Claude)*.
   - E-pošt Link ne moremo spreminjati. **Naše vsebine (kodo, PDF) pošlje PetPrep sam** (§3.6) in jih pokaže na strani »hvala«.
