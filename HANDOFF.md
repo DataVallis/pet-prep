@@ -92,11 +92,11 @@
    1. `/admin` → *Feature switches* → »Clip quality check«: »Quality check mode« = **Shadow**, »AI vision call of the clip check« = vklopljeno, »Item check mode« = **Enforce**, »Pet image check mode« = **Shadow** (preveri; `AI_QUALITY_VISION_ENABLED=false` v `.env` ne sme biti).
    2. **Umerjanje:** `/admin` → Ljubljenčki → ljubljenček → *AI media* → stolpec »Quality«: odpri nekaj »would fail (shadow)« in nekaj »passed«. Če so zavrnjene res slabe in dobre niso zavrnjene → »Pet image check mode« = **Enforce**; enako kasneje za posnetke (»Quality check mode«).
 20. **Časovni pas (v produkciji od 10. 11.):** 1. Nadzor → kartica tvojega psa → **Časovni pas → Spremeni → Lizbona → Zamenjaj**. 2. **Nadzor → Časovni pas družine → Spremeni → Ljubljana → Zamenjaj.** 3. Preveri: drugi ljubljenčki »Ljubljana · UTC+1 · po družini«, tvoj »Lizbona · UTC«. (Iz repoja se ne vidi, ali je narejeno.)
-21. **Nadgradnja mešančka v izziv (M6-U01, v produkciji od 11. 11.):**
+21. **Nadgradnja mešančka v izziv (M6-U01, v produkciji od 11. 11.):** *(korak 1 preverjen na telefonu, David 5. 12. 2026)*
    1. Sandbox: otrok z brezplačnim mešančkom → kartica v Pregledu → **»Začni 12-tedenski izziv z [ime]«** → **Kupi za 49,99 €** → v ~8 s »Hvala! … teden 1 od 12«; otrok vidi enkrat »Izziv se je začel!«. Ob nadgradnji izberi »Obdrži dosedanjo oceno« / »Začni na novo« (M6-U03).
    2. Discord »… challenge purchase(s) not assigned …« → dodeli v `/admin` → *Challenge credits* ali piši družini.
    3. Posodobi cenik / FAQ / pogoje na strani in opise v trgovinah (spec §7).
-22. **»Mešanček + izziv« in opomnik 7. dan (M6-U02):**
+22. **»Mešanček + izziv« in opomnik 7. dan (M6-U02):** *(preverjeno na telefonu, David 5. 12. 2026)*
    1. Sandbox: Dodaj otroka → Nov pes → **12-tedenski izziv** → mešanček ni siv (»Začnite brezplačno …«) → PIN → pogodba → ljubljenček zaklenjen do nakupa.
    2. Opomnik pride 7 dni po pogodbi brezplačnega ljubljenčka, če je en otrok skrbel vsaj 5 od 7 dni: brez imena otroka, kartica na pregledu, dotik odpre nakup.
    3. Privzete izbire lahko spremeniš (DECISIONS 11. 11.).
@@ -143,7 +143,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Current items only (2026-11-21). Old numbering and fixed items: archive. »Unverified« = cannot be seen from the repo / Actions — ask David.*
 
-1. **Device verification is the gap:** only 12 FEATURES rows are 📱 (newest 2026-11-15). Unverified on a phone: game layer (ball / school / wand / cuddles v2, cleaning games, litter change gestures), M6-U01–U03 purchases, per-pet quiet hours + wheel picker, colour photos, bowls drinking clip, »Treba počistiti«, M5-T features, i18n (Hermes plurals, Android channel names).
+1. **Device verification is the gap:** games v2, M6-U01–U03 (sandbox), per-pet quiet hours + wheel picker + 12 / 24 h and colour photos were verified by David on 2026-12-05 (OTA 4.1.8). Still unverified on a phone: litter change gestures, voucher redeem sign-in, bowls drinking clip, »Treba počistiti«, M5-T features, i18n (Hermes plurals, Android channel names).
 2. **Item media quality on production:** bowls composition (which side the water bowl is) is not fixed — prompts name the bowl by content (#1461); Kling takes no seed, only the prompt changes per try (#1429); the item realism check (#1417) has no measured pass rate yet — watch »retrying« / »needs review« in `/admin → Shop → Item media`.
 3. **Quality check (M5-T18)** for clips and pet key images still in **shadow** until David calibrates (§1b.19); item pictures enforce.
 4. **`mobile/src/api/schema.ts`:** CI »API types« is the gate; local Scramble differs (hand patch in #1453). A full regeneration weakened the `plan` block because `PetPlanPayload::toArray()` uses a conditional spread (#1136) — check whether it was fixed before the next full regeneration.
@@ -175,7 +175,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 ## 5. Next steps (priority queue)
 
-1. **Device checks David owes (M5-07 / M5-T / M6-U, §1b.5, .21, .22, .24):** on iPhone and Android with the current OTA (4.1.7 @ `ab56406b`, 2026-11-25): game layer (ball / school / wand / cuddles v2, cleaning, litter change gestures, Android back hint), free-pet upgrade + keep-score choice (sandbox), mutt + challenge + day-7 reminder, per-pet quiet hours + wheel picker + 12 / 24 h, colour photos in the picker, voucher redeem sign-in (3 ways). Each confirmation → FEATURES 📱 with date + build.
+1. **Device checks David still owes (§1b.24):** voucher redeem sign-in (3 ways) and the cat litter change gestures. **Verified by David on the phone 2026-12-05 (OTA 4.1.8):** game layer v2 (ball / school / wand / cuddles v2, cleaning), free-pet (mutt) upgrade + keep-score choice + mutt-challenge / day-7 reminder (sandbox), per-pet quiet hours + wheel picker + 12 / 24 h, colour photos in the picker — FEATURES rows marked 📱.
 2. **Phone check of the remade bowls / bed clips (M6-W03, #1461 / #1453 / #1429 / #1417):** open a pet with bought bowls and bed — bowls in a neutral pose, eating on »Hrana«, drinking on »Voda«, item size fits the life stage, bed on the floor, calm sleep; in `/admin → Shop → Item media` check the reopened bowls rows (60, 69–72) and »needs review« counts. Report bad clips with the row id.
 3. **Validation plan week 2–3 (M5-08 rest, VALIDATION_PLAN §4.5):** acquisition source, H6 and H7 are built (backend #1484, switch #1501, app #1502) and stay behind the admin switch »Validation signals« (default off) — after the deploy + OTA David tests them with »Only test families« (§1b), then the privacy-policy lines (§3.17) before any wider switch. Still open: the parent survey by e-mail (D4, separate PR).
 4. **Real payments in both stores (VALIDATION_PLAN §4.2, M6-W02, M3-07):** David's store submission (§1b.3) and wish products (§1b.9); then app error reports ON (§1b.4) and Wave 1 (30 families in Slovenia).
@@ -190,6 +190,8 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 ### 2026-12-05 (thread session, opus, `fix/kling-v3-pro-price`)
 - David »ja«: cena Kling 3.0 Pro v `config/media.php` 0,112 → **0,14 $/s** (fal billing API 5. 12.; javna stran še 0,112). 5 s posnetek 0,70 $, 3 s 0,42 $; muca osnovno 1,55 $ / polno 5,05 $, pes polno 5,75 $, nabor videzov 124 $ na brezplačno pasmo. Testi z zapisanimi zneski posodobljeni (Pest samo v CI), dokumenti (FEATURES, PRODUCT_SPEC, INVESTORS, CAT_SPEC, GAMES_SPEC, BREED_COLOURS, PLAY_CUDDLE, APP_REFINEMENT, ARCHITECTURE). **Ni posodobljeno:** vsote pod tabelo v APP_REFINEMENT_SPEC (opomba dodana). Model: opus (ločena seja v oblaku ni bila dovoljena).
+### 2026-12-05 (thread session, opus, docs only, `docs/device-checks-and-company-names`)
+- David potrdil preverjanje na telefonu (OTA 4.1.8): igre v2, nadgradnja mešančka (+ izbira ocene, mešanček + izziv, sandbox), tihe ure ljubljenčka + 12 / 24 h, barvne fotke → FEATURES 📱, §5.1 skrajšan (ostane: prijava na strani za unovčitev, menjava peska pri muci). Staro ime podjetja → PetPrep d.o.o. v INVESTORS / PARTNERS; Stripe ostane na s.p. do vpisa d.o.o. v DDV (DECISIONS, opomba v PRODUCTION_ENV in WEBSITE_SALES_SPEC). Website #785 / #786 zaprta kot dvojnika (#783 / #784). **Odprto:** cena Kling v `config/media.php` (0,112 → 0,14 $/s) čaka Davidov »ja«.
 
 ### 2026-12-05 (thread session, opus, `claude/project-thread-8b049s`)
 - **Reeli → YouTube Shorts samodejno** (David izbral »javno vsak dan ob 17:00«): `scripts/youtube-reels.mjs` (Drive promo → `.md` razdelek YouTube Shorts → `videos.insert`, en na dan od 17:00 Ljubljana, zapis v `brand/marketing/youtube-uploads.json`, varovalka po naslovu na kanalu, `--test` = zaseben »[TEST]«), workflow `youtube-reels.yml` (izklopljen do `YT_ENABLED=true`), testi `scripts/tests/youtube-reels.test.mjs` (CI »Scripts«), ci-plan razvrsti nove poti. Runbook `docs/engineering/YOUTUBE_REELS.md`.
