@@ -188,6 +188,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-05 (thread session, opus, docs, `claude/chapters-spec-1796478204`)
+- **CHAPTERS_SPEC.md** (osnutek poglavij 2 in 3, odprta O1–O7 s priporočili), BUSINESS_MODEL §5a projekcija (+17–33 % neto na družino, predpostavke), REVENUE_MODELS R6, INVESTORS + PARENTS (načrt), DECISIONS. Spletna stran (ločen PR v pet-prep-website): cene (poglavja kot načrt), »Moj pravi pes« brez izziva, /investors — čaka Davidov pregled besedil pred merge. **Naslednje:** David odgovori na O1–O7.
+
 ### 2026-12-05 (thread session, opus, docs only, `claude/project-thread-1bht4x`)
 - David potrdil smer za več prihodka na družino (odgovor na B8): **poglavja** (2 »Najstnik« ~19,99 €, 3 »Starost«) in **partnerski priročnik ob certifikatu** (pred nakupom; zavarovanje / hrana ostaneta v Fazi 2). Plus: poglavja in Faza 2 kot dva ločena dela aplikacije (»Virtualni ljubljenček« / »Moj pravi pes«, vprašanje ob certifikatu; Faza 2 tudi samostojno, brez izziva). Zapisano v BUSINESS_MODEL §3a + B8, PHASE2_SPEC §1, DECISIONS, ROADMAP backlog, BUILD_LOG. Samo smer — brez specifikacije, cen in gradnje. Naslednje: specifikacija poglavja 2 in Davidove odločitve o občutljivih temah (kastracija, slovo).
 
