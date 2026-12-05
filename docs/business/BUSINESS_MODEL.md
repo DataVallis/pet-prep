@@ -52,8 +52,10 @@ Izziv postane zgodba v poglavjih; vsako poglavje je samostojen enkraten nakup za
 | Poglavje | Vsebina | Cena (orientacijsko) |
 |---|---|---|
 | **1 — Mladiček** | Današnji 12-tedenski izziv (nespremenjen). | 49,99 € |
-| **2 — »Najstnik«** | Nov izziv s svojim koncem in **novim certifikatom**: puberteta, trma, šolanje, prvo dopustovanje z varstvom (kdo skrbi za psa, ko družina odpotuje), obisk pri veterinarju. | ~19,99 €, enkratno |
-| **3 — »Starost«** | Pes se stara, pride bolezen, otrok se nauči tudi slovesa. | ni določeno |
+| **2 — »Najstnik«** (8 tednov) | Nov izziv s svojim koncem in **novim certifikatom**: puberteta, trma, šolanje, prvo dopustovanje z varstvom (kdo skrbi za psa, ko družina odpotuje), obisk pri veterinarju. | ~19,99 €, enkratno |
+| **3 — »Starost«** (6 tednov) | Pes se stara, pride bolezen, otrok se nauči tudi slovesa (slovo samo, če ga izbere starš). | predlog 14,99 €; paket 2 + 3 29,99 € |
+
+**Podrobna specifikacija (osnutek, 5. 12. 2026): [`CHAPTERS_SPEC.md`](../product/CHAPTERS_SPEC.md)** — pravila, certifikati, mediji, varovala in odprta vprašanja O1–O7 s priporočili.
 
 **Previdnost (David: »treba je biti previden«):**
 - **Poglavje 2 — kastracija / sterilizacija** in podobne občutljive teme: samo starosti primerno, brez kirurških podrobnosti; tema je lahko izbirna (starš jo vklopi) ali zamenjana z nevtralnim obiskom pri veterinarju (cepljenje, pregled). Odloči David ob specifikaciji.
@@ -113,6 +115,20 @@ Ob certifikatu družina dobi **priročnik »Kaj zdaj?«** s partnerji za korake 
 - Strošek AI medijev na psa (fal.ai), strežnik, push, RevenueCat (od določenega prometa 1 %).
 - Refundacije in garancija (100 € izplačila).
 - Realni benchmark: 10 % lead→sale je optimistično za 49,99 € (hladen promet); validirati na waitlisti.
+
+### 5a. Projekcija prihodka na družino s poglavji in priročnikom (predpostavke, 5. 12. 2026)
+
+> Samo scenarij za odločanje, nič izmerjenega. Neto = cena brez DDV (SI 22 %) in brez provizije trgovine (15 %). Faza 2 ni vključena (naročnina, ki jo lahko kupi tudi družina brez izziva — R1 v [`REVENUE_MODELS.md`](REVENUE_MODELS.md)). Mediji poglavij so skupni na pasmo + barvo + fazo, zato je strošek na dodatno družino ≈ 0 (CHAPTERS_SPEC §5).
+
+| Na 100 družin, ki kupijo poglavje 1 | Danes | Previdno | Optimistično |
+|---|---|---|---|
+| Poglavje 1 (49,99 € → 34,83 € neto) | 3.483 € | 3.483 € | 3.483 € |
+| Poglavje 2 (19,99 € → 13,93 € neto) — delež kupcev | — | 20 % → 279 € | 40 % → 557 € |
+| Poglavje 3 (14,99 € → 10,44 € neto) — delež kupcev | — | 10 % → 104 € | 20 % → 209 € |
+| Priročnik ob certifikatu (napotitev; povpr. 20 € provizije) — delež družin | — | 10 % → 200 € | 20 % → 400 € |
+| **Neto na družino** | **34,83 €** | **40,66 € (+17 %)** | **46,49 € (+33 %)** |
+
+Kaj potrdi ali ovrže predpostavke: delež staršev, ki ob certifikatu izbere »Še ne« (vprašanje ob certifikatu to izmeri), konverzija ponudbe poglavja 2 in prve pogodbe s partnerji priročnika. Največji vzvod ostaja Faza 2 (ponavljajoč se prihodek, tudi za družine brez izziva).
 
 ## 6. KPI-ji za MVP
 
