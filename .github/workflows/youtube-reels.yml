@@ -34,7 +34,7 @@ on:
         type: string
         default: ''
       test:
-        description: 'Test upload (needs »only«): private, title »[TEST] …«, not recorded — the reel still goes out normally later'
+        description: 'Test upload (needs »only«): title »[TEST] …«, private unless »privacy« is set, not recorded, status re-read after processing — the reel still goes out normally later'
         type: boolean
         default: false
 

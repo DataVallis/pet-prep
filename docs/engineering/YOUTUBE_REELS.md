@@ -31,7 +31,7 @@ Actions → **YouTube reels** → *Run workflow*:
 - `dry_run` (privzeto vklopljeno): prebere Drive in kanal, pokaže, kaj bi naložil, ne naloži ničesar.
 - `privacy`: za ta zagon namesto `YT_PRIVACY`.
 - `only`: točno ime mp4 (prezre `YT_SINCE`, nikoli ne naloži že objavljenega sluga).
-- `test` (z `only`): zasebna objava z naslovom »[TEST] …«, ki se **ne zapiše** — pravi reel gre pozneje normalno. Testni video po pregledu izbriši v YouTube Studiu.
+- `test` (z `only`): objava z naslovom »[TEST] …« (zasebna, razen če je izbran `privacy`), ki se **ne zapiše** — pravi reel gre pozneje normalno; po obdelavi skripta znova prebere vidnost in opozori, če je YouTube video zaklenil. Testni video po pregledu izbriši v YouTube Studiu (žeton nima pravice za brisanje).
 
 Izklop: Actions → YouTube reels → *Disable workflow* ali spremenljivka `YT_ENABLED` ≠ `true`.
 
