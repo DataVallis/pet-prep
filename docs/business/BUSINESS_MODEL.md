@@ -73,6 +73,8 @@ V aplikaciji sta **dva ločena dela**, ne preklop:
 - »Dobili smo pravega psa« → odpre se Faza 2; virtualni ljubljenček ostane kot spomin.
 - »Še ne« / »še nismo pripravljeni« → ponudi se poglavje 2, da otrok vadi naprej.
 
+**Fazo 2 se da kupiti samostojno, kadarkoli** (David 5. 12. 2026), tudi brez 12-tedenskega izziva — torej tudi za družine, ki psa že imajo.
+
 Družina ima lahko **oboje hkrati** (npr. pravi pes, mlajši bratec še vadi z virtualnim) — dva zavihka. Naročnina na Fazo 2 lahko vključuje popust na poglavja ali eno brezplačno; **poglavja Faze 2 ne vključujejo** (igra za otroka in orodje za starše sta različni stvari za različne ljudi).
 
 ### Partnerski priročnik ob certifikatu (*načrt*)
