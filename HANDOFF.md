@@ -189,6 +189,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
 ### 2026-12-05 (thread session, opus, docs only, `claude/project-thread-vo07xp`)
+- (dopolnitev) Preglednica dobila zavihek »Kako brati« in razlage / komentarje v slovenščini (David: »ga slabo razumem«); številke nespremenjene.
 - **5-letna simulacija prihodkov** `docs/business/REVENUE_SIMULATION_5Y.md` + preglednica (zavihek Predpostavke, 3 scenariji, primer družine, 30 naključnih družin) in graf v `docs/business/simulation/`. Osnovno: 3,4 mio € neto v 5 letih (previdno 0,69, optimistično 12,95) — vse predpostavke. Ni verificirano z nobenim merjenjem. Naslednji korak: test pridobivanja (CAC), nato popraviti predpostavke.
 
 ### 2026-12-05 (thread session, opus, docs, `claude/chapters-spec-1796478204`)
