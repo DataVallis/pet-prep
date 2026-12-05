@@ -128,7 +128,7 @@ Ob certifikatu družina dobi **priročnik »Kaj zdaj?«** s partnerji za korake 
 | Priročnik ob certifikatu (napotitev; povpr. 20 € provizije) — delež družin | — | 10 % → 200 € | 20 % → 400 € |
 | **Neto na družino** | **34,83 €** | **40,66 € (+17 %)** | **46,49 € (+33 %)** |
 
-Kaj potrdi ali ovrže predpostavke: delež staršev, ki ob certifikatu izbere »Še ne« (vprašanje ob certifikatu to izmeri), konverzija ponudbe poglavja 2 in prve pogodbe s partnerji priročnika. Največji vzvod ostaja Faza 2 (ponavljajoč se prihodek, tudi za družine brez izziva).
+Kaj potrdi ali ovrže predpostavke: delež staršev, ki ob certifikatu izbere »Še ne« (vprašanje ob certifikatu to izmeri), konverzija ponudbe poglavja 2 in prve pogodbe s partnerji priročnika. Največji vzvod ostaja Faza 2 (ponavljajoč se prihodek, tudi za družine brez izziva). 5-letna simulacija s tremi scenariji (vključuje Fazo 2, želje, partnerje in stroške): [`REVENUE_SIMULATION_5Y.md`](REVENUE_SIMULATION_5Y.md).
 
 ## 6. KPI-ji za MVP
 
