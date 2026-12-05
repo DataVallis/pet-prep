@@ -58,10 +58,10 @@ Izziv postane zgodba v poglavjih; vsako poglavje je samostojen enkraten nakup za
 **Podrobna specifikacija (osnutek, 5. 12. 2026): [`CHAPTERS_SPEC.md`](../product/CHAPTERS_SPEC.md)** — pravila, certifikati, mediji, varovala in odprta vprašanja O1–O7 s priporočili.
 
 **Previdnost (David: »treba je biti previden«):**
-- **Poglavje 2 — kastracija / sterilizacija** in podobne občutljive teme: samo starosti primerno, brez kirurških podrobnosti; tema je lahko izbirna (starš jo vklopi) ali zamenjana z nevtralnim obiskom pri veterinarju (cepljenje, pregled). Odloči David ob specifikaciji.
+- **Poglavje 2 — kastracije ni** (David 5. 12. 2026, O2: v igri ni mladičkov, zato nima pomena); obisk pri veterinarju je cepljenje in pregled.
 - **Poglavje 3 — bolezen in slovo** je čustveno močno: oblikovati zelo previdno (varnost otroka, strokovni pregled vsebine — npr. otroški psiholog / veterinar), **starš ima nadzor** (vklop, predogled, možnost izpustiti slovo), nobenega presenečenja otroka in nobene krivde (slovo ni kazen za slabo skrb). Pravila igre za smrt v izzivu (PRODUCT_SPEC) ostanejo ločena.
 
-**Povezava z AI mediji:** mediji se že danes ustvarjajo lenobno, enkrat na pasmo + barvo + življenjsko fazo, ko jo prvi ljubljenček doseže (B8). Plačano poglavje financira medije svoje faze in svojih novih prizorov (dopust, veterinar, bolezen …). Odprto za specifikacijo: ali se ljubljenček po koncu poglavja brez nakupa naslednjega še stara v novo fazo (ena od možnosti iz B8).
+**Povezava z AI mediji:** mediji se že danes ustvarjajo lenobno, enkrat na pasmo + barvo + življenjsko fazo, ko jo prvi ljubljenček doseže (B8). Plačano poglavje financira medije svoje faze in svojih novih prizorov (dopust, veterinar, bolezen …). Po koncu poglavja se ljubljenček ne stara v novo fazo, dokler ni kupljeno naslednje poglavje (David 5. 12. 2026, O1); otrok lahko staršu pošlje željo (CHAPTERS_SPEC §2a).
 
 **Pred gradnjo:** specifikacija poglavja 2 (pravila, certifikat, mediji, cena, obnašanje pri brezplačnem mešančku), Davidove odločitve o občutljivih temah; za poglavje 3 posebej še strokovni pregled vsebine. Velja splošno pravilo medijev (PRODUCT_SPEC §10.1).
 
