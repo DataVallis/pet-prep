@@ -121,6 +121,7 @@
    3. Po ~10–30 min: `/admin` → Ljubljenčki → Bafo (pet 7) → *AI media* → vrstica slike: stolpec **»Quality«** pokaže rezultat preverjanja (»passed« ali »would fail (shadow)« z razlogom).
    4. Umerjanje: po nekaj prehodih obdobij odpri vrstice z »would fail (shadow)« in »passed«; če se rezultati ujemajo s tem, kar vidiš, `/admin` → *Feature switches* → **»Life-stage image check mode«** → **Enforce** (do 2 samodejni ponovitvi po ≈ 0,15 $, nato obdrži zadnjo sliko + eno Discord sporočilo). Do takrat ostane **Shadow** (samo zapis, nikoli ponovitev).
 28. **Vsebine iz izpada AI pregleda (~2. 12. do deploya `fix/vision-model-gemini-3-8-flash-v3`, QA PR #1749 M1):** slike in posnetki, narejeni v izpadu, so bili uporabljeni »ni AI-preverjeno« (vrstica preverjanja `ai_status = error`, strošek 0). **Po deployu jih nič samodejno ne preveri znova** (dnevni `media:still-check` izbere samo nepreverjene, te pa imajo vrstico). Zate zdaj ni koraka: Claude bo predlagal ukaz z `--include-errors` (ROADMAP M5-T18b) — najprej `--dry-run` s številom in ceno (× 0,011 $), zagon šele po tvojem OK.
+29. **Bralni žeton za sinhronizacijo spletne strani (5. 12., website PR #785):** `pet-prep` je zaseben, zato »Registry sync« in »Care sync« na petprep.si od 4. 12. padata. (1) GitHub → *Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*; *Resource owner* **DataVallis**, *Repository access* → *Only select repositories* → **DataVallis/pet-prep**, *Permissions → Contents* **Read-only**; rok veljavnosti si zapiši (pred iztekom zamenjaj). (2) `DataVallis/pet-prep-website` → *Settings → Secrets and variables → Actions → New repository secret* → ime **`PETPREP_READ_TOKEN`**, vrednost = žeton. (3) Ko je #785 združen, sporoči Claudu — sproži obe sinhronizaciji in preveri prvi zagon (datoteka nege ima 17 MB).
 
 ## 2. Decisions
 
@@ -185,6 +186,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 ## 6. Session log
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
+
+### 2026-12-05 (orchestrator, opus, + subagents sonnet / haiku; website PR #783, #785; docs `claude/admiring-darwin-wxn6zq`)
+- Pregled website PR #782 (PetPrep d.o.o. kot upravljavec; podagent sonnet): vsebina v redu v vseh 15 jezikih, ni prikaza ID za DDV. **CI spletne strani je pokvarjen za vse PR-je:** `next build` (~16 000 strani) traja ~28 min > `timeout-minutes: 25`, z 45 min (#783, haiku) pa runner ostane brez diska (`No space left on device`). Popravek (čiščenje diska + 45 min, nadomesti #783) dela ločena seja v oblaku (sonnet). Nato v2 #782 (cherry-pick, QA krog opus) in v2 #785.
+- `pet-prep` je zaseben → »Registry sync« / »Care sync« na spletni strani padata od 4. 12. Website PR #785 (sonnet) bere z `secrets.PETPREP_READ_TOKEN`; čaka na CI popravek in Davidov žeton (§1b.29). Odločitvi v DECISIONS: žeton; Stripe ostane na s.p. (besedilo o prodajalcu bonov na strani pride po #782).
+- **Ugotovitev:** `Agent` z `isolation: "remote"` je tiho tekel lokalno (skupna mapa, `local_agent`) — David seje ni videl. Pravilo 2 v CLAUDE.md zdaj zahteva `create_session` (claude-code-remote). Neodprto: dokumenti v `docs/` še navajajo s.p./Data Vallis (PRODUCTION_ENV, INVESTORS, PARTNERS, STARTUP_CREDITS, WEBSITE_SALES_SPEC, ACQUISITION_TEST) — uskladiti, ko je #782 združen.
 
 ### 2026-12-05 (orchestrator, opus, docs only, `claude/admiring-darwin-wxn6zq`)
 - David je dal stalna navodila orkestratorju; zapisana v `CLAUDE.md` → *Orchestration → Orchestrator operating rules* (veljajo za vse agente) + vrstica v DECISIONS. Pregled ob začetku: `main` = `b202314` (#1750), od 3. 12. ni novih PR-jev; dnevni deploy 4. 12. zelen; na spletni strani odprt PR #782 (PetPrep d.o.o. kot upravljavec). Koda ni spremenjena. Naslednje: vrh §5 (preverjanja na telefonu so Davidova).
