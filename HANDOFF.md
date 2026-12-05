@@ -188,6 +188,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-05 (thread session, opus, docs, odgovori O1–O7)
+- CHAPTERS_SPEC po Davidovih odgovorih: staranje se po poglavju ustavi + nov §2a »želja za naslednje poglavje« (kartica otroku, želja staršu prek Želja, stikalo v Nadzoru), kastracija odstranjena, O3–O7 potrjeni; BUSINESS_MODEL, DECISIONS, ROADMAP. Naslednje: viri + strokovni pregled poglavja 3, potem API pogodba.
+
 ### 2026-12-05 (thread session, opus, docs, poimenovanje)
 - »Moj pravi pes« → **»Moj pravi ljubljenček«** v vseh dokumentih; CHAPTERS_SPEC §7: kateri strokovnjaki (otroški psiholog za žalovanje, veterinar s paliativo) in da javni opis poglavja 3 do pregleda ne omenja bolezni ne slovesa; DECISIONS. Website #789 popravljen po neodvisnem pregledu, čaka Davidov ok.
 
