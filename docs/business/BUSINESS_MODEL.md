@@ -63,6 +63,18 @@ Izziv postane zgodba v poglavjih; vsako poglavje je samostojen enkraten nakup za
 
 **Pred gradnjo:** specifikacija poglavja 2 (pravila, certifikat, mediji, cena, obnašanje pri brezplačnem mešančku), Davidove odločitve o občutljivih temah; za poglavje 3 posebej še strokovni pregled vsebine. Velja splošno pravilo medijev (PRODUCT_SPEC §10.1).
 
+### Poglavja in Faza 2 skupaj (*načrt*, David 5. 12. 2026: »toppp ja«)
+
+V aplikaciji sta **dva ločena dela**, ne preklop:
+- **Virtualni ljubljenček (poglavja)** — igra za otroka; poglavja so enkratni nakupi, eno za drugim.
+- **Moj pravi pes (Faza 2)** — orodje za družino s pravo živaljo (opomniki za cepljenja in hrano, dnevnik, nasveti, partnerji); naročnina.
+
+**Ob certifikatu** aplikacija vpraša, kaj bo družina naredila:
+- »Dobili smo pravega psa« → odpre se Faza 2; virtualni ljubljenček ostane kot spomin.
+- »Še ne« / »še nismo pripravljeni« → ponudi se poglavje 2, da otrok vadi naprej.
+
+Družina ima lahko **oboje hkrati** (npr. pravi pes, mlajši bratec še vadi z virtualnim) — dva zavihka. Naročnina na Fazo 2 lahko vključuje popust na poglavja ali eno brezplačno; **poglavja Faze 2 ne vključujejo** (igra za otroka in orodje za starše sta različni stvari za različne ljudi).
+
 ### Partnerski priročnik ob certifikatu (*načrt*)
 
 Ob certifikatu družina dobi **priročnik »Kaj zdaj?«** s partnerji za korake **pred nakupom** pravega psa — vir prihodka iz napotitev (provizija / CPA / plačana uvrstitev; model po partnerju):
