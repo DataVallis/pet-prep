@@ -37,9 +37,41 @@ Odrasli uporabljajo isti izdelek brez spremembe aplikacije: račun starša → d
 - **Second Chance reset** 19,99 € (ob game overu) / **Breed Downgrade** brezplačno.
 - **»Želje« — nakupi stvari za ljubljenčka (odločeno 26. 10. 2026, zgrajeno 27. 10. 2026, `docs/product/SHOP_SPEC.md`):** otrok prosi iz kataloga brez cen, kupi samo starš. Postelja / skledi / igrača 5,99 € (dve igrači na vrsto), priboljški 2,99 € za 10, paket »Dobrodošlica« 15,99 €. **Samo videz** — ne vpliva na upad potreb, Care Score ali certifikat (S1); **veterinarja in zdravil ni** (S2, nikoli »plačaj, da rešiš psa«). Tudi v brezplačni verziji. Nadomešča prejšnji načrt (veterinar 1,99–2,99 €, priboljški 0,99 €, igrače 1,49 € s počasnejšim upadom). Nakup deluje, ko so izdelki v trgovinah (M6-W02); AI vsebine stvari M6-W03 (strežnik zgrajen 3. 11. 2026, čaka pregled): 3 dizajni na stvar, kataloške slike enkrat 3,60 $, vsebina ≈ 0,49 $ na dizajn in skupni videz + obdobje, naslednji kupci 0 $.
 - **Odklep pasem** je del 12-tedenskega izziva (49,99 €), ne ločen nakup.
-- **B2B affiliate:** ob certifikatu QR kupon partnerja (Mr. Pet, Zootic) — npr. 20 % na starter kit; PetPrep dobi CPA provizijo.
+- **B2B affiliate** (razširjeno v **partnerski priročnik ob certifikatu**, §3a): ob certifikatu QR kupon partnerja (Mr. Pet, Zootic) — npr. 20 % na starter kit; PetPrep dobi CPA provizijo.
 - **Žetoni za AI medije (David, 4. 10. 2026, *načrt*):** osnovni nabor slike + videov ob rojstvu je vključen; za dodatne slike/videe starš kupi paket žetonov (npr. x videov, y slik). Cena paketa mora pokriti strošek modela z maržo (orientacijsko na fal.ai: slika ~0,03–0,05 $, video ~0,05–0,40 $ na sekundo glede na model — preveriti ob izbiri modela).
 - **Faza 2:** AI asistent 3,99 €/mes, affiliate trgovina, zavarovanja (lead gen), **veterinarji (AI prvi stik → preusmeritev na partnerskega veterinarja: lead-i, telemedicina, provizija ali članarina ambulante)**, booking provizije. Podrobno: `docs/product/PHASE2_SPEC.md`.
+
+## 3a. Poglavja in partnerski priročnik ob certifikatu (smer, David 5. 12. 2026)
+
+> **Status:** dogovorjena smer, **ni še specifikacije za gradnjo**, cene niso dokončne. Predlagani odgovor na odprto točko **B8** (§7): prihodek na družino je danes en nakup 49,99 € (≈ 38 $ neto po DDV in proviziji trgovine, ocena), staranje po koncu izziva pa sproža nove sete AI medijev brez dodatnega prihodka. Ločeno od **Faze 2** (naročnina za pravega ljubljenčka, [`PHASE2_SPEC.md`](../product/PHASE2_SPEC.md)) in od [`REVENUE_MODELS.md`](REVENUE_MODELS.md).
+
+### Poglavja (*načrt*)
+
+Izziv postane zgodba v poglavjih; vsako poglavje je samostojen enkraten nakup za istega ljubljenčka, ima svoj konec in svoj certifikat.
+
+| Poglavje | Vsebina | Cena (orientacijsko) |
+|---|---|---|
+| **1 — Mladiček** | Današnji 12-tedenski izziv (nespremenjen). | 49,99 € |
+| **2 — »Najstnik«** | Nov izziv s svojim koncem in **novim certifikatom**: puberteta, trma, šolanje, prvo dopustovanje z varstvom (kdo skrbi za psa, ko družina odpotuje), obisk pri veterinarju. | ~19,99 €, enkratno |
+| **3 — »Starost«** | Pes se stara, pride bolezen, otrok se nauči tudi slovesa. | ni določeno |
+
+**Previdnost (David: »treba je biti previden«):**
+- **Poglavje 2 — kastracija / sterilizacija** in podobne občutljive teme: samo starosti primerno, brez kirurških podrobnosti; tema je lahko izbirna (starš jo vklopi) ali zamenjana z nevtralnim obiskom pri veterinarju (cepljenje, pregled). Odloči David ob specifikaciji.
+- **Poglavje 3 — bolezen in slovo** je čustveno močno: oblikovati zelo previdno (varnost otroka, strokovni pregled vsebine — npr. otroški psiholog / veterinar), **starš ima nadzor** (vklop, predogled, možnost izpustiti slovo), nobenega presenečenja otroka in nobene krivde (slovo ni kazen za slabo skrb). Pravila igre za smrt v izzivu (PRODUCT_SPEC) ostanejo ločena.
+
+**Povezava z AI mediji:** mediji se že danes ustvarjajo lenobno, enkrat na pasmo + barvo + življenjsko fazo, ko jo prvi ljubljenček doseže (B8). Plačano poglavje financira medije svoje faze in svojih novih prizorov (dopust, veterinar, bolezen …). Odprto za specifikacijo: ali se ljubljenček po koncu poglavja brez nakupa naslednjega še stara v novo fazo (ena od možnosti iz B8).
+
+**Pred gradnjo:** specifikacija poglavja 2 (pravila, certifikat, mediji, cena, obnašanje pri brezplačnem mešančku), Davidove odločitve o občutljivih temah; za poglavje 3 posebej še strokovni pregled vsebine. Velja splošno pravilo medijev (PRODUCT_SPEC §10.1).
+
+### Partnerski priročnik ob certifikatu (*načrt*)
+
+Ob certifikatu družina dobi **priročnik »Kaj zdaj?«** s partnerji za korake **pred nakupom** pravega psa — vir prihodka iz napotitev (provizija / CPA / plačana uvrstitev; model po partnerju):
+- posvojitev iz zavetišča,
+- preverjeni vzreditelji,
+- prijava v šolo za mladičke,
+- »začetni paket« (oprema za prihod psa).
+
+**Zavarovanje in hrana sodita v Fazo 2** (ko družina že ima psa), ne v priročnik. Priročnik nadomesti in razširi dosedanjo idejo »B2B affiliate — QR kupon ob certifikatu« (§3). Otrokovi osebni podatki partnerjem ne gredo nikoli; napotitev naredi starš. Partnerji še niso izbrani; stiki v preglednici »PetPrep – partnerski kontakti« ([`REVENUE_MODELS.md`](REVENUE_MODELS.md) §4).
 
 ## 4. Lijak (funnel)
 
@@ -132,7 +164,7 @@ Tehnično (RevenueCat, **odločeno 7. 10. 2026, P1**): produkt **consumable** `p
 | B4 | Prvi trg | Slovenija + Hrvaška za validacijo (nizek CPM), nato DE / AT / UK |
 | B5 | Garancija 100 € | Obdržati v copyju, pogoje pravno preveriti |
 | B6 | Mr. Pet partnerstvo | Pogovor po prvih 50 certifikatih |
-| B8 | **Prihodek na družino in strošek AI po koncu izziva** *(odprto za debato, David 5. 12. 2026: »zaenkrat naj ostane tako kot je«)*. (1) Ljubljenček po 84 dneh živi in se stara naprej, zato sčasoma doseže naslednje življenjske faze; vsak set medijev (≈ 18–20 $ na fazo pri psu: 11 slik + 93 s Kling 3.0 Pro po 0,14 $/s, fal cena 5. 12. 2026) se naredi enkrat na pasmo + barvo + fazo, ko ga prvi ljubljenček doseže → zgornja meja ≈ 75–80 $ na pasmo + barvo za vse 4 faze, ne glede na število kupcev. (2) David: zaslužek na družino je verjetno premajhen (100 družin ≈ 5.000 € bruto pri 49,99 €). | Ne spreminjati zdaj. Ob ponovni debati pretehtati: ustavitev staranja / novih faz po koncu izziva, plačljivo nadaljevanje po 12 tednih (naročnina ali paket), višjo ceno izziva, več želja (Želje) in Fazo 2 (§12 PRODUCT_SPEC). |
+| B8 | **Prihodek na družino in strošek AI po koncu izziva** *(odprto za debato, David 5. 12. 2026: »zaenkrat naj ostane tako kot je«)*. (1) Ljubljenček po 84 dneh živi in se stara naprej, zato sčasoma doseže naslednje življenjske faze; vsak set medijev (≈ 18–20 $ na fazo pri psu: 11 slik + 93 s Kling 3.0 Pro po 0,14 $/s, fal cena 5. 12. 2026) se naredi enkrat na pasmo + barvo + fazo, ko ga prvi ljubljenček doseže → zgornja meja ≈ 75–80 $ na pasmo + barvo za vse 4 faze, ne glede na število kupcev. (2) David: zaslužek na družino je verjetno premajhen (100 družin ≈ 5.000 € bruto pri 49,99 €). | Ne spreminjati zdaj. **Predlagani odgovor (David 5. 12. 2026): poglavja + partnerski priročnik ob certifikatu, §3a** (smer, še brez specifikacije). Ob ponovni debati pretehtati še: ustavitev staranja / novih faz po koncu izziva, plačljivo nadaljevanje po 12 tednih (naročnina ali paket), višjo ceno izziva, več želja (Želje) in Fazo 2 (§12 PRODUCT_SPEC). |
 | ~~B7~~ | ~~Non-consumable + strežniški trial vs. naročnina z IAP trialom~~ | **Rešeno 7. 10. 2026 (P1):** consumable na psa + strežniški trial (trial odstranjen 8. 10. 2026, P11) |
 
 ## 8. Prihodnji materiali (orkestrator lahko pripravi)

@@ -8,6 +8,14 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-05 — Zgodba v poglavjih (*načrt*)
+
+**Kaj:** David je potrdil smer, kako PetPrep zasluži več na družino brez naročnine: izziv postane zgodba v poglavjih. Poglavje 1 je današnji 12-tedenski izziv z mladičkom, poglavje 2 »Najstnik« (puberteta, trma, šolanje, prvi dopust z varstvom, veterinar, nov certifikat) in poglavje 3 »Starost« (staranje, bolezen, slovo — zelo previdno, pod nadzorom staršev). Ob certifikatu bo družina dobila priročnik s partnerji za korake pred nakupom: zavetišča, preverjeni vzreditelji, šole za mladičke, začetni paket. Vse je še *načrt*, brez specifikacije in dokončnih cen.
+**Zakaj je pomembno:** danes družina plača enkrat 49,99 €; poglavja podaljšajo odnos in plačajo AI medije naslednjih življenjskih faz, priročnik pa poveže certifikat z resničnim prvim korakom k psu.
+**Kako povedati:** 💼 »Ena zgodba, več poglavij: prihodek raste s psom, ne z naročnino.« · 🤝 »Ob certifikatu vas družina najde, ko je pripravljena na psa.« · 👩 »Ko je mladiček velik, pride najstnik — z novimi izzivi.« (*načrt*)
+
+---
+
 ## 2026-12-05 — Reeli gredo na YouTube sami
 
 **Kaj:** David je naročil, da se končni reeli objavljajo na YouTube Shorts (@petprep-si) brez ročnega nalaganja. Agent reel in besedila (naslov, opis, hashtagi) odloži na Google Drive, GitHub Actions pa vsak dan od 17:00 objavi enega — z oznako »AI-generated« in »Not made for kids«. Do odobritve Googlove revizije YouTube API je avtomatika izklopljena (*načrt*: vklop po odobritvi).
