@@ -69,7 +69,7 @@ Izziv postane zgodba v poglavjih; vsako poglavje je samostojen enkraten nakup za
 
 V aplikaciji sta **dva ločena dela**, ne preklop:
 - **Virtualni ljubljenček (poglavja)** — igra za otroka; poglavja so enkratni nakupi, eno za drugim.
-- **Moj pravi pes (Faza 2)** — orodje za družino s pravo živaljo (opomniki za cepljenja in hrano, dnevnik, nasveti, partnerji); naročnina.
+- **Moj pravi ljubljenček (Faza 2)** — orodje za družino s pravo živaljo (opomniki za cepljenja in hrano, dnevnik, nasveti, partnerji); naročnina.
 
 **Ob certifikatu** aplikacija vpraša, kaj bo družina naredila:
 - »Dobili smo pravega psa« → odpre se Faza 2; virtualni ljubljenček ostane kot spomin.
