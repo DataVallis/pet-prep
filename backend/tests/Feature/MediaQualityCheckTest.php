@@ -404,8 +404,8 @@ describe('pipeline: candidate → check → servable / one retry / needs review'
     });
 
     it('budget out for the vision call → the technical result decides, served as »not AI-checked«', function () {
-        // The 5 s video (0.56 $) fits, the 0.011 $ vision reservation does not (Gemini 3.8 Flash, max_tokens 2000, measured 2026-12-03).
-        config(['media.budget.daily_usd' => 0.562]);
+        // The 5 s video (0.70 $) fits, the 0.011 $ vision reservation does not (Gemini 3.8 Flash, max_tokens 2000, measured 2026-12-03).
+        config(['media.budget.daily_usd' => 0.702]);
         mqFakeFal(['moving']);
         $pet = mqPet();
         $slot = app(PetMediaService::class)->slot($pet, 'video', PetStateEnum::Idle);
@@ -663,7 +663,7 @@ describe('media:quality-check (stored clips)', function () {
         $this->artisan('media:quality-check', ['--regenerate' => true])
             ->expectsOutputToContain('2 clip(s) to check')
             // QA #363 m5: priced + budget pre-checked before anything is re-queued.
-            ->expectsOutputToContain('Regenerating 1 clip(s) once ≈ $0.56')
+            ->expectsOutputToContain('Regenerating 1 clip(s) once ≈ $0.70')
             ->expectsOutputToContain('Re-queued 1 clip(s) once')
             ->assertSuccessful();
 
@@ -685,14 +685,14 @@ describe('media:quality-check (stored clips)', function () {
 /* ─────────────────────────── 5 s school performing clips ─────────────────────────── */
 
 describe('school performing clips are 5 s (David 2026-10-23)', function () {
-    it('performing → 5 s at Kling (0.56 $), attention / success / game clips stay 3 s; better sit prompt', function () {
+    it('performing → 5 s at Kling (0.70 $), attention / success / game clips stay 3 s; better sit prompt', function () {
         $profiles = app(MediaProfiles::class);
         foreach (PetPhaseClip::cases() as $clip) {
             $seconds = $profiles->clipVideo($clip->purpose())->durationSeconds;
             expect($seconds)->toBe($clip->group() === 'school' && $clip->phase() === 'performing' ? 5 : 3, $clip->value);
         }
         expect($profiles->clipVideo('school_performing')->videoInput('https://a/s.jpg', 'p')['duration'])->toBe('5')
-            ->and(app(PetMediaService::class)->phaseClipCostUsd(PetPhaseClip::SchoolSitPerforming))->toBe(0.56)
+            ->and(app(PetMediaService::class)->phaseClipCostUsd(PetPhaseClip::SchoolSitPerforming))->toBe(0.7)
             ->and(PetPhaseClip::SchoolSitPerforming->motion())->toContain('slowly lowers its hindquarters, the back legs fold first')
             ->and(PetPhaseClip::SchoolSitPerforming->motion())->toContain('keep their shape');
     });

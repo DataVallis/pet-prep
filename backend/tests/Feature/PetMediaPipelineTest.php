@@ -182,7 +182,7 @@ describe('pipeline at birth', function () {
         }
 
         expect(PetMedia::where('pet_id', $pet->id)->videos()->pluck('status')->unique()->all())->toBe(['ready']);
-        expect((float) AiSpendLedger::where('pet_id', $pet->id)->counted()->sum('cost_usd'))->toEqualWithDelta(0.15 + 2 * 0.56, 1e-9);
+        expect((float) AiSpendLedger::where('pet_id', $pet->id)->counted()->sum('cost_usd'))->toEqualWithDelta(0.15 + 2 * 0.70, 1e-9);
 
         // One broadcast per stored file (image + 2 videos) + the birth. M5-T06: the preparation
         // ended within seconds (nobody saw a screen) → no `pet_ready` news (PetPreparationTest).
@@ -401,7 +401,7 @@ describe('budget', function () {
 
         expect(app(PetMediaService::class)->submitVideo($slot->id))->toBeTrue(); // no queue retry
 
-        expect($slot->fresh())->status->toBe('failed')->error_reason->toBe('http_error')->cost_usd->toEqualWithDelta(0.56, 1e-9);
+        expect($slot->fresh())->status->toBe('failed')->error_reason->toBe('http_error')->cost_usd->toEqualWithDelta(0.70, 1e-9);
     });
 
     it('lets the queue retry a video when fal answered 5xx (cost voided)', function () {
@@ -768,10 +768,10 @@ describe('media:backfill', function () {
         $output = Artisan::output();
 
         expect($output)
-            ->toMatch('/\|\s*'.$fresh->id.'\s*\|\s*border_collie\s*\|\s*full\s*\|\s*generate\s*\|\s*idle, sleeping, low_energy, hungry, sick, playing\s*\|\s*\$3\.51\s*\|\s*planned/') // 0.15 + 6 × 0.56
-            ->toMatch('/\|\s*'.$legacy->id.'\s*\|\s*mutt\s*\|\s*basic\s*\|\s*download\s*\|\s*idle, sleeping\s*\|\s*\$1\.12/')                                       // free download + 2 × 0.56
+            ->toMatch('/\|\s*'.$fresh->id.'\s*\|\s*border_collie\s*\|\s*full\s*\|\s*generate\s*\|\s*idle, sleeping, low_energy, hungry, sick, playing\s*\|\s*\$4\.35\s*\|\s*planned/') // 0.15 + 6 × 0.70
+            ->toMatch('/\|\s*'.$legacy->id.'\s*\|\s*mutt\s*\|\s*basic\s*\|\s*download\s*\|\s*idle, sleeping\s*\|\s*\$1\.40/')                                       // free download + 2 × 0.70
             ->not->toMatch('/\|\s*'.$done->id.'\s*\|/')
-            ->toContain('Dry run: 2 pet(s), estimated $4.63');
+            ->toContain('Dry run: 2 pet(s), estimated $5.75');
 
         Queue::assertNothingPushed();
         expect(PetMedia::where('pet_id', $fresh->id)->count())->toBe(0)
@@ -788,7 +788,7 @@ describe('media:backfill', function () {
         $this->artisan('media:backfill')->expectsOutputToContain('Stopped at the AI budget')->assertSuccessful();
 
         Queue::assertPushed(SubmitPetStateVideo::class, 2);           // pet a: idle + sleeping ($1.12)
-        Queue::assertNotPushed(GeneratePetReferenceImage::class);     // pet b ($3.51) would exceed $2
+        Queue::assertNotPushed(GeneratePetReferenceImage::class);     // pet b ($4.35) would exceed $2
     });
 
     it('refuses to run (not dry) when fal is disabled', function () {

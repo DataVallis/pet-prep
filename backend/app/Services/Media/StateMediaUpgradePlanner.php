@@ -30,7 +30,7 @@ use Throwable;
  * (breed + colour + stage): a look item is paid once, however many pets show it
  * (PetMediaService::lookMissingItems — the claims make one fal call per look row);
  * pets with unique media (app_settings.unique_pet_media) are priced per pet.
- * Prices = the model profiles' estimates (images 0.15 $, Kling 0.112 $/s × clip length).
+ * Prices = the model profiles' estimates (images 0.15 $, Kling 0.14 $/s × clip length).
  *
  * The upgrade itself only moves the pets to version 3 and queues their pipeline through
  * PetMediaService::generateMissing(upgradeStateMedia: true) in queued chunk jobs

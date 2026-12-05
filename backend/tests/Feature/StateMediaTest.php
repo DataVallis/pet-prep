@@ -205,10 +205,10 @@ describe('Kling end frame', function () {
             ->not->toHaveKey('end_image_url');
     });
 
-    it('key images are Nano Banana Pro Edit at 0.15 $; a 5 s Kling clip is 0.56 $', function () {
+    it('key images are Nano Banana Pro Edit at 0.15 $; a 5 s Kling clip is 0.70 $', function () {
         expect(app(MediaProfiles::class)->keyframe()->endpoint)->toBe('fal-ai/nano-banana-pro/edit')
             ->and(app(MediaProfiles::class)->keyframe()->estimatedCostUsd())->toBe(0.15)
-            ->and(app(MediaProfiles::class)->stateVideo()->estimatedCostUsd())->toBe(0.56);
+            ->and(app(MediaProfiles::class)->stateVideo()->estimatedCostUsd())->toBe(0.7);
     });
 });
 
@@ -331,8 +331,8 @@ describe('pipeline for a pet with its own media', function () {
             ->and(array_keys((array) $media['transitions']))->toEqualCanonicalizing(['idle_to_sleeping', 'sleeping_to_idle'])
             ->and($media['loops'])->toEqualCanonicalizing(['idle', 'sleeping', 'low_energy', 'hungry', 'sick', 'playing']);
 
-        // 1 reference + 5 key images (0.15 $) and 6 loops + 2 transitions (0.56 $) = 5.38 $.
-        expect(round((float) AiSpendLedger::query()->counted()->sum('cost_usd'), 2))->toBe(5.38)
+        // 1 reference + 5 key images (0.15 $) and 6 loops + 2 transitions (0.70 $) = 6.50 $.
+        expect(round((float) AiSpendLedger::query()->counted()->sum('cost_usd'), 2))->toBe(6.5)
             ->and(smSlot($pet, 'transition', 'idle_to_sleeping')->storage_path)->toBe("{$pet->id}/idle_to_sleeping-g1.mp4")
             ->and(smSlot($pet, 'keyframe', 'sleeping')->storage_path)->toBe("{$pet->id}/key-sleeping-g1.jpg");
 
@@ -356,7 +356,7 @@ describe('pipeline for a pet with its own media', function () {
 
     it('budget: a refused key image fails its slot, the loop waits, nothing else breaks; the daily retry re-runs it', function () {
         smFakeFal();
-        config(['media.budget.daily_usd' => 0.75]); // reference (0.15) + idle loop (0.56) fit, then the cap
+        config(['media.budget.daily_usd' => 0.9]); // reference (0.15) + idle loop (0.70) fit, then the cap
         $pet = smBirth(smPet());
 
         $key = smSlot($pet, 'keyframe', 'sleeping');
@@ -407,7 +407,7 @@ describe('shared look of breed + colour', function () {
         $firstCost = round((float) AiSpendLedger::query()->counted()->sum('cost_usd'), 2);
         $calls = smCalls()->count();
 
-        expect($firstCost)->toBe(5.38)
+        expect($firstCost)->toBe(6.5)
             ->and(PetMedia::whereNotNull('pet_look_id')->where('kind', 'keyframe')->count())->toBe(5)
             ->and(PetMedia::whereNotNull('pet_look_id')->where('kind', 'transition')->count())->toBe(2);
 
@@ -469,7 +469,7 @@ describe('existing pets', function () {
             ->and($plan['keyframes'])->toHaveCount(5)
             ->and($plan['transitions'])->toHaveCount(2)
             ->and($plan['videos'])->toHaveCount(6)                // remade as loops
-            ->and($plan['cost_usd'])->toBe(round(5 * 0.15 + 8 * 0.56, 4))
+            ->and($plan['cost_usd'])->toBe(round(5 * 0.15 + 8 * 0.70, 4))
             ->and(app(PetMediaService::class)->planMissing($pet->fresh(), upgradeStateMedia: false)['keyframes'])->toBe([]);
 
         // Admin "Upgrade to state media" = the explicit upgrade (M5-T08b: "Generate missing" never upgrades).
@@ -776,7 +776,7 @@ describe('M5-T08b concurrent first buyers', function () {
         expect($reentered)->toBe(['edit' => true, 'queue' => true])
             ->and(smCalls('https://queue.fal.run/fal-ai/nano-banana-pro/edit')->count())->toBe(5)
             ->and(smCalls('https://queue.fal.run/fal-ai/kling-video/')->count())->toBe(8)
-            ->and(round((float) AiSpendLedger::query()->counted()->sum('cost_usd'), 2))->toBe(5.38)
+            ->and(round((float) AiSpendLedger::query()->counted()->sum('cost_usd'), 2))->toBe(6.5)
             ->and($media->payloadFor($a->fresh())['status'])->toBe('ready')
             ->and($media->payloadFor($b->fresh())['status'])->toBe('ready');
     });
@@ -801,7 +801,7 @@ describe('M5-T08b admin panel', function () {
 
         Livewire::test(MediaRelationManager::class, ['ownerRecord' => $pet, 'pageClass' => EditPet::class])
             ->mountTableAction('upgradeStateMedia')
-            ->assertSee('$5.23')
+            ->assertSee('$6.35')
             ->callMountedTableAction();
         expect($pet->fresh()->state_media_version)->toBe(MediaEntitlementService::CURRENT_MEDIA_VERSION);
         Queue::assertPushed(GeneratePetKeyframe::class);

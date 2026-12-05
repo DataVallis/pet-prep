@@ -288,17 +288,17 @@ describe('phase clips (enum + entitlement)', function () {
             ->and(app(PetMediaService::class)->payloadFor($pet)['phase_groups'])->toBe([]);
     });
 
-    it('school and game clips are 3 s (0.336 $), school performing + state clips 5 s (0.56 $) — a per-purpose length', function () {
+    it('school and game clips are 3 s (0.42 $), school performing + state clips 5 s (0.70 $) — a per-purpose length', function () {
         $profiles = app(MediaProfiles::class);
 
         expect($profiles->clipVideo('school')->durationSeconds)->toBe(3)
             // David 2026-10-23: the school PERFORMING clips (into sit / come / place / door) are 5 s.
             ->and($profiles->clipVideo('school_performing')->durationSeconds)->toBe(5)
-            ->and($profiles->clipVideo('school_performing')->estimatedCostUsd())->toBe(0.56)
-            ->and($profiles->clipVideo('game')->estimatedCostUsd())->toBe(0.336)
+            ->and($profiles->clipVideo('school_performing')->estimatedCostUsd())->toBe(0.7)
+            ->and($profiles->clipVideo('game')->estimatedCostUsd())->toBe(0.42)
             ->and($profiles->clipVideo('school')->videoInput('https://a/s.jpg', 'p', null, 'https://a/e.jpg'))->toMatchArray(['duration' => '3', 'end_image_url' => 'https://a/e.jpg'])
             ->and($profiles->clipVideo('state')->durationSeconds)->toBe(5)
-            ->and($profiles->clipVideo('transition')->estimatedCostUsd())->toBe(0.56)
+            ->and($profiles->clipVideo('transition')->estimatedCostUsd())->toBe(0.7)
             ->and($profiles->stateVideo()->durationSeconds)->toBe(5);
 
         // A length the model does not take → its own default (never a refused fal call).
@@ -363,10 +363,10 @@ describe('pipeline for a dog with its own media', function () {
             ->and($edits->slice(5)->values()[1])->toContain('sitting upright')
             ->and($edits->implode(' '))->not->toContain('ball');
 
-        // 1 + 5 key images + 5 poses (0.15 $) · 6 loops + 2 transitions + 4 school performing (0.56 $) · 11 phase clips (0.336 $).
-        $expected = round(11 * 0.15 + 12 * 0.56 + 11 * 0.336, 2);
+        // 1 + 5 key images + 5 poses (0.15 $) · 6 loops + 2 transitions + 4 school performing (0.70 $) · 11 phase clips (0.42 $).
+        $expected = round(11 * 0.15 + 12 * 0.70 + 11 * 0.42, 2);
         expect(round((float) AiSpendLedger::query()->counted()->sum('cost_usd'), 2))->toBe($expected)
-            ->and($expected)->toBe(12.07)
+            ->and($expected)->toBe(14.67)
             ->and(phcSlot($pet, 'pose', 'sit')->storage_path)->toBe("{$pet->id}/pose-sit-g1.jpg")
             ->and(phcSlot($pet, 'phase', 'school_sit_success')->storage_path)->toBe("{$pet->id}/school_sit_success-g1.mp4");
 
@@ -482,7 +482,7 @@ describe('pipeline for a dog with its own media', function () {
         $plan = app(PetMediaService::class)->planMissing($pet->fresh(), upgradeStateMedia: true);
         expect($plan['poses'])->toHaveCount(5)
             ->and($plan['phases'])->toHaveCount(15)
-            ->and($plan['cost_usd'])->toBe(round(10 * 0.15 + 12 * 0.56 + 11 * 0.336, 4))
+            ->and($plan['cost_usd'])->toBe(round(10 * 0.15 + 12 * 0.70 + 11 * 0.42, 4))
             ->and(app(PetMediaService::class)->planMissing($pet->fresh())['phases'])->toBe([]);
     });
 
@@ -507,7 +507,7 @@ describe('shared look of breed + colour', function () {
         $first = round((float) AiSpendLedger::query()->counted()->sum('cost_usd'), 2);
         $calls = phcCalls()->count();
 
-        expect($first)->toBe(12.07)
+        expect($first)->toBe(14.67)
             ->and(PetMedia::whereNotNull('pet_look_id')->where('kind', 'pose')->count())->toBe(5)
             ->and(PetMedia::whereNotNull('pet_look_id')->where('kind', 'phase')->count())->toBe(15);
 
@@ -553,9 +553,9 @@ describe('shared look of breed + colour', function () {
             ->and(app(GameMediaReadiness::class)->requiredClips($cat->fresh(), GameMediaReadiness::WAND))->toBe(['wand_stalking', 'wand_catching'])
             ->and(app(GameMediaReadiness::class)->ready($cat->fresh(), GameMediaReadiness::WAND))->toBeTrue()
             // Cost of the cat set (scratching is in every profiled cat's full set): 1 + 6 key images
-            // + 2 poses (0.15 $) · 7 loops + 2 transitions (0.56 $) · 2 wand clips (0.336 $) = 7.06 $
+            // + 2 poses (0.15 $) · 7 loops + 2 transitions (0.70 $) · 2 wand clips (0.42 $) = 8.49 $
             // (7.40 $ with the pounce clip, retired David 2026-11-08).
-            ->and(round((float) AiSpendLedger::query()->counted()->sum('cost_usd'), 2))->toBe(round(9 * 0.15 + 9 * 0.56 + 2 * 0.336, 2))
+            ->and(round((float) AiSpendLedger::query()->counted()->sum('cost_usd'), 2))->toBe(round(9 * 0.15 + 9 * 0.70 + 2 * 0.42, 2))
             // A cat's play is cuddles only: no ball clips, the M5-T04 list.
             ->and(app(GameMediaReadiness::class)->requiredClips($cat->fresh(), GameMediaReadiness::PLAY))->toEqualCanonicalizing(['playing', 'idle']);
     });
