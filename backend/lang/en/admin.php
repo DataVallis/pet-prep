@@ -630,7 +630,7 @@ return [
         'only_complete' => 'Only looks already complete (0 $)',
         'only_complete_help' => 'Upgrades only pets whose look already has every new item — no fal.ai call.',
         'preview' => 'Calculation (preview, no spend)',
-        'preview_desc' => 'Eligible: active, born, paid full set, profiled, media version below 3, not game over. Estimates use the model profile prices (image 0.15 $, Kling 0.112 $/s × clip length).',
+        'preview_desc' => 'Eligible: active, born, paid full set, profiled, media version below 3, not game over. Estimates use the model profile prices (image 0.15 $, Kling 0.14 $/s × clip length).',
         'totals' => 'Eligible pets: :eligible · to upgrade: :pets pet(s) in :looks look(s) (:complete already complete, 0 $) · estimated $:cost',
         'budget' => 'AI budget left today $:left of $:daily · this month $:month_left of $:monthly',
         'fits_today' => 'Fits into today\'s remaining budget.',

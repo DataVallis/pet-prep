@@ -25,7 +25,7 @@
 ## 1. Popis današnjega stanja (iz kode, `main` @ b721460)
 
 ### 1.1 Skupno: posnetki faz in poze
-- `backend/app/Enums/PetPhaseClip.php`: 18 posnetkov faz — šola `school_<sit|come|place|potty>_<attention|performing|success>`, žoga `ball_<waiting|running|fetching>`, palica `wand_<stalking|pouncing|catching>` (`wand_pouncing` se od 8. 11. 2026 ne ustvarja več — `PetPhaseClip::RETIRED`, David »ok ja daj«; strežnik zdaj ustvari 17). Dolžine: `config/media.php` `state_media.clip_seconds` — šola 3 s, **performing 5 s**, igre 3 s. Kling 3.0 Pro: 3 s = 0,336 $, 5 s = 0,56 $ (ARCHITECTURE »School and game phase clips«).
+- `backend/app/Enums/PetPhaseClip.php`: 18 posnetkov faz — šola `school_<sit|come|place|potty>_<attention|performing|success>`, žoga `ball_<waiting|running|fetching>`, palica `wand_<stalking|pouncing|catching>` (`wand_pouncing` se od 8. 11. 2026 ne ustvarja več — `PetPhaseClip::RETIRED`, David »ok ja daj«; strežnik zdaj ustvari 17). Dolžine: `config/media.php` `state_media.clip_seconds` — šola 3 s, **performing 5 s**, igre 3 s. Kling 3.0 Pro: 3 s = 0,336 $, 5 s = 0,70 $ (ARCHITECTURE »School and game phase clips«).
 - Začetna / končna slika = poza (`startPose()` / `endPose()`; `null` = referenčna slika, stoječa poza). Poze: `backend/app/Enums/PetPose.php` — pes `sit`, `come`, `place`, `door`, `empty` (prazna soba); muca `crouch`, `catch`. Nano Banana Pro Edit, 0,15 $ na sliko. `PetMedia::frames()` (`backend/app/Models/PetMedia.php`) vrne začetni / končni okvir posnetka.
 - **Posnetki z isto začetno in končno pozo** (`sharesFrames()`: `school_*_attention`, `school_*_success`, `ball_waiting`, `wand_pouncing` — slednji se od 8. 11. 2026 ne ustvarja več) se pošljejo **samo z začetno sliko** (Kling z isto sliko na obeh koncih zamrzne) → **zadnji okvir ni zagotovljeno enak prvemu**. To je eden od virov skokov.
 - Izpeljani posnetki (ffmpeg, 0 $, `SchoolClipDerivativeService`, SCHOOL_SMOOTH_PLAYBACK §A): `school_<cmd>_attention_loop` in `_success_loop` (naprej + nazaj, brezšivna zanka), `school_<cmd>_release` (performing **nazaj**, ≤ 2,5 s).
@@ -472,13 +472,13 @@ Brez spremembe pravil; prestavitev na `GameScreen`: besedilo zgoraj, celozaslons
 **Privzeti predlog: 0 novih AI generacij.**
 
 ### 8.3 Izbirni novi posnetki (samo, če David po testu reče, da ni dovolj gladko)
-Kling 3.0 Pro 0,112 $/s brez zvoka; novih poz ni treba (začetek / konec sta obstoječi pozi).
+Kling 3.0 Pro 0,14 $/s brez zvoka; novih poz ni treba (začetek / konec sta obstoječi pozi).
 
 | # | Posnetek | Dolžina | Od → do | Cena / videz × obdobje |
 |---|---|---|---|---|
 | A | `school_<sit\|come\|place\|potty>_return` — kuža se **naprej** vrne v stoječo pozo (vstane, se obrne in odide na izhodišče) | 4 × 3 s | poza → ref | **1,344 $** (pes) |
 | B | `wand_crouch_idle` — pritajena, rep trza, oči sledijo | 3 s (samo začetna slika) | crouch → crouch | **0,336 $** (muca) |
-| C | `cuddle` — žival uživa ob božanju (stanje) | 5 s | ref → ref | **0,56 $** (pes; muca enako, če želi) |
+| C | `cuddle` — žival uživa ob božanju (stanje) | 5 s | ref → ref | **0,70 $** (pes; muca enako, če želi) |
 
 Vsi trije: pes 1,904 $ + muca 0,336 $ (0,896 $ s C) na videz in obdobje. Ker se mediji delijo po videzu (pasma + barva + obdobje), se strošek plača **enkrat na skupen videz**, ne na družino. Brez tega tudi ni nobene nove slike (Nano Banana Pro 0,15 $ — ni potrebna).
 

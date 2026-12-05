@@ -679,8 +679,8 @@ return [
                 'endpoint' => env('FAL_MODEL_KLING_V3_PRO', 'fal-ai/kling-video/v3/pro/image-to-video'),
                 'enabled' => true,
                 'verified' => true,
-                'source' => 'https://fal.ai/models/fal-ai/kling-video/v3/pro/image-to-video (2026-10-04: $0.112/s audio off, $0.168/s audio on)',
-                'pricing' => ['unit' => 'second', 'usd' => 0.112],
+                'source' => 'fal pricing API 2026-12-05: $0.14/s (billed; David »ja« 2026-12-05). Public page https://fal.ai/models/fal-ai/kling-video/v3/pro/image-to-video still shows $0.112/s audio off, $0.168/s audio on',
+                'pricing' => ['unit' => 'second', 'usd' => 0.14],
                 'duration_seconds' => 5,
                 // fal `duration` enum "3" … "15" (checked 2026-10-20 on the /api page). AI Lab override only.
                 'durations' => range(3, 15),

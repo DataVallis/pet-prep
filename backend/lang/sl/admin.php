@@ -629,7 +629,7 @@ return [
         'only_complete' => 'Samo že dokončani videzi (0 $)',
         'only_complete_help' => 'Nadgradi samo ljubljenčke, katerih videz že ima vse nove elemente — brez klica fal.ai.',
         'preview' => 'Izračun (predogled, brez porabe)',
-        'preview_desc' => 'Upravičeni: aktivni, rojeni, plačan polni komplet, s profilom, različica medijev pod 3, igra ni končana. Ocene po cenah profilov modelov (slika 0,15 $, Kling 0,112 $/s × dolžina posnetka).',
+        'preview_desc' => 'Upravičeni: aktivni, rojeni, plačan polni komplet, s profilom, različica medijev pod 3, igra ni končana. Ocene po cenah profilov modelov (slika 0,15 $, Kling 0,14 $/s × dolžina posnetka).',
         'totals' => 'Upravičenih ljubljenčkov: :eligible · za nadgradnjo: :pets v :looks videzih (:complete že dokončanih, 0 $) · ocena $:cost',
         'budget' => 'AI proračun danes še $:left od $:daily · ta mesec še $:month_left od $:monthly',
         'fits_today' => 'Gre v današnji preostali proračun.',

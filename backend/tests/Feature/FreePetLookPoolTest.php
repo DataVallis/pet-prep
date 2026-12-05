@@ -324,7 +324,7 @@ describe('look media', function () {
         $ledger = AiSpendLedger::query()->counted()->get();
         expect($ledger)->toHaveCount(3)
             ->and($ledger->pluck('pet_id')->unique()->all())->toBe([null])
-            ->and((float) $ledger->sum('cost_usd'))->toEqualWithDelta(0.15 + 2 * 0.56, 1e-9);
+            ->and((float) $ledger->sum('cost_usd'))->toEqualWithDelta(0.15 + 2 * 0.70, 1e-9);
 
         // Pool of 1 → the next free pet (another family) gets the same look.
         config(['media.look_pool.size' => 1]);
@@ -681,6 +681,6 @@ describe('deletion and export', function () {
 
         expect(app(PetLookPoolService::class)->counts())->toBe(['mutt' => 1])
             ->and(app(MediaLabService::class)->lookPoolFillCostUsd(Species::Dog))
-            ->toMatchArray(['looks' => 20, 'stages' => 4, 'per_stage_usd' => 1.27, 'usd' => 101.6]);
+            ->toMatchArray(['looks' => 20, 'stages' => 4, 'per_stage_usd' => 1.55, 'usd' => 124.0]);
     });
 });

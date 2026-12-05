@@ -502,10 +502,10 @@ describe('AI Lab for cats', function () {
     it('estimates a pet\'s media cost per species with the production models (no fal call)', function () {
         $lab = app(MediaLabService::class);
 
-        // nano_banana_pro 0.15 $ / image, kling_v3_pro 0.112 $ / s × 5 s = 0.56 $ / video (CAT_SPEC §8: ≈ 1.27 $ / 4.07 $).
-        expect($lab->perPetCostUsd(Species::Cat, 'basic'))->toBe(['images' => 1, 'videos' => 2, 'usd' => 1.27])
-            ->and($lab->perPetCostUsd(Species::Cat, 'full'))->toBe(['images' => 1, 'videos' => 7, 'usd' => 4.07])
-            ->and($lab->perPetCostUsd(Species::Dog, 'full'))->toBe(['images' => 1, 'videos' => 8, 'usd' => 4.63]);
+        // nano_banana_pro 0.15 $ / image, kling_v3_pro 0.14 $ / s × 5 s = 0.70 $ / video (CAT_SPEC §8: ≈ 1.55 $ / 5.05 $).
+        expect($lab->perPetCostUsd(Species::Cat, 'basic'))->toBe(['images' => 1, 'videos' => 2, 'usd' => 1.55])
+            ->and($lab->perPetCostUsd(Species::Cat, 'full'))->toBe(['images' => 1, 'videos' => 7, 'usd' => 5.05])
+            ->and($lab->perPetCostUsd(Species::Dog, 'full'))->toBe(['images' => 1, 'videos' => 8, 'usd' => 5.75]);
         Http::assertNothingSent();
     });
 
@@ -517,7 +517,7 @@ describe('AI Lab for cats', function () {
             ->assertSee('Maine Coon cat')
             ->assertSee('domestic mixed-breed cat')
             ->assertSee('Per-pet cost')
-            ->assertSee('Cat: free set 1 image + 2 videos ~$1.27')
+            ->assertSee('Cat: free set 1 image + 2 videos ~$1.55')
             ->assertSee('(cats only)')
             ->assertSee('(dogs only)');
 

@@ -50,10 +50,10 @@ const BU_JPEG = "\xFF\xD8\xFF\xE0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x0
 const BU_MP4 = "\x00\x00\x00\x18ftypmp42\x00\x00\x00\x00mp42isom";
 
 /**
- * 5 pose images (0.15 $) + 11 school / ball phase clips (3 s × 0.112 $) + 4 school performing
- * clips (5 s × 0.112 $ since David 2026-10-23) of a dog with training.
+ * 5 pose images (0.15 $) + 11 school / ball phase clips (3 s × 0.14 $) + 4 school performing
+ * clips (5 s × 0.14 $ since David 2026-10-23) of a dog with training.
  */
-const BU_V2_TO_V3_DOG_USD = 6.69;
+const BU_V2_TO_V3_DOG_USD = 8.17;
 
 beforeEach(function () {
     Http::preventStrayRequests();

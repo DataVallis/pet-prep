@@ -247,7 +247,7 @@ describe('media:regenerate-frozen', function () {
 
         $plan = app(FrozenClipRegenerator::class)->plan($pet->id);
         expect($plan['loops'])->toBe(8)->and($plan['phases'])->toBe(9)
-            ->and($plan['cost_usd'])->toBe(round(8 * 0.56 + 9 * 0.336, 4))
+            ->and($plan['cost_usd'])->toBe(round(8 * 0.70 + 9 * 0.42, 4))
             ->and($plan['cost_usd'])->toBe(7.504)
             ->and($plan['pets'])->toBe([$pet->id])->and($plan['looks'])->toBe([]);
 
