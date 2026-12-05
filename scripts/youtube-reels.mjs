@@ -345,7 +345,7 @@ async function main() {
     out('recorded', item.slug);
     out('video_id', v.id);
     summary(`- ✅ uploaded \`${item.video.name}\` → https://youtube.com/shorts/${v.id} (${got}) »${meta.title}«`);
-    if (got !== privacy) summary(`- ⚠️ requested ${privacy}, YouTube set ${got} — the API project is probably not audited yet (YOUTUBE_REELS.md §3)`);
+    if (got !== privacy) summary(`- ⚠️ requested ${privacy}, YouTube set ${got} — check YouTube Studio (YOUTUBE_REELS.md §3)`);
     return; // one reel per run
   }
   summary('Nothing to upload.');
