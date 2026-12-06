@@ -2,10 +2,13 @@
 
 namespace App\Services\Mail;
 
+use App\Enums\AuthCodePurpose;
 use App\Jobs\SendShopAlert;
 use App\Models\GiftVoucher;
 use App\Models\OutboundEmail;
 use App\Models\ShopOrder;
+use App\Services\Auth\AuthCodeService;
+use App\Services\Auth\AuthEmailComposer;
 use App\Services\Shop\ShopEmailComposer;
 use App\Services\Shop\ShopFiles;
 use App\Services\Shop\VoucherPdfRenderer;
@@ -32,6 +35,9 @@ use Throwable;
  * (crashed run) counts as a failed attempt. The voucher code is never stored in the row:
  * ShopEmailComposer::CODE_TOKEN is replaced right before sending. A row of an order that no
  * longer delivers (refunded) is cancelled instead of sent. No send happens inside a DB transaction.
+ * Account e-mails (M2-10b, kind = AuthCodePurpose): the code is only in the encrypted `secret` and
+ * replaces AuthEmailComposer::CODE_TOKEN right before sending; an e-mail whose code was replaced,
+ * used or ran out is cancelled instead of sent, and the secret is wiped once the row is final.
  */
 class OutboundEmailSender
 {
@@ -133,15 +139,26 @@ class OutboundEmailSender
 
             return 'cancelled';
         }
+        $purpose = AuthCodePurpose::ofEmailKind($email->kind);
+        if ($purpose !== null && ($email->user_id === null || ! is_string($email->secret)
+            || ! app(AuthCodeService::class)->isLiveCode($email->user_id, $purpose, $email->secret))) {
+            $email->forceFill(['status' => OutboundEmail::STATUS_CANCELLED, 'secret' => null, 'next_attempt_at' => null, 'last_error' => 'Code no longer valid (replaced, used or expired)'])->save();
+
+            return 'cancelled';
+        }
         $attempt = $email->attempts + 1;
         try {
             $attachments = $this->attachments($email);
             $code = $this->voucherCode($email);
             $html = str_replace(ShopEmailComposer::CODE_TOKEN, e($code), (string) $email->html);
             $text = str_replace(ShopEmailComposer::CODE_TOKEN, $code, (string) $email->text);
+            if ($purpose !== null) {
+                $html = str_replace(AuthEmailComposer::CODE_TOKEN, e((string) $email->secret), $html);
+                $text = str_replace(AuthEmailComposer::CODE_TOKEN, (string) $email->secret, $text);
+            }
             Mail::html($html, function (Message $m) use ($email, $attachments, $text, $html): void {
                 $m->to($email->to_address, $email->to_name)
-                    ->from((string) config('shop.email.from_address'), self::fromName($email->locale))
+                    ->from((string) config('shop.email.from_address'), self::fromName($email->locale, $email->kind))
                     ->replyTo((string) config('shop.email.reply_to'))
                     ->subject($email->subject);
                 if ($text !== '') {
@@ -173,6 +190,7 @@ class OutboundEmailSender
 
         $email->forceFill([
             'status' => OutboundEmail::STATUS_SENT,
+            'secret' => null,
             'attempts' => $attempt,
             'sent_at' => now(),
             'next_attempt_at' => null,
@@ -193,6 +211,7 @@ class OutboundEmailSender
         if ($permanent || $attempt > count($delays)) {
             $email->forceFill([
                 'status' => OutboundEmail::STATUS_FAILED,
+                'secret' => null,
                 'attempts' => $attempt,
                 'failed_at' => now(),
                 'next_attempt_at' => null,
@@ -248,10 +267,11 @@ class OutboundEmailSender
     }
 
     /** Sender name in the e-mail's language (»Curio iz PetPrep«); SHOP_MAIL_FROM_NAME only when a language has none. */
-    public static function fromName(?string $locale): string
+    public static function fromName(?string $locale, ?string $kind = null): string
     {
         $locale = (string) ($locale ?: 'en');
-        $key = 'shop.from_name';
+        // Account e-mails (M2-10b) come from »PetPrep«, not from Curio.
+        $key = AuthCodePurpose::ofEmailKind($kind) !== null ? 'auth_mail.from_name' : 'shop.from_name';
         $name = trans($key, [], $locale);
 
         return is_string($name) && $name !== $key ? $name : (string) config('shop.email.from_name');
