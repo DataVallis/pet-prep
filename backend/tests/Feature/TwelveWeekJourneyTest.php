@@ -181,6 +181,35 @@ function twjNextAction(User $child, array $s, string $species, array &$doneSteps
     return null;
 }
 
+/**
+ * Where one call spends its time: wall time, SQL time and the slowest statements
+ * (numbers folded so one statement shape is one row). Diagnostic output only.
+ */
+function twjProfile(string $label, callable $run): void
+{
+    DB::flushQueryLog();
+    DB::enableQueryLog();
+    $t0 = microtime(true);
+    $run();
+    $wall = (microtime(true) - $t0) * 1000;
+    $log = DB::getQueryLog();
+    DB::disableQueryLog();
+    DB::flushQueryLog();
+    $groups = [];
+    foreach ($log as $q) {
+        $key = substr(preg_replace('/\b\d+\b/', 'N', (string) $q['query']), 0, 220);
+        $groups[$key] ??= ['n' => 0, 'ms' => 0.0];
+        $groups[$key]['n']++;
+        $groups[$key]['ms'] += (float) $q['time'];
+    }
+    uasort($groups, fn ($a, $b) => $b['ms'] <=> $a['ms']);
+    $sql = array_sum(array_column($groups, 'ms'));
+    fwrite(STDERR, sprintf("[12 weeks] profile %s: wall %d ms, %d queries, sql %d ms\n", $label, (int) $wall, count($log), (int) $sql));
+    foreach (array_slice($groups, 0, 12, true) as $key => $g) {
+        fwrite(STDERR, sprintf("    %6d ms %5d× %s\n", (int) $g['ms'], $g['n'], $key));
+    }
+}
+
 it('lets an attentive child care for a dog and a cat for 12 weeks without meeting a bug', function () {
     $began = microtime(true);
     $start = Carbon::parse('2026-11-02 08:00', TWJ_TZ)->utc();
@@ -203,7 +232,9 @@ it('lets an attentive child care for a dog and a cat for 12 weeks without meetin
         }
     };
 
-    $end = $start->copy()->addDays(85);
+    $days = (int) (getenv('PETPREP_JOURNEY_DAYS') ?: 85);
+    $profileDays = array_map('intval', array_filter(explode(',', (string) getenv('PETPREP_JOURNEY_PROFILE_DAYS'))));
+    $end = $start->copy()->addDays($days);
     $spent = ['tick' => 0.0, 'state' => 0.0, 'action' => 0.0];
     for ($hour = $start->copy(); $hour->lessThan($end); $hour->addHour()) {
         Carbon::setTestNow($hour);
@@ -211,6 +242,13 @@ it('lets an attentive child care for a dog and a cat for 12 weeks without meetin
         Artisan::call('pets:process-decay');
         $spent['tick'] += microtime(true) - $t0;
         $local = $hour->copy()->setTimezone(TWJ_TZ);
+        $day = (int) $start->copy()->setTimezone(TWJ_TZ)->startOfDay()->diffInDays($local->copy()->startOfDay());
+        if ($local->hour === 12 && in_array($day, $profileDays, true)) {
+            twjProfile("day {$day} tick", fn () => Artisan::call('pets:process-decay'));
+            foreach ($families as $species => [$child]) {
+                twjProfile("day {$day} {$species} GET state", fn () => twjCall($child, 'GET', '/api/child/pet'));
+            }
+        }
         if ($local->hour === 0 && $local->dayOfWeekIso === 1) {
             $rows = fn (string $table) => DB::table($table)->count();
             fwrite(STDERR, sprintf("[12 weeks] %s — %d s (tick %d, state %d, actions %d); rows: activities %d, routines %d, hygiene %d, pushes %d, sessions %d, queued jobs %d\n",
@@ -291,8 +329,8 @@ it('lets an attentive child care for a dog and a cat for 12 weeks without meetin
             }
         }
         $certificate = ChallengeCertificate::where('pet_id', $pet->id)->first();
-        if ($certificate === null) {
-            $findings[] = "{$species}: no certificate row after 85 days";
+        if ($certificate === null && $days >= 85) {
+            $findings[] = "{$species}: no certificate row after {$days} days";
         }
         fwrite(STDERR, "\n[12 weeks] {$species}: stages ".implode(' → ', $stages[$species])
             .'; certificate '.($certificate === null ? 'none' : ($certificate->outcome->value ?? $certificate->outcome).' '.$certificate->care_score)

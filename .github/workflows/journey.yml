@@ -6,6 +6,13 @@ name: 12-week journey (child review)
 # on a PR that changes the test or this workflow, and on demand (Actions → Run workflow).
 on:
   workflow_dispatch:
+    inputs:
+      days:
+        description: Simulated days (85 = the whole challenge + certificate)
+        default: '85'
+      profile_days:
+        description: Comma-separated days on which one tick and one state read are profiled (SQL)
+        default: '1,28,56,84'
   pull_request:
     paths:
       - backend/tests/Feature/TwelveWeekJourneyTest.php
@@ -45,6 +52,8 @@ jobs:
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
       PETPREP_JOURNEY: '1'
+      PETPREP_JOURNEY_DAYS: ${{ inputs.days || '29' }}
+      PETPREP_JOURNEY_PROFILE_DAYS: ${{ inputs.profile_days || '1,14,28' }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
