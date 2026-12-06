@@ -35,7 +35,7 @@ it('sends a superadmin without 2FA to the set-up page, then lets them in after a
     actingAs($admin);
 
     $this->get('/admin')->assertRedirect(route('admin.two-factor.setup'));
-    $this->get(route('admin.two-factor.setup'))->assertOk()->assertSee('Vklopi dvostopenjsko prijavo');
+    $this->get(route('admin.two-factor.setup'))->assertOk()->assertSee('Vklopi dvostopenjsko prijavo')->assertSee('<svg', false);
     $secret = session(TwoFactorService::SESSION_SETUP_SECRET);
 
     $this->post(route('admin.two-factor.setup.store'), ['code' => '000000'])->assertSessionHasErrors('code');

@@ -11,6 +11,7 @@
         h1 { font-size: 20px; margin: 0 0 12px; }
         p, li { line-height: 1.5; font-size: 15px; }
         code, .key { font-family: ui-monospace, monospace; font-size: 17px; background: #f4f4f5; padding: 6px 8px; border-radius: 6px; display: inline-block; word-break: break-all; }
+        .qr { margin: 10px 0 12px; } .qr svg { width: 220px; height: 220px; background: #fff; padding: 8px; border-radius: 8px; }
         input { width: 100%; box-sizing: border-box; font-size: 22px; letter-spacing: 4px; padding: 10px; border: 1px solid #d4d4d8; border-radius: 8px; margin: 8px 0; }
         button, .btn { background: #d97706; color: #fff; border: 0; border-radius: 8px; padding: 12px 16px; font-size: 16px; width: 100%; cursor: pointer; text-decoration: none; display: block; text-align: center; box-sizing: border-box; }
         .error { color: #b91c1c; }
