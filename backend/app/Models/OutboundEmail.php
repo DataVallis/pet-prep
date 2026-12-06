@@ -14,8 +14,10 @@ use Illuminate\Support\Carbon;
  * admin alert goes out. Attachments are descriptions (rebuilt at send time), never files.
  *
  * @property int $id
- * @property string $kind gift_voucher | promise_kit
+ * @property string $kind gift_voucher | promise_kit | email_verification | password_reset (M2-10b)
  * @property int|null $shop_order_id
+ * @property int|null $user_id the account an account e-mail belongs to (M2-10b; cascade on delete)
+ * @property string|null $secret one-time code of an account e-mail (encrypted; wiped once sent / failed / cancelled)
  * @property string $to_address
  * @property string|null $to_name
  * @property string $subject
@@ -50,9 +52,12 @@ class OutboundEmail extends Model
 
     /** @var list<string> */
     protected $fillable = [
-        'kind', 'shop_order_id', 'to_address', 'to_name', 'subject', 'html', 'text', 'attachments', 'locale',
+        'kind', 'shop_order_id', 'user_id', 'to_address', 'to_name', 'subject', 'html', 'text', 'attachments', 'secret', 'locale',
         'status', 'attempts', 'next_attempt_at', 'last_error', 'sent_at', 'failed_at', 'alerted_at',
     ];
+
+    /** @var list<string> */
+    protected $hidden = ['secret'];
 
     /**
      * @return array<string, string>
@@ -61,6 +66,9 @@ class OutboundEmail extends Model
     {
         return [
             'shop_order_id' => 'integer',
+            'user_id' => 'integer',
+            // M2-10b: the code of an account e-mail — never stored in plain text.
+            'secret' => 'encrypted',
             'attachments' => 'array',
             'attempts' => 'integer',
             'next_attempt_at' => 'datetime',

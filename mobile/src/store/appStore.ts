@@ -24,6 +24,8 @@ export interface AppUser {
   /** M2-10c: server fields of the sign-in / `/api/user` payload (read into `authMethods`). */
   has_password?: boolean;
   linked_providers?: string[];
+  /** M2-10b: the server's `email_verified` (missing = older server → never ask). */
+  email_verified?: boolean;
 }
 
 /** Where a tapped push should lead (parent app): the pet it is about. */
@@ -277,7 +279,13 @@ export const useAppStore = create<AppStore>((set, get) => ({
     if (isTimeFormat(timeFormat)) void saveTimeFormat(timeFormat);
     set({
       authToken: token,
-      user: { id: user.id, name: user.name, email: user.email, role: user.role },
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        ...(typeof user.email_verified === 'boolean' ? { email_verified: user.email_verified } : {}),
+      },
       signInMethod: signInMethod ?? 'password',
       sharedSession: user.role === 'child' && sharedSession === true,
       parentLoginOpen: false,

@@ -14,6 +14,20 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 **Zakaj je pomembno:** otrok ne izgubi kuže, s katerim je preživel 12 tednov — zgodba gre naprej z istim ljubljenčkom. Družina plača samo, če želi nadaljevati (19,99 €), mi pa ne plačujemo AI medijev za staranje, ki ga nihče ni kupil.
 **Za koga:** 👩 *starši* — »po izzivu se nič ne zgodi brez vas; nadaljujete, ko ste pripravljeni«; 🧒 *otroci* — »tvoj kuža postane najstnik — in najstniki so trmasti«; 💼 — drugi nakup iste družine (odgovor na B8: premajhen prihodek na družino); 🛠 — starost je zdaj funkcija poglavja: zamrznitev ob koncu, nadaljevanje od zamrznjene starosti.
 
+## 2026-12-06 — Pozabljeno geslo in potrditev e-pošte
+
+**Kaj:** starš, ki pozabi geslo, si ga zdaj nastavi sam: v prijavi tapne »Pozabljeno geslo?«, dobi 6-mestno kodo po e-pošti (velja 30 minut) in vpiše novo geslo. Ob registraciji dobi še kodo za potrditev e-naslova; na nadzorni plošči ga čaka nevsiljiva kartica »Potrdi e-pošto«. E-pošta je v vseh 15 jezikih, koda je v bazi shranjena samo kot podpis (nikoli v čitljivi obliki), po 5 napačnih poskusih propade. Nič ni zaklenjeno: vsi obstoječi računi veljajo za potrjene, nepotrjen račun deluje normalno. Za telefone pride z izdajo 4.1.9 v trgovinah (M2-10b).
+**Zakaj je pomembno:** do zdaj je pozabljeno geslo pomenilo pisanje podpori; to je zadnji manjkajoči kos osnovnega upravljanja računa pred javno izdajo. Potrjen e-naslov je pogoj za zanesljiva obvestila in račune za nakupe.
+**Kako povedati:** 👩 »Pozabili geslo? Koda po e-pošti in v minuti ste nazaj — tudi otrokov ljubljenček vas počaka.« · 🛠 »Kode namesto povezav: brez deep linkov, brez spletne strani za ponastavitev; koda kot HMAC, ena živa koda na namen, omejitve pošiljanja.« · 💼 »Osnovni računski tokovi so zaključeni za lansiranje.«
+
+## 2026-12-06 — »Ali ste vedeli?« tudi za starše
+
+**Kaj:** starš ima zdaj na Pregledu mirno kartico z eno preverjeno zanimivostjo o pasmi svojega ljubljenčka (z virom, ki ga lahko odpre) in »Vodnik po pasmi« z vsemi zanimivostmi — tudi o družini in zdravju (z opombo, da ni veterinarsko preverjeno). Preklop »Kar bere otrok« pokaže, katere zanimivosti je otrok že prebral.
+**Zakaj je pomembno:** starš se uči skupaj z otrokom, ne da bi ga kaj prekinjalo (brez oken, brez obvestil), in dobi iztočnico za pogovor: »Si vedel, da …?«. Vsebina je ista, ki jo David odobri v administraciji — nič novega brez vira.
+**Kako povedati:** 👩 »Kaj bere vaš otrok o svojem kužku? Zdaj vidite tudi vi — in dobite svoje zanimivosti o pasmi, vsako z virom.« · 💼 »Vsebina z viri postane skupni prostor otroka in starša — osnova za Fazo 2 (pomoč pri izbiri prave živali).« · 🛠 »Brez spremembe strežnika: isti API, druga publika.«
+
+---
+
 ## 2026-12-06 — Po zavetišču nov začetek
 
 **Kaj:** do zdaj je otrok, čigar kuža je zaradi zanemarjanja odšel v virtualno zavetišče, ostal pred zaklenjenim zaslonom za vedno — starš ni mogel narediti ničesar. Zdaj starš na kartici otroka tapne »Izberi novega ljubljenčka« in izbere kot za novega otroka: brezplačnega ljubljenčka ali nov 12-tedenski izziv s pasmo po izbiri. Otrok ne potrebuje nove kode — ko odpre aplikacijo, vidi novega ljubljenčka in najprej podpiše novo pogodbo. Stari kuža ostane v zavetišču (nakup ga ne vrne).
