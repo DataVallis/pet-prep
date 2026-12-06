@@ -1,8 +1,9 @@
 name: 12-week journey (child review)
 
 # The long simulation of an attentive child caring for a dog and a cat for 85 days
-# (backend/tests/Feature/TwelveWeekJourneyTest.php, child review 2026-12-06). Too long for
-# the sharded PR suite (20-min shards), so it is opt-in there (PETPREP_JOURNEY) and runs here:
+# (backend/tests/Journey/TwelveWeekJourneyTest.php, child review 2026-12-06). Too long for
+# the sharded PR suite (20-min shards), so it lives outside the phpunit suites (tests/Journey,
+# PETPREP_JOURNEY) and runs here:
 # on a PR that changes the test or this workflow, and on demand (Actions → Run workflow).
 on:
   workflow_dispatch:
@@ -15,7 +16,7 @@ on:
         default: '1,28,56,84'
   pull_request:
     paths:
-      - backend/tests/Feature/TwelveWeekJourneyTest.php
+      - backend/tests/Journey/TwelveWeekJourneyTest.php
       - .github/workflows/journey.yml
 
 permissions:
@@ -52,8 +53,8 @@ jobs:
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
       PETPREP_JOURNEY: '1'
-      PETPREP_JOURNEY_DAYS: ${{ inputs.days || '29' }}
-      PETPREP_JOURNEY_PROFILE_DAYS: ${{ inputs.profile_days || '1,14,28' }}
+      PETPREP_JOURNEY_DAYS: ${{ inputs.days || '85' }}
+      PETPREP_JOURNEY_PROFILE_DAYS: ${{ inputs.profile_days || '1,28,56,84' }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -86,4 +87,4 @@ jobs:
 
       - name: Run the 12-week journey
         working-directory: backend
-        run: php artisan test tests/Feature/TwelveWeekJourneyTest.php
+        run: php artisan test tests/Journey/TwelveWeekJourneyTest.php

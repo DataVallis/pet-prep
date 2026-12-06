@@ -18,8 +18,9 @@ use Illuminate\Support\Facades\Queue;
 | David 2026-12-06: »pregled celotne aplikacije kot otrok v 12 tednih, da najdemo
 | hrošče, kot je predenje psa«. Two families, each with one paid 12-week challenge —
 | a Labrador puppy (2 months, behaviour events on) and a Maine Coon kitten (3 months,
-| brushed) — live through 85 days of the real decay tick (hourly) and the child API.
-| Every waking hour (07:00–20:59, Europe/Ljubljana) the child reads `GET /api/child/pet`
+| brushed) — live through 85 days of the real decay tick (every 5 min — production ticks
+| every minute, and a gap over 5 min counts as a scheduler outage) and the child API.
+| Every half hour while awake (07:00–20:59, Europe/Ljubljana) the child reads `GET /api/child/pet`
 | and does what the state offers, the way the app's buttons would:
 | clean / tidy, feed, water, take out (puppy), steps (dog, 17:00), wand play, scoop,
 | litter change, brushing, scratching (cat).
@@ -34,10 +35,20 @@ use Illuminate\Support\Facades\Queue;
 |
 | ~85 simulated days take far longer than a 20-minute CI shard: the test runs only with
 | PETPREP_JOURNEY=1 — in its own workflow (.github/workflows/journey.yml: PRs that touch
-| it, and Actions → Run workflow), locally: PETPREP_JOURNEY=1 php artisan test --filter=TwelveWeek.
+| it, and Actions → Run workflow), locally:
+| PETPREP_JOURNEY=1 php artisan test tests/Journey/TwelveWeekJourneyTest.php
+| (PETPREP_JOURNEY_DAYS shortens the run, PETPREP_JOURNEY_PROFILE_DAYS=1,28 prints where a
+| tick and a state read spend their SQL time on those days).
+|
+| It lives in tests/Journey (outside the phpunit suites) with DatabaseTruncation instead of
+| RefreshDatabase: inside one test-long transaction the pets rows are updated ~25,000 times
+| and their dead versions can never be vacuumed, so every `pets` query got slower day by day
+| (day 1 ~1 ms, day 28 ~35 ms per lookup) — a test artefact, not production behaviour.
 */
 
 const TWJ_TZ = 'Europe/Ljubljana';
+const TWJ_TICK_MINUTES = 5;
+const TWJ_CHECK_EVERY_MINUTES = 30;
 
 beforeEach(function () {
     seedLifeStageData();
@@ -139,7 +150,7 @@ function twjNextAction(User $child, array $s, string $species, array &$doneSteps
     }
     if ($species === 'dog' && ($s['behaviour']['can_take_out'] ?? false)) {
         $due = $s['behaviour']['take_out']['next_due_at'] ?? null;
-        if ($due !== null && Carbon::parse($due)->lessThanOrEqualTo($now->copy()->addMinutes(70))) {
+        if ($due !== null && Carbon::parse($due)->lessThanOrEqualTo($now->copy()->addMinutes(TWJ_CHECK_EVERY_MINUTES + 10))) {
             return ['take-out', $post('/api/child/pet/take-out')];
         }
     }
@@ -236,20 +247,23 @@ it('lets an attentive child care for a dog and a cat for 12 weeks without meetin
     $profileDays = array_map('intval', array_filter(explode(',', (string) getenv('PETPREP_JOURNEY_PROFILE_DAYS'))));
     $end = $start->copy()->addDays($days);
     $spent = ['tick' => 0.0, 'state' => 0.0, 'action' => 0.0];
-    for ($hour = $start->copy(); $hour->lessThan($end); $hour->addHour()) {
+    // The production loop ticks every minute; a gap longer than
+    // BehaviourEventService::OUTAGE_TOLERANCE_SECONDS (5 min) counts as a scheduler
+    // outage (bladder clock restarts, nothing made up) — so tick every 5 minutes.
+    for ($hour = $start->copy(); $hour->lessThan($end); $hour->addMinutes(TWJ_TICK_MINUTES)) {
         Carbon::setTestNow($hour);
         $t0 = microtime(true);
         Artisan::call('pets:process-decay');
         $spent['tick'] += microtime(true) - $t0;
         $local = $hour->copy()->setTimezone(TWJ_TZ);
         $day = (int) $start->copy()->setTimezone(TWJ_TZ)->startOfDay()->diffInDays($local->copy()->startOfDay());
-        if ($local->hour === 12 && in_array($day, $profileDays, true)) {
+        if ($local->hour === 12 && $local->minute === 0 && in_array($day, $profileDays, true)) {
             twjProfile("day {$day} tick", fn () => Artisan::call('pets:process-decay'));
             foreach ($families as $species => [$child]) {
                 twjProfile("day {$day} {$species} GET state", fn () => twjCall($child, 'GET', '/api/child/pet'));
             }
         }
-        if ($local->hour === 0 && $local->dayOfWeekIso === 1) {
+        if ($local->hour === 0 && $local->minute === 0 && $local->dayOfWeekIso === 1) {
             $rows = fn (string $table) => DB::table($table)->count();
             fwrite(STDERR, sprintf("[12 weeks] %s — %d s (tick %d, state %d, actions %d); rows: activities %d, routines %d, hygiene %d, pushes %d, sessions %d, queued jobs %d\n",
                 $local->toDateString(), (int) (microtime(true) - $began), (int) $spent['tick'], (int) $spent['state'], (int) $spent['action'],
@@ -260,7 +274,11 @@ it('lets an attentive child care for a dog and a cat for 12 weeks without meetin
             continue;
         }
         foreach ($families as $species => [$child, $pet]) {
-            Carbon::setTestNow($hour->copy()->addMinutes($species === 'dog' ? 10 : 20));
+            // An attentive child looks every half hour: the dog at :10 / :40, the cat at :20 / :50.
+            if (! in_array($local->minute, $species === 'dog' ? [10, 40] : [20, 50], true)) {
+                continue;
+            }
+            Carbon::setTestNow($hour);
             for ($i = 0; $i < 8; $i++) {
                 $t0 = microtime(true);
                 [$code, $s] = twjCall($child, 'GET', '/api/child/pet');
