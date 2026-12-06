@@ -66,7 +66,8 @@
         "fr": "Dim.–jeu. 9 h–17 h, sam. 9 h–14 h ; fermé les jours fériés. Soins pour chiens, chats, oiseaux, lapins et tortues ; urgences par le service mobile.",
         "es": "Dom–jue 9:00–17:00 h, sáb 9:00–14:00 h; cerrado en festivos. Atiende perros, gatos, aves, conejos y tortugas; urgencias mediante el servicio ambulatorio.",
         "it": "Dom–gio 9:00–17:00, sab 9:00–14:00; chiuso nei giorni festivi. Cura cani, gatti, uccelli, conigli e tartarughe; urgenze tramite il servizio di ambulanza.",
-        "pt": "Dom–qui 9h00–17h00, sáb 9h00–14h00; encerrado nos feriados. Trata cães, gatos, aves, coelhos e tartarugas; chamadas de urgência através do serviço ambulatório."
+        "pt": "Dom–qui 9h00–17h00, sáb 9h00–14h00; encerrado nos feriados. Trata cães, gatos, aves, coelhos e tartarugas; chamadas de urgência através do serviço ambulatório.",
+        "nl": "Zo–do 9.00–17.00 uur, za 9.00–14.00 uur; gesloten op feestdagen. Behandelt honden, katten, vogels, konijnen en schildpadden; spoedoproepen via de ambulante dienst."
       }
     },
     {
@@ -96,7 +97,8 @@
         "fr": "Hôpital pour animaux de compagnie géré par l’université vétérinaire et des sciences animales de Chattogram ; appelez pour connaître les horaires.",
         "es": "Hospital veterinario de pequeños animales gestionado por la Chattogram Veterinary and Animal Sciences University; llama antes para consultar el horario.",
         "it": "Ospedale veterinario per piccoli animali gestito dalla Chattogram Veterinary and Animal Sciences University; telefonare per gli orari.",
-        "pt": "Hospital veterinário de animais de companhia gerido pela Chattogram Veterinary and Animal Sciences University; liga antes para saber o horário."
+        "pt": "Hospital veterinário de animais de companhia gerido pela Chattogram Veterinary and Animal Sciences University; liga antes para saber o horário.",
+        "nl": "Dierenziekenhuis voor kleine huisdieren van de Chattogram Veterinary and Animal Sciences University; bel vooraf voor de openingstijden."
       }
     },
     {
@@ -126,7 +128,8 @@
         "fr": "Hôpital universitaire pour animaux de compagnie et domestiques ; appelez pour connaître les horaires.",
         "es": "Hospital universitario docente para mascotas y animales domésticos; llama para consultar el horario.",
         "it": "Ospedale veterinario universitario per animali da compagnia e domestici; telefonare per gli orari.",
-        "pt": "Hospital universitário de ensino para animais de estimação e animais domésticos; liga para saber o horário."
+        "pt": "Hospital universitário de ensino para animais de estimação e animais domésticos; liga para saber o horário.",
+        "nl": "Universitair dierenziekenhuis voor huisdieren en andere gehouden dieren; bel voor de openingstijden."
       }
     },
     {
@@ -155,7 +158,8 @@
         "fr": "Hôpital privé pour animaux de compagnie et garderie à Uttara.",
         "es": "Hospital privado para mascotas y guardería de día en Uttara.",
         "it": "Ospedale veterinario privato e asilo diurno per animali a Uttara.",
-        "pt": "Hospital veterinário privado e creche para animais de estimação em Uttara."
+        "pt": "Hospital veterinário privado e creche para animais de estimação em Uttara.",
+        "nl": "Particulier dierenziekenhuis met dagopvang in Uttara."
       }
     },
     {
@@ -185,7 +189,8 @@
         "fr": "Ouvert 24 h/24, 7 j/7, avec service d’urgence, visites à domicile et rendez-vous par téléphone ou en ligne.",
         "es": "Abierto las 24 horas, con servicio de urgencias, visitas a domicilio y citas por teléfono u online.",
         "it": "Aperto 24 ore su 24, 7 giorni su 7, con servizio di emergenza, visite a domicilio e appuntamenti telefonici od online.",
-        "pt": "Aberto 24 h/24, 7 dias por semana, com serviço de urgência, visitas ao domicílio e marcações por telefone ou online."
+        "pt": "Aberto 24 h/24, 7 dias por semana, com serviço de urgência, visitas ao domicílio e marcações por telefone ou online.",
+        "nl": "Dag en nacht geopend, met spoeddienst, huisbezoeken en afspraken per telefoon of online."
       }
     }
   ],
