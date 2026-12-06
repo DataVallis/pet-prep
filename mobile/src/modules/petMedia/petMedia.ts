@@ -32,6 +32,12 @@ export type PetMediaStatus = 'disabled' | 'pending' | 'failed' | 'partial' | 're
 export interface PetMediaInfo {
   status: PetMediaStatus;
   referenceImageUrl: string | null;
+  /**
+   * M4-06 (David 2026-12-06): the public AI photo of the pet's breed in its colour (the colour
+   * picker's photo) — sent only while `referenceImageUrl` is null; shown instead of the
+   * placeholder, replaced by the pet's own picture once stored. Never in the album.
+   */
+  fallbackImageUrl: string | null;
   /** Stored state videos only (incl. behaviour scenes). */
   videos: Partial<Record<VideoState, string>>;
   /** Server's pick for the current `pet_state` (fallback idle) — used when `videos` is empty (older payloads). */
@@ -200,6 +206,7 @@ const STATUSES: readonly PetMediaStatus[] = ['disabled', 'pending', 'failed', 'p
 export const EMPTY_PET_MEDIA: PetMediaInfo = {
   status: 'disabled',
   referenceImageUrl: null,
+  fallbackImageUrl: null,
   videos: {},
   currentVideoUrl: null,
   states: [],
@@ -282,6 +289,8 @@ export function normalizePetMedia(raw: PetMedia | null | undefined | unknown, le
   return {
     status,
     referenceImageUrl: urlOrNull(m.reference_image_url),
+    // M4-06: older servers send none → the placeholder as before.
+    fallbackImageUrl: urlOrNull(m.fallback_image_url),
     videos,
     currentVideoUrl: urlOrNull(m.current_video_url),
     states: Array.isArray(m.states) ? m.states.filter(isVideoState) : [],
@@ -410,7 +419,7 @@ export function videoChain(wanted: VideoState, sceneFallback: PetState = 'sick')
 /**
  * Fallback chain: video of the wanted state → its substitutes (`VIDEO_FALLBACKS`, e.g.
  * sick → sleeping → idle) → the server's `current_video_url` (payloads without `videos`)
- * → reference image → placeholder. `wanted = null` skips the videos (locked states).
+ * → reference image → the breed + colour photo (M4-06) → placeholder. `wanted = null` skips the videos (locked states).
  */
 export function selectMediaSource(media: PetMediaInfo, wanted: VideoState | null, options: SelectOptions = {}): MediaSource {
   const present = (url: string | null | undefined): url is string => typeof url === 'string' && url.length > 0;
@@ -428,6 +437,9 @@ export function selectMediaSource(media: PetMediaInfo, wanted: VideoState | null
   }
   if (present(media.referenceImageUrl)) {
     return { kind: 'image', url: media.referenceImageUrl, key: mediaKey(media.referenceImageUrl) };
+  }
+  if (present(media.fallbackImageUrl)) {
+    return { kind: 'image', url: media.fallbackImageUrl, key: mediaKey(media.fallbackImageUrl) };
   }
   return { kind: 'placeholder' };
 }
