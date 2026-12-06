@@ -2,6 +2,7 @@ import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/Text';
 import { Footprints, HeartPulse, RefreshCw, X } from 'lucide-react-native';
 
+import ParentalGate from '@/components/ParentalGate';
 import type { ChildPetView } from '@/modules/childPet/childPetView';
 import DigestionNote from '@/modules/digestion/DigestionNote';
 import HeatNote from '@/modules/careTasks/HeatNote';
@@ -9,6 +10,7 @@ import { heatWarningActive } from '@/modules/careTasks/careTasks';
 import { useHeatClock } from '@/modules/careTasks/useHeatClock';
 import { digestionNote } from '@/modules/digestion/digestion';
 import { useDigestionClock } from '@/modules/digestion/useDigestionClock';
+import { useParentalGate } from '@/modules/parentalGate/useParentalGate';
 import { formatSteps } from '@/modules/steps/stepCounter';
 import type { StepHealth, StepSync } from '@/modules/steps/useStepSync';
 import { alpha, fonts, palette, tightTracking } from '@/theme';
@@ -62,6 +64,10 @@ function platformKey(health: StepHealth): 'ios' | 'android' {
  * refusal (Health Connect) or when Health Connect must be installed / updated first.
  */
 function HealthCard({ health }: { health: StepHealth }) {
+  // Google Play Families / Apple Kids 1.3: this overlay runs on the child's phone and the
+  // Play Store is outside the app (and a store), so it opens only after the parental gate —
+  // like the certificate PDF and every other exit (AUDIT-2026-11-25 §3).
+  const storeGate = useParentalGate({ onPass: () => void health.openStore() });
   const key = platformKey(health);
   const words = walkWords(health.measure === 'pushes');
   if (health.status === 'connected') {
@@ -103,7 +109,8 @@ function HealthCard({ health }: { health: StepHealth }) {
         <Text style={styles.healthBody}>{denied ? words.healthDenied : WALK_STRINGS.health.needsUpdate}</Text>
         <Pressable
           onPress={() => {
-            void (denied ? health.openSettings() : health.openStore());
+            if (denied) void health.openSettings();
+            else storeGate.open();
           }}
           accessibilityRole="button"
           testID={denied ? 'walk-health-settings' : 'walk-health-store'}
@@ -111,6 +118,7 @@ function HealthCard({ health }: { health: StepHealth }) {
         >
           <Text style={styles.buttonText}>{denied ? WALK_STRINGS.health.openSettings : WALK_STRINGS.health.openStore}</Text>
         </Pressable>
+        {!denied && <ParentalGate {...storeGate.props} />}
       </View>
     );
   }
