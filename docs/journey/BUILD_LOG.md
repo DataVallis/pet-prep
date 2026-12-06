@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-06 — Namesto tačke prava pasma
+
+**Kaj:** ko starš izbere plačljivo pasmo in barvo, se lastna AI-slika ljubljenčka pripravlja nekaj minut (pri novi kombinaciji pasme in barve), redko pa tudi ne uspe. Do zdaj je otrok takrat videl le tačko in ime pasme. Zdaj vidi fotografijo izbrane pasme v izbrani barvi — isto, kot jo je starš videl pri izbiri in kot je v registru na petprep.si. Ko je prava slika gotova, jo zamenja sama.
+**Zakaj:** prvi trenutek z novim ljubljenčkom ne sme biti prazen; rezerva ne stane nič, ker fotografije za vse barve že obstajajo, in nikoli ne pokaže psa napačne barve (David je izbral to možnost pred »rezervnim videzom z videi«).
+**Za publike:** 👩 »Kuža je takoj tu, tudi če se njegova slika še pripravlja.« · 🛠 rezervni medij brez dodatnega AI klica: javna slika iz registra pasem, podpisane povezave ostanejo samo za lastne medije.
+
 ## 2026-12-06 — Ovratnica za ljubljenčka
 
 **Kaj:** v »Želje« je prišla šesta stvar: ovratnica. Pes izbira med rdečo z obeskom, rjavo usnjeno in modro s tačkami, muca med rdečo z zvončkom, rožnato s pentljo in zeleno z ribico. Otrok prosi, starš kupi (5,99 €), ljubljenček pa jo potem nosi, ko počiva — AI naredi njegovo sliko in kratek posnetek z ravno to ovratnico.

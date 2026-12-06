@@ -914,7 +914,7 @@ export default function ChildHudScreen() {
   const showGuide = facts.guideOpen && !locked;
   const factChip = facts.showChip && !coveredByOverlay && !locked;
   const breedLabel = breedName(pet.breed_type, pet.species);
-  const petImage = pet.media.referenceImageUrl ?? pet.reference_image_url;
+  const petImage = pet.media.referenceImageUrl ?? pet.reference_image_url ?? pet.media.fallbackImageUrl;
   // Cat chips (Počeši / Menjava peska), the "Na praskalnik" button and the first-aid note.
   // M5-R13: a brushed dog's "Počeši" chip too (careChips).
   const chips = careChips(view);

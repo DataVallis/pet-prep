@@ -23,7 +23,7 @@ interface PetThumbnailProps {
 }
 
 export default function PetThumbnail({ media, size = 56, species = null, testID = 'pet-thumbnail' }: PetThumbnailProps) {
-  const image = useStableUrl(media.referenceImageUrl);
+  const image = useStableUrl(media.referenceImageUrl ?? media.fallbackImageUrl);
   const box = { width: size, height: size, borderRadius: Math.round(size / 4) };
 
   if (image.uri === null) {

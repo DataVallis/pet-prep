@@ -4,6 +4,7 @@ namespace App\Services\Media;
 
 use App\Enums\AiCallFailure;
 use App\Enums\AiSpendPurpose;
+use App\Enums\BreedType;
 use App\Enums\LifeStage;
 use App\Enums\PetPhaseClip;
 use App\Enums\PetPose;
@@ -2083,7 +2084,27 @@ class PetMediaService
             stateMedia: $this->entitlements->hasStateMediaSet($pet),
             // M6-W03: content of the items the pet owns (its own table — ItemMediaService).
             items: app(ItemMediaService::class)->payloadFor($pet, $slots, $expires),
+            // M4-06 (David 2026-12-06): while the pet's own picture is missing (pending / failed /
+            // disabled) the app shows the AI photo of its breed in its colour (picker / petprep.si).
+            fallbackImageUrl: $imageUrl === null ? $this->fallbackImageUrl($pet) : null,
         );
+    }
+
+    /**
+     * M4-06 (David 2026-12-06, »Fotografija izbrane pasme in barve«): the public photo of the
+     * pet's breed in its coat colour — the same file as the colour picker / the petprep.si
+     * register (BreedColourCatalogue::imageUrl). Only for pets with a colour key (paid breeds
+     * since M5-R21); null for free breeds (shared pool looks), legacy pets and colours
+     * without a photo. No AI call, no cost; never replaces a stored picture of the pet.
+     */
+    public function fallbackImageUrl(Pet $pet): ?string
+    {
+        $colour = $pet->coat_colour;
+        if (! $pet->breed_type instanceof BreedType || ! is_string($colour) || $colour === '') {
+            return null;
+        }
+
+        return app(BreedColourCatalogue::class)->imageUrl($pet->breed_type, $colour);
     }
 
     /**

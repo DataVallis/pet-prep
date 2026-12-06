@@ -43,6 +43,8 @@ final class PetMediaPayload
         public readonly array $phaseMeta = [],
         /** @var array<string, array{image: string|null, video: string|null, video_seconds: float|null, loop: bool, drink_video?: string|null, drink_video_seconds?: float|null}> M6-W03: owned item => its content for the current picture (bowls: + drink_video, David 2026-11-20) */
         public readonly array $items = [],
+        /** M4-06 (David 2026-12-06): photo of the breed in the pet's colour while its own picture is missing */
+        public readonly ?string $fallbackImageUrl = null,
     ) {}
 
     /**
@@ -56,7 +58,7 @@ final class PetMediaPayload
     }
 
     /**
-     * @return array{status: string, reference_image_url: string|null, videos: object, current_video_url: string|null, states: list<string>, expires_at: string|null, keyframes: object, transitions: object, loops: list<string>, state_media: bool, poses: object, phases: object, phase_seconds: object, phase_groups: list<string>, phase_meta: object, items: object}
+     * @return array{status: string, reference_image_url: string|null, videos: object, current_video_url: string|null, states: list<string>, expires_at: string|null, keyframes: object, transitions: object, loops: list<string>, state_media: bool, poses: object, phases: object, phase_seconds: object, phase_groups: list<string>, phase_meta: object, items: object, fallback_image_url: string|null}
      */
     public function toArray(): array
     {
@@ -195,6 +197,15 @@ final class PetMediaPayload
              * @var array{bed?: array{image: string|null, video: string|null, video_seconds: float|null, loop: bool}, bowls?: array{image: string|null, video: string|null, video_seconds: float|null, loop: bool, drink_video: string|null, drink_video_seconds: float|null}, toy_1?: array{image: string|null, video: string|null, video_seconds: float|null, loop: bool}, toy_2?: array{image: string|null, video: string|null, video_seconds: float|null, loop: bool}, collar?: array{image: string|null, video: string|null, video_seconds: float|null, loop: bool}, treats?: array{image: string|null, video: string|null, video_seconds: float|null, loop: bool}}
              */
             'items' => (object) $this->items,
+            /**
+             * M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+             * disabled), the public AI photo of the pet's breed in its coat colour — the same
+             * picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+             * of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+             * expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+             * colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+             */
+            'fallback_image_url' => $this->fallbackImageUrl,
         ];
     }
 }

@@ -3494,6 +3494,15 @@ export interface components {
                         loop: boolean;
                     };
                 };
+                /**
+                 * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                 *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                 *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                 *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                 *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                 *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                 */
+                fallback_image_url: string | null;
             };
             /**
              * @description M5-R13: the weekly brushing routine can apply to this pet (every profiled
@@ -6070,6 +6079,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -7162,6 +7180,15 @@ export interface operations {
                                         loop: boolean;
                                     };
                                 };
+                                /**
+                                 * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                 *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                 *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                 *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                 *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                 *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                 */
+                                fallback_image_url: string | null;
                             };
                             /**
                              * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -8275,6 +8302,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -9386,6 +9422,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -10497,6 +10542,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -11608,6 +11662,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -12719,6 +12782,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -13834,6 +13906,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -14949,6 +15030,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -16064,6 +16154,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -17179,6 +17278,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -18294,6 +18402,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -19405,6 +19522,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -20516,6 +20642,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -21631,6 +21766,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -22742,6 +22886,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -23857,6 +24010,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -24968,6 +25130,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -26083,6 +26254,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -27198,6 +27378,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -28313,6 +28502,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -29428,6 +29626,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -30543,6 +30750,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -32350,6 +32566,15 @@ export interface operations {
                                         loop: boolean;
                                     };
                                 };
+                                /**
+                                 * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                 *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                 *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                 *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                 *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                 *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                 */
+                                fallback_image_url: string | null;
                             };
                         };
                         child: {
@@ -32783,6 +33008,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T05b: the care guide »Kako skrbim za …« — the very block the child state
@@ -33442,6 +33676,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T05b: the care guide »Kako skrbim za …« — the very block the child state
@@ -35483,6 +35726,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -36576,6 +36828,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,

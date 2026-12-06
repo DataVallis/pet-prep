@@ -202,6 +202,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-06 (thread session, opus, `claude/project-thread-mco7iy`, M4-06 fallback picture)
+- David chose »Fotografija izbrane pasme in barve«: `media.fallback_image_url` (`PetMediaService::fallbackImageUrl()`, colour photo of `config/breed_colour_images.php`) while the pet's own picture is missing; app shows it in `PetMediaView` / `PetThumbnail` / breed guide instead of the paw (not in the album). Schema regenerated. Tests: Pest `FallbackPetImageTest` (7) + broadcast keys; Jest petMedia + PetThumbnail. Not verified on a phone (needs OTA). Free breeds still show the placeholder (no mutt / domestic cat photo).
+
 ### 2026-12-06 (thread session, opus, `claude/project-thread-mco7iy`, M4-05 rollback copy)
 - M4-05 code was already merged (2026-10-24) and stays off; David chose to wait with the migration. Added `media:move-to-object-storage --to-local` (`ObjectStorageMover::runBack()`): bucket → local copy for a rollback (deletes nothing, refused while local is live), replacing the manual `rclone copy` in runbook step 7. Tests: `ObjectStorageMediaTest` (+3). Not run against a real bucket. Next: M4-06 (colour photo as the fallback picture, David's choice).
 
