@@ -18,6 +18,9 @@
         "allow": "Allow notifications",
         "later": "Not now"
       }
+    },
+    "mealReminder": {
+      "body": "Meal time has started (until {{end}}). Come and see what your pup needs."
     }
   }
 }

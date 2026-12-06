@@ -8,6 +8,14 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-06 — Opomnik za obrok, tudi brez interneta
+
+**Kaj:** otrokov telefon si zdaj sam nastavi opomnik ob začetku vsakega obroka, ki ga da otrok — za danes in jutri. Zato pride tudi, ko telefon ni na internetu (na izletu, v avtu, brez podatkov). Nikoli med šolo ali spanjem; obroke v tihih urah še vedno da starš in zanje opomnika ni. V obvestilu ni imena otroka.
+**Zakaj je pomembno:** prava žival ne čaka na Wi-Fi. Do zdaj so obvestila prihajala samo s strežnika in samo, ko je bil kuža že lačen; zdaj otrok izve za obrok takoj, ko se začne.
+**Kako povedati:** 🧒 »Ko je čas za obrok, ti telefon to pove — tudi brez interneta.« · 👩 »Opomniki za obrok delujejo tudi brez povezave in nikoli ne zmotijo šole ali spanja.« · 🛠 »Lokalna obvestila iz urnika strežnika, brez nove gradnje aplikacije (OTA).«
+
+---
+
 ## 2026-12-06 — Pregled aplikacije skozi oči otroka (12 tednov)
 
 **Kaj:** po hrošču »pes prede« smo celotno aplikacijo prešli kot otrok, ki 12 tednov skrbi za psa ali muco. Besedila po vrstah so že zaščitena s testi (vsak pasji stavek ima mačjo različico ali razlog, zakaj je samo pasji). Našli in popravili smo tri stvari: certifikat za muco je govoril o »sprehodih« (zdaj »igra in čiščenje stranišča«), ragdoll ni imel nobene zanimivosti »Ali si vedel?« (zdaj ima, test pa odslej zahteva zanimivosti za vsako pasmo), in »Luna je zrasel!« pri psički z dekliškim imenom (zdaj »Kuža Luna je zrasel!«).

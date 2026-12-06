@@ -78,7 +78,7 @@ Dvakrat na teden se zanimivost pokaže sama — ampak samo, ko je mirno: ko je l
 Starši nastavijo **tihe ure**. Takrat kuža počiva in te ne moti — tudi obvestil ne pošilja. Spečega kužka (ali muce) ne motimo: **igra, šola, crkljanje, česanje in posebna nega počakajo**, da se zbudi — pod gumbom piše, do kdaj spi, npr. »💤 Kuža spi do 7:00« *(od 21. 10. 2026)*.
 
 ## Kaj, če pozabiš
-- Najprej te kuža **opomni** — ko podpišeš pogodbo, te aplikacija vpraša, ali te kuža sme poklicati z obvestilom (npr. »Tvoj kuža te milo gleda in kaže na posodo s hrano.«). Če je zelo nujno, obvestilo tudi zazvoni. Za sprehod te pokliče največ enkrat na dan — po šoli. Tapni ga in že si pri kužku. *(na telefonu z naslednjo novo različico aplikacije)*
+- Najprej te kuža **opomni** — ko podpišeš pogodbo, te aplikacija vpraša, ali te kuža sme poklicati z obvestilom (npr. »Tvoj kuža te milo gleda in kaže na posodo s hrano.«). Če je zelo nujno, obvestilo tudi zazvoni. Za sprehod te pokliče največ enkrat na dan — po šoli. Tapni ga in že si pri kužku. *(na telefonu z naslednjo novo različico aplikacije)* Ko se začne čas za obrok, ti telefon to pove sam — **tudi brez interneta** (»Začel se je čas za obrok …«), nikoli med šolo ali spanjem *(od 6. 12. 2026, na telefonu še ni preverjeno)*.
 - Če dolgo pozabljaš, **zboli** in mora za 12 ur k veterinarju.
 - Ko se kuža od veterinarja vrne, je **čist** in začneta znova — takrat ga hitro nahrani in mu daj vode!
 - Če zanj ne skrbiš cel dan, ga odpelje zavetišče. Ampak lahko poskusiš znova!

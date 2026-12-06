@@ -39,7 +39,7 @@
 | M0 Repo hygiene | 12 / 1 (M0-06) / 2 (M0-11 PHP version, M0-12 EAS key rotation) | ~80 % |
 | M1 Core loop | 20 / 4 (M1-10, M1-11, M1-17, M1-19) / 0 | ~90 % |
 | M2 Parent + auth | 21 / 6 / 11 (M2-01b, M2-07, M2-08a/b, M2-10b, Facebook, (D) rules) | ~75 % |
-| M3 Notifications, sensors, payments | 8 / 5 (M3-01, M3-04 … M3-07 device checks) / 1 (M3-03 local reminders) | ~75 % |
+| M3 Notifications, sensors, payments | 9 / 5 (M3-01, M3-04 … M3-07 device checks; M3-03 built 2026-12-06, not on a phone) / 0 | ~80 % |
 | M4 AI media | 10 / 1 (M4-05b) / 3 (M4-05 object storage switch, M4-06 fallback, M4-09 tokens) | ~80 % |
 | M5 Production + beta | 3 / 6 (M5-04 … M5-09; M5-08 funnel partly built) / 0 | ~55 % |
 | M5-R Realism | 81 / 6 / 6 (R07, R09 parent + sources, R11-07, R12, popularity order) | ~85 % |
@@ -201,7 +201,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 ### 2026-12-06 (thread session, opus, `claude/project-thread-trzbca`, privacy + terms for Stripe and validation signals)
 - Website PR #798: privacy policy §2 / §6 / §9 / §10 + terms §4 in all 15 languages — Stripe Managed Payments purchases (Link as seller, what we keep, buyer e-mail only for delivery / support), the Stripe account held by the s.p. on behalf of PetPrep d.o.o. (until the d.o.o. is VAT-registered), gift voucher (12 months, unredeemed refundable 14 days, redeemed not, Link ≤ 60 days) and the Pet Promise Kit; validation signals (acquisition answer, dashboard opens 400 days, »Dobili smo pravo žival« + notify e-mail). Section numbers unchanged. `legalReviewed` stays false (human legal review M5-06 open). This docs PR: §1b.23 step 6 + validation-signals item, §3.17, VALIDATION_API §0, FEATURES, DECISIONS.
-- Not verified: the wording by a lawyer. Next: David approves #798 → merge → website deploy → he may set »Validacijski signali« to »Vsi«.
+- Not verified: the wording by a lawyer. David approved (decision card); #798 merged 2026-12-06. Next: website deploy → he may set »Validacijski signali« to »Vsi«.
+### 2026-12-06 (thread session, opus, `claude/project-thread-qqypqk`, M3-03 local meal reminders)
+- Built M3-03: the child's phone schedules a local notification at the start of every child meal window (today's open ones + tomorrow's), never in quiet hours, none for parent-covered / fed / started windows or a locked pet (`mobile/src/modules/reminders/`, PRODUCT_SPEC §6 »Lokalni opomniki za obrok«). JS only (expo-notifications is native since M3-02) → reaches phones with the next OTA, no 4.1.9 dependency. Rules are Claude's defaults (DECISIONS 2026-12-06) — David may change text / on-off.
+- Not verified on a phone (check: allow notifications, leave the app, wait for a window start; also in airplane mode). Debt: tomorrow's windows assume today's stage; Android may deliver a few minutes late (inexact alarms without `SCHEDULE_EXACT_ALARM`).
 
 ### 2026-12-06 (thread session, opus, `claude/project-thread-n1eqp7`, app review »kot otrok 12 tednov«)
 - Review of the whole app through a child's 12 weeks (dog + cat) after the dog-purr bug (#1781). Texts: the species tests (`speciesCoverage.test.ts`, backend push variants) cover app + push well — no new text leak found. Fixed: (1) the **certificate PDF told a cat's 12 weeks with »walks«** — new `certificate.sentence_cat` (play + litter box), picked from `challenge_certificates.species` (`CertificatePdfRenderer::sentenceKey`); (2) **the Ragdoll had no »Ali si vedel?« facts** (generator had no vocabulary for »at least once or twice a week«) — entry added, `ragdoll.json` = 1 grooming fact, new guard test »ships facts for every pedigree breed«; (3) »{ime} je zrasel!« read »Luna je zrasel« for a girl-named dog → »Kuža {ime} je zrasel!«.
