@@ -118,7 +118,55 @@ class LifeStageService
             return $arrival;
         }
 
-        return $arrival + $this->weeksSinceBirth($pet, $at);
+        // O1 (CHAPTERS_SPEC §2.6, David 2026-12-05): the dog stops ageing at the end of its
+        // chapter until the next chapter is bought (Pet::ageFreezeAt()).
+        $freeze = $pet->ageFreezeAt();
+        $t = $freeze !== null && $freeze->lessThan($at) ? $freeze : CarbonImmutable::instance($at);
+
+        // A chapter ≥ 2: the age it had at the purchase + local weeks since the purchase.
+        $resumed = $this->resumedAt($pet);
+        if ($resumed !== null) {
+            $base = (int) $pet->age_resumed_from_months;
+            if ($at->lessThan($resumed)) {
+                // Before the chapter: the earlier chapter's age, never above the frozen one.
+                return min($base, $arrival + $this->weeksSinceBirth($pet, $at));
+            }
+            $tz = $pet->effectiveTimezone();
+
+            return $base + $this->localWeeksBetween($resumed->setTimezone($tz), $t->setTimezone($tz), $tz);
+        }
+
+        return $arrival + $this->weeksSinceBirth($pet, $t);
+    }
+
+    /** Start of a chapter ≥ 2 whose age continues from `age_resumed_from_months`, else null. */
+    private function resumedAt(Pet $pet): ?CarbonImmutable
+    {
+        if ($pet->chapter_started_at === null || $pet->age_resumed_from_months === null) {
+            return null;
+        }
+
+        return CarbonImmutable::instance($pet->chapter_started_at)->utc();
+    }
+
+    /**
+     * Completed local weeks from $start to $t (both in $tz): 7 local days at $start's
+     * wall-clock time (same rule as weeksSinceBirth(), without payment locks — a chapter ≥ 2
+     * is paid).
+     */
+    private function localWeeksBetween(CarbonImmutable $start, CarbonImmutable $t, string $tz): int
+    {
+        if ($t->lessThanOrEqualTo($start)) {
+            return 0;
+        }
+        $days = (int) CarbonImmutable::parse($start->toDateString(), 'UTC')
+            ->diffInDays(CarbonImmutable::parse($t->toDateString(), 'UTC'), false);
+        $weeks = intdiv(max(0, $days), 7);
+        while ($weeks > 0 && $t->lessThan($this->anniversary($start, $weeks, $tz))) {
+            $weeks--;
+        }
+
+        return $weeks;
     }
 
     /**
@@ -346,14 +394,25 @@ class LifeStageService
 
         $slug = $pet->breed_type->slug();
         $age = $this->ageMonthsOn($pet, $pet->localDate($now));
+        $freeze = $pet->ageFreezeAt();
+        $resumed = $this->resumedAt($pet);
         foreach ($this->stageStarts($slug) as $value => $from) {
             if ($from > $age) {
                 $tz = $pet->effectiveTimezone();
-                // Effective birth (M3-11b): all payment-lock time up to now is
-                // skipped — while locked this assumes the clock resumes now.
-                $born = CarbonImmutable::instance($pet->born_at)->utc()
-                    ->addSeconds($pet->programSecondsPausedBefore($now))->setTimezone($tz);
-                $at = $this->anniversary($born, $from - (int) $pet->arrival_age_months, $tz);
+                if ($resumed !== null) {
+                    // A chapter ≥ 2: weeks from the purchase, from the age it had then.
+                    $at = $this->anniversary($resumed->setTimezone($tz), $from - (int) $pet->age_resumed_from_months, $tz);
+                } else {
+                    // Effective birth (M3-11b): all payment-lock time up to now is
+                    // skipped — while locked this assumes the clock resumes now.
+                    $born = CarbonImmutable::instance($pet->born_at)->utc()
+                        ->addSeconds($pet->programSecondsPausedBefore($now))->setTimezone($tz);
+                    $at = $this->anniversary($born, $from - (int) $pet->arrival_age_months, $tz);
+                }
+                // O1: no stage change after the chapter's end until the next chapter is bought.
+                if ($freeze !== null && $at->greaterThan($freeze)) {
+                    return null;
+                }
                 // Rules follow the age at local midnight: the day after the
                 // birthday (or the day itself when born exactly at midnight).
                 $date = $at->equalTo($at->startOfDay()) ? $at->toDateString() : $at->addDay()->toDateString();

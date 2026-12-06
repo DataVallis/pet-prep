@@ -221,6 +221,15 @@ function rgSeed(): array
         'family_id' => $family->id, 'purchase_event_id' => $wishPurchaseId, 'product_id' => 'petprep_wish_treats_10', 'item_key' => 'treats',
         'purchased_at' => $now, 'pet_id' => $pet->id, 'assigned_at' => $now, 'assigned_via' => 'parent',
     ]);
+    // Chapters (CHAPTERS_SPEC): a chapter purchase goes with the game data.
+    $chapterPurchaseId = rgInsert('purchase_events', [
+        'event_id' => 'evt-'.Str::random(8), 'type' => 'NON_RENEWING_PURCHASE', 'payload' => json_encode(['x' => 1]),
+        'family_id' => $family->id,
+    ]);
+    rgInsert('chapter_credits', [
+        'family_id' => $family->id, 'purchase_event_id' => $chapterPurchaseId, 'product_id' => 'petprep_chapter_2', 'chapter' => 2,
+        'purchased_at' => $now,
+    ]);
     $itemId = rgInsert('pet_items', [
         'pet_id' => $pet->id, 'item_key' => 'treats', 'kind' => 'consumable', 'variant' => 'dog_treats', 'wish_credit_id' => $wishCreditId,
         'quantity_total' => 10, 'quantity_left' => 9, 'acquired_at' => $now,

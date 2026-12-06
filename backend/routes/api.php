@@ -10,6 +10,7 @@ use App\Http\Controllers\BreedFactController;
 use App\Http\Controllers\BreedQuizEventController;
 use App\Http\Controllers\CareReminderController;
 use App\Http\Controllers\CertificateController;
+use App\Http\Controllers\ChapterController;
 use App\Http\Controllers\ChildAuthController;
 use App\Http\Controllers\ChildContractController;
 use App\Http\Controllers\ChildPetController;
@@ -318,6 +319,9 @@ Route::middleware(['auth:sanctum', 'ability:parent', 'throttle:api'])
         Route::post('pets/{pet}/challenge/activate', [BillingController::class, 'activate']);
         // M6-U01 (FREE_PET_UPGRADE_SPEC §5.3): which pet the next store purchase is for (before the store sheet).
         Route::post('pets/{pet}/challenge/intent', [BillingController::class, 'intent']);
+        // Chapters (CHAPTERS_SPEC, David 2026-12-05): the pet's chapter card + starting chapter 2 »Najstnik».
+        Route::get('pets/{pet}/chapters', [ChapterController::class, 'show']);
+        Route::post('pets/{pet}/chapters/start', [ChapterController::class, 'start']);
 
         // M6-W01 / W02 »Želje«: the family's wish list, »Ne zdaj«, and putting a bought item on a pet.
         Route::get('wishes', [WishController::class, 'parentIndex']);

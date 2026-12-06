@@ -1,0 +1,341 @@
+<?php
+
+use App\Enums\CertificateOutcome;
+use App\Enums\CertificateReason;
+use App\Enums\ChaptersMode;
+use App\Enums\PetPlan;
+use App\Models\ChallengeCertificate;
+use App\Models\ChapterCredit;
+use App\Models\Pet;
+use App\Models\PetDailyRoutine;
+use App\Models\User;
+use App\Services\AppSettingsService;
+use App\Services\CertificatePdfRenderer;
+use App\Services\ChallengeCertificateService;
+use App\Services\ChapterService;
+use App\Services\LifeStageService;
+use App\Services\PetBirthdayService;
+use Illuminate\Routing\Middleware\ThrottleRequests;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
+use function Pest\Laravel\getJson;
+use function Pest\Laravel\postJson;
+
+/*
+|--------------------------------------------------------------------------
+| Chapters (CHAPTERS_SPEC, David 2026-12-05 O1–O7): chapter 2 »Najstnik».
+|--------------------------------------------------------------------------
+| A Labrador puppy (arrival 2 months) born 2026-10-05 08:00 UTC (Ljubljana). Chapter 1 ends
+| 84 days later: 2026-12-28 08:00 UTC, the dog is 14 months old then (O1: it stops there).
+*/
+
+const CHAP_BORN = '2026-10-05 08:00:00';
+const CHAP_END1 = '2026-12-28 08:00:00';
+const CHAP_RC_SECRET = 'rc-chapters-secret';
+
+beforeEach(function () {
+    Queue::fake();
+    Storage::fake('certificates');
+    seedLifeStageData();
+    config([
+        'services.revenuecat.webhook_secret' => CHAP_RC_SECRET,
+        'services.revenuecat.accept_sandbox' => true,
+        'services.revenuecat.chapter_products' => ['petprep_chapter_2' => 2],
+    ]);
+    $this->withoutMiddleware([ThrottleRequests::class]);
+});
+
+function chapAt(string $utc): void
+{
+    Carbon::setTestNow(Carbon::parse($utc, 'UTC'));
+}
+
+/**
+ * @return array{0: User, 1: User, 2: Pet}
+ */
+function chapFamily(array $attributes = []): array
+{
+    chapAt(CHAP_BORN);
+    $parent = User::factory()->parent()->create(['timezone' => 'Europe/Ljubljana']);
+    $child = User::factory()->child()->create(['parent_id' => $parent->id, 'name' => 'Maja']);
+    $pet = disableHygieneEvents(Pet::factory()->labradorRetriever()->create(['user_id' => $child->id, 'arrival_age_months' => 2] + $attributes));
+    DB::table('pets')->where('id', $pet->id)->update(['routines_closed_through' => '2027-06-30', 'routines_next_close_at' => null]);
+
+    return [$parent, $child, $pet->fresh()];
+}
+
+/** $done done feed routines (two a day from $from), by $child. */
+function chapPlant(Pet $pet, User $child, int $done, string $from): void
+{
+    $day = Carbon::parse($from, 'UTC');
+    foreach (array_chunk(array_fill(0, $done, 'done'), 2) as $pair) {
+        foreach ($pair as $slot => $status) {
+            $opens = $day->copy()->setTime(7 + 4 * $slot, 0);
+            PetDailyRoutine::create([
+                'pet_id' => $pet->id, 'local_date' => $day->toDateString(), 'routine_type' => 'feed', 'slot' => $slot,
+                'opens_at' => $opens, 'due_at' => $opens->copy()->addHours(2), 'status' => $status,
+                'done_at' => $opens->copy()->addMinutes(30), 'actor_user_id' => $child->id,
+            ]);
+        }
+        $day->addDay();
+    }
+}
+
+function chapAge(Pet $pet, string $utc): ?int
+{
+    return app(LifeStageService::class)->ageMonthsAt($pet->fresh(), Carbon::parse($utc, 'UTC'));
+}
+
+function chapSwitch(string $mode = 'everyone'): void
+{
+    DB::table('app_settings')->updateOrInsert(['key' => AppSettingsService::CHAPTERS_KEY], ['value' => json_encode(['mode' => $mode, 'test_parent_ids' => []]), 'created_at' => now(), 'updated_at' => now()]);
+    Cache::flush();
+}
+
+function chapBuy(User $parent, string $tx = 'tx-ch2'): void
+{
+    app('auth')->forgetGuards();
+    postJson('/api/webhooks/revenuecat', ['event' => [
+        'id' => (string) Str::uuid(), 'type' => 'NON_RENEWING_PURCHASE',
+        'app_user_id' => (string) $parent->id, 'original_app_user_id' => null, 'aliases' => [],
+        'product_id' => 'petprep_chapter_2', 'store' => 'APP_STORE', 'environment' => 'PRODUCTION',
+        'transaction_id' => $tx, 'purchased_at_ms' => Carbon::now()->getTimestampMs(),
+        'expiration_at_ms' => null, 'event_timestamp_ms' => Carbon::now()->getTimestampMs(),
+    ]], ['Authorization' => 'Bearer '.CHAP_RC_SECRET])->assertOk();
+}
+
+/** Chapter 1 done with a certificate (86 %) and chapter 2 available. */
+function chapFinishChapterOne(): array
+{
+    [$parent, $child, $pet] = chapFamily();
+    chapPlant($pet, $child, 86, '2026-10-06');
+    chapAt(CHAP_END1);
+    app(ChallengeCertificateService::class)->processCompletions();
+
+    return [$parent, $child, $pet->fresh()];
+}
+
+describe('O1 — ageing stops at the end of a chapter', function () {
+    it('freezes a challenge puppy at 14 months and never changes stage after it', function () {
+        [, , $pet] = chapFamily();
+        expect($pet->plan)->toBe(PetPlan::Challenge)
+            ->and(chapAge($pet, '2026-12-28 07:00:00'))->toBe(13)
+            ->and(chapAge($pet, '2026-12-28 09:00:00'))->toBe(14)
+            ->and(chapAge($pet, '2027-03-01 09:00:00'))->toBe(14)
+            ->and(chapAge($pet, '2028-01-01 09:00:00'))->toBe(14);
+
+        chapAt('2027-03-01 09:00:00');
+        $next = app(LifeStageService::class)->nextTransition($pet->fresh(), now());
+        expect($next)->toBeNull();
+    });
+
+    it('keeps the age a pet had at the chapters deploy (age_frozen_at)', function () {
+        [, , $pet] = chapFamily();
+        DB::table('pets')->where('id', $pet->id)->update(['age_frozen_at' => '2027-02-01 09:00:00']);
+
+        expect(chapAge($pet, '2027-02-01 09:00:00'))->toBe(19)
+            ->and(chapAge($pet, '2027-06-01 09:00:00'))->toBe(19);
+    });
+
+    it('the deploy step freezes only challenge pets whose 12 weeks are over, at their age that day', function () {
+        [, , $done] = chapFamily();
+        [, , $running] = chapFamily(['born_at' => Carbon::parse('2027-01-01 08:00:00', 'UTC')]);
+
+        chapAt('2027-02-01 09:00:00');
+        expect(ChapterService::freezeFinishedChapterOne(now()))->toBe(1)
+            ->and($done->fresh()->age_frozen_at?->utc()->toDateTimeString())->toBe('2027-02-01 09:00:00')
+            ->and($running->fresh()->age_frozen_at)->toBeNull()
+            // 2 + 17 weeks: the age it had that day, never back to 14.
+            ->and(chapAge($done, '2027-02-01 09:00:00'))->toBe(19)
+            ->and(chapAge($done, '2027-05-01 09:00:00'))->toBe(19)
+            // Twice: nothing more.
+            ->and(ChapterService::freezeFinishedChapterOne(now()))->toBe(0);
+    });
+
+    it('never freezes a free pet', function () {
+        [, $child] = chapFamily();
+        $pet = disableHygieneEvents(Pet::factory()->mutt()->freePlan()->create(['user_id' => User::factory()->child()->create()->id, 'arrival_age_months' => 2, 'born_at' => Carbon::parse(CHAP_BORN, 'UTC')]));
+        expect($pet->fresh()->plan)->toBe(PetPlan::Free);
+
+        expect(chapAge($pet, '2027-03-01 09:00:00'))->toBeGreaterThan(14);
+    });
+
+    it('drops a first birthday that falls after the freeze', function () {
+        [, , $pet] = chapFamily(['arrival_age_months' => 1]);
+        // 1 month + 11 weeks = 12 months, inside chapter 1: the birthday stays.
+        expect(app(PetBirthdayService::class)->birthdayAt($pet->fresh(), now()))->not->toBeNull();
+
+        DB::table('pets')->where('id', $pet->id)->update(['age_frozen_at' => '2026-11-01 00:00:00']);
+        expect(app(PetBirthdayService::class)->birthdayAt($pet->fresh(), now()))->toBeNull();
+    });
+});
+
+describe('offer', function () {
+    it('is unavailable while the switch is off, then available once chapter 1 is over for every child', function () {
+        [$parent, $child, $pet] = chapFamily();
+        chapPlant($pet, $child, 86, '2026-10-06');
+        $chapters = app(ChapterService::class);
+
+        chapAt('2026-12-01 10:00:00');
+        expect($chapters->offerStatus($pet->fresh()))->toBe('unavailable');
+        chapSwitch();
+        expect($chapters->offerStatus($pet->fresh()))->toBe('not_finished');
+
+        chapAt(CHAP_END1);
+        // Chapter over on the clock, but the child's certificate row is not written yet.
+        expect($chapters->offerStatus($pet->fresh()))->toBe('not_finished');
+        app(ChallengeCertificateService::class)->processCompletions();
+        expect($chapters->offerStatus($pet->fresh()))->toBe('available');
+
+        actingAsRole($parent);
+        getJson("/api/parent/pets/{$pet->id}/chapters")->assertOk()
+            ->assertJsonPath('chapter', 1)
+            ->assertJsonPath('weeks_total', 12)
+            ->assertJsonPath('ended', true)
+            ->assertJsonPath('age_frozen', false)
+            ->assertJsonPath('next.chapter', 2)
+            ->assertJsonPath('next.status', 'available')
+            ->assertJsonPath('next.product_id', 'petprep_chapter_2')
+            ->assertJsonPath('next.weeks_total', 8);
+    });
+
+    it('offers the test families only in test mode', function () {
+        [$parent, , $pet] = chapFinishChapterOne();
+        app(AppSettingsService::class)->updateChapters(User::factory()->parent()->create(), ChaptersMode::TestFamilies, [$parent->id]);
+        Cache::flush();
+        expect(app(ChapterService::class)->offerStatus($pet->fresh()))->toBe('available');
+
+        $other = User::factory()->parent()->create();
+        app(AppSettingsService::class)->updateChapters(User::factory()->parent()->create(), ChaptersMode::TestFamilies, [$other->id]);
+        Cache::flush();
+        expect(app(ChapterService::class)->offerStatus($pet->fresh()))->toBe('unavailable');
+    });
+
+    it('is not offered for a dog that did not arrive as a puppy, a game over or another family', function () {
+        chapSwitch();
+        [$parent, , $pet] = chapFinishChapterOne();
+        DB::table('pets')->where('id', $pet->id)->update(['arrival_age_months' => 36]);
+        expect(app(ChapterService::class)->offerStatus($pet->fresh()))->toBe('not_puppy');
+
+        DB::table('pets')->where('id', $pet->id)->update(['arrival_age_months' => 2, 'is_game_over' => true]);
+        expect(app(ChapterService::class)->offerStatus($pet->fresh()))->toBe('game_over');
+
+        actingAsRole(User::factory()->parent()->create());
+        getJson("/api/parent/pets/{$pet->id}/chapters")->assertNotFound();
+    });
+});
+
+describe('purchase and start', function () {
+    it('credits the purchase, starts chapter 2 and lets the dog grow on from 14 months', function () {
+        chapSwitch();
+        [$parent, $child, $pet] = chapFinishChapterOne();
+        chapAt('2027-01-10 10:00:00');
+        chapBuy($parent);
+        expect(ChapterCredit::where('family_id', $pet->family_id)->whereNull('assigned_at')->count())->toBe(1);
+
+        actingAsRole($parent);
+        postJson("/api/parent/pets/{$pet->id}/chapters/start", ['product_id' => 'petprep_chapter_2'], ['Idempotency-Key' => 'tx-ch2'])
+            ->assertOk()
+            ->assertJsonPath('status', 'started')
+            ->assertJsonPath('chapter.chapter', 2)
+            ->assertJsonPath('chapter.weeks_total', 8)
+            ->assertJsonPath('chapter.next.status', 'last_chapter');
+
+        $pet = $pet->fresh();
+        expect($pet->chapter)->toBe(2)
+            ->and($pet->age_resumed_from_months)->toBe(14)
+            ->and($pet->virtualAgeInMonths())->toBe(0)
+            ->and(chapAge($pet, '2027-01-17 10:00:01'))->toBe(15)
+            ->and(chapAge($pet, '2027-03-07 10:00:01'))->toBe(22)
+            // Chapter 2 over (8 weeks): frozen at 22.
+            ->and(chapAge($pet, '2027-06-01 10:00:00'))->toBe(22)
+            // Before the chapter the old age stays.
+            ->and(chapAge($pet, '2026-12-01 10:00:00'))->toBe(10);
+
+        // The same purchase again: already started, no second credit used.
+        postJson("/api/parent/pets/{$pet->id}/chapters/start", ['product_id' => 'petprep_chapter_2'], ['Idempotency-Key' => 'tx-ch2'])
+            ->assertOk()->assertJsonPath('status', 'already_started');
+    });
+
+    it('answers 409 no_credit before the webhook and 422 for an unknown product or a pet that is not finished', function () {
+        chapSwitch();
+        [$parent, , $pet] = chapFinishChapterOne();
+        actingAsRole($parent);
+        postJson("/api/parent/pets/{$pet->id}/chapters/start", ['product_id' => 'petprep_chapter_2'])
+            ->assertStatus(409)->assertJsonPath('reason', 'no_credit');
+        postJson("/api/parent/pets/{$pet->id}/chapters/start", ['product_id' => 'petprep_challenge_12w'])
+            ->assertStatus(422)->assertJsonPath('reason', 'unknown_product');
+
+        [$parent2, , $young] = chapFamily();
+        chapAt('2026-11-01 10:00:00');
+        chapBuy($parent2, 'tx-young');
+        actingAsRole($parent2);
+        postJson("/api/parent/pets/{$young->id}/chapters/start", ['product_id' => 'petprep_chapter_2'])
+            ->assertStatus(422)->assertJsonPath('reason', 'not_available');
+        expect(ChapterCredit::where('transaction_id', 'tx-young')->value('assigned_at'))->toBeNull();
+    });
+
+    it('a refund ends the started chapter: the dog stops growing and no certificate comes', function () {
+        chapSwitch();
+        [$parent, $child, $pet] = chapFinishChapterOne();
+        chapAt('2027-01-10 10:00:00');
+        chapBuy($parent);
+        app(ChapterService::class)->start($pet->fresh(), $parent, 'petprep_chapter_2', 'tx-ch2');
+
+        chapAt('2027-01-20 10:00:00');
+        app('auth')->forgetGuards();
+        postJson('/api/webhooks/revenuecat', ['event' => [
+            'id' => (string) Str::uuid(), 'type' => 'CANCELLATION', 'app_user_id' => (string) $parent->id, 'aliases' => [],
+            'product_id' => 'petprep_chapter_2', 'store' => 'APP_STORE', 'environment' => 'PRODUCTION', 'transaction_id' => 'tx-ch2',
+            'purchased_at_ms' => Carbon::now()->getTimestampMs(), 'expiration_at_ms' => null, 'event_timestamp_ms' => Carbon::now()->getTimestampMs(),
+        ]], ['Authorization' => 'Bearer '.CHAP_RC_SECRET])->assertOk();
+
+        $pet = $pet->fresh();
+        expect($pet->chapter_revoked_at)->not->toBeNull()
+            ->and(chapAge($pet, '2027-01-20 10:00:00'))->toBe(15)
+            ->and(chapAge($pet, '2027-04-01 10:00:00'))->toBe(15);
+
+        chapPlant($pet, $child, 100, '2027-01-11');
+        chapAt('2027-03-08 10:00:00');
+        app(ChallengeCertificateService::class)->processCompletions();
+        expect(ChallengeCertificate::where('pet_id', $pet->id)->where('chapter', 2)->count())->toBe(0);
+    });
+});
+
+describe('chapter 2 certificate', function () {
+    it('ends 56 days after the purchase; without the teen commands it is a report (O4)', function () {
+        chapSwitch();
+        [$parent, $child, $pet] = chapFinishChapterOne();
+        chapAt('2027-01-10 10:00:00');
+        chapBuy($parent);
+        app(ChapterService::class)->start($pet->fresh(), $parent, 'petprep_chapter_2', null);
+        chapPlant($pet, $child, 100, '2027-01-11');
+
+        app(ChallengeCertificateService::class)->processCompletions(Carbon::parse('2027-03-07 09:59:00', 'UTC'));
+        expect(ChallengeCertificate::where('pet_id', $pet->id)->where('chapter', 2)->count())->toBe(0);
+
+        chapAt('2027-03-07 10:00:00');
+        app(ChallengeCertificateService::class)->processCompletions();
+        $row = ChallengeCertificate::where('pet_id', $pet->id)->where('chapter', 2)->first();
+        expect($row)->not->toBeNull()
+            ->and($row->outcome)->toBe(CertificateOutcome::Report)
+            ->and($row->reason)->toBe(CertificateReason::Milestone)
+            ->and($row->care_score)->toBe(100)
+            ->and($row->started_at->utc()->toDateTimeString())->toBe('2027-01-10 10:00:00')
+            // Chapter 1's certificate stays.
+            ->and(ChallengeCertificate::where('pet_id', $pet->id)->where('chapter', 1)->value('outcome'))->toBe(CertificateOutcome::Certificate);
+    });
+
+    it('renders a chapter-2 certificate with its own title', function () {
+        $pdf = app(CertificatePdfRenderer::class)->render([
+            'locale' => 'sl', 'child_name' => 'Maja', 'pet_name' => 'Luna', 'breed_label' => 'Labradorec',
+            'care_score' => 90, 'number' => 'PP-2027-000001', 'completed_local_date' => '2027-03-07', 'species' => 'dog', 'chapter' => 2,
+        ]);
+        expect(CertificatePdfRenderer::pageCount($pdf))->toBe(1);
+    });
+});

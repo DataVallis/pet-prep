@@ -188,7 +188,9 @@ class FamilyDashboardService
                 $counts = $this->countsByType($actionCounts->get($child->id, collect()));
                 $stepRow = $steps->get($child->id);
                 $certificate = $current === null ? null
-                    : $certificates->first(fn (ChallengeCertificate $c) => $c->child_user_id === $child->id && $c->pet_id === $current->id);
+                    : $certificates->first(fn (ChallengeCertificate $c) => $c->child_user_id === $child->id && $c->pet_id === $current->id
+                        // Chapters: the CURRENT chapter's row only (null while chapter 2 runs; earlier ones stay in GET /certificates).
+                        && (int) $c->chapter === $current->chapterNumber());
 
                 return [
                     'id' => $child->id,

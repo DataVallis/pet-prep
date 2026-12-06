@@ -172,6 +172,18 @@ class AccountExportService
                     'assigned_at' => $this->iso($r->assigned_at),
                     'revoked_at' => $this->iso($r->revoked_at),
                 ])->all(),
+            // Chapters (CHAPTERS_SPEC): the family's chapter purchases (store product, when, which pet).
+            'chapter_purchases' => DB::table('chapter_credits')->where('family_id', $family->id)->orderBy('purchased_at')->orderBy('id')
+                ->get(['product_id', 'chapter', 'store', 'purchased_at', 'pet_id', 'assigned_at', 'revoked_at'])
+                ->map(fn ($r) => [
+                    'product_id' => $r->product_id,
+                    'chapter' => (int) $r->chapter,
+                    'store' => $r->store,
+                    'purchased_at' => $this->iso($r->purchased_at),
+                    'pet_id' => $r->pet_id,
+                    'assigned_at' => $this->iso($r->assigned_at),
+                    'revoked_at' => $this->iso($r->revoked_at),
+                ])->all(),
             // M5-R09b: which breed facts each member read; the child's automatic sheets.
             'breed_facts' => $this->breedFacts(array_merge($parentIds, $childIds), $petIds),
             'scores' => $this->scores($family, $parent),
@@ -456,6 +468,11 @@ class AccountExportService
                 'challenge_started_at' => $this->iso($pet->challenge_started_at),
                 // M6-U03: the parent kept the Care Score so far at that upgrade.
                 'challenge_score_kept' => (bool) $pet->challenge_score_kept,
+                // Chapters (CHAPTERS_SPEC): the current chapter, its start, a refund, the age freeze (O1).
+                'chapter' => $pet->chapterNumber(),
+                'chapter_started_at' => $this->iso($pet->chapter_started_at),
+                'chapter_revoked_at' => $this->iso($pet->chapter_revoked_at),
+                'age_frozen_at' => $this->iso($pet->ageFreezeAt()),
                 'metrics' => $pet->displayMetrics(),
                 'daily_step_count' => (int) $pet->daily_step_count,
                 // M5-R06-05: the Maine Coon's matted coat (null = not matted).

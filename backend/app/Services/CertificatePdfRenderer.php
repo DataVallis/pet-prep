@@ -27,18 +27,29 @@ class CertificatePdfRenderer
      * `species` picks the care sentence: a cat's names play and the litter box, never walks
      * (missing = dog, the only species before M5-R06).
      *
-     * @param  array{locale: string, child_name: string, pet_name: string, breed_label: string, care_score: int, number: string, completed_local_date: string, species?: string}  $data
+     * @param  array{locale: string, child_name: string, pet_name: string, breed_label: string, care_score: int, number: string, completed_local_date: string, species?: string, chapter?: int}  $data
      */
     public function render(array $data): string
     {
         $locale = $data['locale'];
+        // Chapters (CHAPTERS_SPEC §3.5): a chapter ≥ 2 certificate takes its own title, eyebrow,
+        // sentence and duration from `certificate.chapter<N>.<key>`, every other text is shared.
+        $chapter = (int) ($data['chapter'] ?? 1);
+        $text = function (string $key) use ($chapter, $locale): string {
+            $own = 'certificate.chapter'.$chapter.'.'.$key;
+            if ($chapter > 1 && trans()->has($own, $locale, false)) {
+                return (string) trans($own, [], $locale);
+            }
+
+            return (string) trans('certificate.'.$key, [], $locale);
+        };
 
         $html = view('certificates.certificate', [
             'locale' => $locale,
-            't' => fn (string $key): string => (string) trans('certificate.'.$key, [], $locale),
+            't' => $text,
             'childName' => $data['child_name'],
             'petName' => $data['pet_name'],
-            'sentence' => (string) trans('certificate.'.self::sentenceKey($data['species'] ?? null), [], $locale),
+            'sentence' => $text(self::sentenceKey($data['species'] ?? null)),
             'breedLabel' => $data['breed_label'],
             'careScore' => $data['care_score'],
             'number' => $data['number'],
@@ -76,7 +87,7 @@ class CertificatePdfRenderer
         $dompdf->loadHtml($html, 'UTF-8');
         $dompdf->setPaper('A4', 'portrait');
         $dompdf->render();
-        $dompdf->addInfo('Title', (string) trans('certificate.document_title', [], $locale));
+        $dompdf->addInfo('Title', $text('document_title'));
         $dompdf->addInfo('Creator', 'PetPrep');
         $dompdf->addInfo('Producer', 'PetPrep');
 

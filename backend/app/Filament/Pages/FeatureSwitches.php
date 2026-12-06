@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Enums\CatsAvailability;
+use App\Enums\ChaptersMode;
 use App\Enums\UserRole;
 use App\Enums\ValidationSignalsMode;
 use App\Models\AppSettingChange;
@@ -97,6 +98,8 @@ class FeatureSwitches extends Page implements HasForms
             'partner_inquiries' => $settings->partnerInquiries(fresh: true),
             'validation_signals_mode' => $settings->storedValidationSignals(fresh: true)['mode']->value,
             'validation_signals_test_parent_ids' => array_map('strval', $settings->storedValidationSignals(fresh: true)['test_parent_ids']),
+            'chapters_mode' => $settings->storedChapters(fresh: true)['mode']->value,
+            'chapters_test_parent_ids' => array_map('strval', $settings->storedChapters(fresh: true)['test_parent_ids']),
         ]);
     }
 
@@ -154,6 +157,28 @@ class FeatureSwitches extends Page implements HasForms
                         Placeholder::make('validation_signals_help')
                             ->hiddenLabel()
                             ->content(new HtmlString(__('admin.features.validation_signals_help'))),
+                    ]),
+                // CHAPTERS_SPEC (David 2026-12-05): chapter 2 »Najstnik« — offer + start, default off.
+                Section::make(__('admin.features.chapters_section'))
+                    ->description(__('admin.features.chapters_description'))
+                    ->schema([
+                        Radio::make('chapters_mode')
+                            ->label(__('admin.features.chapters_mode'))
+                            ->options(collect(ChaptersMode::cases())->mapWithKeys(fn (ChaptersMode $m): array => [$m->value => $m->label()])->all())
+                            ->in(array_map(fn (ChaptersMode $m): string => $m->value, ChaptersMode::cases()))
+                            ->required()
+                            ->live(),
+                        Select::make('chapters_test_parent_ids')
+                            ->label(__('admin.features.test_parents'))
+                            ->multiple()
+                            ->searchable()
+                            ->getSearchResultsUsing(fn (string $search): array => self::parentsMatching($search))
+                            ->getOptionLabelsUsing(fn (array $values): array => self::parentLabels($values))
+                            ->required(fn (Get $get): bool => $get('chapters_mode') === ChaptersMode::TestFamilies->value)
+                            ->helperText(__('admin.features.test_parents_help')),
+                        Placeholder::make('chapters_help')
+                            ->hiddenLabel()
+                            ->content(new HtmlString(__('admin.features.chapters_help'))),
                     ]),
                 // M5-R21 (David 2026-10-14): unique vs shared AI media of paid breeds.
                 Section::make(__('admin.features.media_section'))
@@ -313,6 +338,12 @@ class FeatureSwitches extends Page implements HasForms
         $newSignalsIds = array_values(array_unique(array_map('intval', $signalsIds)));
         sort($newSignalsIds);
         $storedSignals = $settings->storedValidationSignals(fresh: true);
+        $chaptersMode = ChaptersMode::tryFrom((string) ($data['chapters_mode'] ?? '')) ?? ChaptersMode::Off;
+        /** @var list<int|string> $chaptersIds */
+        $chaptersIds = array_values($data['chapters_test_parent_ids'] ?? []);
+        $newChaptersIds = array_values(array_unique(array_map('intval', $chaptersIds)));
+        sort($newChaptersIds);
+        $storedChapters = $settings->storedChapters(fresh: true);
 
         try {
             // Each switch is written only when its own fields changed, so saving
@@ -355,6 +386,9 @@ class FeatureSwitches extends Page implements HasForms
             if ($signalsMode !== $storedSignals['mode'] || $newSignalsIds !== $storedSignals['test_parent_ids']) {
                 $settings->updateValidationSignals($this->admin(), $signalsMode, $signalsIds);
             }
+            if ($chaptersMode !== $storedChapters['mode'] || $newChaptersIds !== $storedChapters['test_parent_ids']) {
+                $settings->updateChapters($this->admin(), $chaptersMode, $chaptersIds);
+            }
         } catch (InvalidArgumentException $e) {
             Notification::make()->title(__('admin.features.not_saved'))->body($e->getMessage())->danger()->send();
 
@@ -376,7 +410,8 @@ class FeatureSwitches extends Page implements HasForms
             .' · '.__('admin.features.saved_body_app_error_reports', ['state' => $settings->appErrorReports(fresh: true) ? __('admin.features.state_media_on') : __('admin.features.state_media_off')])
             .' · '.__('admin.features.saved_body_video_compression', ['state' => $settings->videoCompression(fresh: true) ? __('admin.features.state_media_on') : __('admin.features.state_media_off')])
             .' · '.__('admin.features.saved_body_partner_inquiries', ['state' => $settings->partnerInquiries(fresh: true) ? __('admin.features.state_media_on') : __('admin.features.state_media_off')])
-            .' · '.__('admin.features.saved_body_validation_signals', ['mode' => $settings->storedValidationSignals(fresh: true)['mode']->label()]))->success()->send();
+            .' · '.__('admin.features.saved_body_validation_signals', ['mode' => $settings->storedValidationSignals(fresh: true)['mode']->label()])
+            .' · '.__('admin.features.saved_body_chapters', ['mode' => $settings->storedChapters(fresh: true)['mode']->label()]))->success()->send();
     }
 
     /**
@@ -385,7 +420,7 @@ class FeatureSwitches extends Page implements HasForms
     public function getChanges(): Collection
     {
         return AppSettingChange::with('user:id,name,email')
-            ->whereIn('key', [AppSettingsService::CATS_KEY, AppSettingsService::UNIQUE_MEDIA_KEY, AppSettingsService::STATE_MEDIA_KEY, AppSettingsService::PHASE_CLIPS_KEY, AppSettingsService::FRUGAL_CLIPS_KEY, AppSettingsService::QUALITY_CHECK_KEY, AppSettingsService::APP_ERROR_REPORTS_KEY, AppSettingsService::VIDEO_COMPRESSION_KEY, AppSettingsService::GIFT_VOUCHERS_KEY, AppSettingsService::PROMISE_KIT_KEY, AppSettingsService::PARTNER_INQUIRIES_KEY, AppSettingsService::VALIDATION_SIGNALS_KEY])
+            ->whereIn('key', [AppSettingsService::CATS_KEY, AppSettingsService::UNIQUE_MEDIA_KEY, AppSettingsService::STATE_MEDIA_KEY, AppSettingsService::PHASE_CLIPS_KEY, AppSettingsService::FRUGAL_CLIPS_KEY, AppSettingsService::QUALITY_CHECK_KEY, AppSettingsService::APP_ERROR_REPORTS_KEY, AppSettingsService::VIDEO_COMPRESSION_KEY, AppSettingsService::GIFT_VOUCHERS_KEY, AppSettingsService::PROMISE_KIT_KEY, AppSettingsService::PARTNER_INQUIRIES_KEY, AppSettingsService::VALIDATION_SIGNALS_KEY, AppSettingsService::CHAPTERS_KEY])
             ->latest('id')->limit(20)->get();
     }
 

@@ -21,6 +21,7 @@ use Illuminate\Support\Carbon;
  * @property int $family_id
  * @property int $pet_id
  * @property int $child_user_id
+ * @property int $chapter 1 = the 12-week challenge, 2 = »Najstnik« (CHAPTERS_SPEC)
  * @property string|null $number
  * @property CertificateOutcome $outcome
  * @property CertificateReason|null $reason
@@ -45,7 +46,7 @@ class ChallengeCertificate extends Model
      * @var list<string>
      */
     protected $fillable = [
-        'family_id', 'pet_id', 'child_user_id', 'number', 'outcome', 'reason', 'care_score',
+        'family_id', 'pet_id', 'child_user_id', 'chapter', 'number', 'outcome', 'reason', 'care_score',
         'started_at', 'completed_at', 'completed_local_date', 'species', 'breed_type', 'default_pet_name',
         'child_name', 'pet_name', 'locale', 'generated_at', 'pdf_path', 'generated_by_user_id', 'notified_at',
     ];
@@ -66,6 +67,7 @@ class ChallengeCertificate extends Model
             'outcome' => CertificateOutcome::class,
             'reason' => CertificateReason::class,
             'care_score' => 'integer',
+            'chapter' => 'integer',
             'started_at' => 'datetime',
             'completed_at' => 'datetime',
             'species' => Species::class,

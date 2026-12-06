@@ -95,12 +95,20 @@ class ChallengeCertificateService
     /** A pet whose end cannot be computed now (open payment lock) is looked at again this much later. */
     public const LOCKED_RECHECK_HOURS = 6;
 
+    private ?ChapterService $chapterService = null;
+
     public function __construct(
         private readonly CareScoreService $scores,
         private readonly NotificationService $notifications,
         private readonly CertificatePdfRenderer $renderer,
         private readonly PetMediaService $media,
     ) {}
+
+    /** Resolved lazily (ChapterService needs this service — no constructor cycle). */
+    private function chapters(): ChapterService
+    {
+        return $this->chapterService ??= app(ChapterService::class);
+    }
 
     public function disk(): Filesystem
     {
@@ -123,7 +131,8 @@ class ChallengeCertificateService
     public function processCompletions(?CarbonInterface $now = null): array
     {
         $now = CarbonImmutable::instance($now ?? now())->utc();
-        $cutoff = $now->subDays(self::CHALLENGE_DAYS);
+        // The shortest chapter: a superset pre-filter, processPet() checks each pet's own length.
+        $cutoff = $now->subDays(min(ChapterService::CHAPTER_DAYS));
         $launch = self::launchedAt();
 
         // Lower bound of a caretaker's start (completion ≥ start + 84 days).
@@ -132,14 +141,16 @@ class ChallengeCertificateService
         // M6-U01: an upgraded free pet's challenge starts at the purchase — the child's
         // CHALLENGE start = max(their start, pets.challenge_started_at); still NULL while
         // the child has not started (GREATEST alone would ignore that NULL).
-        $start = "(CASE WHEN {$caretakerStart} IS NULL THEN NULL ELSE GREATEST({$caretakerStart}, pets.challenge_started_at) END)";
+        // Chapters: chapter ≥ 2 starts at its purchase (pets.chapter_started_at) — same as Pet::challengeClockStart().
+        $start = "(CASE WHEN {$caretakerStart} IS NULL THEN NULL ELSE GREATEST({$caretakerStart}, COALESCE(pets.chapter_started_at, pets.challenge_started_at)) END)";
         $pending = fn ($q) => $q->selectRaw('1')
             ->from('pet_caretakers as c')
             ->whereColumn('c.pet_id', 'pets.id')
             ->whereNotNull('c.user_id')
             ->whereNull('c.ended_at')
             ->whereNotExists(fn ($q) => $q->selectRaw('1')->from('challenge_certificates as cc')
-                ->whereColumn('cc.pet_id', 'c.pet_id')->whereColumn('cc.child_user_id', 'c.user_id'));
+                ->whereColumn('cc.pet_id', 'c.pet_id')->whereColumn('cc.child_user_id', 'c.user_id')
+                ->whereColumn('cc.chapter', 'pets.chapter'));
 
         $pets = Pet::born()
             ->where('plan', PetPlan::Challenge->value)
@@ -194,7 +205,14 @@ class ChallengeCertificateService
         $closedThrough = $pet->routines_closed_through !== null ? substr((string) $pet->routines_closed_through, 0, 10) : null;
         $caretakers = PetCaretaker::where('pet_id', $pet->id)->orderBy('id')->get();
         $contracts = PetContract::where('pet_id', $pet->id)->get(['pet_id', 'user_id', 'signed_at']);
-        $existing = ChallengeCertificate::where('pet_id', $pet->id)->pluck('child_user_id')->map(fn ($id) => (int) $id)->all();
+        // Chapters: one row per (pet, child, chapter); a refunded chapter ≥ 2 gets none.
+        if ($pet->chapter_revoked_at !== null) {
+            $this->setNextCheck($pet, null);
+
+            return 0;
+        }
+        $chapter = $pet->chapterNumber();
+        $existing = ChallengeCertificate::where('pet_id', $pet->id)->where('chapter', $chapter)->pluck('child_user_id')->map(fn ($id) => (int) $id)->all();
         $gameOverAt = $pet->is_game_over ? $this->gameOverAt($pet) : null;
 
         $next = null;
@@ -267,6 +285,8 @@ class ChallengeCertificateService
 
                 [$outcome, $reason] = match (true) {
                     $gameOver => [CertificateOutcome::Report, CertificateReason::GameOver],
+                    // O4 (David 2026-12-05): chapter 2 also needs its milestone (every teen command learned).
+                    $score >= self::CERTIFICATE_MIN_SCORE && ! $this->chapters()->milestoneMet($pet) => [CertificateOutcome::Report, CertificateReason::Milestone],
                     $score >= self::CERTIFICATE_MIN_SCORE => [CertificateOutcome::Certificate, null],
                     default => [CertificateOutcome::Report, CertificateReason::LowScore],
                 };
@@ -292,36 +312,13 @@ class ChallengeCertificateService
     }
 
     /**
-     * The instant a challenge that started at $start reaches 84 program days
-     * (payment-lock time does not count), or null while an open payment lock
-     * keeps the clock standing still before that point.
+     * The instant a challenge (chapter) that started at $start reaches the pet's current
+     * chapter's program days (84 / 56 — Pet::chapterDays(); payment-lock time does not
+     * count), or null while an open payment lock keeps the clock standing still before it.
      */
     public function completionAt(Pet $pet, CarbonImmutable $start): ?CarbonImmutable
     {
-        $target = self::CHALLENGE_DAYS * 86400;
-        $t = $start->addSeconds($target);
-
-        foreach ($pet->paymentLockSpans() as [$from, $to]) {
-            if ($to === null && $from < $t->getTimestamp()) {
-                return null; // locked now, before the end — the clock stands still
-            }
-        }
-
-        // Each lock inside [start, t) pushes t further; at most one step per span.
-        for ($i = 0; $i <= count($pet->paymentLockSpans()) + 1; $i++) {
-            $next = $start->addSeconds($target + $pet->programSecondsPausedBetween($start, $t));
-            if ($next->equalTo($t)) {
-                return $t;
-            }
-            $t = $next;
-            foreach ($pet->paymentLockSpans() as [$from, $to]) {
-                if ($to === null && $from < $t->getTimestamp()) {
-                    return null;
-                }
-            }
-        }
-
-        return $t;
+        return $pet->programCompletionAt($start, $pet->chapterDays());
     }
 
     /**
@@ -351,8 +348,9 @@ class ChallengeCertificateService
         }
 
         $start = $start !== null && $start->lessThan($bornAt) ? $bornAt : $start;
-        if ($start !== null && $pet->challenge_started_at !== null) {
-            $upgrade = CarbonImmutable::instance($pet->challenge_started_at)->utc();
+        // Chapters: chapter ≥ 2 starts at its purchase (Pet::challengeClockStart()).
+        $upgrade = $pet->challengeClockStart();
+        if ($start !== null && $upgrade !== null) {
             $start = $start->lessThan($upgrade) ? $upgrade : $start;
         }
 
@@ -385,7 +383,8 @@ class ChallengeCertificateService
         return DB::transaction(function () use ($pet, $childId, $start, $endAt, $localDate, $score, $outcome, $reason): ?ChallengeCertificate {
             $locked = Pet::whereKey($pet->id)->lockForUpdate()->first();
             if ($locked === null
-                || ChallengeCertificate::where('pet_id', $pet->id)->where('child_user_id', $childId)->exists()) {
+                || $locked->chapterNumber() !== $pet->chapterNumber()
+                || ChallengeCertificate::where('pet_id', $pet->id)->where('child_user_id', $childId)->where('chapter', $locked->chapterNumber())->exists()) {
                 return null;
             }
 
@@ -393,6 +392,7 @@ class ChallengeCertificateService
                 'family_id' => $locked->family_id,
                 'pet_id' => $locked->id,
                 'child_user_id' => $childId,
+                'chapter' => $locked->chapterNumber(),
                 'number' => $outcome === CertificateOutcome::Certificate ? $this->allocateNumber((int) substr($localDate, 0, 4)) : null,
                 'outcome' => $outcome,
                 'reason' => $reason,
@@ -464,6 +464,7 @@ class ChallengeCertificateService
                 'number' => (string) $locked->number,
                 'completed_local_date' => $locked->localDate(),
                 'species' => $locked->species->value,
+                'chapter' => (int) $locked->chapter,
             ]);
 
             // Same path on every regenerate: written to a temp file, then renamed over
@@ -547,7 +548,7 @@ class ChallengeCertificateService
 
         /** @var 'certificate'|'report' $outcome */
         $outcome = $certificate->outcome->value;
-        /** @var 'low_score'|'game_over'|null $reason */
+        /** @var 'low_score'|'game_over'|'milestone'|null $reason */
         $reason = $certificate->reason?->value;
         /** @var 'en'|'sl'|null $savedLocale */
         $savedLocale = $certificate->locale;
@@ -573,6 +574,7 @@ class ChallengeCertificateService
             locale: $savedLocale,
             defaults: $defaults,
             pdfUrl: $this->signedPdfUrl($certificate, $expires),
+            chapter: (int) $certificate->chapter,
         );
     }
 
@@ -584,7 +586,9 @@ class ChallengeCertificateService
      */
     public function childPayload(Pet $pet, User $child, string $timezone): ?ChildCertificatePayload
     {
-        $certificate = ChallengeCertificate::where('pet_id', $pet->id)->where('child_user_id', $child->id)->first();
+        // Chapters: the CURRENT chapter's row only (null while a later chapter runs).
+        $certificate = ChallengeCertificate::where('pet_id', $pet->id)->where('child_user_id', $child->id)
+            ->where('chapter', $pet->chapterNumber())->first();
         if ($certificate === null) {
             return null;
         }
