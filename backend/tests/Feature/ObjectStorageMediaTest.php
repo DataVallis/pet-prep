@@ -154,7 +154,9 @@ it('builds a real presigned Hetzner URL from the disk config (aws-sdk, no networ
     $url = $disk->temporaryUrl('12/idle-g1.mp4', now()->addMinutes(5), ['ResponseContentType' => 'video/mp4']);
 
     expect($url)->toStartWith('https://petprep-media.fsn1.your-objectstorage.com/pet-media/12/idle-g1.mp4?')
-        ->toContain('X-Amz-Signature=')->toContain('X-Amz-Expires=300')->toContain('response-content-type=video%2Fmp4')
+        // The SDK subtracts its own time() from the expiry: a second boundary between now() and that
+        // call gives 299 (CI 2026-12-06) — the lifetime is right either way.
+        ->toContain('X-Amz-Signature=')->toMatch('/X-Amz-Expires=(299|300)(&|$)/')->toContain('response-content-type=video%2Fmp4')
         ->not->toContain('test-secret');
     Http::assertNothingSent();
 });
@@ -435,6 +437,63 @@ describe('media:move-to-object-storage', function () {
         });
 
         expect($counts)->toMatchArray(['total' => 1, 'copied' => 1, 'vanished' => 1, 'failed' => 0]);
+    });
+
+    it('--to-local copies files made while on s3 (and pruned ones) back to the local disk; deletes nothing (rollback)', function () {
+        [, , $pet] = osFamilyPet();
+        osStored($pet); // local + copied below
+        $this->artisan('media:move-to-object-storage')->assertSuccessful();
+        osUseObjectStorage();
+        osStored($pet, disk: 'pet_media_s3', state: 'sleeping'); // made while on s3: bucket only
+        Storage::disk('pet_media')->delete("{$pet->id}/idle-g1.mp4"); // pruned
+        Storage::disk('pet_media')->put('999/idle-g1.mp4', OS_MP4); // orphan stays
+
+        $this->artisan('media:move-to-object-storage --to-local --dry-run')->assertSuccessful();
+        expect(Storage::disk('pet_media')->exists("{$pet->id}/sleeping-g1.mp4"))->toBeFalse();
+
+        $this->artisan('media:move-to-object-storage --to-local --verify')->assertSuccessful();
+
+        foreach (["{$pet->id}/idle-g1.mp4", "{$pet->id}/sleeping-g1.mp4"] as $path) {
+            expect(Storage::disk('pet_media')->get($path))->toBe(Storage::disk('pet_media_s3')->get($path));
+        }
+        expect(Storage::disk('pet_media_s3')->allFiles())->toHaveCount(2)
+            ->and(Storage::disk('pet_media')->exists('999/idle-g1.mp4'))->toBeTrue();
+
+        $counts = app(ObjectStorageMover::class)->runBack(verify: true);
+        expect($counts)->toMatchArray(['total' => 2, 'copied' => 0, 'already' => 2, 'verified' => 2, 'failed' => 0]);
+    });
+
+    it('--to-local repairs a same-size local file with other bytes under --verify, resumes with --limit', function () {
+        [, , $pet] = osFamilyPet();
+        osUseObjectStorage();
+        osStored($pet, disk: 'pet_media_s3');
+        osStored($pet, disk: 'pet_media_s3', state: 'sleeping');
+        osStored($pet, disk: 'pet_media_s3', kind: 'image');
+
+        $this->artisan('media:move-to-object-storage --to-local --limit=2')->assertSuccessful();
+        expect(Storage::disk('pet_media')->allFiles())->toHaveCount(2);
+        $this->artisan('media:move-to-object-storage --to-local')->assertSuccessful();
+        expect(Storage::disk('pet_media')->allFiles())->toHaveCount(3);
+
+        $path = "{$pet->id}/idle-g1.mp4";
+        $good = Storage::disk('pet_media_s3')->get($path);
+        Storage::disk('pet_media')->put($path, str_repeat('X', strlen($good)));
+        $this->artisan('media:move-to-object-storage --to-local --verify')->assertSuccessful()
+            ->expectsOutputToContain('mismatch repaired');
+        expect(Storage::disk('pet_media')->get($path))->toBe($good);
+    });
+
+    it('--to-local refuses while the local disk is live (except --dry-run) and with --prune-local', function () {
+        [, , $pet] = osFamilyPet();
+        osStored($pet, disk: 'pet_media_s3');
+
+        $this->artisan('media:move-to-object-storage --to-local')->assertFailed()
+            ->expectsOutputToContain('already live');
+        $this->artisan('media:move-to-object-storage --to-local --dry-run')->assertSuccessful();
+        osUseObjectStorage();
+        $this->artisan('media:move-to-object-storage --to-local --verify --prune-local --force')->assertFailed();
+
+        expect(Storage::disk('pet_media')->allFiles())->toBe([]);
     });
 
     it('makes no HTTP call (zero AI spend)', function () {
