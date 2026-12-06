@@ -112,7 +112,7 @@
    3. Privzete izbire lahko spremeniš (DECISIONS 11. 11.).
 23. **Stripe trgovina — živi način (M6-S09; test + vračilo uspela 17. 11.):**
    1. Stripe (live) → *API keys* → omejen ključ »PetPrep server« (Checkout Sessions **Write**; Products, Prices, Payment Intents **Read**); *Webhooks* → `we_1UctcnEShsvVJ1lPeQADrDTx` → *Reveal* signing secret.
-   2. `/opt/petprep/.env`: `STRIPE_SECRET_KEY=<rk_live_…>`, `STRIPE_WEBHOOK_SECRET=<whsec_…>`, `STRIPE_PRICE_GIFT_VOUCHER=price_1UctcmEShsvVJ1lPS8vmaIBG`, `STRIPE_PRICE_PROMISE_KIT=price_1UctcnEShsvVJ1lPY0fK1Bdy`, `STRIPE_ACCEPT_TEST_MODE=false` → `docker compose restart app scheduler queue`.
+   2. `/opt/petprep/.env`: `STRIPE_SECRET_KEY=<rk_live_…>`, `STRIPE_WEBHOOK_SECRET=<whsec_…>`, `STRIPE_PRICE_GIFT_VOUCHER=price_1UctcmEShsvVJ1lPS8vmaIBG`, `STRIPE_PRICE_PROMISE_KIT=price_1UctcnEShsvVJ1lPY0fK1Bdy`, `STRIPE_ACCEPT_TEST_MODE=false` → `docker compose -f /opt/petprep/repo/backend/compose.production.yaml up -d --force-recreate --no-deps app reverb queue queue-broadcasts scheduler` (navaden `restart` `.env` ne prebere znova).
    3. Pošta (če še ni): `curio@petprep.si` (pošiljatelj) in `hello@petprep.si` na `mail.datavallis.com`; DNS `petprep.si`: SPF, DKIM, DMARC `p=none`. Stripe → *Business details* → *Support email* = naslov, ki ga bereš.
    4. PDF-ji kompleta, če še niso uvoženi: `petprep-promise-kit-pdfs.zip` → `scp` na strežnik → `unzip -o … -d /tmp/kit` → `docker compose -f compose.production.yaml cp /tmp/kit app:/tmp/kit` → `… exec -T app php artisan shop:import-files /tmp/kit`.
    5. `/admin` → *Feature switches* → **»Komplet Obljuba«** ON.
