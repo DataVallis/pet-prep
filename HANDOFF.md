@@ -199,6 +199,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-06 (thread session, opus + sonnet subagents, `claude/project-thread-7ra375`, language top-ups in one day)
+- David: »jezikovne dopolnitve naredimo danes, ne eno na uro / dan«. Paused the scheduled tasks »en jezik na uro« and »veterinarji 1 jezik na dan« while working (re-enabled after the merge). fr was done by the regular run (#796 / #1782). This thread: website #797 — barbet + icelandic_sheepdog in es/it/pt/nl/pl/cs/hr/sv, 27–39 new colour labels in 12 languages (A/B/C per LANGUAGE_RUNBOOK), homework round pl/cs/sv/da/fi/nb; pet-prep: 34 vet entries in pl + both queues ticked. Every register breed and colour label now exists in all 13 site languages; every vet entry in all 14.
+- Not verified: kennel-club names where no page was reachable (it/pt/hr Icelandic Sheepdog). Next: new colour photos from the nightly colour run need the next top-up (the hourly task picks them up).
+
 ### 2026-12-06 (thread session, opus, `claude/project-thread-kpipzh`, parental gate for Google Play)
 - Closed the debt »`healthConnectAdapter` opens the Play Store without the gate«: the walk overlay's »Odpri Google Play« (Health Connect missing / outdated, child side) now opens the existing parental gate first (`useParentalGate` in `WalkTrackerOverlay` `HealthCard`); only a correct answer calls `openStore()`. Checked every other `Linking` / share call: child-side exits are now all gated (certificate PDF already was); Terms / privacy links, push settings, data export share and invite share are parent-only screens; `openSettings` (system permission screens) stays ungated. Tests: `WalkTrackerOverlay.test.tsx` (gate shown, correct answer opens, wrong / cancel never opens). JS only → OTA.
 - Not verified: on an Android phone without Health Connect.

@@ -61,7 +61,8 @@
         "es": "Abierto las 24 horas, también para urgencias. Teléfono/WhatsApp +505 8966-5221.",
         "it": "Aperto 24 ore su 24, emergenze incluse. Telefono/WhatsApp +505 8966-5221.",
         "pt": "Aberto 24 horas, incluindo urgências. Telefone/WhatsApp +505 8966-5221.",
-        "nl": "Dag en nacht geopend, ook voor spoedgevallen. Telefoon/WhatsApp +505 8966-5221."
+        "nl": "Dag en nacht geopend, ook voor spoedgevallen. Telefoon/WhatsApp +505 8966-5221.",
+        "pl": "Otwarte całodobowo, także w nagłych przypadkach. Telefon/WhatsApp +505 8966-5221."
       }
     },
     {
@@ -91,7 +92,8 @@
         "es": "Abierto de lunes a sábado 8:00–18:00 h.",
         "it": "Aperto dal lunedì al sabato 8:00–18:00.",
         "pt": "Aberto de segunda a sábado, 8h00–18h00.",
-        "nl": "Geopend maandag t/m zaterdag 8.00–18.00 uur."
+        "nl": "Geopend maandag t/m zaterdag 8.00–18.00 uur.",
+        "pl": "Otwarte od poniedziałku do soboty 8:00–18:00."
       }
     },
     {
@@ -121,7 +123,8 @@
         "es": "Abierto de lunes a viernes 9:00–17:00 h, cerrado sábado y domingo.",
         "it": "Aperto dal lunedì al venerdì 9:00–17:00, chiuso sabato e domenica.",
         "pt": "Aberto de segunda a sexta-feira, 9h00–17h00, encerrado ao sábado e ao domingo.",
-        "nl": "Geopend maandag t/m vrijdag 9.00–17.00 uur, zaterdag en zondag gesloten."
+        "nl": "Geopend maandag t/m vrijdag 9.00–17.00 uur, zaterdag en zondag gesloten.",
+        "pl": "Otwarte od poniedziałku do piątku 9:00–17:00, w sobotę i niedzielę zamknięte."
       }
     }
   ],
