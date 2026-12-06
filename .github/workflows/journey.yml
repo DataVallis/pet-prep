@@ -1,0 +1,80 @@
+name: 12-week journey (child review)
+
+# The long simulation of an attentive child caring for a dog and a cat for 85 days
+# (backend/tests/Feature/TwelveWeekJourneyTest.php, child review 2026-12-06). Too long for
+# the sharded PR suite (20-min shards), so it is opt-in there (PETPREP_JOURNEY) and runs here:
+# on a PR that changes the test or this workflow, and on demand (Actions → Run workflow).
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - backend/tests/Feature/TwelveWeekJourneyTest.php
+      - .github/workflows/journey.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: journey-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  journey:
+    name: 12-week journey (dog + cat)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: testing
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_DATABASE: testing
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      PETPREP_JOURNEY: '1'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP & Extensions
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, xml, ctype, iconv, intl, pdo, pdo_pgsql, pgsql, redis, bcmath, gd, zip, sodium
+          coverage: none
+
+      - name: Composer cache dir
+        id: composer-cache
+        working-directory: backend
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer downloads
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ runner.os }}-php8.3-${{ hashFiles('backend/composer.lock') }}
+          restore-keys: composer-${{ runner.os }}-php8.3-
+
+      - name: Install PHP Dependencies
+        working-directory: backend
+        run: |
+          cp .env.example .env
+          composer install --prefer-dist --no-progress --no-interaction
+          php artisan key:generate
+
+      - name: Run the 12-week journey
+        working-directory: backend
+        run: php artisan test tests/Feature/TwelveWeekJourneyTest.php

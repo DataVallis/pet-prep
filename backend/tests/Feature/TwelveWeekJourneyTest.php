@@ -30,6 +30,10 @@ use Illuminate\Support\Facades\Queue;
 |  4. a life stage going backwards;
 |  5. no certificate row after the 84 program days.
 | Findings are collected and reported together (one failing list), not one by one.
+|
+| ~85 simulated days take far longer than a 20-minute CI shard: the test runs only with
+| PETPREP_JOURNEY=1 — in its own workflow (.github/workflows/journey.yml: PRs that touch
+| it, and Actions → Run workflow), locally: PETPREP_JOURNEY=1 php artisan test --filter=TwelveWeek.
 */
 
 const TWJ_TZ = 'Europe/Ljubljana';
@@ -177,6 +181,7 @@ function twjNextAction(User $child, array $s, string $species, array &$doneSteps
 }
 
 it('lets an attentive child care for a dog and a cat for 12 weeks without meeting a bug', function () {
+    $began = microtime(true);
     $start = Carbon::parse('2026-11-02 08:00', TWJ_TZ)->utc();
     Carbon::setTestNow($start);
 
@@ -199,6 +204,9 @@ it('lets an attentive child care for a dog and a cat for 12 weeks without meetin
         Carbon::setTestNow($hour);
         Artisan::call('pets:process-decay');
         $local = $hour->copy()->setTimezone(TWJ_TZ);
+        if ($local->hour === 0 && $local->dayOfWeekIso === 1) {
+            fwrite(STDERR, sprintf("[12 weeks] %s — %d s, findings so far: %d\n", $local->toDateString(), (int) (microtime(true) - $began), count($findings)));
+        }
         if ($local->hour < 7 || $local->hour >= 21) {
             continue;
         }
@@ -277,5 +285,6 @@ it('lets an attentive child care for a dog and a cat for 12 weeks without meetin
             .'; pushes '.json_encode($types->countBy()->all())."\n");
     }
 
+    fwrite(STDERR, "[12 weeks] findings:\n".implode("\n", array_values($findings))."\n");
     expect(array_values($findings))->toBe([]);
-});
+})->skip(getenv('PETPREP_JOURNEY') !== '1', 'long simulation — runs in .github/workflows/journey.yml (PETPREP_JOURNEY=1)');
