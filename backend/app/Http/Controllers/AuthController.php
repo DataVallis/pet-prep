@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\ClientFeature;
 use App\Enums\TokenAbility;
 use App\Exceptions\EmailTakenException;
 use App\Exceptions\SocialAuthException;
@@ -11,6 +12,8 @@ use App\Http\Requests\SocialSignInRequest;
 use App\Models\Pet;
 use App\Models\User;
 use App\Services\AppSettingsService;
+use App\Services\Auth\AuthEmailComposer;
+use App\Services\Auth\EmailVerificationService;
 use App\Services\Auth\PasswordLoginGuard;
 use App\Services\Auth\SocialSignInService;
 use App\Services\Auth\SocialTokenVerifier;
@@ -41,8 +44,11 @@ class AuthController extends Controller
      *   `password_confirmation` must match.
      * - `accept_terms` must be true (terms of use + privacy policy);
      *   stored as `terms_accepted_at`.
-     * - No e-mail verification yet (M2-10b). Throttled: 5 / min and
-     *   20 / hour per IP (429 with `Retry-After`).
+     * - M2-10b: a 6-digit e-mail confirmation code is queued right away (in the
+     *   `Accept-Language` language) when the build declares `email_codes` in
+     *   `X-PetPrep-Features`; `user.email_verified` is false until the parent
+     *   enters it (`POST /api/parent/email/verify`). Nothing is blocked meanwhile.
+     *   Throttled: 5 / min and 20 / hour per IP (429 with `Retry-After`).
      * - Optional `acquisition_source` (»Kje ste izvedeli za PetPrep?«,
      *   VALIDATION_PLAN §4.1) + `acquisition_detail` (kept only with `other` /
      *   `ad`, ≤ 60 characters): an unknown value is stored as null and never
@@ -52,7 +58,7 @@ class AuthController extends Controller
      *
      * POST /api/register
      */
-    public function register(RegisterParentRequest $request, ParentRegistrationService $registrations): JsonResponse
+    public function register(RegisterParentRequest $request, ParentRegistrationService $registrations, EmailVerificationService $verification): JsonResponse
     {
         try {
             $result = $registrations->register(
@@ -73,6 +79,11 @@ class AuthController extends Controller
         }
 
         $user = $result['user'];
+        // M2-10b: the confirmation code goes out with the next `emails:send` run — only to a build
+        // that can type it (`email_codes` in X-PetPrep-Features).
+        if (ClientFeature::EmailCodes->declaredBy($request)) {
+            $verification->send($user, AuthEmailComposer::localeFrom($request->header('Accept-Language')));
+        }
 
         return response()->json([
             'token' => $result['token'],
@@ -84,6 +95,9 @@ class AuthController extends Controller
                 'role' => $user->role->value,
                 // M2-10c: how this account signs in (parents; a child: false / []).
                 'has_password' => $user->hasPassword(),
+                // M2-10b: the account's e-mail is confirmed (false = no e-mail yet or not confirmed — the app
+                // offers the code; never blocks anything). Accounts from before M2-10b count as confirmed.
+                'email_verified' => EmailVerificationService::isVerified($user),
                 'linked_providers' => $user->linkedProviders(),
                 /**
                  * 12 / 24 h clock choice (David 2026-11-16), same as GET /api/user.
@@ -158,6 +172,9 @@ class AuthController extends Controller
                 'role' => $user->role->value,
                 // M2-10c: how this account signs in (parents; a child: false / []).
                 'has_password' => $user->hasPassword(),
+                // M2-10b: the account's e-mail is confirmed (false = no e-mail yet or not confirmed — the app
+                // offers the code; never blocks anything). Accounts from before M2-10b count as confirmed.
+                'email_verified' => EmailVerificationService::isVerified($user),
                 'linked_providers' => $user->linkedProviders(),
                 /**
                  * 12 / 24 h clock choice (David 2026-11-16), same as GET /api/user.
@@ -234,6 +251,9 @@ class AuthController extends Controller
                 'role' => $user->role->value,
                 // M2-10c: how this account signs in (parents; a child: false / []).
                 'has_password' => $user->hasPassword(),
+                // M2-10b: the account's e-mail is confirmed (false = no e-mail yet or not confirmed — the app
+                // offers the code; never blocks anything). Accounts from before M2-10b count as confirmed.
+                'email_verified' => EmailVerificationService::isVerified($user),
                 'linked_providers' => $user->linkedProviders(),
                 /**
                  * 12 / 24 h clock choice (David 2026-11-16), same as GET /api/user.
@@ -272,6 +292,9 @@ class AuthController extends Controller
             'role' => $user->role->value,
             // M2-10c: how this account signs in (parents; a child: false / []).
             'has_password' => $user->hasPassword(),
+            // M2-10b: the account's e-mail is confirmed (false = no e-mail yet or not confirmed — the app
+            // offers the code; never blocks anything). Accounts from before M2-10b count as confirmed.
+            'email_verified' => EmailVerificationService::isVerified($user),
             'linked_providers' => $user->linkedProviders(),
             'pet' => $this->petPayload($activePet, $awaiting),
             'awaiting_contract' => $awaiting,

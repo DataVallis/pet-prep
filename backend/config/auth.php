@@ -120,4 +120,20 @@ return [
     */
     'admin_two_factor' => (bool) env('ADMIN_TWO_FACTOR', true),
 
+    /*
+    | M2-10b (2026-12-06): one-time e-mail codes for e-mail verification and the forgotten
+    | password (App\Services\Auth\AuthCodeService). 6 digits, at most `max_attempts` wrong
+    | tries per code, then the code is dead. A new code replaces the old one. Sending is
+    | limited per account: one per `resend_seconds`, `max_sends_per_hour` per hour.
+    */
+    'codes' => [
+        'max_attempts' => 5,
+        'ttl_minutes' => [
+            'email_verification' => 1440,
+            'password_reset' => 30,
+        ],
+        'resend_seconds' => 60,
+        'max_sends_per_hour' => 5,
+    ],
+
 ];

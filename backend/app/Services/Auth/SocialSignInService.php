@@ -146,6 +146,8 @@ class SocialSignInService
             // Only an address the provider is authoritative for (Apple relay
             // addresses are; a non-Gmail Google address without `hd` is not).
             'email' => $identity->linkableEmail(),
+            // M2-10b: an address the provider is authoritative for counts as confirmed.
+            'email_verified_at' => $identity->linkableEmail() !== null ? now() : null,
             'password' => null,
             'role' => UserRole::Parent,
             // Mirror of families.timezone (legacy column, M2-01 bridge).
