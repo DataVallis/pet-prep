@@ -52,6 +52,16 @@ function renderOverlay(permission: StepPermission, opts: { steps?: number; caret
   return { stepSync, onClose };
 }
 
+function correctGateAnswer(): number {
+  const [a, b] = (String(screen.getByTestId('parental-gate-question').props.children).match(/\d+/g) ?? []).map(Number);
+  return a * b;
+}
+
+function answerGate(value: string) {
+  fireEvent.changeText(screen.getByTestId('parental-gate-input'), value);
+  fireEvent.press(screen.getByTestId('parental-gate-submit'));
+}
+
 const flat = (testID: string): ViewStyle => StyleSheet.flatten(screen.getByTestId(testID).props.style) as ViewStyle;
 
 describe('WalkTrackerOverlay', () => {
@@ -190,13 +200,27 @@ describe('WalkTrackerOverlay', () => {
       expect(screen.getByTestId('walk-refresh')).toBeTruthy(); // the sensor path still works
     });
 
-    it('Health Connect missing / outdated: offers Google Play instead of a dead end', () => {
+    it('Health Connect missing / outdated: offers Google Play instead of a dead end — behind the parental gate', () => {
       const health = makeHealth('needs_update', 'health_connect');
       renderOverlay('unavailable', { sync: { health } });
       expect(screen.getByText(WALK_STRINGS.health.needsUpdate)).toBeTruthy();
       expect(screen.queryByText(WALK_STRINGS.unavailable)).toBeNull();
       fireEvent.press(screen.getByTestId('walk-health-store'));
+      // The child's tap alone never leaves the app: the gate asks first.
+      expect(health.openStore).not.toHaveBeenCalled();
+      expect(screen.getByTestId('parental-gate')).toBeTruthy();
+      answerGate(String(correctGateAnswer()));
       expect(health.openStore).toHaveBeenCalledTimes(1);
+    });
+
+    it('Google Play: a wrong gate answer or cancel never opens the store', () => {
+      const health = makeHealth('needs_update', 'health_connect');
+      renderOverlay('unavailable', { sync: { health } });
+      fireEvent.press(screen.getByTestId('walk-health-store'));
+      answerGate(String(correctGateAnswer() + 1));
+      expect(screen.getByTestId('parental-gate-wrong')).toBeTruthy();
+      fireEvent.press(screen.getByTestId('parental-gate-cancel'));
+      expect(health.openStore).not.toHaveBeenCalled();
     });
 
     it('unavailable: no card at all', () => {

@@ -13,6 +13,13 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 **Kaj:** po hrošču »pes prede« smo celotno aplikacijo prešli kot otrok, ki 12 tednov skrbi za psa ali muco. Besedila po vrstah so že zaščitena s testi (vsak pasji stavek ima mačjo različico ali razlog, zakaj je samo pasji). Našli in popravili smo tri stvari: certifikat za muco je govoril o »sprehodih« (zdaj »igra in čiščenje stranišča«), ragdoll ni imel nobene zanimivosti »Ali si vedel?« (zdaj ima, test pa odslej zahteva zanimivosti za vsako pasmo), in »Luna je zrasel!« pri psički z dekliškim imenom (zdaj »Kuža Luna je zrasel!«).
 **Zakaj je pomembno:** otrok takšne malenkosti opazi prvi — in certifikat je stvar, ki jo družina natisne in obesi.
 **Za koga:** *starši* — »certifikat opisuje skrb, ki jo je otrok res opravljal, za psa ali muco«; *otroci* — nič novega, samo pravilneje; 🛠 — »vsaka pasma mora imeti zanimivosti« je zdaj test, ne pravilo v glavi.
+## 2026-12-06 — Psi ne predejo
+
+**Kaj:** otrok je pri crkljanju psa opazil, da pes »prede«. Igra crkljanja je bila skupna psu in muci in je obema predvajala isti zvok predenja. Zdaj muca prede, pes pa tiho, zadovoljno sopiha (»hah-hah«) — nov zvok, sintetiziran kot vsi ostali zvoki v igri, brez tujih posnetkov.
+**Zakaj je pomembno:** PetPrep uči, kakšna je prava žival. Napačen zvok je drobna napaka, a otrok jo opazi takoj — in ravno to je dokaz, da otroci pozorno spremljajo, kako se žival odziva.
+**Kako povedati:** 🧒 »Ko pobožaš kužka, ti zadovoljno zasopiha — muca pa zaprede.« · 👩 »Tudi zvoki so pravi za vrsto živali; napako je opazil otrok testerja in popravljena je bila isti dan.« · 📣 »Otrok nas je popravil: psi ne predejo. 🐶«
+
+---
 
 ## 2026-12-06 — Administracija z dvostopenjsko prijavo
 
