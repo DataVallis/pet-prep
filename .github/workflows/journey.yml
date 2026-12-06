@@ -53,7 +53,7 @@ jobs:
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
       PETPREP_JOURNEY: '1'
-      PETPREP_JOURNEY_DAYS: ${{ inputs.days || '85' }}
+      PETPREP_JOURNEY_DAYS: ${{ inputs.days || '10' }}
       PETPREP_JOURNEY_PROFILE_DAYS: ${{ inputs.profile_days || '1,28,56,84' }}
     steps:
       - name: Checkout Code

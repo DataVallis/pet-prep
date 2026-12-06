@@ -346,6 +346,20 @@ it('lets an attentive child care for a dog and a cat for 12 weeks without meetin
                 $findings[] = "{$species} (attentive child) got {$n}× {$type}";
             }
         }
+        // What led to each parent alarm: the pet's log and messes in the 3 hours before it.
+        $local = fn ($at) => Carbon::parse($at)->setTimezone(TWJ_TZ)->format('m-d H:i');
+        foreach (PushNotification::where('pet_id', $pet->id)->whereIn('type', ['parent_intervention_alarm', 'critical_alert'])->orderBy('created_at')->get() as $i => $push) {
+            $type = $push->type instanceof BackedEnum ? $push->type->value : (string) $push->type;
+            if ($type === 'critical_alert' && $i > 12) {
+                continue;
+            }
+            $at = Carbon::parse($push->created_at);
+            $log = DB::table('activities_log')->where('pet_id', $pet->id)->whereBetween('created_at', [$at->copy()->subHours(3), $at])->orderBy('created_at')
+                ->get()->map(fn ($r) => $local($r->created_at).' '.$r->activity_type.'='.$r->value)->implode(', ');
+            $messes = DB::table('pet_hygiene_events')->where('pet_id', $pet->id)->whereBetween('scheduled_at', [$at->copy()->subHours(3), $at])->orderBy('scheduled_at')
+                ->get()->map(fn ($r) => $local($r->scheduled_at).' '.$r->kind.'/'.$r->status.($r->cleaned_at ? ' cleaned '.$local($r->cleaned_at) : ''))->implode(', ');
+            fwrite(STDERR, "[12 weeks] {$species} {$type} ({$push->metric}) at {$local($at)}; log: {$log}; messes: {$messes}\n");
+        }
         $certificate = ChallengeCertificate::where('pet_id', $pet->id)->first();
         if ($certificate === null && $days >= 85) {
             $findings[] = "{$species}: no certificate row after {$days} days";
