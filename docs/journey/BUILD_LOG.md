@@ -10,9 +10,17 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ## 2026-12-06 — Pozabljeno geslo in potrditev e-pošte
 
-**Kaj:** starš, ki pozabi geslo, si ga zdaj nastavi sam: v prijavi tapne »Pozabljeno geslo?«, dobi 6-mestno kodo po e-pošti (velja 30 minut) in vpiše novo geslo. Ob registraciji dobi še kodo za potrditev e-naslova; na nadzorni plošči ga čaka nevsiljiva kartica »Potrdi e-pošto«. E-pošta je v vseh 15 jezikih, koda je v bazi shranjena samo kot podpis (nikoli v čitljivi obliki), po 5 napačnih poskusih propade. Nič ni zaklenjeno: vsi obstoječi računi veljajo za potrjene, nepotrjen račun deluje normalno. Za telefone pride z izdajo 4.1.9 v trgovinah (M2-10b, PR glej HANDOFF §6).
+**Kaj:** starš, ki pozabi geslo, si ga zdaj nastavi sam: v prijavi tapne »Pozabljeno geslo?«, dobi 6-mestno kodo po e-pošti (velja 30 minut) in vpiše novo geslo. Ob registraciji dobi še kodo za potrditev e-naslova; na nadzorni plošči ga čaka nevsiljiva kartica »Potrdi e-pošto«. E-pošta je v vseh 15 jezikih, koda je v bazi shranjena samo kot podpis (nikoli v čitljivi obliki), po 5 napačnih poskusih propade. Nič ni zaklenjeno: vsi obstoječi računi veljajo za potrjene, nepotrjen račun deluje normalno. Za telefone pride z izdajo 4.1.9 v trgovinah (M2-10b).
 **Zakaj je pomembno:** do zdaj je pozabljeno geslo pomenilo pisanje podpori; to je zadnji manjkajoči kos osnovnega upravljanja računa pred javno izdajo. Potrjen e-naslov je pogoj za zanesljiva obvestila in račune za nakupe.
 **Kako povedati:** 👩 »Pozabili geslo? Koda po e-pošti in v minuti ste nazaj — tudi otrokov ljubljenček vas počaka.« · 🛠 »Kode namesto povezav: brez deep linkov, brez spletne strani za ponastavitev; koda kot HMAC, ena živa koda na namen, omejitve pošiljanja.« · 💼 »Osnovni računski tokovi so zaključeni za lansiranje.«
+
+## 2026-12-06 — Opomnik za obrok, tudi brez interneta
+
+**Kaj:** otrokov telefon si zdaj sam nastavi opomnik ob začetku vsakega obroka, ki ga da otrok — za danes in jutri. Zato pride tudi, ko telefon ni na internetu (na izletu, v avtu, brez podatkov). Nikoli med šolo ali spanjem; obroke v tihih urah še vedno da starš in zanje opomnika ni. V obvestilu ni imena otroka.
+**Zakaj je pomembno:** prava žival ne čaka na Wi-Fi. Do zdaj so obvestila prihajala samo s strežnika in samo, ko je bil kuža že lačen; zdaj otrok izve za obrok takoj, ko se začne.
+**Kako povedati:** 🧒 »Ko je čas za obrok, ti telefon to pove — tudi brez interneta.« · 👩 »Opomniki za obrok delujejo tudi brez povezave in nikoli ne zmotijo šole ali spanja.« · 🛠 »Lokalna obvestila iz urnika strežnika, brez nove gradnje aplikacije (OTA).«
+
+---
 
 ## 2026-12-06 — Pregled aplikacije skozi oči otroka (12 tednov)
 

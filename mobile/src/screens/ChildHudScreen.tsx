@@ -69,6 +69,7 @@ import {
   Moon,
   Sun,
 } from 'lucide-react-native';
+import { useMealReminders } from '@/modules/reminders/useMealReminders';
 import { useQueryClient } from '@tanstack/react-query';
 
 import { useAppStore, type WebSocketStatus } from '@/store/appStore';
@@ -389,6 +390,8 @@ export default function ChildHudScreen() {
     if (!view) setHudVideoState(null);
   }, [view, setHudVideoState]);
   useSessionSync(view);
+  // M3-03: local meal reminders (scheduled on this phone, ring offline too).
+  useMealReminders(view);
 
   const onBroadcast = useCallback(
     (event: PetUpdatedBroadcast) => {

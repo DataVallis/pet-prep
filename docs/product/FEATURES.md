@@ -284,7 +284,7 @@ Samo za nove pse iz različice aplikacije, ki šolanje zna. **📱 Na telefonu 7
 | Tihe ure in mir | V tihih urah nič; isto obvestilo največ enkrat na 30 min; novica o bolezni počaka do jutra (*predlog*). | starš, otrok | ✅ | M3-02 | 2026-10-05 |
 | Dovoljenje ob pravem trenutku | Otroka vpraša po podpisu pogodbe, starša po dodanem otroku, s slovensko razlago; v »Nadzor → Obvestila« stanje. Tap odpre kužka / podrobnosti otroka. Od M5-R06-08d starša vpraša nevtralno (»Obvestila o skrbi za ljubljenčke«); kanal na Androidu se na telefonu starša imenuje »Opomniki za ljubljenčke« / »Pet reminders«, na otrokovem po vrsti njegovega ljubljenčka (»Opomniki za kužo«). Ni še preverjeno na telefonu. | starš, otrok | ✅ | M3-02, M5-R06-08d | 2026-10-09 |
 | Besedila na ravni družine | Besedila, ki veljajo za vse ljubljenčke družine, govorijo o »ljubljenčkih« (EN »pets«), ne o psih — tudi v družini samo s psi: »Še brez ljubljenčka«, naslov »Ljubljenčki« v Nadzoru, namig tihih ur, stanje obvestil, izbris otroka in računa, izvoz podatkov, povabilo drugega starša in pridružitev družini, napaka »Otrok že skrbi za ljubljenčka«. Plačilni zaslon izziva od M5-R06-09 govori o vrsti ljubljenčkov, ki jih zadeva (glej §12). Ni še preverjeno na telefonu. | starš | ✅ | M5-R06-08d | 2026-10-09 |
-| Lokalni opomniki (delujejo brez interneta) | — | otrok | 🗓 | M3-03 | — |
+| Lokalni opomniki (delujejo brez interneta) | Otrokov telefon si sam nastavi opomnik ob začetku vsakega okna hranjenja, ki ga da otrok (danes in jutri): »Začel se je čas za obrok (do 9:00). Poglej, kaj potrebuje tvoj kuža.« Pride tudi brez interneta; nikoli v tihih urah (okno, ki se začne v njih, opomni ob njihovem koncu), ne za okno, ki ga nahrani starš, ki je že nahranjeno, ali za zaklenjenega ljubljenčka. Brez imena otroka. Samo, če so obvestila dovoljena. Pride z OTA (brez nove gradnje). Ni še preverjeno na telefonu. | otrok | ✅ | M3-03 | 2026-12-06 |
 
 ## 9. Zasebnost in varnost otrok
 
@@ -299,7 +299,7 @@ Samo za nove pse iz različice aplikacije, ki šolanje zna. **📱 Na telefonu 7
 | Preverjeni AI videi | Podpis ED25519 na sporočilih AI storitve; na zaslon pride samo vsebina, ki jo je naročil PetPrep. | — | ✅ | M4-04 | 2026-10-02 |
 | Strežnik in mediji v EU | Hetzner; slike in videi pri nas, povezave s kratkim rokom. | — | ✅ | M5-01, M4-05 | 2026-10-05 |
 | Brez oglasov, klepeta in analitike | Brez oglasov in klepeta s tujci; analitika (PostHog EU) samo z Davidovim soglasjem. | — | ✅ (analitika 🗓) | M5-08 | — |
-| Pogoji, politika zasebnosti, privolitev staršev, pregled »Kids« | Strani na petprep.si obstajajo, čakajo pregled pravnika. | starš | 🗓 | M5-06 | — |
+| Pogoji, politika zasebnosti, privolitev staršev, pregled »Kids« | Strani na petprep.si obstajajo v 15 jezikih, čakajo pregled pravnika. 6. 12. 2026 dopolnjeni za spletne nakupe prek Stripe (darilni bon, Obljuba o ljubljenčku) in validacijske signale (spletni PR #798). | starš | 🗓 | M5-06 | 2026-12-06 |
 
 ## 10. Platforma in kakovost (kratko)
 

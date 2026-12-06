@@ -42,6 +42,7 @@ import { broadcastSocialisation, readChildSocialisation, type ChildSocialisation
 import { readChildWishesState, type ChildWishesState } from '@/modules/wishes/wishes';
 import { broadcastCareTasks, nextHeatChangeMs, readChildCareTasks, readWalkHeat, type ChildCareTask, type WalkHeat } from '@/modules/careTasks/careTasks';
 import { broadcastPlay, readChildPlay, type ChildPlay } from '@/modules/play/play';
+import { readQuietTimes, type QuietTimes } from '@/modules/quietHours/quietHours';
 import { readChildCertificate, type ChildCertificate } from '@/modules/certificate/certificate';
 
 /** M5-T02 `sleep` of the child state / `PetUpdated`. */
@@ -149,6 +150,13 @@ export interface ChildPetView {
    * `sleep` → `asleep` follows `pet_state === 'sleeping'`, `until` null.
    */
   sleep: PetSleep;
+  /**
+   * M3-03: the pet's effective quiet hours (own, else the family's; "HH:MM" on the pet's
+   * clock) — only for the local meal reminders (`modules/reminders`), which must never ring
+   * in quiet hours while the phone is offline. Null / absent from an older server or a
+   * view built in a test.
+   */
+  quiet_hours?: QuietTimes | null;
   feeding: {
     /** Local "HH:MM" windows of the breed. */
     windows: TimeWindow[];
@@ -404,6 +412,7 @@ export function normalizeChildState(raw: ChildPetState, lastEmittedMs = 0, recei
     server_time: raw.server_time ?? new Date().toISOString(),
     // M5-T02: an older server sends no `sleep` (typed as required by the current schema).
     sleep: readSleep((raw as { sleep?: unknown }).sleep, petState(p.pet_state)),
+    quiet_hours: readQuietTimes((raw as { quiet_hours?: unknown }).quiet_hours ?? null),
     feeding: {
       windows,
       current_window: windowOrNull(raw.feeding.current_window),
