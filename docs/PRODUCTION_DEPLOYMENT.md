@@ -12,6 +12,7 @@ This document covers the complete DevOps architecture, configuration, deployment
 - **OS:** Ubuntu 26.04.1 LTS
 - **Administrative SSH:** `root@138.199.172.97` (Key authentication)
 - **Deployment SSH:** `deploy@138.199.172.97` (Dedicated deployment key, member of `docker` group)
+- **SSH hardening (2026-12-05):** keys only — `PermitRootLogin prohibit-password` (Ubuntu default) and `PasswordAuthentication no` via `/etc/ssh/sshd_config.d/00-no-password.conf` (the first file wins over cloud-init's `50-…`). Check: `sshd -T | grep -Ei "permitrootlogin|passwordauthentication"`. Always test a key login in a second window before closing the current one.
 - **Firewall (UFW):** Strict policy (Inbound: 22/tcp, 80/tcp, 443/tcp, 443/udp only). 443/udp = HTTP/3 (QUIC): Caddy advertises `Alt-Svc: h3` for 30 days, so the UDP port must stay open or clients try h3 into a black hole (incident 2026-10-19, `ufw allow 443/udp`).
 
 ---
@@ -331,7 +332,7 @@ bash /opt/petprep/repo/scripts/reset-game-data.sh
 (The dump is `pg_dump --clean --if-exists`, so it replaces every table. If the strict restore stops with an error, nothing was changed — read the error before retrying; without `RESTORE_STRICT` psql would continue past errors. Redis queues and the cache are not restored — nothing in them is needed.)
 
 **After the reset:**
-1. **Filament → Users:** only the superadmins remain (ids from the dry run). **The seeded `admin@petprep.io` uses the password from the repository (`SuperadminSeeder`) — if it is in the list, change its password now, or remove its superadmin flag** (ROADMAP M0-15). Admins log in to `/admin` again (sessions were deleted).
+1. **Filament → Users:** only the superadmins remain (ids from the dry run). **`admin@petprep.io` was removed from production (David 2026-12-05); its old password was in the repository — if it is still in the list, delete it.** The seeder no longer creates it in production (needs `SUPERADMIN_EMAIL` + `SUPERADMIN_PASSWORD`). Change a password in `/admin` → user menu → Profile, or Users → Edit → »New password«. Admins log in to `/admin` again (sessions were deleted).
 2. **Testers (and David's own phones):** the old login no longer exists — the app gets 401. Delete and reinstall the app (or log out), register the parent account again (the same e-mail works), create the child profile and the dog from scratch. Purchases made in the sandbox before the reset are gone from our ledger — buy the challenge again (sandbox).
 3. The AI spend counter for the month restarted at 0 (the ledger was deleted).
 

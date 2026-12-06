@@ -18,6 +18,7 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Validation\Rules\Password;
 
 class UserResource extends Resource
 {
@@ -82,6 +83,30 @@ class UserResource extends Resource
                         }
                     })
                     ->maxLength(255),
+
+                // Security fix 2026-12-05 (AUDIT-2026-11-25 §1.1): a superadmin can set a new
+                // password for any adult account (incl. the seeded superadmin). Empty = keep
+                // the current one; never shown, hashed by the model's `hashed` cast.
+                // Child profiles sign in with a PIN only — no password.
+                Forms\Components\TextInput::make('password')
+                    ->label('New password')
+                    ->password()
+                    ->revealable()
+                    ->autocomplete('new-password')
+                    ->rule(Password::min(12))
+                    ->confirmed()
+                    ->dehydrated(fn (?string $state): bool => filled($state))
+                    ->helperText('Leave empty to keep the current password. At least 12 characters.')
+                    ->visible(fn (Forms\Get $get): bool => $get('role') !== UserRole::Child->value && $get('role') !== UserRole::Child),
+
+                Forms\Components\TextInput::make('password_confirmation')
+                    ->label('Repeat new password')
+                    ->password()
+                    ->revealable()
+                    ->autocomplete('new-password')
+                    ->requiredWith('password')
+                    ->dehydrated(false)
+                    ->visible(fn (Forms\Get $get): bool => $get('role') !== UserRole::Child->value && $get('role') !== UserRole::Child),
 
                 Forms\Components\TextInput::make('birth_year')
                     ->label('Birth year (child, optional)')

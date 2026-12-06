@@ -99,11 +99,43 @@ export function resolveGoogleServicesFile(
   return exists('google-services.json') ? './google-services.json' : undefined;
 }
 
+/**
+ * AUDIT-2026-11-25 §3 (security fixes 2026-12-05): store builds (preview / production)
+ * talk only HTTPS — app.json has `NSAllowsArbitraryLoads: false`; Android release builds
+ * block cleartext by default (target SDK ≥ 28; the old `android.usesCleartextTraffic` key
+ * in app.json was not an Expo key and did nothing). Development builds (same switch as
+ * the APNs mode, so the Mac and the build server resolve the same config — M5-F10) may
+ * still reach a local Sail backend over plain http on the LAN: iOS ATS arbitrary loads +
+ * `expo-build-properties` `android.usesCleartextTraffic`.
+ */
+export function withCleartextForDev(
+  config: Pick<ExpoConfig, 'ios' | 'plugins'>,
+  mode: 'development' | 'production',
+): Pick<ExpoConfig, 'ios' | 'plugins'> {
+  if (mode !== 'development') return { ios: config.ios, plugins: config.plugins };
+  const infoPlist = (config.ios?.infoPlist ?? {}) as Record<string, unknown>;
+  const ats = (infoPlist.NSAppTransportSecurity ?? {}) as Record<string, unknown>;
+  const plugins = (config.plugins ?? []).map((entry): PluginEntry => {
+    if (Array.isArray(entry) && entry[0] === 'expo-build-properties') {
+      const options = (entry[1] ?? {}) as { android?: Record<string, unknown> };
+      return ['expo-build-properties', { ...options, android: { ...options.android, usesCleartextTraffic: true } }];
+    }
+    return entry;
+  });
+  return {
+    ios: { ...config.ios, infoPlist: { ...infoPlist, NSAppTransportSecurity: { ...ats, NSAllowsArbitraryLoads: true } } },
+    plugins,
+  };
+}
+
 export default ({ config }: ConfigContext): ExpoConfig => {
   const googleServicesFile = resolveGoogleServicesFile();
+  const mode = apnsMode();
+  const transport = withCleartextForDev(config, mode);
   return {
     ...config,
-    plugins: withGoogleSignInPlugin(withPushMode(config.plugins, apnsMode())),
+    plugins: withGoogleSignInPlugin(withPushMode(transport.plugins, mode)),
+    ios: transport.ios,
     android: {
       ...config.android,
       ...(googleServicesFile ? { googleServicesFile } : {}),

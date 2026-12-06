@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\PurchaseEventOutcome;
+use App\Models\ChallengeCredit;
 use App\Models\Family;
 use App\Models\PurchaseEvent;
 use App\Models\User;
@@ -156,6 +157,14 @@ class RevenueCatWebhookService
         }
 
         if (in_array($type, self::GRANTING, true)) {
+            // AUDIT-2026-11-25 §2: the same store transaction resent under a new event id →
+            // no second credit (as for wishes; unique index challenge_credits_one_per_transaction).
+            $transactionId = self::stringOrNull($event['transaction_id'] ?? null);
+            if ($transactionId !== null && ChallengeCredit::where('transaction_id', $transactionId)->whereNull('revoked_at')->exists()) {
+                Log::warning('RevenueCatWebhook: challenge purchase already credited', ['event_id' => $eventId]);
+
+                return [PurchaseEventOutcome::Recorded, $family->id];
+            }
             $this->credits->create($family, $record, [
                 'product_id' => $productId,
                 'store' => self::stringOrNull($event['store'] ?? null),

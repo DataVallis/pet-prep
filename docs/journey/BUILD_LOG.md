@@ -8,6 +8,13 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-05 — Varnostna revizija: gesla ven iz repozitorija, admin samo prek HTTPS
+
+**Kaj:** revizija 25. 11. je pokazala, da je bil v repozitoriju (ki je bil javen) »cheatsheet« z gesli produkcije in privzetim geslom superadmina. Datoteka je izbrisana, seeder ne pozna več nobenega gesla, privzeti račun `admin@petprep.io` je David izbrisal in zamenjal gesla. Administracija dobi stran za menjavo gesla, dostop prek golega IP naslova (nešifriran HTTP) pa je zaprt — ostane samo preverjanje zdravja strežnika `/up`.
+Popravljeni sta še dve stvari z istega seznama: napačne PIN kode ne morejo več ustaviti prijave vsem otrokom (prej je za to zadostovalo ~10 naslovov IP), isti nakup v trgovini ne more dati dveh izzivov, otrok pa PDF certifikata (ki se odpre zunaj aplikacije) odpre samo s pomočjo starša, aplikacija za trgovine pa govori samo prek HTTPS.
+**Zakaj je pomembno:** v administraciji so podatki vseh družin. Starši morajo vedeti, da do njih ne pride nihče s starim geslom ali po nešifrirani povezavi.
+**Za koga:** *starši* — »podatki otrok so dostopni samo prek šifrirane povezave, gesla niso shranjena nikjer v kodi«; *investitorji / partnerji* — redna varnostna revizija in popravki v istem dnevu; *otroci* — nič vidnega.
+
 ## 2026-12-05 — Zgodba v poglavjih (*načrt*)
 
 **Kaj:** David je potrdil smer, kako PetPrep zasluži več na družino brez naročnine: izziv postane zgodba v poglavjih. Poglavje 1 je današnji 12-tedenski izziv z mladičkom, poglavje 2 »Najstnik« (puberteta, trma, šolanje, prvi dopust z varstvom, veterinar, nov certifikat) in poglavje 3 »Starost« (staranje, bolezen, slovo — zelo previdno, pod nadzorom staršev). Ob certifikatu bo družina dobila priročnik s partnerji za korake pred nakupom: zavetišča, preverjeni vzreditelji, šole za mladičke, začetni paket. Vse je še *načrt*, brez specifikacije in dokončnih cen.

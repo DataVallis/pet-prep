@@ -12,13 +12,14 @@
  * Child voice: "ti", short. The PDF URL is refreshed before opening (it expires).
  */
 
-import { useCallback, useContext } from 'react';
+import { useCallback, useContext, useRef } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { useQueryClient } from '@tanstack/react-query';
 import { FileText, Heart, PartyPopper, X } from 'lucide-react-native';
 
 import { BrandMark } from '@/components/brand/BrandLogo';
+import ParentalGate from '@/components/ParentalGate';
 import { Text } from '@/components/ui/Text';
 import { childPetKey } from '@/hooks/queries/useChildPet';
 import type { ChildPetView } from '@/modules/childPet/childPetView';
@@ -29,6 +30,7 @@ import {
   type ChildCertificate,
 } from '@/modules/certificate/certificate';
 import { useOpenCertificatePdf } from '@/modules/certificate/useCertificate';
+import { useParentalGate } from '@/modules/parentalGate/useParentalGate';
 import { MIN_TOUCH, alpha, dark, fonts, light, palette, radius, tightTracking } from '@/theme';
 
 interface ChildCertificateSheetProps {
@@ -93,6 +95,11 @@ export default function ChildCertificateSheet({ visible, certificate, onClose, t
     return queryClient.getQueryData<ChildPetView>(childPetKey)?.certificate?.pdf_url ?? null;
   }, [queryClient]);
   const pdf = useOpenCertificatePdf(refresh);
+  // AUDIT-2026-11-25 §3 (Kids / Families): the PDF opens outside the app (system browser),
+  // so a child reaches it only through the parental gate — like every other exit.
+  const pdfUrl = useRef<string | null>(null);
+  pdfUrl.current = entry.kind === 'generated' ? entry.certificate.pdf_url : null;
+  const gate = useParentalGate({ onPass: () => void pdf.open(pdfUrl.current) });
 
   if (entry.kind === 'none') return null;
 
@@ -107,6 +114,7 @@ export default function ChildCertificateSheet({ visible, certificate, onClose, t
           testID={`${testID}-backdrop`}
         />
         <View style={[styles.sheet, { paddingBottom: 24 + bottomInset }]} testID={testID} accessibilityViewIsModal>
+          <ParentalGate {...gate.props} />
           <View style={styles.headerRow}>
             <View style={styles.flex} />
             <Pressable
@@ -126,7 +134,7 @@ export default function ChildCertificateSheet({ visible, certificate, onClose, t
                 <PaperCertificate certificate={entry.certificate} testID={testID} />
                 <Pressable
                   style={({ pressed }) => [styles.primary, pdf.opening && styles.disabled, pressed && styles.pressed]}
-                  onPress={() => void pdf.open(entry.certificate.pdf_url)}
+                  onPress={gate.open}
                   disabled={pdf.opening}
                   accessibilityRole="button"
                   accessibilityState={{ disabled: pdf.opening, busy: pdf.opening }}

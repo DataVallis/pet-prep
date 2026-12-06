@@ -171,9 +171,14 @@
         redir https://petprep.si{uri} permanent
     }
 
-    # Fallback direct IP access over HTTP (DEPLOYMENT.md D8)
+    # Direct IP access over plain HTTP (DEPLOYMENT.md D8, closed 2026-12-05 —
+    # AUDIT-2026-11-25 §1.2): only the health check /up stays (deploy fallback,
+    # DEPLOY_HEALTH_IP_HOST); everything else — /admin, /api, websockets — is
+    # redirected to the HTTPS domain, so no password or session cookie ever
+    # travels unencrypted. `redir` runs before the snippet's `handle` blocks.
     http://138.199.172.97 {
-        import reverb
+        @not_health not path /up
+        redir @not_health https://{$PETPREP_API_DOMAIN:api.petprep.si}{uri} permanent
         import laravel
     }
 }

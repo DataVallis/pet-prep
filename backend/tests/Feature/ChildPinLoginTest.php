@@ -531,7 +531,27 @@ describe('POST /api/child/pin-login', function () {
         plLogin(plPin($parent, $child)['pin'], 'x', '203.0.113.20')->assertOk();
     });
 
-    it('pauses PIN login for everyone after 100 failed attempts across all IPs', function () {
+    it('AUDIT-2026-11-25: many failures across IPs never lock out a child whose IP made no mistake (strict per-IP limit instead)', function () {
+        Log::spy();
+        $parent = plParent();
+        $pin = plPin($parent, plChild($parent))['pin'];
+
+        for ($i = 0; $i < ChildPinLoginService::STRICT_GLOBAL_FAILURES - 1; $i++) {
+            RateLimiter::hit('child-pin-login:failures:global', ChildPinLoginService::FAILURE_WINDOW_SECONDS);
+        }
+        // The 100th failure (a real request) switches the strict per-IP allowance on.
+        plLogin(plWrongPin($pin), 'x', '192.0.2.1')->assertUnprocessable();
+        Log::shouldHaveReceived('warning')->withArgs(fn ($m) => str_contains($m, 'strict per-IP limit'))->once();
+
+        // An attacker IP gets only MAX_IP_FAILURES_STRICT wrong codes now …
+        plLogin(plWrongPin($pin), 'x', '192.0.2.1')->assertUnprocessable();
+        plLogin(plWrongPin($pin), 'x', '192.0.2.1')->assertStatus(429)->assertJsonPath('reason', 'too_many_attempts');
+
+        // … while a child on a clean IP still signs in.
+        plLogin($pin, 'x', '192.0.2.200')->assertOk();
+    });
+
+    it('pauses PIN login for everyone only at the last-resort global limit', function () {
         Log::spy();
         $parent = plParent();
         $pin = plPin($parent, plChild($parent))['pin'];
@@ -539,7 +559,6 @@ describe('POST /api/child/pin-login', function () {
         for ($i = 0; $i < ChildPinLoginService::MAX_GLOBAL_FAILURES - 1; $i++) {
             RateLimiter::hit('child-pin-login:failures:global', ChildPinLoginService::FAILURE_WINDOW_SECONDS);
         }
-        // The 100th failure (a real request from a fresh IP) trips the guard.
         plLogin(plWrongPin($pin), 'x', '192.0.2.1')->assertUnprocessable();
 
         plLogin($pin, 'x', '192.0.2.200')->assertStatus(429)->assertJsonPath('reason', 'too_many_attempts');
