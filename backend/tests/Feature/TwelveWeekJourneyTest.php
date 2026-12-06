@@ -8,6 +8,7 @@ use App\Models\PushNotification;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 
 /*
@@ -196,16 +197,26 @@ it('lets an attentive child care for a dog and a cat for 12 weeks without meetin
     $steps = ['dog' => [], 'cat' => []];
     $find = function (string $species, string $what) use (&$findings): void {
         $key = $species.' '.$what;
-        $findings[$key] ??= Carbon::now()->setTimezone(TWJ_TZ)->format('Y-m-d H:i').' '.$key;
+        if (! isset($findings[$key])) {
+            $findings[$key] = Carbon::now()->setTimezone(TWJ_TZ)->format('Y-m-d H:i').' '.$key;
+            fwrite(STDERR, "[12 weeks] finding: {$findings[$key]}\n");
+        }
     };
 
     $end = $start->copy()->addDays(85);
+    $spent = ['tick' => 0.0, 'state' => 0.0, 'action' => 0.0];
     for ($hour = $start->copy(); $hour->lessThan($end); $hour->addHour()) {
         Carbon::setTestNow($hour);
+        $t0 = microtime(true);
         Artisan::call('pets:process-decay');
+        $spent['tick'] += microtime(true) - $t0;
         $local = $hour->copy()->setTimezone(TWJ_TZ);
         if ($local->hour === 0 && $local->dayOfWeekIso === 1) {
-            fwrite(STDERR, sprintf("[12 weeks] %s — %d s, findings so far: %d\n", $local->toDateString(), (int) (microtime(true) - $began), count($findings)));
+            $rows = fn (string $table) => DB::table($table)->count();
+            fwrite(STDERR, sprintf("[12 weeks] %s — %d s (tick %d, state %d, actions %d); rows: activities %d, routines %d, hygiene %d, pushes %d, sessions %d, queued jobs %d\n",
+                $local->toDateString(), (int) (microtime(true) - $began), (int) $spent['tick'], (int) $spent['state'], (int) $spent['action'],
+                $rows('activities_log'), $rows('pet_daily_routines'), $rows('pet_hygiene_events'), $rows('push_notifications'), $rows('pet_care_sessions'),
+                array_sum(array_map('count', Queue::pushedJobs()))));
         }
         if ($local->hour < 7 || $local->hour >= 21) {
             continue;
@@ -213,7 +224,9 @@ it('lets an attentive child care for a dog and a cat for 12 weeks without meetin
         foreach ($families as $species => [$child, $pet]) {
             Carbon::setTestNow($hour->copy()->addMinutes($species === 'dog' ? 10 : 20));
             for ($i = 0; $i < 8; $i++) {
+                $t0 = microtime(true);
                 [$code, $s] = twjCall($child, 'GET', '/api/child/pet');
+                $spent['state'] += microtime(true) - $t0;
                 if ($code !== 200) {
                     $find($species, "GET /api/child/pet → {$code}");
                     break;
@@ -238,7 +251,9 @@ it('lets an attentive child care for a dog and a cat for 12 weeks without meetin
                     break;
                 }
                 [$label, $run] = $next;
+                $t0 = microtime(true);
                 [$code, $json] = $run();
+                $spent['action'] += microtime(true) - $t0;
                 $counts[$species][$label] = ($counts[$species][$label] ?? 0) + 1;
                 if ($code >= 500) {
                     $find($species, "{$label} → {$code}");
