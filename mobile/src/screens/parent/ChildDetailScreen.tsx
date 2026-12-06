@@ -93,7 +93,9 @@ import { PARENT_TRAINING_STRINGS, parentTrainingLines } from '@/modules/training
 import { COMMAND_LEARNED_ACTIVITY } from '@/modules/training/commandLearned';
 import { playKindOfActivity } from '@/modules/play/play';
 import { fonts, palette, tightTracking } from '@/theme';
-import { currentLanguage, t, tSpecies } from '@/i18n';
+import { currentLanguage, currentLanguageTag, t, tSpecies } from '@/i18n';
+import { useParentBreedFacts } from '@/hooks/queries/useParentBreedFacts';
+import { breedFactsBreed } from '@/modules/breedFacts/breedFacts';
 import { formatThousands } from '@/i18n/format';
 import { strings } from '@/i18n/strings';
 
@@ -135,6 +137,8 @@ interface ChildDetailScreenProps {
    * the log-walk card once it is laid out.
    */
   focusLogWalk?: boolean;
+  /** M5-R09d: »O pasmi« → the parent's breed guide (only a pedigree pet with approved facts). */
+  onOpenBreedGuide?: (petId: number) => void;
 }
 
 /** 12500 → "12.500" (sl) / "12,500" (en) — `common:format.thousands` (M1-18). */
@@ -240,7 +244,15 @@ function Timeline({
   );
 }
 
-export default function ChildDetailScreen({ child, family, onBack, onOpenChallenge, onUpgradeChallenge, focusLogWalk = false }: ChildDetailScreenProps) {
+export default function ChildDetailScreen({
+  child,
+  family,
+  onBack,
+  onOpenChallenge,
+  onUpgradeChallenge,
+  focusLogWalk = false,
+  onOpenBreedGuide,
+}: ChildDetailScreenProps) {
   const [days, setDays] = useState<ReportDays>(7);
   const report = useChildReport(child.id, days);
   const data = report.data;
@@ -262,6 +274,10 @@ export default function ChildDetailScreen({ child, family, onBack, onOpenChallen
   const petMediaRaw = pet?.media;
   const media = useMemo(() => (hasPet ? normalizePetMedia(petMediaRaw) : null), [hasPet, petMediaRaw]);
   const albumAvailable = media !== null && hasAlbum(media);
+  // M5-R09d: the breed guide row — the same cached list as the dashboard card (empty = no row).
+  const factsBreed = onOpenBreedGuide ? breedFactsBreed(pet?.breed_type ?? null) : null;
+  const breedFacts = useParentBreedFacts(factsBreed, currentLanguageTag());
+  const showBreedGuide = pet !== null && factsBreed !== null && (breedFacts.data?.facts.length ?? 0) > 0;
   const preparation = readPreparation((pet as { preparation?: unknown } | null)?.preparation);
   // M5-T13: the pet's first birthday — one line on the day.
   const birthday = readBirthday((pet as { birthday?: unknown } | null)?.birthday);
@@ -384,6 +400,17 @@ export default function ChildDetailScreen({ child, family, onBack, onOpenChallen
               style={({ pressed }) => [styles.moreButton, pressed && styles.pressed]}
             >
               <Text style={styles.moreText}>{tSpecies('parent:childDetail.album', species)}</Text>
+            </Pressable>
+          )}
+          {showBreedGuide && onOpenBreedGuide && pet !== null && (
+            <Pressable
+              onPress={() => onOpenBreedGuide(pet.id)}
+              accessibilityRole="button"
+              accessibilityHint={t('facts:parent.aboutBreedHint')}
+              testID="detail-breed-guide"
+              style={({ pressed }) => [styles.moreButton, pressed && styles.pressed]}
+            >
+              <Text style={styles.moreText}>{t('facts:parent.aboutBreed')}</Text>
             </Pressable>
           )}
 
