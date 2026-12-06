@@ -45,6 +45,8 @@ import TimezoneSuggestionBanner from '@/components/parent/TimezoneSuggestionBann
 import { petZoneOf } from '@/modules/familyZone/familyZone';
 import AddChildScreen from '@/screens/parent/AddChildScreen';
 import ChildDetailScreen from '@/screens/parent/ChildDetailScreen';
+import ParentBreedGuideScreen from '@/screens/parent/ParentBreedGuideScreen';
+import ParentFactCard from '@/components/parent/ParentFactCard';
 import WishesScreen from '@/screens/parent/WishesScreen';
 import WishesRow from '@/components/parent/WishesRow';
 import { readWishesOpenCount } from '@/modules/wishes/wishes';
@@ -53,6 +55,7 @@ import { catCount, petCountText } from '@/modules/species/species';
 import { strings } from '@/i18n/strings';
 import { pushTargetChild } from '@/modules/certificate/certificate';
 import AcquisitionCard from '@/components/parent/AcquisitionCard';
+import EmailVerificationCard from '@/components/parent/EmailVerificationCard';
 import Phase2Row from '@/components/parent/Phase2Row';
 import Phase2InterestScreen from '@/screens/parent/Phase2InterestScreen';
 import { readPhase2Interest } from '@/modules/validation/phase2';
@@ -81,7 +84,7 @@ type Tab = 'dashboard' | 'controls';
 /** `child` set = PIN for an existing child (pet choice or re-login); unset = new child. */
 type Overlay =
   | { kind: 'none' }
-  | { kind: 'addChild'; child?: FamilyChild }
+  | { kind: 'addChild'; child?: FamilyChild; restart?: boolean }
   /** `logWalk`: opened from »Vpiši sprehod« → the detail scrolls to the log-walk card (M5-T12). */
   | { kind: 'child'; childId: number; logWalk?: boolean }
   /** `backToChildId`: opened from a child's detail → "Back" returns there (M5-F01). */
@@ -90,7 +93,9 @@ type Overlay =
   /** M6-W05 »Želje« (dashboard row or a tapped `wish_created` push). */
   | { kind: 'wishes' }
   /** M5-08 H7 fake door »Dobili smo pravo žival« (v pripravi). */
-  | { kind: 'phase2' };
+  | { kind: 'phase2' }
+  /** M5-R09d »Vodnik po pasmi« (dashboard card or »O pasmi« in a child's detail → back there). */
+  | { kind: 'breedGuide'; petId: number; backToChildId?: number };
 
 /** QA n3: where the "updating" pill sits — above the measured tab bar (0 when none) and the safe area. */
 export function updatingBannerBottom(tabBarHeight: number, safeBottom: number): number {
@@ -172,6 +177,8 @@ export default function ParentDashboardScreen() {
 
   const openAddChild = () => setOverlay({ kind: 'addChild' });
   const openChildPin = (child: FamilyChild) => setOverlay({ kind: 'addChild', child });
+  // M2-07: a new pet for a child whose pet went to the shelter (no PIN).
+  const openRestart = (child: FamilyChild) => setOverlay({ kind: 'addChild', child, restart: true });
   const openChild = (child: FamilyChild) => setOverlay({ kind: 'child', childId: child.id });
   const openLogWalk = (child: FamilyChild) => {
     setActiveTab('dashboard');
@@ -243,6 +250,7 @@ export default function ParentDashboardScreen() {
       return (
         <AddChildScreen
           child={overlay.child}
+          restart={overlay.restart === true}
           onBack={() => {
             closeOverlay();
             void dashboard.refetch();
@@ -282,6 +290,17 @@ export default function ParentDashboardScreen() {
       return <Phase2InterestScreen state={phase2} accountEmail={user?.email ?? null} onBack={closeOverlay} />;
     }
 
+    if (overlay.kind === 'breedGuide' && family) {
+      const backTo = overlay.backToChildId;
+      return (
+        <ParentBreedGuideScreen
+          family={family}
+          petId={overlay.petId}
+          onBack={() => setOverlay(backTo !== undefined ? { kind: 'child', childId: backTo } : { kind: 'none' })}
+        />
+      );
+    }
+
     const detailChild = overlay.kind === 'child' ? children.find((c) => c.id === overlay.childId) : undefined;
     if (overlay.kind === 'child' && family && detailChild) {
       return (
@@ -292,6 +311,7 @@ export default function ParentDashboardScreen() {
           onOpenChallenge={() => openChallenge(detailChild.id)}
           onUpgradeChallenge={(petId) => openChallenge(detailChild.id, petId)}
           focusLogWalk={overlay.logWalk === true}
+          onOpenBreedGuide={(petId) => setOverlay({ kind: 'breedGuide', petId, backToChildId: detailChild.id })}
         />
       );
     }
@@ -342,6 +362,8 @@ export default function ParentDashboardScreen() {
 
         <ScrollView style={styles.flex} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <ChallengeBanner family={family} onOpen={() => openChallenge()} />
+          {/* M2-10b: »Potrdite e-pošto« while the server says the e-mail is not confirmed (never blocks). */}
+          {dashboard.data && <EmailVerificationCard />}
           {/* M6-U01 (§5.3): a purchase on no pet yet (late webhook, several pets waiting) → choose a pet. */}
           <UnusedPurchasePrompt family={family} onChoose={() => openChallenge()} />
           {/* M6-U02 (U5 / D1): a free pet's first 7 days went well → »Je čas za pravi preizkus?« */}
@@ -386,10 +408,15 @@ export default function ParentDashboardScreen() {
                 onOpen={openChild}
                 onLogWalk={openLogWalk}
                 onChildPin={openChildPin}
+                onRestart={openRestart}
                 onOpenChallenge={() => openChallenge()}
                 onUpgradeChallenge={(petId) => openChallenge(undefined, petId)}
               />
             ))
+          )}
+          {/* M5-R09d (§4.1): calm »Ali ste vedeli?« card under the children — never a window or a push. */}
+          {family && children.length > 0 && (
+            <ParentFactCard family={family} onOpenGuide={(petId) => setOverlay({ kind: 'breedGuide', petId })} />
           )}
           {/* M5-08: once-only »Kje ste izvedeli za PetPrep?« and the calm H7 row, below the children. */}
           {dashboard.data && parentId !== null && signalsOn && <AcquisitionCard userId={parentId} />}

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AccountEmailController;
 use App\Http\Controllers\AppErrorController;
 use App\Http\Controllers\AppFeaturesController;
 use App\Http\Controllers\AuthController;
@@ -30,6 +31,7 @@ use App\Http\Controllers\PetGrowthController;
 use App\Http\Controllers\PetMediaController;
 use App\Http\Controllers\PetNameController;
 use App\Http\Controllers\PetQuietHoursController;
+use App\Http\Controllers\PetRestartController;
 use App\Http\Controllers\PetTimezoneController;
 use App\Http\Controllers\QuietHoursController;
 use App\Http\Controllers\RevenueCatWebhookController;
@@ -59,6 +61,13 @@ Route::post('login', [AuthController::class, 'login'])
 // + parent token. Per-IP throttle (5/min, 20/h).
 Route::post('register', [AuthController::class, 'register'])
     ->middleware('throttle:register');
+
+// M2-10b: forgotten password — a 6-digit e-mail code, then the new password. Always the same
+// answer for step 1 (no enumeration). Per-IP throttles (forgot 5/min + 20/h, reset 10/min + 30/h).
+Route::post('password/forgot', [AccountEmailController::class, 'forgot'])
+    ->middleware('throttle:password-forgot');
+Route::post('password/reset', [AccountEmailController::class, 'reset'])
+    ->middleware('throttle:password-reset');
 
 // M2-10c: parent sign-in / sign-up with a Google or Apple ID token (verified
 // against the provider's keys). Per-IP throttle (10/min, 30/h).
@@ -236,6 +245,10 @@ Route::get('certificates/{certificate}/pdf', [CertificateController::class, 'pdf
 Route::middleware(['auth:sanctum', 'ability:parent', 'throttle:api'])
     ->prefix('parent')
     ->group(function () {
+        // M2-10b: confirm the parent's e-mail with a 6-digit code (send limits in AuthCodeService).
+        Route::post('email/verification', [AccountEmailController::class, 'sendVerification']);
+        Route::post('email/verify', [AccountEmailController::class, 'verify'])
+            ->middleware('throttle:email-verify');
         // Child profiles without e-mail (M2-02): create, sign out devices.
         Route::post('children', [ChildProfileController::class, 'store'])
             ->middleware('throttle:pairing');
@@ -249,6 +262,9 @@ Route::middleware(['auth:sanctum', 'ability:parent', 'throttle:api'])
         // profile here (child token, no PIN). Own limiter (20 / min per parent).
         Route::post('children/{child}/device-session', [ChildAuthController::class, 'deviceSession'])
             ->middleware('throttle:child-device-session');
+        // M2-07: a new pet for a child after game over (or join an active pet) — no PIN.
+        Route::post('children/{child}/new-pet', [PetRestartController::class, 'store'])
+            ->middleware('throttle:pairing');
         // M2-08: delete a child profile (password + confirm), irreversible.
         // Wrong passwords are limited in AccountDeletionService (5 / 15 min per
         // user and scope; only failures count).

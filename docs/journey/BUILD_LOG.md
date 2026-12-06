@@ -8,6 +8,46 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-06 — Kuža se uči prinašati
+
+**Kaj:** igra z žogo ni več samo za veselje. Kuža se prinašanja uči postopoma — prvi trije krogi na dan mu dodajo po 10 %, po približno štirih dneh zna. Potem vsak krog žoge šteje 10 % dnevnega gibanja, a največ 40 % na dan in največ en krog na 10 minut. Vsaj 60 % mora ostati pravi sprehod s telefonom v žepu — in dan samo z igro je še vedno dan brez sprehoda.
+**Zakaj je pomembno:** pravi pes se igre nauči, igra prinašanja je resnično gibanje, a sprehoda ne nadomesti. Otrok dobi nagrado za trud pri učenju, izdelek pa ostane zvest bistvu: hoditi z njim.
+**Kako povedati:** 🧒 »Nauči kužka prinašati — ko zna, ti igra pomaga pri dnevnem gibanju.« · 👩 »Igra šteje največ 40 % gibanja; brez pravega sprehoda kuža zboli kot prej.« · 🛠 »Brez novih AI posnetkov, samo pravila na strežniku in vrstica na zaslonu — gre z OTA.«
+
+---
+
+## 2026-12-06 — Pozabljeno geslo in potrditev e-pošte
+
+**Kaj:** starš, ki pozabi geslo, si ga zdaj nastavi sam: v prijavi tapne »Pozabljeno geslo?«, dobi 6-mestno kodo po e-pošti (velja 30 minut) in vpiše novo geslo. Ob registraciji dobi še kodo za potrditev e-naslova; na nadzorni plošči ga čaka nevsiljiva kartica »Potrdi e-pošto«. E-pošta je v vseh 15 jezikih, koda je v bazi shranjena samo kot podpis (nikoli v čitljivi obliki), po 5 napačnih poskusih propade. Nič ni zaklenjeno: vsi obstoječi računi veljajo za potrjene, nepotrjen račun deluje normalno. Za telefone pride z izdajo 4.1.9 v trgovinah (M2-10b).
+**Zakaj je pomembno:** do zdaj je pozabljeno geslo pomenilo pisanje podpori; to je zadnji manjkajoči kos osnovnega upravljanja računa pred javno izdajo. Potrjen e-naslov je pogoj za zanesljiva obvestila in račune za nakupe.
+**Kako povedati:** 👩 »Pozabili geslo? Koda po e-pošti in v minuti ste nazaj — tudi otrokov ljubljenček vas počaka.« · 🛠 »Kode namesto povezav: brez deep linkov, brez spletne strani za ponastavitev; koda kot HMAC, ena živa koda na namen, omejitve pošiljanja.« · 💼 »Osnovni računski tokovi so zaključeni za lansiranje.«
+
+---
+
+## 2026-12-06 — »Ali ste vedeli?« tudi za starše
+
+**Kaj:** starš ima zdaj na Pregledu mirno kartico z eno preverjeno zanimivostjo o pasmi svojega ljubljenčka (z virom, ki ga lahko odpre) in »Vodnik po pasmi« z vsemi zanimivostmi — tudi o družini in zdravju (z opombo, da ni veterinarsko preverjeno). Preklop »Kar bere otrok« pokaže, katere zanimivosti je otrok že prebral.
+**Zakaj je pomembno:** starš se uči skupaj z otrokom, ne da bi ga kaj prekinjalo (brez oken, brez obvestil), in dobi iztočnico za pogovor: »Si vedel, da …?«. Vsebina je ista, ki jo David odobri v administraciji — nič novega brez vira.
+**Kako povedati:** 👩 »Kaj bere vaš otrok o svojem kužku? Zdaj vidite tudi vi — in dobite svoje zanimivosti o pasmi, vsako z virom.« · 💼 »Vsebina z viri postane skupni prostor otroka in starša — osnova za Fazo 2 (pomoč pri izbiri prave živali).« · 🛠 »Brez spremembe strežnika: isti API, druga publika.«
+
+---
+
+## 2026-12-06 — Po zavetišču nov začetek
+
+**Kaj:** do zdaj je otrok, čigar kuža je zaradi zanemarjanja odšel v virtualno zavetišče, ostal pred zaklenjenim zaslonom za vedno — starš ni mogel narediti ničesar. Zdaj starš na kartici otroka tapne »Izberi novega ljubljenčka« in izbere kot za novega otroka: brezplačnega ljubljenčka ali nov 12-tedenski izziv s pasmo po izbiri. Otrok ne potrebuje nove kode — ko odpre aplikacijo, vidi novega ljubljenčka in najprej podpiše novo pogodbo. Stari kuža ostane v zavetišču (nakup ga ne vrne).
+**Zakaj je pomembno:** posledica ostane resnična (kuža se ne vrne), lekcija pa se ne konča z zaklenjenim telefonom — otrok lahko pokaže, da se je naučil.
+**Za koga:** 👩 *starši* — »če gre narobe, se lahko začne znova, z lažjim ljubljenčkom ali novim izzivom«; 🧒 *otroci* — »kuža, ki ga zanemariš, odide; novega dobiš samo, če ti starši zaupajo«; 💼 — vsak nov izziv po zavetišču je nov nakup.
+
+---
+
+## 2026-12-06 — Opomnik za obrok, tudi brez interneta
+
+**Kaj:** otrokov telefon si zdaj sam nastavi opomnik ob začetku vsakega obroka, ki ga da otrok — za danes in jutri. Zato pride tudi, ko telefon ni na internetu (na izletu, v avtu, brez podatkov). Nikoli med šolo ali spanjem; obroke v tihih urah še vedno da starš in zanje opomnika ni. V obvestilu ni imena otroka.
+**Zakaj je pomembno:** prava žival ne čaka na Wi-Fi. Do zdaj so obvestila prihajala samo s strežnika in samo, ko je bil kuža že lačen; zdaj otrok izve za obrok takoj, ko se začne.
+**Kako povedati:** 🧒 »Ko je čas za obrok, ti telefon to pove — tudi brez interneta.« · 👩 »Opomniki za obrok delujejo tudi brez povezave in nikoli ne zmotijo šole ali spanja.« · 🛠 »Lokalna obvestila iz urnika strežnika, brez nove gradnje aplikacije (OTA).«
+
+---
+
 ## 2026-12-06 — Pregled aplikacije skozi oči otroka (12 tednov)
 
 **Kaj:** po hrošču »pes prede« smo celotno aplikacijo prešli kot otrok, ki 12 tednov skrbi za psa ali muco. Besedila po vrstah so že zaščitena s testi (vsak pasji stavek ima mačjo različico ali razlog, zakaj je samo pasji). Našli in popravili smo tri stvari: certifikat za muco je govoril o »sprehodih« (zdaj »igra in čiščenje stranišča«), ragdoll ni imel nobene zanimivosti »Ali si vedel?« (zdaj ima, test pa odslej zahteva zanimivosti za vsako pasmo), in »Luna je zrasel!« pri psički z dekliškim imenom (zdaj »Kuža Luna je zrasel!«).

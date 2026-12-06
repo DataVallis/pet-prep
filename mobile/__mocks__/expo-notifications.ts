@@ -46,3 +46,32 @@ export const addNotificationResponseReceivedListener = jest.fn(() => ({ remove: 
 export const addNotificationReceivedListener = jest.fn(() => ({ remove: jest.fn() }));
 export const getLastNotificationResponseAsync = jest.fn(() => Promise.resolve(null));
 export const clearLastNotificationResponseAsync = jest.fn(() => Promise.resolve());
+
+// M3-03 local meal reminders: an in-memory OS schedule (tests read / reset it).
+export enum SchedulableTriggerInputTypes {
+  CALENDAR = 'calendar',
+  DAILY = 'daily',
+  WEEKLY = 'weekly',
+  MONTHLY = 'monthly',
+  YEARLY = 'yearly',
+  DATE = 'date',
+  TIME_INTERVAL = 'timeInterval',
+}
+
+interface ScheduledRequest {
+  identifier: string;
+  content: Record<string, unknown>;
+  trigger: Record<string, unknown>;
+}
+
+export const scheduledForTests = new Map<string, ScheduledRequest>();
+
+export const scheduleNotificationAsync = jest.fn((request: ScheduledRequest) => {
+  scheduledForTests.set(request.identifier, request);
+  return Promise.resolve(request.identifier);
+});
+export const getAllScheduledNotificationsAsync = jest.fn(() => Promise.resolve([...scheduledForTests.values()]));
+export const cancelScheduledNotificationAsync = jest.fn((identifier: string) => {
+  scheduledForTests.delete(identifier);
+  return Promise.resolve();
+});

@@ -2,6 +2,9 @@
 
 namespace App\Enums;
 
+use App\Http\Middleware\RecordClientFeatures;
+use Illuminate\Http\Request;
+
 /**
  * Features an app build can show, sent as `features` with POST
  * /api/parent/generate-pin (parent device) and POST /api/child/pin-login
@@ -76,6 +79,14 @@ enum ClientFeature: string
     case FreeBreedChallenge = 'free_breed_challenge';
 
     /**
+     * M2-10b (2026-12-06): the build can type a 6-digit e-mail code (»Potrdite e-pošto« card,
+     * »Ste pozabili geslo?«). Sent in `X-PetPrep-Features` on POST /api/register: only then the
+     * sign-up queues the confirmation e-mail — an older build has nowhere to enter the code (the
+     * parent can still ask for one later with a newer build).
+     */
+    case EmailCodes = 'email_codes';
+
+    /**
      * @return list<string>
      */
     public static function values(): array
@@ -93,5 +104,16 @@ enum ClientFeature: string
     public static function known(array $features): array
     {
         return array_values(array_filter(self::values(), fn (string $v) => in_array($v, $features, true)));
+    }
+
+    /** Did this request's app build declare the feature in `X-PetPrep-Features`? */
+    public function declaredBy(Request $request): bool
+    {
+        $header = $request->headers->get(RecordClientFeatures::HEADER);
+        if (! is_string($header) || strlen($header) > 1024) {
+            return false;
+        }
+
+        return in_array($this->value, array_map('trim', explode(',', $header)), true);
     }
 }

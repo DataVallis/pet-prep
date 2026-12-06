@@ -509,6 +509,14 @@ export function makePlayState(
     media_ready?: boolean;
     invitation?: { id: number; kind: 'play' | 'cuddle'; expires_at: string } | null;
     mood?: { happy_until: string | null; scene: 'playing' | null };
+    fetch?: {
+      progress: number;
+      learned: boolean;
+      learn_rounds_left: number;
+      steps_today: number;
+      steps_max: number;
+      next_steps_at: string | null;
+    } | null;
   } = {},
 ) {
   return {
@@ -516,6 +524,7 @@ export function makePlayState(
     media_ready: true,
     invitation: null,
     mood: { happy_until: null, scene: null },
+    fetch: null,
     ...overrides,
   };
 }

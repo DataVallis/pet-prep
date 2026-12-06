@@ -49,16 +49,19 @@ final class RequestLocale
 
     /**
      * The supported language the header asks for, or null when it names
-     * none (missing, empty, unsupported only, garbage).
+     * none (missing, empty, unsupported only, garbage). `$supported` overrides the
+     * API's list (e-mail texts exist in more languages than the API speaks, M2-10b).
+     *
+     * @param  list<string>|null  $supported
      */
-    public static function fromHeader(?string $header): ?string
+    public static function fromHeader(?string $header, ?array $supported = null): ?string
     {
         if ($header === null) {
             return null;
         }
 
         $header = substr($header, 0, self::MAX_HEADER_LENGTH);
-        $supported = self::supported();
+        $supported ??= self::supported();
         $candidates = [];
 
         foreach (array_slice(explode(',', $header), 0, self::MAX_RANGES) as $position => $range) {
