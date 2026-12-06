@@ -5,6 +5,7 @@ namespace App\Filament\Auth;
 use App\Models\User;
 use Filament\Forms\Components\Component;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Pages\Auth\EditProfile as BaseEditProfile;
 use Illuminate\Validation\Rules\Password;
@@ -21,7 +22,7 @@ use Illuminate\Validation\Rules\Password;
 class EditProfile extends BaseEditProfile
 {
     /**
-     * @return array<int | string, string | \Filament\Forms\Form>
+     * @return array<int | string, string | Form>
      */
     protected function getForms(): array
     {
