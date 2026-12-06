@@ -25,6 +25,8 @@ use Illuminate\Support\Carbon;
  * @property PlayStatus $status
  * @property int|null $completed_by The child
  * @property Carbon|null $completed_at
+ * @property bool $fetch_learned M5-R12: this ball round was one of the day's learning rounds
+ * @property int $fetch_steps M5-R12: steps this ball round added to the walk (0 = none)
  */
 class PetPlayEvent extends Model
 {
@@ -47,6 +49,8 @@ class PetPlayEvent extends Model
             'scheduled_at' => 'datetime',
             'expires_at' => 'datetime',
             'completed_at' => 'datetime',
+            'fetch_learned' => 'boolean',
+            'fetch_steps' => 'integer',
         ];
     }
 

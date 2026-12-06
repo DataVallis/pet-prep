@@ -30,6 +30,8 @@ use Random\Randomizer;
  * decay, escalation, illness, game over, routine, Care Score or report —
  * nothing in RoutineLedgerService / CareScoreService reads
  * `pet_play_events` or the two activity types (allow-lists, §12.6).
+ * Exception M5-R12 (David 2026-12-06): a dog's finished ball round teaches
+ * fetch and, once learned, adds steps to today's walk — FetchService.
  *
  * - Who: a 12-week challenge in its trial or paid (David Q1), never the
  *   free mutt, never while the challenge waits for payment, never a legacy

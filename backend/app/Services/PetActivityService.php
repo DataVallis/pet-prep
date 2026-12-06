@@ -96,6 +96,7 @@ class PetActivityService
         private ScratchingService $scratching,
         private SocialisationService $socialisation,
         private CareTaskService $careTasks,
+        private FetchService $fetch,
     ) {}
 
     /**
@@ -572,7 +573,9 @@ class PetActivityService
      * invitation of that kind or records a free play; the dog is happy for
      * `play.happy_minutes`; one timeline row per child + kind per merge
      * window. A repeat by the same child and kind within `play.repeat_seconds`
-     * → unchanged. Never touches a metric, routine or score. One
+     * → unchanged. Never touches a metric, routine or score — except M5-R12:
+     * a dog's ball round teaches fetch and, once learned, adds walk steps
+     * (FetchService; `extra.play.fetch`, null for a cuddle / cat). One
      * `PetUpdated('play')` after commit. `extra.play` = what was recorded.
      */
     public function play(Pet $pet, User $child, PlayKind $kind): ActionResult
@@ -611,16 +614,58 @@ class PetActivityService
                 return $this->unchanged(ActionResult::UNCHANGED, $locked);
             }
 
+            // M5-R12 (David 2026-12-06): a dog's ball round teaches fetch; once learned it
+            // covers part of today's walk (FetchService — share, daily cap, gap).
+            $fetch = null;
+            if ($kind === PlayKind::Play && $this->fetch->appliesTo($locked)) {
+                $fetch = $this->fetch->recordRound($locked, $event, $now);
+                if ($fetch['steps'] > 0) {
+                    $this->addFetchSteps($locked, $child, $fetch['steps'], $now);
+                }
+            }
+
             $locked->saveQuietly();
             $this->play->recordTimeline($locked, $child, $kind, $now);
 
-            return $this->result(ActionResult::ACCEPTED, $locked, extra: [
+            return $this->result(ActionResult::ACCEPTED, $locked, acceptedSteps: $fetch['steps'] ?? 0, extra: [
                 'play' => [
                     'kind' => $event->kind->value,
                     'source' => $event->source->value,
+                    'fetch' => $fetch,
                 ],
             ]);
         });
+    }
+
+    /**
+     * M5-R12: steps a learned fetch round adds to the child's walk of today —
+     * like a parent-logged walk (`manual_steps`, so a later health sync never
+     * counts them twice) and marked `fetch_steps` (the walk illness ignores
+     * them). Energy, the daily walk and `walked_pet` follow as for steps.
+     * The caller saves the pet.
+     */
+    private function addFetchSteps(Pet $locked, User $child, int $steps, CarbonInterface $now): void
+    {
+        $today = $locked->localDate($now);
+        $row = $this->childStepRow($locked, $child->id, $today);
+        $row->forceFill([
+            'steps' => (int) $row->steps + $steps,
+            'manual_steps' => (int) $row->manual_steps + $steps,
+            'fetch_steps' => (int) $row->fetch_steps + $steps,
+        ])->save();
+
+        $goal = $this->lifeStages->rulesOn($locked, $today, $this->breedConfigOf($locked))->stepGoal;
+        $petCount = (int) $locked->daily_step_count;
+        $newCount = $petCount + $steps;
+        $locked->forceFill([
+            'daily_step_count' => $newCount,
+            'energy_level' => max((float) $locked->energy_level, self::energyForSteps($newCount, $goal)),
+            'energy_zero_since' => null,
+        ]);
+        $locked->pet_state = $this->decay->derivePetState($locked, $now);
+        if ($goal > 0 && $petCount < $goal && $newCount >= $goal) {
+            $this->logActivity($locked, ActivityType::WalkedPet, $newCount, $child->id);
+        }
     }
 
     /**
