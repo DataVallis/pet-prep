@@ -114,4 +114,10 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    | M0-16 (David 2026-12-06): every superadmin needs a second factor for /admin.
+    | Only phpunit.xml turns it off (Filament tests); AdminTwoFactorTest turns it on.
+    */
+    'admin_two_factor' => (bool) env('ADMIN_TWO_FACTOR', true),
+
 ];

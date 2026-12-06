@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Http\Controllers\Admin\SwitchAdminLocaleController;
+use App\Http\Middleware\RequireAdminTwoFactor;
 use App\Http\Middleware\SetAdminLocale;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -72,6 +73,11 @@ class AdminPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ])
+            // M0-16 (David 2026-12-06): second factor for every superadmin — persistent, so
+            // Livewire updates are covered too.
+            ->authMiddleware([
+                RequireAdminTwoFactor::class,
+            ], isPersistent: true)
             ->authGuard('web')
             // M5-T15: AI budget / fal balance warnings land in the bell (notifications table).
             ->databaseNotifications()
