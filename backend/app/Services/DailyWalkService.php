@@ -24,7 +24,8 @@ use Illuminate\Support\Facades\Log;
  *    dog falls ill at the END of that night's quiet hours (not at midnight):
  *    `pets.walk_illness_due_at`, started by EscalationService through the
  *    normal illness mechanism. Some steps but below the goal → only recorded
- *    as a missed goal.
+ *    as a missed goal. Steps of the fetch game (M5-R12) are not a walk: a
+ *    day with only fetch steps still counts as "no walk at all".
  *
  * Never causes illness for the pet's birth day, for a day closed while the
  * pet is frozen (hard stop / illness; the caller passes $allowIllness=false),
@@ -99,6 +100,12 @@ class DailyWalkService
         $birthDay = $closedDate === $pet->localDate($pet->born_at);
         $yesterday = Carbon::parse($today, $timezone)->subDay()->toDateString();
         $noWalk = $pet->displayMetric('energy_level') === 0;
+        // M5-R12 (David 2026-12-06): the fetch game covers part of the goal, never the
+        // walk itself — a day with only fetch steps is still a day without a walk.
+        $fetchSteps = FetchService::stepsOn($pet, $closedDate);
+        if (! $noWalk && $fetchSteps > 0) {
+            $noWalk = Pet::displayValue(PetActivityService::energyForSteps($steps - $fetchSteps, $goal)) === 0;
+        }
         $recoveryDay = $this->wasAtVetOn($pet, $closedDate, $timezone);
 
         $illnessAt = null;

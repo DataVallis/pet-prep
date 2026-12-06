@@ -2,7 +2,9 @@
  * Play & cuddle ("Igra in crkljanje", M5-R05 — PLAY_CUDDLE_SPEC) on the phone.
  *
  * Mood / video only (David 2026-10-07): a finished ball game or cuddle makes the dog
- * "happy" for 30 minutes (`play.mood`); nothing here touches points, routines or metrics.
+ * "happy" for 30 minutes (`play.mood`); nothing here touches points, routines or metrics —
+ * except M5-R12: a dog's ball round teaches fetch and, once learned, counts toward the walk
+ * (server `play.fetch`, `fetchLines`).
  * The server decides everything (`can_play`, which invitation shows, `happy_until`,
  * the `playing` scene); this module only reads the loose payloads into real types,
  * explains a disabled entry, keeps the optimistic happy state until the server answers
@@ -56,6 +58,26 @@ export interface ChildPlay {
     /** `playing` while happy and nothing more important shows (server rule). */
     scene: MoodScene | null;
   };
+  /** M5-R12 fetch game (dogs only; null for a cat or an older server). */
+  fetch: ChildFetch | null;
+}
+
+/**
+ * M5-R12 (David 2026-12-06): the dog learns to fetch from ball rounds (3 a day, +10 %);
+ * once learned a ball round adds 10 % of today's step goal, at most 40 % a day and one
+ * counted round per 10 minutes — the server decides, the app only shows it.
+ */
+export interface ChildFetch {
+  /** 0–100; 100 = learned. */
+  progress: number;
+  learned: boolean;
+  /** Learning rounds left today (0 once learned). */
+  learn_rounds_left: number;
+  /** Learned: fetch steps already on today's walk / the most a day can have. */
+  steps_today: number;
+  steps_max: number;
+  /** Learned: while the 10-minute gap runs, when the next round counts (ISO); else null. */
+  next_steps_at: string | null;
 }
 
 /** `play_today` of a parent dashboard pet (completed today, all children). */
@@ -210,6 +232,22 @@ export function readChildPlay(raw: unknown): ChildPlay | null {
       happy_until: happyUntil,
       scene: happyUntil !== null && mood.scene === 'playing' ? 'playing' : null,
     },
+    fetch: readFetch(raw.fetch),
+  };
+}
+
+/** `play.fetch`; anything that isn't an object → null. */
+export function readFetch(raw: unknown): ChildFetch | null {
+  if (!isObj(raw)) return null;
+  const whole = (value: unknown): number =>
+    typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.round(value)) : 0;
+  return {
+    progress: Math.min(100, whole(raw.progress)),
+    learned: raw.learned === true,
+    learn_rounds_left: whole(raw.learn_rounds_left),
+    steps_today: whole(raw.steps_today),
+    steps_max: whole(raw.steps_max),
+    next_steps_at: iso(raw.next_steps_at),
   };
 }
 
@@ -379,6 +417,12 @@ export const CUDDLE_V2_STRINGS = strings('play', 'cuddleV2', {
   a11y: { progress: (n: number) => t('play:cuddleV2.a11y.progress', { n }) },
 });
 export const MOOD_STRINGS = strings('play', 'mood');
+export const FETCH_STRINGS = strings('play', 'fetch', {
+  learning: (percent: number) => t('play:fetch.learning', { percent }),
+  roundsLeft: (count: number) => t('play:fetch.roundsLeft', { count }),
+  steps: (steps: string, max: string) => t('play:fetch.steps', { steps, max }),
+  nextAt: (clock: string) => t('play:fetch.nextAt', { clock }),
+});
 export const MOMENT_STRINGS = strings('play', 'moment');
 export const PLAY_BLOCK_STRINGS = strings('play', 'unavailable', {
   sleepingUntil: (clock: string) => t('play:unavailable.sleepingUntil', { clock }),
@@ -424,6 +468,31 @@ export function playBlockText(block: PlayBlock, sleepsUntil: string | null, time
     if (clock) return PLAY_BLOCK_STRINGS.sleepingUntil(clock);
   }
   return PLAY_BLOCK_STRINGS[block];
+}
+
+/**
+ * The fetch lines under a finished ball round (M5-R12), or [] for a dog without them:
+ * learning "Kuža se uči prinašati: 40 %" + "Danes se uči še 2×" / "Jutri se uči naprej.";
+ * learned "Igra danes: 600 od 2.400 korakov" + "Naslednji krog šteje ob 10:10." / "Danes
+ * igra že šteje največ — pojdita na sprehod." Numbers are formatted by the caller's locale.
+ */
+export function fetchLines(fetch: ChildFetch | null, timezone: string | null, serverNowMs: number, formatNumber: (n: number) => string): string[] {
+  if (fetch === null) return [];
+  if (!fetch.learned) {
+    return [
+      FETCH_STRINGS.learning(fetch.progress),
+      fetch.learn_rounds_left > 0 ? FETCH_STRINGS.roundsLeft(fetch.learn_rounds_left) : FETCH_STRINGS.tomorrow,
+    ];
+  }
+  if (fetch.steps_max <= 0) return [FETCH_STRINGS.learned];
+  const lines = [FETCH_STRINGS.steps(formatNumber(fetch.steps_today), formatNumber(fetch.steps_max))];
+  if (fetch.steps_today >= fetch.steps_max) {
+    lines.push(FETCH_STRINGS.full);
+  } else if (fetch.next_steps_at !== null && Date.parse(fetch.next_steps_at) > serverNowMs) {
+    const clock = familyClock(fetch.next_steps_at, timezone);
+    if (clock) lines.push(FETCH_STRINGS.nextAt(clock));
+  }
+  return lines;
 }
 
 // ── Parent (`play:parent`) ────────────────────────────────────

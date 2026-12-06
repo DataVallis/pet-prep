@@ -38,6 +38,18 @@
       "stars": "Ujete žoge: {{stars}} od 3"
     }
   },
+  "fetch": {
+    "learning": "Kuža se uči prinašati: {{percent}} %",
+    "roundsLeft_one": "Danes se uči še {{count}}-krat.",
+    "roundsLeft_two": "Danes se uči še {{count}}-krat.",
+    "roundsLeft_few": "Danes se uči še {{count}}-krat.",
+    "roundsLeft_other": "Danes se uči še {{count}}-krat.",
+    "tomorrow": "Za danes se je naučil dovolj. Jutri vadita naprej.",
+    "learned": "Kuža zna prinašati!",
+    "steps": "Igra danes: {{steps}} od {{max}} korakov gibanja",
+    "nextAt": "Naslednji krog šteje ob {{clock}}.",
+    "full": "Igra danes šteje že največ. Pojdita še na sprehod!"
+  },
   "cuddle": {
     "invite": "Kuža se stisne k tebi. Ga pobožaš?",
     "start": "Pobožaj",

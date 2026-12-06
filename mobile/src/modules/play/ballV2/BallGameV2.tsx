@@ -62,7 +62,8 @@ import {
   type BallFeedbackLabel,
   type BallGameState,
 } from '@/modules/play/ballV2/ballMachine';
-import { BALL_V2_STRINGS, MOMENT_STRINGS } from '@/modules/play/play';
+import { formatThousands } from '@/i18n/format';
+import { BALL_V2_STRINGS, fetchLines, MOMENT_STRINGS } from '@/modules/play/play';
 import { alpha, fonts, palette, radius, tightTracking } from '@/theme';
 
 export interface BallGameV2Props {
@@ -407,6 +408,11 @@ export default function BallGameV2({ view, reduceMotion, onRoundFinished, onClos
           <Text style={styles.resultText} accessibilityLiveRegion="polite">
             {S.done}
           </Text>
+          {fetchLines(view.play?.fetch ?? null, view.timezone, Date.now() + view.clockSkewMs, formatThousands).map((fetchLine, i) => (
+            <Text key={i} testID={`${testID}-fetch-${i}`} style={i === 0 ? styles.fetchText : styles.fetchNote} accessibilityLiveRegion="polite">
+              {fetchLine}
+            </Text>
+          ))}
           <Pressable
             testID={`${testID}-again`}
             accessibilityRole="button"
@@ -518,6 +524,8 @@ const styles = StyleSheet.create({
   },
   resultStars: { flexDirection: 'row', gap: 8 },
   resultText: { color: palette.white, fontSize: 24, letterSpacing: tightTracking(24), fontFamily: fonts.displayBold, textAlign: 'center' },
+  fetchText: { color: palette.white, fontSize: 17, fontFamily: fonts.bodyBold, textAlign: 'center' },
+  fetchNote: { color: alpha(palette.white, 0.85), fontSize: 15, fontFamily: fonts.body, textAlign: 'center' },
   wide: { alignSelf: 'stretch' },
   pressed: { opacity: 0.8 },
 });

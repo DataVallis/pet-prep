@@ -290,6 +290,8 @@ class Pet extends Model
         // M5-R05 bookkeeping (the apps get PlayPayload instead).
         'happy_until',
         'play_scheduled_through',
+        // M5-R12 bookkeeping (the apps get PlayPayload `fetch` instead).
+        'fetch_progress',
         // M5-R06-04 bookkeeping: last missed cat play day (the apps get WandPayload).
         'play_missed_on',
         // M5-R06-05 bookkeeping (the apps get GroomingPayload instead).
@@ -375,6 +377,7 @@ class Pet extends Model
             'challenge_started_at' => 'datetime',
             'challenge_score_kept' => 'boolean',
             'happy_until' => 'datetime',
+            'fetch_progress' => 'integer',
             'coat_matted_at' => 'datetime',
             'grooming_weeks_checked' => 'integer',
             'certificate_next_check_at' => 'datetime',
@@ -1290,6 +1293,8 @@ class Pet extends Model
             // M5-R05: play invitations are decided from the birth day on.
             'play_scheduled_through' => null,
             'happy_until' => null,
+            // M5-R12: the puppy learns fetch from the birth on.
+            'fetch_progress' => 0,
             // M5-R06-04: no missed cat play day before the birth.
             'play_missed_on' => null,
             'frozen_at' => null,
