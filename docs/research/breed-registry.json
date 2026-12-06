@@ -65,7 +65,7 @@
     },
     "portraits": {
       "path": "docs/research/breed-portraits/manifest.json",
-      "sha256": "9bfd6c52d9d27b0e0fcc6e0e9a887cc091728a6803fcd1045edd0408a15c5e07"
+      "sha256": "1e84446a7ae4f318601602097363162f917c506d1e95259aae79ab57ad24d2de"
     }
   },
   "suitability_vocabulary": {
@@ -7348,6 +7348,14 @@
               "sl": "Rdeči merle"
             },
             "file": "dog/australian-shepherd--red-merle.webp"
+          },
+          {
+            "key": "red",
+            "label": {
+              "en": "Red",
+              "sl": "Rdeč"
+            },
+            "file": "dog/australian-shepherd--red.webp"
           }
         ]
       },
@@ -19975,6 +19983,14 @@
               "sl": "Črno-bel"
             },
             "file": "dog/shetland-sheepdog--black-white.webp"
+          },
+          {
+            "key": "black-tan",
+            "label": {
+              "en": "Black and tan",
+              "sl": "Črn z rjavimi oznakami"
+            },
+            "file": "dog/shetland-sheepdog--black-tan.webp"
           }
         ]
       },
@@ -23225,7 +23241,26 @@
         "file": "hungarian-vizsla.webp",
         "width": 1024,
         "height": 1024,
-        "kind": "ai_photo"
+        "kind": "ai_photo",
+        "colours": [
+          {
+            "key": "russet-gold",
+            "label": {
+              "en": "Russet gold",
+              "sl": "Rdečkasto zlat"
+            },
+            "file": "dog/hungarian-vizsla.webp",
+            "default": true
+          },
+          {
+            "key": "dark-sandy-gold",
+            "label": {
+              "en": "Dark sandy gold",
+              "sl": "Temno peščeno zlat"
+            },
+            "file": "dog/hungarian-vizsla--dark-sandy-gold.webp"
+          }
+        ]
       },
       "breeder_checklist": {
         "status": "listed",
@@ -28428,6 +28463,14 @@
               "sl": "Belo-črn"
             },
             "file": "dog/papillon--black-white.webp"
+          },
+          {
+            "key": "lemon-white",
+            "label": {
+              "en": "White and lemon",
+              "sl": "Belo-limonast"
+            },
+            "file": "dog/papillon--lemon-white.webp"
           }
         ]
       },
@@ -29065,6 +29108,22 @@
               "sl": "Rjav"
             },
             "file": "dog/portuguese-water-dog--brown.webp"
+          },
+          {
+            "key": "brown-white",
+            "label": {
+              "en": "Brown and white",
+              "sl": "Rjavo-bel"
+            },
+            "file": "dog/portuguese-water-dog--brown-white.webp"
+          },
+          {
+            "key": "white",
+            "label": {
+              "en": "White",
+              "sl": "Bel"
+            },
+            "file": "dog/portuguese-water-dog--white.webp"
           }
         ]
       },
@@ -34015,6 +34074,14 @@
               "sl": "Krem"
             },
             "file": "dog/samoyed--cream.webp"
+          },
+          {
+            "key": "white-biscuit",
+            "label": {
+              "en": "White and biscuit",
+              "sl": "Belo-piškotni"
+            },
+            "file": "dog/samoyed--white-biscuit.webp"
           }
         ]
       },
@@ -35228,6 +35295,14 @@
               "sl": "Srnje siv"
             },
             "file": "dog/weimaraner--roe-grey.webp"
+          },
+          {
+            "key": "mouse-grey",
+            "label": {
+              "en": "Mouse grey",
+              "sl": "Mišje siv"
+            },
+            "file": "dog/weimaraner--mouse-grey.webp"
           }
         ]
       },
@@ -36485,6 +36560,14 @@
               "sl": "Poper in sol"
             },
             "file": "dog/giant-schnauzer--pepper-salt.webp"
+          },
+          {
+            "key": "black-silver",
+            "label": {
+              "en": "Black and silver",
+              "sl": "Črno-srebrn"
+            },
+            "file": "dog/giant-schnauzer--black-silver.webp"
           }
         ]
       },
@@ -43990,6 +44073,14 @@
             "file": "dog/cairn-terrier--grey.webp"
           },
           {
+            "key": "brindle",
+            "label": {
+              "en": "Brindle",
+              "sl": "Tigrast"
+            },
+            "file": "dog/cairn-terrier--brindle.webp"
+          },
+          {
             "key": "nearly-black",
             "label": {
               "en": "Nearly black",
@@ -47065,6 +47156,14 @@
             },
             "file": "dog/irish-wolfhound.webp",
             "default": true
+          },
+          {
+            "key": "grey-brindle",
+            "label": {
+              "en": "Grey brindle",
+              "sl": "Sivo tigrast"
+            },
+            "file": "dog/irish-wolfhound--grey-brindle.webp"
           },
           {
             "key": "wheaten",
@@ -50155,6 +50254,14 @@
             },
             "file": "dog/rat-terrier.webp",
             "default": true
+          },
+          {
+            "key": "red-white",
+            "label": {
+              "en": "Red and white",
+              "sl": "Rdeče-bel"
+            },
+            "file": "dog/rat-terrier--red-white.webp"
           },
           {
             "key": "chocolate-tan-white",
@@ -55436,6 +55543,14 @@
               "sl": "Modro-bel"
             },
             "file": "dog/old-english-sheepdog--blue-white.webp"
+          },
+          {
+            "key": "grizzle-white",
+            "label": {
+              "en": "Grizzle and white",
+              "sl": "Sivo prošarano-bel"
+            },
+            "file": "dog/old-english-sheepdog--grizzle-white.webp"
           }
         ]
       },
@@ -58548,6 +58663,14 @@
             "file": "dog/lhasa-apso--dark-grizzle.webp"
           },
           {
+            "key": "slate",
+            "label": {
+              "en": "Slate",
+              "sl": "Skrilasto siv"
+            },
+            "file": "dog/lhasa-apso--slate.webp"
+          },
+          {
             "key": "smoke",
             "label": {
               "en": "Smoke",
@@ -61161,6 +61284,14 @@
             "file": "dog/leonberger--red.webp"
           },
           {
+            "key": "red-brown",
+            "label": {
+              "en": "Reddish brown",
+              "sl": "Rdečkasto rjav"
+            },
+            "file": "dog/leonberger--red-brown.webp"
+          },
+          {
             "key": "sandy",
             "label": {
               "en": "Sandy",
@@ -62979,6 +63110,14 @@
               "sl": "Bel"
             },
             "file": "dog/borzoi--white.webp"
+          },
+          {
+            "key": "red",
+            "label": {
+              "en": "Red",
+              "sl": "Rdeč"
+            },
+            "file": "dog/borzoi--red.webp"
           },
           {
             "key": "sable",
@@ -68004,6 +68143,14 @@
               "sl": "Moder"
             },
             "file": "dog/afghan-hound--blue.webp"
+          },
+          {
+            "key": "brindle",
+            "label": {
+              "en": "Brindle",
+              "sl": "Tigrast"
+            },
+            "file": "dog/afghan-hound--brindle.webp"
           }
         ]
       },
@@ -69241,6 +69388,14 @@
               "sl": "Tribarven"
             },
             "file": "dog/parson-russell-terrier--tricolour.webp"
+          },
+          {
+            "key": "white-lemon",
+            "label": {
+              "en": "White and lemon",
+              "sl": "Bel z limonastimi lisami"
+            },
+            "file": "dog/parson-russell-terrier--white-lemon.webp"
           },
           {
             "key": "white-black",
@@ -71053,6 +71208,14 @@
               "sl": "Siv ali dimast"
             },
             "file": "dog/tibetan-terrier--grey-smoke.webp"
+          },
+          {
+            "key": "black",
+            "label": {
+              "en": "Black",
+              "sl": "Črn"
+            },
+            "file": "dog/tibetan-terrier--black.webp"
           },
           {
             "key": "parti-colour",
@@ -78315,6 +78478,14 @@
             "file": "dog/finnish-lapphund--brown.webp"
           },
           {
+            "key": "wolf-sable",
+            "label": {
+              "en": "Wolf sable",
+              "sl": "Volčje siv"
+            },
+            "file": "dog/finnish-lapphund--wolf-sable.webp"
+          },
+          {
             "key": "sable",
             "label": {
               "en": "Sable",
@@ -81451,6 +81622,14 @@
             "file": "dog/bedlington-terrier--liver.webp"
           },
           {
+            "key": "sandy",
+            "label": {
+              "en": "Sandy",
+              "sl": "Peščen"
+            },
+            "file": "dog/bedlington-terrier--sandy.webp"
+          },
+          {
             "key": "blue-tan",
             "label": {
               "en": "Blue and tan",
@@ -81465,6 +81644,14 @@
               "sl": "Jetrno rjav s porjavelimi oznakami"
             },
             "file": "dog/bedlington-terrier--liver-tan.webp"
+          },
+          {
+            "key": "sandy-tan",
+            "label": {
+              "en": "Sandy and tan",
+              "sl": "Peščen s porjavelimi oznakami"
+            },
+            "file": "dog/bedlington-terrier--sandy-tan.webp"
           }
         ]
       },
@@ -82062,6 +82249,14 @@
             },
             "file": "dog/kerry-blue-terrier.webp",
             "default": true
+          },
+          {
+            "key": "blue-black-points",
+            "label": {
+              "en": "Blue with black points",
+              "sl": "Moder s črnimi odtenki"
+            },
+            "file": "dog/kerry-blue-terrier--blue-black-points.webp"
           },
           {
             "key": "deep-slate-blue",
@@ -82671,6 +82866,14 @@
             "default": true
           },
           {
+            "key": "red-wheaten",
+            "label": {
+              "en": "Red wheaten",
+              "sl": "Rdeče pšeničen"
+            },
+            "file": "dog/irish-terrier--red-wheaten.webp"
+          },
+          {
             "key": "yellow-red",
             "label": {
               "en": "Yellow red",
@@ -83126,7 +83329,26 @@
         "file": "bluetick-coonhound.webp",
         "width": 1024,
         "height": 1024,
-        "kind": "ai_photo"
+        "kind": "ai_photo",
+        "colours": [
+          {
+            "key": "blue-ticked-tan",
+            "label": {
+              "en": "Blue ticked with tan",
+              "sl": "Modro pegast z rjavimi oznakami"
+            },
+            "file": "dog/bluetick-coonhound.webp",
+            "default": true
+          },
+          {
+            "key": "blue-ticked",
+            "label": {
+              "en": "Blue ticked",
+              "sl": "Modro pegast"
+            },
+            "file": "dog/bluetick-coonhound--blue-ticked.webp"
+          }
+        ]
       },
       "breeder_checklist": {
         "status": "not_found",
@@ -88112,6 +88334,14 @@
               "sl": "Blue point (modre točke)"
             },
             "file": "cat/ragdoll--blue-point.webp"
+          },
+          {
+            "key": "chocolate-point",
+            "label": {
+              "en": "Chocolate point",
+              "sl": "Chocolate point (čokoladne točke)"
+            },
+            "file": "cat/ragdoll--chocolate-point.webp"
           },
           {
             "key": "lilac-point",

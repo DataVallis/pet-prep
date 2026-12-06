@@ -56,5 +56,6 @@
 - **Stran RKC:** ni bila dosegljiva (preusmeritev na royalkennelclub.com zavrnjena) — gibanje, velikost in seznam za vzreditelja (RKC minimum, npr. DNK test COMMD1) sta zato iz PDSA / BTCA.
 - **Standard FCI:** uporabljeno besedilo iz leta 1998 (zrcalo); FCI navaja novejši veljaven standard (objava 2026), ki ga nisem prebral.
 - **colours needing David:** `sandy`, `sandy-tan` — obe urejanji (tudi ponovitev) sta dali črn nos, standard FCI pa za peščene zahteva rjavega; barva dlake je bila prava. Fotografij nisem shranil (vrstici v `docs/research/breed-portraits/COLOUR_REVIEW.md`).
+- **2026-12-06 (David: »Poskusimo še enkrat z boljšim opisom«):** `sandy`, `sandy-tan` ponovno narejeno z natančnejšim navodilom za barvo (`BREED_COLOUR_HINTS`, zagoni 47623866791 / 47624804984); Claude je fotografije pregledal in odobril — zdaj so v izbirniku in na strani.
 - **Ime:** »Bedlington terier« v slovenščini ni preverjen na straneh KZS. Potrdite ali popravite.
 - **Skupni dokumenti:** število pasem psov v FEATURES / predstavitvah se po pravilu »Own files only« ne spreminja v tem zagonu.
