@@ -92,8 +92,9 @@ describe('puppyGrewUpFor', () => {
 
   it('texts: with the name, and the nameless fallback', () => {
     const card = puppyGrewUpFor(view(), Date.now())!;
-    expect(puppyGrewUpText(card)).toBe('Bafo je zrasel! Od jutri ga ni treba več peljati ven na potrebo — zdaj štejejo sprehodi.');
-    expect(puppyGrewUpShort(card)).toBe('Bafo je zrasel!');
+    expect(puppyGrewUpText(card)).toBe('Kuža Bafo je zrasel! Od jutri ga ni treba več peljati ven na potrebo — zdaj štejejo sprehodi.');
+    expect(puppyGrewUpShort(card)).toBe('Kuža Bafo je zrasel!');
+    // »Kuža Luna je zrasel!« — the verb agrees with »kuža«, also for a dog with a girl's name (child review 2026-12-06).
     expect(puppyGrewUpText({ ...card, name: null })).toBe('Kuža je zrasel! Od jutri ga ni treba več peljati ven na potrebo — zdaj štejejo sprehodi.');
     expect(puppyGrewUpShort({ ...card, name: null })).toBe('Kuža je zrasel!');
   });

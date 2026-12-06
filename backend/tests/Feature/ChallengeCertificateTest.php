@@ -472,6 +472,38 @@ describe('parent API', function () {
         expect(CertificatePdfRenderer::pageCount($pdf))->toBe(1);
     });
 
+    it('names play and the litter box on a cat certificate, never walks (child review 2026-12-06)', function () {
+        expect(CertificatePdfRenderer::sentenceKey('cat'))->toBe('sentence_cat')
+            ->and(CertificatePdfRenderer::sentenceKey('dog'))->toBe('sentence')
+            ->and(CertificatePdfRenderer::sentenceKey(null))->toBe('sentence');
+        foreach (['en', 'sl'] as $locale) {
+            expect(trans('certificate.sentence_cat', [], $locale))->not->toMatch('/walk|sprehod/iu')->toMatch('/litter|stranišč/iu')
+                ->and(trans('certificate.sentence', [], $locale))->toMatch('/walks|sprehodi/u');
+        }
+
+        [$parent, $child, $pet] = certFamily();
+        certPlant($pet, $child, 86, 14);
+        certTick(CERT_DONE);
+        $row = certRow($pet, $child);
+
+        $species = [];
+        $real = app(CertificatePdfRenderer::class);
+        $spy = Mockery::mock(CertificatePdfRenderer::class);
+        $spy->shouldReceive('render')->andReturnUsing(function (array $data) use (&$species, $real): string {
+            $species[] = $data['species'] ?? null;
+
+            return $real->render($data);
+        });
+        app()->instance(CertificatePdfRenderer::class, $spy);
+
+        certGenerate($parent, $row)->assertOk();
+        // The certificate row keeps the species it was earned with: a cat → the cat sentence.
+        DB::table('challenge_certificates')->where('id', $row->id)->update(['species' => 'cat', 'breed_type' => 'maine_coon']);
+        certGenerate($parent, $row->fresh())->assertOk();
+
+        expect($species)->toBe(['dog', 'cat']);
+    });
+
     it('fits the longest single-word names by their measured width (QA M5)', function () {
         $w = str_repeat('W', 30);
         $size = CertificatePdfRenderer::childNameSize($w);

@@ -86,6 +86,10 @@ sentences and takes the verbatim quote of each value's `ref` in `dog-data` / `ca
 - Fields: daily exercise (with »that's why« → `daily_steps` when the game goal equals the source's
   minutes), grooming frequency (»that's why« → `grooming_per_week` when the game rule says the
   same), size, country of origin, coat length, height, weight, lifespan, growth end.
+- Every pedigree breed must ship a file (`BreedFactImportTest` »ships facts for every pedigree
+  breed«): a breed whose register values yield no fact needs a new template / vocabulary entry or a
+  hand-written file (2026-12-06: the Ragdoll had none — its grooming value »at least once or twice
+  a week« got its own entry).
 - **A fact is written only when its quote carries it** — every number of the sentence (and its
   unit / qualifier) or the category word must stand in the quote. Anything else is skipped,
   never written as a draft. `scripts/tests/generate-breed-facts.test.mjs` re-checks every number.

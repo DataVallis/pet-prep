@@ -1,6 +1,6 @@
 /**
  * David 2026-11-27 (»Pravilo ostane + sporočilo«): on the last puppy day the evening take-out ends
- * the potty clock (`take_out` null, young from tomorrow) — the HUD shows »Bafo je zrasel! …« in the
+ * the potty clock (`take_out` null, young from tomorrow) — the HUD shows »Kuža Bafo je zrasel! …« in the
  * top stack instead of silently dropping »Pelji ven«; × closes it for good on this device.
  */
 import { fireEvent, screen } from '@testing-library/react-native';
@@ -25,7 +25,7 @@ jest.mock('@/modules/push/pushPrompt', () => ({ maybeAskForPush: jest.fn(() => P
 jest.setTimeout(20_000);
 
 const getChildPet = api.getChildPet as jest.Mock;
-const TEXT = 'Bafo je zrasel! Od jutri ga ni treba več peljati ven na potrebo — zdaj štejejo sprehodi.';
+const TEXT = 'Kuža Bafo je zrasel! Od jutri ga ni treba več peljati ven na potrebo — zdaj štejejo sprehodi.';
 
 function lastPuppyEvening(takeOut: ReturnType<typeof makeTakeOut> | null, species: 'dog' | 'cat' = 'dog') {
   return makeLiveChildState({

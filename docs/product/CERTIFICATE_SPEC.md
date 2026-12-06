@@ -15,7 +15,7 @@
 
 ## 2. Vsebina certifikata (iz dizajna)
 
-Logotip »Radovednež« + napis, oznaka »12-TEDENSKI PETPREP IZZIV«, naslov »Certifikat odgovornosti«, »Ta certifikat prejme« + ime otroka, stavek o 12 tednih skrbi, tri kartice: **Care Score** (od 100), **ljubljenček** (ime + pasma), **trajanje** (12 tednov · 84 dni skrbi), datum zaključka, prazna črta »Podpis starša«, pečat (enobarvni znak) »POTRJENO«, slogan, `petprep.si · Št. PP-LLLL-NNNNNN`.
+Logotip »Radovednež« + napis, oznaka »12-TEDENSKI PETPREP IZZIV«, naslov »Certifikat odgovornosti«, »Ta certifikat prejme« + ime otroka, stavek o 12 tednih skrbi (po vrsti: pes »Hranjenje, sprehodi, pospravljanje in obiski pri veterinarju«, muca »Hranjenje, igra, čiščenje stranišča in obiski pri veterinarju« — `certificate.sentence` / `sentence_cat`, 2026-12-06), tri kartice: **Care Score** (od 100), **ljubljenček** (ime + pasma), **trajanje** (12 tednov · 84 dni skrbi), datum zaključka, prazna črta »Podpis starša«, pečat (enobarvni znak) »POTRJENO«, slogan, `petprep.si · Št. PP-LLLL-NNNNNN`.
 
 ## 3. Odprto / kasneje
 

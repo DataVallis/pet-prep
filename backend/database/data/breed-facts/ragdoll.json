@@ -1,0 +1,27 @@
+{
+  "breed": "ragdoll",
+  "facts": [
+    {
+      "key": "ragdoll-auto-grooming_frequency",
+      "category": "grooming",
+      "audience": "child",
+      "title": {
+        "en": "The Ragdoll's coat needs grooming at least once or twice a week.",
+        "sl": "Ragdoll potrebuje nego dlake vsaj enkrat ali dvakrat na teden."
+      },
+      "why": {
+        "en": "That's why you brush your cat twice a week in the app.",
+        "sl": "Zato v aplikaciji svojo muco češeš dvakrat na teden."
+      },
+      "source_id": "C32",
+      "source_name": "PetMD — Kristen Seymour; reviewed by Veronica Higgs, DVM; updated 2023-04-10",
+      "source_url": "https://www.petmd.com/cat/breeds/c_ct_ragdoll",
+      "quote": "Some Ragdolls only need to be combed (more effective than brushing) once or twice a week",
+      "game_rule_key": "grooming_per_week",
+      "sort": 20,
+      "status": "verified",
+      "verified_by": "generate-breed-facts.mjs (numbers and terms checked against the quote)",
+      "verified_hash": "5dd9febb053caa0a9f3a3a7c7e8ce45b208cdad17eb0fd69f218e8f75695b7e4"
+    }
+  ]
+}

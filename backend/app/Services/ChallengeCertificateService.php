@@ -463,6 +463,7 @@ class ChallengeCertificateService
                 'care_score' => (int) $locked->care_score,
                 'number' => (string) $locked->number,
                 'completed_local_date' => $locked->localDate(),
+                'species' => $locked->species->value,
             ]);
 
             // Same path on every regenerate: written to a temp file, then renamed over

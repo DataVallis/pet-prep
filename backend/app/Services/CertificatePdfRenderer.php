@@ -24,7 +24,10 @@ use Illuminate\Support\Facades\File;
 class CertificatePdfRenderer
 {
     /**
-     * @param  array{locale: string, child_name: string, pet_name: string, breed_label: string, care_score: int, number: string, completed_local_date: string}  $data
+     * `species` picks the care sentence: a cat's names play and the litter box, never walks
+     * (missing = dog, the only species before M5-R06).
+     *
+     * @param  array{locale: string, child_name: string, pet_name: string, breed_label: string, care_score: int, number: string, completed_local_date: string, species?: string}  $data
      */
     public function render(array $data): string
     {
@@ -35,6 +38,7 @@ class CertificatePdfRenderer
             't' => fn (string $key): string => (string) trans('certificate.'.$key, [], $locale),
             'childName' => $data['child_name'],
             'petName' => $data['pet_name'],
+            'sentence' => (string) trans('certificate.'.self::sentenceKey($data['species'] ?? null), [], $locale),
             'breedLabel' => $data['breed_label'],
             'careScore' => $data['care_score'],
             'number' => $data['number'],
@@ -77,6 +81,15 @@ class CertificatePdfRenderer
         $dompdf->addInfo('Producer', 'PetPrep');
 
         return (string) $dompdf->output();
+    }
+
+    /**
+     * The care sentence of the species: a cat's (`sentence_cat`) names play and the litter
+     * box; a dog's — and every certificate without a species — names walks.
+     */
+    public static function sentenceKey(?string $species): string
+    {
+        return $species === 'cat' ? 'sentence_cat' : 'sentence';
     }
 
     /**

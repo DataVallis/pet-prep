@@ -8,6 +8,11 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-06 — Pregled aplikacije skozi oči otroka (12 tednov)
+
+**Kaj:** po hrošču »pes prede« smo celotno aplikacijo prešli kot otrok, ki 12 tednov skrbi za psa ali muco. Besedila po vrstah so že zaščitena s testi (vsak pasji stavek ima mačjo različico ali razlog, zakaj je samo pasji). Našli in popravili smo tri stvari: certifikat za muco je govoril o »sprehodih« (zdaj »igra in čiščenje stranišča«), ragdoll ni imel nobene zanimivosti »Ali si vedel?« (zdaj ima, test pa odslej zahteva zanimivosti za vsako pasmo), in »Luna je zrasel!« pri psički z dekliškim imenom (zdaj »Kuža Luna je zrasel!«).
+**Zakaj je pomembno:** otrok takšne malenkosti opazi prvi — in certifikat je stvar, ki jo družina natisne in obesi.
+**Za koga:** *starši* — »certifikat opisuje skrb, ki jo je otrok res opravljal, za psa ali muco«; *otroci* — nič novega, samo pravilneje; 🛠 — »vsaka pasma mora imeti zanimivosti« je zdaj test, ne pravilo v glavi.
 ## 2026-12-06 — Psi ne predejo
 
 **Kaj:** otrok je pri crkljanju psa opazil, da pes »prede«. Igra crkljanja je bila skupna psu in muci in je obema predvajala isti zvok predenja. Zdaj muca prede, pes pa tiho, zadovoljno sopiha (»hah-hah«) — nov zvok, sintetiziran kot vsi ostali zvoki v igri, brez tujih posnetkov.
