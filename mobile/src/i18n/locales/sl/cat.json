@@ -511,6 +511,9 @@
         },
         "channels": {
           "default": "Opomniki za muco"
+        },
+        "mealReminder": {
+          "body": "Začel se je čas za obrok (do {{end}}). Poglej, kaj potrebuje tvoja muca."
         }
       }
     },
