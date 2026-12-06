@@ -58,5 +58,6 @@
 - **Kožne ciste / spikuloza:** v virih (VCA, WebMD), a za register ni ustreznega ključa — nov ključ potrebuje odločitev.
 - **Stran RKC, PDSA, Woodgreen:** ni bila dosegljiva / ne obstaja — gibanje in nega sta iz PetMD / VCA / WebMD.
 - **colours needing David:** `blue-black-points` — obe urejanji (tudi ponovitev) sta dali rjavkaste spodnje dele nog namesto črnih odtenkov (rjava je po FCI dovoljena le do 18. meseca). Fotografije nisem shranil (vrstica v `docs/research/breed-portraits/COLOUR_REVIEW.md`).
+- **2026-12-06 (David: »Poskusimo še enkrat z boljšim opisom«):** `blue-black-points` ponovno narejeno z natančnejšim navodilom za barvo (`BREED_COLOUR_HINTS`, zagoni 47623866791 / 47624804984); Claude je fotografije pregledal in odobril — zdaj so v izbirniku in na strani.
 - **Ime:** »Kerry blue terier« v slovenščini ni preverjen na straneh KZS. Potrdite ali popravite.
 - **Skupni dokumenti:** število pasem psov v FEATURES / predstavitvah se po pravilu »Own files only« ne spreminja v tem zagonu.
