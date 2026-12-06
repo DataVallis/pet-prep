@@ -170,6 +170,8 @@ function rgSeed(): array
 
     // M2-10c: a linked Google identity of the parent.
     UserSocialAccount::create(['user_id' => $parent->id, 'provider' => 'google', 'subject' => 'google-sub-1', 'email' => 'parent@example.com']);
+    // M2-10b one-time e-mail code (→ users).
+    rgInsert('auth_codes', ['user_id' => $parent->id, 'purpose' => 'email_verification', 'email' => 'parent@example.com', 'code_hash' => str_repeat('a', 64), 'attempts' => 0, 'expires_at' => $now->copy()->addDay(), 'created_at' => $now, 'updated_at' => $now]);
     $parentToken = $parent->createToken('iPhone', ['parent']);
     $child->createToken('iPad', ['child']);
     $admin->createToken('iPhone', ['parent']);

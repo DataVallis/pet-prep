@@ -55,6 +55,7 @@ import { catCount, petCountText } from '@/modules/species/species';
 import { strings } from '@/i18n/strings';
 import { pushTargetChild } from '@/modules/certificate/certificate';
 import AcquisitionCard from '@/components/parent/AcquisitionCard';
+import EmailVerificationCard from '@/components/parent/EmailVerificationCard';
 import Phase2Row from '@/components/parent/Phase2Row';
 import Phase2InterestScreen from '@/screens/parent/Phase2InterestScreen';
 import { readPhase2Interest } from '@/modules/validation/phase2';
@@ -361,6 +362,8 @@ export default function ParentDashboardScreen() {
 
         <ScrollView style={styles.flex} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <ChallengeBanner family={family} onOpen={() => openChallenge()} />
+          {/* M2-10b: »Potrdite e-pošto« while the server says the e-mail is not confirmed (never blocks). */}
+          {dashboard.data && <EmailVerificationCard />}
           {/* M6-U01 (§5.3): a purchase on no pet yet (late webhook, several pets waiting) → choose a pet. */}
           <UnusedPurchasePrompt family={family} onChoose={() => openChallenge()} />
           {/* M6-U02 (U5 / D1): a free pet's first 7 days went well → »Je čas za pravi preizkus?« */}

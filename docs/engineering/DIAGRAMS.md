@@ -287,7 +287,32 @@ sequenceDiagram
   end
 ```
 
-Not yet (M2-10b): e-mail verification and password reset need a mail provider; `email_verified_at` stays null. Apple / Google sign-in: §2d′.
+E-mail verification + forgotten password (M2-10b, 2026-12-06): 6-digit codes by e-mail, typed into the app — §2d″. Apple / Google sign-in: §2d′.
+
+## 2d″. E-mail verification + forgotten password (M2-10b, 2026-12-06)
+
+```mermaid
+sequenceDiagram
+  participant App
+  participant API
+  participant DB
+  participant Q as emails:send (every minute)
+  participant SMTP as mail.datavallis.com
+  Note over App,API: sign-up (§2d) → EmailVerificationService::send()<br/>(also POST /api/parent/email/verification — 1 / min, 5 / h per account)
+  API->>DB: auth_codes (HMAC of the code, 24 h, 5 tries) + outbound_emails<br/>(HTML with a placeholder, code only in encrypted `secret`)
+  Q->>DB: claim row · code still live? (else cancelled)
+  Q->>SMTP: e-mail in the Accept-Language language (15 locales) · secret wiped
+  App->>API: POST /api/parent/email/verify {code}
+  API->>DB: consume code (row lock) → users.email_verified_at
+  API-->>App: 200 {email_verified: true} | 422 code_invalid / code_expired
+  Note over App,API: forgotten password (public)
+  App->>API: POST /api/password/forgot {email}
+  API-->>App: always 202 (code only for a parent WITH a password, not superadmin; 30 min)
+  App->>API: POST /api/password/reset {email, code, password ×2}
+  API->>DB: consume code → new password · delete all tokens · clear login lockout · email verified
+  API-->>App: 200 | 422 code_invalid (wrong / expired / unknown — one answer)
+  App->>API: POST /api/login (new password)
+```
 
 ## 2d′. Parent sign-in with Google / Apple (M2-10c, 2026-10-13)
 

@@ -76,6 +76,98 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/password/forgot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Forgotten password, step 1: e-mails a 6-digit code (valid 30 min) when the address belongs
+         *     to a parent account with a password. The answer is ALWAYS the same 202 (no account
+         *     enumeration) — also for unknown addresses, Google / Apple-only accounts and when the
+         *     per-account send limit (1 / min, 5 / h) holds the e-mail back. Throttled per IP: 5 / min, 20 / h
+         * @description POST /api/password/forgot
+         */
+        post: operations["accountEmail.forgot"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/password/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Forgotten password, step 2: e-mail + code + new password (twice, same rules as sign-up).
+         *     Success → the password is changed, every session of the account is signed out (the app
+         *     signs in with the new password), the sign-in lockout is cleared and the e-mail counts as
+         *     confirmed. A wrong, used, expired or unknown code → 422 `codes.code = code_invalid`
+         *     (always the same; 5 wrong tries kill the code). Throttled per IP: 10 / min, 30 / h
+         * @description POST /api/password/reset
+         */
+        post: operations["accountEmail.reset"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/parent/email/verification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * (Re)sends the e-mail confirmation code (valid 24 h) to the signed-in parent's address.
+         *     202 `sent` (+ `retry_after` seconds until the next resend) · 200 `already_verified` ·
+         *     429 `too_soon` (+ `retry_after`, header `Retry-After`; 1 / min, 5 / h) · 422 `no_email`
+         * @description POST /api/parent/email/verification
+         */
+        post: operations["accountEmail.sendVerification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/parent/email/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Confirms the signed-in parent's e-mail with the code. 200 `{email_verified: true}` (also when
+         *     it already was) · 422 `codes.code`: `code_invalid` (wrong, tries left) or `code_expired`
+         *     (no live code: used up, 5 wrong tries, older than 24 h or replaced — ask for a new one) ·
+         *     422 `no_email`
+         * @description POST /api/parent/email/verify
+         */
+        post: operations["accountEmail.verify"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/app-errors": {
         parameters: {
             query?: never;
@@ -190,8 +282,11 @@ export interface paths {
          *       `password_confirmation` must match.
          *     - `accept_terms` must be true (terms of use + privacy policy);
          *       stored as `terms_accepted_at`.
-         *     - No e-mail verification yet (M2-10b). Throttled: 5 / min and
-         *       20 / hour per IP (429 with `Retry-After`).
+         *     - M2-10b: a 6-digit e-mail confirmation code is queued right away (in the
+         *       `Accept-Language` language) when the build declares `email_codes` in
+         *       `X-PetPrep-Features`; `user.email_verified` is false until the parent
+         *       enters it (`POST /api/parent/email/verify`). Nothing is blocked meanwhile.
+         *       Throttled: 5 / min and 20 / hour per IP (429 with `Retry-After`).
          *     - Optional `acquisition_source` (»Kje ste izvedeli za PetPrep?«,
          *       VALIDATION_PLAN §4.1) + `acquisition_detail` (kept only with `other` /
          *       `ad`, ≤ 60 characters): an unknown value is stored as null and never
@@ -3006,6 +3101,15 @@ export interface components {
             releases?: number[];
         };
         /**
+         * ForgotPasswordRequest
+         * @description POST /api/password/forgot (M2-10b) — public; per-IP throttle `password-forgot`.
+         *     A malformed address → 422 `codes.email = email_invalid` (says nothing about accounts).
+         */
+        ForgotPasswordRequest: {
+            /** Format: email */
+            email: string;
+        };
+        /**
          * GenerateCertificateRequest
          * @description POST /api/parent/certificates/{certificate}/generate (M2-01d, CERTIFICATE_SPEC §1).
          *     Body `{"locale": "sl", "child_name": "Maja", "pet_name": "Luna"}` — all
@@ -3703,6 +3807,20 @@ export interface components {
             occurred_at: string;
         };
         /**
+         * ResetPasswordRequest
+         * @description POST /api/password/reset (M2-10b) — public; per-IP throttle `password-reset`.
+         *     422 `codes` {field: code}: `email_invalid`, `code_invalid`, `password_weak`, `password_mismatch`.
+         *     Same password policy as sign-up (`Password::defaults()`).
+         */
+        ResetPasswordRequest: {
+            /** Format: email */
+            email: string;
+            /** @description 6 digits. */
+            code: string;
+            password: string;
+            password_confirmation: string;
+        };
+        /**
          * RevenueCatWebhookRequest
          * @description RevenueCat webhook body (M3-08). Authentication is the
          *     VerifyRevenueCatWebhook middleware (runs first, fails closed).
@@ -4185,6 +4303,14 @@ export interface components {
             time_format: components["schemas"]["TimeFormat"];
         };
         /**
+         * VerifyEmailRequest
+         * @description POST /api/parent/email/verify (M2-10b) — `{code}` (6 digits; spaces / dashes ignored).
+         *     Malformed → 422 `codes.code = code_invalid`.
+         */
+        VerifyEmailRequest: {
+            code: string;
+        };
+        /**
          * WebParentSessionRequest
          * @description POST /api/web/parent-session (M6-S01b, CONTRACT_WEB_SIGNIN §1.1). Public;
          *     `throttle:web-session`. Every other body field (`abilities`, `device_name`,
@@ -4355,6 +4481,107 @@ export interface operations {
             };
         };
     };
+    "accountEmail.forgot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ForgotPasswordRequest"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        status: "requested";
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "accountEmail.reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResetPasswordRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        status: "password_reset";
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "accountEmail.sendVerification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "accountEmail.verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyEmailRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        email_verified: boolean;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
     "appError.store": {
         parameters: {
             query?: never;
@@ -4430,6 +4657,11 @@ export interface operations {
                             role: "parent" | "child";
                             /** @description M2-10c: how this account signs in (parents; a child: false / []). */
                             has_password: boolean;
+                            /**
+                             * @description M2-10b: the account's e-mail is confirmed (false = no e-mail yet or not confirmed — the app
+                             *     offers the code; never blocks anything). Accounts from before M2-10b count as confirmed.
+                             */
+                            email_verified: boolean;
                             linked_providers: ("google" | "apple")[];
                             /**
                              * @description 12 / 24 h clock choice (David 2026-11-16), same as GET /api/user.
@@ -4500,6 +4732,11 @@ export interface operations {
                             role: "parent" | "child";
                             /** @description M2-10c: how this account signs in (parents; a child: false / []). */
                             has_password: boolean;
+                            /**
+                             * @description M2-10b: the account's e-mail is confirmed (false = no e-mail yet or not confirmed — the app
+                             *     offers the code; never blocks anything). Accounts from before M2-10b count as confirmed.
+                             */
+                            email_verified: boolean;
                             linked_providers: ("google" | "apple")[];
                             /**
                              * @description 12 / 24 h clock choice (David 2026-11-16), same as GET /api/user.
@@ -4547,6 +4784,11 @@ export interface operations {
                             role: "parent" | "child";
                             /** @description M2-10c: how this account signs in (parents; a child: false / []). */
                             has_password: boolean;
+                            /**
+                             * @description M2-10b: the account's e-mail is confirmed (false = no e-mail yet or not confirmed — the app
+                             *     offers the code; never blocks anything). Accounts from before M2-10b count as confirmed.
+                             */
+                            email_verified: boolean;
                             linked_providers: ("google" | "apple")[];
                             /**
                              * @description 12 / 24 h clock choice (David 2026-11-16), same as GET /api/user.
@@ -4587,6 +4829,11 @@ export interface operations {
                         role: "parent" | "child";
                         /** @description M2-10c: how this account signs in (parents; a child: false / []). */
                         has_password: boolean;
+                        /**
+                         * @description M2-10b: the account's e-mail is confirmed (false = no e-mail yet or not confirmed — the app
+                         *     offers the code; never blocks anything). Accounts from before M2-10b count as confirmed.
+                         */
+                        email_verified: boolean;
                         linked_providers: ("google" | "apple")[];
                         pet: components["schemas"]["Pet"] | null;
                         awaiting_contract: boolean | null;
