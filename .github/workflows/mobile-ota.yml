@@ -69,11 +69,13 @@ permissions:
 
 jobs:
   ota:
+    # D37 (Actions minutes): a push run of CI & Deploy never publishes (D18), so its
+    # workflow_run no longer starts a runner just to say so.
     name: OTA update or store build?
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
-       (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch'))
+       github.event.workflow_run.event == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:

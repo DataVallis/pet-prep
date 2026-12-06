@@ -188,6 +188,8 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-05 (thread session, opus, `claude/project-thread-5d1vhw`, Actions minutes — DEPLOYMENT D37)
+- Actions stopped on the spending limit. Measured 12-01→12-05: ~1,660 job-min here (Pest 6 shards ≈ 1,240, of which push to main 747), website ~630 (PR `next build` 29 min). Push to `main` now defers all suites to the daily production run; OTA no-op on push removed. Harness green (395). Not verified on GitHub (Actions blocked until billing is fixed). Website PR does the same for its build. Next: measure minutes for a week after billing is fixed.
 ### 2026-12-05 (thread session, opus, `claude/youtube-cover-*`)
 - YouTube reels po Davidovi pripombi (temna naslovnica, črn prvi okvir, ni na seznamu): skripta pred nalaganjem odreže temen začetek (ffmpeg signalstats, prve 3 s), nastavi sličico (`Sličica:` v `.md` ali samodejno najsvetlejši umirjen okvir, `thumbnails.set`); seznam »PetPrep Reels« David ureja ročno (»ni treba, bom sam ročno dodajal na playliste«), zato koda tega ne počne in nov žeton ni potreben; workflow namesti ffmpeg (`ci-install-ffmpeg.sh`), nov vhod `fix` za že objavljen video. Testi +4. Ni preverjeno: ali Shorts vir pokaže sličico po meri. Merged #1769 (6. 12.). Prvi `fix` zagon (47624055435) je padel, ker je workflow preverjal ffmpeg v istem koraku, kot ga je namestil (GITHUB_PATH velja šele od naslednjega koraka) — popravljeno v ločen korak »Check ffmpeg« + shranjevanje predpomnilnika. Naslednje: `fix` za Suki (W3z_eNWrd2I).
 
