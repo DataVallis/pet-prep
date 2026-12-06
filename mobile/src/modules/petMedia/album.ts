@@ -53,7 +53,7 @@ export type AlbumItem =
   | { kind: 'missing'; id: PetState; state: PetState; label: string };
 
 /** Album order of the item tiles. */
-export const ALBUM_ITEM_ORDER: readonly ItemMediaKey[] = ['bed', 'bowls', 'toy_1', 'toy_2', 'treats'];
+export const ALBUM_ITEM_ORDER: readonly ItemMediaKey[] = ['bed', 'bowls', 'toy_1', 'toy_2', 'collar', 'treats'];
 
 function itemLabel(key: ItemMediaKey, bothToys: boolean): string {
   const s = ALBUM_STRINGS.items;
@@ -64,6 +64,8 @@ function itemLabel(key: ItemMediaKey, bothToys: boolean): string {
       return s.bowls;
     case 'treats':
       return s.treats;
+    case 'collar':
+      return s.collar;
     case 'toy_1':
       return bothToys ? s.toy_1 : s.toy;
     case 'toy_2':

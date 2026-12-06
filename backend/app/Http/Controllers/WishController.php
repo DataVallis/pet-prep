@@ -65,7 +65,7 @@ class WishController extends Controller
             // Null while the child can wish (QA #417 m10: always present, typed).
             /** @var 'game_over'|'pet_not_started'|'payment_required'|null */
             'blocked_reason' => $c['blocked_reason'] ?? null,
-            /** @var list<array{key: 'bed'|'bowls'|'toy_1'|'toy_2'|'treats', kind: 'durable'|'consumable', variant: string, designs: list<array{key: string, name: string, image: string|null}>, design: string|null, status: 'available'|'requested'|'declined_recently'|'owned', wish_id?: int, requested_at?: string, retry_at?: string, media_ready?: bool, treats_left?: int}> */
+            /** @var list<array{key: 'bed'|'bowls'|'toy_1'|'toy_2'|'collar'|'treats', kind: 'durable'|'consumable', variant: string, designs: list<array{key: string, name: string, image: string|null}>, design: string|null, status: 'available'|'requested'|'declined_recently'|'owned', wish_id?: int, requested_at?: string, retry_at?: string, media_ready?: bool, treats_left?: int}> */
             'items' => $c['items'],
         ]);
     }
@@ -95,7 +95,7 @@ class WishController extends Controller
         return response()->json([
             'wish' => [
                 'id' => $wish->id,
-                /** @var 'bed'|'bowls'|'toy_1'|'toy_2'|'treats' */
+                /** @var 'bed'|'bowls'|'toy_1'|'toy_2'|'collar'|'treats' */
                 'item_key' => $wish->item_key,
                 // M6-W03: the design picked (null for treats).
                 'design' => $wish->design,
@@ -185,11 +185,11 @@ class WishController extends Controller
         return response()->json([
             /** @var int */
             'open_count' => $list['open_count'],
-            /** @var list<array{id: int, pet_id: int, pet_name: string|null, species: 'dog'|'cat', child_id: int, child_name: string|null, item_key: 'bed'|'bowls'|'toy_1'|'toy_2'|'treats', variant: string, design: string|null, product_id: string|null, status: 'open', created_at: string, bundle_product_id: string|null}> */
+            /** @var list<array{id: int, pet_id: int, pet_name: string|null, species: 'dog'|'cat', child_id: int, child_name: string|null, item_key: 'bed'|'bowls'|'toy_1'|'toy_2'|'collar'|'treats', variant: string, design: string|null, product_id: string|null, status: 'open', created_at: string, bundle_product_id: string|null}> */
             'wishes' => $list['wishes'],
-            /** @var list<array{pet_id: int, pet_name: string|null, species: 'dog'|'cat', bundle_eligible: bool, bundle_product_id: string|null, items: list<array{key: 'bed'|'bowls'|'toy_1'|'toy_2'|'treats', variant: string, product_id: string, designs: list<array{key: string, name: string, image: string|null}>, design: string|null, owned?: bool, media_ready?: bool, treats_left?: int}>}> */
+            /** @var list<array{pet_id: int, pet_name: string|null, species: 'dog'|'cat', bundle_eligible: bool, bundle_product_id: string|null, items: list<array{key: 'bed'|'bowls'|'toy_1'|'toy_2'|'collar'|'treats', variant: string, product_id: string, designs: list<array{key: string, name: string, image: string|null}>, design: string|null, owned?: bool, media_ready?: bool, treats_left?: int}>}> */
             'pets' => $list['pets'],
-            /** @var list<array{product_id: string, item_key: 'bed'|'bowls'|'toy_1'|'toy_2'|'treats'|'welcome_bundle', count: int}> */
+            /** @var list<array{product_id: string, item_key: 'bed'|'bowls'|'toy_1'|'toy_2'|'collar'|'treats'|'welcome_bundle', count: int}> */
             'unassigned_credits' => $list['unassigned_credits'],
         ]);
     }
@@ -266,7 +266,7 @@ class WishController extends Controller
         return response()->json([
             /** @var 'assigned'|'already_assigned' */
             'status' => $result['status'],
-            /** @var list<array{key: 'bed'|'bowls'|'toy_1'|'toy_2'|'treats', variant: string, product_id: string, designs: list<array{key: string, name: string, image: string|null}>, design: string|null, owned?: bool, media_ready?: bool, treats_left?: int}> */
+            /** @var list<array{key: 'bed'|'bowls'|'toy_1'|'toy_2'|'collar'|'treats', variant: string, product_id: string, designs: list<array{key: string, name: string, image: string|null}>, design: string|null, owned?: bool, media_ready?: bool, treats_left?: int}> */
             'items' => $this->wishes->parentItems($result['pet']->fresh() ?? $result['pet']),
             /** @var int */
             'open_count' => $this->wishes->openCountOfFamily($family),

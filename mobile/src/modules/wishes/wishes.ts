@@ -19,10 +19,10 @@ import { ApiError, type ChildPetState, type ChildWishesResponse } from '@/api/cl
 //  Catalogue
 // ──────────────────────────────────────────────────────────────
 
-export type WishItemKey = 'bed' | 'bowls' | 'toy_1' | 'toy_2' | 'treats';
+export type WishItemKey = 'bed' | 'bowls' | 'toy_1' | 'toy_2' | 'collar' | 'treats';
 export type ShopKey = WishItemKey | 'welcome_bundle';
 
-export const WISH_ITEM_KEYS: readonly WishItemKey[] = ['bed', 'bowls', 'toy_1', 'toy_2', 'treats'];
+export const WISH_ITEM_KEYS: readonly WishItemKey[] = ['bed', 'bowls', 'toy_1', 'toy_2', 'collar', 'treats'];
 
 /** Store product per catalogue key (species-neutral, WISHES_API §1). */
 export const WISH_PRODUCT_IDS: Readonly<Record<ShopKey, string>> = {
@@ -30,6 +30,7 @@ export const WISH_PRODUCT_IDS: Readonly<Record<ShopKey, string>> = {
   bowls: 'petprep_wish_bowls',
   toy_1: 'petprep_wish_toy_1',
   toy_2: 'petprep_wish_toy_2',
+  collar: 'petprep_wish_collar',
   treats: 'petprep_wish_treats_10',
   welcome_bundle: 'petprep_wish_bundle_welcome',
 };
@@ -47,6 +48,8 @@ export const KNOWN_VARIANTS = [
   'cat_mouse',
   'dog_squeaky',
   'cat_feather',
+  'dog_collar',
+  'cat_collar',
   'dog_treats',
   'cat_treats',
 ] as const;
@@ -57,6 +60,7 @@ const VARIANTS: Readonly<Record<WishItemKey, { dog: WishVariant; cat: WishVarian
   bowls: { dog: 'dog_bowls', cat: 'cat_bowls' },
   toy_1: { dog: 'dog_rope', cat: 'cat_mouse' },
   toy_2: { dog: 'dog_squeaky', cat: 'cat_feather' },
+  collar: { dog: 'dog_collar', cat: 'cat_collar' },
   treats: { dog: 'dog_treats', cat: 'cat_treats' },
 };
 

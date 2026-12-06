@@ -8,6 +8,8 @@
     "cat_mouse": "Plišasta miška",
     "dog_squeaky": "Piskajoča igrača",
     "cat_feather": "Palica s perjem",
+    "dog_collar": "Ovratnica",
+    "cat_collar": "Ovratnica",
     "dog_treats": "Priboljški (10)",
     "cat_treats": "Priboljški (10)",
     "welcome_bundle": "Paket »Dobrodošlica«"
@@ -44,6 +46,14 @@
     "cat_feather": {
       "parent": "Muca se s to palico igra sama, ko je razigrana — tako jo vidite v aplikaciji. Ni palica za otroka: vsakodnevna igra »Palica s peresom« deluje enako tudi brez nakupa.",
       "child": "Ko bo muca razigrana, se bo s palico igrala sama. Tvoja igra s palico ostane enaka."
+    },
+    "dog_collar": {
+      "parent": "Ko kuža miruje, ga vidite v tej ovratnici. V drugih prizorih (spanje, hranjenje, igra) je ne nosi. Na igro in oceno skrbi ne vpliva.",
+      "child": "Ko bo kuža počival, bo nosil to ovratnico."
+    },
+    "cat_collar": {
+      "parent": "Ko muca miruje, jo vidite v tej ovratnici. V drugih prizorih (spanje, hranjenje, igra) je ne nosi. Na igro in oceno skrbi ne vpliva.",
+      "child": "Ko bo muca počivala, bo nosila to ovratnico."
     },
     "dog_treats": {
       "parent": "10 priboljškov, ki jih otrok podari z gumbom »Priboljšek« — največ 2 na dan, ne med spanjem. Kuža ga poje; lakote in ocene skrbi to ne spremeni.",

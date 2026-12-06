@@ -38,6 +38,7 @@ const DOG_ONLY: Readonly<Record<string, string>> = {
   'wishes:about.dog_bowls': 'per-variant item description — a cat gets `wishes:about.cat_bowls`',
   'wishes:about.dog_rope': 'per-variant item description — a cat gets `wishes:about.cat_mouse`',
   'wishes:about.dog_squeaky': 'per-variant item description — a cat gets `wishes:about.cat_feather`',
+  'wishes:about.dog_collar': 'per-variant item description — a cat gets `wishes:about.cat_collar`',
   'wishes:about.dog_treats': 'per-variant item description — a cat gets `wishes:about.cat_treats`',
   'wishes:about.dog_bundle': 'per-species bundle description — a cat gets `wishes:about.cat_bundle`',
   'child:walk': 'walk / steps — a cat plays with the feather wand instead (CAT_SPEC Q1)',

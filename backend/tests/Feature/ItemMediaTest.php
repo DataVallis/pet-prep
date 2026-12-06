@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\LifeStage;
 use App\Enums\PushType;
 use App\Enums\Species;
 use App\Enums\WishStatus;
@@ -23,6 +24,7 @@ use App\Services\CareScoreService;
 use App\Services\FalWebhookVerifier;
 use App\Services\Media\FalGateway;
 use App\Services\Media\ItemMediaService;
+use App\Services\Media\MediaVisionCheck;
 use App\Services\Media\PetAppearancePrompt;
 use App\Services\Shop\ItemDesigns;
 use Illuminate\Http\Client\Request;
@@ -273,9 +275,9 @@ function imChildState(User $child): TestResponse
 describe('designs', function () {
     it('defines three designs per durable item and species with unique keys, names and descriptions', function () {
         $all = ItemDesigns::all();
-        expect($all)->toHaveCount(24);
+        expect($all)->toHaveCount(30); // 24 + the collar (M6-W06)
         foreach (['dog', 'cat'] as $species) {
-            foreach (['bed', 'bowls', 'toy_1', 'toy_2'] as $item) {
+            foreach (['bed', 'bowls', 'toy_1', 'toy_2', 'collar'] as $item) {
                 $list = ItemDesigns::for($item, Species::from($species));
                 expect($list)->toHaveCount(3);
                 foreach ($list as $d) {
@@ -416,15 +418,15 @@ describe('designs', function () {
 describe('catalogue pictures', function () {
     it('makes one picture per design once (square, no animal) through the scheduler', function () {
         artisan('media:item-media')->assertSuccessful();
-        expect(imFalSubmits('picture'))->toHaveCount(24);
+        expect(imFalSubmits('picture'))->toHaveCount(30);
         $body = imFalSubmits('picture')->first()->data();
         expect($body['aspect_ratio'])->toBe('1:1')->and($body['prompt'])->toContain('no animal');
-        expect(AiSpendLedger::where('purpose', 'item_media')->count())->toBe(24)
-            ->and(round((float) AiSpendLedger::where('purpose', 'item_media')->sum('cost_usd'), 2))->toBe(3.6);
+        expect(AiSpendLedger::where('purpose', 'item_media')->count())->toBe(30)
+            ->and(round((float) AiSpendLedger::where('purpose', 'item_media')->sum('cost_usd'), 2))->toBe(4.5);
 
         imComplete();
         artisan('media:item-media')->assertSuccessful();
-        expect(imFalSubmits('picture'))->toHaveCount(24); // made once
+        expect(imFalSubmits('picture'))->toHaveCount(30); // made once
 
         [, $child] = imFamily();
         imAs($child);
@@ -804,6 +806,38 @@ describe('pet content', function () {
     it('builds species-correct prompts for a cat', function () {
         $prompt = app(PetAppearancePrompt::class)->itemImagePrompt('domestic_cat', 'toy_2', ItemDesigns::description('cat_wand_peacock'), ['coat_color' => 'grey tabby'], null, true);
         expect($prompt)->toContain('cat')->toContain('peacock feather')->not->toMatch('/\bdog\b/');
+    });
+
+    it('M6-W06: a bought collar gets a worn key image + a LOOP clip (the idle scene), never floor wording', function () {
+        $look = imLook();
+        [$parent, $child, $pet] = imFamily($look);
+        imAs($child);
+        $wish = postJson('/api/child/wishes', ['item_key' => 'collar', 'design' => 'dog_collar_brown_leather'])->assertCreated()->json('wish.id');
+        imBuy($parent, 'petprep_wish_collar');
+        imRedeem($parent, $pet, 'petprep_wish_collar', ['wish_id' => $wish])->assertOk();
+
+        imComplete();
+
+        expect(imFalSubmits('image'))->toHaveCount(1)->and(imFalSubmits('clip'))->toHaveCount(1);
+        $edit = imFalSubmits('image')->first()->data()['prompt'];
+        expect($edit)->toContain('dark brown leather dog collar')->toContain('around its neck')->toContain('worn by the animal')
+            ->not->toContain('rests flat on the floor');
+        $clip = imFalSubmits('clip')->first()->data()['prompt'];
+        expect($clip)->toContain('stays around the dog\'s neck')->not->toContain('resting on the floor');
+
+        $collar = imChildState($child)->assertJsonPath('wishes.items.0.key', 'collar')
+            ->assertJsonPath('wishes.items.0.media_ready', true)->json('pet.media.items.collar');
+        expect($collar['loop'])->toBeTrue()->and($collar['video'])->toContain('/api/media/items/');
+    });
+
+    it('M6-W06: the collar check judges the neck, the other items the floor (same rubric keys)', function () {
+        $vision = app(MediaVisionCheck::class);
+        $worn = $vision->stillPrompt(MediaVisionCheck::RUBRIC_ITEM, Species::Dog, PetAppearancePrompt::itemScene('collar', Species::Dog, 'a red collar'), true);
+        $floor = $vision->stillPrompt(MediaVisionCheck::RUBRIC_ITEM, Species::Dog, PetAppearancePrompt::itemScene('bed', Species::Dog, 'a bed'));
+        expect($worn)->toContain('sits around the dog\'s neck')->toContain('"item_grounded": true|false')->not->toContain('rests on the floor')
+            ->and($floor)->toContain('rests on the floor')
+            ->and($vision->itemClipPrompt(Species::Cat, 'x', 'y', true))->toContain('around the cat\'s neck');
+        expect(PetAppearancePrompt::itemScene('collar', Species::Cat, 'a pink collar', null, LifeStage::Puppy))->toContain('kitten')->toContain('neck');
     });
 });
 
