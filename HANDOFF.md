@@ -189,6 +189,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-06 (thread session, opus, `claude/project-thread-byl74e`, QA round of #1772 / #1778 / #1780)
+- Independent security review after the merge (none ran before). OK: TOTP (RFC 6238, replay guard, encrypted secret, hashed recovery codes), 2FA middleware on every panel route incl. Livewire, session regenerate, no API path to superadmin powers, Caddy IP redirect, purchase idempotency (check + partial unique index), certificate PDF gate, ATS.
+- Fixed: (1) PIN login — #1772 raised the last-resort global cap 100 → 5,000 while per-IP keys are cheap to rotate on IPv6 (/64): now strict mode also caps 10 failures per network (IPv4 /24, IPv6 /48, `ClientIp::networkKey`), global cap 1,000. (2) Admin 2FA — 5 / 5 min alone allowed ~1,440 guesses a day; added 20 / 24 h per user + a warning log per wrong code; `admin:two-factor-reset` clears both limits. (3) `/admin/profile` changed e-mail / password without the current password (Filament 3 default) — own `App\Filament\Auth\EditProfile` requires it, new password ≥ 12.
+- Not changed (noted): an admin password reset in Users does not revoke that parent's app tokens; a refunded (revoked) challenge credit could be re-granted by a resend of the same transaction under a new event id (same rule as wishes). Not verified in production.
 ### 2026-12-06 (thread session, opus, `claude/admin-2fa-qr-*`, M0-16 follow-up)
 - David: the 2FA setup page showed only the manual key. Added a QR code of the `otpauth://` URI, rendered on the server as inline SVG (`bacon/bacon-qr-code` ^3, new dependency; no external QR service, the secret never leaves the response). Test `AdminTwoFactorTest` checks the SVG. Docs: ARCHITECTURE (admin hardening), FEATURES, HANDOFF §1b 31.
 - Not verified: scanning on a real phone (David does it during setup).

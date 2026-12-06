@@ -48,11 +48,16 @@ use Illuminate\Support\Facades\RateLimiter;
  *    counters, so a parent can't launder an attack with their own PINs):
  *      · MAX_IP_FAILURES per IP → 429 for that IP only;
  *      · from STRICT_GLOBAL_FAILURES across all clients (a distributed guess
- *        run) the per-IP allowance drops to MAX_IP_FAILURES_STRICT — an IP with
- *        no wrong code still signs in, so a handful of IPs can no longer lock
- *        every child out (AUDIT-2026-11-25 §2, was: 100 → everyone paused);
- *      · MAX_GLOBAL_FAILURES = last-resort pause for everyone (needs thousands
- *        of IPs at the strict allowance);
+ *        run) the per-IP allowance drops to MAX_IP_FAILURES_STRICT and each
+ *        network (IPv4 /24, IPv6 /48 — ClientIp::networkKey) gets at most
+ *        MAX_NET_FAILURES_STRICT — an IP with no wrong code still signs in, so a
+ *        handful of IPs can no longer lock every child out (AUDIT-2026-11-25 §2,
+ *        was: 100 → everyone paused), and rotating IPv6 /64s out of one
+ *        allocation buys no extra guesses (security review 2026-12-06);
+ *      · MAX_GLOBAL_FAILURES = last-resort pause for everyone (needs ≥ 100
+ *        networks at the strict allowance). Kept low on purpose: it bounds a
+ *        distributed guess run to MAX_GLOBAL_FAILURES tries per window against
+ *        a 1-in-a-million 6-digit PIN;
  *    plus the route throttle `pin-login` (per IP per minute).
  */
 class ChildPinLoginService
@@ -66,8 +71,11 @@ class ChildPinLoginService
 
     public const MAX_IP_FAILURES_STRICT = 2;
 
-    /** Last-resort pause for everyone — ≥ 2,500 IPs at the strict allowance. */
-    public const MAX_GLOBAL_FAILURES = 5000;
+    /** Strict mode: wrong codes per network (IPv4 /24, IPv6 /48) per window. */
+    public const MAX_NET_FAILURES_STRICT = 10;
+
+    /** Last-resort pause for everyone — ≥ 100 networks at the strict allowance. */
+    public const MAX_GLOBAL_FAILURES = 1000;
 
     public const FAILURE_WINDOW_SECONDS = 900;
 
@@ -185,7 +193,8 @@ class ChildPinLoginService
     {
         // IPv6 is keyed on its /64 (a client usually owns the whole prefix).
         $ipKey = 'child-pin-login:failures:ip:'.ClientIp::rateLimitKey($ip);
-        $this->assertNotLockedOut($ipKey);
+        $netKey = 'child-pin-login:failures:net:'.ClientIp::networkKey($ip);
+        $this->assertNotLockedOut($ipKey, $netKey);
 
         $hash = self::hashPin($pin);
         $candidate = ChildLoginPin::open()->where('pin_hash', $hash)->first();
@@ -193,7 +202,7 @@ class ChildPinLoginService
         if ($candidate === null
             || ! hash_equals($candidate->pin_hash, $hash)
             || ! $candidate->expires_at->isFuture()) {
-            $this->recordFailure($ipKey, $ip);
+            $this->recordFailure($ipKey, $netKey, $ip);
 
             throw ChildLoginException::invalidPin();
         }
@@ -466,13 +475,14 @@ class ChildPinLoginService
         throw new \RuntimeException('Could not allocate a unique child PIN.');
     }
 
-    private function assertNotLockedOut(string $ipKey): void
+    private function assertNotLockedOut(string $ipKey, string $netKey): void
     {
-        $ipMax = RateLimiter::attempts(self::GLOBAL_KEY) >= self::STRICT_GLOBAL_FAILURES
-            ? self::MAX_IP_FAILURES_STRICT
-            : self::MAX_IP_FAILURES;
+        $limits = RateLimiter::attempts(self::GLOBAL_KEY) >= self::STRICT_GLOBAL_FAILURES
+            ? [[$ipKey, self::MAX_IP_FAILURES_STRICT], [$netKey, self::MAX_NET_FAILURES_STRICT]]
+            : [[$ipKey, self::MAX_IP_FAILURES]];
+        $limits[] = [self::GLOBAL_KEY, self::MAX_GLOBAL_FAILURES];
 
-        foreach ([[$ipKey, $ipMax], [self::GLOBAL_KEY, self::MAX_GLOBAL_FAILURES]] as [$key, $max]) {
+        foreach ($limits as [$key, $max]) {
             if (RateLimiter::tooManyAttempts($key, $max)) {
                 throw new ChildLoginException(
                     'too_many_attempts',
@@ -484,9 +494,10 @@ class ChildPinLoginService
         }
     }
 
-    private function recordFailure(string $ipKey, string $ip): void
+    private function recordFailure(string $ipKey, string $netKey, string $ip): void
     {
         RateLimiter::hit($ipKey, self::FAILURE_WINDOW_SECONDS);
+        RateLimiter::hit($netKey, self::FAILURE_WINDOW_SECONDS);
         $global = RateLimiter::hit(self::GLOBAL_KEY, self::FAILURE_WINDOW_SECONDS);
 
         if ($global === self::STRICT_GLOBAL_FAILURES) {

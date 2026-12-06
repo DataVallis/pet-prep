@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 
 /**
@@ -116,8 +117,22 @@ class TwoFactorService
         });
     }
 
+    /**
+     * Rate-limiter keys of the 2FA pages: [5-minute window, daily window]
+     * (TwoFactorController). The console reset clears both.
+     *
+     * @return array{0: string, 1: string}
+     */
+    public static function throttleKeys(User $user): array
+    {
+        return ['admin-2fa:'.$user->getKey(), 'admin-2fa-daily:'.$user->getKey()];
+    }
+
     public function reset(User $user): void
     {
+        foreach (self::throttleKeys($user) as $key) {
+            RateLimiter::clear($key);
+        }
         $user->forceFill([
             'two_factor_secret' => null,
             'two_factor_recovery_codes' => null,

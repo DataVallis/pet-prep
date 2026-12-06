@@ -14,7 +14,7 @@ class ResetAdminTwoFactorCommand extends Command
 {
     protected $signature = 'admin:two-factor-reset {email}';
 
-    protected $description = 'Remove the admin second factor of a superadmin (they set it up again at the next sign-in)';
+    protected $description = 'Remove the admin second factor of a superadmin (and unlock its wrong-code limits; they set it up again at the next sign-in)';
 
     public function handle(TwoFactorService $twoFactor): int
     {

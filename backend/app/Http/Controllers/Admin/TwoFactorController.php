@@ -13,6 +13,7 @@ use BaconQrCode\Writer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\View\View;
 
@@ -25,6 +26,15 @@ class TwoFactorController extends Controller
     public const MAX_ATTEMPTS = 5;
 
     public const DECAY_SECONDS = 300;
+
+    /**
+     * Security review 2026-12-06: a second, long window. 5 / 5 min alone still let a
+     * password holder try ~1,440 codes a day (≈ 1 % chance a week with the ±1 step
+     * window); 20 wrong codes a day caps that at a few in a million per day.
+     */
+    public const MAX_DAILY_FAILURES = 20;
+
+    public const DAILY_DECAY_SECONDS = 86400;
 
     public function __construct(private readonly TwoFactorService $twoFactor) {}
 
@@ -63,7 +73,7 @@ class TwoFactorController extends Controller
 
         $codes = $this->twoFactor->confirm($request, $user, (string) $request->input('code'));
         if ($codes === null) {
-            RateLimiter::hit($this->key($user), self::DECAY_SECONDS);
+            $this->recordFailure($request, $user, 'setup');
 
             return back()->withErrors(['code' => 'Koda ni pravilna. / Wrong code.']);
         }
@@ -97,7 +107,7 @@ class TwoFactorController extends Controller
         }
 
         if (! $this->twoFactor->verify($user, (string) $request->input('code'))) {
-            RateLimiter::hit($this->key($user), self::DECAY_SECONDS);
+            $this->recordFailure($request, $user, 'challenge');
 
             return back()->withErrors(['code' => 'Koda ni pravilna. / Wrong code.']);
         }
@@ -117,17 +127,42 @@ class TwoFactorController extends Controller
 
     private function key(User $user): string
     {
-        return 'admin-2fa:'.$user->getKey();
+        return TwoFactorService::throttleKeys($user)[0];
+    }
+
+    private function dailyKey(User $user): string
+    {
+        return TwoFactorService::throttleKeys($user)[1];
+    }
+
+    /**
+     * A wrong code means someone holds this superadmin's password (or mistyped):
+     * counted in both windows and logged (user id + IP), so a guess run shows up in
+     * the logs. The daily counter is never cleared by a right code.
+     */
+    private function recordFailure(Request $request, User $user, string $stage): void
+    {
+        RateLimiter::hit($this->key($user), self::DECAY_SECONDS);
+        $daily = RateLimiter::hit($this->dailyKey($user), self::DAILY_DECAY_SECONDS);
+        Log::warning('Admin 2FA: wrong code', [
+            'user_id' => $user->getKey(),
+            'stage' => $stage,
+            'ip' => $request->ip(),
+            'failures_today' => $daily,
+        ]);
     }
 
     private function throttled(User $user): ?RedirectResponse
     {
-        if (! RateLimiter::tooManyAttempts($this->key($user), self::MAX_ATTEMPTS)) {
-            return null;
-        }
-        $seconds = RateLimiter::availableIn($this->key($user));
+        foreach ([[$this->key($user), self::MAX_ATTEMPTS], [$this->dailyKey($user), self::MAX_DAILY_FAILURES]] as [$key, $max]) {
+            if (RateLimiter::tooManyAttempts($key, $max)) {
+                $seconds = RateLimiter::availableIn($key);
 
-        return back()->withErrors(['code' => "Preveč poskusov — počakaj {$seconds} s. / Too many attempts."]);
+                return back()->withErrors(['code' => "Preveč poskusov — počakaj {$seconds} s. / Too many attempts."]);
+            }
+        }
+
+        return null;
     }
 
     /**
