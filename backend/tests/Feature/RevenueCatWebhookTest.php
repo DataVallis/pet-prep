@@ -227,6 +227,24 @@ describe('ledger + idempotency', function () {
         expect(fn () => DB::transaction(fn () => $second->forceFill(['pet_id' => $pet->id, 'assigned_at' => now(), 'assigned_via' => 'parent'])->save()))
             ->toThrow(UniqueConstraintViolationException::class);
     });
+
+    it('AUDIT-2026-11-25: the same store transaction under a new event id grants no second credit (webhook check + unique index)', function () {
+        [$parent] = rcParentWithPet();
+        rcSend(rcEvent(['app_user_id' => (string) $parent->id, 'transaction_id' => 'tx-dup']))
+            ->assertOk()->assertJsonPath('outcome', 'granted');
+        rcSend(rcEvent(['app_user_id' => (string) $parent->id, 'transaction_id' => 'tx-dup']))
+            ->assertOk()->assertJsonPath('outcome', 'recorded');
+
+        expect(ChallengeCredit::count())->toBe(1)
+            ->and(PurchaseEvent::count())->toBe(2);
+
+        $credit = ChallengeCredit::sole();
+        $other = PurchaseEvent::where('id', '!=', $credit->purchase_event_id)->sole();
+        expect(fn () => DB::transaction(fn () => ChallengeCredit::create([
+            'family_id' => $credit->family_id, 'purchase_event_id' => $other->id, 'product_id' => RC_PRODUCT,
+            'transaction_id' => 'tx-dup', 'purchased_at' => now(),
+        ])))->toThrow(UniqueConstraintViolationException::class);
+    });
 });
 
 // ─────────────────────────────────────────────────────────────────────────

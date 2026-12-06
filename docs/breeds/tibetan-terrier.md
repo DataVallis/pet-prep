@@ -53,6 +53,7 @@
 ## Odprto za Davida
 
 - **colours needing David:** `black` — obe različici (prvi zagon in ponovitev s `force`) imata rjavkast gobček in noge, zato bolj spominjata na črno-rjavo kot na črno; brez fotografije (izbirnik barvo ponudi brez slike). Barvne različice odobril Claude 2026-11-17: bel, kremast, siv ali dimast, dvobarven, trobarven.
+- **2026-12-06 (David: »Poskusimo še enkrat z boljšim opisom«):** `black` ponovno narejeno z natančnejšim navodilom za barvo (`BREED_COLOUR_HINTS`, zagoni 47623866791 / 47624804984); Claude je fotografije pregledal in odobril — zdaj so v izbirniku in na strani.
 
 - **Življenjska doba / starejše obdobje:** uporabljena je spodnja meja PDSA 12 let → starejši od 108. meseca. PetMD in WebMD navajata 15–16 let; tabela Dogs Trust McMillan 2024 (S123) ni bila dosegljiva — preverite vrstico »Tibetan Terrier«.
 - **Stran RKC:** ključni podatki RKC (velikost doma, izpadanje dlake, Breed Watch) in testi za vzreditelje niso bili dosegljivi (preusmeritev na royalkennelclub.com) → seznam za vzreditelja je »ni preverjen«; ob ročnem pregledu dopolnite.

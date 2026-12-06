@@ -16,6 +16,37 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-06 — Administracija z dvostopenjsko prijavo
+
+**Kaj:** vsak superadmin se v administracijo zdaj prijavi z geslom **in** 6-mestno kodo iz aplikacije za overjanje (Google Authenticator, 1Password …). Ob prvi prijavi poveže aplikacijo in dobi 8 rezervnih kod. Napisano brez dodatnega paketa (standard RFC 6238, preverjen z uradnimi testnimi vektorji).
+**Zakaj je pomembno:** administracija vidi podatke vseh družin; ukradeno geslo samo ni več dovolj. Zaključek varnostne revizije 25. 11.
+**Za koga:** *starši* — »do podatkov vaše družine ima dostop samo ekipa z dvostopenjsko prijavo«; *investitorji / partnerji* — revizija → popravki → 2FA v dveh dneh; *otroci* — nič vidnega.
+
+## 2026-12-05 — Varnostna revizija: gesla ven iz repozitorija, admin samo prek HTTPS
+
+**Kaj:** revizija 25. 11. je pokazala, da je bil v repozitoriju (ki je bil javen) »cheatsheet« z gesli produkcije in privzetim geslom superadmina. Datoteka je izbrisana, seeder ne pozna več nobenega gesla, privzeti račun `admin@petprep.io` je David izbrisal in zamenjal gesla. Administracija dobi stran za menjavo gesla, dostop prek golega IP naslova (nešifriran HTTP) pa je zaprt — ostane samo preverjanje zdravja strežnika `/up`.
+Popravljeni sta še dve stvari z istega seznama: napačne PIN kode ne morejo več ustaviti prijave vsem otrokom (prej je za to zadostovalo ~10 naslovov IP), isti nakup v trgovini ne more dati dveh izzivov, otrok pa PDF certifikata (ki se odpre zunaj aplikacije) odpre samo s pomočjo starša, aplikacija za trgovine pa govori samo prek HTTPS.
+**Zakaj je pomembno:** v administraciji so podatki vseh družin. Starši morajo vedeti, da do njih ne pride nihče s starim geslom ali po nešifrirani povezavi.
+**Za koga:** *starši* — »podatki otrok so dostopni samo prek šifrirane povezave, gesla niso shranjena nikjer v kodi«; *investitorji / partnerji* — redna varnostna revizija in popravki v istem dnevu; *otroci* — nič vidnega.
+
+## 2026-12-05 — Zgodba v poglavjih (*načrt*)
+
+**Kaj:** David je potrdil smer, kako PetPrep zasluži več na družino brez naročnine: izziv postane zgodba v poglavjih. Poglavje 1 je današnji 12-tedenski izziv z mladičkom, poglavje 2 »Najstnik« (puberteta, trma, šolanje, prvi dopust z varstvom, veterinar, nov certifikat) in poglavje 3 »Starost« (staranje, bolezen, slovo — zelo previdno, pod nadzorom staršev). Ob certifikatu bo družina dobila priročnik s partnerji za korake pred nakupom: zavetišča, preverjeni vzreditelji, šole za mladičke, začetni paket. Vse je še *načrt*, brez specifikacije in dokončnih cen.
+**Zakaj je pomembno:** danes družina plača enkrat 49,99 €; poglavja podaljšajo odnos in plačajo AI medije naslednjih življenjskih faz, priročnik pa poveže certifikat z resničnim prvim korakom k psu.
+**Kako povedati:** 💼 »Ena zgodba, več poglavij: prihodek raste s psom, ne z naročnino.« · 🤝 »Ob certifikatu vas družina najde, ko je pripravljena na psa.« · 👩 »Ko je mladiček velik, pride najstnik — z novimi izzivi.« (*načrt*)
+
+---
+
+## 2026-12-05 — Reeli gredo na YouTube sami
+
+**Kaj:** David je naročil, da se končni reeli objavljajo na YouTube Shorts (@petprep-si) brez ročnega nalaganja. Agent reel in besedila (naslov, opis, hashtagi) odloži na Google Drive, GitHub Actions pa vsak dan od 17:00 objavi enega — z oznako »AI-generated« in »Not made for kids«. Googlova revizija API-ja ni bila potrebna (YouTube je to potrdil, test kot »unlisted« je ostal neomejen); avtomatika se vklopi z dvema nastavitvama v GitHubu.
+**Zakaj je pomembno:** reden ritem objav brez Davidovega časa; isti `.md` z besedili za TikTok, Instagram in YouTube ostane edini vir.
+**Kako povedati:** 📣 »Nov PetPrep reel vsak dan ob 17:00.« · 🛠 »Drive → GitHub Actions → YouTube Data API v Node brez knjižnic; en reel na dan, varovalka proti podvajanju po naslovu, za javne objave revizija API-ja ni več potrebna (preverjeno s testom).«
+
+**Dopolnitev (isti dan, po prvem javnem reelu):** David je opazil, da je samodejna naslovnica »Suki grew up« temen prehod in da se reeli pogosto začnejo s črnim okvirjem. Skripta zdaj pred nalaganjem odreže temen začetek, izbere svetel in umirjen okvir za naslovnico (ali sekundo iz `Sličica:` v `.md`). 🛠 »ffmpeg signalstats: svetlost vsakega okvirja → odrez pojemanja iz črne in izbira naslovnice brez človeka.«
+
+---
+
 ## 2026-12-03 — Ko AI model za preverjanje izgine čez noč
 
 **Kaj:** od ~2. 12. 2026 noben AI pregled kakovosti slik in posnetkov ni uspel: ponudnik (OpenRouter prek fal) je umaknil model Gemini 2.5 Flash in vsak klic je vrnil napako. Sistem je bil narejen tako, da se v tem primeru »odpre« — vsebina se je pokazala z oznako »ni AI-preverjeno«, otroci niso ostali brez ljubljenčka. David je 3. 12. odobril Gemini 3.8 Flash. Pravi klici fal so pokazali: slika ≈ 0,0015 $, posnetek ≈ 0,0048 $ — a prvi preizkus posnetka je bil odrezan sredi odgovora, ker novi model »razmišlja« znotraj omejitve dolžine odgovora. Meja je zdaj 2000 žetonov, rezervacija proračuna 0,011 $ na klic; odrezan odgovor se ne ponavlja (isti odgovor bi stal enako), branje odgovora pa vzame zadnji JSON blok namesto vsega med prvim in zadnjim oklepajem. *Načrt:* ponovno preverjanje vsebin, ki so nastale med izpadom (ROADMAP M5-T18b), po Davidovem OK.

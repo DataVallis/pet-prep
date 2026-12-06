@@ -256,7 +256,7 @@ describe('superadmin switch', function () {
 describe('generation (own media)', function () {
     beforeEach(fn () => useUniquePetMedia(true));
 
-    it('switch OFF: exactly today\'s submits — 6 loops of 5 s, both transitions, 15 phase clips (12.07 $)', function () {
+    it('switch OFF: exactly today\'s submits — 6 loops of 5 s, both transitions, 15 phase clips (14.67 $)', function () {
         frgFakeFal();
         $pet = frgBirth(frgPet());
         frgCompleteClips();
@@ -267,7 +267,7 @@ describe('generation (own media)', function () {
             ->and($byKind['loop']->pluck('duration')->unique()->values()->all())->toBe(['5'])
             ->and($byKind['transition']->pluck('duration')->all())->toBe(['5', '5'])
             ->and($byKind['phase']->pluck('duration')->countBy()->sortKeys()->all())->toBe(['3' => 11, '5' => 4])
-            ->and(round((float) AiSpendLedger::query()->counted()->sum('cost_usd'), 2))->toBe(12.07)
+            ->and(round((float) AiSpendLedger::query()->counted()->sum('cost_usd'), 2))->toBe(14.67)
             ->and(PetMedia::whereNotNull('frugal_source')->count())->toBe(0)
             ->and(PetMedia::where('pet_id', $pet->id)->where('kind', 'phase')->where('status', 'ready')->count())->toBe(15)
             ->and(frgSlot($pet, 'transition', 'sleeping_to_idle')->status)->toBe('ready');
@@ -276,7 +276,7 @@ describe('generation (own media)', function () {
         expect(app(SchoolClipDerivativeService::class)->dueSources($pet->id)->whereIn('kind', ['video', 'transition'])->count())->toBe(0);
     });
 
-    it('switch ON: only sit attention, sleeping_to_idle made by fal (no reversal), low-motion loops 3 s — 1.68 $ less (10.39 $)', function () {
+    it('switch ON: only sit attention, sleeping_to_idle made by fal (no reversal), low-motion loops 3 s — 2.10 $ less (12.57 $)', function () {
         frgSwitch(true);
         frgFakeFal();
         $pet = frgBirth(frgPet());
@@ -289,8 +289,8 @@ describe('generation (own media)', function () {
             ->and($attention)->toHaveCount(1)
             ->and($byKind['transition']->pluck('duration')->all())->toBe(['5', '5'])
             ->and($byKind['loop']->pluck('duration')->countBy()->sortKeys()->all())->toBe(['3' => 3, '5' => 3])
-            ->and(round((float) AiSpendLedger::query()->counted()->sum('cost_usd'), 2))->toBe(10.39)
-            ->and(round(12.07 - 10.39, 2))->toBe(1.68);
+            ->and(round((float) AiSpendLedger::query()->counted()->sum('cost_usd'), 2))->toBe(12.57)
+            ->and(round(14.67 - 12.57, 2))->toBe(2.1);
 
         // The low-motion loops: 3 s at fal and in the slot (the quality check expects 3 s).
         foreach (['sleeping', 'low_energy', 'sick'] as $state) {
@@ -365,10 +365,10 @@ describe('generation (own media)', function () {
             ->and($on['phases'])->not->toContain('school_come_attention')
             ->and($off['transitions'])->toBe(['idle_to_sleeping', 'sleeping_to_idle'])
             ->and($on['transitions'])->toBe(['idle_to_sleeping', 'sleeping_to_idle'])
-            ->and(round($off['cost_usd'] - $on['cost_usd'], 2))->toBe(1.68)
-            ->and($media->videoCostUsd(PetStateEnum::Sleeping, true))->toBe(0.336)
-            ->and($media->videoCostUsd(PetStateEnum::Sleeping, false))->toBe(0.56)
-            ->and($media->videoCostUsd(PetStateEnum::Hungry, true))->toBe(0.56);
+            ->and(round($off['cost_usd'] - $on['cost_usd'], 2))->toBe(2.1)
+            ->and($media->videoCostUsd(PetStateEnum::Sleeping, true))->toBe(0.42)
+            ->and($media->videoCostUsd(PetStateEnum::Sleeping, false))->toBe(0.7)
+            ->and($media->videoCostUsd(PetStateEnum::Hungry, true))->toBe(0.7);
     });
 
     it('existing pets keep their media: 4 own attention clips, own sleeping_to_idle and 5 s loops are served unchanged and nothing is made', function () {
@@ -434,7 +434,7 @@ describe('shared looks', function () {
         $a = frgBirth(frgPet('beagle', 'tricolour'));
         frgCompleteClips();
         $spent = round((float) AiSpendLedger::query()->counted()->sum('cost_usd'), 2);
-        expect($spent)->toBe(12.07);
+        expect($spent)->toBe(14.67);
 
         frgSwitch(true);
         $b = frgBirth(frgPet('beagle', 'tricolour'));
@@ -456,7 +456,7 @@ describe('shared looks', function () {
             ->and(PetMedia::where('pet_look_id', $look)->whereNotNull('frugal_source')->whereNull('request_id')->count())->toBe(3)
             ->and(PetMedia::where('pet_look_id', $look)->where('kind', 'video')->whereIn('state', ['sleeping', 'low_energy', 'sick'])->pluck('stored_duration_seconds')->unique()->values()->all())->toBe([3.0])
             ->and(app(GameMediaReadiness::class)->ready($c->fresh(), GameMediaReadiness::SCHOOL))->toBeTrue()
-            ->and(round((float) AiSpendLedger::query()->counted()->sum('cost_usd') - $spent, 2))->toEqualWithDelta(10.39, 0.011);
+            ->and(round((float) AiSpendLedger::query()->counted()->sum('cost_usd') - $spent, 2))->toEqualWithDelta(12.57, 0.011);
     });
 });
 
@@ -845,7 +845,7 @@ function frgTransitionUrl(Pet $pet): ?string
 }
 
 describe('media:frugal-unreverse', function () {
-    it('own media: dry run lists the slot at 0.56 $ and changes nothing; the real run makes a fal clip, the reversal stays shown until it is stored, then is deleted', function () {
+    it('own media: dry run lists the slot at 0.70 $ and changes nothing; the real run makes a fal clip, the reversal stays shown until it is stored, then is deleted', function () {
         useUniquePetMedia(true);
         frgSwitch(true);
         frgFakeFal();
@@ -863,8 +863,8 @@ describe('media:frugal-unreverse', function () {
         // Dry run: listed, free, nothing touched.
         expect(Artisan::call('media:frugal-unreverse', ['--dry-run' => true]))->toBe(0);
         $output = Artisan::output();
-        expect($output)->toContain("pet {$pet->id}")->toContain('generate')->toContain('$0.56')
-            ->toContain('Dry run: 1 item(s), 1 pet slot(s), 1 new fal clip(s), estimated $0.56')
+        expect($output)->toContain("pet {$pet->id}")->toContain('generate')->toContain('$0.70')
+            ->toContain('Dry run: 1 item(s), 1 pet slot(s), 1 new fal clip(s), estimated $0.70')
             ->and(frgKlingSubmits()->count())->toBe($submits)
             ->and($s2i->fresh()->status)->toBe('pending')
             ->and($s2i->fresh()->frugal_source)->toBe('idle_to_sleeping')
@@ -885,7 +885,7 @@ describe('media:frugal-unreverse', function () {
             ->and(frgTransitionUrl($pet))->toContain("/api/media/{$s2i->id}?")
             ->and(PetMediaDerivative::where('key', 'sleeping_to_idle')->count())->toBe(0)
             ->and(PetMedia::where('pet_id', $pet->id)->where('status', 'running')->count())->toBe(0)
-            ->and(round((float) AiSpendLedger::query()->counted()->sum('cost_usd') - $spent, 2))->toBe(0.56);
+            ->and(round((float) AiSpendLedger::query()->counted()->sum('cost_usd') - $spent, 2))->toBe(0.7);
         Storage::disk('pet_media')->assertMissing($derivative->storage_path);
         // The source file and every other clip are untouched.
         Storage::disk('pet_media')->assertExists(frgSlot($pet, 'transition', 'idle_to_sleeping')->storage_path);
@@ -912,7 +912,7 @@ describe('media:frugal-unreverse', function () {
 
         expect(Artisan::call('media:frugal-unreverse', ['--dry-run' => true]))->toBe(0);
         expect(Artisan::output())->toContain("look {$a->pet_look_id}")
-            ->toContain('1 item(s), 2 pet slot(s), 1 new fal clip(s), estimated $0.56');
+            ->toContain('1 item(s), 2 pet slot(s), 1 new fal clip(s), estimated $0.70');
 
         expect(Artisan::call('media:frugal-unreverse'))->toBe(0)
             ->and(frgKlingSubmits()->count() - $submits)->toBe(1)
@@ -929,7 +929,7 @@ describe('media:frugal-unreverse', function () {
             ->and(frgTransitionUrl($a))->not->toContain('/derived/')
             ->and(PetMediaDerivative::where('key', 'sleeping_to_idle')->count())->toBe(0)
             ->and(PetMedia::where('status', 'running')->whereIn('pet_id', [$a->id, $b->id])->count())->toBe(0)
-            ->and(round((float) AiSpendLedger::query()->counted()->sum('cost_usd') - $spent, 2))->toBe(0.56);
+            ->and(round((float) AiSpendLedger::query()->counted()->sum('cost_usd') - $spent, 2))->toBe(0.7);
         Storage::disk('pet_media')->assertMissing($derivative->storage_path);
     });
 
@@ -1084,7 +1084,7 @@ describe('media:frugal-unreverse — QA #456', function () {
 
         expect(Artisan::call('media:frugal-unreverse', ['--dry-run' => true, '--limit' => 1]))->toBe(0);
         expect(Artisan::output())->toContain("pet {$a->id}")->not->toContain("pet {$b->id}")
-            ->toContain('1 item(s), 1 pet slot(s), 1 new fal clip(s), estimated $0.56')
+            ->toContain('1 item(s), 1 pet slot(s), 1 new fal clip(s), estimated $0.70')
             ->toContain('1 more item(s) beyond --limit.');
 
         expect(Artisan::call('media:frugal-unreverse', ['--limit' => 1]))->toBe(0)

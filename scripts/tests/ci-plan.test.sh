@@ -141,7 +141,7 @@ plan() {
   rm -rf "$fix/derived"
   ( cd "$W" && PATH="$TMP/bin:$PATH" FIX="$fix" EVENT_NAME="$1" GIT_REF="$2" RUN_ATTEMPT="${3:-1}" \
       CI_PLAN_DERIVED_DIR="$fix/derived" GITHUB_RUN_ID=900 \
-      DEPLOY_TARGET="${P_TARGET:-none}" FORCE_TESTS="${P_FORCE:-false}" \
+      DEPLOY_TARGET="${P_TARGET:-none}" FORCE_TESTS="${P_FORCE:-false}" DEFER_MAIN_PUSH="${P_DEFER:-false}" \
       REPO="$REPO_NAME" WORKFLOW_FILE=deploy-production.yml GITHUB_OUTPUT="$out" \
       GITHUB_STEP_SUMMARY="$fix/summary" bash "$SCRIPT" >"$fix/stdout" 2>"$fix/stderr" ) || rc=$?
   o_rc=$rc
@@ -179,6 +179,7 @@ pr_case "daily deploy trigger: scripts tests only" "$S_SCRIPTS" scripts/daily-de
 pr_case "CI ffmpeg installer: backend + scripts tests only" "$S_BTSCRIPTS" scripts/ci-install-ffmpeg.sh scripts/tests/ci-install-ffmpeg.test.sh
 pr_case "Pest shard planner: backend + scripts tests only" "$S_BTSCRIPTS" scripts/ci-pest-shard.mjs scripts/tests/ci-pest-shard.test.mjs
 pr_case "breed docs index: scripts tests only" "$S_SCRIPTS" scripts/breeds-index.mjs scripts/tests/breeds-index.test.mjs docs/breeds/hungarian-vizsla.md
+pr_case "YouTube reels uploader: scripts tests only" "$S_SCRIPTS" scripts/youtube-reels.mjs scripts/tests/youtube-reels.test.mjs .github/workflows/youtube-reels.yml brand/marketing/youtube-uploads.json
 pr_case "breed registry output: backend + scripts tests only" "$S_BTSCRIPTS" docs/research/breed-registry.json
 pr_case "breeder checklist: scripts tests only" "$S_SCRIPTS" docs/research/breeder-checklist/data.json docs/research/breeder-checklist/sources.md
 pr_case "breed portraits: scripts tests only" "$S_SCRIPTS" docs/research/breed-portraits/manifest.json docs/research/breed-portraits/dog/border-collie.webp
@@ -810,6 +811,23 @@ new_repo; base0="$(sha)"; commit docs/X.md; green_runs "$base0"; P_TARGET=produc
 check "force_tests → full" "full $S_ALL" "$o_mode $o_suites"
 new_repo; base0="$(sha)"; commit docs/X.md; green_runs "$base0"; plan workflow_dispatch refs/heads/main
 check "target none → full" "full $S_ALL" "$o_mode $o_suites"
+
+echo "== push to main: suites deferred to the production deploy run (D37) =="
+new_repo; base="$(sha)"; commit backend/app/A.php mobile/src/a.ts; green_runs "$base"
+P_DEFER=true plan push refs/heads/main
+check "defer: exit" 0 "$o_rc"
+check "defer: push tests nothing" "$S_NONE" "$o_suites"
+if grep -q "deferred=backend,mobile,image" "$FIX/stdout"; then r=0; else r=1; fi
+check "defer: annotation names the deferred suites" 0 "$r"
+P_DEFER=true plan push refs/heads/main 2
+check "defer: a re-run (attempt 2) still tests" "$S_ALL" "$o_suites"
+P_DEFER=true plan push refs/heads/feature
+check "defer: only main" "$S_ALL" "$o_suites"
+new_repo; pr_merge backend/app/A.php; P_DEFER=true plan pull_request refs/pull/1/merge
+check "defer: PR runs still test" "$S_BACKEND" "$o_suites"
+new_repo; base="$(sha)"; commit backend/app/A.php; green_runs "$base"
+P_DEFER=true P_TARGET=production plan workflow_dispatch refs/heads/main
+check "defer: the production run tests what is not green" "$S_BACKEND" "$o_suites"
 
 echo "== deploy guard (scripts/ci-deploy-guard.sh) =="
 GUARD="${HERE}/../ci-deploy-guard.sh"

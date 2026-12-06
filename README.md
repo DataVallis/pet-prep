@@ -91,7 +91,7 @@ npm run sail:test      # cd backend && ./vendor/bin/sail artisan test
 | **PostgreSQL** | `localhost:5432` | User: `sail`, Password: `password`, DB: `petprep` |
 | **Redis** | `localhost:6379` | |
 | **Mailpit dashboard** | `http://localhost:8025` | Local email testing |
-| **Filament Admin** | `http://localhost:8000/admin` | `admin@petprep.io` / `Password123!` |
+| **Filament Admin** | `http://localhost:8000/admin` | `admin@petprep.io` / password from `SUPERADMIN_PASSWORD` or printed by `db:seed` |
 | **OpenAPI / Swagger docs** | `http://localhost:8000/docs/api` | Interactive API documentation |
 
 #### Without Docker (alternative — requires local PHP + PostgreSQL)

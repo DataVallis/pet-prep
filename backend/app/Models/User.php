@@ -98,6 +98,9 @@ class User extends Authenticatable implements FilamentUser
     protected $hidden = [
         'password',
         'remember_token',
+        // M0-16: admin second factor — never serialised.
+        'two_factor_secret',
+        'two_factor_recovery_codes',
         'pairing_pin',
         'revenuecat_id',
     ];
@@ -113,6 +116,11 @@ class User extends Authenticatable implements FilamentUser
             'email_verified_at' => 'datetime',
             'terms_accepted_at' => 'datetime',
             'password' => 'hashed',
+            // M0-16: admin second factor (TwoFactorService only).
+            'two_factor_secret' => 'encrypted',
+            'two_factor_recovery_codes' => 'encrypted:array',
+            'two_factor_confirmed_at' => 'datetime',
+            'two_factor_last_step' => 'integer',
             'role' => UserRole::class,
             'is_superadmin' => 'boolean',
             'pin_expires_at' => 'datetime',

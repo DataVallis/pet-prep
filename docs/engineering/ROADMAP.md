@@ -25,6 +25,7 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 - [x] M0-13 Mobilni Jest + tsc delujeta po sveži namestitvi (`@react-native/jest-preset` 0.86.3, `@types/jest` 29, TS 6 `types`) — 72/72 testov, 0 tsc napak
 - [x] M0-14 Otroški HUD vizualno preverjen (David, 2026-10-03)
 - [ ] M0-12 Rotirati gesla EAS podpisnih ključev (bila so v git zgodovini `pet-prep-mobile`); `credentials.json` samo lokalno / EAS remote credentials
+- [x] M0-16 **2FA za `/admin` (AUDIT-2026-11-25 §1.2; David 6. 12. 2026 »kar dodajmo zdaj«).** Vsak superadmin mora imeti TOTP (aplikacija za kode): ob prvi prijavi nastavitev (ključ + povezava `otpauth://`, 8 rezervnih kod enkrat prikazanih), nato koda v vsaki novi seji. Lastna izvedba RFC 6238 (`App\Support\Auth\Totp`, brez paketa), `TwoFactorService`, middleware `RequireAdminTwoFactor` (persistent — tudi Livewire), strani `/admin/two-factor/*`, 5 napak / 5 min, ponastavitev `php artisan admin:two-factor-reset <email>`. — *narejeno 6. 12. 2026*
 
 ## M1 — Jedro igre end-to-end (1,5–2 tedna)
 
@@ -349,6 +350,7 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 - [ ] M6-S10 **Job za sinhronizacijo e-naslovov v Klaviyo** (David 17. 11. 2026: »v ozadju naredili en job, ki bo te maile shranjeval v klaviyo oz drugega ponudnika po potrebi«) — queued job, ki stike z `provider_synced_at` NULL ali `last_seen_at > provider_synced_at` (in brez `unsubscribed_at`) pošlje v Klaviyo s segmenti iz `email_signups` (vir, namen, pasma, jezik, UTM) in nastavi `provider_synced_at`; odjava iz Klavyja → `unsubscribed_at`. **Še ni zgrajen** — stolpca v `email_contacts` sta samo oznaki zanj; do takrat ročni uvoz iz CSV v administraciji.
 
 ## Po MVP (backlog)
+- **Poglavja izziva + partnerski priročnik ob certifikatu** (David 5. 12. 2026; *načrt*, smer v `docs/business/BUSINESS_MODEL.md` §3a, odgovor na B8): poglavje 2 »Najstnik« (~19,99 €, nov certifikat), poglavje 3 »Starost« (zelo previdno, nadzor starša); priročnik s partnerji pred nakupom (zavetišča, vzreditelji, šole za mladičke, začetni paket). Osnutek specifikacije: `docs/product/CHAPTERS_SPEC.md` (5. 12. 2026). David je 5. 12. 2026 odgovoril na O1–O7 (staranje se po poglavju ustavi + želja za naslednje poglavje, brez kastracije). Pred gradnjo: viri, strokovni pregled poglavja 3.
 - **Album dosežkov (nalepke)** (David 22. 11. 2026, ideja po peaksters.pro; *načrt*, specifikacija `docs/product/ACHIEVEMENTS_SPEC.md`): nalepke praznujejo učenje in rast ljubljenčka, nikoli osnovne skrbi; brez nizov, nakupov in vpliva na oceno. Gradnja po 8. tednu validacije ali kot test v valu 2 (odloči David, spec §8).
 - **#walkyourpet galerija z Instagrama** (David 15. 11. 2026, odobreno; načrt `brand/WALKYOURPET.md` §Galerija z Instagrama): objave z #walkyourpet, ki označijo @petprep.si, gredo v moderirano vrsto v adminu in se na /walkyourpet prikažejo šele po odobritvi. Pred gradnjo: Meta aplikacija in povezan profesionalni račun (HANDOFF §1b).
 

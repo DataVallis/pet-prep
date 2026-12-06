@@ -82,6 +82,7 @@ Ob ustvarjanju nove mape dopiši njen id v ta dokument.
   🌐 petprep.si · Instagram & TikTok: @petprep.si
   ```
 - Glasbo za YouTube vzemi iz izvirnih datotek ali YouTube Audio Library; ne nalagaj TikTok izvozov z dodano TikTok glasbo (Content ID).
+- **Samodejna objava reelov (David, 5. 12. 2026):** reel v `CGP/videji/promo/` z imenom `YYYY-MM-DD_reel-<slug>_vN.mp4` in `.md` istega imena z razdelkom `## YouTube Shorts` (Naslov / Opis / Nastavitve) gre na @petprep-si sam — en na dan od 17:00 (GitHub Actions »YouTube reels«). Glasba mora biti že v mp4. Neobvezno `Sličica: <sekunda>` v razdelku = naslovnica (sicer jo izbere skripta); temen začetek se odreže. Na seznam »PetPrep Reels« jih David dodaja ročno. Postopek, nastavitev in revizija API: `docs/engineering/YOUTUBE_REELS.md`; objavljeni so v `brand/marketing/youtube-uploads.json`.
 
 ### Naložene epizode »12 Weeks« (1. 11. 2026, Ep. 1–10)
 

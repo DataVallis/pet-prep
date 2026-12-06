@@ -71,6 +71,7 @@ return [
         'blue-merle' => 'dogs/australian-shepherd.webp',
         'black' => 'dogs/australian-shepherd--black.webp',
         'red-merle' => 'dogs/australian-shepherd--red-merle.webp',
+        'red' => 'dogs/australian-shepherd--red.webp',
     ],
     'havanese' => [
         'fawn' => 'dogs/havanese.webp',
@@ -190,6 +191,7 @@ return [
         'tricolour' => 'dogs/shetland-sheepdog--tricolour.webp',
         'blue-merle' => 'dogs/shetland-sheepdog--blue-merle.webp',
         'black-white' => 'dogs/shetland-sheepdog--black-white.webp',
+        'black-tan' => 'dogs/shetland-sheepdog--black-tan.webp',
     ],
     'brittany' => [
         'orange-white' => 'dogs/brittany.webp',
@@ -216,6 +218,10 @@ return [
     'basset_hound' => [
         'tricolour' => 'dogs/basset-hound.webp',
         'lemon-white' => 'dogs/basset-hound--lemon-white.webp',
+    ],
+    'hungarian_vizsla' => [
+        'russet-gold' => 'dogs/hungarian-vizsla.webp',
+        'dark-sandy-gold' => 'dogs/hungarian-vizsla--dark-sandy-gold.webp',
     ],
     'english_cocker_spaniel' => [
         'golden' => 'dogs/english-cocker-spaniel.webp',
@@ -260,11 +266,14 @@ return [
         'sable-white' => 'dogs/papillon--sable-white.webp',
         'tricolour' => 'dogs/papillon--tricolour.webp',
         'black-white' => 'dogs/papillon--black-white.webp',
+        'lemon-white' => 'dogs/papillon--lemon-white.webp',
     ],
     'portuguese_water_dog' => [
         'black' => 'dogs/portuguese-water-dog.webp',
         'black-white' => 'dogs/portuguese-water-dog--black-white.webp',
         'brown' => 'dogs/portuguese-water-dog--brown.webp',
+        'brown-white' => 'dogs/portuguese-water-dog--brown-white.webp',
+        'white' => 'dogs/portuguese-water-dog--white.webp',
     ],
     'bichon_frise' => [
         'white' => 'dogs/bichon-frise.webp',
@@ -305,6 +314,7 @@ return [
     'samoyed' => [
         'white' => 'dogs/samoyed.webp',
         'cream' => 'dogs/samoyed--cream.webp',
+        'white-biscuit' => 'dogs/samoyed--white-biscuit.webp',
     ],
     'scottish_terrier' => [
         'black' => 'dogs/scottish-terrier.webp',
@@ -314,6 +324,7 @@ return [
     'weimaraner' => [
         'silver-grey' => 'dogs/weimaraner.webp',
         'roe-grey' => 'dogs/weimaraner--roe-grey.webp',
+        'mouse-grey' => 'dogs/weimaraner--mouse-grey.webp',
     ],
     'italian_greyhound' => [
         'fawn' => 'dogs/italian-greyhound.webp',
@@ -327,6 +338,7 @@ return [
     'giant_schnauzer' => [
         'black' => 'dogs/giant-schnauzer.webp',
         'pepper-salt' => 'dogs/giant-schnauzer--pepper-salt.webp',
+        'black-silver' => 'dogs/giant-schnauzer--black-silver.webp',
     ],
     'bloodhound' => [
         'black-tan' => 'dogs/bloodhound.webp',
@@ -399,6 +411,7 @@ return [
         'red' => 'dogs/cairn-terrier--red.webp',
         'cream' => 'dogs/cairn-terrier--cream.webp',
         'grey' => 'dogs/cairn-terrier--grey.webp',
+        'brindle' => 'dogs/cairn-terrier--brindle.webp',
         'nearly-black' => 'dogs/cairn-terrier--nearly-black.webp',
     ],
     'bull_terrier' => [
@@ -425,6 +438,7 @@ return [
     ],
     'irish_wolfhound' => [
         'grey' => 'dogs/irish-wolfhound.webp',
+        'grey-brindle' => 'dogs/irish-wolfhound--grey-brindle.webp',
         'wheaten' => 'dogs/irish-wolfhound--wheaten.webp',
         'fawn' => 'dogs/irish-wolfhound--fawn.webp',
         'red' => 'dogs/irish-wolfhound--red.webp',
@@ -460,6 +474,7 @@ return [
     ],
     'rat_terrier' => [
         'black-tan-white' => 'dogs/rat-terrier.webp',
+        'red-white' => 'dogs/rat-terrier--red-white.webp',
         'chocolate-tan-white' => 'dogs/rat-terrier--chocolate-tan-white.webp',
         'black-white' => 'dogs/rat-terrier--black-white.webp',
         'apricot-white' => 'dogs/rat-terrier--apricot-white.webp',
@@ -510,6 +525,7 @@ return [
     'old_english_sheepdog' => [
         'grey-white' => 'dogs/old-english-sheepdog.webp',
         'blue-white' => 'dogs/old-english-sheepdog--blue-white.webp',
+        'grizzle-white' => 'dogs/old-english-sheepdog--grizzle-white.webp',
     ],
     'keeshond' => [
         'grey-shaded' => 'dogs/keeshond.webp',
@@ -533,6 +549,7 @@ return [
         'golden' => 'dogs/lhasa-apso.webp',
         'honey' => 'dogs/lhasa-apso--honey.webp',
         'dark-grizzle' => 'dogs/lhasa-apso--dark-grizzle.webp',
+        'slate' => 'dogs/lhasa-apso--slate.webp',
         'smoke' => 'dogs/lhasa-apso--smoke.webp',
         'parti-colour' => 'dogs/lhasa-apso--parti-colour.webp',
         'black' => 'dogs/lhasa-apso--black.webp',
@@ -558,6 +575,7 @@ return [
     'leonberger' => [
         'lion-yellow' => 'dogs/leonberger.webp',
         'red' => 'dogs/leonberger--red.webp',
+        'red-brown' => 'dogs/leonberger--red-brown.webp',
         'sandy' => 'dogs/leonberger--sandy.webp',
     ],
     'beauceron' => [
@@ -573,6 +591,7 @@ return [
     'borzoi' => [
         'white-red' => 'dogs/borzoi.webp',
         'white' => 'dogs/borzoi--white.webp',
+        'red' => 'dogs/borzoi--red.webp',
         'sable' => 'dogs/borzoi--sable.webp',
         'brindle' => 'dogs/borzoi--brindle.webp',
         'black-tan' => 'dogs/borzoi--black-tan.webp',
@@ -619,6 +638,7 @@ return [
         'black' => 'dogs/afghan-hound--black.webp',
         'black-tan' => 'dogs/afghan-hound--black-tan.webp',
         'blue' => 'dogs/afghan-hound--blue.webp',
+        'brindle' => 'dogs/afghan-hound--brindle.webp',
     ],
     'australian_silky_terrier' => [
         'blue-tan' => 'dogs/australian-silky-terrier.webp',
@@ -626,6 +646,7 @@ return [
     'parson_russell_terrier' => [
         'white-tan' => 'dogs/parson-russell-terrier.webp',
         'tricolour' => 'dogs/parson-russell-terrier--tricolour.webp',
+        'white-lemon' => 'dogs/parson-russell-terrier--white-lemon.webp',
         'white-black' => 'dogs/parson-russell-terrier--white-black.webp',
     ],
     'wire_fox_terrier' => [
@@ -641,6 +662,7 @@ return [
         'white' => 'dogs/tibetan-terrier--white.webp',
         'cream' => 'dogs/tibetan-terrier--cream.webp',
         'grey-smoke' => 'dogs/tibetan-terrier--grey-smoke.webp',
+        'black' => 'dogs/tibetan-terrier--black.webp',
         'parti-colour' => 'dogs/tibetan-terrier--parti-colour.webp',
         'tricolour' => 'dogs/tibetan-terrier--tricolour.webp',
     ],
@@ -718,6 +740,7 @@ return [
         'black-tan' => 'dogs/finnish-lapphund.webp',
         'black' => 'dogs/finnish-lapphund--black.webp',
         'brown' => 'dogs/finnish-lapphund--brown.webp',
+        'wolf-sable' => 'dogs/finnish-lapphund--wolf-sable.webp',
         'sable' => 'dogs/finnish-lapphund--sable.webp',
         'cream' => 'dogs/finnish-lapphund--cream.webp',
     ],
@@ -744,17 +767,25 @@ return [
     'bedlington_terrier' => [
         'blue' => 'dogs/bedlington-terrier.webp',
         'liver' => 'dogs/bedlington-terrier--liver.webp',
+        'sandy' => 'dogs/bedlington-terrier--sandy.webp',
         'blue-tan' => 'dogs/bedlington-terrier--blue-tan.webp',
         'liver-tan' => 'dogs/bedlington-terrier--liver-tan.webp',
+        'sandy-tan' => 'dogs/bedlington-terrier--sandy-tan.webp',
     ],
     'kerry_blue_terrier' => [
         'blue' => 'dogs/kerry-blue-terrier.webp',
+        'blue-black-points' => 'dogs/kerry-blue-terrier--blue-black-points.webp',
         'deep-slate-blue' => 'dogs/kerry-blue-terrier--deep-slate-blue.webp',
         'light-blue-grey' => 'dogs/kerry-blue-terrier--light-blue-grey.webp',
     ],
     'irish_terrier' => [
         'red' => 'dogs/irish-terrier.webp',
+        'red-wheaten' => 'dogs/irish-terrier--red-wheaten.webp',
         'yellow-red' => 'dogs/irish-terrier--yellow-red.webp',
+    ],
+    'bluetick_coonhound' => [
+        'blue-ticked-tan' => 'dogs/bluetick-coonhound.webp',
+        'blue-ticked' => 'dogs/bluetick-coonhound--blue-ticked.webp',
     ],
     'welsh_springer_spaniel' => [
         'red-white' => 'dogs/welsh-springer-spaniel.webp',
@@ -825,6 +856,7 @@ return [
     'ragdoll' => [
         'seal-point' => 'cats/ragdoll.webp',
         'blue-point' => 'cats/ragdoll--blue-point.webp',
+        'chocolate-point' => 'cats/ragdoll--chocolate-point.webp',
         'lilac-point' => 'cats/ragdoll--lilac-point.webp',
         'red-point' => 'cats/ragdoll--red-point.webp',
         'cream-point' => 'cats/ragdoll--cream-point.webp',

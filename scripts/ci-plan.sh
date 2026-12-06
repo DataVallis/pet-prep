@@ -99,6 +99,11 @@ WORKFLOW_PATH=".github/workflows/${WORKFLOW_FILE}"
 DEPLOY_JOB_NAME="${DEPLOY_JOB_NAME:-Deploy to Hetzner Production}"
 DEPLOY_TARGET="${DEPLOY_TARGET:-none}"
 FORCE_TESTS="${FORCE_TESTS:-false}"
+# D37 (David 2026-12-05, Actions minutes): "true" = a push to main tests nothing — every suite
+# still needed after §3/§3b is deferred to the production "Run workflow" (daily deploy), which
+# tests whatever is not green on its tree before it deploys (§4). The workflow sets it unless
+# the repository variable CI_MAIN_PUSH_TESTS is "true" (= the old behaviour).
+DEFER_MAIN_PUSH="${DEFER_MAIN_PUSH:-false}"
 
 log() { echo "ci-plan: $*" >&2; }
 
@@ -205,6 +210,7 @@ classify() {
       scripts/ci-install-ffmpeg.sh|scripts/tests/ci-install-ffmpeg.test.sh) need_backend=true need_scripts=true ;; # D24 ffmpeg for the backend test job (Actions only), nothing ships
       scripts/ci-pest-shard.mjs|scripts/tests/ci-pest-shard.test.mjs) need_backend=true need_scripts=true ;; # D29 Pest shard plan (Actions only), nothing ships # D24 ffmpeg for the backend test job (Actions only), nothing ships
       scripts/breeds-index.mjs|scripts/tests/breeds-index.test.mjs|docs/breeds/*) need_scripts=true ;; # docs/breeds index (one doc per breed), nothing ships
+      scripts/youtube-reels.mjs|scripts/tests/youtube-reels.test.mjs|.github/workflows/youtube-reels.yml|brand/marketing/youtube-uploads.json) need_scripts=true ;; # reels Drive → YouTube (Actions only, David 2026-12-05), nothing ships
       scripts/*) need_backend=true need_deploy=true need_scripts=true ;;
       mobile/src/i18n/locales/*/pet.json|mobile/src/i18n/locales/*/family.json) need_mobile=true need_scripts=true ;; # + breed registry labels / names
       mobile/*) need_mobile=true ;;
@@ -360,6 +366,18 @@ elif [ "$EVENT_NAME" = workflow_dispatch ] && [ "$GIT_REF" = "refs/heads/main" ]
   if [ "$run_image" = true ] && green_on_pr image "$any"; then run_image=false; fi
 fi
 
+# D37: defer what a push to main would still run to the production deploy run (first attempt
+# only — "Re-run all jobs" of a push run still tests). PR runs keep testing their merge commit.
+deferred=""
+if [ "$DEFER_MAIN_PUSH" = true ] && [ "$EVENT_NAME" = push ] && [ "$GIT_REF" = "refs/heads/main" ] \
+   && [ "${RUN_ATTEMPT:-1}" = 1 ]; then
+  for suite in backend mobile scripts image; do
+    v="run_${suite}"; if [ "${!v}" = true ]; then deferred="${deferred:+${deferred},}${suite}"; fi
+  done
+  run_backend=false run_mobile=false run_scripts=false run_image=false
+  if [ -n "$deferred" ]; then log "deferred to the production deploy run (D37): ${deferred}"; fi
+fi
+
 {
   echo "tree=${tree}"
   echo "base=${base}"
@@ -392,6 +410,7 @@ fi
   echo "| needed by paths | backend ${need_backend} · mobile ${need_mobile} · scripts ${need_scripts} · image ${need_image} |"
   echo "| runs here | backend ${run_backend} · mobile ${run_mobile} · scripts ${run_scripts} · image ${run_image} |"
   [ -n "$verified_by" ] && echo "| already green (same tree) | ${verified_by}|"
+  [ -n "$deferred" ] && echo "| deferred to the production deploy run (D37) | ${deferred} |"
   echo "| deploy | ${deploy} |"
 } >> "$SUMMARY"
 
@@ -399,6 +418,6 @@ fi
 # can be read without the job log (check-runs annotations API). % / CR / LF escaped.
 notice="event=${EVENT_NAME} ref=${GIT_REF} attempt=${RUN_ATTEMPT:-1} target=${DEPLOY_TARGET} force_tests=${FORCE_TESTS} mode=${mode} base=${base:-none} reason=${reason:-none} changed_files=${#files[@]} tree=${tree}"
 notice="${notice} need: backend=${need_backend} mobile=${need_mobile} scripts=${need_scripts} image=${need_image} deploy_paths=${need_deploy}"
-notice="${notice} run: backend=${run_backend} mobile=${run_mobile} scripts=${run_scripts} image=${run_image} green_on_pr=${verified_by:-none} deploy=${deploy}"
+notice="${notice} run: backend=${run_backend} mobile=${run_mobile} scripts=${run_scripts} image=${run_image} green_on_pr=${verified_by:-none} deferred=${deferred:-none} deploy=${deploy}"
 notice="${notice//'%'/'%25'}"; notice="${notice//$'\r'/'%0D'}"; notice="${notice//$'\n'/'%0A'}"
 echo "::notice title=plan::${notice}"

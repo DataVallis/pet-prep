@@ -152,7 +152,7 @@ describe('model profiles', function () {
             ->and($profiles->referenceImage()->endpoint)->toBe('fal-ai/nano-banana-pro')
             ->and($profiles->referenceImage()->estimatedCostUsd())->toEqualWithDelta(0.15, 1e-9)
             ->and($profiles->stateVideo()->endpoint)->toBe('fal-ai/kling-video/v3/pro/image-to-video')
-            ->and($profiles->stateVideo()->estimatedCostUsd())->toEqualWithDelta(0.56, 1e-9)
+            ->and($profiles->stateVideo()->estimatedCostUsd())->toEqualWithDelta(0.70, 1e-9)
             ->and($profiles->stateVideo()->params)->toMatchArray(['duration' => '5', 'generate_audio' => false]);
     });
 
@@ -196,7 +196,7 @@ describe('model profiles', function () {
         'flux 2 pro 576×1024 = 1 MP' => ['image', 'flux2_pro', 0.03],
         'nano banana pro per image' => ['image', 'nano_banana_pro', 0.15],
         'seedream 5 lite per image' => ['image', 'seedream_v5_lite', 0.035],
-        'kling 3 pro 5 s' => ['video', 'kling_v3_pro', 0.56],
+        'kling 3 pro 5 s' => ['video', 'kling_v3_pro', 0.70],
         'kling 2.6 pro 5 s' => ['video', 'kling_v26_pro', 0.35],
         'veo 3.1 fast 4 s' => ['video', 'veo31_fast', 0.40],
         'veo 3.1 lite 4 s' => ['video', 'veo31_lite', 0.12],
@@ -552,8 +552,8 @@ describe('spend caps and ledger', function () {
         Http::assertSent(fn (Request $r) => str_starts_with($r->url(), 'https://queue.fal.run/fal-ai/kling-video/v3/pro/image-to-video?fal_webhook=')
             && str_starts_with($r['start_image_url'], "https://api.petprep.si/api/media/{$image->id}?")
             && $r['duration'] === '5' && $r['generate_audio'] === false && ! isset($r['image_url']));
-        expect(AiSpendLedger::sole())->purpose->toBe('state_video')->request_id->toBe('req-sv')->pet_media_id->toBe($slot->id)->cost_usd->toEqualWithDelta(0.56, 1e-9)
-            ->and($slot->fresh())->status->toBe('running')->request_id->toBe('req-sv')->profile->toBe('kling_v3_pro')->source_generation->toBe(1)->cost_usd->toEqualWithDelta(0.56, 1e-9);
+        expect(AiSpendLedger::sole())->purpose->toBe('state_video')->request_id->toBe('req-sv')->pet_media_id->toBe($slot->id)->cost_usd->toEqualWithDelta(0.70, 1e-9)
+            ->and($slot->fresh())->status->toBe('running')->request_id->toBe('req-sv')->profile->toBe('kling_v3_pro')->source_generation->toBe(1)->cost_usd->toEqualWithDelta(0.70, 1e-9);
     });
 });
 
@@ -670,7 +670,7 @@ describe('AI lab', function () {
         $run = app(MediaLabService::class)->startVideoRun(aiSuperadmin(), $image->id, ['kling_v3_pro'], PetStateEnum::Playing);
         $video = $run->results->first();
         expect($run)->pet_state->toBe('playing')->source_result_id->toBe($image->id)
-            ->and($run->estimated_cost_usd)->toEqualWithDelta(0.56, 1e-9);
+            ->and($run->estimated_cost_usd)->toEqualWithDelta(0.70, 1e-9);
         Queue::assertPushed(SubmitMediaLabVideo::class, 1);
 
         (new SubmitMediaLabVideo($video->id))->handle(app(FalGateway::class), app(MediaProfiles::class), app(FalAiService::class));
@@ -680,7 +680,7 @@ describe('AI lab', function () {
             && $r['generate_audio'] === false
             && str_contains($r['prompt'], 'playful bow')
             && str_contains($r['prompt'], 'black and white')); // lab image traits
-        expect($video->fresh())->status->toBe('running')->request_id->toBe('lab-req-1')->estimated_cost_usd->toEqualWithDelta(0.56, 1e-9);
+        expect($video->fresh())->status->toBe('running')->request_id->toBe('lab-req-1')->estimated_cost_usd->toEqualWithDelta(0.70, 1e-9);
         expect(AiSpendLedger::sole())->purpose->toBe('lab')->status->toBe('committed')->request_id->toBe('lab-req-1')->media_lab_result_id->toBe($video->id);
 
         sendFalWebhook([
@@ -1044,7 +1044,7 @@ describe('AI lab clip comparison', function () {
         $lab = app(MediaLabService::class);
         $image = aiCompletedLabImage();
 
-        // 5 s Kling 3.0 Pro = $0.56 passes; 15 s = $1.68 is refused.
+        // 5 s Kling 3.0 Pro = $0.70 passes; 15 s = $2.10 is refused.
         expect(fn () => $lab->startVideoRun(aiSuperadmin(), $image->id, ['kling_v3_pro'], PetStateEnum::Idle, null, 15))
             ->toThrow(fn (AiCallException $e) => expect($e->reason)->toBe(AiCallFailure::BudgetRun));
         expect(MediaLabRun::where('kind', 'video')->count())->toBe(0);

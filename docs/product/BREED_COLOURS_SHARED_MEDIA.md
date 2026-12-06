@@ -22,7 +22,7 @@
 
 **Od M5-T08 (21. 10. 2026):** skupni videz ima za vsako obdobje tudi poze stanj, zanke in prehoda — poln nabor 5,38 $ za prvega kupca pasme + barve + obdobja, za vsakega naslednjega 0 $ (APP_REFINEMENT_SPEC §7, §14).
 
-**Strošek (za Davida, po cenah v `config/media.php`):** ena slika 0,15 $, en 5-sekundni video 0,56 $ (0,112 $/s). Celoten nabor ene življenjske dobe plačljivega psa = 1 slika + 6 videov ≈ **3,51 $**; v 12 tednih pes zamenja eno do dve obdobji → unikatno **≈ 3,5–7 $ na kupljenega psa**. S skupnimi mediji je to **enkraten** strošek na pasmo + barvo + obdobje; vsak naslednji nakup iste kombinacije stane **0 $**. Zgornja meja, če bi bila kdaj uporabljena prav vsaka kombinacija: 180 barv × do 4 obdobja × 3,51 $ ≈ 2.500 $ — v praksi le priljubljene kombinacije.
+**Strošek (za Davida, po cenah v `config/media.php`):** ena slika 0,15 $, en 5-sekundni video 0,70 $ (0,14 $/s). Celoten nabor ene življenjske dobe plačljivega psa = 1 slika + 6 videov ≈ **4,35 $**; v 12 tednih pes zamenja eno do dve obdobji → unikatno **≈ 4,4–8,7 $ na kupljenega psa**. S skupnimi mediji je to **enkraten** strošek na pasmo + barvo + obdobje; vsak naslednji nakup iste kombinacije stane **0 $**. Zgornja meja, če bi bila kdaj uporabljena prav vsaka kombinacija: 180 barv × do 4 obdobja × 4,35 $ ≈ 3.100 $ — v praksi le priljubljene kombinacije.
 
 **Odprto (za Davida):** ali naj dva otroka iste družine z isto pasmo in barvo dobita različna videza (zdaj: enak videz — za razlikovanje je ime ljubljenčka).
 

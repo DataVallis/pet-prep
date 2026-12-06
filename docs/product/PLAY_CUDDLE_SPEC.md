@@ -87,7 +87,7 @@ Nič. Vabilo po 2 urah tiho izgine. Brez besedila »zamudil si«, brez opomnika,
 
 ## 6. Mediji in strošek
 - **Brez novih generacij AI.** Video `playing` je že v polnem naboru (`config/media.php` → `video_states.full`), ki ga dobi izziv, plačan z nakupom (PAYMENTS_SPEC P6). Neplačan pes (tekoči stari preizkus, stikalo izklopljeno) ali grandfathered ima osnovni nabor (`idle`, `sleeping`) — aplikacija uporabi `idle` + animacijo v aplikaciji (žoga, srčki); obstoječa veriga nadomestkov (`videoChain`: `playing` → `idle`) to že zna.
-- Možen kasneje: video `cuddle` (≈ 0,56 $ na psa na življenjsko obdobje — Kling 3.0 Pro, 5 s × 0,112 $/s; mladiček Border Collie v izzivu ≈ 1,12 $), šele z žetoni (M4-09).
+- Možen kasneje: video `cuddle` (≈ 0,70 $ na psa na življenjsko obdobje — Kling 3.0 Pro, 5 s × 0,14 $/s; mladiček Border Collie v izzivu ≈ 1,40 $), šele z žetoni (M4-09).
 
 ### 6.1 Faza 2 / raziskava: interaktivni 3D kuža
 David (8. 10., Q6) sprašuje o **interaktivnem 3D psu** (v slogu Talking Tom: pes se v živo odziva na dotik, žogo, božanje). To je **ločen raziskovalni spike** (izvedljivost v Expo / RN, 3D model iz AI slike ali pasme, animacije, velikost aplikacije, strošek, enakost z AI videzom psa) in **ni del M5-R05**. M5-R05 se gradi tako, da ga 3D kasneje lahko zamenja: mini-igri sta ločena plast (`PlayOverlay`), strežnik pozna le »igra / crkljanje opravljeno«, zato se pogled lahko zamenja brez spremembe API-ja.

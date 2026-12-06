@@ -31,6 +31,8 @@ x-php: &php
   environment:
     APP_ENV: production
     APP_DEBUG: 'false'
+    # Session cookie only over HTTPS (AUDIT-2026-11-25 §1.2; the raw-IP HTTP site now redirects).
+    SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-true}
     # Caddy sends the bytes of GET /api/media/{id} (X-Accel-Redirect); `php` = stream from PHP.
     PET_MEDIA_SERVE_VIA: ${PET_MEDIA_SERVE_VIA:-caddy}
     # Escalation pushes via Expo (M3-02); PUSH_ENABLED=false in /opt/petprep/.env silences them.

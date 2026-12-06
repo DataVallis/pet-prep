@@ -14,9 +14,9 @@
 ## Default Credentials
 
 ### Superadmin (Filament Admin Panel)
-- **Email:** `admin@petprep.io`
-- **Password:** `Password123!`
-- Created by `SuperadminSeeder`. Has access to the Filament admin panel at `/admin`.
+- **Email:** `admin@petprep.io` (local / dev only — override with `SUPERADMIN_EMAIL`)
+- **Password:** none in the repository. `SUPERADMIN_PASSWORD` in `backend/.env`, or leave it empty and `db:seed` prints a random one once.
+- Created by `SuperadminSeeder` only when the account does not exist (a re-seed never resets a password). In production it creates nothing unless both `SUPERADMIN_EMAIL` and `SUPERADMIN_PASSWORD` are set. Change your password in `/admin` → user menu → **Profile**.
 
 ### Test Parent Account (auto-seeded)
 - **Email:** `parent@test.com`
@@ -159,7 +159,7 @@ Run `php artisan migrate:fresh --seed` (or `npm run sail:migrate`) to create:
 
 | Account | Email | Password | Role |
 |---------|-------|----------|------|
-| Superadmin | `admin@petprep.io` | `Password123!` | Admin panel access |
+| Superadmin | `admin@petprep.io` | `SUPERADMIN_PASSWORD` or printed by `db:seed` | Admin panel access |
 | Test Parent | `parent@test.com` | `password` | Parent profile |
 | Test Child | `child@test.com` | `password` | Child profile (linked to parent) |
 
