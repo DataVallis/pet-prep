@@ -61,7 +61,8 @@
         "es": "Urgencias las 24 horas en esta sucursal: +504 9757-6797. Horario habitual lun–vie 8:30–18:00 h, sáb 8:30–16:00 h, dom 9:00–15:00 h.",
         "it": "Emergenze 24 ore su 24 in questa sede al +504 9757-6797. Orari ordinari lun–ven 8:30–18:00, sab 8:30–16:00, dom 9:00–15:00.",
         "pt": "Urgências 24 h/24, 7 dias por semana, nesta unidade, através do +504 9757-6797. Horário normal: seg–sex 8h30–18h00, sáb 8h30–16h00, dom 9h00–15h00.",
-        "nl": "Spoedgevallen dag en nacht bij deze vestiging op +504 9757-6797. Gewone openingstijden ma–vr 8.30–18.00 uur, za 8.30–16.00 uur, zo 9.00–15.00 uur."
+        "nl": "Spoedgevallen dag en nacht bij deze vestiging op +504 9757-6797. Gewone openingstijden ma–vr 8.30–18.00 uur, za 8.30–16.00 uur, zo 9.00–15.00 uur.",
+        "pl": "Nagłe przypadki całodobowo w tym oddziale pod numerem +504 9757-6797. Godziny otwarcia: pon.–pt. 8:30–18:00, sob. 8:30–16:00, niedz. 9:00–15:00."
       }
     },
     {
@@ -91,7 +92,8 @@
         "es": "Abierto lun–vie 8:00–17:30 h, sáb 8:00–16:00 h, domingo cerrado. Las urgencias las 24 horas se atienden en la sucursal de Rio de Piedras.",
         "it": "Aperto lun–ven 8:00–17:30, sab 8:00–16:00, chiuso la domenica. Le emergenze 24 ore su 24 sono gestite nella sede di Rio de Piedras.",
         "pt": "Aberto seg–sex 8h00–17h30, sáb 8h00–16h00, dom encerrado. As urgências 24 h/24 são atendidas na unidade de Rio de Piedras.",
-        "nl": "Geopend ma–vr 8.00–17.30 uur, za 8.00–16.00 uur, zondag gesloten. Spoedgevallen dag en nacht bij de vestiging Rio de Piedras."
+        "nl": "Geopend ma–vr 8.00–17.30 uur, za 8.00–16.00 uur, zondag gesloten. Spoedgevallen dag en nacht bij de vestiging Rio de Piedras.",
+        "pl": "Otwarte pon.–pt. 8:00–17:30, sob. 8:00–16:00, niedz. zamknięte. Nagłe przypadki całodobowo przyjmuje oddział Rio de Piedras."
       }
     },
     {
@@ -121,7 +123,8 @@
         "es": "Lun–vie 9:00–17:00 h con cita previa; domingo 9:00–13:00 h por orden de llegada; cerrado el sábado.",
         "it": "Lun–ven 9:00–17:00 su appuntamento; domenica 9:00–13:00 in ordine di arrivo; chiuso il sabato.",
         "pt": "Seg–sex 9h00–17h00 com marcação; domingo 9h00–13h00 por ordem de chegada; sábado encerrado.",
-        "nl": "Ma–vr 9.00–17.00 uur op afspraak; zondag 9.00–13.00 uur zonder afspraak, op volgorde van binnenkomst; zaterdag gesloten."
+        "nl": "Ma–vr 9.00–17.00 uur op afspraak; zondag 9.00–13.00 uur zonder afspraak, op volgorde van binnenkomst; zaterdag gesloten.",
+        "pl": "Pon.–pt. 9:00–17:00 po umówieniu wizyty; niedz. 9:00–13:00 bez umawiania, w kolejności zgłoszeń; w sobotę zamknięte."
       }
     },
     {
@@ -151,7 +154,8 @@
         "es": "Abierto lun–vie 7:30–17:00 h y sáb 7:30–15:00 h. Urgencias y cuidados intensivos; llama antes.",
         "it": "Aperto lun–ven 7:30–17:00 e sab 7:30–15:00. Pronto soccorso e terapia intensiva; telefonare in anticipo.",
         "pt": "Aberto seg–sex 7h30–17h00 e sáb 7h30–15h00. Urgência e cuidados intensivos; liga antes.",
-        "nl": "Geopend ma–vr 7.30–17.00 uur en za 7.30–15.00 uur. Spoedhulp en intensive care; bel vooraf."
+        "nl": "Geopend ma–vr 7.30–17.00 uur en za 7.30–15.00 uur. Spoedhulp en intensive care; bel vooraf.",
+        "pl": "Otwarte pon.–pt. 7:30–17:00 i sob. 7:30–15:00. Pomoc w nagłych przypadkach i intensywna terapia; zadzwoń wcześniej."
       }
     }
   ],
