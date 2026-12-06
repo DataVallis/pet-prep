@@ -16,6 +16,7 @@ import { Platform } from 'react-native';
 import { queryClient } from '@/api/queryClient';
 import { ensureAndroidChannels, handlePushTokenEvent, isPushAllowed, registerForLanguageChange, registerForPush } from '@/modules/push/pushRegistration';
 import { configurePushPresentation, routePushTap } from '@/modules/push/pushRouting';
+import { cancelMealReminders } from '@/modules/reminders/mealReminderScheduler';
 import { useAppStore } from '@/store/appStore';
 
 function pushSupported(): boolean {
@@ -50,6 +51,12 @@ export function usePushNotifications(): void {
       .then((permissions) => (isPushAllowed(permissions) ? ensureAndroidChannels() : undefined))
       .catch(() => undefined);
   }, [language, signedIn, userId]);
+
+  // M3-03: local meal reminders belong to a child session only — a parent (also after »Nazaj
+  // k staršu« on a shared phone) or a signed-out phone keeps none.
+  useEffect(() => {
+    if (pushSupported() && role !== 'child') void cancelMealReminders();
+  }, [role]);
 
   // Registration: on every sign-in / restore of a session.
   useEffect(() => {

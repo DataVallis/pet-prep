@@ -509,6 +509,9 @@
         },
         "channels": {
           "default": "Cat reminders"
+        },
+        "mealReminder": {
+          "body": "Meal time has started (until {{end}}). Come and see what your kitty needs."
         }
       }
     },
