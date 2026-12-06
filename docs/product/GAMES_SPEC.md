@@ -217,7 +217,7 @@ Pravila (verjetnost, napredek, učinki potty / place) se med ukazi ne razlikujej
 
 ### 4.3 Žoga
 
-**Cilj in učna točka:** igra prinašanja je gibanje in vez; pravi pes prinese, ko ga **pokličemo** in **pohvalimo, ko se vrne**; žogo vržemo, ko kuža čaka (ne skače po nas). Brez točk (pravilo M5-R05 ostane).
+**Cilj in učna točka:** igra prinašanja je gibanje in vez; pravi pes prinese, ko ga **pokličemo** in **pohvalimo, ko se vrne**; žogo vržemo, ko kuža čaka (ne skače po nas). Brez točk (pravilo M5-R05 ostane) — **od 6. 12. 2026 pri psu uči prinašanje in, ko ga zna, šteje do 40 % korakov (§4.5, M5-R12)**.
 
 **Krog = 3 meti** (`BALL_THROWS` ostane — ni spremembe pravila), ~25–30 s; vsak met ima tri dejanja: **vrzi → pokliči → ujemi**.
 
@@ -273,6 +273,34 @@ Pravila (verjetnost, napredek, učinki potty / place) se med ukazi ne razlikujej
 **Dostopnost:** »Lažje kretnje« / bralnik: gumb »Pobožaj« — držanje polni srce 3 s, spust = premor; »zmanjšaj gibanje«: srčki brez sledi in letenja.
 
 ---
+
+### 4.5 Prinesi — kuža se uči prinašanja in igra nadomesti del sprehoda (M5-R12)
+
+> **SPREMEMBA PRAVILA — potrdil David 6. 12. 2026** (kartica »Uči se, nato do 40 % korakov«): igra z žogo **psa** ni več samo razpoloženje (M5-R05 / §4.3 »brez točk«), ampak uči prinašanje in, ko ga kuža zna, šteje v dnevni cilj korakov. Muce ne prinašajo (nimajo igre z žogo — `PlayService::kindsFor()`); crkljanje ostane samo razpoloženje.
+
+**Učna točka:** pravi pes se prinašanja nauči postopoma; ko ga obvlada, je igra prinašanja dober del dnevnega gibanja, **sprehoda pa ne nadomesti** (viri navajajo igre, kot je prinašanje, kot del dnevnega gibanja ob sprehodih — [PDSA, How to exercise your dog](https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/exercising-with-your-dog), [AKC](https://www.akc.org/expert-advice/exercise/how-much-exercise-does-dog-need/)). Razmerje 40 / 60 je Davidova odločitev za igro, ne številka iz vira.
+
+**Pravila** (strežnik, `FetchService`, `config/fetch.php`; potek igre §4.3 nespremenjen — en `POST /api/child/pet/play {kind:"play"}` na krog):
+1. **Učenje:** prvi **3 končani krogi** žoge v dnevu ljubljenčka (po njegovem pasu) dodajo vsak **+10 %** k `pets.fetch_progress` (0–100). 100 % = kuža zna prinašati (~4 dni). Napredek ne pada. Vsak pes (tudi obstoječi, mlad ali odrasel) začne pri 0 %.
+2. **Ko zna:** vsak končan krog doda **10 % današnjega cilja korakov** otroku, ki je igral (kot vpisan sprehod staršev: `pet_daily_steps.steps` + `manual_steps`, označeno `fetch_steps`, zato ga poznejša sinhronizacija telefona ne šteje dvakrat). Krog, ki doseže 100 %, še ne šteje.
+3. **Omejitve:** največ **40 % cilja** na dan ljubljenčka (vsi otroci skupaj) in največ **en štet krog na 10 minut** (krog vmes je odigran — kuža je vesel —, a ne doda korakov). Vsaj 60 % mora biti pravi sprehod.
+4. **Sprehod ostane sprehod:** bolezen zaradi dneva brez sprehoda (`DailyWalkService`) gleda korake **brez** korakov igre — dan samo z igro je dan brez sprehoda. Dosežen cilj (`achieved`, rutina sprehoda, `walked_pet`) pa šteje tudi korake igre (to je smisel 40 %).
+5. Tihe ure, nered, zamrznitev in manjkajoči posnetki: kot pri igri z žogo (§4.3 / M5-T02b / M5-T04) — kuža, ki spi, se ne igra.
+6. Enako za vse pasme psov (odprto za pozneje: manj za brahicefalne pasme v vročini).
+
+**Stanje za aplikacijo:** `play.fetch` = `{progress, learned, learn_rounds_left, steps_today, steps_max, next_steps_at}` (null pri muci); odgovor `POST /api/child/pet/play` ima `play.fetch` = `{learned_round, progress, learned, steps}` (null pri crkljanju).
+
+**Besedila (zaslon rezultata žoge, pod »Bravo!«):**
+| Ključ | SL | EN |
+|---|---|---|
+| `fetch.learning` | Kuža se uči prinašati: {{percent}} % | Your pup is learning to fetch: {{percent}}% |
+| `fetch.roundsLeft` | Danes se uči še {{count}}-krat. | {{count}} more practice round(s) today. |
+| `fetch.tomorrow` | Za danes se je naučil dovolj. Jutri vadita naprej. | Enough practice for today. Keep going tomorrow. |
+| `fetch.steps` | Igra danes: {{steps}} od {{max}} korakov gibanja | Play today: {{steps}} of {{max}} exercise steps |
+| `fetch.nextAt` | Naslednji krog šteje ob {{clock}}. | The next round counts at {{clock}}. |
+| `fetch.full` | Igra danes šteje že največ. Pojdita še na sprehod! | Play counts the most it can today. Time for a walk too! |
+
+**Posnetki:** obstoječi posnetki žoge; **novih AI posnetkov ni (0 $)**. Samo JS + strežnik → gre z OTA.
 
 ## 5. Muca
 

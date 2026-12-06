@@ -8,11 +8,21 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-06 — Kuža se uči prinašati
+
+**Kaj:** igra z žogo ni več samo za veselje. Kuža se prinašanja uči postopoma — prvi trije krogi na dan mu dodajo po 10 %, po približno štirih dneh zna. Potem vsak krog žoge šteje 10 % dnevnega gibanja, a največ 40 % na dan in največ en krog na 10 minut. Vsaj 60 % mora ostati pravi sprehod s telefonom v žepu — in dan samo z igro je še vedno dan brez sprehoda.
+**Zakaj je pomembno:** pravi pes se igre nauči, igra prinašanja je resnično gibanje, a sprehoda ne nadomesti. Otrok dobi nagrado za trud pri učenju, izdelek pa ostane zvest bistvu: hoditi z njim.
+**Kako povedati:** 🧒 »Nauči kužka prinašati — ko zna, ti igra pomaga pri dnevnem gibanju.« · 👩 »Igra šteje največ 40 % gibanja; brez pravega sprehoda kuža zboli kot prej.« · 🛠 »Brez novih AI posnetkov, samo pravila na strežniku in vrstica na zaslonu — gre z OTA.«
+
+---
+
 ## 2026-12-06 — Pozabljeno geslo in potrditev e-pošte
 
 **Kaj:** starš, ki pozabi geslo, si ga zdaj nastavi sam: v prijavi tapne »Pozabljeno geslo?«, dobi 6-mestno kodo po e-pošti (velja 30 minut) in vpiše novo geslo. Ob registraciji dobi še kodo za potrditev e-naslova; na nadzorni plošči ga čaka nevsiljiva kartica »Potrdi e-pošto«. E-pošta je v vseh 15 jezikih, koda je v bazi shranjena samo kot podpis (nikoli v čitljivi obliki), po 5 napačnih poskusih propade. Nič ni zaklenjeno: vsi obstoječi računi veljajo za potrjene, nepotrjen račun deluje normalno. Za telefone pride z izdajo 4.1.9 v trgovinah (M2-10b).
 **Zakaj je pomembno:** do zdaj je pozabljeno geslo pomenilo pisanje podpori; to je zadnji manjkajoči kos osnovnega upravljanja računa pred javno izdajo. Potrjen e-naslov je pogoj za zanesljiva obvestila in račune za nakupe.
 **Kako povedati:** 👩 »Pozabili geslo? Koda po e-pošti in v minuti ste nazaj — tudi otrokov ljubljenček vas počaka.« · 🛠 »Kode namesto povezav: brez deep linkov, brez spletne strani za ponastavitev; koda kot HMAC, ena živa koda na namen, omejitve pošiljanja.« · 💼 »Osnovni računski tokovi so zaključeni za lansiranje.«
+
+---
 
 ## 2026-12-06 — »Ali ste vedeli?« tudi za starše
 
