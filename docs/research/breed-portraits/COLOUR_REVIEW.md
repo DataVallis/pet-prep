@@ -4,6 +4,8 @@ Colours the nightly colour backfill (ADD_BREED_RUNBOOK.md §8c) could not get ri
 committed (no photo is better than a wrong one — the picker and the breed page show none for them). A breed listed
 here with `needs-david` is skipped by the backfill until David decides (delete the row to let the task retry).
 
+**2026-12-06 (David: »Poskusimo še enkrat z boljšim opisom«):** every row below was retried once with a per breed + colour hint (`BreedPortraitService::BREED_COLOUR_HINTS`); rows whose retry was approved are removed, rows still listed failed the retry too.
+
 | Breed | Colour | Status | Reason | Run(s) | Date |
 |---|---|---|---|---|---|
 | australian_shepherd | red | needs-david | Both edits came out as red merle (dark mottled patches) instead of solid red; red merle is a separate colour. | 43972750239, 43974524993 | 2026-11-16 |

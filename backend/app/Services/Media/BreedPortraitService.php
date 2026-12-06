@@ -101,6 +101,45 @@ class BreedPortraitService
         ['match' => '/\bsable\b/', 'hint' => 'Sable means banded hairs: a golden to red-tan base coat with darker black-tipped hairs shading the back, shoulders and head, not a solid colour and not black and tan.'],
     ];
 
+    /**
+     * Per breed + colour hints (`<breed>:<colour key>`), added after the COLOUR_HINTS for
+     * colours the nightly backfill (ADD_BREED_RUNBOOK.md §8c) could not get right with the
+     * general prompt — COLOUR_REVIEW.md `needs-david` rows, retried with these hints
+     * (David 2026-12-06). A colour without an entry keeps its prompt (and hash) unchanged.
+     *
+     * @var array<string, string>
+     */
+    public const BREED_COLOUR_HINTS = [
+        'australian_shepherd:red' => 'Solid red (red tri without merle): the whole body coat is one even, unbroken rich liver-red to copper-brown colour with NO merle pattern at all — no mottling, no darker patches, no marbling, no spots anywhere; keep the white and copper trim on the face, chest and legs; brown (liver) nose.',
+        'shetland_sheepdog:black-tan' => 'Black and tan: the body, back, sides, head and most of the coat are solid jet black; tan appears only as small points on the eyebrows, cheeks, inside the legs and under the tail. Remove the white: no white collar, no white frill, no white chest, no white legs and no white tail tip.',
+        'hungarian_vizsla:dark-sandy-gold' => 'Dark sandy gold: the whole coat is a deeper, browner, more muted sandy gold — clearly darker and less red than a bright russet-gold, like dark toasted sand; the coat must look visibly darker than the reference photo while staying one solid self-colour with a brown nose.',
+        'papillon:lemon-white' => 'Lemon is a very pale, light creamy yellow (like pale lemon sorbet or light butter), a dilute of red with no green, olive or mustard tint at all; the patches are only slightly darker than cream, on a pure white body.',
+        'portuguese_water_dog:brown-white' => 'Change only the colour of the existing curly black coat to a rich dark chocolate brown, with small white areas on the chin, chest and feet and a brown (liver) nose. The dog\'s head, face, ears, tail position, legs, stance, clip, size and position in the frame must stay pixel-for-pixel the same as in the photo.',
+        'portuguese_water_dog:white' => 'Change only the colour of the existing curly black coat to pure white, with a black nose and dark eyes. The dog\'s head, face, ears, tail position, legs, stance, clip, size and position in the frame must stay pixel-for-pixel the same as in the photo.',
+        'ragdoll:chocolate-point' => 'Chocolate point is clearly different from seal point: the face mask, ears, legs and tail are a light, warm milk-chocolate brown (like milk chocolate, visibly lighter and warmer than the dark seal-brown in the photo), the body is a paler ivory, and the nose leather and paw pads are pinkish cinnamon-brown, not dark. The points must look obviously lighter than in the original photo.',
+        'samoyed:white-biscuit' => 'White and biscuit: the coat stays mostly pure white; only a very pale, light cream-biscuit shading (like a faint pale latte tint) on the ears, the top of the head and a soft hint along the back. No large patches, no orange, no tan, no saturated colour — a subtle pale cream wash on a white dog.',
+        'weimaraner:mouse-grey' => 'Mouse grey is a darker, browner taupe grey (like a grey house mouse): the whole coat must be visibly darker and warmer than the light silver-grey in the photo, a mid to dark taupe grey with a brownish undertone, one even solid colour, grey nose.',
+        'giant_schnauzer:black-silver' => 'Black and silver (like a black-and-silver Miniature Schnauzer): the body is solid black; crisp, symmetrical silver-white markings sit only on the eyebrows, the beard and whiskers, the cheeks, the throat, a triangle on the front of the chest, the inside and lower part of ALL FOUR legs equally, and under the tail. No white chest blob.',
+        'finnish_lapphund:wolf-sable' => 'Wolf-sable is a cool grey sable like a wild grey wolf: a light silver-grey to pale cream undercoat with darker charcoal-black-tipped guard hairs over the back, shoulders, neck and head; no warm gold, no brown, no tan, no red — grey and black tones only, with a paler grey underside and legs.',
+        'irish_wolfhound:grey-brindle' => 'Grey brindle: clearly visible darker charcoal-black irregular vertical stripes (brindling) running through the grey wiry coat on the body, flanks and legs, on a slightly warmer grey-fawn base; the stripes must be plainly visible, not a plain grey dog.',
+        'cairn_terrier:brindle' => 'Brindle: a warm reddish-brown to wheaten base coat with clearly visible darker black streaks and stripes mixed through it all over the body, with darker ears and muzzle; overall a striped red-and-black mix, not a plain grey or wheaten dog.',
+        'bedlington_terrier:sandy' => 'Sandy: a light fawn, pale sandy-beige coat all over, with a BROWN (liver) nose leather and lighter hazel eyes as the breed standard requires for sandies — the nose must be brown, not black.',
+        'bedlington_terrier:sandy-tan' => 'Sandy and tan: a light fawn, pale sandy-beige coat with slightly darker tan markings on the legs, chest and under the tail, a BROWN (liver) nose leather and lighter hazel eyes as the breed standard requires for sandies — the nose must be brown, not black.',
+        'rat_terrier:red-white' => 'Replace the black patches with a natural warm red-brown (like an Irish Setter or a red fox, chestnut-ginger), on the same white body; no tan points, no black anywhere on the coat, no crimson, no burgundy, no pink tint; brown nose.',
+        'rat_terrier:fawn-white' => 'Fawn here is a dilute: replace the black patches with a soft, pale greyish-beige fawn (like a light latte or pale tan with a slight silvery tint), much lighter and less orange than apricot; no tan points; the nose is a lighter brownish-grey, not black.',
+        'kerry_blue_terrier:blue-black-points' => 'Keep the whole body the same soft blue-grey; make ONLY the muzzle, the head and ears, the tail and the feet a clearly darker slate-black, like dark points; no brown, tan or reddish tone anywhere on the legs or face.',
+        'irish_terrier:red-wheaten' => 'Red wheaten is LIGHTER than red: a pale golden-wheaten coat with a soft reddish tinge (like ripe wheat or light ginger-straw), visibly lighter and more yellow than the red dog in the photo — never deeper or darker red.',
+        'bluetick_coonhound:blue-ticked' => 'Remove all tan: the eyebrows, cheeks, chest, inside of the legs and feet that are tan in the photo become the same dark blue ticking or white, so the dog shows only black, blue-grey mottling and white — no tan, brown or reddish colour anywhere.',
+        'old_english_sheepdog:grizzle-white' => 'Grizzle: the body and hindquarters become a mottled mix of dark charcoal-blue and silver hairs with a slight warm tinge, visibly darker and more mixed than a plain grey — like salt-and-pepper heavily on the dark side; the head, neck, forequarters and underbelly stay white.',
+        'lhasa_apso:sandy' => 'Sandy is clearly paler than golden: a light beige-cream coat with a slight warm tinge (like pale beach sand), visibly lighter and less orange than the golden dog in the photo.',
+        'lhasa_apso:slate' => 'Slate is a cool dark blue-grey (like a slate roof tile): the whole long coat becomes a cool, bluish charcoal grey with no brown, beige or warm tone at all.',
+        'leonberger:red-brown' => 'Red-brown: the whole body coat is a deep, dark reddish-brown mahogany (like a dark chestnut horse), clearly darker and browner than lion-yellow or plain red, with a black mask; black-tipped hairs allowed.',
+        'tibetan_terrier:black' => 'Solid black: every part of the coat, including the muzzle, beard, cheeks, chest, legs and feet, is the same deep jet black — no brown, tan, golden or reddish hairs anywhere.',
+        'borzoi:red' => 'Solid red: the entire coat — head, body, chest, belly, legs and tail feathering — is one even warm red-gold colour with a darker muzzle; no white anywhere, no white blaze, no white chest, no white legs, no patches.',
+        'parson_russell_terrier:white-lemon' => 'Lemon is a very pale, light creamy yellow (like pale lemon sorbet or light butter), a dilute of tan with no green, olive or mustard tint at all; the markings are only slightly darker than cream, on a pure white body.',
+        'afghan_hound:brindle' => 'Brindle on a long silky coat looks soft and natural: a golden-fawn base with subtle, irregular darker streaks that follow the flowing hair and blend in, mostly visible on the shorter-haired back saddle and face; no bold regular tiger stripes.',
+    ];
+
     /** Default output: the repo's docs/research/breed-portraits (relative to backend/). */
     public const DEFAULT_OUT = '../docs/research/breed-portraits';
 
@@ -453,6 +492,9 @@ class BreedPortraitService
         $name = (string) config("breed_appearance.{$breed->value}.display_name", str_replace('_', ' ', $breed->value).' '.$animal);
 
         $hints = self::colourHints($colour['value']);
+        if (isset(self::BREED_COLOUR_HINTS[$breed->value.':'.$colour['key']])) {
+            $hints[] = self::BREED_COLOUR_HINTS[$breed->value.':'.$colour['key']];
+        }
         $note = $hints === [] ? '' : implode(' ', $hints).' ';
 
         return strtr(self::COLOUR_EDIT_PROMPT, ['{breed}' => $name, '{animal}' => $animal, '{colour}' => $colour['value'], '{colour_note}' => $note]);

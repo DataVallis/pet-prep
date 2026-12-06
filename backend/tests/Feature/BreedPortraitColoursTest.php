@@ -137,6 +137,20 @@ describe('colour plan and prompt', function () {
             ->toBe('sha256:c3e4070cd27185c488095ead9dc39a79590fe49e61a8da2cfbf7be51815cf2b1');
     });
 
+    it('adds a per breed + colour hint only to that breed and colour (needs-david retries, David 2026-12-06)', function () {
+        foreach (array_keys(BreedPortraitService::BREED_COLOUR_HINTS) as $id) {
+            [$breed, $key] = explode(':', $id);
+            expect(collect(config("breed_colours.{$breed}"))->pluck('key')->all())->toContain($key);
+        }
+
+        $red = bpcService()->colourPrompt(BreedType::AustralianShepherd, ['key' => 'red', 'value' => 'red']);
+        expect($red)->toContain('NO merle pattern');
+
+        // Another breed with the same colour key keeps its prompt without the hint.
+        $other = bpcService()->colourPrompt(BreedType::BorderCollie, ['key' => 'red', 'value' => 'red']);
+        expect($other)->not->toContain('NO merle pattern')->toContain('in that colour. Keep everything else');
+    });
+
     it('needs an image-edit profile that makes a square image', function () {
         expect(bpcService()->colourProfile()->key)->toBe('nano_banana_pro_edit')
             ->and(fn () => bpcService()->colourProfile('nano_banana_pro'))->toThrow(InvalidArgumentException::class, 'image-edit profile')
