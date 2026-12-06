@@ -10,8 +10,8 @@
  * - Sounds follow the phone's silent mode (the adapter sets `playsInSilentMode: false`).
  */
 
-export type GameSound = 'whoosh' | 'bounce' | 'whistle' | 'chime' | 'pop' | 'cue' | 'crunch' | 'crouch' | 'swish' | 'purr' | 'heart';
-export const GAME_SOUNDS: readonly GameSound[] = ['whoosh', 'bounce', 'whistle', 'chime', 'pop', 'cue', 'crunch', 'crouch', 'swish', 'purr', 'heart'];
+export type GameSound = 'whoosh' | 'bounce' | 'whistle' | 'chime' | 'pop' | 'cue' | 'crunch' | 'crouch' | 'swish' | 'purr' | 'pant' | 'heart';
+export const GAME_SOUNDS: readonly GameSound[] = ['whoosh', 'bounce', 'whistle', 'chime', 'pop', 'cue', 'crunch', 'crouch', 'swish', 'purr', 'pant', 'heart'];
 export type GameHaptic = 'tap' | 'success' | 'cue';
 
 export interface SoundAdapter {
