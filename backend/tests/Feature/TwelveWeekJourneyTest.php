@@ -1,0 +1,281 @@
+<?php
+
+use App\Models\ChallengeCertificate;
+use App\Models\Pet;
+use App\Models\PetCareSession;
+use App\Models\PetContract;
+use App\Models\PushNotification;
+use App\Models\User;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Queue;
+
+/*
+|--------------------------------------------------------------------------
+| Twelve-week journey — an attentive child, a dog and a cat (child review 2026-12-06)
+|--------------------------------------------------------------------------
+| David 2026-12-06: »pregled celotne aplikacije kot otrok v 12 tednih, da najdemo
+| hrošče, kot je predenje psa«. Two families, each with one paid 12-week challenge —
+| a Labrador puppy (2 months, behaviour events on) and a Maine Coon kitten (3 months,
+| brushed) — live through 85 days of the real decay tick (hourly) and the child API.
+| Every waking hour (07:00–20:59, Europe/Ljubljana) the child reads `GET /api/child/pet`
+| and does what the state offers, the way the app's buttons would:
+| clean / tidy, feed, water, take out (puppy), steps (dog, 17:00), wand play, scoop,
+| litter change, brushing, scratching (cat).
+|
+| What a child must never meet (each is a bug of the kind »pes prede«):
+|  1. a server error, or the state offering an action the server then refuses;
+|  2. an attentive child's pet falling ill, reaching the escalation ladder or game over;
+|  3. a push of the other species (a cat told to walk / take out, a dog to play the wand or scoop);
+|  4. a life stage going backwards;
+|  5. no certificate row after the 84 program days.
+| Findings are collected and reported together (one failing list), not one by one.
+*/
+
+const TWJ_TZ = 'Europe/Ljubljana';
+
+beforeEach(function () {
+    seedLifeStageData();
+    config(['push.enabled' => true]);
+    Queue::fake();
+});
+
+afterEach(function () {
+    Carbon::setTestNow();
+});
+
+/** @return array{0: User, 1: Pet} */
+function twjFamily(string $name, array $petAttributes): array
+{
+    $parent = User::factory()->parent()->create(['timezone' => TWJ_TZ]);
+    $child = User::factory()->child()->create(['parent_id' => $parent->id, 'name' => $name]);
+    setQuietHours(['parent_id' => $parent->id, 'bedtime_start' => '21:00', 'bedtime_end' => '07:00']);
+    $pet = Pet::factory()->purchased()->create(['user_id' => $child->id, 'born_at' => now()] + $petAttributes);
+    PetContract::create(['pet_id' => $pet->id, 'user_id' => $child->id, 'signature_format' => 'svg_path', 'signature' => 'M1 1 L2 2', 'signed_at' => now()]);
+
+    return [$child, $pet->fresh()];
+}
+
+/** @return array{0: int, 1: array<string, mixed>} */
+function twjCall(User $child, string $method, string $uri, array $body = []): array
+{
+    test()->actingAs($child, 'sanctum');
+    $res = test()->json($method, $uri, $body);
+    app('auth')->forgetGuards();
+
+    return [$res->status(), $res->json() ?? []];
+}
+
+/** Wand moves of a child who really played (WandPlayTest::wpGoodMoves). */
+function twjWandMoves(array $pounces, int $durationMs): array
+{
+    $moves = [];
+    for ($i = 0; ($t = 500 + 2700 * $i + ($i * 389) % 500) < $durationMs; $i++) {
+        $moves[] = ['t' => $t, 'away' => true];
+    }
+    foreach ($pounces as $p) {
+        $moves[] = ['t' => min($durationMs, $p + 400), 'away' => true];
+    }
+
+    return $moves;
+}
+
+/** Strokes of a child who really rubbed (CatLitterScratchingGroomingTest::ccStrokes). */
+function twjStrokes(int $durationMs, int $count): array
+{
+    $strokes = [];
+    for ($i = 0; $i < $count; $i++) {
+        $strokes[] = ['t' => min($durationMs, 300 + intdiv($i * ($durationMs - 600), max(1, $count - 1)) + ($i * 137) % 250)];
+    }
+
+    return $strokes;
+}
+
+/**
+ * The next thing the app would let the child do, from the child state — or null.
+ *
+ * @return array{0: string, 1: callable(): array{0: int, 1: array<string, mixed>}}|null
+ */
+function twjNextAction(User $child, array $s, string $species, array &$doneSteps): ?array
+{
+    if (($s['lock']['is_locked'] ?? false) || ($s['sleep']['asleep'] ?? false)) {
+        return null;
+    }
+    $now = Carbon::now();
+    $local = $now->copy()->setTimezone(TWJ_TZ);
+    $post = fn (string $uri, array $body = []) => fn () => twjCall($child, 'POST', $uri, $body);
+
+    if ($species === 'dog' && ($s['behaviour']['can_resolve_chewing'] ?? false)) {
+        return ['resolve-chewing', $post('/api/child/pet/resolve-chewing')];
+    }
+    if ($species === 'cat' && ($s['scratching']['can_start'] ?? false)) {
+        return ['scratching', function () use ($child) {
+            [$code, $json] = twjCall($child, 'POST', '/api/child/pet/scratching/start');
+            if ($code !== 200 || ! isset($json['session']['id'])) {
+                return [$code, $json];
+            }
+            $land = (int) $json['session']['land_at_ms'];
+            Carbon::setTestNow(now()->addMilliseconds($land + 1500));
+
+            return twjCall($child, 'POST', '/api/child/pet/scratching/finish', ['session_id' => $json['session']['id'], 'praise_ms' => $land + 1200]);
+        }];
+    }
+    if ($species === 'cat' && ($s['litter']['can_scoop'] ?? false)) {
+        return ['litter/scoop', $post('/api/child/pet/litter/scoop')];
+    }
+    if (($s['pet']['needs_cleaning'] ?? false) === true) {
+        return ['clean', $post('/api/child/pet/clean')];
+    }
+    if ($s['feeding']['can_feed'] ?? false) {
+        return ['feed', $post('/api/child/pet/feed')];
+    }
+    if ($s['water']['can_water'] ?? false) {
+        return ['water', $post('/api/child/pet/water')];
+    }
+    if ($species === 'dog' && ($s['behaviour']['can_take_out'] ?? false)) {
+        $due = $s['behaviour']['take_out']['next_due_at'] ?? null;
+        if ($due !== null && Carbon::parse($due)->lessThanOrEqualTo($now->copy()->addMinutes(70))) {
+            return ['take-out', $post('/api/child/pet/take-out')];
+        }
+    }
+    $day = $local->toDateString();
+    if ($species === 'dog' && $local->hour >= 17 && ! isset($doneSteps[$day]) && isset($s['steps']['goal'])) {
+        $doneSteps[$day] = true;
+
+        return ['steps', $post('/api/child/pet/steps', ['steps_today' => (int) $s['steps']['goal'] + 300, 'source' => 'healthkit', 'recorded_at' => $now->toIso8601String()])];
+    }
+    if ($species === 'cat' && ($s['wand']['can_start'] ?? false)) {
+        return ['wand', function () use ($child) {
+            [$code, $json] = twjCall($child, 'POST', '/api/child/pet/wand/start');
+            if ($code !== 200 || ! isset($json['session']['id'])) {
+                return [$code, $json];
+            }
+            $id = $json['session']['id'];
+            $pounces = PetCareSession::where('public_id', $id)->first()?->schedule['pounces_ms'] ?? [];
+            $ms = (int) ($json['session']['duration_ms'] ?? 60000);
+            Carbon::setTestNow(now()->addMilliseconds($ms));
+
+            return twjCall($child, 'POST', '/api/child/pet/wand/finish', ['session_id' => $id, 'moves' => twjWandMoves($pounces, $ms)]);
+        }];
+    }
+    foreach (['litter-change' => $s['litter']['change'] ?? null, 'grooming' => $s['grooming'] ?? null] as $kind => $block) {
+        if (($block['can_start'] ?? false) === true) {
+            return [$kind, function () use ($child, $kind) {
+                [$code, $json] = twjCall($child, 'POST', "/api/child/pet/{$kind}/start");
+                if ($code !== 200 || ! isset($json['session']['id'])) {
+                    return [$code, $json];
+                }
+                $session = $json['session'];
+                Carbon::setTestNow(now()->addMilliseconds((int) $session['duration_ms']));
+
+                return twjCall($child, 'POST', "/api/child/pet/{$kind}/finish", ['session_id' => $session['id'], 'strokes' => twjStrokes((int) $session['duration_ms'], (int) $session['min_strokes'] + 6)]);
+            }];
+        }
+    }
+
+    return null;
+}
+
+it('lets an attentive child care for a dog and a cat for 12 weeks without meeting a bug', function () {
+    $start = Carbon::parse('2026-11-02 08:00', TWJ_TZ)->utc();
+    Carbon::setTestNow($start);
+
+    [$dogChild, $dog] = twjFamily('Ana', ['breed_type' => 'labrador_retriever', 'arrival_age_months' => 2, 'origin' => 'bought', 'behaviour_events_enabled' => true]);
+    [$catChild, $cat] = twjFamily('Mia', ['breed_type' => 'maine_coon', 'arrival_age_months' => 3, 'origin' => 'bought']);
+    expect($cat->species->value)->toBe('cat')->and($dog->species->value)->toBe('dog');
+
+    $families = ['dog' => [$dogChild, $dog], 'cat' => [$catChild, $cat]];
+    $findings = [];
+    $counts = [];
+    $stages = ['dog' => [], 'cat' => []];
+    $steps = ['dog' => [], 'cat' => []];
+    $find = function (string $species, string $what) use (&$findings): void {
+        $key = $species.' '.$what;
+        $findings[$key] ??= Carbon::now()->setTimezone(TWJ_TZ)->format('Y-m-d H:i').' '.$key;
+    };
+
+    $end = $start->copy()->addDays(85);
+    for ($hour = $start->copy(); $hour->lessThan($end); $hour->addHour()) {
+        Carbon::setTestNow($hour);
+        Artisan::call('pets:process-decay');
+        $local = $hour->copy()->setTimezone(TWJ_TZ);
+        if ($local->hour < 7 || $local->hour >= 21) {
+            continue;
+        }
+        foreach ($families as $species => [$child, $pet]) {
+            Carbon::setTestNow($hour->copy()->addMinutes($species === 'dog' ? 10 : 20));
+            for ($i = 0; $i < 8; $i++) {
+                [$code, $s] = twjCall($child, 'GET', '/api/child/pet');
+                if ($code !== 200) {
+                    $find($species, "GET /api/child/pet → {$code}");
+                    break;
+                }
+                $p = $s['pet'];
+                if ($p['is_game_over'] ?? false) {
+                    $find($species, 'game over');
+                    break 2;
+                }
+                if ($p['is_ill'] ?? false) {
+                    $find($species, 'ill (attentive child)');
+                }
+                if ((int) ($p['escalation_level'] ?? 0) >= 2) {
+                    $find($species, 'escalation level '.$p['escalation_level']);
+                }
+                $stage = $p['life_stage'] ?? null;
+                if ($stage !== null && end($stages[$species]) !== $stage) {
+                    $stages[$species][] = $stage;
+                }
+                $next = twjNextAction($child, $s, $species, $steps[$species]);
+                if ($next === null) {
+                    break;
+                }
+                [$label, $run] = $next;
+                [$code, $json] = $run();
+                $counts[$species][$label] = ($counts[$species][$label] ?? 0) + 1;
+                if ($code >= 500) {
+                    $find($species, "{$label} → {$code}");
+                } elseif ($code !== 200) {
+                    $find($species, "{$label} offered by the state but refused: {$code} ".($json['reason'] ?? $json['message'] ?? ''));
+                    break;
+                } elseif (in_array($json['status'] ?? null, ['rejected', 'refused'], true)) {
+                    $find($species, "{$label} answered {$json['status']} ".json_encode($json['result'] ?? $json['reason'] ?? null));
+                    break;
+                }
+            }
+        }
+    }
+
+    $order = ['puppy', 'young', 'adult', 'senior'];
+    foreach ($stages as $species => $seen) {
+        $idx = array_map(fn ($s) => array_search($s, $order, true), $seen);
+        $sorted = $idx;
+        sort($sorted);
+        if ($idx !== $sorted || count(array_unique($seen)) !== count($seen)) {
+            $findings[] = "{$species} life stages went back: ".implode(' → ', $seen);
+        }
+    }
+
+    $dogOnly = ['walk_reminder', 'take_out_reminder', 'command_learned'];
+    $catOnly = ['play_reminder', 'litter_reminder'];
+    foreach (['dog' => [$dog, $catOnly], 'cat' => [$cat, $dogOnly]] as $species => [$pet, $foreign]) {
+        $types = PushNotification::where('pet_id', $pet->id)->pluck('type')->map(fn ($t) => $t instanceof BackedEnum ? $t->value : (string) $t);
+        foreach ($types->countBy() as $type => $n) {
+            if (in_array($type, $foreign, true)) {
+                $findings[] = "{$species} got {$n}× the other species' push {$type}";
+            }
+            if (in_array($type, ['critical_alert', 'parent_intervention_alarm', 'illness_triggered', 'game_over_virtual_shelter'], true)) {
+                $findings[] = "{$species} (attentive child) got {$n}× {$type}";
+            }
+        }
+        $certificate = ChallengeCertificate::where('pet_id', $pet->id)->first();
+        if ($certificate === null) {
+            $findings[] = "{$species}: no certificate row after 85 days";
+        }
+        fwrite(STDERR, "\n[12 weeks] {$species}: stages ".implode(' → ', $stages[$species])
+            .'; certificate '.($certificate === null ? 'none' : ($certificate->outcome->value ?? $certificate->outcome).' '.$certificate->care_score)
+            .'; actions '.json_encode($counts[$species] ?? [])
+            .'; pushes '.json_encode($types->countBy()->all())."\n");
+    }
+
+    expect(array_values($findings))->toBe([]);
+});
