@@ -45,6 +45,8 @@ import TimezoneSuggestionBanner from '@/components/parent/TimezoneSuggestionBann
 import { petZoneOf } from '@/modules/familyZone/familyZone';
 import AddChildScreen from '@/screens/parent/AddChildScreen';
 import ChildDetailScreen from '@/screens/parent/ChildDetailScreen';
+import ParentBreedGuideScreen from '@/screens/parent/ParentBreedGuideScreen';
+import ParentFactCard from '@/components/parent/ParentFactCard';
 import WishesScreen from '@/screens/parent/WishesScreen';
 import WishesRow from '@/components/parent/WishesRow';
 import { readWishesOpenCount } from '@/modules/wishes/wishes';
@@ -90,7 +92,9 @@ type Overlay =
   /** M6-W05 »Želje« (dashboard row or a tapped `wish_created` push). */
   | { kind: 'wishes' }
   /** M5-08 H7 fake door »Dobili smo pravo žival« (v pripravi). */
-  | { kind: 'phase2' };
+  | { kind: 'phase2' }
+  /** M5-R09d »Vodnik po pasmi« (dashboard card or »O pasmi« in a child's detail → back there). */
+  | { kind: 'breedGuide'; petId: number; backToChildId?: number };
 
 /** QA n3: where the "updating" pill sits — above the measured tab bar (0 when none) and the safe area. */
 export function updatingBannerBottom(tabBarHeight: number, safeBottom: number): number {
@@ -285,6 +289,17 @@ export default function ParentDashboardScreen() {
       return <Phase2InterestScreen state={phase2} accountEmail={user?.email ?? null} onBack={closeOverlay} />;
     }
 
+    if (overlay.kind === 'breedGuide' && family) {
+      const backTo = overlay.backToChildId;
+      return (
+        <ParentBreedGuideScreen
+          family={family}
+          petId={overlay.petId}
+          onBack={() => setOverlay(backTo !== undefined ? { kind: 'child', childId: backTo } : { kind: 'none' })}
+        />
+      );
+    }
+
     const detailChild = overlay.kind === 'child' ? children.find((c) => c.id === overlay.childId) : undefined;
     if (overlay.kind === 'child' && family && detailChild) {
       return (
@@ -295,6 +310,7 @@ export default function ParentDashboardScreen() {
           onOpenChallenge={() => openChallenge(detailChild.id)}
           onUpgradeChallenge={(petId) => openChallenge(detailChild.id, petId)}
           focusLogWalk={overlay.logWalk === true}
+          onOpenBreedGuide={(petId) => setOverlay({ kind: 'breedGuide', petId, backToChildId: detailChild.id })}
         />
       );
     }
@@ -394,6 +410,10 @@ export default function ParentDashboardScreen() {
                 onUpgradeChallenge={(petId) => openChallenge(undefined, petId)}
               />
             ))
+          )}
+          {/* M5-R09d (§4.1): calm »Ali ste vedeli?« card under the children — never a window or a push. */}
+          {family && children.length > 0 && (
+            <ParentFactCard family={family} onOpenGuide={(petId) => setOverlay({ kind: 'breedGuide', petId })} />
           )}
           {/* M5-08: once-only »Kje ste izvedeli za PetPrep?« and the calm H7 row, below the children. */}
           {dashboard.data && parentId !== null && signalsOn && <AcquisitionCard userId={parentId} />}
