@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Auth\EditProfile;
 use App\Filament\Pages\InvestorStats;
 use App\Http\Controllers\Admin\SwitchAdminLocaleController;
 use App\Http\Middleware\RequireAdminTwoFactor;
@@ -33,8 +34,9 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             // Security fix 2026-12-05: own profile page (name, e-mail, new password) in the user
-            // menu — a superadmin can rotate their own password without the repo / seeder.
-            ->profile(isSimple: false)
+            // menu — a superadmin can rotate their own password without the repo / seeder;
+            // a new e-mail / password needs the current password (security review 2026-12-06).
+            ->profile(EditProfile::class, isSimple: false)
             ->brandName('PetPrep Admin')
             ->colors([
                 'primary' => Color::Amber,

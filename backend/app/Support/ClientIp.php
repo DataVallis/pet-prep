@@ -31,4 +31,30 @@ final class ClientIp
 
         return inet_ntop(substr($packed, 0, 8).str_repeat("\0", 8)).'/64';
     }
+
+    /**
+     * Coarse network of a client — IPv4 /24, IPv6 /48 (security review 2026-12-06).
+     * Used where per-address keys are cheap to rotate (an attacker on IPv6 gets a
+     * fresh /64 for every request out of one /48 allocation): the child PIN
+     * login's strict mode counts failures per network as well.
+     */
+    public static function networkKey(?string $ip): string
+    {
+        $ip = (string) $ip;
+        $packed = filter_var($ip, FILTER_VALIDATE_IP) === false ? false : inet_pton($ip);
+        if ($packed === false) {
+            return $ip;
+        }
+
+        // IPv4-mapped (::ffff:a.b.c.d) → the IPv4 network.
+        if (strlen($packed) === 16 && str_starts_with($packed, str_repeat("\0", 10)."\xff\xff")) {
+            $packed = substr($packed, 12);
+        }
+
+        if (strlen($packed) === 4) {
+            return inet_ntop(substr($packed, 0, 3)."\0").'/24';
+        }
+
+        return inet_ntop(substr($packed, 0, 6).str_repeat("\0", 10)).'/48';
+    }
 }

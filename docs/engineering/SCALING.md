@@ -66,7 +66,7 @@ Laravel ima za to vse: brezstanjske API strežnike za load balancerjem, Octane, 
 - Staging okolje (kopija produkcije brez osebnih podatkov) — konec samodejnega deploya na `main` brez preverjanja (DEPLOYMENT D2).
 
 ## 5a. Prijava otrok s PIN-om (David 14. 10. 2026: »zabeleži za pin«)
-Danes: 6 števk (1.000.000 kod), enkratna, velja 15 min, unikatna med odprtimi PIN-i (delni unikatni indeks `child_login_pins_open_pin_unique`) — **dva otroka nikoli nimata iste veljavne kode**, napačna prijava zaradi trka ni mogoča. Zaščita pred ugibanjem: 10 poskusov / min na IP, zaklep po 10 napakah na IP; od **100 napačnih poskusov / 15 min skupaj** dobi vsak IP le še 2 napaki (`STRICT_GLOBAL_FAILURES`, `MAX_IP_FAILURES_STRICT` — od 5. 12. 2026, prej so se ustavile prijave vseh), **zavora za vse šele pri 5.000** (`MAX_GLOBAL_FAILURES`).
+Danes: 6 števk (1.000.000 kod), enkratna, velja 15 min, unikatna med odprtimi PIN-i (delni unikatni indeks `child_login_pins_open_pin_unique`) — **dva otroka nikoli nimata iste veljavne kode**, napačna prijava zaradi trka ni mogoča. Zaščita pred ugibanjem: 10 poskusov / min na IP, zaklep po 10 napakah na IP; od **100 napačnih poskusov / 15 min skupaj** dobi vsak IP le še 2 napaki in vsako omrežje (IPv4 /24, IPv6 /48) največ 10 (`STRICT_GLOBAL_FAILURES`, `MAX_IP_FAILURES_STRICT`, `MAX_NET_FAILURES_STRICT` — od 5. 12. 2026, prej so se ustavile prijave vseh; omejitev omrežja od 6. 12. 2026, ker je IPv6 /64 poceni menjati), **zavora za vse pri 1.000** (`MAX_GLOBAL_FAILURES`; 5.000 bi napadalcu z veliko IPv6 naslovi dalo 50× več ugibanj kot prej).
 
 | Sprožilec | Ukrep |
 |---|---|

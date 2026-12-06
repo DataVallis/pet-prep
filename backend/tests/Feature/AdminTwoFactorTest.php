@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin\TwoFactorController;
 use App\Models\User;
 use App\Services\Auth\TwoFactorService;
 use App\Support\Auth\Totp;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 
 use function Pest\Laravel\actingAs;
@@ -98,7 +100,32 @@ it('locks the challenge after 5 wrong codes', function () {
     $this->post(route('admin.two-factor.challenge.store'), ['code' => Totp::codeAt($secret, Totp::step(time()))])
         ->assertSessionHasErrors('code');
     $this->get('/admin')->assertRedirect(route('admin.two-factor.challenge'));
-    RateLimiter::clear('admin-2fa:'.$admin->id);
+    foreach (TwoFactorService::throttleKeys($admin) as $key) {
+        RateLimiter::clear($key);
+    }
+});
+
+it('caps wrong codes per day — the 5-minute lock running out does not reopen it', function () {
+    Log::spy();
+    $admin = tfAdmin();
+    $secret = tfEnable($admin);
+    actingAs($admin);
+    [$short, $daily] = TwoFactorService::throttleKeys($admin);
+
+    for ($i = 0; $i < TwoFactorController::MAX_DAILY_FAILURES; $i++) {
+        RateLimiter::clear($short); // as if 5 minutes passed after every 5 tries
+        $this->post(route('admin.two-factor.challenge.store'), ['code' => '000000']);
+    }
+    RateLimiter::clear($short);
+
+    $this->post(route('admin.two-factor.challenge.store'), ['code' => Totp::codeAt($secret, Totp::step(time()))])
+        ->assertSessionHasErrors('code');
+    $this->get('/admin')->assertRedirect(route('admin.two-factor.challenge'));
+    Log::shouldHaveReceived('warning')->with('Admin 2FA: wrong code', Mockery::on(fn (array $c) => $c['user_id'] === $admin->id && $c['stage'] === 'challenge'))->atLeast()->once();
+
+    // The console reset unlocks as well (lost phone after a lockout).
+    $this->artisan('admin:two-factor-reset', ['email' => 'boss@example.com'])->assertSuccessful();
+    expect(RateLimiter::attempts($daily))->toBe(0);
 });
 
 it('refuses Livewire calls without the second factor and lets logout through', function () {
