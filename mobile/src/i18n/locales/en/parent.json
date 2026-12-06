@@ -126,7 +126,20 @@
     "rateLimitedNoWait": "Too many new codes in a short time. Please try again.",
     "retry": "Try again",
     "petTitleAny": "Which pet will {{name}} care for?",
-    "petsLoadingAny": "Loading the family's pets …"
+    "petsLoadingAny": "Loading the family's pets …",
+    "titleRestart": "A fresh start",
+    "restart": {
+      "creating": "Getting a new pet ready for {{name}} …",
+      "doneTitle": "The new pet is waiting",
+      "doneBody": "{{name}} will see it the next time they open the app and will sign a new contract first. No new sign-in code is needed.",
+      "doneBodyJoin": "{{name}} now looks after this pet too. The next time they open the app, they sign their own contract first. No new sign-in code is needed.",
+      "errors": {
+        "child_has_active_pet": "{{name}} already looks after a pet.",
+        "no_game_over": "A fresh start is only possible once the child's pet is at the shelter.",
+        "app_update_required": "The app {{name}} uses is too old for this pet. Please update it first.",
+        "server": "The new pet couldn't be created right now. Please try again."
+      }
+    }
   },
   "childDetail": {
     "back": "Back",
@@ -202,7 +215,10 @@
       "throttled": "Too many switches. Please try again in a minute.",
       "offline": "Can't reach the server. Check your internet connection and try again.",
       "failed": "Switching didn't work. Please try again."
-    }
+    },
+    "restartTitle": "{{pet}} is at the shelter",
+    "restartHint": "{{name}} can start again: with a free pet or a new 12-week challenge with a breed of your choice. No new sign-in code is needed.",
+    "restartButton": "Choose a new pet"
   },
   "petControls": {
     "caretakers": "Cared for by {{names}}",

@@ -539,6 +539,9 @@ export type ChildPinResponse = Extract<
   { child_id: number }
 >;
 
+/** `POST /api/parent/children/{child}/new-pet` 201 body (M2-07, new pet after game over). */
+export type StartNewPetResponse = operations['petRestart.store']['responses'][201]['content']['application/json'];
+
 /** `DELETE /api/parent/children/{child}/tokens` 200 body. */
 export type RevokeChildTokensResponse =
   operations['childProfile.revokeTokens']['responses'][200]['content']['application/json'];
@@ -1162,6 +1165,19 @@ export const api = {
       method: 'POST',
       body: generatePinBody(body),
     }),
+
+  /**
+   * POST /api/parent/children/{child}/new-pet (M2-07) — after game over: the child's new pet
+   * (same picker body as generate-pin, without `child_id`) or `pet_id` to join an active pet.
+   * No PIN: the child signs the new contract in the app they are signed in to.
+   */
+  startNewPet: (body: GenerateChildPinRequest) => {
+    const { child_id: childId, ...rest } = generatePinBody(body);
+    return apiRequest<StartNewPetResponse>(`/api/parent/children/${String(childId)}/new-pet`, {
+      method: 'POST',
+      body: rest,
+    });
+  },
 
   /**
    * GET /api/breeds (M5-R06-01, parent token) — the picker catalogue: available species and

@@ -130,7 +130,20 @@
     "rateLimitedNoWait": "Preveč novih kod v kratkem času. Poskusite znova.",
     "retry": "Poskusi znova",
     "petTitleAny": "Za katerega ljubljenčka bo skrbel(a) {{name}}?",
-    "petsLoadingAny": "Nalagam ljubljenčke v družini …"
+    "petsLoadingAny": "Nalagam ljubljenčke v družini …",
+    "titleRestart": "Nov začetek",
+    "restart": {
+      "creating": "Pripravljam novega ljubljenčka za {{name}} …",
+      "doneTitle": "Novi ljubljenček čaka",
+      "doneBody": "{{name}} ga vidi, ko naslednjič odpre aplikacijo, in najprej podpiše novo pogodbo. Nova koda za prijavo ni potrebna.",
+      "doneBodyJoin": "{{name}} zdaj skrbi tudi za tega ljubljenčka. Ko naslednjič odpre aplikacijo, najprej podpiše svojo pogodbo. Nova koda za prijavo ni potrebna.",
+      "errors": {
+        "child_has_active_pet": "{{name}} že skrbi za ljubljenčka.",
+        "no_game_over": "Nov začetek je mogoč samo, ko je ljubljenček otroka v zavetišču.",
+        "app_update_required": "Aplikacija, ki jo uporablja {{name}}, je za tega ljubljenčka prestara. Najprej jo posodobite.",
+        "server": "Novega ljubljenčka trenutno ni bilo mogoče ustvariti. Poskusite znova."
+      }
+    }
   },
   "childDetail": {
     "back": "Nazaj",
@@ -206,7 +219,10 @@
       "throttled": "Preveč preklopov. Poskusite znova čez minuto.",
       "offline": "Ni povezave s strežnikom. Preverite internet in poskusite znova.",
       "failed": "Preklop ni uspel. Poskusite znova."
-    }
+    },
+    "restartTitle": "{{pet}} je v zavetišču",
+    "restartHint": "{{name}} lahko začne znova: z brezplačnim ljubljenčkom ali z novim 12-tedenskim izzivom s pasmo po izbiri. Nova koda za prijavo ni potrebna.",
+    "restartButton": "Izberi novega ljubljenčka"
   },
   "petControls": {
     "caretakers": "Skrbi: {{names}}",
