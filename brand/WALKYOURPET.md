@@ -52,4 +52,4 @@
 | Datum | Kanal | Format | Rezultat |
 |---|---|---|---|
 | 2026-10-26 | Instagram Story | #1 | (dopolni po objavi) |
-| 2026-12-06 | LinkedIn (David) + Reels / TikTok / YouTube Shorts | »For a walk. With the dog.« — resnična zgodba (otrok se ob 8h obuva za sprehod s PetPrep psom na telefonu); AI slika pri vratih (fal.ai, brez obraza) + 10 s reel z endcardom; besedila v `CGP/videji/promo/2026-12-06_reel-walk-with-the-dog_v1.md` | pripravljeno, odobril David 2026-12-06 (dopolni po objavi) |
+| 2026-12-06 | LinkedIn (David) + Instagram Story | »Overheard at the founder's house · Part 2«: otrok se ob 8h obuva, »Na sprehod. S psom.« — psa nimamo, PetPrep pes je na telefonu, sprehod so pravi koraki. Grafika v slogu kartice #1 (`brand/marketing/overheard/02-walk-with-the-dog-*.png`, skripta `render-02-…js`). Prvi poskus (AI slika + miren reel) je David zavrnil kot dolgočasen | odobril David 2026-12-06 (dopolni po objavi) |
