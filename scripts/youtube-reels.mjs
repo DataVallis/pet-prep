@@ -13,7 +13,10 @@
  * already uploaded is never uploaded again (a new version = a new slug).
  *
  *   node scripts/youtube-reels.mjs [--dry-run] [--only <file.mp4>] [--privacy private|unlisted|public] [--scheduled]
- *   (--test with --only: upload titled »[TEST] …« (private unless --privacy), not recorded, status re-read after processing — verifies the setup;
+ *   (--fix <videoId> with --only <file.mp4>: (re)sets the cover of an uploaded reel, nothing else);
+ *   every upload drops a dark lead-in and sets the cover from `Sličica: <s>` in the .md, else the
+ *   middle of the longest bright, colourful stretch (pickCover);
+ *   --test with --only: upload titled »[TEST] …« (private unless --privacy), not recorded, status re-read after processing — verifies the setup;
  *   --scheduled: the daily cron — only from 17:00 Europe/Ljubljana and only if no reel went up that day)
  *
  * Env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (channel; scopes youtube.upload +
@@ -21,8 +24,10 @@
  * YT_REFRESH_TOKEN), YT_DRIVE_FOLDER_IDS (comma list), YT_PRIVACY (default private),
  * YT_SINCE (YYYY-MM-DD, default 2026-12-04).
  */
-import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { appendFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -84,6 +89,7 @@ export function parseYouTubeSection(markdown) {
   const sec = lines.slice(start + 1, end);
 
   let title = null;
+  let cover = null;
   let settings = '';
   const desc = [];
   let inDesc = false;
@@ -92,6 +98,8 @@ export function parseYouTubeSection(markdown) {
     const t = label(l, 'Naslov|Title');
     const d = label(l, 'Opis|Description');
     const s = label(l, 'Nastavitve|Settings');
+    const c = label(l, 'Sličica|Naslovnica|Thumbnail|Cover');
+    if (c !== null && !inDesc) { const n = Number(c.replace(',', '.').replace(/\s*s$/, '')); if (Number.isFinite(n) && n >= 0) cover = n; continue; }
     if (s !== null) { settings = [s, ...sec.slice(i + 1)].join(' '); break; }
     if (t !== null && title === null && !inDesc) {
       title = t;
@@ -118,7 +126,9 @@ export function parseYouTubeSection(markdown) {
   const cat = /(?:kategorija|category)\s*[=:]?\s*([a-z &]+)/.exec(st);
   const categoryId = (cat && CATEGORIES[cat[1].trim().replace(/\s+/g, ' ')]) || DEFAULT_CATEGORY;
 
-  return { title, description, tags: hashtagTags(`${title}\n${description}`), madeForKids, synthetic, categoryId, language: 'en' };
+  const sc = /(?:sličica|naslovnica|thumbnail|cover)\s*[=:]\s*(\d+(?:[.,]\d+)?)/.exec(st);
+  if (cover === null && sc) cover = Number(sc[1].replace(',', '.'));
+  return { title, description, tags: hashtagTags(`${title}\n${description}`), madeForKids, synthetic, categoryId, language: 'en', cover };
 }
 
 /**
@@ -228,6 +238,106 @@ async function videoStatus(token, id) {
   return st;
 }
 
+// ---------------------------------------------------------------- cover (David 2026-12-05: »pazit da je cover slika ok … prvi frame črn«)
+
+export const COVER_SCAN_SECONDS = 3;
+export const COVER_SKIP_END = 3; // the endcard (MEDIA_DRIVE / VIDEO_PIPELINE: 3 s) is never the cover
+
+/** ffmpeg signalstats metadata=print output → [{ t, y, sat }] (time, average luma and saturation). */
+export function parseLuma(text) {
+  const frames = [];
+  let t = null;
+  for (const line of text.split('\n')) {
+    const m = /pts_time:([0-9.]+)/.exec(line);
+    if (m) { t = Number(m[1]); continue; }
+    const y = /lavfi\.signalstats\.YAVG=([0-9.]+)/.exec(line);
+    if (y && t !== null) frames.push({ t, y: Number(y[1]), sat: 0 });
+    const sat = /lavfi\.signalstats\.SATAVG=([0-9.]+)/.exec(line);
+    if (sat && frames.length && frames[frames.length - 1].t === t) frames[frames.length - 1].sat = Number(sat[1]);
+  }
+  return frames;
+}
+
+/**
+ * Start of the reel without its dark lead-in: the first frame whose luma reaches 60 % of the
+ * brightest frame of the first seconds (at least 25). 0 when the reel starts bright.
+ */
+export function brightStart(frames) {
+  if (!frames.length) return 0;
+  const max = Math.max(...frames.map((f) => f.y));
+  const need = Math.max(25, 0.6 * max);
+  const first = frames.find((f) => f.y >= need);
+  return first && first.t > 0.04 ? first.t : 0;
+}
+
+/**
+ * Default cover time: among frames sampled across the reel (without the first 0.5 s and the
+ * endcard), the brightest, most colourful ones (score ≥ 95 % of the best, score = luma + 4 ×
+ * saturation) form runs; the cover is the middle of the longest run — a settled frame, not a
+ * transition (the first auto-picked Suki cover was a dim cross-fade, David 2026-12-05).
+ */
+export function pickCover(frames, duration) {
+  const pool = frames.filter((f) => f.t >= 0.5 && f.t <= Math.max(0.5, duration - COVER_SKIP_END));
+  if (!pool.length) return 0.5;
+  const score = (f) => f.y + 4 * f.sat;
+  const best = Math.max(...pool.map(score));
+  let run = [];
+  let longest = [];
+  for (const f of pool) {
+    if (score(f) >= 0.95 * best) run.push(f);
+    else run = [];
+    if (run.length > longest.length) longest = [...run];
+  }
+  return longest[Math.floor((longest.length - 1) / 2)].t;
+}
+
+function ff(bin, argv) {
+  return execFileSync(bin, argv, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 });
+}
+
+/**
+ * Drops a dark lead-in (fade from black) and grabs the cover frame. Returns { bytes, cover (JPEG
+ * buffer), trimmed (seconds cut), coverAt }. Needs ffmpeg on PATH (the workflow installs it).
+ */
+export function prepareVideo(bytes, coverAt = null) {
+  const dir = mkdtempSync(join(tmpdir(), 'reel-'));
+  try {
+    const src = join(dir, 'in.mp4');
+    writeFileSync(src, bytes);
+    const luma = parseLuma(ff('ffmpeg', ['-hide_banner', '-nostats', '-loglevel', 'error', '-t', String(COVER_SCAN_SECONDS), '-i', src, '-vf', 'signalstats,metadata=print:file=-', '-an', '-f', 'null', '-']));
+    const start = brightStart(luma);
+    let out = src;
+    if (start > 0) {
+      out = join(dir, 'trimmed.mp4');
+      ff('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-ss', start.toFixed(3), '-i', src, '-map', '0', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', out]);
+    }
+    const duration = Number(ff('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out]).trim()) || 0;
+    const sampled = parseLuma(ff('ffmpeg', ['-hide_banner', '-nostats', '-loglevel', 'error', '-i', out, '-vf', 'fps=2,signalstats,metadata=print:file=-', '-an', '-f', 'null', '-']));
+    const at = coverAt ?? pickCover(sampled, duration);
+    const jpg = join(dir, 'cover.jpg');
+    ff('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-ss', at.toFixed(3), '-i', out, '-frames:v', '1', '-q:v', '2', jpg]);
+    return { bytes: readFileSync(out), cover: readFileSync(jpg), trimmed: start, coverAt: at };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+/** thumbnails.set — custom cover (channel needs custom thumbnails enabled). */
+async function setThumbnail(token, videoId, jpeg) {
+  await api(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${videoId}&uploadType=media`, {
+    method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'image/jpeg', 'Content-Length': String(jpeg.length) }, body: jpeg,
+  }, 'YouTube thumbnail');
+}
+
+async function coverStep(token, videoId, prepared) {
+  try {
+    await setThumbnail(token, videoId, prepared.cover);
+    summary(`- 🖼 cover set from ${prepared.coverAt}s${prepared.trimmed ? ` (dark lead-in of ${prepared.trimmed.toFixed(2)}s cut)` : ''}`);
+  } catch (e) {
+    summary(`- ⚠️ cover not set: ${e.message.slice(0, 200)} — set it in YouTube Studio (YOUTUBE_REELS.md §1)`);
+  }
+}
+
 /** A test upload (--test): private, »[TEST]« title so it never matches the real reel's title. */
 export function testMeta(meta) {
   return { ...meta, title: [...`[TEST] ${meta.title}`].slice(0, 100).join('') };
@@ -264,13 +374,14 @@ function summary(line) {
 }
 
 function args(argv) {
-  const a = { dryRun: false, only: null, privacy: null, scheduled: false, test: false };
+  const a = { dryRun: false, only: null, privacy: null, scheduled: false, test: false, fix: null };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--dry-run') a.dryRun = true;
     else if (argv[i] === '--only') a.only = argv[++i] || null;
     else if (argv[i] === '--privacy') a.privacy = argv[++i] || null;
     else if (argv[i] === '--scheduled') a.scheduled = true;
     else if (argv[i] === '--test') a.test = true;
+    else if (argv[i] === '--fix') a.fix = argv[++i] || null;
     else throw new Error(`unknown argument ${argv[i]}`);
   }
   return a;
@@ -280,6 +391,7 @@ async function main() {
   const a = args(process.argv.slice(2));
   const env = process.env;
   if (a.test && !a.only) throw new Error('--test needs --only <file.mp4>');
+  if (a.fix && (!a.only || !/^[\w-]{11}$/.test(a.fix))) throw new Error('--fix needs a video id and --only <file.mp4>');
   const privacy = a.test ? a.privacy || 'private' : a.privacy || env.YT_PRIVACY || 'private';
   if (!PRIVACY.includes(privacy)) throw new Error(`privacy must be one of ${PRIVACY.join(', ')}`);
   const since = env.YT_SINCE || DEFAULT_SINCE;
@@ -298,6 +410,18 @@ async function main() {
   const driveToken = await accessToken(env.YT_CLIENT_ID, env.YT_CLIENT_SECRET, env.YT_DRIVE_REFRESH_TOKEN || env.YT_REFRESH_TOKEN, 'Drive');
   const files = (await Promise.all(folders.map((f) => driveList(driveToken, f)))).flat();
   const state = readState();
+  if (a.fix) {
+    const video = files.find((f) => f.name === a.only);
+    const md = files.find((f) => f.name === `${a.only.replace(/\.mp4$/, '')}.md`);
+    if (!video || !md) throw new Error(`${a.only} or its .md not found on Drive`);
+    const meta = parseYouTubeSection((await driveDownload(driveToken, md)).toString('utf8'));
+    const prepared = prepareVideo(await driveDownload(driveToken, video), meta.cover);
+    const ytToken = await accessToken(env.YT_CLIENT_ID, env.YT_CLIENT_SECRET, env.YT_REFRESH_TOKEN, 'YouTube');
+    summary(`### YouTube reels — fix cover of ${a.fix}`);
+    if (a.dryRun) { summary(`- 🧪 would set the cover from ${prepared.coverAt}s`); return; }
+    await coverStep(ytToken, a.fix, prepared);
+    return;
+  }
   const { queue, skipped } = planUploads(files, state, since, a.only);
   summary(`### YouTube reels — ${a.dryRun ? 'dry run' : privacy}`);
   summary(`Drive: ${files.length} file(s) in ${folders.length} folder(s); since ${since}; ${queue.length} candidate(s).`);
@@ -331,8 +455,9 @@ async function main() {
       return;
     }
     if (Number(item.video.size) > MAX_BYTES) throw new Error(`${item.video.name} is larger than ${MAX_BYTES} bytes`);
-    const bytes = await driveDownload(driveToken, item.video);
-    const v = await youtubeUpload(ytToken, resource, bytes);
+    const prepared = prepareVideo(await driveDownload(driveToken, item.video), meta.cover);
+    const v = await youtubeUpload(ytToken, resource, prepared.bytes);
+    await coverStep(ytToken, v.id, prepared);
     const got = v.status?.privacyStatus ?? privacy;
     if (a.test) {
       summary(`- 🧪 test upload \`${item.video.name}\` → https://youtube.com/shorts/${v.id} (${got}) »${meta.title}« — not recorded; delete it in YouTube Studio when checked`);

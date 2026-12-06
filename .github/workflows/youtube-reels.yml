@@ -33,6 +33,10 @@ on:
         description: 'Optional: exact Drive file name to upload (e.g. 2026-12-04_reel-suki-grew-up_v1.mp4) — ignores YT_SINCE'
         type: string
         default: ''
+      fix:
+        description: 'Fix an uploaded reel (needs »only«): YouTube video id — sets its cover, uploads nothing'
+        type: string
+        default: ''
       test:
         description: 'Test upload (needs »only«): title »[TEST] …«, private unless »privacy« is set, not recorded, status re-read after processing — the reel still goes out normally later'
         type: boolean
@@ -61,6 +65,19 @@ jobs:
         with:
           node-version: 22
 
+      # Cover frame + dark lead-in trim need ffmpeg (same installer as the backend tests, D24).
+      - name: Restore ffmpeg (static build cache)
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/petprep-ffmpeg
+          key: ffmpeg-static-${{ runner.os }}-${{ runner.arch }}-v1
+
+      - name: Install ffmpeg
+        timeout-minutes: 8
+        run: |
+          bash scripts/ci-install-ffmpeg.sh
+          command -v ffmpeg >/dev/null || { echo "::error::no ffmpeg — nothing uploaded (the cover would be wrong)"; exit 1; }
+
       - name: Upload the next reel
         id: upload
         env:
@@ -76,6 +93,7 @@ jobs:
           PRIVACY_INPUT: ${{ inputs.privacy }}
           ONLY: ${{ inputs.only }}
           TEST: ${{ inputs.test == true }}
+          FIX: ${{ inputs.fix }}
         run: |
           set -euo pipefail
           args=()
@@ -84,6 +102,7 @@ jobs:
           if [ -n "${PRIVACY_INPUT:-}" ] && [ "$PRIVACY_INPUT" != default ]; then args+=(--privacy "$PRIVACY_INPUT"); fi
           if [ -n "${ONLY:-}" ]; then args+=(--only "$ONLY"); fi
           if [ "${TEST:-false}" = true ]; then args+=(--test); fi
+          if [ -n "${FIX:-}" ]; then args+=(--fix "$FIX"); fi
           node scripts/youtube-reels.mjs "${args[@]}"
 
       - name: Record the upload in youtube-uploads.json

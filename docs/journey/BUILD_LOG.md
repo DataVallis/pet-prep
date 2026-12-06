@@ -29,6 +29,8 @@ Popravljeni sta še dve stvari z istega seznama: napačne PIN kode ne morejo ve�
 **Zakaj je pomembno:** reden ritem objav brez Davidovega časa; isti `.md` z besedili za TikTok, Instagram in YouTube ostane edini vir.
 **Kako povedati:** 📣 »Nov PetPrep reel vsak dan ob 17:00.« · 🛠 »Drive → GitHub Actions → YouTube Data API v Node brez knjižnic; en reel na dan, varovalka proti podvajanju po naslovu, za javne objave revizija API-ja ni več potrebna (preverjeno s testom).«
 
+**Dopolnitev (isti dan, po prvem javnem reelu):** David je opazil, da je samodejna naslovnica »Suki grew up« temen prehod in da se reeli pogosto začnejo s črnim okvirjem. Skripta zdaj pred nalaganjem odreže temen začetek, izbere svetel in umirjen okvir za naslovnico (ali sekundo iz `Sličica:` v `.md`). 🛠 »ffmpeg signalstats: svetlost vsakega okvirja → odrez pojemanja iz črne in izbira naslovnice brez človeka.«
+
 ---
 
 ## 2026-12-03 — Ko AI model za preverjanje izgine čez noč
