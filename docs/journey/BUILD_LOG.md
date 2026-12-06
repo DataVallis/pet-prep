@@ -8,6 +8,14 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-06 — Psi ne predejo
+
+**Kaj:** otrok je pri crkljanju psa opazil, da pes »prede«. Igra crkljanja je bila skupna psu in muci in je obema predvajala isti zvok predenja. Zdaj muca prede, pes pa tiho, zadovoljno sopiha (»hah-hah«) — nov zvok, sintetiziran kot vsi ostali zvoki v igri, brez tujih posnetkov.
+**Zakaj je pomembno:** PetPrep uči, kakšna je prava žival. Napačen zvok je drobna napaka, a otrok jo opazi takoj — in ravno to je dokaz, da otroci pozorno spremljajo, kako se žival odziva.
+**Kako povedati:** 🧒 »Ko pobožaš kužka, ti zadovoljno zasopiha — muca pa zaprede.« · 👩 »Tudi zvoki so pravi za vrsto živali; napako je opazil otrok testerja in popravljena je bila isti dan.« · 📣 »Otrok nas je popravil: psi ne predejo. 🐶«
+
+---
+
 ## 2026-12-06 — Administracija z dvostopenjsko prijavo
 
 **Kaj:** vsak superadmin se v administracijo zdaj prijavi z geslom **in** 6-mestno kodo iz aplikacije za overjanje (Google Authenticator, 1Password …). Ob prvi prijavi poveže aplikacijo in dobi 8 rezervnih kod. Napisano brez dodatnega paketa (standard RFC 6238, preverjen z uradnimi testnimi vektorji).

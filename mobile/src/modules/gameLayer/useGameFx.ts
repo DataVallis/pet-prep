@@ -31,6 +31,7 @@ const SOUND_FILES: Readonly<Record<GameSound, number>> = {
   crouch: require('../../../assets/sounds/crouch.wav') as number,
   swish: require('../../../assets/sounds/swish.wav') as number,
   purr: require('../../../assets/sounds/purr.wav') as number,
+  pant: require('../../../assets/sounds/pant.wav') as number,
   heart: require('../../../assets/sounds/heart.wav') as number,
 };
 

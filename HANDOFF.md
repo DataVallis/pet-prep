@@ -199,6 +199,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-06 (thread, opus, `fix/cuddle-dog-no-purr`)
+- David: »pes baje prede ko ga božaš«. Res — crkljanje v2 je vsem vrstam predvajalo `purr.wav`. Zdaj `cuddleContentSound(species)`: muca `purr`, pes / neznana vrsta nov `pant.wav` (tiho sopihanje, `generate-game-sounds.sh`). Samo JS + zvok → pride z OTA po naslednjem dnevnem deployu. Ni preverjeno na telefonu.
+
 ### 2026-12-06 (thread session, opus, docs only, `claude/project-thread-06h0ey`)
 - Store build 4.1.9 prepared (no build / submission — waits for David): release notes EN + SL for App Store and Google Play in new `docs/product/STORE_RELEASE_NOTES.md` (Play ≤ 500 checked), §1b.3.0 exact steps, DEPLOYMENT »Next store release« item. Only `mobile/` change since OTA 4.1.8 (`77c9c6e6`) is #1772 (HTTPS-only → native fingerprints change, no OTA until 4.1.9). `app.json` version **not** changed (David owns versions). Not verified: fingerprint change itself (the next Mobile OTA run should warn »New store build needed«); whether iOS 4.1.8 store review passed. Next: merge #1781 + Health Connect gate PR, then David's »ja« → build.
 
