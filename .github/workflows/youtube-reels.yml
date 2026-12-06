@@ -72,11 +72,23 @@ jobs:
           path: ~/.cache/petprep-ffmpeg
           key: ffmpeg-static-${{ runner.os }}-${{ runner.arch }}-v1
 
+      # ci-install-ffmpeg.sh puts the binaries on GITHUB_PATH, which only applies from the next
+      # step on — so the check is a step of its own (run 47624055435 failed checking in the same step).
       - name: Install ffmpeg
+        id: ffmpeg
         timeout-minutes: 8
-        run: |
-          bash scripts/ci-install-ffmpeg.sh
-          command -v ffmpeg >/dev/null || { echo "::error::no ffmpeg — nothing uploaded (the cover would be wrong)"; exit 1; }
+        run: bash scripts/ci-install-ffmpeg.sh
+
+      - name: Save ffmpeg (static build cache)
+        if: steps.ffmpeg.outputs.source == 'download'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/petprep-ffmpeg
+          key: ffmpeg-static-${{ runner.os }}-${{ runner.arch }}-v1
+
+      - name: Check ffmpeg
+        run: command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || { echo "::error::no ffmpeg — nothing uploaded (the cover would be wrong)"; exit 1; }
 
       - name: Upload the next reel
         id: upload
