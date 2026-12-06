@@ -27,6 +27,7 @@
         <env name="MAIL_MAILER" value="array"/>
         <env name="PULSE_ENABLED" value="false"/>
         <env name="PETPREP_CATS_ENABLED" value="false"/>
+        <env name="ADMIN_TWO_FACTOR" value="false"/>
         <env name="AI_STATE_MEDIA_ENABLED" value="false"/>
         <!-- Clip quality check (David 2026-10-23): off for the suite (the old store-at-once path); MediaQualityCheckTest picks a mode with useQualityCheck(). -->
         <env name="AI_QUALITY_CHECK_MODE" value="off"/>
