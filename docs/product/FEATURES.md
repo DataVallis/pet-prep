@@ -297,7 +297,7 @@ Samo za nove pse iz različice aplikacije, ki šolanje zna. **📱 Na telefonu 7
 | Preverjeni AI videi | Podpis ED25519 na sporočilih AI storitve; na zaslon pride samo vsebina, ki jo je naročil PetPrep. | — | ✅ | M4-04 | 2026-10-02 |
 | Strežnik in mediji v EU | Hetzner; slike in videi pri nas, povezave s kratkim rokom. | — | ✅ | M5-01, M4-05 | 2026-10-05 |
 | Brez oglasov, klepeta in analitike | Brez oglasov in klepeta s tujci; analitika (PostHog EU) samo z Davidovim soglasjem. | — | ✅ (analitika 🗓) | M5-08 | — |
-| Pogoji, politika zasebnosti, privolitev staršev, pregled »Kids« | Strani na petprep.si obstajajo, čakajo pregled pravnika. | starš | 🗓 | M5-06 | — |
+| Pogoji, politika zasebnosti, privolitev staršev, pregled »Kids« | Strani na petprep.si obstajajo v 15 jezikih, čakajo pregled pravnika. 6. 12. 2026 dopolnjeni za spletne nakupe prek Stripe (darilni bon, Obljuba o ljubljenčku) in validacijske signale (spletni PR #798). | starš | 🗓 | M5-06 | 2026-12-06 |
 
 ## 10. Platforma in kakovost (kratko)
 
