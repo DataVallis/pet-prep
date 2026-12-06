@@ -25,7 +25,7 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 - [x] M0-13 Mobilni Jest + tsc delujeta po sveži namestitvi (`@react-native/jest-preset` 0.86.3, `@types/jest` 29, TS 6 `types`) — 72/72 testov, 0 tsc napak
 - [x] M0-14 Otroški HUD vizualno preverjen (David, 2026-10-03)
 - [ ] M0-12 Rotirati gesla EAS podpisnih ključev (bila so v git zgodovini `pet-prep-mobile`); `credentials.json` samo lokalno / EAS remote credentials
-- [ ] M0-16 **2FA za `/admin` (AUDIT-2026-11-25 §1.2, varnostni popravki 5. 12. 2026).** Filament 3.3 nima vgrajene dvostopenjske prijave (ima jo šele Filament 4, `backend/CLAUDE.md`: brez nadgradnje). Predlog: TOTP (aplikacija za kode) za vse superadmine — lastna majhna izvedba s `pragmarx/google2fa` (stran za vklop s QR kodo, 8 rezervnih kod, preverjanje po prijavi gesla) ali paket za Filament 3. Prijava = auth → QA krog (opus). Do takrat: samo HTTPS (D8 zaprt 5. 12.), varnostni piškotek, močno geslo. — *odprto, čaka Davidovo izbiro*
+- [x] M0-16 **2FA za `/admin` (AUDIT-2026-11-25 §1.2; David 6. 12. 2026 »kar dodajmo zdaj«).** Vsak superadmin mora imeti TOTP (aplikacija za kode): ob prvi prijavi nastavitev (ključ + povezava `otpauth://`, 8 rezervnih kod enkrat prikazanih), nato koda v vsaki novi seji. Lastna izvedba RFC 6238 (`App\Support\Auth\Totp`, brez paketa), `TwoFactorService`, middleware `RequireAdminTwoFactor` (persistent — tudi Livewire), strani `/admin/two-factor/*`, 5 napak / 5 min, ponastavitev `php artisan admin:two-factor-reset <email>`. — *narejeno 6. 12. 2026*
 
 ## M1 — Jedro igre end-to-end (1,5–2 tedna)
 

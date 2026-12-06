@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-06 — Administracija z dvostopenjsko prijavo
+
+**Kaj:** vsak superadmin se v administracijo zdaj prijavi z geslom **in** 6-mestno kodo iz aplikacije za overjanje (Google Authenticator, 1Password …). Ob prvi prijavi poveže aplikacijo in dobi 8 rezervnih kod. Napisano brez dodatnega paketa (standard RFC 6238, preverjen z uradnimi testnimi vektorji).
+**Zakaj je pomembno:** administracija vidi podatke vseh družin; ukradeno geslo samo ni več dovolj. Zaključek varnostne revizije 25. 11.
+**Za koga:** *starši* — »do podatkov vaše družine ima dostop samo ekipa z dvostopenjsko prijavo«; *investitorji / partnerji* — revizija → popravki → 2FA v dveh dneh; *otroci* — nič vidnega.
+
 ## 2026-12-05 — Varnostna revizija: gesla ven iz repozitorija, admin samo prek HTTPS
 
 **Kaj:** revizija 25. 11. je pokazala, da je bil v repozitoriju (ki je bil javen) »cheatsheet« z gesli produkcije in privzetim geslom superadmina. Datoteka je izbrisana, seeder ne pozna več nobenega gesla, privzeti račun `admin@petprep.io` je David izbrisal in zamenjal gesla. Administracija dobi stran za menjavo gesla, dostop prek golega IP naslova (nešifriran HTTP) pa je zaprt — ostane samo preverjanje zdravja strežnika `/up`.
