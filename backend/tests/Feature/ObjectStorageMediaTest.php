@@ -154,7 +154,9 @@ it('builds a real presigned Hetzner URL from the disk config (aws-sdk, no networ
     $url = $disk->temporaryUrl('12/idle-g1.mp4', now()->addMinutes(5), ['ResponseContentType' => 'video/mp4']);
 
     expect($url)->toStartWith('https://petprep-media.fsn1.your-objectstorage.com/pet-media/12/idle-g1.mp4?')
-        ->toContain('X-Amz-Signature=')->toContain('X-Amz-Expires=300')->toContain('response-content-type=video%2Fmp4')
+        // The SDK subtracts its own time() from the expiry: a second boundary between now() and that
+        // call gives 299 (CI 2026-12-06) — the lifetime is right either way.
+        ->toContain('X-Amz-Signature=')->toMatch('/X-Amz-Expires=(299|300)(&|$)/')->toContain('response-content-type=video%2Fmp4')
         ->not->toContain('test-secret');
     Http::assertNothingSent();
 });
