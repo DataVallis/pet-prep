@@ -6,6 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\Auth\TwoFactorService;
 use App\Support\Auth\Totp;
+use BaconQrCode\Renderer\Image\SvgImageBackEnd;
+use BaconQrCode\Renderer\ImageRenderer;
+use BaconQrCode\Renderer\RendererStyle\RendererStyle;
+use BaconQrCode\Writer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -34,10 +38,12 @@ class TwoFactorController extends Controller
             return redirect()->route('admin.two-factor.challenge');
         }
         $secret = $this->twoFactor->setupSecret($request);
+        $uri = Totp::uri($secret, (string) $user->email);
 
         return view('admin.two-factor-setup', [
             'secret' => trim(chunk_split($secret, 4, ' ')),
-            'uri' => Totp::uri($secret, (string) $user->email),
+            'uri' => $uri,
+            'qrSvg' => $this->qrSvg($uri),
         ]);
     }
 
@@ -122,5 +128,22 @@ class TwoFactorController extends Controller
         $seconds = RateLimiter::availableIn($this->key($user));
 
         return back()->withErrors(['code' => "Preveč poskusov — počakaj {$seconds} s. / Too many attempts."]);
+    }
+
+    /**
+     * QR code of the otpauth URI, rendered on the server as inline SVG so the
+     * secret never leaves this response (no third-party QR service).
+     */
+    private function qrSvg(string $uri): string
+    {
+        $writer = new Writer(new ImageRenderer(
+            new RendererStyle(220, 2),
+            new SvgImageBackEnd,
+        ));
+
+        $svg = $writer->writeString($uri);
+
+        // Drop the XML prolog so the SVG can be inlined in HTML.
+        return (string) preg_replace('/^<\?xml[^>]*\?>\s*/', '', $svg);
     }
 }
