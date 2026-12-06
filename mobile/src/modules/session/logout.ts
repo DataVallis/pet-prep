@@ -15,6 +15,7 @@ import { api, clearAuthToken, getAuthToken } from '@/api/client';
 import { clearLiveSteps } from '@/modules/steps/stepCounter';
 import { unregisterStepSyncTask } from '@/modules/steps/backgroundSteps';
 import { unregisterFromPush } from '@/modules/push/pushRegistration';
+import { cancelMealReminders } from '@/modules/reminders/mealReminderScheduler';
 import { resetPurchasesIdentity } from '@/modules/purchases/purchases';
 import { queryClient } from '@/api/queryClient';
 import { useAppStore } from '@/store/appStore';
@@ -59,6 +60,8 @@ export async function logout({ revoke = true }: LogoutOptions = {}): Promise<voi
     // A parent logout ends the child sessions opened on this phone too.
     await revokeStoredChildSessions(active);
   }
+  // M3-03: no local meal reminder rings for a signed-out profile (never throws).
+  await cancelMealReminders();
   // No step window stays open without an active child profile.
   await closeStepWindows();
   if (revoke) {
