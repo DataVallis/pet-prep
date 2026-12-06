@@ -199,6 +199,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-06 (thread session, opus, `claude/project-thread-b2xfwt`, M2-07 new pet after game over)
+- Built M2-07: `POST /api/parent/children/{child}/new-pet` (`PetRestartService`) — a child whose pet is at the shelter gets a new pet chosen like for a new child (free = Breed Downgrade, paid breed = new challenge + purchase, P7) or joins an active family pet; no PIN, the signed-in child signs a new contract. App: »Izberi novega ljubljenčka« on the child card → AddChildScreen `restart` (pet choice / picker → new-pet call); the child HUD re-reads the session pet when the state serves another pet. Tests: Pest `NewPetAfterGameOverTest` (12), Jest `AddChildScreen.restart` + `ChildOverviewCard.restart`.
+- The rule is Claude's recommended option on a decision card — **waits for David's confirmation** (DECISIONS 2026-12-06). Not verified on a phone. Debt: no push to the child about the new pet; reset during illness not built (by design).
+
 ### 2026-12-06 (thread session, opus, `claude/project-thread-trzbca`, privacy + terms for Stripe and validation signals)
 - Website PR #798: privacy policy §2 / §6 / §9 / §10 + terms §4 in all 15 languages — Stripe Managed Payments purchases (Link as seller, what we keep, buyer e-mail only for delivery / support), the Stripe account held by the s.p. on behalf of PetPrep d.o.o. (until the d.o.o. is VAT-registered), gift voucher (12 months, unredeemed refundable 14 days, redeemed not, Link ≤ 60 days) and the Pet Promise Kit; validation signals (acquisition answer, dashboard opens 400 days, »Dobili smo pravo žival« + notify e-mail). Section numbers unchanged. `legalReviewed` stays false (human legal review M5-06 open). This docs PR: §1b.23 step 6 + validation-signals item, §3.17, VALIDATION_API §0, FEATURES, DECISIONS.
 - Not verified: the wording by a lawyer. David approved (decision card); #798 merged 2026-12-06. Next: website deploy → he may set »Validacijski signali« to »Vsi«.

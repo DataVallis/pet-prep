@@ -2185,6 +2185,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/parent/children/{child}/new-pet": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * New pet after game over (M2-07, PRODUCT_SPEC §7 »Po game overu«)
+         * @description For a child whose pet went to the shelter (game over) and who has no active
+         *     pet: creates the child's new pet — unborn, the child signs a new contract in
+         *     the app they are already signed in to (no PIN) — or, with `pet_id`, makes the
+         *     child a caretaker of another active pet of the family. The free breed (mutt /
+         *     domestic cat) is the free »Breed Downgrade«; a paid breed is a new 12-week
+         *     challenge that waits for a new purchase (PAYMENTS_SPEC P7). The game-over pet
+         *     stays in the shelter.
+         *
+         *     Errors (`reason`): 404 `child_not_found`; 409 `child_has_active_pet`, `no_game_over`;
+         *     422 `pet_not_joinable`, `app_update_required` (the child's app can't show this
+         *     species), `breed_locked`, `breed_species_mismatch`, `species_unavailable`,
+         *     `colour_invalid`, `challenge_requires_paid_breed`.
+         *
+         *     POST /api/parent/children/{child}/new-pet
+         */
+        post: operations["petRestart.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/parent/pets/{pet}/timezone": {
         parameters: {
             query?: never;
@@ -3812,6 +3845,23 @@ export interface components {
              * @enum {string}
              */
             task: "tooth_brushing" | "fold_cleaning" | "ear_cleaning" | "nail_trim";
+        };
+        /**
+         * StartNewPetRequest
+         * @description M2-07: POST /api/parent/children/{child}/new-pet — the child's new pet after game
+         *     over. Same body as generate-pin's new-pet / join choice (species, breed, colour,
+         *     origin, age_stage, features, plan — or pet_id to join an active pet of the family),
+         *     without `child_id` (the route names the child).
+         */
+        StartNewPetRequest: {
+            pet_id?: number | null;
+            species?: components["schemas"]["Species"] | null;
+            breed?: components["schemas"]["BreedType"] | null;
+            colour?: string | null;
+            origin?: components["schemas"]["PetOrigin"] | null;
+            age_stage?: components["schemas"]["LifeStage"] | null;
+            features?: string[] | null;
+            plan?: components["schemas"]["PetPlan"] | null;
         };
         /**
          * StartTrainingRequest
@@ -33619,6 +33669,48 @@ export interface operations {
             401: components["responses"]["AuthenticationException"];
             403: components["responses"]["AuthorizationException"];
             404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "petRestart.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                child: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["StartNewPetRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        child_id: number;
+                        /** @enum {string} */
+                        mode: "new_pet" | "join_pet";
+                        previous_pet_id: number;
+                        pet: components["schemas"]["PairedPetResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
             422: components["responses"]["ValidationException"];
         };
     };

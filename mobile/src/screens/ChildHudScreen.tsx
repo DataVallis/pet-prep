@@ -73,6 +73,7 @@ import { useMealReminders } from '@/modules/reminders/useMealReminders';
 import { useQueryClient } from '@tanstack/react-query';
 
 import { useAppStore, type WebSocketStatus } from '@/store/appStore';
+import { api } from '@/api/client';
 import { rememberFamilyTimezone } from '@/modules/session/familyTimezone';
 import { usePetWebSocket } from '@/hooks/usePetWebSocket';
 import ServerUpdatingBanner, { SERVER_UPDATING_STRINGS } from '@/components/ServerUpdatingBanner';
@@ -337,6 +338,27 @@ function useSessionSync(view: ChildPetView | undefined): void {
     // AppNavigator swaps the HUD for ContractScreen (M1-07b / M2-01).
     if (view.pet.awaiting_contract) setAwaitingContract(true);
   }, [view, setLockState, setAwaitingContract, childId]);
+
+  // M2-07: after game over a parent may give this child a new pet — the state now serves
+  // another pet than the session's. Re-read the session pet (`GET /api/user`, the child's
+  // active pet) so the contract and the HUD show the new one; never clear it on a miss.
+  const sessionPetId = useAppStore((s) => s.pet?.id ?? null);
+  const viewPetId = view?.pet.id ?? null;
+  useEffect(() => {
+    if (viewPetId === null || sessionPetId === null || viewPetId === sessionPetId) return;
+    let cancelled = false;
+    api
+      .getUser()
+      .then((user) => {
+        if (!cancelled && user.pet && user.pet.id === viewPetId) useAppStore.getState().setPet(user.pet);
+      })
+      .catch(() => {
+        // The next state fetch tries again.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [viewPetId, sessionPetId]);
 }
 
 export default function ChildHudScreen() {

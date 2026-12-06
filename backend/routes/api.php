@@ -30,6 +30,7 @@ use App\Http\Controllers\PetGrowthController;
 use App\Http\Controllers\PetMediaController;
 use App\Http\Controllers\PetNameController;
 use App\Http\Controllers\PetQuietHoursController;
+use App\Http\Controllers\PetRestartController;
 use App\Http\Controllers\PetTimezoneController;
 use App\Http\Controllers\QuietHoursController;
 use App\Http\Controllers\RevenueCatWebhookController;
@@ -249,6 +250,9 @@ Route::middleware(['auth:sanctum', 'ability:parent', 'throttle:api'])
         // profile here (child token, no PIN). Own limiter (20 / min per parent).
         Route::post('children/{child}/device-session', [ChildAuthController::class, 'deviceSession'])
             ->middleware('throttle:child-device-session');
+        // M2-07: a new pet for a child after game over (or join an active pet) — no PIN.
+        Route::post('children/{child}/new-pet', [PetRestartController::class, 'store'])
+            ->middleware('throttle:pairing');
         // M2-08: delete a child profile (password + confirm), irreversible.
         // Wrong passwords are limited in AccountDeletionService (5 / 15 min per
         // user and scope; only failures count).

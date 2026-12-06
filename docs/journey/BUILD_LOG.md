@@ -8,6 +8,14 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-06 — Po zavetišču nov začetek
+
+**Kaj:** do zdaj je otrok, čigar kuža je zaradi zanemarjanja odšel v virtualno zavetišče, ostal pred zaklenjenim zaslonom za vedno — starš ni mogel narediti ničesar. Zdaj starš na kartici otroka tapne »Izberi novega ljubljenčka« in izbere kot za novega otroka: brezplačnega ljubljenčka ali nov 12-tedenski izziv s pasmo po izbiri. Otrok ne potrebuje nove kode — ko odpre aplikacijo, vidi novega ljubljenčka in najprej podpiše novo pogodbo. Stari kuža ostane v zavetišču (nakup ga ne vrne).
+**Zakaj je pomembno:** posledica ostane resnična (kuža se ne vrne), lekcija pa se ne konča z zaklenjenim telefonom — otrok lahko pokaže, da se je naučil.
+**Za koga:** 👩 *starši* — »če gre narobe, se lahko začne znova, z lažjim ljubljenčkom ali novim izzivom«; 🧒 *otroci* — »kuža, ki ga zanemariš, odide; novega dobiš samo, če ti starši zaupajo«; 💼 — vsak nov izziv po zavetišču je nov nakup.
+
+---
+
 ## 2026-12-06 — Opomnik za obrok, tudi brez interneta
 
 **Kaj:** otrokov telefon si zdaj sam nastavi opomnik ob začetku vsakega obroka, ki ga da otrok — za danes in jutri. Zato pride tudi, ko telefon ni na internetu (na izletu, v avtu, brez podatkov). Nikoli med šolo ali spanjem; obroke v tihih urah še vedno da starš in zanje opomnika ni. V obvestilu ni imena otroka.

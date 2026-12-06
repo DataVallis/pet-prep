@@ -21,7 +21,7 @@ import { Text, TextInput } from '@/components/ui/Text';
 import { FieldLabel, RequiredLegend, requiredA11yLabel } from '@/components/ui/RequiredLabel';
 import { Cat, Check, CheckCircle, ChevronLeft, ChevronRight, Copy, Dog, KeyRound, Lock, PawPrint, RefreshCw, Smartphone } from 'lucide-react-native';
 
-import type { ChildPinResponse, NewPetProfile, PetBreed, PinLoginMode } from '@/api/client';
+import { ApiError, type ChildPinResponse, type NewPetProfile, type PetBreed, type PinLoginMode } from '@/api/client';
 import { useQueryClient } from '@tanstack/react-query';
 
 import PetPickerStep from '@/components/parent/PetPickerStep';
@@ -30,6 +30,7 @@ import { INITIAL_PICKER_CHOICE, type PickerChoice } from '@/modules/petProfile/p
 import { challengePackage, useOfferings } from '@/modules/purchases';
 import { useCreateChild } from '@/hooks/queries/useFamilyMutations';
 import { useGeneratePin } from '@/hooks/queries/useGeneratePin';
+import { useStartNewPet } from '@/hooks/queries/useStartNewPet';
 import { useParentDashboard } from '@/hooks/queries/useParentDashboard';
 import { useCountdown } from '@/hooks/useCountdown';
 import {
@@ -46,7 +47,7 @@ import {
   type CreateChildErrorKind,
   type FamilyChild,
 } from '@/modules/family/family';
-import { classifyPinError, formatCountdown, formatPin, pinRequestKey, secondsUntil, type PinErrorKind } from '@/modules/pairing/pin';
+import { classifyPinError, reasonOf, formatCountdown, formatPin, pinRequestKey, secondsUntil, type PinErrorKind } from '@/modules/pairing/pin';
 import { copyPinToClipboard, isPinClipboardAvailable } from '@/modules/pairing/pinClipboard';
 import { maybeAskForPush } from '@/modules/push/pushPrompt';
 import { refreshSessionPet } from '@/modules/session/logout';
@@ -95,7 +96,7 @@ function joinPetHintText(names: string, species: string | null): string {
     : tSpecies('parent:addChild.joinPetHint', species);
 }
 
-type Step = 'form' | 'pet' | 'dog' | 'pin';
+type Step = 'form' | 'pet' | 'dog' | 'pin' | 'restart';
 
 /** The last PIN the server issued in this flow and what it was issued for (`pinRequestKey`). */
 interface IssuedPin {
@@ -113,13 +114,18 @@ interface AddChildScreenProps {
   onBack: () => void;
   /** Existing child: no pet yet → pet choice; paired → re-login PIN. Omit for a new child. */
   child?: FamilyChild;
+  /**
+   * M2-07: the child's pet went to the shelter (game over) — pet choice → picker / join →
+   * `POST /api/parent/children/{child}/new-pet` (no PIN: the child is already signed in).
+   */
+  restart?: boolean;
 }
 
-export default function AddChildScreen({ onBack, child }: AddChildScreenProps) {
+export default function AddChildScreen({ onBack, child, restart = false }: AddChildScreenProps) {
   const [target, setTarget] = useState<TargetChild | null>(
     child ? { id: child.id, name: child.name, devices: child.devices, pet_id: child.pet_id } : null,
   );
-  const [step, setStep] = useState<Step>(child ? (child.pet_id === null ? 'pet' : 'pin') : 'form');
+  const [step, setStep] = useState<Step>(child ? (child.pet_id === null || restart ? 'pet' : 'pin') : 'form');
   /** pet_id for the PIN request: null = new pet (or re-login). */
   const [joinPetId, setJoinPetId] = useState<number | null>(null);
   /** M5-R04 / M5-R06-02: the picker choice of a new pet (null = join / re-login → no profile). */
@@ -136,11 +142,37 @@ export default function AddChildScreen({ onBack, child }: AddChildScreenProps) {
   // Lives here, not in PinStep: "Spremeni kužka" / "Nazaj" unmount the PIN step, but the server's
   // PIN stays valid until a new one succeeds — so it is shown again (or reused for the same choice).
   const [issuedPin, setIssuedPin] = useState<IssuedPin | null>(null);
-  const isRelogin = child !== undefined && child.pet_id !== null;
+  const isRelogin = child !== undefined && child.pet_id !== null && !restart;
   // M5-R06-02: the picker catalogue (`GET /api/breeds`) — loaded early (already on the pet
   // choice) so the picker opens without a spinner; falls back to today's dogs on failure.
   const breedCatalogue = useBreedCatalogue({ enabled: step === 'pet' || step === 'dog' });
   const queryClient = useQueryClient();
+
+  /** The server refused the picker choice (PIN or new pet after game over) → back to the picker. */
+  const rejectProfile = (kind: ProfileRejection) => {
+    // The server refused the choice (premium breed / validation): back to the picker.
+    // A species' free breed is never locked (PRODUCT_SPEC §3) — only a paid breed is
+    // added (M3-11: premium breeds need the challenge plan; the picker enforces it).
+    if (kind === 'breed_locked' && newPetProfile && newPetProfile.plan !== 'free') {
+      const refused = newPetProfile.breed;
+      setLockedBreeds((current) => (current.includes(refused) ? current : [...current, refused]));
+    }
+    if (kind === 'species_unavailable') {
+      // M5-R06-01: the species was switched off meanwhile — reload what is offered and choose
+      // again. Reset (not invalidate): the stale catalogue with that species must never show
+      // again while the new one loads (QA PR #94 m4).
+      void queryClient.resetQueries({ queryKey: breedCatalogueRoot });
+      setPickerChoice((c) => ({ ...c, species: null, breed: null, colour: null }));
+    }
+    if (kind === 'colour_invalid') {
+      // M5-R21: the breed's colours changed meanwhile — reload them (reset, so the stale
+      // list never shows) and let the parent choose the colour again (the first is preselected).
+      void queryClient.resetQueries({ queryKey: breedCatalogueRoot });
+      setPickerChoice((c) => ({ ...c, colour: null }));
+    }
+    setPickerNotice(tSpecies(`parent:addChild.errors.${kind}`, newPetProfile?.species));
+    setStep('dog');
+  };
 
   return (
     <View style={styles.root}>
@@ -148,7 +180,7 @@ export default function AddChildScreen({ onBack, child }: AddChildScreenProps) {
         <Pressable onPress={onBack} hitSlop={8} accessibilityRole="button" accessibilityLabel={S.back}>
           <ChevronLeft color={palette.graphite} size={28} />
         </Pressable>
-        <Text style={styles.headerTitle}>{isRelogin ? S.titleRelogin : S.title}</Text>
+        <Text style={styles.headerTitle}>{restart ? S.titleRestart : isRelogin ? S.titleRelogin : S.title}</Text>
       </View>
 
       {step === 'form' && (
@@ -167,7 +199,7 @@ export default function AddChildScreen({ onBack, child }: AddChildScreenProps) {
             setJoinPetId(petId);
             // A new pet first gets the picker; joining a shared pet never shows it.
             setNewPetProfile(null);
-            setStep(petId === null ? 'dog' : 'pin');
+            setStep(petId === null ? 'dog' : restart ? 'restart' : 'pin');
           }}
         />
       )}
@@ -189,7 +221,7 @@ export default function AddChildScreen({ onBack, child }: AddChildScreenProps) {
             setPickerChoice(choice);
             setNewPetProfile(profile);
             setPickerNotice(null);
-            setStep('pin');
+            setStep(restart ? 'restart' : 'pin');
           }}
         />
       )}
@@ -204,30 +236,17 @@ export default function AddChildScreen({ onBack, child }: AddChildScreenProps) {
             setPickerNotice(null);
             setStep('dog');
           }}
-          onProfileRejected={(kind) => {
-            // The server refused the choice (premium breed / validation): back to the picker.
-            // A species' free breed is never locked (PRODUCT_SPEC §3) — only a paid breed is
-            // added (M3-11: premium breeds need the challenge plan; the picker enforces it).
-            if (kind === 'breed_locked' && newPetProfile && newPetProfile.plan !== 'free') {
-              const refused = newPetProfile.breed;
-              setLockedBreeds((current) => (current.includes(refused) ? current : [...current, refused]));
-            }
-            if (kind === 'species_unavailable') {
-              // M5-R06-01: the species was switched off meanwhile — reload what is offered and choose
-              // again. Reset (not invalidate): the stale catalogue with that species must never show
-              // again while the new one loads (QA PR #94 m4).
-              void queryClient.resetQueries({ queryKey: breedCatalogueRoot });
-              setPickerChoice((c) => ({ ...c, species: null, breed: null, colour: null }));
-            }
-            if (kind === 'colour_invalid') {
-              // M5-R21: the breed's colours changed meanwhile — reload them (reset, so the stale
-              // list never shows) and let the parent choose the colour again (the first is preselected).
-              void queryClient.resetQueries({ queryKey: breedCatalogueRoot });
-              setPickerChoice((c) => ({ ...c, colour: null }));
-            }
-            setPickerNotice(tSpecies(`parent:addChild.errors.${kind}`, newPetProfile?.species));
-            setStep('dog');
-          }}
+          onProfileRejected={rejectProfile}
+          onDone={onBack}
+        />
+      )}
+      {step === 'restart' && target && (
+        <RestartStep
+          target={target}
+          joinPetId={joinPetId}
+          profile={joinPetId === null ? newPetProfile : null}
+          onProfileRejected={rejectProfile}
+          onChangePet={() => setStep('pet')}
           onDone={onBack}
         />
       )}
@@ -439,6 +458,127 @@ const PROFILE_REJECTIONS: readonly ProfileRejection[] = [
 
 function profileRejectionOf(kind: string | undefined): ProfileRejection | null {
   return PROFILE_REJECTIONS.find((k) => k === kind) ?? null;
+}
+
+// ── M2-07: new pet after game over (no PIN) ──────────────────────
+/** Refusals of `…/new-pet` that are about the child, not the picker choice. */
+const RESTART_REASONS = ['child_has_active_pet', 'no_game_over', 'app_update_required'] as const;
+type RestartReason = (typeof RESTART_REASONS)[number];
+
+export function restartReasonOf(error: unknown): RestartReason | null {
+  if (!(error instanceof ApiError)) return null;
+  const reason = reasonOf(error);
+  return RESTART_REASONS.find((r) => r === reason) ?? null;
+}
+
+interface RestartStepProps {
+  target: TargetChild;
+  joinPetId: number | null;
+  profile: NewPetProfile | null;
+  onProfileRejected: (kind: ProfileRejection) => void;
+  /** Back to the pet choice (the pet to join is no longer joinable). */
+  onChangePet: () => void;
+  onDone: () => void;
+}
+
+function RestartStep({ target, joinPetId, profile, onProfileRejected, onChangePet, onDone }: RestartStepProps) {
+  const start = useStartNewPet();
+  const startedRef = useRef(false);
+  const species = profile?.species ?? null;
+
+  const request = () => start.mutate({ child_id: target.id, pet_id: joinPetId, ...(profile ? { profile } : {}) });
+
+  // Once, as soon as the step opens (the ref guards against a double effect run).
+  useEffect(() => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    request();
+  });
+
+  const restartReason = start.isError ? restartReasonOf(start.error) : null;
+  const pinError = start.isError && restartReason === null ? classifyPinError(start.error) : null;
+  const profileRejected = profileRejectionOf(pinError?.kind);
+
+  if (start.isSuccess) {
+    const joined = start.data.mode === 'join_pet';
+    return (
+      <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.card} testID="restart-done">
+          <CheckCircle color={palette.ok} size={44} />
+          <Text style={styles.pairedTitle}>{t('parent:addChild.restart.doneTitle')}</Text>
+          <Text style={styles.bodyCentered}>
+            {t(joined ? 'parent:addChild.restart.doneBodyJoin' : 'parent:addChild.restart.doneBody', { name: target.name })}
+          </Text>
+          {profile?.plan === 'challenge' && (
+            <Text style={styles.muted} testID="restart-buy-first">
+              {t(species === 'cat' ? 'pet:picker.cat.buyFirst' : 'pet:picker.buyFirst', { name: target.name })}
+            </Text>
+          )}
+          <Pressable style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]} onPress={onDone}>
+            <Text style={styles.primaryButtonText}>{S.toDashboard}</Text>
+          </Pressable>
+        </View>
+      </ScrollView>
+    );
+  }
+
+  const errorText = (() => {
+    if (restartReason !== null) return t(`parent:addChild.restart.errors.${restartReason}`, { name: target.name });
+    if (pinError === null) return null;
+    if (pinError.kind === 'rate_limited') return S.rateLimitedNoWait;
+    if (pinError.kind === 'server') return t('parent:addChild.restart.errors.server');
+    return tSpecies(`parent:addChild.errors.${pinError.kind}`, species);
+  })();
+
+  const choose = (onPress: () => void, testID: string) => (
+    <Pressable
+      style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]}
+      onPress={onPress}
+      accessibilityRole="button"
+      testID={testID}
+    >
+      <Text style={styles.secondaryButtonText}>{tSpecies('parent:addChild.changeDog', species)}</Text>
+    </Pressable>
+  );
+
+  return (
+    <ScrollView contentContainerStyle={styles.content}>
+      <View style={styles.card}>
+        <View style={styles.iconBadge}>
+          <PawPrint color={palette.graphite} size={22} />
+        </View>
+        {!start.isError && (
+          <View style={styles.pinPlaceholder}>
+            <ActivityIndicator color={palette.graphite} />
+            <Text style={styles.muted}>{t('parent:addChild.restart.creating', { name: target.name })}</Text>
+          </View>
+        )}
+        {errorText !== null && (
+          <View style={styles.errorBox} testID="restart-error">
+            <Text style={styles.errorText}>{errorText}</Text>
+          </View>
+        )}
+        {profileRejected !== null && choose(() => onProfileRejected(profileRejected), 'restart-change-pet')}
+        {pinError?.kind === 'pet_not_joinable' && choose(onChangePet, 'restart-choose-again')}
+        {pinError !== null && profileRejected === null && pinError.kind !== 'pet_not_joinable' && (
+          <Pressable
+            style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]}
+            onPress={request}
+            accessibilityRole="button"
+            testID="restart-retry"
+          >
+            <RefreshCw color={palette.graphite} size={16} />
+            <Text style={styles.secondaryButtonText}>{S.retry}</Text>
+          </Pressable>
+        )}
+        {restartReason !== null && (
+          <Pressable style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]} onPress={onDone}>
+            <Text style={styles.primaryButtonText}>{S.toDashboard}</Text>
+          </Pressable>
+        )}
+      </View>
+    </ScrollView>
+  );
 }
 
 // ── Step 3: PIN with countdown, polling until the child is connected ──

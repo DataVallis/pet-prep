@@ -15,7 +15,7 @@
 
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/Text';
-import { ChevronRight, KeyRound } from 'lucide-react-native';
+import { ChevronRight, KeyRound, PawPrint } from 'lucide-react-native';
 
 import {
   Card,
@@ -75,6 +75,9 @@ export const CHILD_CARD_STRINGS = strings('parent', 'childCard', {
   petLabel: (species: string | null) => tSpecies('parent:childCard.pet', species),
   energyLabel: (species: string | null) => tSpecies('parent:childCard.metrics.energy', species),
   detailsA11y: (name: string) => t('parent:childCard.detailsA11y', { name }),
+  restartTitle: (pet: string) => t('parent:childCard.restartTitle', { pet }),
+  restartHint: (name: string) => t('parent:childCard.restartHint', { name }),
+  restartButton: (name: string) => t('parent:childCard.restartButton', { name }),
   behaviourStats: (days: number, text: string) => `${PARENT_BEHAVIOUR_STRINGS.lastDays(days)}: ${text}`,
 });
 
@@ -87,6 +90,8 @@ interface ChildOverviewCardProps {
   timezone: string;
   onOpen: (child: FamilyChild) => void;
   onChildPin: (child: FamilyChild) => void;
+  /** M2-07: »Nov ljubljenček za …« once the child's pet went to the shelter (game over). */
+  onRestart?: (child: FamilyChild) => void;
   /** M3-09: the plan badge of an unpaid challenge opens the paywall (pay any time, QA PR #67 m6). */
   onOpenChallenge?: () => void;
   /** M6-U01: »Začni 12-tedenski izziv z [ime]« on an upgradeable free pet — opens the paywall for it. */
@@ -112,7 +117,7 @@ function WeekBars({ days }: { days: DayRow[] }) {
   );
 }
 
-export default function ChildOverviewCard({ child, pet, timezone, onOpen, onChildPin, onOpenChallenge, onUpgradeChallenge, onLogWalk }: ChildOverviewCardProps) {
+export default function ChildOverviewCard({ child, pet, timezone, onOpen, onChildPin, onRestart, onOpenChallenge, onUpgradeChallenge, onLogWalk }: ChildOverviewCardProps) {
   const id = child.id;
   const status = pet ? petStatus(pet) : null;
   /** Mood label (David 2026-11-05): only while no lock / payment status line is shown. */
@@ -170,6 +175,23 @@ export default function ChildOverviewCard({ child, pet, timezone, onOpen, onChil
       {/* M6-U01: a free pet can become the 12-week challenge with the same pet (legacy: an honest note, D3). */}
       {onUpgradeChallenge && (
         <ChallengeUpgradeEntry pet={pet} childName={child.name} onUpgrade={onUpgradeChallenge} testID={`child-upgrade-${id}`} />
+      )}
+
+      {/* M2-07 (PRODUCT_SPEC §7): the pet went to the shelter — the parent starts the child again. */}
+      {onRestart && pet !== null && pet.is_game_over && (
+        <View style={styles.block} testID={`child-restart-${id}`}>
+          <Text style={styles.label}>{S.restartTitle(petLabel(pet))}</Text>
+          <Text style={styles.muted}>{S.restartHint(child.name)}</Text>
+          <Pressable
+            style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]}
+            onPress={() => onRestart(child)}
+            accessibilityRole="button"
+            testID={`child-restart-button-${id}`}
+          >
+            <PawPrint color={C.accent} size={15} />
+            <Text style={styles.secondaryText}>{S.restartButton(child.name)}</Text>
+          </Pressable>
+        </View>
       )}
 
       {/* M2-01d: the challenge ended — create / open the certificate, or the report. */}
