@@ -22,6 +22,139 @@
       "status": "verified",
       "verified_by": "generate-breed-facts.mjs (numbers and terms checked against the quote)",
       "verified_hash": "5dd9febb053caa0a9f3a3a7c7e8ce45b208cdad17eb0fd69f218e8f75695b7e4"
+    },
+    {
+      "key": "ragdoll-001",
+      "category": "temperament",
+      "audience": "child",
+      "title": {
+        "en": "Ragdolls often run to greet their people at the door and follow them from room to room.",
+        "sl": "Ragdoll pogosto priteče k vratom pozdravit svoje ljudi in jim sledi iz sobe v sobo."
+      },
+      "why": null,
+      "source_id": "C30",
+      "source_name": "The Cat Fanciers' Association (CFA)",
+      "source_url": "https://cfa.org/?p=9933",
+      "quote": "They are known to run to greet you at the door, follow you from room to room,",
+      "game_rule_key": null,
+      "sort": 100,
+      "status": "verified",
+      "verified_by": "claude (child review 2026-12-06: every word checked against the quote)",
+      "verified_hash": "22489dd6ed9204f6fe5d7bc2ca03000b9784a1ff5cb95e35b690636084fd1156"
+    },
+    {
+      "key": "ragdoll-002",
+      "category": "temperament",
+      "audience": "child",
+      "title": {
+        "en": "Ragdolls are gentle cats and usually play without putting out their claws.",
+        "sl": "Ragdolli so nežne mačke in se običajno igrajo, ne da bi iztegnili kremplje."
+      },
+      "why": null,
+      "source_id": "C30",
+      "source_name": "The Cat Fanciers' Association (CFA)",
+      "source_url": "https://cfa.org/?p=9933",
+      "quote": "They are gentle cats, and usually play without extending their claws.",
+      "game_rule_key": null,
+      "sort": 110,
+      "status": "verified",
+      "verified_by": "claude (child review 2026-12-06: every word checked against the quote)",
+      "verified_hash": "80661feed988d1a3245836deabec27a5b55888f523a070d0b7b4d68591c330bf"
+    },
+    {
+      "key": "ragdoll-003",
+      "category": "body",
+      "audience": "child",
+      "title": {
+        "en": "Ragdolls grow up slowly: full coat colour at two years, full size and weight at four.",
+        "sl": "Ragdoll odrašča počasi: polno barvo dlake dobi pri dveh letih, polno velikost in težo pri štirih."
+      },
+      "why": null,
+      "source_id": "C30",
+      "source_name": "The Cat Fanciers' Association (CFA)",
+      "source_url": "https://cfa.org/?p=9933",
+      "quote": "Ragdolls are slow-maturing, reaching full coat color at two years, and full size and weight at four.",
+      "game_rule_key": null,
+      "sort": 120,
+      "status": "verified",
+      "verified_by": "claude (child review 2026-12-06: every word checked against the quote)",
+      "verified_hash": "902d43fc45de9334a871dbabb9609108e35ad163e7b57146adaf65efdd3f5ef7"
+    },
+    {
+      "key": "ragdoll-004",
+      "category": "body",
+      "audience": "child",
+      "title": {
+        "en": "The Ragdoll is a large, firm cat with a muscular body.",
+        "sl": "Ragdoll je velika, čvrsta mačka z mišičastim telesom."
+      },
+      "why": null,
+      "source_id": "C29",
+      "source_name": "FIFe (Fédération Internationale Féline)",
+      "source_url": "https://www.fifeweb.org/wp-content/uploads/2023/10/RAG.pdf",
+      "quote": "The Ragdoll is a firm, large cat with a medium to strongly boned muscular body.",
+      "game_rule_key": null,
+      "sort": 130,
+      "status": "verified",
+      "verified_by": "claude (child review 2026-12-06: every word checked against the quote)",
+      "verified_hash": "c465ed0d0db0f26d74cacadb8d79f848e30dcb8d0a83b30a143dbc54cfedf594"
+    },
+    {
+      "key": "ragdoll-005",
+      "category": "body",
+      "audience": "child",
+      "title": {
+        "en": "The breed standard asks for blue eyes in a Ragdoll — the deeper the blue, the better.",
+        "sl": "Standard pasme za ragdolla zahteva modre oči — čim bolj intenzivno modre, tem bolje."
+      },
+      "why": null,
+      "source_id": "C29",
+      "source_name": "FIFe (Fédération Internationale Féline)",
+      "source_url": "https://www.fifeweb.org/wp-content/uploads/2023/10/RAG.pdf",
+      "quote": "Blue, the more intensive the better.",
+      "game_rule_key": null,
+      "sort": 140,
+      "status": "verified",
+      "verified_by": "claude (child review 2026-12-06: every word checked against the quote)",
+      "verified_hash": "f0d1bcc050c14918cdd2d0ff5d970210b9f1747fbc52e6255de30ab52bcd1c3e"
+    },
+    {
+      "key": "ragdoll-006",
+      "category": "family",
+      "audience": "parent",
+      "title": {
+        "en": "Ragdolls are a great choice for all kinds of families, including those with children.",
+        "sl": "Ragdolli so odlična izbira za vse vrste družin, tudi za tiste z otroki."
+      },
+      "why": null,
+      "source_id": "C32",
+      "source_name": "PetMD — Kristen Seymour; reviewed by Veronica Higgs, DVM; updated 2023-04-10",
+      "source_url": "https://www.petmd.com/cat/breeds/c_ct_ragdoll",
+      "quote": "Ragdolls are a great choice for all kinds of families, including those with children",
+      "game_rule_key": null,
+      "sort": 150,
+      "status": "verified",
+      "verified_by": "claude (child review 2026-12-06: every word checked against the quote)",
+      "verified_hash": "06236d2b421059c0587d0a5c1466ab99759456fb629497f6df15cc1a470e9a95"
+    },
+    {
+      "key": "ragdoll-007",
+      "category": "health",
+      "audience": "parent",
+      "title": {
+        "en": "Ragdoll owners need to look after dental care, flea treatment, nail care and weight control.",
+        "sl": "Lastniki ragdolla morajo skrbeti za nego zob, zaščito pred bolhami, nego krempljev in primerno težo."
+      },
+      "why": null,
+      "source_id": "C31",
+      "source_name": "Royal Veterinary College (RVC VetCompass)",
+      "source_url": "https://www.rvc.ac.uk/vetcompass/news/the-cat-s-out-of-the-bag-new-rvc-research-reveals-most-common-health-disorders-in-popular-ragdoll-cats",
+      "quote": "owners similarly need to ensure good dental care, flea treatment, nail care and weight control",
+      "game_rule_key": null,
+      "sort": 160,
+      "status": "verified",
+      "verified_by": "claude (child review 2026-12-06: every word checked against the quote)",
+      "verified_hash": "5857c0814bfb9a5c56448d1dad1c6df1d6330dfb3fa4dc75cbbc9ec570760535"
     }
   ]
 }

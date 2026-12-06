@@ -99,7 +99,7 @@ sentences and takes the verbatim quote of each value's `ref` in `dog-data` / `ca
 - No health facts, no Coren rank (Wikipedia source), no medians; a lifespan of 10 years or less
   is `parent` only. All other generated facts are `child`, categories `exercise` / `grooming` /
   `body` / `origin`.
-- A file with any hand-written key (not `-auto-`) is never touched — `border_collie`,
+- A file with any hand-written key (not `-auto-`) is never touched — `border_collie`, `ragdoll`,
   `maine_coon`. Richer facts for a breed (temperament, history, training — writer + independent
   verifier, DID_YOU_KNOW_SPEC §5) are added by hand to that breed's file with `-NNN` keys; from
   then on the generator leaves the file alone, its `-auto-` facts stay.

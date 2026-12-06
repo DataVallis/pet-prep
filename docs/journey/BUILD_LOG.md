@@ -62,6 +62,11 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-06 — Avtomatski otrok, ki 12 tednov skrbi za psa in muco
+
+**Kaj:** napisali smo test, ki v eni uri odigra celih 12 tednov: »priden otrok« vsake pol ure pogleda v aplikacijo in naredi to, kar mu ponuja (nahrani, napoji, počisti, pelje ven, sprehod, igra s palico, lopatka za stranišče, česanje), strežnik pa medtem teče kot v produkciji. Muca: brez ene same napake. Kuža: brez napak, razen enega primera, o katerem odloča David — če kuža naredi kakec tik pred spanjem, ga otrok ne more več počistiti, staršu pa ponoči zasveti alarm. Oba ljubljenčka sta dobila certifikat s 100 točkami. Ragdoll ima zdaj še 7 ročno preverjenih zanimivosti, ki čakajo Davidovo potrditev.
+**Zakaj je pomembno:** napake, ki se pokažejo šele v 5. ali 9. tednu, človek pri ročnem preizkušanju skoraj nikoli ne najde. Zdaj jih poišče stroj, kadarkoli ga poženemo.
+**Za koga:** *starši* — »aplikacijo smo preizkusili skozi celih 12 tednov, preden jo dobi vaš otrok«; *vlagatelji* — avtomatiziran preizkus celotnega izziva (85 dni, dva ljubljenčka) v ~1 uri; 🛠 — test sam je odkril, da je testna baza v eni dolgi transakciji počasnela (ne produkcija).
 ## 2026-12-06 — Pregled aplikacije skozi oči otroka (12 tednov)
 
 **Kaj:** po hrošču »pes prede« smo celotno aplikacijo prešli kot otrok, ki 12 tednov skrbi za psa ali muco. Besedila po vrstah so že zaščitena s testi (vsak pasji stavek ima mačjo različico ali razlog, zakaj je samo pasji). Našli in popravili smo tri stvari: certifikat za muco je govoril o »sprehodih« (zdaj »igra in čiščenje stranišča«), ragdoll ni imel nobene zanimivosti »Ali si vedel?« (zdaj ima, test pa odslej zahteva zanimivosti za vsako pasmo), in »Luna je zrasel!« pri psički z dekliškim imenom (zdaj »Kuža Luna je zrasel!«).
