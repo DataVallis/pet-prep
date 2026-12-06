@@ -45,7 +45,7 @@
 | M5-R Realism | 81 / 6 / 6 (R07, R09 parent + sources, R11-07, R12, popularity order) | ~85 % |
 | M5-F Device fixes | 13 / 0 / 0 | 100 % |
 | M5-T Refinement | 22 / 1 (T18 shadow) / 1 (accessibility badge on the website) | code ~95 %, device low |
-| M6-W Wishes | 4 / 0 / 2 (W02 store products, W06 collar) | code ~85 %, not buyable until §1b.9 |
+| M6-W Wishes | 5 / 0 / 1 (W02 store products; W06 collar built 2026-12-06) | code ~90 %, not buyable until §1b.9 (+ `petprep_wish_collar`) |
 | M6-K Care knowledge | 0 / 0 / 5 ticked — but K0 pages, K1 vets and K4 nightly foods ship (rows not ticked: fix in a docs PR) | ~35 % |
 | M6-U Free-pet upgrade | 3 / 0 / 0 | code 100 %, device 0 % |
 | M6-S Website sales | 10 / 1 (S09 live mode) / 1 (S10 Klaviyo job) | ~85 % |
@@ -87,7 +87,7 @@
 6. **Testni računi:** `/admin` → *Users* → izbriši `parent@test.com` in `child@test.com`; za `admin@petprep.io` nastavi močno geslo.
 8. **Pravni pregled (M5-06):** pogoje in politiko zasebnosti s petprep.si (vključno z odstavki o bonih, e-naslovih in poročilih o napakah) daj pravniku; nato App Store *Kids* / Google Play *Families*. Pripombe → Claude popravi stran.
 9. **Izdelki za »Želje« (M6-W02)** — brez njih nakup v aplikaciji ne deluje:
-   1. **App Store Connect** → PetPrep → *Monetization → In-App Purchases* → **+** → **Consumable**, Product ID točno: `petprep_wish_bed` (5,99 €), `petprep_wish_bowls` (5,99 €), `petprep_wish_toy_1` (5,99 €), `petprep_wish_toy_2` (5,99 €), `petprep_wish_treats_10` (2,99 €), `petprep_wish_bundle_welcome` (15,99 €); vsakemu ime + opis (SL + EN) in posnetek zaslona.
+   1. **App Store Connect** → PetPrep → *Monetization → In-App Purchases* → **+** → **Consumable**, Product ID točno: `petprep_wish_bed` (5,99 €), `petprep_wish_bowls` (5,99 €), `petprep_wish_toy_1` (5,99 €), `petprep_wish_toy_2` (5,99 €), `petprep_wish_collar` (5,99 €, ovratnica M6-W06 — **nov 6. 12. 2026**; opis SL »Ljubljenček jo nosi, ko počiva.« / EN »Your pet wears it while resting.«), `petprep_wish_treats_10` (2,99 €), `petprep_wish_bundle_welcome` (15,99 €); vsakemu ime + opis (SL + EN) in posnetek zaslona.
    2. **Google Play Console** → *Monetize → Products → In-app products* → **Create product** z enakimi ID-ji in cenami → *Activate*.
    - **Opis izdelka v trgovini (27. 11., SHOP_SPEC S15 — naj ne obljublja več kot aplikacija):** App Store Connect → *In-App Purchases* → izdelek → *Localizations* (SL + EN, opis ≤ 45 znakov); Google Play → *In-app products* → izdelek → *Description* (enako besedilo, lahko dodaš »Igra in ocena skrbi ostaneta enaki.« / »The game and the Care Score stay the same.«). `petprep_wish_bed`: »Ljubljenček spi v novi postelji.« / »Your pet sleeps in a new bed.« · `petprep_wish_bowls`: »Ljubljenček jé in pije iz novih skled.« / »Your pet eats and drinks from new bowls.« · `petprep_wish_toy_1` in `petprep_wish_toy_2`: »Ljubljenček se z igračo igra sam.« / »A toy your pet plays with on its own.« · `petprep_wish_treats_10`: »10 priboljškov, ki jih podari otrok.« / »10 treats your child can give.« · `petprep_wish_bundle_welcome`: »Postelja, skledi in igrača v paketu.« / »A bed, bowls and a toy in one pack.« Če so izdelki že ustvarjeni z drugačnim opisom (npr. »igraj se z mačko«), ga zamenjaj s tem.
    3. **RevenueCat** → *Products* → **+ New** za vsak ID v obeh trgovinah (brez entitlementa). Webhook ostane isti; `REVENUECAT_WISH_PRODUCTS` samo, če bi bili ID-ji drugačni (`docs/PRODUCTION_ENV.md`).
@@ -200,6 +200,12 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 ## 6. Session log
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
+
+### 2026-12-06 (thread session, opus, `claude/project-thread-p1u9qi`, M6-W06 collar)
+- **Done:** the collar (»Ovratnica«) as one more durable »Želje« item — David's decision card 2026-12-06 »Kot druge stvari, 5,99 €« (not a new look of every state, ≈ 12 $ per look + stage). Migration `2027_05_23_120000_add_wish_collar` (shop_items `collar`, sort 7, `item_media` CHECK), 3 designs per species in `config/shop_designs.php`, store id `petprep_wish_collar` in `services.revenuecat.wish_products`; prompts for a WORN item (`PetAppearancePrompt::WORN_ITEMS`: sitting calmly, collar around the neck, neck-sized; looped idle clip), the realism check judges it on the neck (`MediaVisionCheck` `worn`). App: `collar` replaces the IDLE scene (`itemMedia.ts`), album tile, catalogue names + honest »what you get« (EN / SL), icon; `schema.ts` regenerated. Tests: WishesTest + ItemMediaTest (+ collar cases), itemMedia / wishes Jest, tsc, pint.
+- **Not verified:** on a phone; real fal output of a collar (6 catalogue pictures ≈ 0,90 $ are made by `media:item-media` after the deploy, a pet's collar ≈ 0,49 $ per design + look + stage on purchase).
+- **David:** add `petprep_wish_collar` (5,99 €) in App Store Connect, Google Play and RevenueCat — §1b.9. Until then the app says the purchase is not available yet.
+- **Next:** none for W06; W02 (store products) stays David's.
 
 ### 2026-12-06 (thread session, opus, `claude/project-thread-2vvevc`, M5-R12 fetch game)
 - Built M5-R12 (David picked »learn, then up to 40 % of steps« on a decision card): `FetchService` + `config/fetch.php` — a dog's ball round teaches fetch (3 learning rounds a day × +10 %, `pets.fetch_progress`); once learned a round adds 10 % of today's step goal to the child's walk (`pet_daily_steps.fetch_steps` ⊂ `manual_steps`), max 40 % a day, one counted round per 10 min; a day with only fetch steps still triggers the walk illness. Cats untouched. App: fetch lines on the ball result card (`fetchLines`, `play:fetch.*`, SL + EN). No new AI media. Tests: Pest `FetchGameTest`, Jest `fetch.test.ts` + `BallGameV2.test.tsx`.

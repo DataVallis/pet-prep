@@ -6,7 +6,7 @@
  */
 
 import { StyleSheet, View } from 'react-native';
-import { BedDouble, Bone, Cookie, Feather, Gift, Rat, ShoppingBasket, Soup, Spline } from 'lucide-react-native';
+import { BedDouble, Bone, CircleDot, Cookie, Feather, Gift, Rat, ShoppingBasket, Soup, Spline } from 'lucide-react-native';
 
 import { alpha, palette } from '@/theme';
 import type { WishVariant } from '@/modules/wishes/wishes';
@@ -20,6 +20,8 @@ const ICONS: Readonly<Record<WishVariant | 'welcome_bundle', typeof Gift>> = {
   cat_mouse: Rat,
   dog_squeaky: Bone,
   cat_feather: Feather,
+  dog_collar: CircleDot,
+  cat_collar: CircleDot,
   dog_treats: Bone,
   cat_treats: Cookie,
   welcome_bundle: Gift,

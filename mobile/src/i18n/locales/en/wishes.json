@@ -8,6 +8,8 @@
     "cat_mouse": "Plush mouse",
     "dog_squeaky": "Squeaky toy",
     "cat_feather": "Feather wand",
+    "dog_collar": "Collar",
+    "cat_collar": "Collar",
     "dog_treats": "Treats (10)",
     "cat_treats": "Treats (10)",
     "welcome_bundle": "Welcome pack"
@@ -44,6 +46,14 @@
     "cat_feather": {
       "parent": "The cat plays with this wand on its own when it is playful — that is how you see it in the app. It is not a wand for your child: the daily \"Feather wand\" game works the same without buying it.",
       "child": "When your cat is playful, it will play with the wand on its own. Your own wand game stays the same."
+    },
+    "dog_collar": {
+      "parent": "When the dog is resting, you see it wearing this collar. It does not wear it in the other scenes (sleeping, eating, playing). The game and the Care Score stay the same.",
+      "child": "When your dog is resting, it will wear this collar."
+    },
+    "cat_collar": {
+      "parent": "When the cat is resting, you see it wearing this collar. It does not wear it in the other scenes (sleeping, eating, playing). The game and the Care Score stay the same.",
+      "child": "When your cat is resting, it will wear this collar."
     },
     "dog_treats": {
       "parent": "10 treats your child gives with the \"Treat\" button — up to 2 a day, not while the pet sleeps. The dog eats it; hunger and the Care Score do not change.",

@@ -89,8 +89,8 @@ use Illuminate\Support\Facades\URL;
  */
 class ItemMediaService
 {
-    /** Bed and toys loop; bowls and treats are played once. */
-    public const LOOP_ITEMS = ['bed', 'toy_1', 'toy_2'];
+    /** Bed, toys and the collar (M6-W06: replaces the idle scene) loop; bowls and treats are played once. */
+    public const LOOP_ITEMS = ['bed', 'toy_1', 'toy_2', 'collar'];
 
     /**
      * Items whose child ACTION plays their clip (»Priboljšek«). David 2026-11-15: a feature whose

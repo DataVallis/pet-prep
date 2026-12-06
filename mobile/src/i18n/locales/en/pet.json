@@ -1287,6 +1287,7 @@
       "toy": "Plays with its toy",
       "toy_1": "Plays with toy 1",
       "toy_2": "Plays with toy 2",
+      "collar": "Wearing its collar",
       "treats": "Eats a treat"
     },
     "states": {

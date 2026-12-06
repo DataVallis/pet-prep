@@ -91,6 +91,7 @@ class ItemMediaResource extends Resource
                     'bowls' => 'Bowls',
                     'toy_1' => 'Toy 1',
                     'toy_2' => 'Toy 2',
+                    'collar' => 'Collar',
                     'treats' => 'Treats',
                 ]),
                 // David 2026-11-20: the bowls' drinking clip is its own kind.

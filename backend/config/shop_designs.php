@@ -4,7 +4,7 @@
 |--------------------------------------------------------------------------
 | »Želje« item designs (M6-W03, David 2026-11-03)
 |--------------------------------------------------------------------------
-| Every durable item of the catalogue (`shop_items`: bed, bowls, toy_1, toy_2)
+| Every durable item of the catalogue (`shop_items`: bed, bowls, toy_1, toy_2, collar)
 | comes in THREE designs per species. The child picks one when wishing, the
 | parent buys exactly that design, and the pet's AI content shows that object.
 |
@@ -23,7 +23,8 @@
 | is the object of the treat content (one generation per look + stage).
 |
 | Each design gets ONE catalogue picture (the object alone), made once by
-| `media:item-media` (ItemMediaService) — 24 pictures × 0.15 $ = 3.60 $ once.
+| `media:item-media` (ItemMediaService) — 30 pictures × 0.15 $ = 4.50 $ once
+| (24 + the 6 collar designs of M6-W06, David 2026-12-06).
 */
 
 return [
@@ -97,6 +98,23 @@ return [
                 'description' => 'a bright green rubber squeaky ball the size of a tennis ball, covered in small soft rounded bumps',
             ],
         ],
+        'collar' => [
+            [
+                'key' => 'dog_collar_red_nylon',
+                'name' => ['en' => 'Red collar', 'sl' => 'Rdeča ovratnica'],
+                'description' => 'a bright red flat nylon dog collar with a black plastic side-release buckle and a small round silver name tag hanging from a silver ring',
+            ],
+            [
+                'key' => 'dog_collar_brown_leather',
+                'name' => ['en' => 'Brown leather collar', 'sl' => 'Rjava usnjena ovratnica'],
+                'description' => 'a dark brown leather dog collar with a classic silver metal pin buckle, stitched edges and a small silver bone-shaped tag hanging from a silver ring',
+            ],
+            [
+                'key' => 'dog_collar_blue_paws',
+                'name' => ['en' => 'Blue paw-print collar', 'sl' => 'Modra ovratnica s tačkami'],
+                'description' => 'a light blue flat fabric dog collar printed with small white paw prints, with a white plastic side-release buckle and a small round silver tag',
+            ],
+        ],
     ],
 
     'cat' => [
@@ -166,6 +184,23 @@ return [
                 'key' => 'cat_wand_peacock',
                 'name' => ['en' => 'Peacock feather wand', 'sl' => 'Palica s pavjim peresom'],
                 'description' => 'a cat teaser wand: a thin black stick with a short string ending in a long green-blue peacock feather with its round eye spot',
+            ],
+        ],
+        'collar' => [
+            [
+                'key' => 'cat_collar_red_bell',
+                'name' => ['en' => 'Red collar with a bell', 'sl' => 'Rdeča ovratnica z zvončkom'],
+                'description' => 'a thin bright red fabric cat collar with a small round golden bell hanging at the front and a small black safety breakaway buckle',
+            ],
+            [
+                'key' => 'cat_collar_pink_bow',
+                'name' => ['en' => 'Pink collar with a bow', 'sl' => 'Rožnata ovratnica s pentljo'],
+                'description' => 'a thin soft pink fabric cat collar with a small pink fabric bow tie at the front and a tiny silver bell under the bow',
+            ],
+            [
+                'key' => 'cat_collar_green_tag',
+                'name' => ['en' => 'Green collar with a fish tag', 'sl' => 'Zelena ovratnica z ribico'],
+                'description' => 'a thin green fabric cat collar with a small silver fish-shaped tag hanging at the front from a silver ring',
             ],
         ],
     ],

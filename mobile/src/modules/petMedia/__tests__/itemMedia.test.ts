@@ -79,7 +79,7 @@ describe('readItemMedia (media.items)', () => {
   it('missing / malformed → no items (the normal scene); unknown keys and empty entries are dropped', () => {
     expect(readItemMedia(undefined)).toEqual({});
     expect(readItemMedia([])).toEqual({});
-    expect(readItemMedia({ collar: { image: BED_IMG }, bed: { image: '', video: null }, toy_1: 'x' })).toEqual({});
+    expect(readItemMedia({ leash: { image: BED_IMG }, bed: { image: '', video: null }, toy_1: 'x' })).toEqual({});
     // Without a loop flag: bed / toys loop, bowls / treats play once.
     expect(readItemMedia({ toy_2: { video: SQUEAK_VID }, bowls: { image: BOWLS_IMG } })).toEqual({
       toy_2: { image: null, video: SQUEAK_VID, videoMs: null, loop: true },
@@ -311,5 +311,30 @@ describe('game decks', () => {
     expect(wandDeck(m, 'video', 'toy_2').clips.every((c) => c.url === SQUEAK_VID)).toBe(true);
     const phased = media({ phaseGroups: ['wand'], phases: { wand_stalking: u(50, 'ws'), wand_pouncing: u(51, 'wp'), wand_catching: u(52, 'wc') } });
     expect(wandDeck(phased, 'video', 'toy_2').clips.some((c) => c.url === SQUEAK_VID)).toBe(false);
+  });
+});
+
+describe('collar (M6-W06, David 2026-12-06): replaces the idle scene only', () => {
+  const COLLAR_IMG = u(40, 'colimg');
+  const COLLAR_VID = u(41, 'colvid');
+  const withCollar = { ...RAW_ITEMS, collar: { image: COLLAR_IMG, video: COLLAR_VID, video_seconds: 3 } };
+
+  it('reads the collar as a loop (also without the flag) and puts it on the idle scene', () => {
+    const items = readItemMedia(withCollar);
+    expect(items.collar).toEqual({ image: COLLAR_IMG, video: COLLAR_VID, videoMs: 3000, loop: true });
+    expect(sceneItemFor(items, 'idle', null, 'video')).toEqual({ key: 'collar', video: COLLAR_VID, image: COLLAR_IMG });
+    expect(sceneItemFor(items, 'hungry', null, 'video')).toBeNull();
+    expect(sceneItemFor(items, 'sleeping', null, 'video')).toMatchObject({ key: 'bed' });
+  });
+
+  it('the resting pet wears its collar; picture mode → the collar image; other states unchanged', () => {
+    const m = media({}, withCollar);
+    expect(steadyItem(input(m))).toEqual({ kind: 'clip', url: COLLAR_VID, key: mediaKey(COLLAR_VID), state: 'idle', loop: true, transition: null, item: 'collar' });
+    expect(steadyItem(input(m, { mode: 'picture' }))).toMatchObject({ kind: 'image', url: COLLAR_IMG, item: 'collar' });
+    expect(steadyItem(input(m, { wanted: 'playing', petState: 'playing', toy: 'toy_1' }))).toMatchObject({ url: ROPE_VID });
+    // No stored transition out of the collar scene (crossfade).
+    expect(nextPlayback(input(m, { wanted: 'sleeping', petState: 'sleeping' }), 'idle').current).toMatchObject({ url: BED_VID, transition: null });
+    // Without the collar the plain idle loop.
+    expect(steadyItem(input(media()))).toMatchObject({ url: IDLE });
   });
 });

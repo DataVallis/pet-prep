@@ -8,6 +8,8 @@
  *
  * - `bed` (loop) → wherever the SLEEPING loop / key image shows (also the sleeping substitute of
  *   an older media set). Transitions into / out of a replaced state are skipped (crossfade).
+ * - `collar` (loop, M6-W06, David 2026-12-06) → wherever the IDLE loop shows (»miruje«): the pet
+ *   wears its collar while resting. Other scenes stay as they are (honest copy: `wishes:about`).
  * - `toy_1` / `toy_2` (loop) → wherever the generic `playing` loop shows (home `playing`, the
  *   cuddle stage, the ball / wand decks WITHOUT their phase group, the v1 play stage). Both
  *   owned → one toy per play session, alternating (`pickToy` + `advanceToyTurn`). Phase-clip
@@ -33,7 +35,7 @@ export { ITEM_MEDIA_KEYS, NO_ITEM_MEDIA, readItemMedia } from '@/modules/petMedi
 
 export type ToyKey = 'toy_1' | 'toy_2';
 /** Items that replace a state loop. */
-export type SceneItemKey = 'bed' | ToyKey;
+export type SceneItemKey = 'bed' | 'collar' | ToyKey;
 /** Items that play once as a moment. */
 export type MomentItemKey = 'bowls' | 'treats';
 
@@ -69,9 +71,10 @@ export function pickToy(items: ItemMediaMap, turn: number = toyTurn): ToyKey | n
 
 // ── Scenes (loops) ───────────────────────────────────────────
 
-/** The item that replaces a state's loop (bed → sleeping, toy → playing), if owned + ready. */
+/** The item that replaces a state's loop (bed → sleeping, toy → playing, collar → idle), if owned + ready. */
 export function sceneItemKey(items: ItemMediaMap, state: VideoState | null, toy: ToyKey | null): SceneItemKey | null {
   if (state === 'sleeping') return items.bed !== undefined ? 'bed' : null;
+  if (state === 'idle') return items.collar !== undefined ? 'collar' : null;
   if (state === 'playing') return toy !== null && items[toy] !== undefined ? toy : null;
   return null;
 }
