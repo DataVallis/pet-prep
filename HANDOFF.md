@@ -66,6 +66,16 @@
    3. **Selitev skupaj s Claudom** (miren večer): runbook `docs/engineering/DEPLOYMENT.md` »Pet media → object storage« koraki 3–8 (`media:move-to-object-storage --dry-run` → kopija + `--verify` → pavza AI → `PET_MEDIA_DISK=s3` + deploy → `--verify`).
 2. **AI proračun:** `/admin` → *AI budget* → preveri, da dnevna meja kaže **25 $** (ne privzetih 5 $); **mesečno mejo določi pred zagonom** (pri 25 $ / dan do ~750 $).
 3. **Naslednja oddaja v trgovine:**
+   0. **Gradnja 4.1.9 (pripravljeno 6. 12., čaka tvoj »ja« — brez njega Claude ne gradi in ne oddaja).** Zakaj: PR #1772 (samo HTTPS) je nativna sprememba → do namestitve 4.1.9 **nobena OTA ne pride na telefone** (tudi #1781 in starševska vrata pri Health Connect ne). Besedila »Kaj je novega« (EN + SL, iOS + Android): `docs/product/STORE_RELEASE_NOTES.md`. Koraki:
+      1. Počakaj, da sta v `main` **#1781** (kuža sopiha) in PR **starševska vrata pri Health Connect** (druga nit) — če katerega ni, pobriši njegovo vrstico v besedilu (navodilo na dnu datoteke).
+      2. `cd ~/<pot do repoja>/pet-prep && git checkout main && git pull && cd mobile && yarn install` (obvezno pred vsakim `eas build`).
+      3. V `mobile/app.json` nastavi `"version": "4.1.9"` (verzije so tvoje; build številke dvigne EAS sam — `autoIncrement`, `appVersionSource: remote`), commit + push na `main` (ali reci Claudu, da odpre PR).
+      4. `eas build --profile production --platform all` (iz `mobile/`).
+      5. `eas submit --platform ios --latest` in `eas submit --platform android --latest`.
+      6. **App Store Connect** → PetPrep → **+ Version** `4.1.9` → izberi build → *What's New* EN + SL iz datoteke → *Add for Review*. **Google Play Console** → *Production* → *Create new release* → build → *Release notes* (blok `<en-US>` / `<sl>`) → *Review release* → *Start rollout*.
+      7. Pri obeh oddajah naredi še točke 1–4 spodaj (Health apps, Data safety, App Privacy, besedila dovoljenj).
+      8. Po odobritvi: `Actions → Mobile OTA update → Run workflow` z `dry_run` mora za obe platformi pokazati 📱 OTA; Claude zažene `node scripts/record-app-release.mjs`.
+      9. **Test na telefonu (4.1.9):** (a) otrok → certifikat → »Odpri PDF« vpraša »Za starše« (množenje); (b) Android, brez Health Connect: otrok → koraki → namestitev Health Connect vpraša »Za starše«; (c) crkljanje psa → sopihanje, muca → predenje; (d) aplikacija se normalno poveže (prijava, ljubljenček v živo).
    1. Google Play Console → *App content* → **Health apps** → samo `READ_STEPS` (+ `ACTIVITY_RECOGNITION`); če je v izjavi `READ_WHEELCHAIR_PUSHES`, ga odstrani.
    2. Google Play → *Data safety* → *App info and performance* → **Crash logs** (+ *Diagnostics*): collected, not shared, not linked, *App functionality*, encrypted in transit.
    3. App Store Connect → *App Privacy* → **Diagnostics → Crash Data** (+ *Other Diagnostic Data*): not linked, no tracking, *App Functionality*; preveri *Health & Fitness*.
@@ -188,6 +198,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 ## 6. Session log
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
+
+### 2026-12-06 (thread session, opus, docs only, `claude/project-thread-06h0ey`)
+- Store build 4.1.9 prepared (no build / submission — waits for David): release notes EN + SL for App Store and Google Play in new `docs/product/STORE_RELEASE_NOTES.md` (Play ≤ 500 checked), §1b.3.0 exact steps, DEPLOYMENT »Next store release« item. Only `mobile/` change since OTA 4.1.8 (`77c9c6e6`) is #1772 (HTTPS-only → native fingerprints change, no OTA until 4.1.9). `app.json` version **not** changed (David owns versions). Not verified: fingerprint change itself (the next Mobile OTA run should warn »New store build needed«); whether iOS 4.1.8 store review passed. Next: merge #1781 + Health Connect gate PR, then David's »ja« → build.
 
 ### 2026-12-06 (thread session, opus, `claude/admin-2fa-qr-*`, M0-16 follow-up)
 - David: the 2FA setup page showed only the manual key. Added a QR code of the `otpauth://` URI, rendered on the server as inline SVG (`bacon/bacon-qr-code` ^3, new dependency; no external QR service, the secret never leaves the response). Test `AdminTwoFactorTest` checks the SVG. Docs: ARCHITECTURE (admin hardening), FEATURES, HANDOFF §1b 31.
