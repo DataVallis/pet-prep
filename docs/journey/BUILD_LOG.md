@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-06 — Po zavetišču nov začetek
+
+**Kaj:** do zdaj je otrok, čigar kuža je zaradi zanemarjanja odšel v virtualno zavetišče, ostal pred zaklenjenim zaslonom za vedno — starš ni mogel narediti ničesar. Zdaj starš na kartici otroka tapne »Izberi novega ljubljenčka« in izbere kot za novega otroka: brezplačnega ljubljenčka ali nov 12-tedenski izziv s pasmo po izbiri. Otrok ne potrebuje nove kode — ko odpre aplikacijo, vidi novega ljubljenčka in najprej podpiše novo pogodbo. Stari kuža ostane v zavetišču (nakup ga ne vrne).
+**Zakaj je pomembno:** posledica ostane resnična (kuža se ne vrne), lekcija pa se ne konča z zaklenjenim telefonom — otrok lahko pokaže, da se je naučil.
+**Za koga:** 👩 *starši* — »če gre narobe, se lahko začne znova, z lažjim ljubljenčkom ali novim izzivom«; 🧒 *otroci* — »kuža, ki ga zanemariš, odide; novega dobiš samo, če ti starši zaupajo«; 💼 — vsak nov izziv po zavetišču je nov nakup.
+
 ## 2026-12-06 — Pregled aplikacije skozi oči otroka (12 tednov)
 
 **Kaj:** po hrošču »pes prede« smo celotno aplikacijo prešli kot otrok, ki 12 tednov skrbi za psa ali muco. Besedila po vrstah so že zaščitena s testi (vsak pasji stavek ima mačjo različico ali razlog, zakaj je samo pasji). Našli in popravili smo tri stvari: certifikat za muco je govoril o »sprehodih« (zdaj »igra in čiščenje stranišča«), ragdoll ni imel nobene zanimivosti »Ali si vedel?« (zdaj ima, test pa odslej zahteva zanimivosti za vsako pasmo), in »Luna je zrasel!« pri psički z dekliškim imenom (zdaj »Kuža Luna je zrasel!«).

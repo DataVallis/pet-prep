@@ -199,6 +199,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-06 (thread session, opus, `claude/project-thread-b2xfwt`, M2-07 new pet after game over)
+- Built M2-07: `POST /api/parent/children/{child}/new-pet` (`PetRestartService`) — a child whose pet is at the shelter gets a new pet chosen like for a new child (free = Breed Downgrade, paid breed = new challenge + purchase, P7) or joins an active family pet; no PIN, the signed-in child signs a new contract. App: »Izberi novega ljubljenčka« on the child card → AddChildScreen `restart` (pet choice / picker → new-pet call); the child HUD re-reads the session pet when the state serves another pet. Tests: Pest `NewPetAfterGameOverTest` (12), Jest `AddChildScreen.restart` + `ChildOverviewCard.restart`.
+- The rule is Claude's recommended option on a decision card — **waits for David's confirmation** (DECISIONS 2026-12-06). Not verified on a phone. Debt: no push to the child about the new pet; reset during illness not built (by design).
+
 ### 2026-12-06 (thread session, opus, `claude/project-thread-n1eqp7`, app review »kot otrok 12 tednov«)
 - Review of the whole app through a child's 12 weeks (dog + cat) after the dog-purr bug (#1781). Texts: the species tests (`speciesCoverage.test.ts`, backend push variants) cover app + push well — no new text leak found. Fixed: (1) the **certificate PDF told a cat's 12 weeks with »walks«** — new `certificate.sentence_cat` (play + litter box), picked from `challenge_certificates.species` (`CertificatePdfRenderer::sentenceKey`); (2) **the Ragdoll had no »Ali si vedel?« facts** (generator had no vocabulary for »at least once or twice a week«) — entry added, `ragdoll.json` = 1 grooming fact, new guard test »ships facts for every pedigree breed«; (3) »{ime} je zrasel!« read »Luna je zrasel« for a girl-named dog → »Kuža {ime} je zrasel!«.
 - Not verified: a rendered cat certificate on a phone. Bigger findings for David: thread reply (list).

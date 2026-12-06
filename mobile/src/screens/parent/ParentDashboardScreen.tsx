@@ -81,7 +81,7 @@ type Tab = 'dashboard' | 'controls';
 /** `child` set = PIN for an existing child (pet choice or re-login); unset = new child. */
 type Overlay =
   | { kind: 'none' }
-  | { kind: 'addChild'; child?: FamilyChild }
+  | { kind: 'addChild'; child?: FamilyChild; restart?: boolean }
   /** `logWalk`: opened from »Vpiši sprehod« → the detail scrolls to the log-walk card (M5-T12). */
   | { kind: 'child'; childId: number; logWalk?: boolean }
   /** `backToChildId`: opened from a child's detail → "Back" returns there (M5-F01). */
@@ -172,6 +172,8 @@ export default function ParentDashboardScreen() {
 
   const openAddChild = () => setOverlay({ kind: 'addChild' });
   const openChildPin = (child: FamilyChild) => setOverlay({ kind: 'addChild', child });
+  // M2-07: a new pet for a child whose pet went to the shelter (no PIN).
+  const openRestart = (child: FamilyChild) => setOverlay({ kind: 'addChild', child, restart: true });
   const openChild = (child: FamilyChild) => setOverlay({ kind: 'child', childId: child.id });
   const openLogWalk = (child: FamilyChild) => {
     setActiveTab('dashboard');
@@ -243,6 +245,7 @@ export default function ParentDashboardScreen() {
       return (
         <AddChildScreen
           child={overlay.child}
+          restart={overlay.restart === true}
           onBack={() => {
             closeOverlay();
             void dashboard.refetch();
@@ -386,6 +389,7 @@ export default function ParentDashboardScreen() {
                 onOpen={openChild}
                 onLogWalk={openLogWalk}
                 onChildPin={openChildPin}
+                onRestart={openRestart}
                 onOpenChallenge={() => openChallenge()}
                 onUpgradeChallenge={(petId) => openChallenge(undefined, petId)}
               />
