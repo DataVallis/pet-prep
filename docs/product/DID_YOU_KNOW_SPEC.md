@@ -100,4 +100,4 @@ Kategorije: Izvor, Telo, Značaj, Gibanje, Prehrana, Nega, Šolanje, Družina (s
 1. **R09a vsebina:** 40 + 40 zanimivosti (border collie, maine coon), preverjanje, Davidova odobritev.
 2. **R09b strežnik + administracija.**
 3. **R09c otrok** (okno, čip, Moja pasma).
-4. **R09d starš** (kartica, vodnik; samo pasme družine).
+4. **R09d starš** (kartica, vodnik; samo pasme družine) — *zgrajeno 2026-12-06 (app only; »Naslednja« označi prikazano zanimivost kot prebrano za starša; glava vodnika brez »FCI št. · skupina«, ker API tega podatka z virom nima).*

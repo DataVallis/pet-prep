@@ -13,6 +13,11 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 **Kaj:** igra z žogo ni več samo za veselje. Kuža se prinašanja uči postopoma — prvi trije krogi na dan mu dodajo po 10 %, po približno štirih dneh zna. Potem vsak krog žoge šteje 10 % dnevnega gibanja, a največ 40 % na dan in največ en krog na 10 minut. Vsaj 60 % mora ostati pravi sprehod s telefonom v žepu — in dan samo z igro je še vedno dan brez sprehoda.
 **Zakaj je pomembno:** pravi pes se igre nauči, igra prinašanja je resnično gibanje, a sprehoda ne nadomesti. Otrok dobi nagrado za trud pri učenju, izdelek pa ostane zvest bistvu: hoditi z njim.
 **Kako povedati:** 🧒 »Nauči kužka prinašati — ko zna, ti igra pomaga pri dnevnem gibanju.« · 👩 »Igra šteje največ 40 % gibanja; brez pravega sprehoda kuža zboli kot prej.« · 🛠 »Brez novih AI posnetkov, samo pravila na strežniku in vrstica na zaslonu — gre z OTA.«
+## 2026-12-06 — »Ali ste vedeli?« tudi za starše
+
+**Kaj:** starš ima zdaj na Pregledu mirno kartico z eno preverjeno zanimivostjo o pasmi svojega ljubljenčka (z virom, ki ga lahko odpre) in »Vodnik po pasmi« z vsemi zanimivostmi — tudi o družini in zdravju (z opombo, da ni veterinarsko preverjeno). Preklop »Kar bere otrok« pokaže, katere zanimivosti je otrok že prebral.
+**Zakaj je pomembno:** starš se uči skupaj z otrokom, ne da bi ga kaj prekinjalo (brez oken, brez obvestil), in dobi iztočnico za pogovor: »Si vedel, da …?«. Vsebina je ista, ki jo David odobri v administraciji — nič novega brez vira.
+**Kako povedati:** 👩 »Kaj bere vaš otrok o svojem kužku? Zdaj vidite tudi vi — in dobite svoje zanimivosti o pasmi, vsako z virom.« · 💼 »Vsebina z viri postane skupni prostor otroka in starša — osnova za Fazo 2 (pomoč pri izbiri prave živali).« · 🛠 »Brez spremembe strežnika: isti API, druga publika.«
 
 ---
 
