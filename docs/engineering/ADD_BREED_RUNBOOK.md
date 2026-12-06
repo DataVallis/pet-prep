@@ -307,7 +307,7 @@ First breed on `main`: Border Collie, 6 variants (David approved 2026-10-26; PR 
 exactly the named variants. **Colour hints** (`BreedPortraitService::COLOUR_HINTS`) add a sentence to the edit prompt
 for colours that models get wrong: dilute *blue* (slate blue-grey, visibly lighter than black — not for merle / roan /
 speckled / ticked blues), *blue merle* (blue-grey base with black patches), *lilac / lavender*, *liver / chocolate* and
-*sable*; colours without a hint keep a byte-identical prompt and hash. For the Border Collie the hints make
+*sable*; colours without a hint keep a byte-identical prompt and hash. **Per breed + colour hints** (`BreedPortraitService::BREED_COLOUR_HINTS`, key `<breed>:<colour key>`, David 2026-12-06) add one more sentence for single colours that failed twice with the general prompt (the `needs-david` rows of `COLOUR_REVIEW.md`); the seed per breed + colour is fixed, so a redo without a prompt change returns the same image — change the hint, not just `force`. For the Border Collie the hints make
 `blue-white`, `blue-merle-white` and `sable-white` stale (kept; redo only what David rejects).
 
 ```bash
