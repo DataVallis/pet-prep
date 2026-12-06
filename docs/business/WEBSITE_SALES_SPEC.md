@@ -103,7 +103,7 @@ Testni ID-ji (Stripe test, 17. 11. 2026): izdelek bona `prod_Ve7EBi9SnjHz6l` / c
 3. Testni nakup bona in kompleta s kartico `4242 4242 4242 4242`, testno vračilo.
 4. Nato Claude ustvari izdelka in webhook v živem načinu; ti zamenjaš ključe v `.env` in nastaviš `STRIPE_ACCEPT_TEST_MODE=false`.
 5. E-naslov za podporo v Stripe (Business details), ki ga res bereš (Link eskalira; brez odgovora v 48 h lahko sam vrne denar).
-6. Pogoji uporabe in politika zasebnosti na petprep.si: odstavek o bonih in o e-naslovu kupca.
+6. Pogoji uporabe in politika zasebnosti na petprep.si: odstavek o bonih in o e-naslovu kupca — besedilo v spletnem PR-ju #798 (6. 12. 2026, 15 jezikov), pravni pregled M5-06 še odprt.
 7. PDF-ji kompleta: `npm run kit:build` v `pet-prep-website`, nato **Izdelki → Naloži PDF** (ali `shop:import-files`).
 8. Ko je aplikacija v trgovinah: stikalo »Darilni boni« v adminu in `NEXT_PUBLIC_FEATURE_GIFT=1`.
 
