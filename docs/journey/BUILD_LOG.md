@@ -8,6 +8,14 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-06 — Kuža se uči prinašati
+
+**Kaj:** igra z žogo ni več samo za veselje. Kuža se prinašanja uči postopoma — prvi trije krogi na dan mu dodajo po 10 %, po približno štirih dneh zna. Potem vsak krog žoge šteje 10 % dnevnega gibanja, a največ 40 % na dan in največ en krog na 10 minut. Vsaj 60 % mora ostati pravi sprehod s telefonom v žepu — in dan samo z igro je še vedno dan brez sprehoda.
+**Zakaj je pomembno:** pravi pes se igre nauči, igra prinašanja je resnično gibanje, a sprehoda ne nadomesti. Otrok dobi nagrado za trud pri učenju, izdelek pa ostane zvest bistvu: hoditi z njim.
+**Kako povedati:** 🧒 »Nauči kužka prinašati — ko zna, ti igra pomaga pri dnevnem gibanju.« · 👩 »Igra šteje največ 40 % gibanja; brez pravega sprehoda kuža zboli kot prej.« · 🛠 »Brez novih AI posnetkov, samo pravila na strežniku in vrstica na zaslonu — gre z OTA.«
+
+---
+
 ## 2026-12-06 — Po zavetišču nov začetek
 
 **Kaj:** do zdaj je otrok, čigar kuža je zaradi zanemarjanja odšel v virtualno zavetišče, ostal pred zaklenjenim zaslonom za vedno — starš ni mogel narediti ničesar. Zdaj starš na kartici otroka tapne »Izberi novega ljubljenčka« in izbere kot za novega otroka: brezplačnega ljubljenčka ali nov 12-tedenski izziv s pasmo po izbiri. Otrok ne potrebuje nove kode — ko odpre aplikacijo, vidi novega ljubljenčka in najprej podpiše novo pogodbo. Stari kuža ostane v zavetišču (nakup ga ne vrne).

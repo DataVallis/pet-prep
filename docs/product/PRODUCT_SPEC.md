@@ -98,6 +98,7 @@
 - **Hard stop / bolezen:** metrike so zamrznjene.
 - **Pred podpisom pogodbe** (nerojen pes, §3) se nič ne zgodi: brez upadanja, higienskih dogodkov, zaključka dneva in eskalacije.
 - **Anti-cheat koraki:** zavrnemo prirastke > 200 korakov / min.
+- **Igra »prinesi« (M5-R12, David 6. 12. 2026):** pes se prinašanja uči z igro z žogo (prvi 3 krogi na dan, +10 % vsak, 100 % = zna). Ko zna, vsak krog doda **10 % današnjega cilja korakov** otroku, ki je igral — največ **40 % na dan** (vsaj 60 % ostane pravi sprehod) in največ en štet krog na 10 min. Dan samo s koraki igre je za bolezen zaradi sprehoda **dan brez sprehoda**. Muce ne prinašajo. Podrobnosti: `GAMES_SPEC.md` §4.5, `config/fetch.php`.
 - **(D)** Spec omenja tudi "5.000 korakov" (MVP.docx) — veljavno je 4.000 / 10.000 iz MAIN dokumenta.
 - Vse številke iz tabele (hitrosti, cilji korakov, število dogodkov, okna hranjenja 06:00–10:00 in 17:00–21:00, voda: prag žeje 60 %, razmik ≥ 3 h in pričakovano 3× / dan za oceno) so v tabeli `breed_configs` in jih admin spreminja v Filamentu — ne v kodi (M1-06).
 

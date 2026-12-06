@@ -6190,6 +6190,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -7264,6 +7276,18 @@ export interface operations {
                                  */
                                 scene: "playing" | null;
                             };
+                            /**
+                             * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                             *     once learned today's fetch steps of the daily maximum and the next counted round.
+                             */
+                            fetch: {
+                                progress: number;
+                                learned: boolean;
+                                learn_rounds_left: number;
+                                steps_today: number;
+                                steps_max: number;
+                                next_steps_at: string | null;
+                            } | null;
                         } | null;
                         /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                         wand: {
@@ -8359,6 +8383,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -9452,6 +9488,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -10545,6 +10593,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -11638,6 +11698,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -12731,6 +12803,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -13828,6 +13912,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -14925,6 +15021,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -16022,6 +16130,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -17119,6 +17239,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -18216,6 +18348,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -19309,6 +19453,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -20402,6 +20558,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -21499,6 +21667,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -22592,6 +22772,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -23689,6 +23881,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -24782,6 +24986,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -25879,6 +26095,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -26976,6 +27204,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -28073,6 +28313,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -29170,6 +29422,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -30267,6 +30531,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -35171,6 +35447,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -36246,6 +36534,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {

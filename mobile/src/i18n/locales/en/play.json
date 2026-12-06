@@ -38,6 +38,16 @@
       "stars": "Balls caught: {{stars}} of 3"
     }
   },
+  "fetch": {
+    "learning": "Your pup is learning to fetch: {{percent}}%",
+    "roundsLeft_one": "{{count}} more practice round today.",
+    "roundsLeft_other": "{{count}} more practice rounds today.",
+    "tomorrow": "Enough practice for today. Keep going tomorrow.",
+    "learned": "Your pup can fetch!",
+    "steps": "Play today: {{steps}} of {{max}} exercise steps",
+    "nextAt": "The next round counts at {{clock}}.",
+    "full": "Play counts the most it can today. Time for a walk too!"
+  },
   "cuddle": {
     "invite": "Your pup snuggles up to you. Give them a cuddle?",
     "start": "Cuddle",

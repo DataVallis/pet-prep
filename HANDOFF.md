@@ -199,6 +199,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-06 (thread session, opus, `claude/project-thread-2vvevc`, M5-R12 fetch game)
+- Built M5-R12 (David picked »learn, then up to 40 % of steps« on a decision card): `FetchService` + `config/fetch.php` — a dog's ball round teaches fetch (3 learning rounds a day × +10 %, `pets.fetch_progress`); once learned a round adds 10 % of today's step goal to the child's walk (`pet_daily_steps.fetch_steps` ⊂ `manual_steps`), max 40 % a day, one counted round per 10 min; a day with only fetch steps still triggers the walk illness. Cats untouched. App: fetch lines on the ball result card (`fetchLines`, `play:fetch.*`, SL + EN). No new AI media. Tests: Pest `FetchGameTest`, Jest `fetch.test.ts` + `BallGameV2.test.tsx`.
+- Not verified on a phone. Debt: parents don't see the fetch share of the walk yet (report / dashboard); breed differences (brachycephalic heat) not modelled; family export does not list `fetch_steps` separately.
+
 ### 2026-12-06 (thread session, opus, `claude/project-thread-b2xfwt`, M2-07 new pet after game over)
 - Built M2-07: `POST /api/parent/children/{child}/new-pet` (`PetRestartService`) — a child whose pet is at the shelter gets a new pet chosen like for a new child (free = Breed Downgrade, paid breed = new challenge + purchase, P7) or joins an active family pet; no PIN, the signed-in child signs a new contract. App: »Izberi novega ljubljenčka« on the child card → AddChildScreen `restart` (pet choice / picker → new-pet call); the child HUD re-reads the session pet when the state serves another pet. Tests: Pest `NewPetAfterGameOverTest` (12), Jest `AddChildScreen.restart` + `ChildOverviewCard.restart`.
 - The rule is Claude's recommended option on a decision card — **waits for David's confirmation** (DECISIONS 2026-12-06). Not verified on a phone. Debt: no push to the child about the new pet; reset during illness not built (by design).

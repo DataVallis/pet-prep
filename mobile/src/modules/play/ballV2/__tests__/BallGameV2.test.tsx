@@ -33,8 +33,11 @@ const URLS = {
   fetching: 'https://api.petprep.si/m/ball_fetching.mp4?v=1',
 };
 
-function ballView(settings: { media_display?: 'video' | 'picture'; game_feedback?: boolean } = {}): ChildPetView {
-  const base = normalizeChildState(makeLiveChildState({ play: makePlayState(), settings }), 0, Date.parse('2026-10-04T12:00:00+02:00'));
+function ballView(
+  settings: { media_display?: 'video' | 'picture'; game_feedback?: boolean } = {},
+  fetch: NonNullable<Parameters<typeof makePlayState>[0]>['fetch'] = null,
+): ChildPetView {
+  const base = normalizeChildState(makeLiveChildState({ play: makePlayState({ fetch }), settings }), 0, Date.parse('2026-10-04T12:00:00+02:00'));
   const media = normalizePetMedia(
     makeMedia({
       status: 'ready',
@@ -135,6 +138,18 @@ describe('BallGameV2 (GAMES_SPEC §4.3)', () => {
     expect(screen.getByTestId(`${ID}-top-line`).props.children).toBe('Povleci in spusti žogo!');
   });
 
+  it('the result shows the fetch progress of a learning dog (M5-R12)', async () => {
+    renderGame(ballView({}, { progress: 30, learned: false, learn_rounds_left: 0, steps_today: 0, steps_max: 0, next_steps_at: null }));
+    deckReady();
+    layoutField();
+    await oneThrow();
+    await oneThrow();
+    await oneThrow();
+    expect(screen.getByTestId(`${ID}-done`)).toBeTruthy();
+    expect(screen.getByTestId(`${ID}-fetch-0`).props.children).toBe('Kuža se uči prinašati: 30 %');
+    expect(screen.getByTestId(`${ID}-fetch-1`).props.children).toBe('Za danes se je naučil dovolj. Jutri vadita naprej.');
+  });
+
   it('a whole round: throw → run → call → return → catch, ×3, one report, »Še en krog«', async () => {
     const { onFinished } = renderGame(ballView());
     deckReady();
@@ -172,6 +187,8 @@ describe('BallGameV2 (GAMES_SPEC §4.3)', () => {
     expect(screen.getByTestId(`${ID}-done`)).toBeTruthy();
     expect(screen.getByText('Bravo! Kuža je ves vesel.')).toBeTruthy();
     expect(screen.getByLabelText('Ujete žoge: 2 od 3')).toBeTruthy();
+    // A pet without `play.fetch` (older server) shows no fetch line.
+    expect(screen.queryByTestId(`${ID}-fetch-0`)).toBeNull();
 
     fireEvent.press(screen.getByTestId(`${ID}-again`));
     expect(screen.queryByTestId(`${ID}-done`)).toBeNull();
