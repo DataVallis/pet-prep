@@ -56,7 +56,8 @@
         "fr": "Lun.–ven. 8 h–17 h, sam. 8 h–13 h, fermé le dimanche. Chiens et chats : consultation, vaccination, laboratoire, échographie, chirurgie, pose de puce électronique, pharmacie.",
         "es": "Lun–vie 8:00–17:00 h, sáb 8:00–13:00 h, domingo cerrado. Perros y gatos: consulta, vacunación, laboratorio, ecografía, cirugía, microchip, farmacia.",
         "it": "Lun–ven 08:00–17:00, sab 08:00–13:00, chiuso domenica. Cani e gatti: visite, vaccinazioni, laboratorio, ecografia, chirurgia, microchip, farmacia.",
-        "pt": "Seg–sex 8h00–17h00, sáb 8h00–13h00, dom encerrado. Cães e gatos: consulta, vacinação, laboratório, ecografia, cirurgia, colocação de microchip, farmácia."
+        "pt": "Seg–sex 8h00–17h00, sáb 8h00–13h00, dom encerrado. Cães e gatos: consulta, vacinação, laboratório, ecografia, cirurgia, colocação de microchip, farmácia.",
+        "nl": "Ma–vr 08.00–17.00 uur, za 08.00–13.00 uur, zondag gesloten. Honden en katten: consult, vaccinatie, laboratorium, echografie, operaties, chippen, apotheek."
       }
     },
     {
@@ -85,7 +86,8 @@
         "fr": "Vétérinaire mobile desservant Accra, Tema et Kasoa. Lun.–sam. 8 h–18 h ; en cas d’urgence, appelez ou écrivez sur WhatsApp ; il vous oriente vers une clinique s’il ne peut pas se déplacer.",
         "es": "Veterinario móvil en Accra, Tema y Kasoa. Lun–sáb 8:00–18:00 h; para urgencias, llama o escribe por WhatsApp; si no pueden acudir, derivan a una clínica.",
         "it": "Veterinario mobile a Accra, Tema e Kasoa. Lun–sab 08:00–18:00; per le urgenze telefonare o scrivere su WhatsApp, indirizza a una clinica se non può intervenire.",
-        "pt": "Veterinário móvel que serve Accra, Tema e Kasoa. Seg–sáb 8h00–18h00; em caso de urgência, liga ou envia mensagem por WhatsApp; se não puder atender, encaminha para uma clínica."
+        "pt": "Veterinário móvel que serve Accra, Tema e Kasoa. Seg–sáb 8h00–18h00; em caso de urgência, liga ou envia mensagem por WhatsApp; se não puder atender, encaminha para uma clínica.",
+        "nl": "Mobiele dierenarts in Accra, Tema en Kasoa. Ma–za 08.00–18.00 uur; bel of stuur bij spoed een WhatsApp-bericht; als ze niet kunnen komen, verwijzen ze je door naar een kliniek."
       }
     },
     {
@@ -115,7 +117,8 @@
         "fr": "Clinique vétérinaire universitaire pour petits animaux ; appelez le standard de l’université pour confirmer les horaires.",
         "es": "Clínica veterinaria universitaria de pequeños animales; llama a la línea de la universidad para confirmar el horario.",
         "it": "Clinica veterinaria universitaria per piccoli animali; telefonare al centralino dell’università per confermare gli orari.",
-        "pt": "Clínica veterinária universitária para animais de companhia; liga para a linha da universidade para confirmar o horário."
+        "pt": "Clínica veterinária universitária para animais de companhia; liga para a linha da universidade para confirmar o horário.",
+        "nl": "Universitaire dierenkliniek voor kleine huisdieren; bel het nummer van de universiteit om de openingstijden na te vragen."
       }
     },
     {
@@ -144,7 +147,8 @@
         "fr": "Hôpital universitaire avec unité de soins intensifs, services d’hospitalisation de nuit et pension pour animaux ; appelez avant de venir pour connaître les horaires.",
         "es": "Hospital universitario docente con unidad de cuidados intensivos, salas de ingreso nocturno y hotel para mascotas; llama antes para consultar el horario.",
         "it": "Ospedale didattico universitario con terapia intensiva, reparti di degenza notturna e pensione per animali; telefonare in anticipo per gli orari.",
-        "pt": "Hospital universitário de ensino com unidade de cuidados intensivos, internamento noturno e alojamento para animais de estimação; liga antes para saber o horário."
+        "pt": "Hospital universitário de ensino com unidade de cuidados intensivos, internamento noturno e alojamento para animais de estimação; liga antes para saber o horário.",
+        "nl": "Universitair dierenziekenhuis met intensive care, nachtopname en een dierenpension; bel vooraf voor de openingstijden."
       }
     },
     {
@@ -173,7 +177,8 @@
         "fr": "Clinique vétérinaire avec pharmacie, laboratoire et bloc opératoire, destinée au personnel de l’armée de l’air et à l’ensemble de la région Ouest ; contactez l’armée de l’air ghanéenne pour connaître les horaires.",
         "es": "Clínica veterinaria con farmacia, laboratorio y quirófano, pensada para el personal de la Fuerza Aérea y el conjunto de la región Oeste; consulta el horario con la Fuerza Aérea de Ghana.",
         "it": "Clinica veterinaria con farmacia, laboratorio e sala operatoria, destinata al personale dell’aeronautica e a tutta la Western Region; per gli orari contattare la Ghana Air Force.",
-        "pt": "Clínica veterinária com farmácia, laboratório e bloco operatório, destinada ao pessoal da Força Aérea e a toda a Região Ocidental; contacta a Força Aérea do Gana para saber o horário."
+        "pt": "Clínica veterinária com farmácia, laboratório e bloco operatório, destinada ao pessoal da Força Aérea e a toda a Região Ocidental; contacta a Força Aérea do Gana para saber o horário.",
+        "nl": "Dierenkliniek met apotheek, laboratorium en operatiekamer, bedoeld voor personeel van de luchtmacht en de bredere Western Region; neem contact op met de Ghana Air Force voor de openingstijden."
       }
     }
   ],

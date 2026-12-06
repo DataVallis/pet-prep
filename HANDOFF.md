@@ -190,6 +190,8 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 ### 2026-12-05 (thread session, opus, `claude/project-thread-5d1vhw`, Actions minutes — DEPLOYMENT D37)
 - Actions stopped on the spending limit. Measured 12-01→12-05: ~1,660 job-min here (Pest 6 shards ≈ 1,240, of which push to main 747), website ~630 (PR `next build` 29 min). Push to `main` now defers all suites to the daily production run; OTA no-op on push removed. Harness green (395). Not verified on GitHub (Actions blocked until billing is fixed). Website PR does the same for its build. Next: measure minutes for a week after billing is fixed.
+### 2026-12-05 (thread session, opus, `claude/youtube-cover-*`)
+- YouTube reels po Davidovi pripombi (temna naslovnica, črn prvi okvir, ni na seznamu): skripta pred nalaganjem odreže temen začetek (ffmpeg signalstats, prve 3 s), nastavi sličico (`Sličica:` v `.md` ali samodejno najsvetlejši umirjen okvir, `thumbnails.set`); seznam »PetPrep Reels« David ureja ročno (»ni treba, bom sam ročno dodajal na playliste«), zato koda tega ne počne in nov žeton ni potreben; workflow namesti ffmpeg (`ci-install-ffmpeg.sh`), nov vhod `fix` za že objavljen video. Testi +4. Ni preverjeno: ali Shorts vir pokaže sličico po meri. Naslednje: po merge `fix` za Suki (W3z_eNWrd2I).
 
 ### 2026-12-05 (thread session, opus, docs, odgovori O1–O7)
 - CHAPTERS_SPEC po Davidovih odgovorih: staranje se po poglavju ustavi + nov §2a »želja za naslednje poglavje« (kartica otroku, želja staršu prek Želja, stikalo v Nadzoru), kastracija odstranjena, O3–O7 potrjeni; BUSINESS_MODEL, DECISIONS, ROADMAP. Naslednje: viri + strokovni pregled poglavja 3, potem API pogodba.
