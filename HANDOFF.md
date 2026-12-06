@@ -187,6 +187,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-06 (thread, opus, `fix/cuddle-dog-no-purr`)
+- David: »pes baje prede ko ga božaš«. Res — crkljanje v2 je vsem vrstam predvajalo `purr.wav`. Zdaj `cuddleContentSound(species)`: muca `purr`, pes / neznana vrsta nov `pant.wav` (tiho sopihanje, `generate-game-sounds.sh`). Samo JS + zvok → pride z OTA po naslednjem dnevnem deployu. Ni preverjeno na telefonu.
+
 ### 2026-12-05 (orchestrator, opus, + subagents sonnet / haiku; website PR #783, #785; docs `claude/admiring-darwin-wxn6zq`)
 - Pregled website PR #782 (PetPrep d.o.o. kot upravljavec; podagent sonnet): vsebina v redu v vseh 15 jezikih, ni prikaza ID za DDV. **CI spletne strani je pokvarjen za vse PR-je:** `next build` (~16 000 strani) traja ~28 min > `timeout-minutes: 25`, z 45 min (#783, haiku) pa runner ostane brez diska (`No space left on device`). Popravek (čiščenje diska + 45 min, nadomesti #783) dela ločena seja v oblaku (sonnet). Nato v2 #782 (cherry-pick, QA krog opus) in v2 #785.
 - `pet-prep` je zaseben → »Registry sync« / »Care sync« na spletni strani padata od 4. 12. Website PR #785 (sonnet) bere z `secrets.PETPREP_READ_TOKEN`; čaka na CI popravek in Davidov žeton (§1b.29). Odločitvi v DECISIONS: žeton; Stripe ostane na s.p. (besedilo o prodajalcu bonov na strani pride po #782).

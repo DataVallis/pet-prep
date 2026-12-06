@@ -3,6 +3,7 @@ import {
   CUDDLE_HEART_MS,
   CUDDLE_PAUSE_MS,
   CUDDLE_START,
+  cuddleContentSound,
   cuddleCues,
   cuddleLine,
   cuddleNextTick,
@@ -38,7 +39,7 @@ describe('cuddles v2', () => {
     expect(state).toMatchObject({ phase: 'paused', hearts: 1, fillMs: 0 });
     expect(cuddleLine(state)).toBe('wait');
     expect(cues.filter((c) => c.kind === 'haptic').length).toBe(5);
-    expect(cues.filter((c) => c.kind === 'purr').length).toBe(2);
+    expect(cues.filter((c) => c.kind === 'content').length).toBe(2);
     expect(cues).toContainEqual({ kind: 'heart', hearts: 1 });
     const at = cuddleNextTick(state);
     expect(at).toBe(3051 + CUDDLE_PAUSE_MS);
@@ -101,5 +102,13 @@ describe('cuddles v2', () => {
     expect(sr).toMatchObject({ hearts: 1, phase: 'paused', pausedAt: 0 });
     expect(cuddleStep(sr, { type: 'complete', at: 10 })).toBe(sr);
     expect(cuddleStep(sr, { type: 'tick', at: CUDDLE_PAUSE_MS }).phase).toBe('ask');
+  });
+});
+
+describe('cuddle contented sound', () => {
+  it('a cat purrs, a dog (or an unknown species) pants — dogs never purr', () => {
+    expect(cuddleContentSound('cat')).toBe('purr');
+    expect(cuddleContentSound('dog')).toBe('pant');
+    expect(cuddleContentSound(null)).toBe('pant');
   });
 });

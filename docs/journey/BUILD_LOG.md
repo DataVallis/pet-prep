@@ -8,6 +8,14 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-06 — Psi ne predejo
+
+**Kaj:** otrok je pri crkljanju psa opazil, da pes »prede«. Igra crkljanja je bila skupna psu in muci in je obema predvajala isti zvok predenja. Zdaj muca prede, pes pa tiho, zadovoljno sopiha (»hah-hah«) — nov zvok, sintetiziran kot vsi ostali zvoki v igri, brez tujih posnetkov.
+**Zakaj je pomembno:** PetPrep uči, kakšna je prava žival. Napačen zvok je drobna napaka, a otrok jo opazi takoj — in ravno to je dokaz, da otroci pozorno spremljajo, kako se žival odziva.
+**Kako povedati:** 🧒 »Ko pobožaš kužka, ti zadovoljno zasopiha — muca pa zaprede.« · 👩 »Tudi zvoki so pravi za vrsto živali; napako je opazil otrok testerja in popravljena je bila isti dan.« · 📣 »Otrok nas je popravil: psi ne predejo. 🐶«
+
+---
+
 ## 2026-12-03 — Ko AI model za preverjanje izgine čez noč
 
 **Kaj:** od ~2. 12. 2026 noben AI pregled kakovosti slik in posnetkov ni uspel: ponudnik (OpenRouter prek fal) je umaknil model Gemini 2.5 Flash in vsak klic je vrnil napako. Sistem je bil narejen tako, da se v tem primeru »odpre« — vsebina se je pokazala z oznako »ni AI-preverjeno«, otroci niso ostali brez ljubljenčka. David je 3. 12. odobril Gemini 3.8 Flash. Pravi klici fal so pokazali: slika ≈ 0,0015 $, posnetek ≈ 0,0048 $ — a prvi preizkus posnetka je bil odrezan sredi odgovora, ker novi model »razmišlja« znotraj omejitve dolžine odgovora. Meja je zdaj 2000 žetonov, rezervacija proračuna 0,011 $ na klic; odrezan odgovor se ne ponavlja (isti odgovor bi stal enako), branje odgovora pa vzame zadnji JSON blok namesto vsega med prvim in zadnjim oklepajem. *Načrt:* ponovno preverjanje vsebin, ki so nastale med izpadom (ROADMAP M5-T18b), po Davidovem OK.

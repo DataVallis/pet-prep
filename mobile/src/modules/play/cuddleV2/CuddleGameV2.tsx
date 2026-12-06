@@ -8,7 +8,7 @@
  * - Full screen: the pet's `playing` / `idle` loop edge to edge (`ClipDeck`, one role), three
  *   hearts at the top under the one game line.
  * - Strokes (Pan on the UI thread, samples handed to JS) feed the pure `cuddleMachine.ts`; hearts
- *   trail the finger (Skia), a soft haptic every 0.5 s, a purr every second, a heart sound when
+ *   trail the finger (Skia), a soft haptic every 0.5 s, a contented sound every second (a cat purrs, a dog pants softly), a heart sound when
  *   a heart is full; ✋ »Počakaj …« until the finger lifts; after the pause the pet asks 💗 »Še!«.
  * - »Lažje kretnje« / screen reader: the »Pobožaj« button (hold = slow stroking, let go = the
  *   pause; a screen reader's activate fills the heart).
@@ -45,6 +45,7 @@ import {
   CUDDLE_HEARTS,
   CUDDLE_HOLD_TICK_MS,
   CUDDLE_START,
+  cuddleContentSound,
   cuddleCues,
   cuddleLine,
   cuddleNextTick,
@@ -68,7 +69,6 @@ export interface CuddleGameV2Props {
 
 const S = CUDDLE_V2_STRINGS;
 const TRAIL = 6;
-const CUDDLE_SOUNDS: readonly GameSound[] = ['purr', 'heart', 'chime'];
 const SPAWN_EVERY_MS = 140;
 const HEART_RISE_MS = 900;
 /** A heart, centred on (0, 0), ~28 pt wide. */
@@ -108,7 +108,9 @@ export default function CuddleGameV2({ view, reduceMotion, onDone, onClose, onMe
   const [hasPicture] = useState(() => cuddleHasPicture(media));
   const clock = useGameClock();
   const queue = useClipQueue(clock.now);
-  const fx = useGameFx(gameFeedbackOf(view), CUDDLE_SOUNDS);
+  const contentSound = cuddleContentSound(view.pet.species);
+  const sounds = useMemo<readonly GameSound[]>(() => [contentSound, 'heart', 'chime'], [contentSound]);
+  const fx = useGameFx(gameFeedbackOf(view), sounds);
   const line = useGameLine();
   const feedback = useRef<FeedbackHandle>(null);
   const [game, setGame] = useState<CuddleState>(CUDDLE_START);
@@ -161,7 +163,7 @@ export default function CuddleGameV2({ view, reduceMotion, onDone, onClose, onMe
       setGame(next);
       for (const cue of cuddleCues(prev, next)) {
         if (cue.kind === 'haptic') fx.haptic('tap');
-        else if (cue.kind === 'purr') fx.sound('purr');
+        else if (cue.kind === 'content') fx.sound(contentSound);
         else if (cue.kind === 'heart') {
           fx.sound('heart');
           fx.haptic('success');
@@ -176,7 +178,7 @@ export default function CuddleGameV2({ view, reduceMotion, onDone, onClose, onMe
         }
       }
     },
-    [fx],
+    [fx, contentSound],
   );
   useEffect(() => {
     const l = cuddleLine(game);

@@ -261,7 +261,7 @@ Pravila (verjetnost, napredek, učinki potty / place) se med ukazi ne razlikujej
 | Korak | Ljubljenček | Sloj | Otrok |
 |---|---|---|---|
 | začetek | zanka `playing` (sicer `idle`) | vrstica »Božaj počasi, 3 sekunde.« (≥ 2,5 s); tri srca ♡♡♡ zgoraj | — |
-| božanje | zanka | sled srčkov za prstom (skia), srce se polni 0 → 3 s; tiho »predenje«/mehka haptika vsakih 0,5 s | počasi vleče prst po ljubljenčku |
+| božanje | zanka | sled srčkov za prstom (skia), srce se polni 0 → 3 s; tih zadovoljen zvok vsako 1 s (muca: »predenje«, pes: tiho sopihanje »hah-hah« — psi ne predejo, David 6. 12. 2026) / mehka haptika vsakih 0,5 s | počasi vleče prst po ljubljenčku |
 | prehitro (hitrost > 900 pt/s) | zanka | srce se ne polni; ikona 🐢 (≥ 2 s) | upočasni |
 | po 3 s | zanka | srce polno → ikona ✋ »Počakaj …« (≥ 2 s) | **dvigne prst** |
 | premor ≥ 1 s | zanka | ob ljubljenčku mehurček 💗 »Še!« (ljubljenček »prosi za več«) + haptika | nadaljuje |

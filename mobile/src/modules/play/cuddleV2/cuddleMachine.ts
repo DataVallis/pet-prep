@@ -1,7 +1,7 @@
 /**
  * Cuddles v2 — the 3-second rule (GAMES_SPEC §4.4, C1, David 2026-10-30), pure. App only: the
  * server still gets ONE `POST /api/child/pet/play {kind: "cuddle"}` per finished cuddle (it
- * never checked strokes). Dog and cat alike.
+ * never checked strokes). Dog and cat alike — except the contented sound (`cuddleContentSound`).
  *
  * Three hearts. A heart fills while the child strokes SLOWLY (≤ `CUDDLE_MAX_SPEED_PT_S`; only
  * finger movement fills — `move` samples, each worth at most `CUDDLE_MAX_SAMPLE_MS`) for
@@ -22,9 +22,9 @@ export const CUDDLE_MAX_SPEED_PT_S = 900;
 /** One move sample fills at most this long (a finger resting between samples doesn't fill). */
 export const CUDDLE_MAX_SAMPLE_MS = 120;
 export const CUDDLE_TOO_FAST_MS = 2_000;
-/** Soft haptic every 0.5 s of filling, a purr every 1 s (§4.4). */
+/** Soft haptic every 0.5 s of filling, a contented sound every 1 s (§4.4). */
 export const CUDDLE_HAPTIC_EVERY_MS = 500;
-export const CUDDLE_PURR_EVERY_MS = 1_000;
+export const CUDDLE_CONTENT_EVERY_MS = 1_000;
 /** The hold button's tick (it fills like slow stroking). */
 export const CUDDLE_HOLD_TICK_MS = 100;
 
@@ -119,13 +119,13 @@ export function cuddleNextTick(state: CuddleState): number | null {
 
 export type CuddleCue =
   | { kind: 'haptic' }
-  | { kind: 'purr' }
+  | { kind: 'content' }
   | { kind: 'heart'; hearts: number }
   | { kind: 'ask' }
   | { kind: 'tooFast' }
   | { kind: 'done' };
 
-/** Total fill (ms) over the whole cuddle — the haptic / purr rhythm runs on it. */
+/** Total fill (ms) over the whole cuddle — the haptic / contented-sound rhythm runs on it. */
 function total(state: CuddleState): number {
   return state.hearts * CUDDLE_HEART_MS + state.fillMs;
 }
@@ -138,13 +138,21 @@ export function cuddleCues(prev: CuddleState, next: CuddleState): CuddleCue[] {
   const b = total(next);
   if (b > a) {
     if (Math.floor(b / CUDDLE_HAPTIC_EVERY_MS) > Math.floor(a / CUDDLE_HAPTIC_EVERY_MS) && next.hearts === prev.hearts) cues.push({ kind: 'haptic' });
-    if (Math.floor(b / CUDDLE_PURR_EVERY_MS) > Math.floor(a / CUDDLE_PURR_EVERY_MS) && next.hearts === prev.hearts) cues.push({ kind: 'purr' });
+    if (Math.floor(b / CUDDLE_CONTENT_EVERY_MS) > Math.floor(a / CUDDLE_CONTENT_EVERY_MS) && next.hearts === prev.hearts) cues.push({ kind: 'content' });
   }
   if (next.hearts > prev.hearts && next.phase !== 'done') cues.push({ kind: 'heart', hearts: next.hearts });
   if (prev.phase !== 'ask' && next.phase === 'ask') cues.push({ kind: 'ask' });
   if (prev.tooFastUntil === null && next.tooFastUntil !== null) cues.push({ kind: 'tooFast' });
   if (prev.phase !== 'done' && next.phase === 'done') cues.push({ kind: 'done' });
   return cues;
+}
+
+/**
+ * The contented sound while a heart fills: a cat purrs, a dog pants softly (dogs don't purr —
+ * David 2026-12-06). An unknown species (`null`) is treated as a dog, the default pet.
+ */
+export function cuddleContentSound(species: 'dog' | 'cat' | null): 'purr' | 'pant' {
+  return species === 'cat' ? 'purr' : 'pant';
 }
 
 export type CuddleLine = 'slow' | 'wait' | 'more' | 'done';

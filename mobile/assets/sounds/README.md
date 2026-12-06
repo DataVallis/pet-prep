@@ -15,7 +15,8 @@ licence obligations. Re-run the script to regenerate them (the output is bit-exa
 | `crunch.wav` | school treat given in time (»hrust«) | 0.24 s |
 | `crouch.wav` | wand v2: the 👀 cue — the cat crouches, hold the feather still (2026-10-31) | 0.62 s |
 | `swish.wav` | wand v2: the feather escaped the pounce (★ »Ušlo!«) | 0.22 s |
-| `purr.wav` | cuddles v2: soft purr while a heart fills (every second of stroking) | 0.50 s |
+| `purr.wav` | cuddles v2, **cat only**: soft purr while a heart fills (every second of stroking) | 0.50 s |
+| `pant.wav` | cuddles v2, **dog** (and unknown species): soft contented »hah-hah« panting instead of the purr — dogs don't purr (David 2026-12-06) | 0.50 s |
 | `heart.wav` | cuddles v2: a heart is full | 0.34 s |
 
 Rules: short, soft, never scary; no sound for a miss. Mono 22.05 kHz 16-bit WAV, each < 30 kB.
