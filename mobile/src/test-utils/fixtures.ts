@@ -83,6 +83,8 @@ export function makeMedia(overrides: Partial<PetMedia> = {}): PetMedia {
   return {
     status: 'disabled',
     reference_image_url: null,
+    // M4-06 (additive): no breed + colour photo.
+    fallback_image_url: null,
     videos: {},
     current_video_url: null,
     states: ['idle', 'sleeping'],
