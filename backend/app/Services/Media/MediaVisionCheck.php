@@ -198,8 +198,15 @@ class MediaVisionCheck
     public const ITEM_PLACEMENT_KEYS = ['item_grounded', 'item_integrated', 'scale_ok'];
 
     /** The item realism questions shared by the key image and the clip rubric (`$animal` = dog | cat). */
-    private static function itemQuestions(string $animal): string
+    private static function itemQuestions(string $animal, bool $worn = false): string
     {
+        if ($worn) {
+            // M6-W06 (David 2026-12-06): a WORN item (the collar) — the same keys, judged on the neck instead of the floor.
+            return "- item_grounded: the collar really sits around the {$animal}'s neck like a real collar — it wraps around the neck and follows its shape, the fur overlaps or parts around it naturally; false if it floats in front of the neck, hangs in the air, cuts through the fur like a sticker, or is somewhere else than the neck.\n"
+                ."- item_integrated: the collar looks photographed together with the {$animal}, not pasted in: the same light direction, softness, colour temperature and brightness as the room, the same focus, sharpness and grain as the fur around it, a soft shadow on the fur under it; false if it is noticeably sharper or crisper than the fur, has a bright outline or halo, cut-out edges, or a studio-lit product look.\n"
+                ."- scale_ok: the collar's size is plausible for the {$animal}'s neck AS IT IS SHOWN in the picture (its real size and age there): snug but comfortable — false if it is clearly too big, loose like a ring, or too thin or tiny for the neck.\n";
+        }
+
         return "- item_grounded: the object rests on the floor like a real object — its whole bottom edge / base touches the floor, with a soft contact shadow under the WHOLE base (darkest where it meets the floor), no gap under it, not floating or hovering; false if the shadow is only at one point or one side, if the object touches the floor at a single point, or if there is a separate, offset or detached shadow blob beside or under it.\n"
             ."- item_integrated: the object looks photographed in this room together with the {$animal}, not pasted in: the same light direction, softness, colour temperature and brightness as the room, the same focus, depth of field, sharpness and grain as the floor around it, the same perspective as the floor; false if the object is noticeably sharper or crisper than the floor it stands on, has a bright outline or halo, cut-out edges, or a studio-lit, razor-sharp product look in a softer room.\n"
             // 2026-11-20 (production: a puppy's bowls failed as »too large« against the ADULT breed's size): compare with the animal AS SHOWN.
@@ -212,9 +219,9 @@ class MediaVisionCheck
      *
      * @return array{status: string, verdict: array<string, mixed>|null, reason: string|null, cost_usd: float, reported_cost_usd: float|null}
      */
-    public function judgeStill(string $rubric, Species $species, string $scene, string $imageUrl, ?int $petId = null, ?int $petMediaId = null, ?int $itemMediaId = null): array
+    public function judgeStill(string $rubric, Species $species, string $scene, string $imageUrl, ?int $petId = null, ?int $petMediaId = null, ?int $itemMediaId = null, bool $worn = false): array
     {
-        return $this->runRubric($rubric, $this->stillPrompt($rubric, $species, $scene), self::STILL_SYSTEM_PROMPT, [$imageUrl], $petId, $petMediaId, $itemMediaId);
+        return $this->runRubric($rubric, $this->stillPrompt($rubric, $species, $scene, $worn), self::STILL_SYSTEM_PROMPT, [$imageUrl], $petId, $petMediaId, $itemMediaId);
     }
 
     public const ITEM_CLIP_SYSTEM_PROMPT = 'You review short AI-generated video clips of a pet with an object for a children\'s app. '
@@ -227,13 +234,13 @@ class MediaVisionCheck
      *
      * @return array{status: string, verdict: array<string, mixed>|null, reason: string|null, cost_usd: float, reported_cost_usd: float|null}
      */
-    public function judgeItemClip(Species $species, string $intent, string $scene, string $sheetUrl, string $startFrameUrl, ?int $petId, int $itemMediaId): array
+    public function judgeItemClip(Species $species, string $intent, string $scene, string $sheetUrl, string $startFrameUrl, ?int $petId, int $itemMediaId, bool $worn = false): array
     {
-        return $this->runRubric(self::RUBRIC_ITEM_CLIP, $this->itemClipPrompt($species, $intent, $scene), self::ITEM_CLIP_SYSTEM_PROMPT, [$sheetUrl, $startFrameUrl], $petId, null, $itemMediaId);
+        return $this->runRubric(self::RUBRIC_ITEM_CLIP, $this->itemClipPrompt($species, $intent, $scene, $worn), self::ITEM_CLIP_SYSTEM_PROMPT, [$sheetUrl, $startFrameUrl], $petId, null, $itemMediaId);
     }
 
     /** The item clip rubric (fixed; only the species, the motion and the scene change). */
-    public function itemClipPrompt(Species $species, string $intent, string $scene): string
+    public function itemClipPrompt(Species $species, string $intent, string $scene, bool $worn = false): string
     {
         $animal = $species === Species::Cat ? 'cat' : 'dog';
         $json = '{'.implode(', ', array_map(fn (string $k) => "\"{$k}\": true|false", self::STILL_KEYS[self::RUBRIC_ITEM_CLIP])).', "verdict": "pass"|"fail", "reason": "<one short sentence>"}';
@@ -244,7 +251,7 @@ class MediaVisionCheck
             ."- anatomy_ok: the {$animal} has a normal body: four normal legs, one head, one tail, no melting, merging, stretching or morphing body parts, no legs that dissolve or appear.\n"
             ."- same_animal: it is the same {$animal} in every frame (breed, colour, markings).\n"
             ."- action_done: the clip really shows that, with natural movement; when the {$animal} should stay asleep and still, only gentle breathing is right — false if it wakes up, opens its eyes, lifts its head, gets up or wags its tail.\n"
-            .self::itemQuestions($animal)
+            .self::itemQuestions($animal, $worn)
             ."- no_artifacts: no visual glitches (flicker, a second animal, people, hands, text, sudden cuts, objects appearing, changing or changing size).\n"
             .'Be strict: if the object looks pasted in, floats, has a detached shadow, or is too small for the '.$animal.', that key is false. Answer only: '.$json;
     }
@@ -308,7 +315,7 @@ class MediaVisionCheck
     }
 
     /** The still rubric (fixed; only the species and the wanted scene change). */
-    public function stillPrompt(string $rubric, Species $species, string $scene): string
+    public function stillPrompt(string $rubric, Species $species, string $scene, bool $worn = false): string
     {
         $animal = $species === Species::Cat ? 'cat' : 'dog';
         $json = '{'.implode(', ', array_map(fn (string $k) => "\"{$k}\": true|false", self::STILL_KEYS[$rubric])).', "verdict": "pass"|"fail", "reason": "<one short sentence>"}';
@@ -333,7 +340,7 @@ class MediaVisionCheck
                 ."- no_ghost_parts: nothing semi-transparent, ghost-like, faded or duplicated anywhere: no leftover paws, legs, tail, head or body outline on the floor or elsewhere.\n"
                 ."- scene_ok: the picture shows what is described above (the named object is there, and the {$animal} is in, on or with it as described).\n"
                 ."- clean: no text, letters, watermark or logo, and no people, children or hands.\n"
-                .self::itemQuestions($animal)
+                .self::itemQuestions($animal, $worn)
                 .'Be strict: if the object looks pasted in, floats, has a detached shadow, or is too small for the '.$animal.', that key is false. Answer only: '.$json,
             default => "The image is an AI edit of a photograph of a {$animal}. It should show the {$animal} {$scene}.\n"
                 ."Check:\n"

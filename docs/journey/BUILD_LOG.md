@@ -8,6 +8,14 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-06 — Ovratnica za ljubljenčka
+
+**Kaj:** v »Želje« je prišla šesta stvar: ovratnica. Pes izbira med rdečo z obeskom, rjavo usnjeno in modro s tačkami, muca med rdečo z zvončkom, rožnato s pentljo in zeleno z ribico. Otrok prosi, starš kupi (5,99 €), ljubljenček pa jo potem nosi, ko počiva — AI naredi njegovo sliko in kratek posnetek z ravno to ovratnico.
+**Zakaj je pomembno:** ovratnica je prva stvar, ki jo ima vsak pravi pes; otrok se nauči, da tudi ta stane. Rešitev stane ≈ 0,49 $ AI na dizajn in videz (skupno za vse z istim videzom) namesto ≈ 12 $ za cel nov videz — zato je cena ista kot pri postelji.
+**Za koga:** 🧒 *otroci* — »izberi ovratnico, ki je všeč tebi in kužku«; 👩 *starši* — »samo videz, brez vpliva na igro, in odločite vi«; 💼 — še en izdelek v »Želje« brez novega stroška razvoja medijev. Nakup bo deloval, ko bo izdelek v App Store in Google Play.
+
+---
+
 ## 2026-12-06 — Po zavetišču nov začetek
 
 **Kaj:** do zdaj je otrok, čigar kuža je zaradi zanemarjanja odšel v virtualno zavetišče, ostal pred zaklenjenim zaslonom za vedno — starš ni mogel narediti ničesar. Zdaj starš na kartici otroka tapne »Izberi novega ljubljenčka« in izbere kot za novega otroka: brezplačnega ljubljenčka ali nov 12-tedenski izziv s pasmo po izbiri. Otrok ne potrebuje nove kode — ko odpre aplikacijo, vidi novega ljubljenčka in najprej podpiše novo pogodbo. Stari kuža ostane v zavetišču (nakup ga ne vrne).

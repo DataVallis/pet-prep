@@ -3343,7 +3343,7 @@ export interface components {
                  *     while it is made, for a pet without AI media, and when the item is shown without
                  *     content). `image` = the pet with its item (key image), `video` = the clip made from
                  *     it (null when only the picture could be made), `video_seconds` = its length,
-                 *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                 *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                  *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                  *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                  *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -3372,6 +3372,12 @@ export interface components {
                         loop: boolean;
                     };
                     toy_2?: {
+                        image: string | null;
+                        video: string | null;
+                        video_seconds: number | null;
+                        loop: boolean;
+                    };
+                    collar?: {
                         image: string | null;
                         video: string | null;
                         video_seconds: number | null;
@@ -5770,7 +5776,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -5799,6 +5805,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -6553,7 +6565,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -6844,7 +6856,7 @@ export interface operations {
                                  *     while it is made, for a pet without AI media, and when the item is shown without
                                  *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                  *     it (null when only the picture could be made), `video_seconds` = its length,
-                                 *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                 *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                  *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                  *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                  *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -6873,6 +6885,12 @@ export interface operations {
                                         loop: boolean;
                                     };
                                     toy_2?: {
+                                        image: string | null;
+                                        video: string | null;
+                                        video_seconds: number | null;
+                                        loop: boolean;
+                                    };
+                                    collar?: {
                                         image: string | null;
                                         video: string | null;
                                         video_seconds: number | null;
@@ -7627,7 +7645,7 @@ export interface operations {
                             open_count: number;
                             items: {
                                 /** @enum {string} */
-                                key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                 variant: string;
                                 media_ready: boolean;
                             }[];
@@ -7939,7 +7957,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -7968,6 +7986,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -8722,7 +8746,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -9032,7 +9056,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -9061,6 +9085,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -9815,7 +9845,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -10125,7 +10155,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -10154,6 +10184,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -10908,7 +10944,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -11218,7 +11254,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -11247,6 +11283,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -12001,7 +12043,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -12311,7 +12353,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -12340,6 +12382,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -13094,7 +13142,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -13408,7 +13456,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -13437,6 +13485,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -14191,7 +14245,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -14505,7 +14559,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -14534,6 +14588,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -15288,7 +15348,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -15602,7 +15662,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -15631,6 +15691,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -16385,7 +16451,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -16699,7 +16765,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -16728,6 +16794,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -17482,7 +17554,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -17796,7 +17868,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -17825,6 +17897,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -18579,7 +18657,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -18889,7 +18967,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -18918,6 +18996,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -19672,7 +19756,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -19982,7 +20066,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -20011,6 +20095,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -20765,7 +20855,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -21079,7 +21169,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -21108,6 +21198,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -21862,7 +21958,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -22172,7 +22268,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -22201,6 +22297,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -22955,7 +23057,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -23269,7 +23371,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -23298,6 +23400,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -24052,7 +24160,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -24362,7 +24470,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -24391,6 +24499,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -25145,7 +25259,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -25459,7 +25573,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -25488,6 +25602,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -26242,7 +26362,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -26556,7 +26676,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -26585,6 +26705,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -27339,7 +27465,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -27653,7 +27779,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -27682,6 +27808,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -28436,7 +28568,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -28750,7 +28882,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -28779,6 +28911,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -29533,7 +29671,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -29847,7 +29985,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -29876,6 +30014,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -30630,7 +30774,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -31636,7 +31780,7 @@ export interface operations {
                                  *     while it is made, for a pet without AI media, and when the item is shown without
                                  *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                  *     it (null when only the picture could be made), `video_seconds` = its length,
-                                 *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                 *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                  *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                  *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                  *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -31665,6 +31809,12 @@ export interface operations {
                                         loop: boolean;
                                     };
                                     toy_2?: {
+                                        image: string | null;
+                                        video: string | null;
+                                        video_seconds: number | null;
+                                        loop: boolean;
+                                    };
+                                    collar?: {
                                         image: string | null;
                                         video: string | null;
                                         video_seconds: number | null;
@@ -32063,7 +32213,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -32092,6 +32242,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -32716,7 +32872,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -32745,6 +32901,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -34215,7 +34377,7 @@ export interface operations {
                             child_id: number;
                             child_name: string | null;
                             /** @enum {string} */
-                            item_key: "bed" | "bowls" | "toy_1" | "toy_2" | "treats";
+                            item_key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar" | "treats";
                             variant: string;
                             design: string | null;
                             product_id: string | null;
@@ -34233,7 +34395,7 @@ export interface operations {
                             bundle_product_id: string | null;
                             items: {
                                 /** @enum {string} */
-                                key: "bed" | "bowls" | "toy_1" | "toy_2" | "treats";
+                                key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar" | "treats";
                                 variant: string;
                                 product_id: string;
                                 designs: {
@@ -34250,7 +34412,7 @@ export interface operations {
                         unassigned_credits: {
                             product_id: string;
                             /** @enum {string} */
-                            item_key: "bed" | "bowls" | "toy_1" | "toy_2" | "treats" | "welcome_bundle";
+                            item_key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar" | "treats" | "welcome_bundle";
                             count: number;
                         }[];
                     };
@@ -34330,7 +34492,7 @@ export interface operations {
                         status: "assigned" | "already_assigned";
                         items: {
                             /** @enum {string} */
-                            key: "bed" | "bowls" | "toy_1" | "toy_2" | "treats";
+                            key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar" | "treats";
                             variant: string;
                             product_id: string;
                             designs: {
@@ -34390,7 +34552,7 @@ export interface operations {
                         blocked_reason: "game_over" | "pet_not_started" | "payment_required" | null;
                         items: {
                             /** @enum {string} */
-                            key: "bed" | "bowls" | "toy_1" | "toy_2" | "treats";
+                            key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar" | "treats";
                             /** @enum {string} */
                             kind: "durable" | "consumable";
                             variant: string;
@@ -34446,7 +34608,7 @@ export interface operations {
                         wish: {
                             id: number;
                             /** @enum {string} */
-                            item_key: "bed" | "bowls" | "toy_1" | "toy_2" | "treats";
+                            item_key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar" | "treats";
                             /** @description M6-W03: the design picked (null for treats). */
                             design: string | null;
                             /** @constant */
@@ -34751,7 +34913,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -34780,6 +34942,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -35534,7 +35702,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -35826,7 +35994,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -35855,6 +36023,12 @@ export interface operations {
                                             loop: boolean;
                                         };
                                         toy_2?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
+                                        collar?: {
                                             image: string | null;
                                             video: string | null;
                                             video_seconds: number | null;
@@ -36609,7 +36783,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];

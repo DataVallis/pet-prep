@@ -770,6 +770,24 @@ class PetAppearancePrompt
     public const ITEM_REFERENCE_DESIGN_ONLY = 'Use the second reference image only for the object\'s design (shape, colours, materials, details); '
         .'do not copy that photograph\'s studio lighting, background, shadow, sharpness or camera angle.';
 
+    /**
+     * M6-W06 (David 2026-12-06): items the animal WEARS (the collar) — never on the floor, so the
+     * floor-contact wording of ITEM_INTEGRATION / the floor grounding of the clip do not apply.
+     */
+    public const WORN_ITEMS = ['collar'];
+
+    /** M6-W06: the collar is worn — it sits around the neck like a real collar, photographed in the room. */
+    public const WORN_INTEGRATION = 'The object is a real collar worn by the animal, photographed together with it in one shot — not a pasted '
+        .'cut-out or product photo: it lies snugly around the neck and follows its shape, the fur gently overlaps or parts around it where it '
+        .'would naturally, it is lit by the same light as the room (same direction, softness, colour temperature and brightness) with the same '
+        .'focus, depth of field and grain as the fur around it, and a soft natural shadow on the fur under it; no hard cut-out edges, no studio '
+        .'lighting, never floating in front of the neck.';
+
+    public static function isWorn(string $itemKey): bool
+    {
+        return in_array($itemKey, self::WORN_ITEMS, true);
+    }
+
     /** Item key image style: KEYFRAME_STYLE without »sharp focus« — the focus of the reference image. */
     public const ITEM_STYLE = 'Realistic 35mm photograph with the same natural light, focus and depth of field as the reference image, '
         .'true-to-life fur texture and colours. Only the animal and this one object: no people, no children, no hands, no text, no watermark, no logo.';
@@ -820,7 +838,7 @@ class PetAppearancePrompt
         // David 2026-11-04: the animal fully in / with the item, exactly four legs, nothing else on the floor.
         $anatomy = sprintf(self::POSE_ANATOMY, $noun).' '.self::itemPlacement($itemKey, $noun).' '.self::itemSize($itemKey, $noun, $size, $stage, $species).' '.sprintf(self::NO_REMNANTS, $noun);
         $contact = self::itemContact($itemKey, $noun);
-        $integration = self::ITEM_INTEGRATION.($contact !== '' ? ' '.$contact : '').($withPicture ? ' '.self::ITEM_REFERENCE_DESIGN_ONLY : '');
+        $integration = (self::isWorn($itemKey) ? self::WORN_INTEGRATION : self::ITEM_INTEGRATION).($contact !== '' ? ' '.$contact : '').($withPicture ? ' '.self::ITEM_REFERENCE_DESIGN_ONLY : '');
 
         return match (true) {
             $variant === 0 => 'The same '.$noun.' as in the first reference image ('.$subject.'), now '.$action.'. '.$anatomy.' '.$integration.' '.self::ITEM_KEEP.' '.self::ITEM_STYLE,
@@ -862,6 +880,7 @@ class PetAppearancePrompt
                 'bed' => 'The bed is sized for this '.$young.' as it is in the picture, not for the adult breed: clearly longer and wider than the '.$young
                     .' lying curled up, so the whole '.$young.' fits inside it with room around it, in natural proportion to it; never a small bed under it.',
                 'bowls' => 'The bowls are sized for this '.$young.' as it is in the picture, not for the adult breed: small and low enough that it reaches into them comfortably, in natural proportion to its head.',
+                'collar' => 'The collar is sized for the neck of this '.$young.' as it is in the picture: snug but comfortable, never loose or oversized.',
                 default => 'The object has a natural size next to this '.$young.'.',
             };
         }
@@ -872,6 +891,7 @@ class PetAppearancePrompt
                     .' lying curled up, so the whole '.$noun.' fits inside it with room around it; never a small bed under a big '.$noun.'.'
                 : 'The bed is big enough for this '.$noun.': the whole '.$noun.' fits inside it with room around it; never a small bed under a big '.$noun.'.',
             'bowls' => 'The bowls are sized for '.($size !== null ? 'a '.$size['class'].' '.$noun : 'this '.$noun).', in natural proportion to its head.',
+            'collar' => 'The collar is sized for the neck of this '.$noun.': snug but comfortable, never loose, oversized or too thin for it.',
             default => 'The object has a natural size next to the '.$noun.'.',
         };
     }
@@ -905,11 +925,14 @@ class PetAppearancePrompt
         $noun = $species === Species::Cat ? 'cat' : 'dog';
         $subject = $this->clipSubject($breedKey, $species, $traits, $stage);
         $style = $species === Species::Cat ? self::CAT_LOOP_STYLE : self::LOOP_STYLE;
-        $loops = in_array($itemKey, ['bed', 'toy_1', 'toy_2'], true);
+        $loops = in_array($itemKey, ['bed', 'toy_1', 'toy_2', 'collar'], true);
         $note = $loops ? self::LOOP_NOTE : self::SAME_FRAME_PHASE_NOTE;
         $motion = self::itemMotion($itemKey, $species);
         $grounded = ($itemKey === 'bed' ? 'The '.$noun.' stays lying inside the bed. ' : '')
-            .'The object stays a real object resting on the floor of this room, the same size, in the same place, light and focus as in the image; it never floats, grows, shrinks or changes.';
+            .(self::isWorn($itemKey)
+                // M6-W06: the collar is worn — it stays around the neck, never on the floor.
+                ? 'The collar stays around the '.$noun.'\'s neck the whole time, the same size, colour and position as in the image; it never slips off, floats, grows, shrinks or changes.'
+                : 'The object stays a real object resting on the floor of this room, the same size, in the same place, light and focus as in the image; it never floats, grows, shrinks or changes.');
 
         if ($itemKey === 'bed') {
             // David 2026-11-19: the bed clip is a calm sleep clip, calmer with every retry (variants 0–2).
@@ -1073,6 +1096,11 @@ class PetAppearancePrompt
      */
     private static function itemPlacement(string $itemKey, string $noun): string
     {
+        if (self::isWorn($itemKey)) {
+            // M6-W06: the collar is around the neck; nothing new on the floor.
+            return 'The collar is around the '.$noun.'\'s neck, clearly visible at the front of the neck. All four legs belong to the '.$noun.'\'s body; nothing else is added to the room or the floor.';
+        }
+
         return $itemKey === 'bed'
             ? 'The whole '.$noun.' lies in the bed, on its cushion inside its rim or sides: its body, all four legs and paws and its tail are inside the bed or tucked under its own body; no paw, leg or part of the body hangs over the edge or out under or beside the bed.'
             : 'All four legs belong to the '.$noun.'\'s body; apart from the '.$noun.' and this one object nothing else is on the floor.';
@@ -1104,6 +1132,8 @@ class PetAppearancePrompt
             'bowls' => 'standing right at '.$object.', its head lowered between the two bowls, just above them, mouth closed — not eating or drinking yet; '
                 .'the food bowl is visibly filled with '.($cat ? 'cat food' : 'dry kibble').' and the water bowl is visibly filled with clear water '
                 .'(a shiny water surface with a soft reflection — clearly water, never an empty-looking bowl)',
+            // M6-W06 (David 2026-12-06): the collar replaces the IDLE scene — a calm, alert sitting pose.
+            'collar' => 'sitting calmly on the floor facing the camera, relaxed and alert, wearing '.$object.' around its neck, the collar clearly visible at the front of its neck',
             'treats' => $cat ? 'crouched on the floor, sniffing and nibbling '.$object.' lying in front of its front paws' : 'sitting on the floor, holding '.$object.' gently in its mouth',
             default => $cat ? 'in a playful crouch on the floor, batting at '.$object.' with one front paw' : 'lying on the floor in a playful pose, holding '.$object.' between its front paws and mouthing it',
         };
@@ -1133,6 +1163,7 @@ class PetAppearancePrompt
             'bed' => 'sleeping in its bed, '.PetStateEnum::SLEEP_MOTION,
             // 2026-11-20: from the neutral key image pose into the food bowl (never the water bowl).
             'bowls' => 'lowering its head into the bowl with '.self::foodOf($species).' and eating from the food bowl: chewing with clearly visible jaw movement, then lifting its head and licking its lips contentedly',
+            'collar' => 'sitting calmly in the same spot wearing its collar: breathing, looking around with small head turns, blinking, ears moving'.($cat ? ', the tail tip flicking gently' : ', a gentle tail wag'),
             'treats' => 'eating the treat: picking it up, chewing it with clearly visible jaw movement, then licking its lips happily',
             default => $cat
                 ? 'playing with the toy: batting it with its front paws, a quick playful pounce, then settling back into its crouch'

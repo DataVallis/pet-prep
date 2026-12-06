@@ -94,9 +94,9 @@ export function readPhaseMeta(raw: unknown): PhaseMeta {
 // ── M6-W03 bought items (`media.items`) ─────────────────────
 // Rules of where they show: `itemMedia.ts`.
 
-export type ItemMediaKey = 'bed' | 'bowls' | 'toy_1' | 'toy_2' | 'treats';
+export type ItemMediaKey = 'bed' | 'bowls' | 'toy_1' | 'toy_2' | 'collar' | 'treats';
 
-export const ITEM_MEDIA_KEYS: readonly ItemMediaKey[] = ['bed', 'bowls', 'toy_1', 'toy_2', 'treats'];
+export const ITEM_MEDIA_KEYS: readonly ItemMediaKey[] = ['bed', 'bowls', 'toy_1', 'toy_2', 'collar', 'treats'];
 
 /**
  * The server's `media.items.<key>` (contract M6-W03) — the generated type in `schema.ts`
@@ -152,8 +152,8 @@ export function readItemMedia(raw: unknown): ItemMediaMap {
       image,
       video,
       videoMs: seconds === null ? null : Math.round(seconds * 1000),
-      // Bed / toys loop, bowls / treats play once (the contract's default when the flag is missing).
-      loop: typeof v.loop === 'boolean' ? v.loop : key === 'bed' || key === 'toy_1' || key === 'toy_2',
+      // Bed / toys / collar loop, bowls / treats play once (the contract's default when the flag is missing).
+      loop: typeof v.loop === 'boolean' ? v.loop : key === 'bed' || key === 'toy_1' || key === 'toy_2' || key === 'collar',
     };
     // Bowls: the drinking clip (2026-11-20) — older servers / not made yet → absent.
     const drink = key === 'bowls' ? urlOrNull(v.drink_video) : null;
