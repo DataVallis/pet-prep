@@ -47,7 +47,7 @@ td { padding: 0; vertical-align: top; }
         <div class="muted" style="margin-top: 28px; font-size: 16px; line-height: 24px;">{{ $t('awarded_to') }}</div>
         <div class="bri8" style="margin: 0 auto; width: 606px; word-wrap: break-word; font-size: {{ $childNameSize }}px; line-height: {{ $childNameSize + 2 }}px; letter-spacing: {{ $childNameSpacing }}px;">{{ $childName }}</div>
         <table style="margin: {{ $underlineGap }}px auto 0;"><tr><td style="width: 120px; height: 3px; background: #121614; border-radius: 2px;"></td></tr></table>
-        <div style="margin: 20px auto 0; width: 440px; font-size: 18px; line-height: 22px;">{{ $t('sentence') }}</div>
+        <div style="margin: 20px auto 0; width: 440px; font-size: 18px; line-height: 22px;">{{ $sentence }}</div>
 
         <table style="margin-top: 34px; width: 606px;">
             <tr>

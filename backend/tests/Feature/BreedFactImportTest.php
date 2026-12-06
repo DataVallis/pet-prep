@@ -507,6 +507,16 @@ describe('shipped copy', function () {
         }
     });
 
+    it('ships facts for every pedigree breed (David 2026-11-27: every breed has »Ali si vedel?«)', function () {
+        $shipped = base_path(BreedFactImportService::DEFAULT_DIR);
+        foreach (BreedType::cases() as $breed) {
+            if (in_array($breed, BreedFactImportService::NON_PEDIGREE, true)) {
+                continue;
+            }
+            expect(is_file("{$shipped}/{$breed->value}.json"))->toBeTrue("{$breed->value} has no breed facts — run node scripts/generate-breed-facts.mjs (child review 2026-12-06: the Ragdoll had none)");
+        }
+    });
+
     it('validates every shipped file', function () {
         $service = app(BreedFactImportService::class);
         foreach ($service->files($service->directory()) as $file) {

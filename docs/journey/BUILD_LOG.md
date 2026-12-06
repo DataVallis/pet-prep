@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-06 — Pregled aplikacije skozi oči otroka (12 tednov)
+
+**Kaj:** po hrošču »pes prede« smo celotno aplikacijo prešli kot otrok, ki 12 tednov skrbi za psa ali muco. Besedila po vrstah so že zaščitena s testi (vsak pasji stavek ima mačjo različico ali razlog, zakaj je samo pasji). Našli in popravili smo tri stvari: certifikat za muco je govoril o »sprehodih« (zdaj »igra in čiščenje stranišča«), ragdoll ni imel nobene zanimivosti »Ali si vedel?« (zdaj ima, test pa odslej zahteva zanimivosti za vsako pasmo), in »Luna je zrasel!« pri psički z dekliškim imenom (zdaj »Kuža Luna je zrasel!«).
+**Zakaj je pomembno:** otrok takšne malenkosti opazi prvi — in certifikat je stvar, ki jo družina natisne in obesi.
+**Za koga:** *starši* — »certifikat opisuje skrb, ki jo je otrok res opravljal, za psa ali muco«; *otroci* — nič novega, samo pravilneje; 🛠 — »vsaka pasma mora imeti zanimivosti« je zdaj test, ne pravilo v glavi.
+
 ## 2026-12-06 — Administracija z dvostopenjsko prijavo
 
 **Kaj:** vsak superadmin se v administracijo zdaj prijavi z geslom **in** 6-mestno kodo iz aplikacije za overjanje (Google Authenticator, 1Password …). Ob prvi prijavi poveže aplikacijo in dobi 8 rezervnih kod. Napisano brez dodatnega paketa (standard RFC 6238, preverjen z uradnimi testnimi vektorji).

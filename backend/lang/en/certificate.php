@@ -3,7 +3,8 @@
 /*
  * Responsibility Certificate PDF — English (M2-01d, CERTIFICATE_SPEC §2; the
  * approved design, claude.ai artifact "PetPrep certifikat"). Same keys as
- * lang/sl/certificate.php. The sentence is species-neutral (dog or cat).
+ * lang/sl/certificate.php. `sentence` is a dog's (walks), `sentence_cat` a cat's
+ * (play and the litter box — a cat never walks, CAT_SPEC Q1).
  */
 
 return [
@@ -12,6 +13,7 @@ return [
     'title' => 'Certificate of Responsibility',
     'awarded_to' => 'Awarded to',
     'sentence' => 'for 12 weeks of faithful care for their pet. Feeding, walks, cleaning up and vet visits — every day, even when it was hard.',
+    'sentence_cat' => 'for 12 weeks of faithful care for their pet. Feeding, play, cleaning the litter box and vet visits — every day, even when it was hard.',
     'care_score' => 'CARE SCORE',
     'out_of' => 'out of 100',
     'pet' => 'PET',

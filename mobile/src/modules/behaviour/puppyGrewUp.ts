@@ -1,5 +1,5 @@
 /**
- * »{{name}} je zrasel!« (David 2026-11-27, »Pravilo ostane + sporočilo«) — the puppy potty clock
+ * »Kuža {{name}} je zrasel!« (David 2026-11-27, »Pravilo ostane + sporočilo«) — the puppy potty clock
  * stays puppy-stage only (PRODUCT_SPEC §5.4), but on the LAST puppy day the server's
  * `behaviour.take_out` turns null as soon as the next due instant would fall on the first
  * young-dog day (`BehaviourEventService::dueFrom` — after the evening take-out, or any take-out
@@ -54,12 +54,12 @@ export function puppyGrewUpFor(view: ChildPetView, serverNowMs: number): PuppyGr
   return { petId: pet.id, fromDate: next.fromDate, name: pet.name };
 }
 
-/** Card text: »Bafo je zrasel! Od jutri ga ni treba več peljati ven na potrebo — zdaj štejejo sprehodi.« */
+/** Card text: »Kuža Bafo je zrasel! Od jutri ga ni treba več peljati ven na potrebo — zdaj štejejo sprehodi.« */
 export function puppyGrewUpText(card: PuppyGrewUp): string {
   return card.name !== null ? t('behaviour:child.grewUp', { name: card.name }) : t('behaviour:child.grewUpNoName');
 }
 
-/** Collapsed pill: »Bafo je zrasel!«. */
+/** Collapsed pill: »Kuža Bafo je zrasel!«. */
 export function puppyGrewUpShort(card: PuppyGrewUp): string {
   return card.name !== null ? t('behaviour:child.grewUpShort', { name: card.name }) : t('behaviour:child.grewUpShortNoName');
 }

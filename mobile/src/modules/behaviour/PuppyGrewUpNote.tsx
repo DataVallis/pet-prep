@@ -1,5 +1,5 @@
 /**
- * »{{name}} je zrasel!« — the calm HUD top-stack card on a dog's last puppy day once the potty
+ * »Kuža {{name}} je zrasel!« — the calm HUD top-stack card on a dog's last puppy day once the potty
  * clock has ended (rule + memory in `puppyGrewUp.ts`, David 2026-11-27). Not a warning colour,
  * not urgent; × closes it for good on this device.
  */

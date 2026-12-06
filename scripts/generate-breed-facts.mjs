@@ -88,6 +88,8 @@ const GROOMING = {
   once_a_week: { en: 'once a week', sl: 'enkrat na teden', re: /once[ -]a[ -]week|\bweekly\b/, not: /more than once|at least|minimum|twice|daily|every day/, perWeek: (n) => n === 1 },
   more_than_once_a_week: { en: 'more than once a week', sl: 'več kot enkrat na teden', re: /more than once a week/, perWeek: (n) => n >= 2 },
   at_least_once_a_week: { en: 'at least once a week', sl: 'vsaj enkrat na teden', re: /at least once a week|at least weekly/, perWeek: (n) => n >= 1 },
+  // Ragdoll (C32: "only need to be combed … once or twice a week"): a game of 1 or 2 brushings says the same.
+  at_least_once_or_twice_a_week: { en: 'at least once or twice a week', sl: 'vsaj enkrat ali dvakrat na teden', re: /once or twice a week/, perWeek: (n) => n === 1 || n === 2 },
   every_day: { en: 'every day', sl: 'vsak dan', re: /every day|\bdaily\b/, perWeek: (n) => n === 7 },
 };
 /** FCI origin code → names; `re` must match the quote (the FCI writes countries in capitals). */

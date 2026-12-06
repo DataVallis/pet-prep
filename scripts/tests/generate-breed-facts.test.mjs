@@ -121,6 +121,11 @@ test('size, coat, grooming, origin, measurements and lifespan follow the quote',
   assert.deepEqual(run({ field: 'grooming_frequency', value: 'once_a_week' }, { quote: 'at minimum a weekly brush' }), []);
   // the source says more than once, the game brushes once → the fact without a »that's why«
   assert.equal(run({ field: 'grooming_frequency', value: 'more_than_once_a_week' }, { quote: 'Grooming: More than once a week' })[0].why, null);
+  // »once or twice a week« (Ragdoll, C32): the game's weekly brushing count fits it
+  const onceOrTwice = run({ field: 'grooming_frequency', value: 'at_least_once_or_twice_a_week' }, { quote: 'Some only need to be combed once or twice a week' })[0];
+  assert.equal(onceOrTwice.title.sl, 'Testni hrt potrebuje nego dlake vsaj enkrat ali dvakrat na teden.');
+  assert.equal(onceOrTwice.why.sl, 'Zato v aplikaciji svojega psa češeš enkrat na teden.');
+  assert.deepEqual(run({ field: 'grooming_frequency', value: 'at_least_once_or_twice_a_week' }, { quote: 'Groom daily' }), []);
 
   assert.equal(run({ field: 'fci_standard', value: { origin: 'DE' } }, { quote: 'Country of origin: GERMANY' })[0].title.sl, 'Testni hrt izvira iz Nemčije.');
   assert.deepEqual(run({ field: 'fci_standard', value: { origin: 'DE' } }, { quote: 'Group 2, Section 1' }), []);

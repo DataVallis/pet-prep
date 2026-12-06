@@ -189,6 +189,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-06 (thread session, opus, `claude/project-thread-n1eqp7`, app review »kot otrok 12 tednov«)
+- Review of the whole app through a child's 12 weeks (dog + cat) after the dog-purr bug (#1781). Texts: the species tests (`speciesCoverage.test.ts`, backend push variants) cover app + push well — no new text leak found. Fixed: (1) the **certificate PDF told a cat's 12 weeks with »walks«** — new `certificate.sentence_cat` (play + litter box), picked from `challenge_certificates.species` (`CertificatePdfRenderer::sentenceKey`); (2) **the Ragdoll had no »Ali si vedel?« facts** (generator had no vocabulary for »at least once or twice a week«) — entry added, `ragdoll.json` = 1 grooming fact, new guard test »ships facts for every pedigree breed«; (3) »{ime} je zrasel!« read »Luna je zrasel« for a girl-named dog → »Kuža {ime} je zrasel!«.
+- Not verified: a rendered cat certificate on a phone. Bigger findings for David: thread reply (list).
+- Next: David's choices on the list; the Ragdoll needs richer hand-written facts (weight is in pounds in the source, the template wants kg).
+
 ### 2026-12-06 (thread session, opus, `claude/admin-2fa-qr-*`, M0-16 follow-up)
 - David: the 2FA setup page showed only the manual key. Added a QR code of the `otpauth://` URI, rendered on the server as inline SVG (`bacon/bacon-qr-code` ^3, new dependency; no external QR service, the secret never leaves the response). Test `AdminTwoFactorTest` checks the SVG. Docs: ARCHITECTURE (admin hardening), FEATURES, HANDOFF §1b 31.
 - Not verified: scanning on a real phone (David does it during setup).
