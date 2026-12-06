@@ -36,6 +36,12 @@ export interface SessionUser {
   has_password?: boolean;
   /** M2-10c: Google / Apple identities linked to the account (`google` | `apple`). */
   linked_providers?: string[];
+  /**
+   * M2-10b: the account's e-mail is confirmed. false = a new e-mail account that hasn't
+   * typed its code yet (or no e-mail); missing = an older server (then never ask).
+   * Never blocks anything — the app only offers the code.
+   */
+  email_verified?: boolean;
 }
 
 /** `GET /api/user` response. */
@@ -158,6 +164,28 @@ export type RegisterErrorCode =
   | 'terms_required'
   | 'timezone_invalid'
   | 'device_name_invalid';
+
+/**
+ * M2-10b: machine-readable reasons of `POST /api/password/reset` and
+ * `POST /api/parent/email/verify` 422 (`codes`).
+ */
+export type AccountCodeErrorCode = 'email_invalid' | 'code_invalid' | 'code_expired' | 'password_weak' | 'password_mismatch' | 'no_email';
+
+/** M2-10b: `POST /api/password/reset` body. */
+export interface ResetPasswordBody {
+  email: string;
+  /** 6 digits from the e-mail. */
+  code: string;
+  password: string;
+  password_confirmation: string;
+}
+
+/** M2-10b: `POST /api/parent/email/verification` body (202 sent · 200 already_verified · 429 too_soon). */
+export interface EmailVerificationSendResponse {
+  status: 'sent' | 'already_verified' | 'too_soon' | 'no_email';
+  /** Seconds until the next resend is allowed. */
+  retry_after: number;
+}
 
 /**
  * M5-R08: machine-readable reason of a `PATCH /api/parent/pets/{pet}/name` 422
@@ -412,7 +440,15 @@ export interface GenerateChildPinRequest {
  * A UI feature this app build can show for a new pet (backend `ClientFeature`; the schema
  * types it as `string` because unknown values are dropped server-side, not refused).
  */
-export type ClientFeature = 'behaviour_events' | 'training' | 'species_cat' | 'dog_grooming' | 'socialisation' | 'care_tasks' | 'free_breed_challenge';
+export type ClientFeature =
+  | 'behaviour_events'
+  | 'training'
+  | 'species_cat'
+  | 'dog_grooming'
+  | 'socialisation'
+  | 'care_tasks'
+  | 'free_breed_challenge'
+  | 'email_codes';
 
 /**
  * What a build declares: the behaviour events ("Pelji ven", luža, pregrizen copat — M5-R02,
@@ -427,9 +463,10 @@ export function clientFeatures(catUiReady: boolean = CAT_UI_READY): readonly Cli
   // M5-R17: it shows the puppy's weekly "Nova izkušnja" card → `socialisation`.
   // M5-R14 / R15 / R18 / R19 / R20: breed care mini-games, parent reminders, heat note → `care_tasks`.
   // M6-U02 (U4): the picker offers »mešanček + izziv« and the app can buy for such a pet → `free_breed_challenge`.
+  // M2-10b: it can type the 6-digit e-mail code (confirmation card, forgotten password) → `email_codes`.
   return catUiReady
-    ? ['behaviour_events', 'training', 'species_cat', 'dog_grooming', 'socialisation', 'care_tasks', 'free_breed_challenge']
-    : ['behaviour_events', 'training', 'dog_grooming', 'socialisation', 'care_tasks', 'free_breed_challenge'];
+    ? ['behaviour_events', 'training', 'species_cat', 'dog_grooming', 'socialisation', 'care_tasks', 'free_breed_challenge', 'email_codes']
+    : ['behaviour_events', 'training', 'dog_grooming', 'socialisation', 'care_tasks', 'free_breed_challenge', 'email_codes'];
 }
 
 /** This build's features (see {@link clientFeatures}). */
@@ -1060,6 +1097,41 @@ export const api = {
   /** POST /api/logout — Revoke the current token. Pass a signal to abort (offline logout). */
   logout: (signal?: AbortSignal) =>
     apiRequest<{ message: string }>('/api/logout', { method: 'POST', signal }),
+
+  /**
+   * POST /api/password/forgot (M2-10b, public) — e-mails a 6-digit code when the address has a
+   * parent account with a password. Always 202 `{status: 'requested'}` (no enumeration);
+   * 422 `codes.email = email_invalid`; 429 per IP.
+   */
+  forgotPassword: (email: string) =>
+    apiRequest<{ status: 'requested' }>('/api/password/forgot', {
+      method: 'POST',
+      body: { email },
+      anonymous: true,
+    }),
+
+  /**
+   * POST /api/password/reset (M2-10b, public) — code + new password. 200 → every session of the
+   * account is signed out; sign in with the new password. 422 `codes`: `code_invalid`,
+   * `password_weak`, `password_mismatch`, `email_invalid`.
+   */
+  resetPassword: (body: ResetPasswordBody) =>
+    apiRequest<{ status: 'password_reset' }>('/api/password/reset', {
+      method: 'POST',
+      body: { ...body },
+      anonymous: true,
+    }),
+
+  /** POST /api/parent/email/verification (M2-10b) — (re)send the e-mail confirmation code. */
+  sendEmailVerification: () =>
+    apiRequest<EmailVerificationSendResponse>('/api/parent/email/verification', { method: 'POST' }),
+
+  /** POST /api/parent/email/verify (M2-10b) — 200 `{email_verified: true}`; 422 `code_invalid` / `code_expired`. */
+  verifyEmail: (code: string) =>
+    apiRequest<{ email_verified: boolean }>('/api/parent/email/verify', {
+      method: 'POST',
+      body: { code },
+    }),
 
   /**
    * POST /api/child/pin-login (M2-02, public) — the child's only way in: PIN from the

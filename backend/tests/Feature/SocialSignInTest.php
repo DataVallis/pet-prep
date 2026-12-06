@@ -156,7 +156,8 @@ describe('POST /api/auth/social — sign-up and sign-in', function () {
             ->and($user->password)->toBeNull()
             ->and($user->hasPassword())->toBeFalse()
             ->and($user->terms_accepted_at)->not->toBeNull()
-            ->and($user->email_verified_at)->toBeNull();
+            // M2-10b: an address the provider is authoritative for counts as confirmed.
+            ->and($user->email_verified_at)->not->toBeNull();
 
         $membership = FamilyMember::where('user_id', $user->id)->sole();
         expect($membership->role)->toBe(FamilyRole::Parent)

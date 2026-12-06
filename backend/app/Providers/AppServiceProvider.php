@@ -51,6 +51,21 @@ class AppServiceProvider extends ServiceProvider
 
     public const LOGIN_PER_HOUR = 30;
 
+    /** M2-10b: POST /api/password/forgot per IP (IPv6 /64). */
+    public const PASSWORD_FORGOT_PER_MINUTE = 5;
+
+    public const PASSWORD_FORGOT_PER_HOUR = 20;
+
+    /** M2-10b: POST /api/password/reset per IP (each code also dies after 5 wrong tries). */
+    public const PASSWORD_RESET_PER_MINUTE = 10;
+
+    public const PASSWORD_RESET_PER_HOUR = 30;
+
+    /** M2-10b: POST /api/parent/email/verify per parent. */
+    public const EMAIL_VERIFY_PER_MINUTE = 10;
+
+    public const EMAIL_VERIFY_PER_HOUR = 30;
+
     /** Wrong passwords per account (normalised e-mail, any IP) per LOGIN_FAILURE_WINDOW_SECONDS before the account locks (PasswordLoginGuard). */
     public const LOGIN_PASSWORD_FAILURES = 5;
 
@@ -279,6 +294,34 @@ class AppServiceProvider extends ServiceProvider
             return [
                 Limit::perMinute(self::LOGIN_PER_MINUTE)->by($key.':minute'),
                 Limit::perHour(self::LOGIN_PER_HOUR)->by($key.':hour'),
+            ];
+        });
+
+        // M2-10b forgotten password: public, may queue an e-mail → per IP (IPv6 /64). Live in
+        // testing (like login). The per-account send limit lives in AuthCodeService.
+        RateLimiter::for('password-forgot', function (Request $request) {
+            $key = 'password-forgot:'.ClientIp::rateLimitKey($request->ip());
+
+            return [
+                Limit::perMinute(self::PASSWORD_FORGOT_PER_MINUTE)->by($key.':minute'),
+                Limit::perHour(self::PASSWORD_FORGOT_PER_HOUR)->by($key.':hour'),
+            ];
+        });
+        RateLimiter::for('password-reset', function (Request $request) {
+            $key = 'password-reset:'.ClientIp::rateLimitKey($request->ip());
+
+            return [
+                Limit::perMinute(self::PASSWORD_RESET_PER_MINUTE)->by($key.':minute'),
+                Limit::perHour(self::PASSWORD_RESET_PER_HOUR)->by($key.':hour'),
+            ];
+        });
+        // M2-10b e-mail confirmation code tries, per parent.
+        RateLimiter::for('email-verify', function (Request $request) {
+            $key = 'email-verify:'.($request->user()?->id ?? ClientIp::rateLimitKey($request->ip()));
+
+            return [
+                Limit::perMinute(self::EMAIL_VERIFY_PER_MINUTE)->by($key.':minute'),
+                Limit::perHour(self::EMAIL_VERIFY_PER_HOUR)->by($key.':hour'),
             ];
         });
 

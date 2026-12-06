@@ -14,6 +14,7 @@ import { ApiError, api, saveAuthToken } from '@/api/client';
 import { logout } from '@/modules/session/logout';
 import { saveSignInMethod } from '@/modules/session/signInMethod';
 import SocialSignInSection from '@/components/auth/SocialSignInSection';
+import ForgotPasswordScreen from '@/screens/ForgotPasswordScreen';
 import { useSignupPickerVisible } from '@/hooks/queries/useValidationQueries';
 import { useAppStore } from '@/store/appStore';
 import { light, palette, radius } from '@/theme';
@@ -47,6 +48,8 @@ export default function ParentLoginScreen({ onBack, onSignup }: ParentLoginScree
   // M5-08: a new Google / Apple account made here gets the same optional question (public flag).
   const showAcquisition = useSignupPickerVisible();
   const signIn = useAppStore((s) => s.signIn);
+  // M2-10b: »Ste pozabili geslo?« → code by e-mail → new password → signed in here.
+  const [forgotOpen, setForgotOpen] = useState(false);
 
   const handleLogin = async (loginEmail?: string, loginPassword?: string) => {
     const targetEmail = (loginEmail ?? email).trim();
@@ -86,6 +89,21 @@ export default function ParentLoginScreen({ onBack, onSignup }: ParentLoginScree
   };
 
   const ready = email.trim().length > 0 && password.trim().length > 0;
+
+  if (forgotOpen) {
+    return (
+      <ForgotPasswordScreen
+        initialEmail={email.trim()}
+        onBack={() => setForgotOpen(false)}
+        onDone={(newEmail, newPassword) => {
+          setForgotOpen(false);
+          setEmail(newEmail);
+          setPassword(newPassword);
+          void handleLogin(newEmail, newPassword);
+        }}
+      />
+    );
+  }
 
   return (
     <View style={styles.container}>
@@ -180,6 +198,20 @@ export default function ParentLoginScreen({ onBack, onSignup }: ParentLoginScree
                   <Text style={styles.primaryButtonText}>{S.submit}</Text>
                 </>
               )}
+            </Pressable>
+
+            <Pressable
+              onPress={() => {
+                setError(null);
+                setForgotOpen(true);
+              }}
+              hitSlop={8}
+              style={styles.switchRow}
+              accessibilityRole="button"
+              disabled={isLoading || socialBusy}
+              testID="parent-login-forgot"
+            >
+              <Text style={styles.switchText}>{S.forgot}</Text>
             </Pressable>
 
             {onSignup && (
