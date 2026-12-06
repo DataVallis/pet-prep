@@ -202,6 +202,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 ### 2026-12-06 (thread session, opus, `claude/project-thread-kpipzh`, parental gate for Google Play)
 - Closed the debt »`healthConnectAdapter` opens the Play Store without the gate«: the walk overlay's »Odpri Google Play« (Health Connect missing / outdated, child side) now opens the existing parental gate first (`useParentalGate` in `WalkTrackerOverlay` `HealthCard`); only a correct answer calls `openStore()`. Checked every other `Linking` / share call: child-side exits are now all gated (certificate PDF already was); Terms / privacy links, push settings, data export share and invite share are parent-only screens; `openSettings` (system permission screens) stays ungated. Tests: `WalkTrackerOverlay.test.tsx` (gate shown, correct answer opens, wrong / cancel never opens). JS only → OTA.
 - Not verified: on an Android phone without Health Connect.
+
 ### 2026-12-06 (thread, opus, `fix/cuddle-dog-no-purr`)
 - David: »pes baje prede ko ga božaš«. Res — crkljanje v2 je vsem vrstam predvajalo `purr.wav`. Zdaj `cuddleContentSound(species)`: muca `purr`, pes / neznana vrsta nov `pant.wav` (tiho sopihanje, `generate-game-sounds.sh`). Samo JS + zvok → pride z OTA po naslednjem dnevnem deployu. Ni preverjeno na telefonu.
 
