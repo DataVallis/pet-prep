@@ -189,7 +189,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
-### 2026-12-06 (thread session, opus, `claude/project-thread-4c0l0u`, M0-16)
+### 2026-12-06 (thread session, opus, `claude/admin-2fa-17965454826120`, M0-16)
 - PR #1772 (varnostni popravki) spojen po zelenem CI (QA krog kot ločena seja ni bil na voljo — David je izrecno rekel »mergaj pa deplojaj«). 2FA za admin: TOTP (`Totp`, `TwoFactorService`, `RequireAdminTwoFactor`, `/admin/two-factor/*`, rezervne kode, `admin:two-factor-reset`), testi `TotpTest` (RFC 6238 vektorji) + `AdminTwoFactorTest` zeleni. Ni preverjeno v produkciji. Naslednje: deploy, David nastavi 2FA (§1b 31).
 
 ### 2026-12-05 (thread session, opus, `claude/project-thread-4c0l0u`)
