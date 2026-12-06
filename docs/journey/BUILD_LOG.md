@@ -14,6 +14,14 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 **Zakaj je pomembno:** do zdaj je pozabljeno geslo pomenilo pisanje podpori; to je zadnji manjkajoči kos osnovnega upravljanja računa pred javno izdajo. Potrjen e-naslov je pogoj za zanesljiva obvestila in račune za nakupe.
 **Kako povedati:** 👩 »Pozabili geslo? Koda po e-pošti in v minuti ste nazaj — tudi otrokov ljubljenček vas počaka.« · 🛠 »Kode namesto povezav: brez deep linkov, brez spletne strani za ponastavitev; koda kot HMAC, ena živa koda na namen, omejitve pošiljanja.« · 💼 »Osnovni računski tokovi so zaključeni za lansiranje.«
 
+## 2026-12-06 — »Ali ste vedeli?« tudi za starše
+
+**Kaj:** starš ima zdaj na Pregledu mirno kartico z eno preverjeno zanimivostjo o pasmi svojega ljubljenčka (z virom, ki ga lahko odpre) in »Vodnik po pasmi« z vsemi zanimivostmi — tudi o družini in zdravju (z opombo, da ni veterinarsko preverjeno). Preklop »Kar bere otrok« pokaže, katere zanimivosti je otrok že prebral.
+**Zakaj je pomembno:** starš se uči skupaj z otrokom, ne da bi ga kaj prekinjalo (brez oken, brez obvestil), in dobi iztočnico za pogovor: »Si vedel, da …?«. Vsebina je ista, ki jo David odobri v administraciji — nič novega brez vira.
+**Kako povedati:** 👩 »Kaj bere vaš otrok o svojem kužku? Zdaj vidite tudi vi — in dobite svoje zanimivosti o pasmi, vsako z virom.« · 💼 »Vsebina z viri postane skupni prostor otroka in starša — osnova za Fazo 2 (pomoč pri izbiri prave živali).« · 🛠 »Brez spremembe strežnika: isti API, druga publika.«
+
+---
+
 ## 2026-12-06 — Po zavetišču nov začetek
 
 **Kaj:** do zdaj je otrok, čigar kuža je zaradi zanemarjanja odšel v virtualno zavetišče, ostal pred zaklenjenim zaslonom za vedno — starš ni mogel narediti ničesar. Zdaj starš na kartici otroka tapne »Izberi novega ljubljenčka« in izbere kot za novega otroka: brezplačnega ljubljenčka ali nov 12-tedenski izziv s pasmo po izbiri. Otrok ne potrebuje nove kode — ko odpre aplikacijo, vidi novega ljubljenčka in najprej podpiše novo pogodbo. Stari kuža ostane v zavetišču (nakup ga ne vrne).
