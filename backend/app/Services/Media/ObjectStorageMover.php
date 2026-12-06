@@ -26,6 +26,9 @@ use Throwable;
  *  - local files are NEVER deleted here except by prune(), which deletes only files
  *    that were verified equal in the same run (David runs it, after the switch).
  *
+ * Rollback (runBack, `--to-local`): the same copy in the other direction — bucket → local disk
+ * for DB-referenced objects missing (or of another size) locally; deletes nothing.
+ *
  * No fal call, no DB write (zero AI spend).
  */
 class ObjectStorageMover
@@ -236,6 +239,113 @@ class ObjectStorageMover
     }
 
     /**
+     * Rollback direction (`--to-local`): copy every DB-referenced object that is missing on the
+     * local disk, or there with another size, from the bucket back to the local disk — the files
+     * made while PET_MEDIA_DISK=s3 was live, or local copies already pruned. Same paths, no DB
+     * change, never deletes anything (the bucket keeps its copies). Run it while still on s3 with
+     * AI generation paused, then remove PET_MEDIA_DISK=s3 and deploy (runbook DEPLOYMENT.md D23).
+     *
+     * @param  callable(string, string): void|null  $report  ($path, outcome) per file
+     * @return array{total: int, copied: int, already: int, would_copy: int, failed: int, verified: int, mismatched: int, repaired: int, bytes: int, missing_in_db: int, remaining: int, orphans: int, vanished: int}
+     */
+    public function runBack(bool $dryRun = false, ?int $limit = null, bool $verify = false, ?callable $report = null): array
+    {
+        $report ??= static function (string $path, string $outcome): void {};
+        $this->verified = [];
+        $local = $this->source();
+        $bucket = $this->target();
+        $counts = ['total' => 0, 'copied' => 0, 'already' => 0, 'would_copy' => 0, 'failed' => 0, 'verified' => 0, 'mismatched' => 0, 'repaired' => 0, 'bytes' => 0, 'missing_in_db' => 0, 'remaining' => 0, 'orphans' => 0, 'vanished' => 0];
+        $budget = $limit !== null ? max(0, $limit) : null;
+
+        $paths = $this->referencedPaths();
+        sort($paths);
+
+        foreach ($paths as $path) {
+            try {
+                if (! $bucket->exists($path)) {
+                    if (! $local->exists($path)) {
+                        $counts['missing_in_db']++;
+                    }
+
+                    continue; // only local (never copied) or on neither disk
+                }
+                $counts['total']++;
+                $size = (int) $bucket->size($path);
+                $present = $this->sameSize($local, $path, $size);
+            } catch (Throwable $e) {
+                $counts['failed']++;
+                $report($path, 'failed: '.$this->reason($e));
+
+                continue;
+            }
+
+            if (! $present) {
+                if ($budget !== null && $budget === 0) {
+                    $counts['remaining']++;
+
+                    continue;
+                }
+                $budget = $budget !== null ? $budget - 1 : null;
+                if ($dryRun) {
+                    $counts['would_copy']++;
+                    $counts['bytes'] += $size;
+                    $report($path, 'would copy back');
+
+                    continue;
+                }
+
+                try {
+                    $this->copy($path, back: true);
+                } catch (Throwable $e) {
+                    $counts['failed']++;
+                    $report($path, 'failed: '.$this->reason($e));
+
+                    continue;
+                }
+
+                $counts['copied']++;
+                $counts['bytes'] += $size;
+                $report($path, 'copied back');
+            } else {
+                $counts['already']++;
+            }
+
+            if (! $verify || ($dryRun && ! $present)) {
+                continue;
+            }
+
+            try {
+                if ($this->matches($path)) {
+                    $counts['verified']++;
+
+                    continue;
+                }
+
+                $counts['mismatched']++;
+                if ($dryRun) {
+                    $report($path, 'MISMATCH (dry run: not repaired)');
+
+                    continue;
+                }
+
+                $this->copy($path, back: true);
+                if ($this->matches($path)) {
+                    $counts['repaired']++;
+                    $counts['verified']++;
+                    $report($path, 'mismatch repaired');
+                } else {
+                    $report($path, 'MISMATCH after copy back');
+                }
+            } catch (Throwable $e) {
+                $counts['failed']++;
+                $report($path, 'verify failed: '.$this->reason($e));
+            }
+        }
+
+        return $counts;
+    }
+
+    /**
      * Delete local copies verified equal by the last run() — only while the active disk is
      * the object disk (otherwise the app still serves from local). Returns the count.
      */
@@ -297,16 +407,17 @@ class ObjectStorageMover
         return $target->exists($path) && (int) $target->size($path) === $size;
     }
 
-    private function copy(string $path): void
+    private function copy(string $path, bool $back = false): void
     {
-        $in = $this->source()->readStream($path);
+        [$from, $to] = $back ? [$this->target(), $this->source()] : [$this->source(), $this->target()];
+        $in = $from->readStream($path);
         if (! is_resource($in)) {
-            throw new RuntimeException('cannot read the local file');
+            throw new RuntimeException($back ? 'cannot read the object' : 'cannot read the local file');
         }
 
         try {
-            if (! $this->target()->writeStream($path, $in, ['visibility' => 'private'])) {
-                throw new RuntimeException('upload refused');
+            if (! $to->writeStream($path, $in, $back ? [] : ['visibility' => 'private'])) {
+                throw new RuntimeException($back ? 'local write refused' : 'upload refused');
             }
         } finally {
             if (is_resource($in)) {

@@ -1498,7 +1498,7 @@ sequenceDiagram
   API-->>App: 403 (also < 5 s left) / 404 (no stored file) — or 302 Location: presigned bucket URL<br/>(≤ 300 s, ≤ expires, HEAD → HeadObject, no-store, no-referrer)
   App->>S3: GET presigned URL (Range 206 for AVPlayer)
   S3-->>App: bytes (Content-Type / inline / private max-age from the presign)
-  Note over API,S3: fal fetches start frames through the same redirect.<br/>media:move-to-object-storage copies the local files first (same keys, --verify MD5, never deletes);<br/>--prune-local only after the switch.
+  Note over API,S3: fal fetches start frames through the same redirect.<br/>media:move-to-object-storage copies the local files first (same keys, --verify MD5, never deletes);<br/>--prune-local only after the switch; --to-local copies back for a rollback.
   Q->>Mirror: nightly backup-offsite.sh: rclone sync → current/, deleted/<date>/ kept 35 days<br/>(empty bucket → no sync; ≤ 10 % deletions; mirror bucket in a separate Hetzner project)
 ```
 

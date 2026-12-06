@@ -63,6 +63,7 @@
 1. **Object Storage (M4-05, D23)** — bucket in ključi so vpisani (25. 10.). Odprto:
    1. `/admin/system-health` → ploščica **Media storage** mora kazati *Bucket petprep-media reachable* (preveri).
    2. **Zrcalo:** v **ločenem** Hetzner projektu bucket `petprep-media-mirror` (nbg1, Private) + ključi → **samo** v `/opt/petprep/backup.env` (`MEDIA_MIRROR_S3_BUCKET`, `_KEY`, `_SECRET`, `MEDIA_MIRROR_S3_ENDPOINT=https://nbg1.your-objectstorage.com`, `MEDIA_MIRROR_S3_REGION=nbg1`).
+   0. **6. 12.: David je izbral »Še počakaj«** — ob zadnjem deployu disk ≈ 65 % zaseden (13 GB prosto). Ko se odločiš, napiši Claudu »preselimo medije«.
    3. **Selitev skupaj s Claudom** (miren večer): runbook `docs/engineering/DEPLOYMENT.md` »Pet media → object storage« koraki 3–8 (`media:move-to-object-storage --dry-run` → kopija + `--verify` → pavza AI → `PET_MEDIA_DISK=s3` + deploy → `--verify`).
 2. **AI proračun:** `/admin` → *AI budget* → preveri, da dnevna meja kaže **25 $** (ne privzetih 5 $); **mesečno mejo določi pred zagonom** (pri 25 $ / dan do ~750 $).
 3. **Naslednja oddaja v trgovine:**
@@ -198,6 +199,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 ## 6. Session log
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
+
+### 2026-12-06 (thread session, opus, `claude/project-thread-mco7iy`, M4-05 rollback copy)
+- M4-05 code was already merged (2026-10-24) and stays off; David chose to wait with the migration. Added `media:move-to-object-storage --to-local` (`ObjectStorageMover::runBack()`): bucket → local copy for a rollback (deletes nothing, refused while local is live), replacing the manual `rclone copy` in runbook step 7. Tests: `ObjectStorageMediaTest` (+3). Not run against a real bucket. Next: M4-06 (colour photo as the fallback picture, David's choice).
 
 ### 2026-12-06 (thread session, opus, `claude/project-thread-b2xfwt`, M2-07 new pet after game over)
 - Built M2-07: `POST /api/parent/children/{child}/new-pet` (`PetRestartService`) — a child whose pet is at the shelter gets a new pet chosen like for a new child (free = Breed Downgrade, paid breed = new challenge + purchase, P7) or joins an active family pet; no PIN, the signed-in child signs a new contract. App: »Izberi novega ljubljenčka« on the child card → AddChildScreen `restart` (pet choice / picker → new-pet call); the child HUD re-reads the session pet when the state serves another pet. Tests: Pest `NewPetAfterGameOverTest` (12), Jest `AddChildScreen.restart` + `ChildOverviewCard.restart`.
