@@ -188,6 +188,8 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-06 (thread session, opus, `claude/project-thread-f1cplw`, marketing)
+- Reel + LinkedIn »For a walk. With the dog.« iz resnične zgodbe (otrok se ob 8h obuva za sprehod s PetPrep psom). AI slika fal.ai nano-banana-pro (otrok samo od kolen navzdol), reel 10 s zmontiran v Higgsfield sandboxu (ffmpeg, Inter Display, endcard #walkyourpet). David odobril 6. 12. ZIP s pravimi Drive podmapami na Higgsfield CDN (David ga razširi v CGP/). Vnos v `brand/WALKYOURPET.md` dnevnik. Reel je brez glasbe — za samodejni YouTube jo je treba dodati v mp4. Ni objavljeno.
 ### 2026-12-05 (thread session, opus, `claude/project-thread-5d1vhw`, Actions minutes — DEPLOYMENT D37)
 - Actions stopped on the spending limit. Measured 12-01→12-05: ~1,660 job-min here (Pest 6 shards ≈ 1,240, of which push to main 747), website ~630 (PR `next build` 29 min). Push to `main` now defers all suites to the daily production run; OTA no-op on push removed. Harness green (395). Not verified on GitHub (Actions blocked until billing is fixed). Website PR does the same for its build. Next: measure minutes for a week after billing is fixed.
 ### 2026-12-05 (thread session, opus, `claude/youtube-cover-*`)
