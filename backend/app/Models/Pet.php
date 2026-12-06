@@ -1292,6 +1292,7 @@ class Pet extends Model
         return $this->plan === PetPlan::Challenge
             && $this->challenge_paid_source === ChallengePaidSource::Purchase
             && ! $this->is_game_over
+            && $this->chapterNumber() === 1
             && ! $this->hasReachedSimulationEnd();
     }
 

@@ -132,6 +132,7 @@ class ChallengeCertificateService
     {
         $now = CarbonImmutable::instance($now ?? now())->utc();
         // The shortest chapter: a superset pre-filter, processPet() checks each pet's own length.
+        // The shortest chapter bounds the scan (a superset); processPet() checks each pet's own length.
         $cutoff = $now->subDays(min(ChapterService::CHAPTER_DAYS));
         $launch = self::launchedAt();
 

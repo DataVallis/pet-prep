@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Services\AppSettingsService;
 use App\Services\CertificatePdfRenderer;
 use App\Services\ChallengeCertificateService;
+use App\Services\ChallengeService;
 use App\Services\ChapterService;
 use App\Services\LifeStageService;
 use App\Services\PetBirthdayService;
@@ -157,6 +158,13 @@ describe('O1 — ageing stops at the end of a chapter', function () {
             ->and(ChapterService::freezeFinishedChapterOne(now()))->toBe(0);
     });
 
+    it('the deploy step freezes every finished pet, also past the first page', function () {
+        $pets = collect(range(1, 205))->map(fn () => chapFamily()[2]);
+        chapAt('2027-02-01 09:00:00');
+        expect(ChapterService::freezeFinishedChapterOne(now()))->toBe(205)
+            ->and(Pet::whereIn('id', $pets->pluck('id'))->whereNull('age_frozen_at')->count())->toBe(0);
+    });
+
     it('never freezes a free pet', function () {
         [, $child] = chapFamily();
         $pet = disableHygieneEvents(Pet::factory()->mutt()->freePlan()->create(['user_id' => User::factory()->child()->create()->id, 'arrival_age_months' => 2, 'born_at' => Carbon::parse(CHAP_BORN, 'UTC')]));
@@ -278,6 +286,39 @@ describe('purchase and start', function () {
         postJson("/api/parent/pets/{$young->id}/chapters/start", ['product_id' => 'petprep_chapter_2'])
             ->assertStatus(422)->assertJsonPath('reason', 'not_available');
         expect(ChapterCredit::where('transaction_id', 'tx-young')->value('assigned_at'))->toBeNull();
+    });
+
+    it('a second tap with a new key after the start answers already_started', function () {
+        chapSwitch();
+        [$parent, , $pet] = chapFinishChapterOne();
+        chapAt('2027-01-10 10:00:00');
+        chapBuy($parent);
+        app(ChapterService::class)->start($pet->fresh(), $parent, 'petprep_chapter_2', 'tx-ch2');
+        expect(app(ChapterService::class)->start($pet->fresh(), $parent, 'petprep_chapter_2', 'other-key')['status'])->toBe('already_started')
+            ->and(ChapterCredit::whereNotNull('pet_id')->count())->toBe(1);
+    });
+
+    it('a family that already paid can still start after the switch went off', function () {
+        chapSwitch();
+        [$parent, , $pet] = chapFinishChapterOne();
+        chapAt('2027-01-10 10:00:00');
+        chapBuy($parent);
+        chapSwitch('off');
+        expect(app(ChapterService::class)->start($pet->fresh(), $parent, 'petprep_chapter_2', 'tx-ch2')['status'])->toBe('started');
+    });
+
+    it('a refund of the chapter-1 purchase during chapter 2 changes nothing', function () {
+        chapSwitch();
+        [$parent, , $pet] = chapFinishChapterOne();
+        DB::table('pets')->where('id', $pet->id)->update(['challenge_paid_source' => 'purchase']);
+        chapAt('2027-01-10 10:00:00');
+        chapBuy($parent);
+        app(ChapterService::class)->start($pet->fresh(), $parent, 'petprep_chapter_2', 'tx-ch2');
+
+        $locked = $pet->fresh();
+        expect(app(ChallengeService::class)->markRefunded($locked, now()))->toBeFalse()
+            ->and($locked->deletionLosesPurchase())->toBeFalse()
+            ->and($pet->fresh()->plan)->toBe(PetPlan::Challenge);
     });
 
     it('a refund ends the started chapter: the dog stops growing and no certificate comes', function () {

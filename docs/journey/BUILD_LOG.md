@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-06 — Poglavje 2 »Najstnik«: isti kuža raste naprej
+
+**Kaj:** začeli smo graditi poglavja. Po 12-tedenskem izzivu se kuža zdaj ne postara več sam od sebe — ostane, kakršen je bil na koncu, dokler družina ne kupi naslednjega poglavja. Strežnik že zna kupiti in začeti poglavje 2 »Najstnik« (8 tednov), ob koncu pa izda svoj certifikat »Najstnik«. Zaslon v aplikaciji, najstniški ukazi in otrokova želja so *načrt*.
+**Zakaj je pomembno:** otrok ne izgubi kuže, s katerim je preživel 12 tednov — zgodba gre naprej z istim ljubljenčkom. Družina plača samo, če želi nadaljevati (19,99 €), mi pa ne plačujemo AI medijev za staranje, ki ga nihče ni kupil.
+**Za koga:** 👩 *starši* — »po izzivu se nič ne zgodi brez vas; nadaljujete, ko ste pripravljeni«; 🧒 *otroci* — »tvoj kuža postane najstnik — in najstniki so trmasti«; 💼 — drugi nakup iste družine (odgovor na B8: premajhen prihodek na družino); 🛠 — starost je zdaj funkcija poglavja: zamrznitev ob koncu, nadaljevanje od zamrznjene starosti.
+
 ## 2026-12-06 — Po zavetišču nov začetek
 
 **Kaj:** do zdaj je otrok, čigar kuža je zaradi zanemarjanja odšel v virtualno zavetišče, ostal pred zaklenjenim zaslonom za vedno — starš ni mogel narediti ničesar. Zdaj starš na kartici otroka tapne »Izberi novega ljubljenčka« in izbere kot za novega otroka: brezplačnega ljubljenčka ali nov 12-tedenski izziv s pasmo po izbiri. Otrok ne potrebuje nove kode — ko odpre aplikacijo, vidi novega ljubljenčka in najprej podpiše novo pogodbo. Stari kuža ostane v zavetišču (nakup ga ne vrne).

@@ -89,7 +89,9 @@ class ChapterService
             ->whereNull('age_frozen_at')
             ->where('chapter', 1)
             ->where('born_at', '<=', CarbonImmutable::instance($now)->subDays(self::CHAPTER_DAYS[1]))
-            ->orderBy('id')
+            // lazyById, not each(): each() pages by OFFSET and this loop removes rows from
+            // the `whereNull('age_frozen_at')` set, which would skip every other page.
+            ->lazyById(200)
             ->each(function (Pet $pet) use ($now, &$frozen): void {
                 if ($pet->challengeSecondsAt($now) >= self::CHAPTER_DAYS[1] * 86400) {
                     DB::table('pets')->where('id', $pet->id)->update(['age_frozen_at' => $now]);
@@ -175,13 +177,13 @@ class ChapterService
     /**
      * Can the parent start the next chapter for this pet now? 'available' or the reason why not.
      */
-    public function offerStatus(Pet $pet, ?CarbonInterface $now = null): string
+    public function offerStatus(Pet $pet, ?CarbonInterface $now = null, bool $ignoreSwitch = false): string
     {
         $now = CarbonImmutable::instance($now ?? now())->utc();
         $family = $pet->relationLoaded('family') ? $pet->family : Family::find($pet->family_id);
 
         return match (true) {
-            ! $this->settings->chaptersEnabledForFamily($family) => 'unavailable',
+            ! $ignoreSwitch && ! $this->settings->chaptersEnabledForFamily($family) => 'unavailable',
             $pet->chapterNumber() >= self::LAST_BUYABLE_CHAPTER => 'last_chapter',
             $pet->chapter_revoked_at !== null => 'refunded',
             ! $pet->isDog() => 'not_dog',
@@ -257,13 +259,21 @@ class ChapterService
                 }
             }
 
+            // A second tap with a new key after the chapter already started: nothing to do.
+            if ($locked->chapterNumber() === $chapter && $locked->chapter_revoked_at === null) {
+                return ['status' => 'already_started', 'pet' => $locked];
+            }
+
+            $available = fn () => ChapterCredit::where('family_id', $locked->family_id)->where('product_id', $productId)->available();
+
             $now = CarbonImmutable::now()->startOfSecond()->utc();
-            $status = $this->offerStatus($locked, $now);
+            // A family that already paid may still start the chapter after the switch went off.
+            $paid = $available()->exists();
+            $status = $this->offerStatus($locked, $now, ignoreSwitch: $paid);
             if ($status !== 'available' || $chapter !== $locked->chapterNumber() + 1) {
                 throw new ChapterException('not_available', 'This chapter cannot be started for this pet now ('.$status.').');
             }
 
-            $available = fn () => ChapterCredit::where('family_id', $locked->family_id)->where('product_id', $productId)->available();
             $credit = $idempotencyKey !== null
                 ? $available()->where('transaction_id', $idempotencyKey)->lockForUpdate()->first()
                 : null;

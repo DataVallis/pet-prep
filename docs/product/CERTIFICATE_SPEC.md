@@ -2,6 +2,8 @@
 
 > Odločitve: David, 12. 10. 2026 (pogovor s Claudom). Dizajn: claude.ai artefakt »PetPrep certifikat« (`CxwCVD561qmyf78mum1Yf8`), CGP v2 (`brand/README.md`, »Certifikat odgovornosti«).
 
+> **Poglavja (M6-C01, 6. 12. 2026):** en certifikat / poročilo na (ljubljenček, otrok, **poglavje**). Poglavje 2 »Najstnik« traja 56 dni od nakupa poglavja; certifikat dobi otrok z oceno ≥ 70 **in** vsemi tremi najstniškimi ukazi, sicer poročilo (razlog `milestone`). PDF ima svoj naslov in »8 tednov / 56 dni«. Glej `CHAPTERS_SPEC.md` §3.5.
+
 ## 1. Pravila (David, 12. 10. 2026)
 
 - **Kdaj:** izziv **otroka** je končan po **84 dneh programa** od podpisa njegove pogodbe (pri starih psih brez pogodbe od rojstva) — čas zaklepa do plačila se ne šteje (M3-11b, `CareScoreService::progress`). Vsak otrok skupnega psa ima svoj zaključek in svoj certifikat (ADR-012).

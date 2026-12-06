@@ -152,7 +152,8 @@ class LifeStageService
     /**
      * Completed local weeks from $start to $t (both in $tz): 7 local days at $start's
      * wall-clock time (same rule as weeksSinceBirth(), without payment locks — a chapter ≥ 2
-     * is paid).
+     * is paid: a refund of the challenge purchase no longer locks a chapter-≥2 pet
+     * (ChallengeService::markRefunded), and a chapter refund stops the age instead).
      */
     private function localWeeksBetween(CarbonImmutable $start, CarbonImmutable $t, string $tz): int
     {
