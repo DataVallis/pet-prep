@@ -285,6 +285,10 @@ class Pet extends Model
         'training_decayed_through',
         // M3-11 bookkeeping (the apps get PetPlanPayload instead).
         'trial_reminder_sent_at',
+        // M6-T01: internal trial bookkeeping (the app reads the plan payload).
+        'trial_granted',
+        'trial_reminders_sent',
+        'trial_build',
         // M5-F02: when an unpaid mutt challenge became the free plan (program clock bookkeeping).
         'converted_to_free_at',
         // M5-R05 bookkeeping (the apps get PlayPayload instead).
