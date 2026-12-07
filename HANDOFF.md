@@ -111,15 +111,15 @@
    1. Sandbox: Dodaj otroka → Nov pes → **12-tedenski izziv** → mešanček ni siv (»Začnite brezplačno …«) → PIN → pogodba → ljubljenček zaklenjen do nakupa.
    2. Opomnik pride 7 dni po pogodbi brezplačnega ljubljenčka, če je en otrok skrbel vsaj 5 od 7 dni: brez imena otroka, kartica na pregledu, dotik odpre nakup.
    3. Privzete izbire lahko spremeniš (DECISIONS 11. 11.).
-23. **Stripe trgovina — živi način (M6-S09; test + vračilo uspela 17. 11.):**
+23. **Stripe trgovina — živi način (M6-S09; test + vračilo uspela 17. 11.; koraki 1, 2, 5, 7 opravljeni 7. 12. — David; cene in webhook preverjeni prek Stripe MCP; plačilna stran kompleta se odpre `cs_live`):** ostane **pravi nakup kompleta (6,90 €)** kot preizkus webhooka in e-pošte s PDF-jem (vračilo po želji v Stripe).
    1. Stripe (live) → *API keys* → omejen ključ »PetPrep server« (Checkout Sessions **Write**; Products, Prices, Payment Intents **Read**); *Webhooks* → `we_1UctcnEShsvVJ1lPeQADrDTx` → *Reveal* signing secret.
    2. `/opt/petprep/.env`: `STRIPE_SECRET_KEY=<rk_live_…>`, `STRIPE_WEBHOOK_SECRET=<whsec_…>`, `STRIPE_PRICE_GIFT_VOUCHER=price_1UctcmEShsvVJ1lPS8vmaIBG`, `STRIPE_PRICE_PROMISE_KIT=price_1UctcnEShsvVJ1lPY0fK1Bdy`, `STRIPE_ACCEPT_TEST_MODE=false` → `docker compose -f /opt/petprep/repo/backend/compose.production.yaml up -d --force-recreate --no-deps app reverb queue queue-broadcasts scheduler` (navaden `restart` `.env` ne prebere znova).
    3. Pošta (če še ni): `curio@petprep.si` (pošiljatelj) in `hello@petprep.si` na `mail.datavallis.com`; DNS `petprep.si`: SPF, DKIM, DMARC `p=none`. Stripe → *Business details* → *Support email* = naslov, ki ga bereš.
    4. PDF-ji kompleta, če še niso uvoženi: `petprep-promise-kit-pdfs.zip` → `scp` na strežnik → `unzip -o … -d /tmp/kit` → `docker compose -f compose.production.yaml cp /tmp/kit app:/tmp/kit` → `… exec -T app php artisan shop:import-files /tmp/kit`.
    5. `/admin` → *Feature switches* → **»Komplet Obljuba«** ON.
    6. Pogoji in zasebnost na petprep.si: odstavek o bonih (veljavnost 12 mesecev, neunovčen vračljiv 14 dni, unovčen ne; prodajalec Link) in o e-naslovu kupca — **besedilo v spletnem PR-ju [#798](https://github.com/DataVallis/pet-prep-website/pull/798) (6. 12., 15 jezikov); ti ga potrdiš, pravni pregled (M5-06) pa ostane odprt — opozorilo »dokončujemo s pravnimi svetovalci« ostane na straneh.**
-   7. Ko je aplikacija v obeh trgovinah: »Gift vouchers« ON + `NEXT_PUBLIC_FEATURE_GIFT=1` na spletni strani.
-24. **Prijava na strani za unovčitev (M6-S01b) — končni preizkus:** z »Darilni boni« za kratek čas ON se na `petprep.si/redeem` prijavi (a) z Google računom iz aplikacije, (b) z Apple ID-jem iz aplikacije na iPhonu, (c) z e-naslovom + geslom testnega starša — vsak mora priti do koraka s kodo. **Če Apple vrne `account_not_found`, USTAVI in sporoči Claudu.** Stikalo nazaj OFF.
+   7. ~~Ko je aplikacija v obeh trgovinah~~ David 7. 12.: bon že pred božičem — »Gift vouchers« ON + `NEXT_PUBLIC_FEATURE_GIFT=1` (spletni PR, vklop strani).
+24. **Prijava na strani za unovčitev (M6-S01b) — končni preizkus:** z »Darilni boni« za kratek čas ON se na `petprep.si/redeem` prijavi (a) z Google računom iz aplikacije, (b) z Apple ID-jem iz aplikacije na iPhonu, (c) z e-naslovom + geslom testnega starša — vsak mora priti do koraka s kodo. **Če Apple vrne `account_not_found`, USTAVI in sporoči Claudu.** Od 7. 12. stikalo ostane ON (bon je v prodaji) — preizkus je zdaj nujen.
 25. **#walkyourpet galerija z Instagrama (odobreno 15. 11., ni zgrajeno):** (1) @petprep.si → profesionalni račun (Business / Creator); (2) poveži ga s Facebook stranjo PetPrep (Meta Business Suite → Nastavitve → Računi → Instagram); (3) developers.facebook.com → aplikacija vrste *Business* + izdelek *Instagram* → Claudu »Meta app done« (ID; skrivnosti v `/opt/petprep/.env`).
 26. **»Ali si vedel?« (M5-R09e / R09f, 27. 11.):** osnovne zanimivosti (821, vse pasme razen ragdolla) so uvožene na produkcijo (ročni deploy 27. 11.) in se **od deploya z R09f odobrijo same** — zate ni koraka. Ostane samo:
    1. Po naslednjem produkcijskem deployu odpri aplikacijo z dobermanom: zobnik → vrstica **»Ali si vedel?«** (malinasta pika na zobniku, dokler čaka nova zanimivost); okno »Ali si vedel?« samo od sebe največ 2-krat na teden po uspešni skrbi.
@@ -202,6 +202,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 ## 6. Session log
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
+
+### 2026-12-07 (thread session, opus, `claude/project-thread-eri4yc`, M6-S09 live shop)
+- Checked voucher sales state for David: code done, Stripe live prices `price_1Uctcm…` / `price_1Uctcn…` and webhook `we_1UctcnEShsvVJ1lPeQADrDTx` (6 events = the ones the code handles) verified via Stripe MCP. David set the live restricted key + webhook secret on the server and switched on »Komplet Obljuba« + »Gift vouchers«; kit checkout opens `cs_live` (screenshot from David). Earlier: PR #1785 fixed the `.env` reload command in §1b.23.
+- Website PR switches on `NEXT_PUBLIC_FEATURE_GIFT=1` + footer link to the gift page in all 15 languages (David chose »sell before Christmas«, before the app is public).
+- Not verified: a real live purchase (webhook → order → e-mail with code / PDFs) and redeem sign-in (§1b.24). Legal review M5-06 still open. Checkout product name is English in every language (minor).
 
 ### 2026-12-06 (thread session, opus, `claude/project-thread-mco7iy`, M4-06 fallback picture)
 - David chose »Fotografija izbrane pasme in barve«: `media.fallback_image_url` (`PetMediaService::fallbackImageUrl()`, colour photo of `config/breed_colour_images.php`) while the pet's own picture is missing; app shows it in `PetMediaView` / `PetThumbnail` / breed guide instead of the paw (not in the album). Schema regenerated. Tests: Pest `FallbackPetImageTest` (7) + broadcast keys; Jest petMedia + PetThumbnail. Not verified on a phone (needs OTA). Free breeds still show the placeholder (no mutt / domestic cat photo).
