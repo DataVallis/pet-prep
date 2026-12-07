@@ -206,6 +206,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-07 (thread session, opus, `claude/project-thread-535wup`, admin »Skupni videzi« readable)
+- David: »/admin/pet-looks« nepregleden. `PetLookResource` predelan: skupine po pasmi, sličica (podpisan URL slike zadnjega obdobja), ime + izgled, osnovni / poln nabor po obdobju (`Filament\Support\LookSummary` — poln = pripravljena datoteka poleg slike + idle / sleeping), v pripravi / ni uspelo, strošek (`sum(cost_usd)`), ljubljenčki (`AdminLinks`), filtri (pasma, vrsta, nabor, obdobje, uporabljen, težave), nova stran `ViewPetLook` (vse datoteke po obdobjih). Testi `AdminSharedLooksTest`. Brez spremembe podatkov / API.
+- Ni preverjeno: produkcijski podatki (lokalni posnetki z izmišljenimi videzi). Naslednje: David pregleda na produkciji po deployu.
+
 ### 2026-12-07 (thread session, opus, `claude/project-thread-bebpi6`, M5-10 admin families + investor statistics)
 - David: admin users / pets nepregledni, lokacija uporabnikov, povezave, statistika za investitorje. Nova `FamilyResource` (seznam + pogled, `AdminLinks` oznake), `UserResource` grupiran po družini (`family_sort`), `PetResource` povezave na družino / skrbnike, `FamilyLocation` (država iz `families.timezone`, brez IP), stran `InvestorStats` + `App\Filament\InvestorWidgets` (`Services\Admin\InvestorMetrics`), migracija `families.is_internal` + `Family::scopeCounted()`. Test `AdminFamiliesInvestorStatsTest`.
 - Ni preverjeno: produkcijski podatki (samo testi + lokalni posnetki). Naslednje: David v »Družine« označi svoje testne družine kot »Interna / test« (§1b).
