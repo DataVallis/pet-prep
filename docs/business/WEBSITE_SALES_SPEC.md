@@ -37,7 +37,7 @@ Jeziki: **vseh 15 jezikov spletne strani** (pravilo 16. 11. 2026). Cene z DDV **
 
 ### 3.2 Strani na petprep.si (15 jezikov)
 - **Trgovina** `/shop` · `/sl/trgovina` (M6-S11, David 7. 12. 2026): vsi spletni izdelki na eni strani (slika, cena, gumb za nakup z istim `POST /api/shop/checkout`), postavka »Trgovina« v glavi, meniju in nogi, trak izdelkov pod paketi na domači strani in ceniku; obstaja, dokler je vklopljen vsaj en izdelek. Spodaj kartica »Plišasti Curio · v pripravi« (brez cene): e-naslov + privolitev 2026-11 → `POST /api/email-signups` (`purpose: newsletter`, `source: curio_plush`, `section: shop`).
-- **Bon** `/gift` · `/sl/darilni-bon`: od 7. 12. 2026 se začne s sliko natisljivega bona (vzorčna koda), ceno in gumbom nad pregibom, nato koraki in vprašanja; gumb pokliče `POST /api/shop/checkout {product: gift_voucher, locale, success_path, cancel_path}` (poti strani v jeziku obiskovalca; strežnik sprejme samo pot na petprep.si) in preusmeri na `url`.
+- **Bon** `/shop/gift` · `/sl/trgovina/darilni-bon` (pod trgovino od 7. 12. 2026, stari `/gift` · `/sl/darilni-bon` trajno preusmerjeni; unovčenje `/redeem` · `/sl/unovci` ostane, ker je natisnjeno na bonu): od 7. 12. 2026 se začne s sliko natisljivega bona (vzorčna koda), ceno in gumbom nad pregibom, nato koraki in vprašanja; gumb pokliče `POST /api/shop/checkout {product: gift_voucher, locale, success_path, cancel_path}` (poti strani v jeziku obiskovalca; strežnik sprejme samo pot na petprep.si) in preusmeri na `url`.
 - **»Hvala«** `…/hvala?session_id={CHECKOUT_SESSION_ID}`: `GET /api/shop/orders/{session_id}` → koda (gumb »Kopiraj«), natisljiv bon (tiskalni slog, A4, dva na list, »Za« / »Od«), prenos kompleta B, »Kodo smo poslali tudi na <delno skrit e-naslov>«. Dokler plačilo ni potrjeno: »Plačilo še potrjujemo …« in ponovni poskusi do ~2 min.
 - **Unovčitev** `/redeem` · `/sl/unovci`: prijava starša kot v aplikaciji + koda (M6-S01b, nespremenjeno).
 - Strani »hvala« in unovčitev: `noindex`, brez zunanjih skript; vse za `NEXT_PUBLIC_FEATURE_GIFT`.
@@ -109,7 +109,7 @@ Testni ID-ji (Stripe test, 17. 11. 2026): izdelek bona `prod_Ve7EBi9SnjHz6l` / c
 8. Ko je aplikacija v trgovinah: stikalo »Darilni boni« v adminu in `NEXT_PUBLIC_FEATURE_GIFT=1`.
 
 ## 4. B — Komplet »Obljuba o ljubljenčku« (M6-S02)
-Vsebina kot doslej (8 delov, približno 10 strani, 15 jezikov, `npm run kit:build`, kopija v Google Drive). Prodaja prek trgovine (§3.4), stran `/promise-kit` · `/sl/obljuba-o-ljubljencku`, stran »hvala« s prenosom, e-pošta s povezavami, brezplačen vzorec prek `summary-leads`. Stran vklopljena 17. 11. 2026 (David: »obdržimo, vklopi«; `NEXT_PUBLIC_FEATURE_PROMISE_KIT=1`). Nakup za admin stikalom »Komplet Obljuba« — vklopi se z živimi ključi Stripe in naloženimi PDF-ji (§3.9). Ni povezano z dinamičnim povzetkom »Koliko dela je pes« (T8).
+Vsebina kot doslej (8 delov, približno 10 strani, 15 jezikov, `npm run kit:build`, kopija v Google Drive). Prodaja prek trgovine (§3.4), stran `/shop/promise-kit` · `/sl/trgovina/obljuba-o-ljubljencku` (do 7. 12. 2026 `/promise-kit`, preusmerjeno), stran »hvala« s prenosom, e-pošta s povezavami, brezplačen vzorec prek `summary-leads`. Stran vklopljena 17. 11. 2026 (David: »obdržimo, vklopi«; `NEXT_PUBLIC_FEATURE_PROMISE_KIT=1`). Nakup za admin stikalom »Komplet Obljuba« — vklopi se z živimi ključi Stripe in naloženimi PDF-ji (§3.9). Ni povezano z dinamičnim povzetkom »Koliko dela je pes« (T8).
 
 ## 5. C — Partnerji (M6-S03)
 Zgrajeno 11. 11. 2026 (15 jezikov 17. 11. 2026). Ni plačil.
