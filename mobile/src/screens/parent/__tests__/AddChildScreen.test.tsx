@@ -20,6 +20,8 @@ jest.mock('@/api/client', () => {
   const actual = jest.requireActual<typeof import('@/api/client')>('@/api/client');
   return {
     ...actual,
+    // The pre-trial picker (free plan + every age); the M6-T03 trial picker: PetPickerStepTrial.test.tsx.
+    TRIAL_BUILD: false,
     api: {
       ...actual.api,
       createChild: jest.fn(),
@@ -847,7 +849,7 @@ describe('AddChildScreen', () => {
       expect(screen.getByTestId('dog-picker')).toBeTruthy();
       expect(screen.queryByTestId('breed-option-domestic_cat')).toBeNull();
       expect(getBreedCatalogue).toHaveBeenCalledTimes(1);
-      expect(getBreedCatalogue.mock.calls[0][0]).toEqual(['behaviour_events', 'training', 'species_cat', 'dog_grooming', 'socialisation', 'care_tasks', 'free_breed_challenge', 'email_codes']);
+      expect(getBreedCatalogue.mock.calls[0][0]).toEqual(['behaviour_events', 'training', 'species_cat', 'dog_grooming', 'socialisation', 'care_tasks', 'free_breed_challenge', 'email_codes', 'trial_v1']);
       await pickDog('adopted', 'puppy');
       expect(generatePin).toHaveBeenCalledWith({
         child_id: 5,
