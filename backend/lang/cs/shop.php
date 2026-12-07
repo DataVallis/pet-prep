@@ -33,6 +33,8 @@ return [
     'pdf_title' => 'Dárkový poukaz',
     'pdf_product' => '12týdenní výzva PetPrep',
     'pdf_tagline' => 'Nedarujte štěně. Darujte zkoušku.',
+    // Line for the child on the printed voucher (website voucher.child) — informal on purpose.
+    'pdf_child' => 'Tvůj mazlíček už na tebe čeká.',
     'pdf_for' => 'Pro',
     'pdf_from' => 'Od',
     'pdf_code' => 'Kód',

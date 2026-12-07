@@ -33,6 +33,8 @@ return [
     'pdf_title' => 'Gift voucher',
     'pdf_product' => '12-week PetPrep challenge',
     'pdf_tagline' => 'Don\'t give a puppy. Give a trial run.',
+    // Line for the child on the printed voucher (website voucher.child) — informal on purpose.
+    'pdf_child' => 'Your pet is already waiting for you.',
     'pdf_for' => 'For',
     'pdf_from' => 'From',
     'pdf_code' => 'Code',
