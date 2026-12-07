@@ -141,7 +141,7 @@ Kaj potrdi ali ovrže predpostavke: delež staršev, ki ob certifikatu izbere »
 | # | Odločitev |
 |---|---|
 | B1 | **Kanonski model: 12-tedenski PetPrep izziv za 49,99 €** ~~s 7-dnevnim brezplačnim preizkusom~~ — *preizkus odstranjen 8. 10. 2026 (M3-13, glej P11).* |
-| B1a | **Mešanček ostane vedno brezplačen** (free tier za vedno). Plačljiv izziv je nadgradnja, ne edini način uporabe. |
+| B1a | **Mešanček ostane vedno brezplačen** (free tier za vedno). Plačljiv izziv je nadgradnja, ne edini način uporabe. *Predlog za zamenjavo (David 7. 12. 2026, osnutek — še ne velja): 7-dnevni preizkus namesto brezplačnega mešančka, [`TRIAL_SPEC.md`](../product/TRIAL_SPEC.md).* |
 | ~~B3~~ | ~~Preizkus traja 7 dni in sovpada s "Puppy Promoter" momentom → paywall na 7. dan.~~ **Nadomeščeno z P11 (8. 10. 2026):** paywall je pred začetkom izziva; Puppy Promoter značka (7. dan) ostane del plačanega izziva. |
 | L1 | Jezik aplikacije: **angleščina (privzeto) + slovenščina**; ostali jeziki kasneje. |
 
