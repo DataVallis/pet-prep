@@ -13,6 +13,7 @@ use App\Models\ShopProduct;
 use App\Models\User;
 use App\Services\Shop\ShopAdminService;
 use App\Services\Shop\ShopFiles;
+use App\Services\Shop\VoucherPdfRenderer;
 use App\Support\WebsiteLocale;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Carbon;
@@ -249,6 +250,26 @@ it('L1: the shop e-mail texts exist in all 15 website languages with the same ke
             expect($have[0])->toBe($want[0], "{$locale}.{$key}");
         }
     }
+});
+
+it('L3: the printable voucher has the website voucher\'s art (dog, cat, mini Curio) and the line for the child in every language (M6-S11)', function () {
+    foreach (['voucher-dog.png', 'voucher-cat.png', 'voucher-curio.png'] as $file) {
+        expect(substr((string) file_get_contents(resource_path('certificates/'.$file)), 1, 3))->toBe('PNG', $file);
+    }
+    foreach (WebsiteLocale::ALL as $locale) {
+        $t = fn (string $key, array $replace = []): string => (string) trans('shop.'.$key, $replace, $locale);
+        $html = view('emails.shop.voucher-pdf', [
+            'locale' => $locale, 't' => $t, 'fonts' => [],
+            'mark' => 'data:image/svg+xml;base64,', 'code' => 'ABCD-EFGH-JKLM',
+            'validUntil' => '7. 12. 2027', 'redeemDisplay' => 'petprep.si',
+            'dog' => VoucherPdfRenderer::pngDataUri('voucher-dog.png'),
+            'cat' => VoucherPdfRenderer::pngDataUri('voucher-cat.png'),
+            'curio' => VoucherPdfRenderer::pngDataUri('voucher-curio.png'),
+        ])->render();
+        expect(substr_count($html, 'data:image/png;base64,'))->toBe(6, $locale) // 3 pictures × 2 vouchers on the sheet
+            ->and(substr_count($html, e($t('pdf_child'))))->toBe(2, $locale);
+    }
+    expect(trans('shop.pdf_child', [], 'sl'))->toBe('Tvoj ljubljenček te že čaka.');
 });
 
 it('L2: the redeem slugs match the website (all 15 languages)', function () {

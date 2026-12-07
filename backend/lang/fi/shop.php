@@ -33,6 +33,8 @@ return [
     'pdf_title' => 'Lahjakortti',
     'pdf_product' => '12 viikon PetPrep-haaste',
     'pdf_tagline' => 'Älä anna lahjaksi koiranpentua. Anna kokeilu.',
+    // Line for the child on the printed voucher (website voucher.child) — informal on purpose.
+    'pdf_child' => 'Lemmikkisi odottaa jo sinua.',
     'pdf_for' => 'Kenelle',
     'pdf_from' => 'Keneltä',
     'pdf_code' => 'Koodi',

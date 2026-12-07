@@ -203,6 +203,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-07 (thread session, opus, `claude/project-thread-5yd4bx`, M6-S11 e-mailed voucher PDF)
+- David »ja popravi ja«: the voucher PDF attached to the gift e-mail (`emails/shop/voucher-pdf.blade.php`, `Shop\VoucherPdfRenderer`) now matches the website voucher — mint art panel with round dog + cat photos and a mini Curio (`resources/certificates/voucher-{dog,cat,curio}.png`, data URIs, `VoucherPdfRenderer::pngDataUri()`), new key `shop.pdf_child` (»Tvoj ljubljenček te že čaka.«) in all 15 `lang/<l>/shop.php`; the text column flows so long titles (DE, NB, PL …) wrap. Test `ShopTest` L3. Rendered locally with dompdf 3.1.6 in all 15 languages (preview in project files `website-shop/bon-pdf-eposta-sl.png`). Reaches production with the next daily deploy.
+- Website PR #801 merged with David's OK (desktop top bar with Shop + language above the main nav, Shop after Pricing in the mobile menu); production deploy dispatched on his »Ja, združi in objavi«. FEATURES row updated.
+
 ### 2026-12-07 (thread session, opus, `claude/project-thread-5yd4bx`, M6-S11 visible shop)
 - Website: new shop page `/shop` · `/sl/trgovina` (15 languages, `salesSlugs.shop`, `src/lib/shopPage.ts`, `src/components/shop/Storefront.tsx`, copy `src/content/shop/storefront.ts`), header/mobile/footer item, shop strip under pricing (home + /pricing), gift page redesigned around the printable voucher (`OneVoucher` exported for the preview). Sitemap, llms.txt, OG image. Design review: FAIL round 1 (8 changes) → PASS round 2.
 - Not verified: other languages only checked in tests + header width at 1280 px (SL/DE/FI). Unused gift copy fields `what`, `audience`, `included` stay in the files (no longer rendered).

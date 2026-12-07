@@ -33,6 +33,8 @@ return [
     'pdf_title' => 'Bon cadeau',
     'pdf_product' => 'Défi PetPrep de 12 semaines',
     'pdf_tagline' => 'N\'offrez pas un chiot. Offrez un essai.',
+    // Line for the child on the printed voucher (website voucher.child) — informal on purpose.
+    'pdf_child' => 'Ton animal t\'attend déjà.',
     'pdf_for' => 'Pour',
     'pdf_from' => 'De la part de',
     'pdf_code' => 'Code',

@@ -33,6 +33,8 @@ return [
     'pdf_title' => 'Bon podarunkowy',
     'pdf_product' => '12-tygodniowe wyzwanie PetPrep',
     'pdf_tagline' => 'Nie dawaj szczeniaka. Podaruj próbę.',
+    // Line for the child on the printed voucher (website voucher.child) — informal on purpose.
+    'pdf_child' => 'Twój zwierzak już na ciebie czeka.',
     'pdf_for' => 'Dla',
     'pdf_from' => 'Od',
     'pdf_code' => 'Kod',

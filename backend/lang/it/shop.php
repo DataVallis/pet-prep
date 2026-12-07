@@ -33,6 +33,8 @@ return [
     'pdf_title' => 'Buono regalo',
     'pdf_product' => 'Sfida PetPrep di 12 settimane',
     'pdf_tagline' => 'Non regalare un cucciolo. Regala una prova.',
+    // Line for the child on the printed voucher (website voucher.child) — informal on purpose.
+    'pdf_child' => 'Il tuo animale ti sta già aspettando.',
     'pdf_for' => 'Per',
     'pdf_from' => 'Da',
     'pdf_code' => 'Codice',

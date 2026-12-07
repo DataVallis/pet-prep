@@ -32,7 +32,7 @@ Jeziki: **vseh 15 jezikov spletne strani** (pravilo 16. 11. 2026). Cene z DDV **
 
 ### 3.1 Kaj kupec dobi
 - En bon = en 12-tedenski izziv za enega ljubljenčka (katerakoli vrsta in pasma v aplikaciji).
-- **E-pošta PetPrep** s kodo, natisljivim bonom (PDF priponka) in povezavo na komplet B (PDF) v jeziku nakupa; **stran »hvala«** z isto vsebino. Račun pošlje Link.
+- **E-pošta PetPrep** s kodo, natisljivim bonom (PDF priponka; od 7. 12. 2026 enak dizajn kot bon na strani: meta plošča s kužkom, muco in malim Curiom ter vrstica za otroka `shop.pdf_child`, slike v `backend/resources/certificates/voucher-*.png`) in povezavo na komplet B (PDF) v jeziku nakupa; **stran »hvala«** z isto vsebino. Račun pošlje Link.
 - Veljavnost 12 mesecev od nakupa *(Claude)*. Vračilo: neunovčen 14 dni, unovčen ne *(Claude; pravni pregled z M5-06)*; Link lahko izjemoma vrne do 60 dni.
 
 ### 3.2 Strani na petprep.si (15 jezikov)

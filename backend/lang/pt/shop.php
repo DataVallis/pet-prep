@@ -33,6 +33,8 @@ return [
     'pdf_title' => 'Vale de oferta',
     'pdf_product' => 'Desafio PetPrep de 12 semanas',
     'pdf_tagline' => 'Não ofereça um cachorro. Ofereça um ensaio.',
+    // Line for the child on the printed voucher (website voucher.child) — informal on purpose.
+    'pdf_child' => 'O teu animal já está à tua espera.',
     'pdf_for' => 'Para',
     'pdf_from' => 'De',
     'pdf_code' => 'Código',
