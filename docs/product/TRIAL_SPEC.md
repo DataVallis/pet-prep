@@ -29,6 +29,7 @@
 | T11 | **Omejitve stroškov AI** v administraciji (obstoječe dnevne / mesečne meje) ostanejo varovalo. |
 | T12 | **Apple:** priporočeno izdelek »7-day Trial« za 0 € (non-consumable, smernica 3.1.1); ni nujno, je pa najvarnejša pot skozi pregled. Google: preizkus na strežniku. |
 | T13 | **Mešančki se izbirajo kot barve pri pasmah** — starš vidi sliko videza, ki ga bo imel (§5). |
+| T14 | **Za zdaj samo mladiček** (David 7. 12. 2026): izbira starosti ob prihodu (mlad / odrasel / starejši pes) se za nove ljubljenčke odstrani, vsi pridejo kot mladiček (pes 2 meseca, mucek po pasmi). **Odrasel pes iz zavetišča pride kasneje, s partnerji** (zavetišča). Obstoječi ljubljenčki drugih starosti ostanejo, kot so. |
 
 ## 3. Pravila preizkusa
 
@@ -68,16 +69,17 @@
 ## 5. Mešanček kot pasma z videzi (T13)
 
 - Mešanček je v izbirniku ena od pasem, z isto ceno. Namesto barv starš izbere **videz** iz galerije slik (kot fotografija barve pri pasmah, M5-R11-09).
-- **Koliko videzov ponuditi:** *priporočilo Claude* **8 namesto 20.** Razlogi: (1) pri pasmah je barv 1–10, 20 slik je preveč za izbiro na telefonu; (2) vsak videz je ob prvi izbiri poln nabor (~19 $ na obdobje), zato 8 videzov pomeni največ ~8 × 4 obdobja × 19 $ ≈ 610 $ namesto ~1.520 $ pri 20; (3) 8 različnih mešančkov (velikost, barva, dlaka) je dovolj raznolikosti.
+- **Koliko videzov ponuditi:** *priporočilo Claude* **8 namesto 20.** Razlogi: (1) pri pasmah je barv 1–10, 20 slik je preveč za izbiro na telefonu; (2) vsak videz je ob prvi izbiri poln nabor (~19 $ na obdobje); ker so vsi mladički (T14), v 12 tednih nastaneta največ 2 obdobji (mladiček + mlad pes), zato 8 videzov pomeni največ ~8 × 2 × 19 $ ≈ 300 $ namesto ~760 $ pri 20; (3) 8 različnih mešančkov (velikost, barva, dlaka) je dovolj raznolikosti.
 - **Izbira 8 videzov:** najprej najlepši že narejeni videzi iz obstoječega nabora (administracija → AI mediji → Skupni videzi), manjkajoče do 8 dopolnimo. Videzi z aktivnimi brezplačnimi ljubljenčki ostanejo v bazi (T2), samo v izbirniku jih ni.
-- **Vnaprej ustvarimo samo sliko za izbirnik** (referenčna slika obdobja mladiček, ~0,15 $ na videz). Poln nabor se ustvari ob prvi izbiri, enako kot pri pasmah in barvah — ne vnaprej za vseh 20.
+- **Vnaprej ustvarimo samo sliko za izbirnik** (referenčna slika obdobja mladiček, ~0,15 $ na videz). Videz, ki ga je kdo že nadgradil v izziv (M6-U01), ima za tisto obdobje že poln nabor (nakup ga je ustvaril na skupnem videzu); ostali brezplačni videzi imajo samo osnovni nabor (slika + 2 videa). Poln nabor se ustvari ob prvi izbiri, enako kot pri pasmah in barvah — ne vnaprej za vseh 20.
 - Koliko od 20 videzov že obstaja in za katera obdobja, je v produkcijski bazi (`pet_looks` z `colour_key` null); David to vidi v administraciji → AI mediji → Skupni videzi. Pred gradnjo PR 1 jih preštejemo in David izbere 8.
 
 ## 6. AI mediji in stroški
 
 - Mediji se ustvarijo **enkrat na pasmo + barvo (ali videz mešančka) + življenjsko obdobje** in so skupni vsem družinam (M5-R21, M4-10). Preizkus tega ne spremeni.
 - **Strošek nekupca:** 0 $, če je kombinacijo že kdo izbral; **≈ 18–20 $** (poln nabor obdobja), če je kombinacija nova. 7 dni (= 1 virtualni mesec) ne prečka obdobja, zato preizkus nikoli ne sproži drugega nabora.
-- **Zgornja meja za vse kombinacije skupaj** ≈ 180 barv × ~19 $ ≈ 3.400 $ za obdobje mladiček, enkrat za vedno; v praksi precej manj. Ta strošek ni izgubljen: posnetke kasneje uporabijo kupci iste kombinacije.
+- **Samo mladiček (T14) omeji obdobja:** preizkus vedno ustvari samo obdobje mladiček; izziv po nakupu doda še »mlad pes« (mladiček 2 meseca → mlad pes pri 9 mesecih = 7. teden). Odrasel in starejši pes nastaneta samo, če se ljubljenček po izzivu stara naprej (CHAPTERS_SPEC O1: po poglavju se ne stara, dokler ni kupljeno naslednje).
+- **Zgornja meja za vse kombinacije skupaj:** preizkusi (samo mladiček) ≈ 180 barv × ~19 $ ≈ 3.400 $; s kupci (mladiček + mlad pes) ≈ 180 × ~38 $ ≈ 6.800 $; oboje enkrat za vedno, v praksi precej manj. Ta strošek ni izgubljen: posnetke kasneje uporabijo kupci iste kombinacije.
 - **Primerjava:** danes se poln nabor naredi šele ob nakupu (P6), brezplačni mešanček dobi samo osnovni nabor (slika + 2 videa).
 - **Varovala:** en preizkus na družino (T5), obstoječe omejitve AI v administraciji (T11). Če je dnevna omejitev porabljena, se preizkus vseeno začne; manjkajoči posnetki so »v pripravi« (pravilo medijev PRODUCT_SPEC §10.1 — osnovna skrb se nikoli ne zaklene).
 - Prva družina nove kombinacije nekaj minut vidi šolo in igre kot »se še pripravlja« (obstoječe pravilo).
@@ -116,6 +118,7 @@ Brez imena otroka v obvestilu. Nikoli v tihih urah. Po nakupu, game overu ali iz
 | O5 | Kdaj začeti | Po prenosu iOS aplikacije in pred valom 1 validacije, da merimo ponudbo, ki jo obdržimo. |
 | O6 | Apple izdelek »7-day Trial« za 0 € | Da (T12). Potrebuje nov izdelek v App Store Connect in RevenueCat; v aplikaciji ga »kupi« starš ob začetku preizkusa. |
 | O7 | Domača mačka | Enako kot mešanček (plačljiva pasma, videzi v izbirniku). |
+| O8 | Samo mladiček tudi pri mačkah? | Da, mucek (T14), da je pravilo enotno. |
 
 ## 11. Technical sketch (for the build PRs — verify against the code first)
 
@@ -124,6 +127,7 @@ Much of the old trial path still exists (M3-13 kept it expand-only): `pets.trial
 - **Client feature** `trial_v1` on generate-pin `features` (like `free_breed_challenge`, M6-U02). Only a parent build that declares it gets the new picker / trial; older builds unchanged (§4). Superadmin switch `app_settings.trial` = {off | new_apps | all} (`all` = also old builds create unpaid challenge pets instead of free mutts — only after 4.1.10+ adoption).
 - **Plan:** every new pet = `challenge`; the free breed loses `free` as default when the feature is declared. `Pet::giveBirth` sets `trial_ends_at = born_at + 7 d` when the family has no trial used, else `= born_at` (lock at birth as today). `families.trial_used_at` (+ `trial_pet_id`); a hashed e-mail table for »no second trial after re-signup« (no plain e-mail kept).
 - **Media (P6 change):** `MediaEntitlementService` — a pet in a running trial gets the `full` tier and state media (today only `challenge_paid_source = purchase`). After the lock nothing new is generated; stored files stay.
+- **Puppy only (T14):** generate-pin ignores / rejects an arrival age other than puppy (kitten) for builds with `trial_v1`; the picker drops the age step. Existing pets keep their age.
 - **Mutt looks:** free pool looks get a curated flag (`pet_looks.offered` + order) and a picker image (reference image, puppy stage); `GET /api/breeds` returns them under the mutt as `colours`-like entries (`looks: [{key, image_url}]`); generate-pin accepts `look`. Unknown / not offered look → 422.
 - **Purchase:** unchanged `petprep_challenge_12w` consumable; `activate` / webhook / intent as today. Trial days count (no `challenge_started_at` reset for a trial pet).
 - **Apple 0 € IAP** `petprep_trial_7d` (non-consumable, »7-day Trial«): app buys it before the first trial pet's PIN; server only records it (no entitlement depends on it, so a restore / refund changes nothing).
