@@ -335,6 +335,7 @@ have a portrait but miss colours — ~10 breeds per night, until none is left. O
 6. Report: breeds done, images approved / rejected, cost, PR numbers, how many breeds are left. When nothing is
    left the task reports »done« — David can then disable it.
 Never dispatch a production deploy (the app sees new photos after the next daily deploys: API 03:17, website 03:47).
+**Status 2026-12-07 (David):** backfill finished. Every portrait breed has its colours except the `needs-david` rows of `COLOUR_REVIEW.md` (now `rat_terrier` `fawn-white` and `lhasa_apso` `sandy`, still wrong after the 2026-12-06 retry with `BREED_COLOUR_HINTS`), so the nightly task is **disabled**. The next breed run (§8b) also retries these rows once: add or adjust their `BREED_COLOUR_HINTS`, redo with `colour_keys` + `force`, and drop each row that gets approved.
 
 ## 9. Website (DataVallis/pet-prep-website, from its `main`)
 
