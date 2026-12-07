@@ -754,6 +754,55 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/parent/pets/{pet}/chapters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The pet's current chapter and whether the next one can be started
+         * @description `next.status`: `available` | `not_finished` | `not_puppy` | `not_dog` | `not_challenge` |
+         *     `legacy` | `game_over` | `refunded` | `last_chapter` | `unavailable` (not offered to this
+         *     family yet — admin switch). `age_frozen` = the dog stopped ageing (O1: the chapter is over
+         *     and the next one is not bought).
+         *
+         *     GET /api/parent/pets/{pet}/chapters
+         */
+        get: operations["chapter.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/parent/pets/{pet}/chapters/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start the next chapter with the family's purchase of `product_id` (call it right after the
+         *     store purchase; 409 `no_credit` = the purchase has not reached the server yet — retry
+         *     shortly). 422 `unknown_product`, `not_available` (see GET …/chapters `next.status`),
+         *     `wrong_pet` (the Idempotency-Key was already used for another pet). A repeat with the same
+         *     Idempotency-Key answers `already_started`
+         * @description POST /api/parent/pets/{pet}/chapters/start
+         */
+        post: operations["chapter.start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/child/pin-login": {
         parameters: {
             query?: never;
@@ -3611,6 +3660,15 @@ export interface components {
             challenge_started_at: string | null;
             challenge_score_kept: boolean;
             own_quiet_hours: unknown[] | null;
+            chapter: number;
+            /** Format: date-time */
+            chapter_started_at: string | null;
+            chapter_credit_id: number | null;
+            /** Format: date-time */
+            chapter_revoked_at: string | null;
+            /** Format: date-time */
+            age_frozen_at: string | null;
+            age_resumed_from_months: number | null;
         };
         /**
          * PetOrigin
@@ -3978,6 +4036,15 @@ export interface components {
              * @enum {string}
              */
             task: "tooth_brushing" | "fold_cleaning" | "ear_cleaning" | "nail_trim";
+        };
+        /**
+         * StartChapterRequest
+         * @description POST /api/parent/pets/{pet}/chapters/start (CHAPTERS_SPEC §2.2): `product_id` (a chapter
+         *     store product; unknown → 422 `unknown_product`). Optional header `Idempotency-Key` (the store
+         *     transaction id). Parents only; the pet's family is checked in the controller (404).
+         */
+        StartChapterRequest: {
+            product_id: string;
         };
         /**
          * StartNewPetRequest
@@ -5537,7 +5604,7 @@ export interface operations {
                              */
                             outcome: "certificate" | "report";
                             /** @enum {string|null} */
-                            reason: "low_score" | "game_over" | null;
+                            reason: "low_score" | "game_over" | "milestone" | null;
                             /** @description Final Care Score (frozen; null when the child had no scored routine). */
                             care_score: number | null;
                             /** @description PP-YYYY-NNNNNN — only for outcome `certificate`. */
@@ -5560,6 +5627,8 @@ export interface operations {
                                 locale: string | "en";
                             };
                             pdf_url: string | null;
+                            /** @description Chapters (CHAPTERS_SPEC): 1 = the 12-week challenge, 2 = »Najstnik« (8 weeks). */
+                            chapter: number;
                         }[];
                     };
                 };
@@ -5607,6 +5676,114 @@ export interface operations {
             };
             401: components["responses"]["AuthenticationException"];
             403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "chapter.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pet: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        chapter: number;
+                        weeks_total: number;
+                        started_at: string | null;
+                        ends_at: null;
+                        ended: boolean;
+                        age_frozen: boolean;
+                        next: {
+                            chapter: number;
+                            /** @enum {string} */
+                            status: "unavailable" | "last_chapter" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "not_finished" | "available";
+                            product_id: string | null;
+                            weeks_total: number;
+                        } | null;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        message: "No such pet in your family.";
+                        /** @constant */
+                        reason: "pet_not_found";
+                    };
+                };
+            };
+        };
+    };
+    "chapter.start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pet: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartChapterRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        status: "started" | "already_started";
+                        chapter: {
+                            chapter: number;
+                            weeks_total: number;
+                            started_at: string | null;
+                            ends_at: null;
+                            ended: boolean;
+                            age_frozen: boolean;
+                            next: {
+                                chapter: number;
+                                /** @enum {string} */
+                                status: "unavailable" | "last_chapter" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "not_finished" | "available";
+                                product_id: string | null;
+                                weeks_total: number;
+                            } | null;
+                        };
+                    } | string;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        message: "No such pet in your family.";
+                        /** @constant */
+                        reason: "pet_not_found";
+                    };
+                };
+            };
             422: components["responses"]["ValidationException"];
         };
     };

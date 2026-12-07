@@ -69,6 +69,14 @@ return [
         // Store product ids of the consumable 12-week challenge (PAYMENTS_SPEC P1),
         // comma-separated. A purchase of one of them = one challenge credit.
         'challenge_products' => array_values(array_filter(array_map('trim', explode(',', (string) env('REVENUECAT_CHALLENGE_PRODUCTS', 'petprep_challenge_12w'))))),
+        // Chapters (CHAPTERS_SPEC §6, David 2026-12-05: chapter 2 »Najstnik« 19,99 €): `product_id:chapter`
+        // pairs, comma-separated. A purchase = one chapter credit (ChapterService), started by the parent.
+        // The 2 + 3 bundle (29,99 €) and chapter 3 come once chapter 3 is built.
+        'chapter_products' => collect(explode(',', (string) env('REVENUECAT_CHAPTER_PRODUCTS', 'petprep_chapter_2:2')))
+            ->map(fn (string $pair): array => array_map('trim', explode(':', $pair, 2)))
+            ->filter(fn (array $p): bool => count($p) === 2 && $p[0] !== '' && ctype_digit($p[1]))
+            ->mapWithKeys(fn (array $p): array => [$p[0] => (int) $p[1]])
+            ->all(),
         // M6-W02 »Želje« store products: `product_id:item_key` pairs, comma-separated.
         // A purchase of one of them = one wish credit (WishCreditService). Item keys:
         // bed, bowls, toy_1, toy_2, collar, treats, welcome_bundle (shop_items).

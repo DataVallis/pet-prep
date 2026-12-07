@@ -27,7 +27,7 @@ beforeEach(function () {
 });
 
 /** @return array{0: User, 1: Pet} */
-function fbPet(array $attributes): array
+function fallbackImagePet(array $attributes): array
 {
     $parent = User::factory()->parent()->create();
     $child = User::factory()->child()->create(['parent_id' => $parent->id]);
@@ -37,7 +37,7 @@ function fbPet(array $attributes): array
 }
 
 it('serves the photo of the breed in the pet\'s colour while its own picture is pending or failed', function (string $mediaStatus, string $status) {
-    [$child, $pet] = fbPet(['breed_type' => 'labrador_retriever', 'coat_colour' => 'chocolate', 'media_status' => $mediaStatus]);
+    [$child, $pet] = fallbackImagePet(['breed_type' => 'labrador_retriever', 'coat_colour' => 'chocolate', 'media_status' => $mediaStatus]);
 
     test()->actingAs($child, 'sanctum');
     test()->getJson('/api/child/pet')->assertOk()
@@ -51,7 +51,7 @@ it('serves the photo of the breed in the pet\'s colour while its own picture is 
 ]);
 
 it('drops the fallback once the pet\'s own picture is stored', function () {
-    [, $pet] = fbPet(['breed_type' => 'labrador_retriever', 'coat_colour' => 'chocolate', 'media_status' => 'ready']);
+    [, $pet] = fallbackImagePet(['breed_type' => 'labrador_retriever', 'coat_colour' => 'chocolate', 'media_status' => 'ready']);
     Storage::disk('pet_media')->put("{$pet->id}/reference-g1.jpg", "\xFF\xD8\xFF\xE0jpeg");
     PetMedia::create([
         'pet_id' => $pet->id, 'kind' => 'image', 'state' => null, 'status' => 'ready', 'generation' => 1,
@@ -65,7 +65,7 @@ it('drops the fallback once the pet\'s own picture is stored', function () {
 });
 
 it('has no fallback for free breeds, pets without a colour, or a colour without a photo', function (array $attributes) {
-    [, $pet] = fbPet($attributes + ['media_status' => 'pending']);
+    [, $pet] = fallbackImagePet($attributes + ['media_status' => 'pending']);
 
     expect(PetMediaPayload::for($pet)->toArray()['fallback_image_url'])->toBeNull();
 })->with([

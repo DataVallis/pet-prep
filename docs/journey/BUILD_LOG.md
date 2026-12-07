@@ -20,6 +20,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 **Zakaj je pomembno:** isti dan, ko je bon začel prodajati v živo, je David opazil, da obiskovalec sploh ne vidi, da kaj prodajamo. Trgovina, ki je ni videti, ne prodaja.
 **Kako povedati:** *starši* — »Darilo za otroka, ki prosi za kužka: bon za 12-tedenski preizkus, natisnete ga doma.« *Vlagatelji* — prvi spletni prihodki gredo skozi lastno trgovino (Stripe), poleg nakupov v aplikaciji.
 
+## 2026-12-06 — Poglavje 2 »Najstnik«: isti kuža raste naprej
+
+**Kaj:** začeli smo graditi poglavja. Po 12-tedenskem izzivu se kuža zdaj ne postara več sam od sebe — ostane, kakršen je bil na koncu, dokler družina ne kupi naslednjega poglavja. Strežnik že zna kupiti in začeti poglavje 2 »Najstnik« (8 tednov), ob koncu pa izda svoj certifikat »Najstnik«. Zaslon v aplikaciji, najstniški ukazi in otrokova želja so *načrt*.
+**Zakaj je pomembno:** otrok ne izgubi kuže, s katerim je preživel 12 tednov — zgodba gre naprej z istim ljubljenčkom. Družina plača samo, če želi nadaljevati (19,99 €), mi pa ne plačujemo AI medijev za staranje, ki ga nihče ni kupil.
+**Za koga:** 👩 *starši* — »po izzivu se nič ne zgodi brez vas; nadaljujete, ko ste pripravljeni«; 🧒 *otroci* — »tvoj kuža postane najstnik — in najstniki so trmasti«; 💼 — drugi nakup iste družine (odgovor na B8: premajhen prihodek na družino); 🛠 — starost je zdaj funkcija poglavja: zamrznitev ob koncu, nadaljevanje od zamrznjene starosti.
+
 ## 2026-12-06 — Namesto tačke prava pasma
 
 **Kaj:** ko starš izbere plačljivo pasmo in barvo, se lastna AI-slika ljubljenčka pripravlja nekaj minut (pri novi kombinaciji pasme in barve), redko pa tudi ne uspe. Do zdaj je otrok takrat videl le tačko in ime pasme. Zdaj vidi fotografijo izbrane pasme v izbrani barvi — isto, kot jo je starš videl pri izbiri in kot je v registru na petprep.si. Ko je prava slika gotova, jo zamenja sama.

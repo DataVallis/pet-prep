@@ -27,4 +27,13 @@ return [
     'number' => 'No.',
     'site' => 'petprep.si',
     'filename' => 'PetPrep-Certificate-:number.pdf',
+    // Chapter 2 »Teen« (CHAPTERS_SPEC §3.5) — only these keys differ from chapter 1.
+    'chapter2' => [
+        'document_title' => 'Certificate — PetPrep chapter 2: Teen',
+        'eyebrow' => 'PETPREP CHAPTER 2 · TEEN',
+        'title' => 'Certificate — Teen',
+        'sentence' => 'for 8 weeks of patient, consistent care for their teenage dog. Daily care, training on stubborn days and new commands — calm and steady, even when it was hard.',
+        'weeks' => '8 weeks',
+        'days_of_care' => '56 days of care',
+    ],
 ];

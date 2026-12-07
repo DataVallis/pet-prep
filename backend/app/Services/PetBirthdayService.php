@@ -81,7 +81,16 @@ class PetBirthdayService
         if (! $this->applies($pet)) {
             return null;
         }
+        $at = $this->birthdayInstant($pet, $now);
+        // O1 (CHAPTERS_SPEC §2.6): a dog that stopped ageing before 1 year has no birthday
+        // until the next chapter lets it grow again.
+        $freeze = $pet->ageFreezeAt();
 
+        return $freeze !== null && $at->greaterThan($freeze) ? null : $at;
+    }
+
+    private function birthdayInstant(Pet $pet, CarbonInterface $now): CarbonImmutable
+    {
         $weeks = self::AGE_MONTHS - (int) $pet->arrival_age_months;
         $tz = $pet->effectiveTimezone();
         $born = CarbonImmutable::instance($pet->born_at)->utc();

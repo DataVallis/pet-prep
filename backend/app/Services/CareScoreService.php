@@ -157,7 +157,8 @@ class CareScoreService
         $challengeStarted = [];
         $challengeStarts = [];
         foreach ($pets as $pet) {
-            $started = $pet->challenge_started_at !== null ? CarbonImmutable::instance($pet->challenge_started_at)->utc() : null;
+            // Chapters: chapter ≥ 2 counts from its purchase (Pet::challengeClockStart()).
+            $started = $pet->challengeClockStart();
             $challengeStarted[$pet->id] = $started;
             $challengeStarts[$pet->id] = [];
             foreach ($starts[$pet->id] as $key => $start) {
@@ -564,12 +565,15 @@ class CareScoreService
         $paused = $pet !== null ? $pet->programSecondsPausedBetween($start, $now) : 0;
         $days = max(0, intdiv($now->getTimestamp() - $start->getTimestamp() - $paused, 86400));
 
+        // Chapters (CHAPTERS_SPEC): 12 weeks in chapter 1, 8 in chapter 2.
+        $weeks = $pet?->chapterWeeks() ?? self::CHALLENGE_WEEKS;
+
         return [
             'started_at' => $start->toIso8601String(),
             'days_elapsed' => $days,
-            'week' => min(self::CHALLENGE_WEEKS, intdiv($days, 7) + 1),
-            'weeks_total' => self::CHALLENGE_WEEKS,
-            'completed' => $days >= self::CHALLENGE_WEEKS * 7,
+            'week' => min($weeks, intdiv($days, 7) + 1),
+            'weeks_total' => $weeks,
+            'completed' => $days >= $weeks * 7,
         ];
     }
 
@@ -658,7 +662,7 @@ class CareScoreService
             return $board['challenge_started'][$pet->id] ?? null;
         }
 
-        return $pet->challenge_started_at !== null ? CarbonImmutable::instance($pet->challenge_started_at)->utc() : null;
+        return $pet->challengeClockStart();
     }
 
     /**
@@ -682,7 +686,8 @@ class CareScoreService
      */
     public static function scoreSinceOf(array $board, Pet $pet): ?CarbonImmutable
     {
-        return $pet->challenge_score_kept ? null : self::challengeStartedOf($board, $pet);
+        // Chapters: a chapter ≥ 2 Care Score always starts at the chapter (CHAPTERS_SPEC §2.5).
+        return $pet->challenge_score_kept && $pet->chapterNumber() === 1 ? null : self::challengeStartedOf($board, $pet);
     }
 
     /**
@@ -693,7 +698,7 @@ class CareScoreService
      */
     public static function scoreStartOf(array $board, Pet $pet, int $childId): ?CarbonImmutable
     {
-        return $pet->challenge_score_kept
+        return $pet->challenge_score_kept && $pet->chapterNumber() === 1
             ? ($board['starts'][$pet->id][$childId] ?? null)
             : self::challengeStartOf($board, $pet, $childId);
     }
