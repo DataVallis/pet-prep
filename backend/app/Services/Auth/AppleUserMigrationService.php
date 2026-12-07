@@ -28,8 +28,6 @@ class AppleUserMigrationService
 
     private ?string $accessToken = null;
 
-    private ?string $clientSecret = null;
-
     public function __construct(private readonly AppleClientSecret $secrets) {}
 
     public function isConfigured(): bool
@@ -94,11 +92,16 @@ class AppleUserMigrationService
      */
     private function call(array $form): Response
     {
-        $token = $this->accessToken();
-        $response = $this->post((string) config('services.apple.user_migration_url'), $form + [
+        $send = fn (): Response => $this->post((string) config('services.apple.user_migration_url'), $form + [
             'client_id' => $this->clientId(),
             'client_secret' => $this->clientSecret(),
-        ], $token);
+        ], $this->accessToken());
+        $response = $send();
+        if ($response->status() === 401) {
+            // The team access token (1 h) may have expired during a long run: fetch a new one once.
+            $this->accessToken = null;
+            $response = $send();
+        }
         if (! $response->successful()) {
             $error = AppleRevocationClient::appleError($response);
 
@@ -134,14 +137,15 @@ class AppleUserMigrationService
         return $this->accessToken = $token;
     }
 
-    /** @throws AppleMigrationException */
+    /**
+     * A fresh client secret per call — it lives only 5 minutes (AppleClientSecret::TTL_SECONDS).
+     *
+     * @throws AppleMigrationException
+     */
     private function clientSecret(): string
     {
-        if ($this->clientSecret !== null) {
-            return $this->clientSecret;
-        }
         try {
-            return $this->clientSecret = $this->secrets->make($this->clientId());
+            return $this->secrets->make($this->clientId());
         } catch (RuntimeException) {
             throw new AppleMigrationException('key_not_configured', 0, fatal: true);
         }

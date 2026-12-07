@@ -1,8 +1,11 @@
 <?php
 
+use App\Enums\SocialProvider;
 use App\Models\User;
 use App\Models\UserSocialAccount;
+use App\Services\AccountDeletionService;
 use App\Services\Auth\RsaJwt;
+use App\Services\Auth\SocialTokenVerifier;
 use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Http\Client\Request as HttpRequest;
 use Illuminate\Support\Facades\Http;
@@ -191,7 +194,8 @@ describe('apple:transfer-prepare (old team, before the transfer)', function () {
 describe('apple:transfer-complete (new team, after the transfer)', function () {
     it('switches every link to the new team\'s sub and keeps the old one', function () {
         aatConfigureKey(AAT_NEW_TEAM);
-        [, $a] = aatAppleParent('old.sub.a', ['transfer_sub' => 't-a', 'transfer_team_id' => AAT_NEW_TEAM]);
+        [$parent, $a] = aatAppleParent('old.sub.a', ['transfer_sub' => 't-a', 'transfer_team_id' => AAT_NEW_TEAM]);
+        $parent->forceFill(['email' => 'old-relay@privaterelay.appleid.com'])->save();
         aatFake([AAT_MIGRATION_URL => Http::response(['sub' => 'new.sub.a', 'email' => 'New-Relay@privaterelay.appleid.com', 'is_private_email' => true])]);
 
         artisan('apple:transfer-complete')->expectsOutputToContain('Migrated: 1.')->assertSuccessful();
@@ -201,6 +205,7 @@ describe('apple:transfer-complete (new team, after the transfer)', function () {
             ->and($a->legacy_subject)->toBe('old.sub.a')
             ->and($a->migrated_at)->not->toBeNull()
             ->and($a->email)->toBe('new-relay@privaterelay.appleid.com');
+        expect(User::find($a->user_id)->email)->toBe('new-relay@privaterelay.appleid.com');
         Http::assertSent(fn (HttpRequest $r) => $r->url() === AAT_MIGRATION_URL && $r['transfer_sub'] === 't-a'
             && json_decode(RsaJwt::base64UrlDecode(explode('.', $r['client_secret'])[1]), true)['iss'] === AAT_NEW_TEAM);
 
@@ -254,5 +259,42 @@ describe('sign-in after the transfer, before transfer-complete', function () {
 
         aatSignIn(['sub' => 'someone.else', 'transfer_sub' => 't-other', 'email' => 'other@privaterelay.appleid.com'])->assertOk();
         expect(User::count())->toBe(2);
+    });
+});
+
+describe('other identity checks after the transfer', function () {
+    it('deletion re-auth accepts the transfer_sub match and switches the link first', function () {
+        [$parent, $a] = aatAppleParent('old.sub.a', ['transfer_sub' => 't-a', 'transfer_team_id' => AAT_NEW_TEAM]);
+        aatFake();
+
+        $identity = app(AccountDeletionService::class)->confirmIdentity($parent, null, SocialProvider::Apple,
+            aatIdToken(['sub' => 'new.sub.a', 'transfer_sub' => 't-a']), AAT_NONCE, 'account');
+
+        expect($identity?->subject)->toBe('new.sub.a')->and($a->fresh()->subject)->toBe('new.sub.a');
+    });
+
+    it('website sign-in finds the parent through transfer_sub (read only)', function () {
+        [$parent, $a] = aatAppleParent('old.sub.a', ['transfer_sub' => 't-a', 'transfer_team_id' => AAT_NEW_TEAM]);
+        config(['services.apple.web_audiences' => ['com.datavallis.petprep.web']]);
+        aatFake();
+
+        $user = UserSocialAccount::findForIdentity(app(SocialTokenVerifier::class)->verify(SocialProvider::Apple,
+            aatIdToken(['sub' => 'new.sub.a', 'transfer_sub' => 't-a', 'aud' => 'com.datavallis.petprep.web']), AAT_NONCE,
+            audiences: SocialProvider::Apple->webAudiences(), requireNonce: true))?->user;
+
+        expect($user?->id)->toBe($parent->id)->and($a->fresh()->subject)->toBe('old.sub.a');
+    });
+
+    it('fetches a new team access token once when Apple answers 401 mid-run', function () {
+        aatConfigureKey(AAT_OLD_TEAM);
+        [, $a] = aatAppleParent('old.sub.a');
+        $calls = 0;
+        aatFake([AAT_MIGRATION_URL => function () use (&$calls) {
+            return ++$calls === 1 ? Http::response(['error' => 'invalid_token'], 401) : Http::response(['transfer_sub' => 't-a']);
+        }]);
+
+        artisan('apple:transfer-prepare', ['--target-team' => AAT_NEW_TEAM])->expectsOutputToContain('Stored: 1.')->assertSuccessful();
+        expect($a->fresh()->transfer_sub)->toBe('t-a');
+        Http::assertSentCount(4); // token, 401, token, ok
     });
 });

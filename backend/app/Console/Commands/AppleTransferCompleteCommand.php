@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Enums\SocialProvider;
+use App\Models\User;
 use App\Models\UserSocialAccount;
 use App\Services\Auth\AppleMigrationException;
 use App\Services\Auth\AppleUserMigrationService;
@@ -84,6 +85,15 @@ class AppleTransferCompleteCommand extends Command
                     $row->forceFill(['migrated_at' => now()])->save(); // same sub on both teams
                 }
                 if ($identity['email'] !== null && $identity['email'] !== $row->email) {
+                    // The old team's Hide My Email relay stops forwarding after the transfer: when the
+                    // account e-mail was that relay, move it to the new team's relay (if free).
+                    $user = User::whereKey($row->user_id)->lockForUpdate()->first();
+                    if ($user !== null && $row->email !== null && $user->email !== null
+                        && mb_strtolower($user->email) === mb_strtolower($row->email)
+                        && str_ends_with(mb_strtolower($row->email), '@privaterelay.appleid.com')
+                        && User::findByEmail($identity['email']) === null) {
+                        $user->forceFill(['email' => $identity['email']])->save();
+                    }
                     $row->forceFill(['email' => $identity['email']])->save();
                 }
 
