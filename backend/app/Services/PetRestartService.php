@@ -41,7 +41,8 @@ class PetRestartService
      * @throws FamilyException not_a_parent (403), child_not_found (404), child_has_active_pet (409),
      *                         no_game_over (409), pet_not_joinable (422), app_update_required (422),
      *                         breed_locked / breed_species_mismatch / species_unavailable /
-     *                         colour_invalid / challenge_requires_paid_breed (422)
+     *                         colour_invalid / challenge_requires_paid_breed /
+     *                         free_plan_unavailable / age_stage_unavailable (422)
      */
     public function start(User $parent, mixed $childId, ?int $joinPetId, ?PetProfileChoice $profile, PetPlan $plan, bool $planChosen): array
     {
@@ -76,6 +77,7 @@ class PetRestartService
 
             $childFeatures = array_values(array_map('strval', (array) ($child->client_features ?? [])));
             $freeBreedChallenge = false;
+            $offerTrial = false;
 
             if ($joinPetId === null) {
                 $species = $profile?->species ?? Species::Dog;
@@ -89,7 +91,12 @@ class PetRestartService
                 }
                 if ($planChosen) {
                     $this->pairing->assertPlanAllowed($profile, $plan);
-                } else {
+                }
+                // M6-T01 (QA #1810 M3): a trial build has no free plan and only puppies / kittens;
+                // the family's unclaimed trial goes to this pet (PairingService::createPet).
+                [$plan, $planChosen] = PairingService::applyTrialRules($profile, $plan, $planChosen);
+                $offerTrial = PairingService::offersTrial($profile);
+                if (! $planChosen) {
                     $plan = PairingService::defaultPlanFor($profile?->breed ?? $species->freeBreed());
                 }
                 // M6-U02: »free breed + challenge« is the parent's choice (their build's features).
@@ -109,7 +116,7 @@ class PetRestartService
 
             try {
                 ['pet' => $pet, 'joined_existing' => $joinedExisting] = $this->pairing->attachChildToPet(
-                    $family, $child, $joinPetId, $profile, $plan, $freeBreedChallenge,
+                    $family, $child, $joinPetId, $profile, $plan, $freeBreedChallenge, $offerTrial,
                 );
             } catch (PairingException $e) {
                 throw new FamilyException('pet_not_joinable', $e->getMessage());

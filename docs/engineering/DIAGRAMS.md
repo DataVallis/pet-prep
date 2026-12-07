@@ -2394,6 +2394,8 @@ sequenceDiagram
     end
 ```
 
+> **M6-T01 (2026-12-07):** for a new build (`trial_v1`) the family's first pet is in `LegacyTrial` (status `trial`) for 7 days from birth, then Locked until a purchase — same states and transitions as a pre-M3-13 trial.
+
 Challenge status of a pet (M3-11; **M3-13, David 2026-10-08: no free trial** — derived only by `Pet::challengeStatus()`; a `free` pet has none). `LegacyTrial` exists only for pets born before M3-13 (kept until `trial_ends_at`) and as the kill-switch status (`payments.enforced` false):
 
 ```mermaid

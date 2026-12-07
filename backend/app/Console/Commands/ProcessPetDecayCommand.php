@@ -10,6 +10,7 @@ use App\Services\PetBirthdayService;
 use App\Services\PetDecayService;
 use App\Services\RoutineLedgerService;
 use App\Services\SystemHealth\SystemHealthService;
+use App\Services\TrialReminderService;
 use App\Services\UpgradeReminderService;
 use Illuminate\Console\Command;
 use Throwable;
@@ -34,7 +35,7 @@ class ProcessPetDecayCommand extends Command
      * and every stage runs even when an earlier one threw as a whole (e.g. its ID query),
      * so a decay failure never skips escalation, the day close or the heartbeat.
      */
-    public function handle(PetDecayService $decayService, EscalationService $escalationService, RoutineLedgerService $ledger, ChallengeService $challenges, ChallengeCertificateService $certificates, PetBirthdayService $birthdays, UpgradeReminderService $upgradeReminders, SystemHealthService $health, PetLoopGuard $guard): int
+    public function handle(PetDecayService $decayService, EscalationService $escalationService, RoutineLedgerService $ledger, ChallengeService $challenges, ChallengeCertificateService $certificates, PetBirthdayService $birthdays, UpgradeReminderService $upgradeReminders, TrialReminderService $trialReminders, SystemHealthService $health, PetLoopGuard $guard): int
     {
         $guard->begin();
         $ok = true;
@@ -83,6 +84,12 @@ class ProcessPetDecayCommand extends Command
         $ok = $this->stage('upgrade reminders', function () use ($upgradeReminders): void {
             $r = $upgradeReminders->processDue();
             $this->info("Upgrade reminders: checked {$r['pets']} pets, sent {$r['sent']}.");
+        }) && $ok;
+
+        // M6-T01: the parents' 7-day trial reminders (day before the end, +7 d, +30 d) — once each.
+        $ok = $this->stage('trial reminders', function () use ($trialReminders): void {
+            $r = $trialReminders->processDue();
+            $this->info("Trial reminders: checked {$r['pets']} pets, sent {$r['sent']}.");
         }) && $ok;
 
         // One System health log line + at most one Discord alert per failing pet per day.

@@ -1,6 +1,6 @@
 # PetPrep — 7-dnevni preizkus namesto brezplačnega mešančka (M6-T)
 
-> **Stanje: osnutek specifikacije za Davidov pregled (Claude, 7. 12. 2026). Koda se ne gradi, dokler David te specifikacije ne potrdi.**
+> **Stanje: David je smer potrdil 7. 12. 2026 (»začneš s predelavo«). M6-T01 (strežnik) zgrajen 7. 12. 2026; M6-T02–T05 sledijo.**
 > Smer je David potrdil v pogovoru 7. 12. 2026 (nit »Razišči free trial namesto brezplačnega mešančka«); raziskava z viri: Claude Doc »Free trial namesto brezplačnega mešančka — raziskava«.
 > Točke, označene *predlog Claude*, David lahko spremeni. Odprta vprašanja z mojimi priporočili so v §10.
 > Del 1–9 je produktni opis (slovensko), §11 tehnični osnutek (angleško).
@@ -121,6 +121,8 @@ Brez imena otroka v obvestilu. Nikoli v tihih urah. Po nakupu, game overu ali iz
 | O8 | Samo mladiček tudi pri mačkah? | **Odločeno (David 7. 12. 2026): da, samo mucek.** |
 
 ## 11. Technical sketch (for the build PRs — verify against the code first)
+
+> **As built in M6-T01 (PR #1810) — differences from this sketch:** the switch is the env `PAYMENTS_TRIAL_ENABLED` (on / off, no `app_settings.trial`, no `all` mode for old builds); the claim is `families.trial_claimed_at` + `trial_pet_id`, taken when the trial pet is created (PIN login / new pet after game over, under the family row lock), not at birth — a purchase before birth or deleting the unborn pet uses it up (open for David); `pets.trial_build` marks pets of trial builds (never free, also after a refund); **not built yet (debt):** the hashed e-mail table against a second trial after re-signup; `unique_pet_media` must stay off while trials run (each trial pet would get its own full set).
 
 Much of the old trial path still exists (M3-13 kept it expand-only): `pets.trial_ends_at`, status `trial`, `ChallengeService::processTrials()` (locks a pet whose trial ended, lock from `trial_ends_at`), `PushType::TrialEnding`, `trial_available` (deprecated) in billing.
 

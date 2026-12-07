@@ -148,6 +148,16 @@ enum PushType: string
     case UpgradeReminder = 'upgrade_reminder';
 
     /**
+     * M6-T01 (TRIAL_SPEC T9, David 2026-12-07): 7 and 30 days after the family's 7-day trial
+     * ended without a purchase, one gentle note to the family's parents that the pet still
+     * sleeps and waits (metric `7` / `30`) — then nothing more. Never the children, never a
+     * price. TrialReminderService guards with `pets.trial_reminders_sent`. Sent while the pet
+     * is payment-locked (that is its subject — lock news); dropped at delivery once the pet
+     * is paid, game over or inactive.
+     */
+    case TrialFollowUp = 'trial_follow_up';
+
+    /**
      * School milestone (David 2026-11-28): a child's training session made the dog LEARN a
      * command for the first time (PetTrainingSkill::isMastered) — »Kuža zna nov ukaz:
      * »Prostor«!« to the family's parents (never the children; title = the pet's name when
@@ -162,7 +172,7 @@ enum PushType: string
     /** Phase 2 and above (not the walk reminder, not billing news): high priority, Android channel "alarm". */
     public function isUrgent(): bool
     {
-        return ! in_array($this, [self::SoftWarning, self::WalkReminder, self::PlayReminder, self::LitterReminder, self::TakeOutReminder, self::TrialEnding, self::PaymentRequired, self::ChallengeCompleted, self::PetReady, self::PetBirthday, self::CareReminder, self::WishCreated, self::ItemReady, self::UpgradeReminder, self::CommandLearned], true);
+        return ! in_array($this, [self::SoftWarning, self::WalkReminder, self::PlayReminder, self::LitterReminder, self::TakeOutReminder, self::TrialEnding, self::PaymentRequired, self::ChallengeCompleted, self::PetReady, self::PetBirthday, self::CareReminder, self::WishCreated, self::ItemReady, self::UpgradeReminder, self::CommandLearned, self::TrialFollowUp], true);
     }
 
     /**
@@ -173,7 +183,7 @@ enum PushType: string
      */
     public function isLockNews(): bool
     {
-        return in_array($this, [self::Illness, self::GameOver, self::TrialEnding, self::PaymentRequired, self::ChallengeCompleted], true);
+        return in_array($this, [self::Illness, self::GameOver, self::TrialEnding, self::PaymentRequired, self::ChallengeCompleted, self::TrialFollowUp], true);
     }
 
     /**
@@ -224,7 +234,7 @@ enum PushType: string
             // The morning deadline is this far away: a later delivery would be wrong.
             self::TakeOutReminder => max(60, (int) config('behaviour.puppy.morning_take_out_minutes', 30) * 60),
             self::ParentAlarm => 3 * 3600,
-            self::Illness, self::GameOver, self::TrialEnding, self::PaymentRequired, self::ChallengeCompleted => 12 * 3600,
+            self::Illness, self::GameOver, self::TrialEnding, self::PaymentRequired, self::ChallengeCompleted, self::TrialFollowUp => 12 * 3600,
             // "Ready" hours later is stale — the app shows it anyway.
             self::PetReady => 3600,
             // M5-T13: still news later that day.

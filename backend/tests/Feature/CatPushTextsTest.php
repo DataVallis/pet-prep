@@ -317,7 +317,10 @@ describe('rendering per species (EN + SL)', function () {
         'payment child' => [PushType::PaymentRequired, null, 'child', null, 'The game is waiting for your parent. Your cat is safe and resting.', 'Igra počaka na starša. Tvoja muca je na varnem in počiva.'],
         'payment parent' => [PushType::PaymentRequired, null, 'parent', null, 'The free trial has ended. The cat is waiting safely until you unlock the 12-week challenge in the app.', 'Brezplačni preizkus je končan. Muca varno čaka, dokler v aplikaciji ne odklenete 12-tedenskega izziva.'],
         'payment parent no trial' => [PushType::PaymentRequired, 'no_trial', 'parent', null, 'The cat is waiting safely until you unlock the 12-week challenge in the app.', 'Muca varno čaka, dokler v aplikaciji ne odklenete 12-tedenskega izziva.'],
-        'trial ending (no animal)' => [PushType::TrialEnding, null, 'parent', null, 'The free trial ends tomorrow. Unlock the 12-week challenge in the app so the game can go on.', 'Preizkus se izteče jutri. Odklenite 12-tedenski izziv v aplikaciji, da se igra nadaljuje.'],
+        // M6-T01 (TRIAL_SPEC T9): the 7-day trial reminders name the animal.
+        'trial ending' => [PushType::TrialEnding, null, 'parent', null, 'The free week with the cat ends tomorrow. See how it went and continue the 12-week challenge in the app.', 'Jutri se konča brezplačni teden z muco. Poglejte, kako je šlo, in v aplikaciji nadaljujte 12-tedenski izziv.'],
+        'trial follow-up' => [PushType::TrialFollowUp, '7', 'parent', null, 'The cat is sleeping peacefully and waiting. You can continue the 12-week challenge in the app any time.', 'Muca mirno spi in čaka. 12-tedenski izziv lahko nadaljujete v aplikaciji kadarkoli.'],
+        'payment parent trial ended' => [PushType::PaymentRequired, 'trial_ended', 'parent', null, 'The free week is over. The report is waiting in the app, and the cat sleeps peacefully until you continue the challenge.', 'Brezplačni teden je za vami. Poročilo vas čaka v aplikaciji, muca pa mirno spi, dokler ne nadaljujete izziva.'],
     ]);
 
     it('never sends a cat a dog word, whatever the type, metric, audience, variant or language', function () {

@@ -12,4 +12,13 @@
 
 return [
     'enforced' => (bool) env('PAYMENTS_ENFORCED', false),
+
+    /*
+    | M6-T01 (TRIAL_SPEC, David 2026-12-07): the 7-day trial of the challenge for
+    | app builds that declare `trial_v1` — one per family, at birth. `trial_enabled`
+    | false = kill switch: new trial builds still get no free mutt, but no new trial
+    | is granted (the pet waits for a purchase at birth, as before the trial).
+    */
+    'trial_enabled' => (bool) env('PAYMENTS_TRIAL_ENABLED', true),
+    'trial_days' => max(1, (int) env('PAYMENTS_TRIAL_DAYS', 7)),
 ];

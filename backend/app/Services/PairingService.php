@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\BreedType;
 use App\Enums\ClientFeature;
 use App\Enums\FamilyRole;
+use App\Enums\LifeStage;
 use App\Enums\PetPlan;
 use App\Enums\Species;
 use App\Enums\UserRole;
@@ -218,7 +219,7 @@ class PairingService
      *
      * @throws PairingException
      */
-    public function attachChildToPet(Family $family, User $child, ?int $joinPetId, ?PetProfileChoice $profile = null, PetPlan $plan = PetPlan::Challenge, bool $freeBreedChallenge = false): array
+    public function attachChildToPet(Family $family, User $child, ?int $joinPetId, ?PetProfileChoice $profile = null, PetPlan $plan = PetPlan::Challenge, bool $freeBreedChallenge = false, bool $offerTrial = false): array
     {
         if ($joinPetId !== null) {
             $pet = Pet::whereKey($joinPetId)->lockForUpdate()->first();
@@ -231,7 +232,7 @@ class PairingService
             return ['pet' => $pet, 'joined_existing' => true];
         }
 
-        return ['pet' => $this->createPet($family, $child, $profile, $plan, $freeBreedChallenge), 'joined_existing' => false];
+        return ['pet' => $this->createPet($family, $child, $profile, $plan, $freeBreedChallenge, $offerTrial), 'joined_existing' => false];
     }
 
     /**
@@ -325,7 +326,58 @@ class PairingService
      */
     public static function allowsFreeBreedChallenge(?PetProfileChoice $profile): bool
     {
-        return $profile?->supports(ClientFeature::FreeBreedChallenge) === true;
+        // M6-T01: a trial build has no free mutt — every new pet is a challenge, the free breed too.
+        return $profile?->supports(ClientFeature::FreeBreedChallenge) === true || self::offersTrial($profile);
+    }
+
+    /**
+     * M6-T01 (TRIAL_SPEC T1 / T3, David 2026-12-07): the parent's build offers the 7-day trial
+     * instead of the free mutt (generate-pin `features` contains `trial_v1`). Read from the
+     * PARENT's features only (the PIN's stored profile), like `free_breed_challenge`.
+     */
+    public static function offersTrial(?PetProfileChoice $profile): bool
+    {
+        return $profile?->supports(ClientFeature::Trial) === true;
+    }
+
+    /**
+     * M6-T01 (TRIAL_SPEC T1 / T14): the plan rules of a NEW pet from a trial build — no free
+     * plan (422 `free_plan_unavailable`), puppies / kittens only (422 `age_stage_unavailable`),
+     * the plan is always the challenge. Shared by generate-pin and the new pet after game over
+     * (QA #1810 M3). Returns the plan unchanged for any other build.
+     *
+     * @return array{0: PetPlan, 1: bool} [plan, planChosen]
+     *
+     * @throws FamilyException
+     */
+    public static function applyTrialRules(?PetProfileChoice $profile, PetPlan $plan, bool $planChosen): array
+    {
+        if (! self::offersTrial($profile)) {
+            return [$plan, $planChosen];
+        }
+        if ($planChosen && $plan === PetPlan::Free) {
+            throw new FamilyException('free_plan_unavailable', 'New pets start with the 7-day trial of the challenge.');
+        }
+        if ($profile !== null && $profile->ageStage !== LifeStage::Puppy) {
+            throw new FamilyException('age_stage_unavailable', 'New pets arrive as puppies or kittens.');
+        }
+
+        return [PetPlan::Challenge, true];
+    }
+
+    /** M6-T01: the kill switch (config payments.trial_enabled) and the length of the trial. */
+    public static function trialEnabled(): bool
+    {
+        return (bool) config('payments.trial_enabled', true);
+    }
+
+    /**
+     * M6-T01 (T5): may this family still get its one trial? Never claimed, and the switch on.
+     * Read under the family row lock when it is claimed (createPet).
+     */
+    public static function familyHasTrial(Family $family): bool
+    {
+        return self::trialEnabled() && $family->trial_claimed_at === null;
     }
 
     /**
@@ -338,7 +390,7 @@ class PairingService
         return $breed->isPremium() ? PetPlan::Challenge : PetPlan::Free;
     }
 
-    private function createPet(Family $family, User $child, ?PetProfileChoice $profile, PetPlan $plan, bool $freeBreedChallenge = false): Pet
+    private function createPet(Family $family, User $child, ?PetProfileChoice $profile, PetPlan $plan, bool $freeBreedChallenge = false, bool $offerTrial = false): Pet
     {
         // Pet DNA is generated offline. The reference image is produced
         // asynchronously by a queued job dispatched after this transaction
@@ -428,7 +480,21 @@ class PairingService
         ]);
         // M6-U02: Pet::creating would turn an unpaid free-breed challenge into the free plan.
         $pet->free_breed_challenge = $freeBreedChallenge;
+        // M6-T01 (QA #1810 M1): a trial build has no free plan — not even after a refund.
+        $pet->trial_build = $offerTrial && $plan === PetPlan::Challenge;
         $pet->save();
+
+        // M6-T01 (TRIAL_SPEC T3 / T5): a trial build's new challenge pet takes the family's ONE
+        // trial when it is still unclaimed (the caller holds the family row lock). The 7 days
+        // start at the birth (Pet::giveBirth); the claim is never released (an unborn pet that
+        // is deleted keeps the family's trial used — the same family, the same try-out).
+        if ($offerTrial && $plan === PetPlan::Challenge && $pet->challenge_paid_at === null) {
+            $lockedFamily = Family::whereKey($familyId)->first();
+            if ($lockedFamily !== null && self::familyHasTrial($lockedFamily)) {
+                $lockedFamily->forceFill(['trial_claimed_at' => now(), 'trial_pet_id' => $pet->id])->save();
+                $pet->forceFill(['trial_granted' => true])->saveQuietly();
+            }
+        }
 
         if ($petDna === null && $hasAppearance) {
             // M5-R21: the parent's colour, only for the breed it was chosen for

@@ -32405,6 +32405,8 @@ export interface operations {
                          *     shape for old app builds. M3-13 (David 2026-10-08): no free trial any more. Deprecated, always
                          *     null — `false` would make TestFlight 3.0.0 say "already had a free
                          *      trial" (QA PR #83 m1). Kept in the shape for old app builds.
+                         *     M6-T01: a trial build learns whether this family still has its one trial
+                         *     (null for every older build, as before).
                          */
                         trial_available: boolean | null;
                     };

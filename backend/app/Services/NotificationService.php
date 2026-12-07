@@ -370,6 +370,16 @@ class NotificationService
     }
 
     /**
+     * M6-T01 (TRIAL_SPEC T9): the parents' trial reminders — the day before the 7-day trial
+     * ends (`trial_ending`) and 7 / 30 days after it ended (`trial_follow_up`, metric = the
+     * day). Called once per step by TrialReminderService.
+     */
+    public function trialReminder(Pet $pet, PushType $type, ?string $metric = null): ?PushNotification
+    {
+        return $this->escalation($pet, $type, $metric);
+    }
+
+    /**
      * School milestone (David 2026-11-28): the dog learned `$command` for the first time — to
      * the family's parents, metric = the command. Called by PetActivityService::finishTraining
      * under the pet's row lock (queued after commit), only for the session that crossed the
@@ -550,6 +560,15 @@ class NotificationService
         // M5-R18 / R20: the parent confirmed the groomer / bath meanwhile (or the period is over).
         if ($type === PushType::CareReminder && ! app(CareReminderPushService::class)->stillDue($pet, (string) $notification->metric)) {
             $this->markSuppressed($notification, 'already_done');
+
+            return;
+        }
+        // M6-T01: the trial pet was bought (or ended / left) since the decision — no billing note.
+        if (($type === PushType::TrialEnding || $type === PushType::TrialFollowUp)
+            && ($pet->challenge_paid_at !== null || $pet->is_game_over || ! $pet->is_active
+                // QA #1810 m8: »ends tomorrow« held past the end (quiet hours, outage) is stale.
+                || ($type === PushType::TrialEnding && $pet->trial_ends_at !== null && $pet->trial_ends_at->isPast()))) {
+            $this->markSuppressed($notification, 'not_needed');
 
             return;
         }
@@ -758,9 +777,13 @@ class NotificationService
             // M6-U02 (QA #983 m3): a free-breed challenge pet (»mešanček + izziv«) can be bought only
             // from a build that declared `free_breed_challenge` — prefer those parents, every parent
             // when none did (nobody is left without the notice).
-            PushType::PaymentRequired => (self::isFreeBreedChallenge($pet)
-                ? $this->parentsSupporting($pet, ClientFeature::FreeBreedChallenge)
-                : $parents())->concat($children()),
+            // M6-T01 (TRIAL_SPEC §7 / T9, QA #1810 M2 / m5): a trial build's pet — parents only,
+            // the trial builds first (they can buy it); the child is never told about billing.
+            PushType::PaymentRequired => match (true) {
+                $pet->trial_build => $this->parentsSupporting($pet, ClientFeature::Trial),
+                self::isFreeBreedChallenge($pet) => $this->parentsSupporting($pet, ClientFeature::FreeBreedChallenge)->concat($children()),
+                default => $parents()->concat($children()),
+            },
             // M3-11: billing is the parent's business.
             PushType::TrialEnding => $parents(),
             // M2-01d: the parent generates the certificate / reads the report.
@@ -781,6 +804,8 @@ class NotificationService
             PushType::UpgradeReminder => $this->parentsSupporting($pet, ClientFeature::FreeBreedChallenge),
             // School milestone (David 2026-11-28): the parents' news — never the children.
             PushType::CommandLearned => $parents(),
+            // M6-T01 (TRIAL_SPEC T9): buying is the parent's business — never the children.
+            PushType::TrialFollowUp => $parents(),
         };
 
         return $list->unique('user_id')->values()->all();
@@ -811,6 +836,10 @@ class NotificationService
         }
         // M6-W03: once per (pet, item, design) — ItemMediaService::settle guards with item_media_notices.
         if ($type === PushType::ItemReady) {
+            return false;
+        }
+        // M6-T01: once per pet and step — TrialReminderService guards with `trial_reminders_sent`.
+        if ($type === PushType::TrialFollowUp || $type === PushType::TrialEnding) {
             return false;
         }
         // M6-U02: once per pet — UpgradeReminderService guards with `upgrade_reminder_sent_at`.

@@ -440,7 +440,11 @@ class MediaEntitlementService
 
     public function tierFor(Pet $pet): string
     {
-        return $pet->plan === PetPlan::Challenge && $pet->challenge_paid_source === ChallengePaidSource::Purchase
+        // M6-T01 (TRIAL_SPEC T4, David 2026-12-07): a pet in its running 7-day trial gets the
+        // full set too — the trial is the whole challenge. Its media are those of its shared
+        // look (breed + colour / mutt look), so only the first family of a new look pays.
+        return $pet->plan === PetPlan::Challenge
+            && ($pet->challenge_paid_source === ChallengePaidSource::Purchase || $pet->inRunningTrial())
             ? self::TIER_FULL
             : self::TIER_BASIC;
     }

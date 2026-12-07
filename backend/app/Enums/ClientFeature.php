@@ -79,6 +79,16 @@ enum ClientFeature: string
     case FreeBreedChallenge = 'free_breed_challenge';
 
     /**
+     * M6-T01 (TRIAL_SPEC, David 2026-12-07): the parent's build offers the 7-day trial
+     * instead of the free mutt — every new pet (any breed, the mutt / domestic cat too) is
+     * a challenge; the family's first one gets 7 days free from its birth (T3, T5), then
+     * waits for a purchase. Only puppies / kittens (T14). Like `free_breed_challenge` it is
+     * read from the PARENT's generate-pin `features` only. Without it (old builds) nothing
+     * changes: the free mutt stays.
+     */
+    case Trial = 'trial_v1';
+
+    /**
      * M2-10b (2026-12-06): the build can type a 6-digit e-mail code (»Potrdite e-pošto« card,
      * »Ste pozabili geslo?«). Sent in `X-PetPrep-Features` on POST /api/register: only then the
      * sign-up queues the confirmation e-mail — an older build has nowhere to enter the code (the
