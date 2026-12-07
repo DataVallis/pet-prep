@@ -337,7 +337,7 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 ## M6-C — Poglavja istega ljubljenčka (David, 5. 12. 2026; spec `docs/product/CHAPTERS_SPEC.md`, odločitve O1–O7)
 
 - [x] M6-C01 *(6. 12. 2026, PR M6-C01, strežnik; QA plačila + migracija, en krog)* Jedro poglavij: `chapter_credits`, `pets.chapter*` / `age_frozen_at` / `age_resumed_from_months`, staranje se ustavi po poglavju (O1), zamrznitev že končanih ob uvedbi, `GET/POST /api/parent/pets/{pet}/chapters[/start]`, webhook (nakup / vračilo / prenos), potrdilo na poglavje (`milestone`), PDF »Najstnik«, stikalo »Poglavja« (privzeto izklopljeno), izvoz GDPR. Samo pes, ki je prišel kot mladiček.
-- [ ] M6-C02 Najstniški ukazi (pri nogi, pusti, počakaj pri vratih — O5) v šoli + posnetki; trma v puberteti (§3.1)
+- [x] M6-C02 *(7. 12. 2026, PR M6-C02 — strežnik + aplikacija; številke trme čakajo Davidovo potrditev)* Najstniški ukazi »K nogi«, »Pusti«, »Počakaj« v šoli + posnetki (ob začetku poglavja 2); trma v puberteti (§3.1: × 2,14 obeti, doslednost 4 / 7 dni)
 - [ ] M6-C03 Otrokova želja za naslednje poglavje (§2a: kartica 7 dni po koncu, nato največ vsakih 30 dni, stikalo staršu, ustavi se po 3× »Ne zdaj«, brez push otroku)
 - [ ] M6-C04 Prvi dopust z varstvom (§3.3)
 - [ ] M6-C05 Obisk pri veterinarju (§3.4)

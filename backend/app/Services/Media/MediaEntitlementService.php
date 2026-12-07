@@ -160,6 +160,10 @@ class MediaEntitlementService
         'school_come_attention' => 'school_sit_attention',
         'school_place_attention' => 'school_sit_attention',
         'school_potty_attention' => 'school_sit_attention',
+        // M6-C02 teen commands: the same attention prompt + frames.
+        'school_heel_attention' => 'school_sit_attention',
+        'school_leave_attention' => 'school_sit_attention',
+        'school_wait_attention' => 'school_sit_attention',
     ];
 
     /**
@@ -576,6 +580,10 @@ class MediaEntitlementService
             };
 
             foreach ($usable ? PetPhaseClip::ofGroup((string) $group) : [] as $clip) {
+                // M6-C02: a teen command's clips only for a pet in chapter ≥ 2 (queued when it starts).
+                if ($clip->command()?->isTeen() === true && $pet->chapterNumber() < 2) {
+                    continue;
+                }
                 // David 2026-11-08: a retired clip (wand_pouncing) is never made or required again.
                 if ($clip->species() === $species && ! $clip->isRetired() && ! in_array($clip, $out, true)) {
                     $out[] = $clip;

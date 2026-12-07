@@ -117,6 +117,27 @@
         "obeys": "Your pup pees outside.",
         "ignores": "Your pup is watching a butterfly …",
         "lower": "potty outside"
+      },
+      "heel": {
+        "name": "Heel",
+        "cue": "Heel!",
+        "obeys": "Your pup walks nicely at your side.",
+        "ignores": "Your pup pulls ahead …",
+        "lower": "heel"
+      },
+      "leave": {
+        "name": "Leave it",
+        "cue": "Leave it!",
+        "obeys": "Your pup turns away from the treat.",
+        "ignores": "Your pup sniffs the treat …",
+        "lower": "leave it"
+      },
+      "wait": {
+        "name": "Wait",
+        "cue": "Wait!",
+        "obeys": "Your pup waits calmly at the door.",
+        "ignores": "Your pup wants to rush out …",
+        "lower": "wait"
       }
     },
     "milestone": {
@@ -154,7 +175,10 @@
       "sit": "Your pup is sniffing",
       "come": "Your pup stays put",
       "place": "Your pup would rather play",
-      "potty": "Your pup watches a butterfly"
+      "potty": "Your pup watches a butterfly",
+      "heel": "Your pup pulls ahead",
+      "leave": "Your pup sniffs the treat",
+      "wait": "Your pup wants to rush out"
     },
     "wait": "Wait",
     "waitA11yHint": "Your pup isn’t obeying — wait.",

@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-07 — Najstnik je trmast
+
+**Kaj:** v poglavju 2 se kuža nauči treh novih ukazov — »K nogi«, »Pusti« in »Počakaj« — in postane trmast: ukaz, ki ga že zna, včasih preprosto preskoči. Trma izgine, če otrok vadi vsaj štiri dni v tednu.
+**Zakaj je pomembno:** številka ni izmišljena — raziskava Asher idr. (2020) je pokazala, da psi pri osmih mesecih skrbnika ubogajo redkeje (2,14-krat večji obeti neubogljivosti). Otrok se nauči, da doslednost premaga trmo.
+**Za koga:** 👩 *starši* — »najstnik ni poreden, samo preizkuša — tako kot pravi pes«; 🧒 *otroci* — »vadi vsak dan in kuža te bo spet poslušal«; 💼 — vsebina drugega plačljivega poglavja; 🛠 — trma kot razmerje obetov, pogojeno z doslednostjo.
+
 ## 2026-12-07 — Administracija, ki pokaže družine (in številke za vlagatelje)
 
 **Kaj:** administracija ima novo stran »Družine«: vsaka družina v eni vrstici s starši, otroki in ljubljenčki kot povezavami, državo (iz časovnega pasu telefona), jezikom aplikacije in zadnjo skrbjo. Uporabniki so grupirani po družinah, vsak ljubljenček pa ima povezavo nazaj na družino in otroke, ki zanj skrbijo. Nova stran »Statistika za investitorje« pokaže rast, aktivne družine, DAU / MAU, zadrževanje po tednih registracije, države in pasme — brez naših testnih računov.
