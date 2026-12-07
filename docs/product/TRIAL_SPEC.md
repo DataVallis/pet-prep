@@ -71,7 +71,7 @@
 - Mešanček je v izbirniku ena od pasem, z isto ceno. Namesto barv starš izbere **videz** iz galerije slik (kot fotografija barve pri pasmah, M5-R11-09).
 - **Koliko videzov ponuditi:** *priporočilo Claude* **8 namesto 20.** Razlogi: (1) pri pasmah je barv 1–10, 20 slik je preveč za izbiro na telefonu; (2) vsak videz je ob prvi izbiri poln nabor (~19 $ na obdobje); ker so vsi mladički (T14), v 12 tednih nastaneta največ 2 obdobji (mladiček + mlad pes), zato 8 videzov pomeni največ ~8 × 2 × 19 $ ≈ 300 $ namesto ~760 $ pri 20; (3) 8 različnih mešančkov (velikost, barva, dlaka) je dovolj raznolikosti.
 - **Izbira 8 videzov:** najprej najlepši že narejeni videzi iz obstoječega nabora (administracija → AI mediji → Skupni videzi), manjkajoče do 8 dopolnimo. Videzi z aktivnimi brezplačnimi ljubljenčki ostanejo v bazi (T2), samo v izbirniku jih ni.
-- **Vnaprej ustvarimo samo sliko za izbirnik** (referenčna slika obdobja mladiček, ~0,15 $ na videz). Videz, ki ga je kdo že nadgradil v izziv (M6-U01), ima za tisto obdobje že poln nabor (nakup ga je ustvaril na skupnem videzu); ostali brezplačni videzi imajo samo osnovni nabor (slika + 2 videa). Poln nabor se ustvari ob prvi izbiri, enako kot pri pasmah in barvah — ne vnaprej za vseh 20.
+- **Vnaprej ustvarimo samo sliko za izbirnik** (referenčna slika obdobja mladiček, ~0,15 $ na videz). Videz, ki ga je kdo že nadgradil v izziv (M6-U01), ima za tisto obdobje že poln nabor (nakup ga je ustvaril na skupnem videzu — v produkciji preverjeno: videz 1, 74 datotek, deluje od ~23. 11. 2026); ostali brezplačni videzi imajo samo osnovni nabor (slika + 2 videa). Poln nabor se ustvari ob prvi izbiri, enako kot pri pasmah in barvah — ne vnaprej za vseh 20.
 - Koliko od 20 videzov že obstaja in za katera obdobja, je v produkcijski bazi (`pet_looks` z `colour_key` null); David to vidi v administraciji → AI mediji → Skupni videzi. Pred gradnjo PR 1 jih preštejemo in David izbere 8.
 
 ## 6. AI mediji in stroški
@@ -118,7 +118,7 @@ Brez imena otroka v obvestilu. Nikoli v tihih urah. Po nakupu, game overu ali iz
 | O5 | Kdaj začeti | Po prenosu iOS aplikacije in pred valom 1 validacije, da merimo ponudbo, ki jo obdržimo. |
 | O6 | Apple izdelek »7-day Trial« za 0 € | Da (T12). Potrebuje nov izdelek v App Store Connect in RevenueCat; v aplikaciji ga »kupi« starš ob začetku preizkusa. |
 | O7 | Domača mačka | Enako kot mešanček (plačljiva pasma, videzi v izbirniku). |
-| O8 | Samo mladiček tudi pri mačkah? | Da, mucek (T14), da je pravilo enotno. |
+| O8 | Samo mladiček tudi pri mačkah? | **Odločeno (David 7. 12. 2026): da, samo mucek.** |
 
 ## 11. Technical sketch (for the build PRs — verify against the code first)
 
