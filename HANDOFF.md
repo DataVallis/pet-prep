@@ -206,6 +206,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-07 (thread session, opus, `claude/project-thread-edjo63`, M6-T trial spec — docs only)
+- Research (Claude Doc »Free trial namesto brezplačnega mešančka — raziskava«) + spec draft `docs/product/TRIAL_SPEC.md`: no free mutt, 7-day no-card trial, any breed, full media set, one per family, pet sleeps after, parent-only reminders, mutt looks in picker (proposal 8), inactive-account deletion after 12 months. ROADMAP M6-T01–T05, DECISIONS line, BUSINESS_MODEL B1a note.
+- **Nothing built; waits for David's approval of the spec.** David holds the 4.1.9 store build until this is in. Not verified: how many of the 20 mutt pool looks exist in production (count in /admin → Shared looks before M6-T02).
+- Next: David reviews the spec PR → M6-T01 (payments QA round).
+
 ### 2026-12-07 (thread session, opus, `claude/project-thread-bebpi6`, M5-10 admin families + investor statistics)
 - David: admin users / pets nepregledni, lokacija uporabnikov, povezave, statistika za investitorje. Nova `FamilyResource` (seznam + pogled, `AdminLinks` oznake), `UserResource` grupiran po družini (`family_sort`), `PetResource` povezave na družino / skrbnike, `FamilyLocation` (država iz `families.timezone`, brez IP), stran `InvestorStats` + `App\Filament\InvestorWidgets` (`Services\Admin\InvestorMetrics`), migracija `families.is_internal` + `Family::scopeCounted()`. Test `AdminFamiliesInvestorStatsTest`.
 - Ni preverjeno: produkcijski podatki (samo testi + lokalni posnetki). Naslednje: David v »Družine« označi svoje testne družine kot »Interna / test« (§1b).
