@@ -36,7 +36,8 @@ Jeziki: **vseh 15 jezikov spletne strani** (pravilo 16. 11. 2026). Cene z DDV **
 - Veljavnost 12 mesecev od nakupa *(Claude)*. Vračilo: neunovčen 14 dni, unovčen ne *(Claude; pravni pregled z M5-06)*; Link lahko izjemoma vrne do 60 dni.
 
 ### 3.2 Strani na petprep.si (15 jezikov)
-- **Bon** `/gift` · `/sl/darilni-bon`: vsebina kot doslej; gumb pokliče `POST /api/shop/checkout {product: gift_voucher, locale, success_path, cancel_path}` (poti strani v jeziku obiskovalca; strežnik sprejme samo pot na petprep.si) in preusmeri na `url`.
+- **Trgovina** `/shop` · `/sl/trgovina` (M6-S11, David 7. 12. 2026): vsi spletni izdelki na eni strani (slika, cena, gumb za nakup z istim `POST /api/shop/checkout`), postavka »Trgovina« v glavi, meniju in nogi, trak izdelkov pod paketi na domači strani in ceniku; obstaja, dokler je vklopljen vsaj en izdelek.
+- **Bon** `/gift` · `/sl/darilni-bon`: od 7. 12. 2026 se začne s sliko natisljivega bona (vzorčna koda), ceno in gumbom nad pregibom, nato koraki in vprašanja; gumb pokliče `POST /api/shop/checkout {product: gift_voucher, locale, success_path, cancel_path}` (poti strani v jeziku obiskovalca; strežnik sprejme samo pot na petprep.si) in preusmeri na `url`.
 - **»Hvala«** `…/hvala?session_id={CHECKOUT_SESSION_ID}`: `GET /api/shop/orders/{session_id}` → koda (gumb »Kopiraj«), natisljiv bon (tiskalni slog, A4, dva na list, »Za« / »Od«), prenos kompleta B, »Kodo smo poslali tudi na <delno skrit e-naslov>«. Dokler plačilo ni potrjeno: »Plačilo še potrjujemo …« in ponovni poskusi do ~2 min.
 - **Unovčitev** `/redeem` · `/sl/unovci`: prijava starša kot v aplikaciji + koda (M6-S01b, nespremenjeno).
 - Strani »hvala« in unovčitev: `noindex`, brez zunanjih skript; vse za `NEXT_PUBLIC_FEATURE_GIFT`.

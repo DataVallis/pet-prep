@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-07 — Trgovina, ki se jo vidi
+
+**Kaj:** petprep.si ima zdaj svojo »Trgovino«: v glavi strani z ikono vrečke, v meniju na telefonu, v nogi in kot trak »Kupite že danes« pod ceniki. Na eni strani sta oba izdelka, ki ju prodajamo na spletu (darilni bon 49,99 €, komplet »Obljuba o ljubljenčku« 6,90 €), s ceno in gumbom za nakup. Stran darilnega bona se zdaj začne s sliko pravega bona, ceno in gumbom, namesto z maskoto in odstavki.
+**Zakaj je pomembno:** isti dan, ko je bon začel prodajati v živo, je David opazil, da obiskovalec sploh ne vidi, da kaj prodajamo. Trgovina, ki je ni videti, ne prodaja.
+**Kako povedati:** *starši* — »Darilo za otroka, ki prosi za kužka: bon za 12-tedenski preizkus, natisnete ga doma.« *Vlagatelji* — prvi spletni prihodki gredo skozi lastno trgovino (Stripe), poleg nakupov v aplikaciji.
+
 ## 2026-12-06 — Namesto tačke prava pasma
 
 **Kaj:** ko starš izbere plačljivo pasmo in barvo, se lastna AI-slika ljubljenčka pripravlja nekaj minut (pri novi kombinaciji pasme in barve), redko pa tudi ne uspe. Do zdaj je otrok takrat videl le tačko in ime pasme. Zdaj vidi fotografijo izbrane pasme v izbrani barvi — isto, kot jo je starš videl pri izbiri in kot je v registru na petprep.si. Ko je prava slika gotova, jo zamenja sama.
