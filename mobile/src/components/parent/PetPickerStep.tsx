@@ -104,6 +104,8 @@ interface PetPickerStepProps {
   previewCount?: number;
   /** "Nazaj" → the previous step (new pet / join a pet); the current choice is handed back to keep it. */
   onBack?: (choice: PickerChoice) => void;
+  /** M6-T03: a trial build — only the challenge and a puppy / kitten are offered (TRIAL_SPEC T1 / T14). */
+  trialMode?: boolean;
 }
 
 export default function PetPickerStep(props: PetPickerStepProps) {
@@ -157,6 +159,7 @@ function PickerBody({
   onConfirm,
   onBack,
   previewCount = BREED_PREVIEW_COUNT,
+  trialMode = false,
 }: PetPickerStepProps & { catalogue: BreedCatalogue }) {
   /**
    * Every choice goes through the plan ↔ breed rule (never a breed without its plan), the
@@ -241,11 +244,11 @@ function PickerBody({
       <FieldLabel required style={styles.sectionTitleText} containerStyle={styles.sectionTitleRow} accessibilityRole="header" testID="plan-title">
         {S.planTitle}
       </FieldLabel>
-      {PICKER_PLANS.map((plan) => (
+      {(trialMode ? PICKER_PLANS.filter((p) => p === 'challenge') : PICKER_PLANS).map((plan) => (
         <Option
           key={plan}
           title={plan === 'challenge' ? challengeTitle : T.freePlanTitle}
-          hint={plan === 'challenge' ? T.challengePlanHint : T.freePlanHint}
+          hint={plan === 'challenge' ? (trialMode ? S.trialHint : T.challengePlanHint) : T.freePlanHint}
           selected={choice.plan === plan}
           onPress={() => {
             setLockedTapped(null);
@@ -329,7 +332,7 @@ function PickerBody({
         </Text>
       )}
       {/* M6-U02 (U4): »mešanček + izziv« is possible — recommend starting free (the upgrade comes any time). */}
-      {choice.plan === 'challenge' && isNonPedigreeBreed(choice.breed, breeds) && (
+      {!trialMode && choice.plan === 'challenge' && isNonPedigreeBreed(choice.breed, breeds) && (
         <Text style={styles.note} testID="free-breed-challenge-hint">
           {S.freeBreedChallengeHint}
         </Text>
@@ -371,7 +374,7 @@ function PickerBody({
       <FieldLabel required style={styles.sectionTitleText} containerStyle={styles.sectionTitleRow} accessibilityRole="header" testID="age-title">
         {S.ageTitle}
       </FieldLabel>
-      {PICKER_AGES.map((age) => (
+      {(trialMode ? PICKER_AGES.filter((a) => a === 'puppy') : PICKER_AGES).map((age) => (
         <Option
           key={age}
           title={T.ages[age]}

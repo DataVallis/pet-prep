@@ -21,12 +21,12 @@ import { Text, TextInput } from '@/components/ui/Text';
 import { FieldLabel, RequiredLegend, requiredA11yLabel } from '@/components/ui/RequiredLabel';
 import { Cat, Check, CheckCircle, ChevronLeft, ChevronRight, Copy, Dog, KeyRound, Lock, PawPrint, RefreshCw, Smartphone } from 'lucide-react-native';
 
-import { ApiError, type ChildPinResponse, type NewPetProfile, type PetBreed, type PinLoginMode } from '@/api/client';
+import { ApiError, TRIAL_BUILD, type ChildPinResponse, type NewPetProfile, type PetBreed, type PinLoginMode } from '@/api/client';
 import { useQueryClient } from '@tanstack/react-query';
 
 import PetPickerStep from '@/components/parent/PetPickerStep';
 import { breedCatalogueRoot, useBreedCatalogue } from '@/hooks/queries/useBreedCatalogue';
-import { INITIAL_PICKER_CHOICE, type PickerChoice } from '@/modules/petProfile/picker';
+import { INITIAL_PICKER_CHOICE, TRIAL_PICKER_CHOICE, type PickerChoice } from '@/modules/petProfile/picker';
 import { challengePackage, useOfferings } from '@/modules/purchases';
 import { useCreateChild } from '@/hooks/queries/useFamilyMutations';
 import { useGeneratePin } from '@/hooks/queries/useGeneratePin';
@@ -130,7 +130,7 @@ export default function AddChildScreen({ onBack, child, restart = false }: AddCh
   const [joinPetId, setJoinPetId] = useState<number | null>(null);
   /** M5-R04 / M5-R06-02: the picker choice of a new pet (null = join / re-login → no profile). */
   const [newPetProfile, setNewPetProfile] = useState<NewPetProfile | null>(null);
-  const [pickerChoice, setPickerChoice] = useState<PickerChoice>(INITIAL_PICKER_CHOICE);
+  const [pickerChoice, setPickerChoice] = useState<PickerChoice>(TRIAL_BUILD ? TRIAL_PICKER_CHOICE : INITIAL_PICKER_CHOICE);
   /** Breeds the server refused for the current choice (422 `breed_locked`); plan rules live in the picker. */
   const [lockedBreeds, setLockedBreeds] = useState<readonly PetBreed[]>([]);
   const offerings = useOfferings();
@@ -205,6 +205,7 @@ export default function AddChildScreen({ onBack, child, restart = false }: AddCh
       )}
       {step === 'dog' && target && (
         <PetPickerStep
+          trialMode={TRIAL_BUILD}
           childName={target.name}
           catalogue={breedCatalogue.catalogue}
           initial={pickerChoice}
@@ -765,7 +766,10 @@ function PinStep({ target, joinPetId, profile, issued, onIssued, onProfileReject
             {/* M3-13 (David 2026-10-08): no free trial — the challenge starts with a purchase. */}
             {(pin as { plan?: string | null }).plan === 'challenge' && (
               <Text style={styles.muted} testID="pin-buy-first">
-                {t(species === 'cat' ? 'pet:picker.cat.buyFirst' : 'pet:picker.buyFirst', { name: target.name })}
+                {/* M6-T03: the family's 7-day trial still free (generate-pin `trial_available`, trial builds only). */}
+                {(pin as { trial_available?: boolean | null }).trial_available === true
+                  ? t('pet:picker.trialStarts', { name: target.name })
+                  : t(species === 'cat' ? 'pet:picker.cat.buyFirst' : 'pet:picker.buyFirst', { name: target.name })}
               </Text>
             )}
           </>

@@ -207,6 +207,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-07 (thread session, opus, `claude/project-thread-edjo63`, M6-T03 app part 1)
+- #1810 (M6-T01) merged 3c0023bd. App: `trial_v1` in `CLIENT_FEATURES` + `TRIAL_BUILD`; `PetPickerStep` `trialMode` (challenge + puppy only, trial hint), `AddChildScreen` starts from `TRIAL_PICKER_CHOICE` and shows `picker.trialStarts` when generate-pin says `trial_available: true`. JS only → OTA. Tests: `PetPickerStep.trial.test.tsx`; old picker tests pin `TRIAL_BUILD: false`.
+- Not built yet: day-7 report + certificate preview, Apple 0 € »7-day Trial« product, mutt looks in the picker (M6-T02), website / stores (M6-T05), inactive deletion (M6-T04).
+
 ### 2026-12-07 (thread session, opus, `claude/project-thread-edjo63`, M6-T01 7-day trial — backend)
 - Backup branch of `main` before the rework pushed (tags refused by the GitHub proxy). Spec PR #1808 merged.
 - Backend M6-T01: migration `2027_05_26_120000_add_seven_day_trial` (`pets.trial_granted`, `pets.trial_reminders_sent` bitmask, `families.trial_claimed_at` / `trial_pet_id`, push type `trial_follow_up`), `ClientFeature::Trial` (`trial_v1`), config `payments.trial_enabled` / `trial_days`, `PairingService` claims the family trial at pet creation, `Pet::giveBirth` → `trial_ends_at` = birth + 7 d for the trial pet, `Pet::inRunningTrial()` → full media tier, lock push metric `trial_ended`, `TrialReminderService` (tick stage »trial reminders«). Tests `SevenDayTrialTest`; push snapshots re-recorded (new trial texts only).
