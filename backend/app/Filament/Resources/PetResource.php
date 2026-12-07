@@ -8,11 +8,14 @@ use App\Enums\PetStateEnum;
 use App\Enums\Species;
 use App\Filament\Resources\PetResource\Pages;
 use App\Filament\Resources\PetResource\RelationManagers;
+use App\Filament\Support\AdminLinks;
+use App\Models\Family;
 use App\Models\Pet;
 use App\Services\ChallengeCreditService;
 use App\Services\Media\ReferenceImageRetryService;
 use App\Services\PetNameService;
 use App\Services\SpeciesAvailability;
+use App\Support\FamilyLocation;
 use Filament\Actions\Action as PageAction;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -138,11 +141,16 @@ class PetResource extends Resource
                             ->disabled()
                             ->dehydrated(false)
                             ->visibleOn('edit'),
+                        // David 2026-12-07: family, its parents and the caretaker children as links.
                         Forms\Components\Placeholder::make('family_caretakers')
                             ->label('Family / caretakers')
-                            ->content(fn (?Pet $record): string => $record === null
+                            ->content(fn (?Pet $record) => $record === null
                                 ? 'Set by the owner\'s family'
-                                : "#{$record->family_id} — ".($record->caretakers()->pluck('name')->implode(', ') ?: '—')),
+                                : AdminLinks::chips(collect([$record->family])->filter()->concat($record->caretakers))),
+                        Forms\Components\Placeholder::make('family_parents')
+                            ->label(__('admin.families.parents'))
+                            ->content(fn (?Pet $record) => AdminLinks::chips($record?->family?->parents ?? []))
+                            ->visibleOn('edit'),
                         Forms\Components\Select::make('user_id')
                             ->label('Owner (primary caretaker)')
                             ->relationship('user', 'name')
@@ -244,6 +252,11 @@ class PetResource extends Resource
             ]);
     }
 
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()->with(['family', 'caretakers']);
+    }
+
     public static function table(Table $table): Table
     {
         return $table
@@ -255,18 +268,26 @@ class PetResource extends Resource
                     ->label('Name')
                     ->placeholder('—')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('user.name')
-                    ->label('Owner')
-                    ->searchable()
-                    ->sortable(),
-                // Family model (M2-01): family + every caretaker child.
+                // Family model (M2-01) — David 2026-12-07: family + caretakers as links.
                 Tables\Columns\TextColumn::make('family_id')
-                    ->label('Family')
+                    ->label(ucfirst(__('admin.families.model')))
+                    ->state(fn (Pet $record): string => $record->family !== null ? AdminLinks::family($record->family) : '—')
+                    ->html()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('caretakers.name')
+                Tables\Columns\TextColumn::make('caretakers_links')
                     ->label('Caretakers')
-                    ->badge()
-                    ->placeholder('—'),
+                    ->state(fn (Pet $record): string => AdminLinks::chips($record->caretakers)->toHtml())
+                    ->html()
+                    ->wrap(),
+                Tables\Columns\TextColumn::make('user.name')
+                    ->label('Owner (primary)')
+                    ->searchable()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('location')
+                    ->label(__('admin.families.location'))
+                    ->state(fn (Pet $record): string => FamilyLocation::label($record->family?->timezone, withCity: false))
+                    ->toggleable(),
                 Tables\Columns\TextColumn::make('species')
                     ->label('Species')
                     ->badge()
@@ -330,6 +351,12 @@ class PetResource extends Resource
                     ->toggleable(),
             ])
             ->filters([
+                Tables\Filters\SelectFilter::make('country')
+                    ->label(__('admin.families.country'))
+                    ->options(fn (): array => FamilyResource::countryOptions())
+                    ->query(fn ($query, array $data) => filled($data['value'] ?? null)
+                        ? $query->whereIn('family_id', Family::query()->whereIn('timezone', FamilyResource::timezonesOf((string) $data['value']))->select('id'))
+                        : $query),
                 Tables\Filters\SelectFilter::make('species')
                     ->label('Species')
                     ->options(collect(Species::cases())->mapWithKeys(fn (Species $s): array => [$s->value => ucfirst($s->value)])->all()),

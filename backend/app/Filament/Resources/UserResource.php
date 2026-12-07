@@ -6,11 +6,13 @@ use App\Enums\UserRole;
 use App\Exceptions\AccountDeletionException;
 use App\Filament\Resources\UserResource\Pages;
 use App\Filament\Resources\UserResource\QuietHoursPanel;
+use App\Filament\Support\AdminLinks;
 use App\Models\Family;
 use App\Models\FamilyMember;
 use App\Models\User;
 use App\Services\AccountDeletionService;
 use App\Services\FamilyService;
+use App\Support\FamilyLocation;
 use Closure;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -18,6 +20,9 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
+use Illuminate\Support\HtmlString;
 use Illuminate\Validation\Rules\Password;
 
 class UserResource extends Resource
@@ -126,10 +131,17 @@ class UserResource extends Resource
                     ->default(false),
 
                 Forms\Components\Placeholder::make('family')
-                    ->label('Family')
-                    ->content(fn (?User $record): string => $record?->family
-                        ? "#{$record->family->id} ({$record->family->timezone})"
-                        : '—'),
+                    ->label(ucfirst(__('admin.families.model')))
+                    ->content(fn (?User $record) => $record?->family
+                        ? new HtmlString(AdminLinks::chips([$record->family])->toHtml().'<div style="margin-top:.25rem">'.e(FamilyLocation::label($record->family->timezone)).'</div>')
+                        : '—')
+                    ->hiddenOn('create'),
+
+                // David 2026-12-07: every pet of the user as a link (child: own pets; parent: the family's).
+                Forms\Components\Placeholder::make('pets_links')
+                    ->label(__('admin.families.pets'))
+                    ->content(fn (?User $record) => $record !== null ? AdminLinks::chips(self::petsOf($record)) : '—')
+                    ->hiddenOn('create'),
 
                 Forms\Components\Select::make('parent_id')
                     ->label('Parent (deprecated, M2-01)')
@@ -184,22 +196,64 @@ class UserResource extends Resource
             ]);
     }
 
+    /**
+     * Admin list (David 2026-12-07): users grouped by family — parents first,
+     * then the children — with the family's country and every pet as a link.
+     * `family_sort` = the user's family id (one family per user, M2-01).
+     */
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()
+            ->select('users.*')
+            ->addSelect(['family_sort' => FamilyMember::query()->select('family_id')->whereColumn('family_user.user_id', 'users.id')->limit(1)])
+            ->with(['family', 'caredPets', 'family.pets']);
+    }
+
+    /** Pets a user is linked to: a child's own pets, a parent's family pets. */
+    public static function petsOf(User $user): Collection
+    {
+        return $user->role === UserRole::Child
+            ? $user->caredPets
+            : ($user->family?->pets ?? collect());
+    }
+
     public static function table(Table $table): Table
     {
         return $table
+            ->defaultGroup(
+                Tables\Grouping\Group::make('family_sort')
+                    ->label(ucfirst(__('admin.families.model')))
+                    ->getTitleFromRecordUsing(fn (User $record): string => $record->family !== null
+                        ? __('admin.families.title', ['id' => $record->family->id]).'  ·  '.FamilyLocation::label($record->family->timezone)
+                        : __('admin.families.no_family'))
+                    ->titlePrefixedWithLabel(false)
+                    // Newest family first, whatever the grouping direction.
+                    ->orderQueryUsing(fn (Builder $query): Builder => $query->orderByRaw('family_sort desc nulls last'))
+                    ->collapsible(),
+            )
+            ->groupingDirectionSettingHidden()
+            ->paginated([25, 50, 100, 'all'])
+            ->defaultPaginationPageOption(50)
+            ->defaultSort(fn (Builder $query): Builder => $query->orderByDesc('family_sort')->orderByDesc('role')->orderBy('users.id'))
             ->columns([
                 Tables\Columns\TextColumn::make('id')
                     ->label('ID')
                     ->sortable()
-                    ->searchable(),
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 Tables\Columns\TextColumn::make('name')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->weight('bold')
+                    ->icon(fn (User $record): string => $record->role === UserRole::Child ? 'heroicon-m-face-smile' : ($record->is_superadmin ? 'heroicon-m-shield-check' : 'heroicon-m-user'))
+                    ->iconColor(fn (User $record): string => $record->role === UserRole::Child ? 'warning' : ($record->is_superadmin ? 'danger' : 'info'))
+                    ->description(fn (User $record): ?string => $record->email),
 
                 Tables\Columns\TextColumn::make('email')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 Tables\Columns\TextColumn::make('role')
                     ->badge()
@@ -212,31 +266,42 @@ class UserResource extends Resource
 
                 Tables\Columns\IconColumn::make('is_superadmin')
                     ->label('Superadmin')
-                    ->boolean(),
+                    ->boolean()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
-                // Family model (M2-01).
-                Tables\Columns\TextColumn::make('family.id')
-                    ->label('Family')
-                    ->placeholder('—'),
+                // Family model (M2-01) — a link to the family page.
+                Tables\Columns\TextColumn::make('family_link')
+                    ->label(ucfirst(__('admin.families.model')))
+                    ->state(fn (User $record): string => $record->family !== null ? AdminLinks::family($record->family) : '—')
+                    ->html(),
 
-                Tables\Columns\TextColumn::make('parent.name')
-                    ->label('Parent')
-                    ->placeholder('—')
-                    ->visible(fn (?User $record): bool => $record?->role === UserRole::Child)
-                    ->sortable(),
+                Tables\Columns\TextColumn::make('location')
+                    ->label(__('admin.families.location'))
+                    ->state(fn (User $record): string => $record->family !== null ? FamilyLocation::label($record->family->timezone) : '—')
+                    // Already in the family group header.
+                    ->toggleable(isToggledHiddenByDefault: true),
+
+                Tables\Columns\TextColumn::make('pets')
+                    ->label(__('admin.families.pets'))
+                    ->state(fn (User $record): string => AdminLinks::chips(self::petsOf($record))->toHtml())
+                    ->html()
+                    ->wrap(),
 
                 Tables\Columns\TextColumn::make('pairing_pin')
                     ->label('Pairing PIN')
-                    ->placeholder('—'),
+                    ->placeholder('—')
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 Tables\Columns\TextColumn::make('pin_expires_at')
                     ->label('PIN Expires At')
                     ->dateTime()
                     ->placeholder('—')
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
+                    ->label(__('admin.families.created'))
+                    ->date('j. n. Y')
                     ->sortable(),
             ])
             ->filters([
@@ -245,6 +310,14 @@ class UserResource extends Resource
 
                 Tables\Filters\TernaryFilter::make('is_superadmin')
                     ->label('Superadmin'),
+
+                Tables\Filters\SelectFilter::make('country')
+                    ->label(__('admin.families.country'))
+                    ->options(fn (): array => FamilyResource::countryOptions())
+                    ->query(fn (Builder $query, array $data): Builder => filled($data['value'] ?? null)
+                        ? $query->whereIn('users.id', FamilyMember::query()->select('user_id')->whereIn('family_id', Family::query()
+                            ->whereIn('timezone', FamilyResource::timezonesOf((string) $data['value']))->select('id')))
+                        : $query),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

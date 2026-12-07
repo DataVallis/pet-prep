@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\InvestorStats;
 use App\Http\Controllers\Admin\SwitchAdminLocaleController;
 use App\Http\Middleware\RequireAdminTwoFactor;
 use App\Http\Middleware\SetAdminLocale;
@@ -43,6 +44,9 @@ class AdminPanelProvider extends PanelProvider
             // default Welcome / Filament info widgets are gone (David 2026-10-11).
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
+            // Investor statistics widgets (M5-10): registered as Livewire components only —
+            // not panel widgets, so they stay off the operations dashboard.
+            ->livewireComponents(InvestorStats::WIDGETS)
             // EN + SL (David 2026-10-11): switcher in the top bar and the user menu.
             ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn (): string => view('filament.components.locale-switcher')->render())
             ->userMenuItems([

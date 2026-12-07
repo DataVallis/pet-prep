@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-07 — Administracija, ki pokaže družine (in številke za vlagatelje)
+
+**Kaj:** administracija ima novo stran »Družine«: vsaka družina v eni vrstici s starši, otroki in ljubljenčki kot povezavami, državo (iz časovnega pasu telefona), jezikom aplikacije in zadnjo skrbjo. Uporabniki so grupirani po družinah, vsak ljubljenček pa ima povezavo nazaj na družino in otroke, ki zanj skrbijo. Nova stran »Statistika za investitorje« pokaže rast, aktivne družine, DAU / MAU, zadrževanje po tednih registracije, države in pasme — brez naših testnih računov.
+**Zakaj je pomembno:** David je imel 40 uporabnikov v ravni tabeli in ni videl, kdo spada h komu in od kod so. Za vlagatelje rabimo številke, ki jih lahko pokažemo brez popravljanja na roko.
+**Kako povedati:** *vlagatelji* — »Vidimo vsako kohorto družin: koliko jih po 1, 2, 4 in 8 tednih še skrbi za ljubljenčka, in iz katerih držav prihajajo.« *starši* — za lokacijo ne zbiramo nič novega: država izhaja iz časovnega pasu telefona, brez IP naslova ali GPS.
+
 ## 2026-12-07 — Trgovina, ki se jo vidi
 
 **Kaj:** petprep.si ima zdaj svojo »Trgovino«: v glavi strani z ikono vrečke, v meniju na telefonu, v nogi in kot trak »Kupite že danes« pod ceniki. Na eni strani sta oba izdelka, ki ju prodajamo na spletu (darilni bon 49,99 €, komplet »Obljuba o ljubljenčku« 6,90 €), s ceno in gumbom za nakup. Stran darilnega bona se zdaj začne s sliko pravega bona, ceno in gumbom, namesto z maskoto in odstavki.
