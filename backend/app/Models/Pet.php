@@ -16,6 +16,7 @@ use App\Enums\PetStatusPeriodKind;
 use App\Enums\Species;
 use App\Jobs\DeleteCertificateFiles;
 use App\Jobs\DeletePetMediaFiles;
+use App\Services\ChapterService;
 use App\Services\FamilyService;
 use App\Services\LifeStageService;
 use App\Services\PairingService;
@@ -384,6 +385,12 @@ class Pet extends Model
             // M6-U01: the purchase that upgraded a free pet — the challenge clock starts here.
             'challenge_started_at' => 'datetime',
             'challenge_score_kept' => 'boolean',
+            // Chapters (CHAPTERS_SPEC, O1): the current chapter, its purchase, the age freeze / resume.
+            'chapter' => 'integer',
+            'chapter_started_at' => 'datetime',
+            'chapter_revoked_at' => 'datetime',
+            'age_frozen_at' => 'datetime',
+            'age_resumed_from_months' => 'integer',
             'happy_until' => 'datetime',
             'fetch_progress' => 'integer',
             'coat_matted_at' => 'datetime',
@@ -880,14 +887,122 @@ class Pet extends Model
     public function challengeSecondsAt(CarbonInterface $at): int
     {
         $seconds = $this->programSecondsAt($at);
-        if ($this->challenge_started_at === null) {
+        $start = $this->challengeClockStart();
+        if ($start === null) {
             return $seconds;
         }
-        if ($at->lessThan($this->challenge_started_at)) {
+        if ($at->lessThan($start)) {
             return 0;
         }
 
-        return max(0, $seconds - $this->programSecondsAt($this->challenge_started_at));
+        return max(0, $seconds - $this->programSecondsAt($start));
+    }
+
+    // ──────────────────────────────────────────────────────────────
+    //  Chapters (CHAPTERS_SPEC, David 2026-12-05 O1–O7)
+    // ──────────────────────────────────────────────────────────────
+
+    /**
+     * Where the CURRENT chapter's clock starts when it is not the birth: the purchase of
+     * chapter ≥ 2 (`chapter_started_at`), else the upgrade purchase of a free pet
+     * (`challenge_started_at`, M6-U01), else null (= the birth / each child's start).
+     */
+    public function challengeClockStart(): ?CarbonImmutable
+    {
+        $at = $this->chapter_started_at ?? $this->challenge_started_at;
+
+        return $at === null ? null : CarbonImmutable::instance($at)->utc();
+    }
+
+    /** The current chapter (1 = the 12-week challenge, 2 = »Najstnik«). */
+    public function chapterNumber(): int
+    {
+        return max(1, (int) ($this->chapter ?? 1));
+    }
+
+    /** Program days of the current chapter (84 / 56 / 42). */
+    public function chapterDays(): int
+    {
+        return ChapterService::CHAPTER_DAYS[$this->chapterNumber()] ?? ChapterService::CHAPTER_DAYS[1];
+    }
+
+    /** Weeks of the current chapter (12 / 8 / 6). */
+    public function chapterWeeks(): int
+    {
+        return intdiv($this->chapterDays(), 7);
+    }
+
+    /**
+     * The instant a clock that started at $start reaches $days program days (payment-lock
+     * time does not count), or null while an open lock keeps the clock standing still before
+     * that point. Moved here from ChallengeCertificateService::completionAt (unchanged).
+     */
+    public function programCompletionAt(CarbonImmutable $start, int $days): ?CarbonImmutable
+    {
+        $target = $days * 86400;
+        $t = $start->addSeconds($target);
+
+        foreach ($this->paymentLockSpans() as [$from, $to]) {
+            if ($to === null && $from < $t->getTimestamp()) {
+                return null; // locked now, before the end — the clock stands still
+            }
+        }
+
+        // Each lock inside [start, t) pushes t further; at most one step per span.
+        for ($i = 0; $i <= count($this->paymentLockSpans()) + 1; $i++) {
+            $next = $start->addSeconds($target + $this->programSecondsPausedBetween($start, $t));
+            if ($next->equalTo($t)) {
+                return $t;
+            }
+            $t = $next;
+            foreach ($this->paymentLockSpans() as [$from, $to]) {
+                if ($to === null && $from < $t->getTimestamp()) {
+                    return null;
+                }
+            }
+        }
+
+        return $t;
+    }
+
+    /**
+     * The instant the pet's CURRENT chapter ends on its own clock (not per child): chapter 1 =
+     * 84 program days from the birth or the upgrade purchase; chapter ≥ 2 = its days from the
+     * chapter purchase. Null for a free / unborn pet or while a payment lock holds the clock.
+     */
+    public function chapterEndAt(): ?CarbonImmutable
+    {
+        if ($this->born_at === null || $this->plan !== PetPlan::Challenge) {
+            return null;
+        }
+        $start = $this->challengeClockStart() ?? CarbonImmutable::instance($this->born_at)->utc();
+
+        return $this->programCompletionAt($start, $this->chapterDays());
+    }
+
+    /**
+     * O1 (David 2026-12-05): the instant the dog stops ageing — the end of its current chapter
+     * (+ ChapterService::AGE_FREEZE_MARGIN_SECONDS so the last weekly birthday of the chapter
+     * still counts across a DST change), or a refund of the chapter. Chapter 1 pets whose
+     * 12 weeks were already over at the chapters deploy carry `age_frozen_at` (their age that
+     * day). Null = ages normally (free plan, unborn, legacy profile, chapter still running
+     * behind an open payment lock — a locked pet does not age anyway).
+     */
+    public function ageFreezeAt(): ?CarbonImmutable
+    {
+        if ($this->born_at === null || $this->plan !== PetPlan::Challenge || $this->isLegacyProfile()) {
+            return null;
+        }
+        if ($this->chapterNumber() === 1 && $this->age_frozen_at !== null) {
+            return CarbonImmutable::instance($this->age_frozen_at)->utc();
+        }
+        $end = $this->chapterEndAt()?->addSeconds(ChapterService::AGE_FREEZE_MARGIN_SECONDS);
+        if ($this->chapter_revoked_at !== null) {
+            $revoked = CarbonImmutable::instance($this->chapter_revoked_at)->utc();
+            $end = $end === null || $revoked->lessThan($end) ? $revoked : $end;
+        }
+
+        return $end;
     }
 
     // ──────────────────────────────────────────────────────────────
@@ -1067,7 +1182,7 @@ class Pet extends Model
      */
     public function hasReachedSimulationEnd(): bool
     {
-        return ! $this->isFreePlan() && $this->virtualAgeInMonths() >= 12;
+        return ! $this->isFreePlan() && $this->virtualAgeInMonths() >= $this->chapterWeeks();
     }
 
     // ──────────────────────────────────────────────────────────────
@@ -1206,6 +1321,7 @@ class Pet extends Model
         return $this->plan === PetPlan::Challenge
             && $this->challenge_paid_source === ChallengePaidSource::Purchase
             && ! $this->is_game_over
+            && $this->chapterNumber() === 1
             && ! $this->hasReachedSimulationEnd();
     }
 

@@ -1,6 +1,6 @@
 # Poglavja — poglavje 2 »Najstnik« in poglavje 3 »Starost« (osnutek specifikacije)
 
-> **Status:** *načrt*. Smer potrdil David 5. 12. 2026 (»to mi je pa zelo všeč, poglavja … odlična ideja«; »razdelaj zdaj poglavja 2 in 3«). To je **osnutek za gradnjo**: pravila v §2–§4 so Claudov predlog na podlagi obstoječih pravil igre; David je 5. 12. 2026 odgovoril na vsa vprašanja O1–O7 (§8) — pravila spodaj so po njegovih odgovorih. Nič od tega še ni zgrajeno. Poslovni okvir: [`BUSINESS_MODEL.md`](../business/BUSINESS_MODEL.md) §3a (odgovor na B8). Faza 2 (»Moj pravi ljubljenček«): [`PHASE2_SPEC.md`](PHASE2_SPEC.md).
+> **Status:** *načrt*. Smer potrdil David 5. 12. 2026 (»to mi je pa zelo všeč, poglavja … odlična ideja«; »razdelaj zdaj poglavja 2 in 3«). To je **osnutek za gradnjo**: pravila v §2–§4 so Claudov predlog na podlagi obstoječih pravil igre; David je 5. 12. 2026 odgovoril na vsa vprašanja O1–O7 (§8) — pravila spodaj so po njegovih odgovorih. **Gradnja se je začela 6. 12. 2026** (ROADMAP M6-C): M6-C01 (strežnik — nakup in začetek poglavja 2, staranje se ustavi po poglavju, potrdilo za poglavje 2, stikalo v administraciji, privzeto izklopljeno) je narejen; najstniški ukazi, trma, želja, dopust, veterinar in aplikacija še niso. Poglavje 2 je ponujeno samo psu, ki je prišel kot mladiček (glej §9.6, potrdil David 7. 12.). Poslovni okvir: [`BUSINESS_MODEL.md`](../business/BUSINESS_MODEL.md) §3a (odgovor na B8). Faza 2 (»Moj pravi ljubljenček«): [`PHASE2_SPEC.md`](PHASE2_SPEC.md).
 
 ## 1. Zamisel
 
@@ -144,3 +144,4 @@ Starš pred nakupom (in kadarkoli do 5. tedna) izbere konec v Nadzoru, s predogl
 3. Strokovni pregled (§7).
 4. API pogodba (backend + mobile hkrati), ROADMAP naloge, FEATURES vrstice.
 5. Spletna stran: poglavja so na strani cen označena kot *v načrtu*, cene niso objavljene, dokler niso dokončne.
+6. **Pes, ki ni prišel kot mladiček** (neodvisni pregled 5. 12. 2026): poglavje 2 govori o najstniku, zato ga strežnik (M6-C01) ponudi samo psu, čigar starost ob prihodu spada v obdobje »mladiček« (`next.status = not_puppy` sicer). **Potrdil David 7. 12. 2026** (»samo mladiček … ja«; novi ljubljenčki itak začnejo kot mladiček — TRIAL_SPEC).

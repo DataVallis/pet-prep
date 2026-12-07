@@ -20,7 +20,7 @@ final class CertificatePayload
 {
     /**
      * @param  'certificate'|'report'  $outcome
-     * @param  'low_score'|'game_over'|null  $reason
+     * @param  'low_score'|'game_over'|'milestone'|null  $reason
      * @param  'en'|'sl'|null  $locale
      * @param  array{child_name: string, pet_name: string, locale: 'en'|'sl'}  $defaults
      */
@@ -45,6 +45,7 @@ final class CertificatePayload
         public readonly ?string $locale,
         public readonly array $defaults,
         public readonly ?string $pdfUrl,
+        public readonly int $chapter = 1,
     ) {}
 
     public static function for(ChallengeCertificate $certificate, string $timezone, ?string $requestLocale = null): self
@@ -53,7 +54,7 @@ final class CertificatePayload
     }
 
     /**
-     * @return array{id: int, child_id: int, child_nickname: string|null, pet_id: int, species: string, breed_type: string, outcome: 'certificate'|'report', reason: 'low_score'|'game_over'|null, care_score: int|null, number: string|null, started_at: string, completed_at: string, completed_local_date: string, generated: bool, generated_at: string|null, child_name: string|null, pet_name: string|null, locale: 'en'|'sl'|null, defaults: array{child_name: string, pet_name: string, locale: 'en'|'sl'}, pdf_url: string|null}
+     * @return array{id: int, child_id: int, child_nickname: string|null, pet_id: int, species: string, breed_type: string, outcome: 'certificate'|'report', reason: 'low_score'|'game_over'|'milestone'|null, care_score: int|null, number: string|null, started_at: string, completed_at: string, completed_local_date: string, generated: bool, generated_at: string|null, child_name: string|null, pet_name: string|null, locale: 'en'|'sl'|null, defaults: array{child_name: string, pet_name: string, locale: 'en'|'sl'}, pdf_url: string|null, chapter: int}
      */
     public function toArray(): array
     {
@@ -73,7 +74,7 @@ final class CertificatePayload
              * @var 'certificate'|'report'
              */
             'outcome' => $this->outcome,
-            /** @var 'low_score'|'game_over'|null */
+            /** @var 'low_score'|'game_over'|'milestone'|null */
             'reason' => $this->reason,
             // Final Care Score (frozen; null when the child had no scored routine).
             'care_score' => $this->careScore,
@@ -93,6 +94,8 @@ final class CertificatePayload
             'locale' => $this->locale,
             'defaults' => $this->defaults,
             'pdf_url' => $this->pdfUrl,
+            // Chapters (CHAPTERS_SPEC): 1 = the 12-week challenge, 2 = »Najstnik« (8 weeks).
+            'chapter' => $this->chapter,
         ];
     }
 }

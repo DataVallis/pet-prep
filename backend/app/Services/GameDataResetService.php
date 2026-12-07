@@ -116,6 +116,8 @@ class GameDataResetService
         'pet_treat_events',
         'pet_items',
         'wish_credits',
+        // Chapters (CHAPTERS_SPEC): chapter purchases (→ purchase_events, pets, families).
+        'chapter_credits',
         'pet_wishes',
         'purchase_events',
         // AI spend + AI Lab (ledger → lab results → lab runs)

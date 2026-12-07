@@ -26,4 +26,13 @@ return [
     'number' => 'Št.',
     'site' => 'petprep.si',
     'filename' => 'PetPrep-Certificate-:number.pdf',
+    // Poglavje 2 »Najstnik« (CHAPTERS_SPEC §3.5) — samo ti ključi se razlikujejo od poglavja 1.
+    'chapter2' => [
+        'document_title' => 'Certifikat — PetPrep poglavje 2: Najstnik',
+        'eyebrow' => 'PETPREP POGLAVJE 2 · NAJSTNIK',
+        'title' => 'Certifikat — Najstnik',
+        'sentence' => 'za 8 tednov potrpežljive in dosledne skrbi za svojega psa najstnika. Vsakodnevna skrb, šolanje tudi v trmastih dneh in novi ukazi – mirno in vztrajno, tudi ko je bilo težko.',
+        'weeks' => '8 tednov',
+        'days_of_care' => '56 dni skrbi',
+    ],
 ];

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\CatsAvailability;
+use App\Enums\ChaptersMode;
 use App\Enums\FamilyRole;
 use App\Enums\UserRole;
 use App\Enums\ValidationSignalsMode;
@@ -83,6 +84,9 @@ class AppSettingsService
 
     /** VALIDATION_PLAN §4 (David 2026-11-22): {mode: off|test_families|everyone, test_parent_ids: list<int>}. No row → off. */
     public const VALIDATION_SIGNALS_KEY = 'validation_signals';
+
+    /** Chapter 2 »Najstnik« purchase / start (CHAPTERS_SPEC, David 2026-12-05) — off | test_families | everyone. */
+    public const CHAPTERS_KEY = 'chapters';
 
     public const AI_BUDGET_KEY = 'ai_budget';
 
@@ -309,6 +313,55 @@ class AppSettingsService
         }
 
         $this->store($actor, self::VALIDATION_SIGNALS_KEY, ['mode' => $mode->value, 'test_parent_ids' => $ids]);
+    }
+
+    /**
+     * The chapters switch (CHAPTERS_SPEC), same shape as the validation signals; default off.
+     *
+     * @return array{mode: ChaptersMode, test_parent_ids: list<int>}
+     */
+    public function storedChapters(bool $fresh = false): array
+    {
+        $read = fn (): array => AppSetting::find(self::CHAPTERS_KEY)?->value ?? [];
+        /** @var array{mode?: string, test_parent_ids?: list<int|string>} $value */
+        $value = $fresh ? $read() : Cache::remember(self::cacheKey(self::CHAPTERS_KEY), self::CACHE_TTL_SECONDS, $read);
+
+        return [
+            'mode' => ChaptersMode::tryFrom((string) ($value['mode'] ?? '')) ?? ChaptersMode::Off,
+            'test_parent_ids' => array_values(array_map('intval', $value['test_parent_ids'] ?? [])),
+        ];
+    }
+
+    /** Chapter 2 can be bought / started by this family (a test family = any of its parents is listed)? */
+    public function chaptersEnabledForFamily(?Family $family): bool
+    {
+        $stored = $this->storedChapters();
+
+        return match ($stored['mode']) {
+            ChaptersMode::Everyone => true,
+            ChaptersMode::Off => false,
+            ChaptersMode::TestFamilies => $family !== null && $this->familyHasParentIn($family, $stored['test_parent_ids']),
+        };
+    }
+
+    /**
+     * Save the chapters switch (superadmin), audit it and bust the cache.
+     *
+     * @param  list<int|string>  $testParentIds  parent users; anything else is refused
+     *
+     * @throws InvalidArgumentException a listed id is not a parent account
+     */
+    public function updateChapters(User $actor, ChaptersMode $mode, array $testParentIds): void
+    {
+        $ids = array_values(array_unique(array_map('intval', $testParentIds)));
+        sort($ids);
+
+        $parents = User::whereIn('id', $ids)->where('role', UserRole::Parent->value)->count();
+        if ($parents !== count($ids)) {
+            throw new InvalidArgumentException('Test families can only be picked by parent accounts.');
+        }
+
+        $this->store($actor, self::CHAPTERS_KEY, ['mode' => $mode->value, 'test_parent_ids' => $ids]);
     }
 
     /**

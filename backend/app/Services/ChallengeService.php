@@ -313,8 +313,10 @@ class ChallengeService
         if ($pet->plan !== PetPlan::Challenge || $pet->challenge_paid_source !== ChallengePaidSource::Purchase) {
             return false;
         }
-        if ($pet->hasReachedSimulationEnd()) {
-            return false; // finished challenge: the record stays
+        if ($pet->chapterNumber() > 1 || $pet->hasReachedSimulationEnd()) {
+            // Finished challenge: the record stays. A pet in chapter ≥ 2 finished chapter 1
+            // (hasReachedSimulationEnd() now reads the current chapter's length).
+            return false;
         }
 
         // PAYMENTS_SPEC P4 / M5-F02: a refunded mutt (bought before M5-F03) is never

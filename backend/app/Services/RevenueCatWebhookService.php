@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\PurchaseEventOutcome;
 use App\Models\ChallengeCredit;
+use App\Models\ChapterCredit;
 use App\Models\Family;
 use App\Models\PurchaseEvent;
 use App\Models\User;
@@ -64,6 +65,7 @@ class RevenueCatWebhookService
         private readonly ChallengeCreditService $credits,
         private readonly FamilyService $families,
         private readonly WishCreditService $wishCredits,
+        private readonly ChapterService $chapters,
     ) {}
 
     /**
@@ -144,7 +146,9 @@ class RevenueCatWebhookService
         // M6-W02: a wish product (»Želje«) — its own credits, never auto-assigned. A configured
         // key without a shop_items row counts as unknown (QA #417 M1 — never a 500 / endless retry).
         $wishKey = WishService::itemForProduct($productId)?->key;
-        if ($productId === null || ($wishKey === null && ! in_array($productId, $this->challengeProducts(), true))) {
+        // Chapters (CHAPTERS_SPEC §2.2): a chapter product — its own credits, never auto-assigned.
+        $chapter = ChapterService::chapterForProduct($productId);
+        if ($productId === null || ($wishKey === null && $chapter === null && ! in_array($productId, $this->challengeProducts(), true))) {
             Log::warning('RevenueCatWebhook: not a known product', ['event_id' => $eventId, 'product_id' => $productId]);
 
             return [PurchaseEventOutcome::UnknownProduct, $family->id];
@@ -154,6 +158,9 @@ class RevenueCatWebhookService
 
         if ($wishKey !== null) {
             return [$this->wishEvent($family, $record, $event, $eventId, $type, $productId, $wishKey), $family->id];
+        }
+        if ($chapter !== null) {
+            return [$this->chapterEvent($family, $record, $event, $eventId, $type, $productId, $chapter), $family->id];
         }
 
         if (in_array($type, self::GRANTING, true)) {
@@ -235,6 +242,47 @@ class RevenueCatWebhookService
     }
 
     /**
+     * Chapters: a purchase / refund of a chapter product (family row locked).
+     *
+     * @param  array<string, mixed>  $event
+     */
+    private function chapterEvent(Family $family, PurchaseEvent $record, array $event, string $eventId, string $type, string $productId, int $chapter): PurchaseEventOutcome
+    {
+        if (in_array($type, self::GRANTING, true)) {
+            $transactionId = self::stringOrNull($event['transaction_id'] ?? null);
+            if ($transactionId !== null && ChapterCredit::where('transaction_id', $transactionId)->whereNull('revoked_at')->exists()) {
+                Log::warning('RevenueCatWebhook: chapter purchase already credited', ['event_id' => $eventId]);
+
+                return PurchaseEventOutcome::Recorded;
+            }
+            $this->chapters->createCredit($family, $record, [
+                'product_id' => $productId,
+                'chapter' => $chapter,
+                'store' => self::stringOrNull($event['store'] ?? null),
+                'environment' => self::environment($event),
+                'transaction_id' => $transactionId,
+            ], self::msToCarbon($event['purchased_at_ms'] ?? null) ?? now());
+
+            return PurchaseEventOutcome::Granted;
+        }
+
+        // A consumable never has an expiration: a CANCELLATION is a refund.
+        if ($type === 'CANCELLATION' && ($event['expiration_at_ms'] ?? null) !== null) {
+            return PurchaseEventOutcome::Recorded;
+        }
+
+        $revoked = $this->chapters->revokeForRefund(
+            $family,
+            $productId,
+            self::stringOrNull($event['transaction_id'] ?? null),
+            $eventId,
+            now()->startOfSecond(),
+        );
+
+        return $revoked !== null ? PurchaseEventOutcome::Revoked : PurchaseEventOutcome::Ignored;
+    }
+
+    /**
      * TRANSFER (RevenueCat moved the purchases to another app user id, e.g.
      * restore on another account): the unassigned credits of the
      * `transferred_from` families move to the `transferred_to` family; a
@@ -276,6 +324,8 @@ class RevenueCatWebhookService
             $moved += $this->credits->transferUnassigned($family, $to, now());
             // M6-W02: unassigned wish credits move the same way.
             $moved += $this->wishCredits->transferUnassigned($family, $to, now());
+            // Chapters: unused chapter credits move the same way.
+            $moved += $this->chapters->transferUnassigned($family, $to, now());
         }
 
         return [$moved > 0 ? PurchaseEventOutcome::Transferred : PurchaseEventOutcome::Recorded, $to->id];
