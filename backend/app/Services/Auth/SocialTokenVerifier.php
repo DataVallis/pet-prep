@@ -152,6 +152,11 @@ class SocialTokenVerifier
         $name = $claims['name'] ?? null;
         $name = is_string($name) && trim($name) !== '' ? trim($name) : null;
 
+        // Apple app transfer (IOS_APP_TRANSFER.md C3): the token of a migrated user carries
+        // `transfer_sub` for up to 60 days after the transfer.
+        $transferSub = $provider === SocialProvider::Apple ? ($claims['transfer_sub'] ?? null) : null;
+        $transferSub = is_string($transferSub) && $transferSub !== '' && strlen($transferSub) <= 255 ? $transferSub : null;
+
         return new SocialIdentity(
             provider: $provider,
             subject: $sub,
@@ -161,6 +166,7 @@ class SocialTokenVerifier
             name: $name,
             issuedAt: CarbonImmutable::createFromTimestampUTC((int) $iat),
             audience: $matched[0],
+            transferSubject: $transferSub,
         );
     }
 

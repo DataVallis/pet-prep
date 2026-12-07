@@ -153,10 +153,7 @@ class AccountDeletionService
             $this->failReauth($key);
         }
 
-        $linked = UserSocialAccount::where('user_id', $user->id)
-            ->where('provider', $identity->provider->value)
-            ->where('subject', $identity->subject)
-            ->exists();
+        $linked = UserSocialAccount::findForIdentity($identity, $user->id) !== null;
         $fresh = $identity->issuedAt->getTimestamp() >= now()->getTimestamp() - self::REAUTH_MAX_AGE_SECONDS;
 
         if (! $linked || ! $fresh) {

@@ -160,6 +160,9 @@ return [
         'client_id' => env('APPLE_CLIENT_ID'),
         'token_url' => 'https://appleid.apple.com/auth/token',
         'revoke_url' => 'https://appleid.apple.com/auth/revoke',
+        // iOS app transfer to another team (docs/engineering/IOS_APP_TRANSFER.md A4 / C3):
+        // apple:transfer-prepare / apple:transfer-complete.
+        'user_migration_url' => 'https://appleid.apple.com/auth/usermigrationinfo',
     ],
 
     /*

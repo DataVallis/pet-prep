@@ -34,6 +34,12 @@ final class SocialIdentity
         public readonly CarbonImmutable $issuedAt,
         /** The token's `aud` that matched our configuration (Apple: the client id the app signed in with). */
         public readonly string $audience = '',
+        /**
+         * Apple only, up to 60 days after an app transfer to another team: the
+         * `transfer_sub` claim — the bridge to the previous team's `sub`
+         * (IOS_APP_TRANSFER.md C3). Null otherwise.
+         */
+        public readonly ?string $transferSubject = null,
     ) {}
 
     /** The e-mail only when the provider verified it. */
