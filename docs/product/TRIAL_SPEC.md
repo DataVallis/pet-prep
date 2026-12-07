@@ -122,6 +122,8 @@ Brez imena otroka v obvestilu. Nikoli v tihih urah. Po nakupu, game overu ali iz
 
 ## 11. Technical sketch (for the build PRs — verify against the code first)
 
+> **As built in M6-T01 (PR #1810) — differences from this sketch:** the switch is the env `PAYMENTS_TRIAL_ENABLED` (on / off, no `app_settings.trial`, no `all` mode for old builds); the claim is `families.trial_claimed_at` + `trial_pet_id`, taken when the trial pet is created (PIN login / new pet after game over, under the family row lock), not at birth — a purchase before birth or deleting the unborn pet uses it up (open for David); `pets.trial_build` marks pets of trial builds (never free, also after a refund); **not built yet (debt):** the hashed e-mail table against a second trial after re-signup; `unique_pet_media` must stay off while trials run (each trial pet would get its own full set).
+
 Much of the old trial path still exists (M3-13 kept it expand-only): `pets.trial_ends_at`, status `trial`, `ChallengeService::processTrials()` (locks a pet whose trial ended, lock from `trial_ends_at`), `PushType::TrialEnding`, `trial_available` (deprecated) in billing.
 
 - **Client feature** `trial_v1` on generate-pin `features` (like `free_breed_challenge`, M6-U02). Only a parent build that declares it gets the new picker / trial; older builds unchanged (§4). Superadmin switch `app_settings.trial` = {off | new_apps | all} (`all` = also old builds create unpaid challenge pets instead of free mutts — only after 4.1.10+ adoption).

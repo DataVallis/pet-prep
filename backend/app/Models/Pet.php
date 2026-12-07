@@ -370,6 +370,7 @@ class Pet extends Model
             'trial_ends_at' => 'datetime',
             // M6-T01: this pet took the family's 7-day trial (TRIAL_SPEC T3 / T5).
             'trial_granted' => 'boolean',
+            'trial_build' => 'boolean',
             'trial_reminders_sent' => 'integer',
             'challenge_paid_at' => 'datetime',
             'challenge_paid_source' => ChallengePaidSource::class,
@@ -1325,7 +1326,8 @@ class Pet extends Model
             // 7 days from the birth (unless it was bought before the contract).
             'trial_ends_at' => match (true) {
                 $this->plan === PetPlan::Free => null,
-                $this->trial_granted && $this->challenge_paid_at === null => $this->trialEndFor($at),
+                // QA #1810 m4: the kill switch also stops a claimed trial of a pet not yet born.
+                $this->trial_granted && $this->challenge_paid_at === null && (bool) config('payments.trial_enabled', true) => $this->trialEndFor($at),
                 default => $at,
             },
         ]);

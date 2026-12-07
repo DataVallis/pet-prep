@@ -152,7 +152,8 @@ class ChallengeService
             // trial that reaches the tick unlocked (born while payments were not
             // enforced, created born by an admin) has been playing: locked from now.
             $due = $pet->trial_ends_at->greaterThan($pet->born_at) ? $pet->trial_ends_at : $now;
-            $this->lock($pet, $now, $due);
+            // M6-T01: the end of the family's 7-day trial gets its own parent copy (QA #1810 m1).
+            $this->lock($pet, $now, $due, trialEnded: $pet->trial_granted && $due->equalTo($pet->trial_ends_at));
 
             return true;
         });
@@ -172,7 +173,7 @@ class ChallengeService
      * decay in the same tick). `$broadcast` false: the caller emits the one
      * PetUpdated of this change (lockAtBirth → the contract's broadcast).
      */
-    private function lock(Pet $pet, CarbonInterface $now, ?CarbonInterface $since = null, bool $broadcast = true): void
+    private function lock(Pet $pet, CarbonInterface $now, ?CarbonInterface $since = null, bool $broadcast = true, bool $trialEnded = false): void
     {
         $since = $since !== null && $since->lessThan($now) ? $since->copy()->startOfSecond() : $now;
         $pet->forceFill([
@@ -187,11 +188,11 @@ class ChallengeService
         // A challenge without a free trial (every birth since M3-13) gets the parent
         // copy without "the free trial has ended".
         // M6-T01 (TRIAL_SPEC T8 / T9): the end of the family's 7-day trial — the parent hears that
-        // the week is over and the report waits; the child only that the pet sleeps and waits.
+        // the week is over and the report waits (parents only: NotificationService). Any other
+        // lock of a trial pet (a refund re-lock) gets the neutral copy (QA #1810 m1).
         $metric = match (true) {
-            $pet->trial_granted && $pet->trial_ends_at !== null && $pet->born_at !== null
-                && $pet->trial_ends_at->greaterThan($pet->born_at) => self::PUSH_TRIAL_ENDED,
-            self::startedWithoutTrial($pet) => self::PUSH_NO_TRIAL,
+            $trialEnded => self::PUSH_TRIAL_ENDED,
+            $pet->trial_granted, self::startedWithoutTrial($pet) => self::PUSH_NO_TRIAL,
             default => null,
         };
         $this->notifications->escalation($pet, PushType::PaymentRequired, $metric);
@@ -320,7 +321,9 @@ class ChallengeService
         // re-locked — it becomes the free mutt (same bookkeeping as the migration).
         // M6-U01: an upgraded free pet (mutt / domestic cat) goes back to the free plan the
         // same way; its challenge clock ends (a new purchase starts a new one — K7).
-        if (! $pet->breed_type->isPremium()) {
+        // M6-T01 (QA #1810 M1): a trial build's pet (`trial_build`) has no free plan — it is
+        // re-locked (or back in its running trial) like a paid breed.
+        if (! $pet->breed_type->isPremium() && ! $pet->trial_build) {
             $pet->forceFill([
                 'challenge_paid_at' => null,
                 'challenge_paid_source' => null,

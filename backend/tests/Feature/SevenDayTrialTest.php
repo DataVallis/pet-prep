@@ -8,9 +8,12 @@ use App\Models\Pet;
 use App\Models\PushNotification;
 use App\Models\User;
 use App\Services\ChallengeService;
+use App\Services\ChildPinLoginService;
 use App\Services\ChildProfileService;
 use App\Services\Media\MediaEntitlementService;
+use App\Services\NotificationService;
 use App\Services\PetPlanPayload;
+use App\Services\Push\ExpoPushClient;
 use App\Services\TrialReminderService;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Carbon;
@@ -83,7 +86,8 @@ function sdtBorn(Pet $pet): Pet
     return $pet->fresh();
 }
 
-function sdtPurchase(User $parent): TestResponse
+/** @param array<string, mixed> $overrides */
+function sdtPurchase(User $parent, array $overrides = []): TestResponse
 {
     app('auth')->forgetGuards();
 
@@ -99,6 +103,7 @@ function sdtPurchase(User $parent): TestResponse
             'transaction_id' => 'tx-'.Str::random(8),
             'purchased_at_ms' => now()->getTimestampMs(),
             'expiration_at_ms' => null,
+            ...$overrides,
         ],
     ]);
 }
@@ -145,7 +150,9 @@ describe('the trial pet', function () {
             ->and(app(MediaEntitlementService::class)->tierFor($pet))->toBe(MediaEntitlementService::TIER_BASIC);
 
         $lockPush = sdtPushes($pet, PushType::PaymentRequired);
-        expect($lockPush)->toHaveCount(1)->and($lockPush[0]->metric)->toBe('trial_ended');
+        expect($lockPush)->toHaveCount(1)->and($lockPush[0]->metric)->toBe('trial_ended')
+            // TRIAL_SPEC §7 / T9 (QA #1810 M2): the child never hears about billing.
+            ->and(collect($lockPush[0]->recipients)->pluck('audience')->unique()->all())->toBe([PushNotification::AUDIENCE_PARENT]);
 
         // The purchase wakes it up and it simply continues.
         sdtPurchase($parent)->assertOk();
@@ -276,5 +283,100 @@ describe('parent reminders', function () {
         Carbon::setTestNow($end->copy()->addDays(7)->addHour());
         expect($svc->processDue()['pets'])->toBe(0)
             ->and(sdtPushes($pet, PushType::TrialFollowUp))->toBeEmpty();
+    });
+});
+
+describe('QA #1810', function () {
+    it('re-locks a refunded trial-build mutt instead of making it free (M1)', function () {
+        $parent = User::factory()->parent()->create(['timezone' => 'Europe/Ljubljana']);
+        $pet = sdtBorn(sdtLogin(sdtPin($parent, ['breed' => 'mutt'] + SDT_PUPPY)->assertOk()->json('pin')));
+        expect($pet->trial_build)->toBeTrue();
+
+        // Bought and refunded during the trial: back in the trial, still a challenge.
+        sdtPurchase($parent, ['transaction_id' => 'tx-m1'])->assertOk();
+        sdtPurchase($parent, ['type' => 'CANCELLATION', 'transaction_id' => 'tx-m1'])->assertOk();
+        $pet = $pet->fresh();
+        expect($pet->plan)->toBe(PetPlan::Challenge)
+            ->and($pet->challengeStatus())->toBe(ChallengeStatus::Trial);
+
+        // After the trial: bought, then refunded → locked with the neutral copy (m1).
+        Carbon::setTestNow($pet->trial_ends_at->copy()->addMinutes(3));
+        app(ChallengeService::class)->processTrials();
+        sdtPurchase($parent, ['transaction_id' => 'tx-m1b'])->assertOk();
+        Carbon::setTestNow(now()->addDays(2));
+        sdtPurchase($parent, ['type' => 'CANCELLATION', 'transaction_id' => 'tx-m1b'])->assertOk();
+        $pet = $pet->fresh();
+        expect($pet->plan)->toBe(PetPlan::Challenge)
+            ->and($pet->isPaymentLocked())->toBeTrue()
+            ->and(collect(sdtPushes($pet, PushType::PaymentRequired))->pluck('metric')->all())->toBe(['trial_ended', 'no_trial']);
+    });
+
+    it('uses up the trial when bought before birth: born paid, no trial (DECISIONS M6-T01 (4))', function () {
+        $parent = User::factory()->parent()->create(['timezone' => 'Europe/Ljubljana']);
+        $pet = sdtLogin(sdtPin($parent, SDT_PUPPY)->assertOk()->json('pin'));
+        sdtPurchase($parent)->assertOk();
+        $pet = sdtBorn($pet);
+
+        expect($pet->challengeStatus())->toBe(ChallengeStatus::Paid)
+            ->and($parent->fresh()->family->trial_claimed_at)->not->toBeNull();
+    });
+
+    it('stops an unborn claimed trial when the switch goes off (m4)', function () {
+        $parent = User::factory()->parent()->create();
+        $pet = sdtLogin(sdtPin($parent, SDT_PUPPY)->assertOk()->json('pin'));
+        expect($pet->trial_granted)->toBeTrue();
+
+        config(['payments.trial_enabled' => false]);
+        $pet = sdtBorn($pet);
+        expect($pet->isPaymentLocked())->toBeTrue();
+    });
+
+    it('does not send »ends tomorrow« once the trial is over (m8)', function () {
+        [, $pet] = sdtTrialPet();
+        Carbon::setTestNow($pet->trial_ends_at->copy()->subHours(2));
+        app(TrialReminderService::class)->processDue();
+        $push = sdtPushes($pet, PushType::TrialEnding)[0];
+
+        // Held over quiet hours / an outage until after the end.
+        $push->forceFill(['status' => PushNotification::STATUS_QUEUED, 'send_after' => null])->save();
+        Carbon::setTestNow($pet->trial_ends_at->copy()->addMinute());
+        app(NotificationService::class)->deliver($push->id, app(ExpoPushClient::class));
+        expect($push->fresh()->status)->toBe(PushNotification::STATUS_SUPPRESSED);
+    });
+});
+
+describe('new pet after game over (QA #1810 M3)', function () {
+    /** @return array{0: User, 1: User} an old-build family whose free mutt went to the shelter */
+    function sdtGameOverFamily(): array
+    {
+        $parent = User::factory()->parent()->create(['timezone' => 'Europe/Ljubljana']);
+        $child = app(ChildProfileService::class)->createChild($parent, 'Maja', null);
+        $pin = app(ChildPinLoginService::class)->generatePin($parent, $child->id, null)['pin'];
+        app(ChildPinLoginService::class)->login($pin, 'Maja iPhone', '198.51.100.7');
+        Pet::whereKey($child->fresh()->currentPet()->id)->update(['is_game_over' => true, 'is_active' => false]);
+
+        return [$parent, $child->fresh()];
+    }
+
+    function sdtRestart(User $parent, User $child, array $body): TestResponse
+    {
+        app('auth')->forgetGuards();
+        actingAsRole($parent);
+
+        return postJson("/api/parent/children/{$child->id}/new-pet", $body);
+    }
+
+    it('gives the family its unclaimed trial and keeps the trial rules', function () {
+        [$parent, $child] = sdtGameOverFamily();
+
+        sdtRestart($parent, $child, ['plan' => 'free', 'breed' => 'mutt'] + SDT_PUPPY)->assertStatus(422)->assertJsonPath('reason', 'free_plan_unavailable');
+        sdtRestart($parent, $child, ['age_stage' => 'adult'] + SDT_PUPPY)->assertStatus(422)->assertJsonPath('reason', 'age_stage_unavailable');
+
+        $id = sdtRestart($parent, $child, ['breed' => 'mutt'] + SDT_PUPPY)->assertCreated()->json('pet.id');
+        $pet = Pet::findOrFail($id);
+        expect($pet->plan)->toBe(PetPlan::Challenge)
+            ->and($pet->trial_granted)->toBeTrue()
+            ->and($pet->trial_build)->toBeTrue()
+            ->and($parent->fresh()->family->trial_pet_id)->toBe($pet->id);
     });
 });

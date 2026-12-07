@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Enums\FamilyRole;
-use App\Enums\LifeStage;
 use App\Enums\PetPlan;
 use App\Enums\Species;
 use App\Enums\TokenAbility;
@@ -144,15 +143,8 @@ class ChildPinLoginService
             }
             // M6-T01 (TRIAL_SPEC T1 / T14, David 2026-12-07): a trial build has no free plan and
             // only puppies / kittens for a new pet (an older dog comes later, with shelters).
-            if ($mode === self::MODE_NEW_PET && PairingService::offersTrial($profile)) {
-                if ($planChosen && $plan === PetPlan::Free) {
-                    throw new FamilyException('free_plan_unavailable', 'New pets start with the 7-day trial of the challenge.');
-                }
-                if ($profile !== null && $profile->ageStage !== LifeStage::Puppy) {
-                    throw new FamilyException('age_stage_unavailable', 'New pets arrive as puppies or kittens.');
-                }
-                $plan = PetPlan::Challenge;
-                $planChosen = true;
+            if ($mode === self::MODE_NEW_PET) {
+                [$plan, $planChosen] = PairingService::applyTrialRules($profile, $plan, $planChosen);
             }
             // PAYMENTS_SPEC P4: no plan sent (builds before M3-09) → the challenge only for a
             // paid breed; a free breed (no profile → the mutt) is the free plan (never a

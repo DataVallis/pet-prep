@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\BreedType;
 use App\Enums\ClientFeature;
 use App\Enums\FamilyRole;
+use App\Enums\LifeStage;
 use App\Enums\PetPlan;
 use App\Enums\Species;
 use App\Enums\UserRole;
@@ -339,6 +340,31 @@ class PairingService
         return $profile?->supports(ClientFeature::Trial) === true;
     }
 
+    /**
+     * M6-T01 (TRIAL_SPEC T1 / T14): the plan rules of a NEW pet from a trial build — no free
+     * plan (422 `free_plan_unavailable`), puppies / kittens only (422 `age_stage_unavailable`),
+     * the plan is always the challenge. Shared by generate-pin and the new pet after game over
+     * (QA #1810 M3). Returns the plan unchanged for any other build.
+     *
+     * @return array{0: PetPlan, 1: bool} [plan, planChosen]
+     *
+     * @throws FamilyException
+     */
+    public static function applyTrialRules(?PetProfileChoice $profile, PetPlan $plan, bool $planChosen): array
+    {
+        if (! self::offersTrial($profile)) {
+            return [$plan, $planChosen];
+        }
+        if ($planChosen && $plan === PetPlan::Free) {
+            throw new FamilyException('free_plan_unavailable', 'New pets start with the 7-day trial of the challenge.');
+        }
+        if ($profile !== null && $profile->ageStage !== LifeStage::Puppy) {
+            throw new FamilyException('age_stage_unavailable', 'New pets arrive as puppies or kittens.');
+        }
+
+        return [PetPlan::Challenge, true];
+    }
+
     /** M6-T01: the kill switch (config payments.trial_enabled) and the length of the trial. */
     public static function trialEnabled(): bool
     {
@@ -454,6 +480,8 @@ class PairingService
         ]);
         // M6-U02: Pet::creating would turn an unpaid free-breed challenge into the free plan.
         $pet->free_breed_challenge = $freeBreedChallenge;
+        // M6-T01 (QA #1810 M1): a trial build has no free plan — not even after a refund.
+        $pet->trial_build = $offerTrial && $plan === PetPlan::Challenge;
         $pet->save();
 
         // M6-T01 (TRIAL_SPEC T3 / T5): a trial build's new challenge pet takes the family's ONE

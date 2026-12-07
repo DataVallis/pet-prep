@@ -18,6 +18,9 @@ use Illuminate\Support\Facades\Schema;
  *  - `pets.trial_reminders_sent`: bitmask of the parent trial reminders already
  *    decided (TrialReminderService): 1 = the day before the end, 2 = 7 days after,
  *    4 = 30 days after. The end itself is the lock push (ChallengeService).
+ *  - `pets.trial_build`: the pet was created from a trial build's PIN (`trial_v1`). Its plan
+ *    can never become free — a refunded trial-build mutt is re-locked like a paid breed
+ *    (QA #1810 M1). False on every existing pet.
  *  - push type `trial_follow_up` (the +7 / +30 day reminders; `trial_ending` exists).
  */
 return new class extends Migration
@@ -29,6 +32,7 @@ return new class extends Migration
         Schema::table('pets', function (Blueprint $table) {
             $table->boolean('trial_granted')->default(false);
             $table->unsignedSmallInteger('trial_reminders_sent')->default(0);
+            $table->boolean('trial_build')->default(false);
         });
         Schema::table('families', function (Blueprint $table) {
             $table->timestamp('trial_claimed_at')->nullable();
@@ -54,7 +58,7 @@ return new class extends Migration
             $table->dropColumn('trial_claimed_at');
         });
         Schema::table('pets', function (Blueprint $table) {
-            $table->dropColumn(['trial_granted', 'trial_reminders_sent']);
+            $table->dropColumn(['trial_granted', 'trial_reminders_sent', 'trial_build']);
         });
     }
 
