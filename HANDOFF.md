@@ -203,6 +203,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-07 (thread session, opus, `claude/project-thread-5yd4bx`, M6-S11 visible shop)
+- Website: new shop page `/shop` · `/sl/trgovina` (15 languages, `salesSlugs.shop`, `src/lib/shopPage.ts`, `src/components/shop/Storefront.tsx`, copy `src/content/shop/storefront.ts`), header/mobile/footer item, shop strip under pricing (home + /pricing), gift page redesigned around the printable voucher (`OneVoucher` exported for the preview). Sitemap, llms.txt, OG image. Design review: FAIL round 1 (8 changes) → PASS round 2.
+- Not verified: other languages only checked in tests + header width at 1280 px (SL/DE/FI). Unused gift copy fields `what`, `audience`, `included` stay in the files (no longer rendered).
+
 ### 2026-12-07 (thread session, opus, `claude/project-thread-eri4yc`, M6-S09 live shop)
 - Checked voucher sales state for David: code done, Stripe live prices `price_1Uctcm…` / `price_1Uctcn…` and webhook `we_1UctcnEShsvVJ1lPeQADrDTx` (6 events = the ones the code handles) verified via Stripe MCP. David set the live restricted key + webhook secret on the server and switched on »Komplet Obljuba« + »Gift vouchers«; kit checkout opens `cs_live` (screenshot from David). Earlier: PR #1785 fixed the `.env` reload command in §1b.23.
 - Website PR switches on `NEXT_PUBLIC_FEATURE_GIFT=1` + footer link to the gift page in all 15 languages (David chose »sell before Christmas«, before the app is public).
