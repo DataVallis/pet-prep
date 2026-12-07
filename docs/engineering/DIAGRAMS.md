@@ -335,7 +335,7 @@ sequenceDiagram
     API->>K: GET keys (cached by max-age; unknown kid → one re-fetch / min; 5 s timeout)
     K-->>API: JWKS (or failure → 503 provider_unavailable)
     API->>API: RS256 signature, iss, aud ∈ our client ids, exp/iat (60 s leeway),<br/>Apple nonce == sha256(raw) — else 401 invalid_token
-    API->>DB: transaction: find (provider, sub) in user_social_accounts
+    API->>DB: transaction: find (provider, sub) in user_social_accounts<br/>(Apple after an app transfer: else by the token's transfer_sub claim → switch the link to the new sub)
     alt linked
       API->>DB: token (ability parent)
       API-->>App: 200 {token, user, …, created: false}
