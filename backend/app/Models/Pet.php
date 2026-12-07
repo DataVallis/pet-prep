@@ -368,6 +368,9 @@ class Pet extends Model
             'life_stage' => LifeStage::class,
             'plan' => PetPlan::class,
             'trial_ends_at' => 'datetime',
+            // M6-T01: this pet took the family's 7-day trial (TRIAL_SPEC T3 / T5).
+            'trial_granted' => 'boolean',
+            'trial_reminders_sent' => 'integer',
             'challenge_paid_at' => 'datetime',
             'challenge_paid_source' => ChallengePaidSource::class,
             'payment_locked_at' => 'datetime',
@@ -1128,7 +1131,25 @@ class Pet extends Model
      */
     public function trialEndFor(CarbonInterface $birth): CarbonInterface
     {
-        return $birth->copy()->setTimezone($this->effectiveTimezone())->addDays(self::TRIAL_DAYS)->utc();
+        // M6-T01: the length comes from config payments.trial_days (7 — TRIAL_SPEC T3).
+        $days = $this->trial_granted ? (int) config('payments.trial_days', self::TRIAL_DAYS) : self::TRIAL_DAYS;
+
+        return $birth->copy()->setTimezone($this->effectiveTimezone())->addDays($days)->utc();
+    }
+
+    /**
+     * M6-T01 (TRIAL_SPEC T3 / T4): the pet's 7-day trial is running now — it took the
+     * family's trial, is born, unpaid and before its `trial_ends_at`. Such a pet plays the
+     * whole challenge (status `trial`) and gets the full media set (MediaEntitlementService).
+     */
+    public function inRunningTrial(?CarbonInterface $now = null): bool
+    {
+        return $this->trial_granted
+            && $this->plan === PetPlan::Challenge
+            && $this->challenge_paid_at === null
+            && $this->born_at !== null
+            && $this->trial_ends_at !== null
+            && $this->trial_ends_at->greaterThan($now ?? now());
     }
 
     /**
@@ -1300,7 +1321,13 @@ class Pet extends Model
             'frozen_at' => null,
             // M3-13 (David 2026-10-08): no free trial — a challenge's "trial" ends at
             // birth, so an unpaid challenge is payment_required from the contract on.
-            'trial_ends_at' => $this->plan === PetPlan::Free ? null : $at,
+            // M6-T01 (TRIAL_SPEC T3, David 2026-12-07): except the family's one trial pet —
+            // 7 days from the birth (unless it was bought before the contract).
+            'trial_ends_at' => match (true) {
+                $this->plan === PetPlan::Free => null,
+                $this->trial_granted && $this->challenge_paid_at === null => $this->trialEndFor($at),
+                default => $at,
+            },
         ]);
     }
 

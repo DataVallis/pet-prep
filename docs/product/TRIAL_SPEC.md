@@ -1,6 +1,6 @@
 # PetPrep — 7-dnevni preizkus namesto brezplačnega mešančka (M6-T)
 
-> **Stanje: osnutek specifikacije za Davidov pregled (Claude, 7. 12. 2026). Koda se ne gradi, dokler David te specifikacije ne potrdi.**
+> **Stanje: David je smer potrdil 7. 12. 2026 (»začneš s predelavo«). M6-T01 (strežnik) zgrajen 7. 12. 2026; M6-T02–T05 sledijo.**
 > Smer je David potrdil v pogovoru 7. 12. 2026 (nit »Razišči free trial namesto brezplačnega mešančka«); raziskava z viri: Claude Doc »Free trial namesto brezplačnega mešančka — raziskava«.
 > Točke, označene *predlog Claude*, David lahko spremeni. Odprta vprašanja z mojimi priporočili so v §10.
 > Del 1–9 je produktni opis (slovensko), §11 tehnični osnutek (angleško).

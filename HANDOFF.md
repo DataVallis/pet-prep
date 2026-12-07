@@ -206,6 +206,12 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-07 (thread session, opus, `claude/project-thread-edjo63`, M6-T01 7-day trial — backend)
+- Backup branch of `main` before the rework pushed (tags refused by the GitHub proxy). Spec PR #1808 merged.
+- Backend M6-T01: migration `2027_05_26_120000_add_seven_day_trial` (`pets.trial_granted`, `pets.trial_reminders_sent` bitmask, `families.trial_claimed_at` / `trial_pet_id`, push type `trial_follow_up`), `ClientFeature::Trial` (`trial_v1`), config `payments.trial_enabled` / `trial_days`, `PairingService` claims the family trial at pet creation, `Pet::giveBirth` → `trial_ends_at` = birth + 7 d for the trial pet, `Pet::inRunningTrial()` → full media tier, lock push metric `trial_ended`, `TrialReminderService` (tick stage »trial reminders«). Tests `SevenDayTrialTest`; push snapshots re-recorded (new trial texts only).
+- Not verified on a phone (needs M6-T03 app). Nothing changes for old builds. Payments QA round before merge.
+- Next: M6-T02 mutt looks in the picker, M6-T03 app.
+
 ### 2026-12-07 (thread session, opus, `claude/project-thread-edjo63`, M6-T trial spec — docs only)
 - Research (Claude Doc »Free trial namesto brezplačnega mešančka — raziskava«) + spec draft `docs/product/TRIAL_SPEC.md`: no free mutt, 7-day no-card trial, any breed, full media set, one per family, pet sleeps after, parent-only reminders, mutt looks in picker (proposal 8), inactive-account deletion after 12 months. ROADMAP M6-T01–T05, DECISIONS line, BUSINESS_MODEL B1a note.
 - **Nothing built; waits for David's approval of the spec.** David holds the 4.1.9 store build until this is in. Not verified: how many of the 20 mutt pool looks exist in production (count in /admin → Shared looks before M6-T02).

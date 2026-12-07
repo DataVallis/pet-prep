@@ -42,6 +42,8 @@ class Family extends Model
             'timezone_changed_at' => 'datetime',
             // Investor statistics (David 2026-12-07): test / internal family, set in /admin.
             'is_internal' => 'boolean',
+            // M6-T01 (TRIAL_SPEC T5): the family's one 7-day trial was claimed (never released).
+            'trial_claimed_at' => 'datetime',
         ];
     }
 

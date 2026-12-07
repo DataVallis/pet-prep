@@ -370,6 +370,16 @@ class NotificationService
     }
 
     /**
+     * M6-T01 (TRIAL_SPEC T9): the parents' trial reminders — the day before the 7-day trial
+     * ends (`trial_ending`) and 7 / 30 days after it ended (`trial_follow_up`, metric = the
+     * day). Called once per step by TrialReminderService.
+     */
+    public function trialReminder(Pet $pet, PushType $type, ?string $metric = null): ?PushNotification
+    {
+        return $this->escalation($pet, $type, $metric);
+    }
+
+    /**
      * School milestone (David 2026-11-28): the dog learned `$command` for the first time — to
      * the family's parents, metric = the command. Called by PetActivityService::finishTraining
      * under the pet's row lock (queued after commit), only for the session that crossed the
@@ -550,6 +560,13 @@ class NotificationService
         // M5-R18 / R20: the parent confirmed the groomer / bath meanwhile (or the period is over).
         if ($type === PushType::CareReminder && ! app(CareReminderPushService::class)->stillDue($pet, (string) $notification->metric)) {
             $this->markSuppressed($notification, 'already_done');
+
+            return;
+        }
+        // M6-T01: the trial pet was bought (or ended / left) since the decision — no billing note.
+        if (($type === PushType::TrialEnding || $type === PushType::TrialFollowUp)
+            && ($pet->challenge_paid_at !== null || $pet->is_game_over || ! $pet->is_active)) {
+            $this->markSuppressed($notification, 'not_needed');
 
             return;
         }
@@ -781,6 +798,8 @@ class NotificationService
             PushType::UpgradeReminder => $this->parentsSupporting($pet, ClientFeature::FreeBreedChallenge),
             // School milestone (David 2026-11-28): the parents' news — never the children.
             PushType::CommandLearned => $parents(),
+            // M6-T01 (TRIAL_SPEC T9): buying is the parent's business — never the children.
+            PushType::TrialFollowUp => $parents(),
         };
 
         return $list->unique('user_id')->values()->all();
@@ -811,6 +830,10 @@ class NotificationService
         }
         // M6-W03: once per (pet, item, design) — ItemMediaService::settle guards with item_media_notices.
         if ($type === PushType::ItemReady) {
+            return false;
+        }
+        // M6-T01: once per pet and step — TrialReminderService guards with `trial_reminders_sent`.
+        if ($type === PushType::TrialFollowUp || $type === PushType::TrialEnding) {
             return false;
         }
         // M6-U02: once per pet — UpgradeReminderService guards with `upgrade_reminder_sent_at`.

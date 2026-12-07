@@ -378,8 +378,8 @@ describe('pushes (en / sl, once)', function () {
             ->and(collect($sent)->pluck('data')->unique()->values()->all())->toBe([['type' => 'payment_required', 'pet_id' => $pet->id]])
             ->and(collect($sent)->pluck('priority')->unique()->all())->toBe(['default']);
 
-        expect(PushCopy::body(PushType::TrialEnding, null, 'parent', 'en'))->toBe('The free trial ends tomorrow. Unlock the 12-week challenge in the app so the game can go on.')
-            ->and(PushCopy::body(PushType::TrialEnding, null, 'parent', 'sl'))->toBe('Preizkus se izteče jutri. Odklenite 12-tedenski izziv v aplikaciji, da se igra nadaljuje.')
+        expect(PushCopy::body(PushType::TrialEnding, null, 'parent', 'en'))->toBe('The free week with the dog ends tomorrow. See how it went and continue the 12-week challenge in the app.')
+            ->and(PushCopy::body(PushType::TrialEnding, null, 'parent', 'sl'))->toBe('Jutri se konča brezplačni teden s kužkom. Poglejte, kako je šlo, in v aplikaciji nadaljujte 12-tedenski izziv.')
             ->and(PushCopy::body(PushType::PaymentRequired, null, 'child', 'en'))->toBe('The game is waiting for your parent. Your dog is safe and resting.');
     });
 });

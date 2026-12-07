@@ -53,7 +53,9 @@ class BreedController extends Controller
             'breeds' => BreedCatalogResource::collection($this->catalogue->catalogue(
                 $available,
                 $request->species(),
-                in_array(ClientFeature::FreeBreedChallenge->value, $request->features(), true),
+                // M6-T01: a trial build offers every breed as a challenge (no free mutt).
+                in_array(ClientFeature::FreeBreedChallenge->value, $request->features(), true)
+                    || in_array(ClientFeature::Trial->value, $request->features(), true),
             )),
         ]);
     }

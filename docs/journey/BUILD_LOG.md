@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-07 — Teden zastonj namesto mešančka za vedno
+
+**Kaj:** strežnik zna 7-dnevni preizkus: v novi aplikaciji je vsak nov ljubljenček (katerakoli pasma, tudi mešanček) na 12-tedenskem izzivu, prvi v družini pa ima 7 dni brezplačno s celotno igro in vsemi videi. Potem kuža spi, dokler starš ne kupi, in se nato nadaljuje, kjer je ostal. En preizkus na družino, opomniki samo staršem.
+**Zakaj:** brezplačni mešanček za vedno nas stane strežnik in AI brez konca, staršu pa da odgovor, za katerega bi moral plačati. Teden polne izkušnje pokaže vrednost, nato pa odloči starš.
+**Za koga:** starši — »teden zastonj, brez kartice«; vlagatelji — jasen lijak preizkus → nakup, strošek AI omejen na kombinacijo pasma + barva; partnerji — nič novega.
+
 ## 2026-12-07 — Administracija, ki pokaže družine (in številke za vlagatelje)
 
 **Kaj:** administracija ima novo stran »Družine«: vsaka družina v eni vrstici s starši, otroki in ljubljenčki kot povezavami, državo (iz časovnega pasu telefona), jezikom aplikacije in zadnjo skrbjo. Uporabniki so grupirani po družinah, vsak ljubljenček pa ima povezavo nazaj na družino in otroke, ki zanj skrbijo. Nova stran »Statistika za investitorje« pokaže rast, aktivne družine, DAU / MAU, zadrževanje po tednih registracije, države in pasme — brez naših testnih računov.

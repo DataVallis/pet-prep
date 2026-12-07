@@ -117,12 +117,19 @@ return [
     ],
 
     // M3-11 (PAYMENTS_SPEC): trial day 6 (parents only) and the payment lock.
-    'trial_ending' => 'The free trial ends tomorrow. Unlock the 12-week challenge in the app so the game can go on.',
+    // M6-T01 (TRIAL_SPEC T9): the day before the 7-day trial ends (parents only).
+    'trial_ending' => 'The free week with the dog ends tomorrow. See how it went and continue the 12-week challenge in the app.',
+
+    // M6-T01: 7 and 30 days after the trial ended (parents only, then nothing more).
+    'trial_follow_up' => 'The dog is sleeping peacefully and waiting. You can continue the 12-week challenge in the app any time.',
 
     'payment_required' => [
         'child' => 'The game is waiting for your parent. Your dog is safe and resting.',
         'parent' => 'The free trial has ended. The dog is waiting safely until you unlock the 12-week challenge in the app.',
         'parent_no_trial' => 'The dog is waiting safely until you unlock the 12-week challenge in the app.',
+        // M6-T01: the end of the 7-day trial (no prices or buy prompts for the child).
+        'parent_trial_ended' => 'The free week is over. The report is waiting in the app, and the dog sleeps peacefully until you continue the challenge.',
+        'child_trial_ended' => 'Your dog is asleep and waiting for you.',
     ],
 
     /*
@@ -238,7 +245,12 @@ return [
             'child' => 'The game is waiting for your parent. Your cat is safe and resting.',
             'parent' => 'The free trial has ended. The cat is waiting safely until you unlock the 12-week challenge in the app.',
             'parent_no_trial' => 'The cat is waiting safely until you unlock the 12-week challenge in the app.',
+            'parent_trial_ended' => 'The free week is over. The report is waiting in the app, and the cat sleeps peacefully until you continue the challenge.',
+            'child_trial_ended' => 'Your cat is asleep and waiting for you.',
         ],
+
+        'trial_ending' => 'The free week with the cat ends tomorrow. See how it went and continue the 12-week challenge in the app.',
+        'trial_follow_up' => 'The cat is sleeping peacefully and waiting. You can continue the 12-week challenge in the app any time.',
 
         // M6-U02: the day-7 upgrade reminder (parents only, no names in the body).
         'upgrade_reminder' => 'Your child has been looking after the cat for 7 days. Time for the real test? In the app you can start the 12-week challenge with the same cat.',

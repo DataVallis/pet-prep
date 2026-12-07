@@ -60,6 +60,9 @@ class ChallengeService
     /** Push metric of a lock without a preceding free trial (parent copy without "the trial has ended"). */
     public const PUSH_NO_TRIAL = 'no_trial';
 
+    /** M6-T01: push metric of the lock at the end of the family's 7-day trial (TRIAL_SPEC T8 / T9). */
+    public const PUSH_TRIAL_ENDED = 'trial_ended';
+
     public function __construct(
         private readonly NotificationService $notifications,
     ) {}
@@ -183,7 +186,15 @@ class ChallengeService
         }
         // A challenge without a free trial (every birth since M3-13) gets the parent
         // copy without "the free trial has ended".
-        $this->notifications->escalation($pet, PushType::PaymentRequired, self::startedWithoutTrial($pet) ? self::PUSH_NO_TRIAL : null);
+        // M6-T01 (TRIAL_SPEC T8 / T9): the end of the family's 7-day trial — the parent hears that
+        // the week is over and the report waits; the child only that the pet sleeps and waits.
+        $metric = match (true) {
+            $pet->trial_granted && $pet->trial_ends_at !== null && $pet->born_at !== null
+                && $pet->trial_ends_at->greaterThan($pet->born_at) => self::PUSH_TRIAL_ENDED,
+            self::startedWithoutTrial($pet) => self::PUSH_NO_TRIAL,
+            default => null,
+        };
+        $this->notifications->escalation($pet, PushType::PaymentRequired, $metric);
 
         Log::info('Challenge: payment lock', ['pet_id' => $pet->id]);
     }
