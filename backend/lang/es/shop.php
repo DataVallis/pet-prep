@@ -33,6 +33,8 @@ return [
     'pdf_title' => 'Vale regalo',
     'pdf_product' => 'Reto PetPrep de 12 semanas',
     'pdf_tagline' => 'No regales un cachorro. Regala una prueba.',
+    // Line for the child on the printed voucher (website voucher.child) — informal on purpose.
+    'pdf_child' => 'Tu mascota ya te está esperando.',
     'pdf_for' => 'Para',
     'pdf_from' => 'De',
     'pdf_code' => 'Código',

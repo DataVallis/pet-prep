@@ -69,6 +69,7 @@ describe('readChildPlay', () => {
       media_ready: true,
       invitation: INVITE,
       mood: HAPPY,
+      fetch: null,
     });
   });
 
@@ -78,7 +79,7 @@ describe('readChildPlay', () => {
       invitation: { id: 'x', kind: 'fetch', expires_at: 'soon' },
       mood: { happy_until: null, scene: 'playing' },
     });
-    expect(play).toEqual({ can_play: false, media_ready: true, invitation: null, mood: { happy_until: null, scene: null } });
+    expect(play).toEqual({ can_play: false, media_ready: true, invitation: null, mood: { happy_until: null, scene: null }, fetch: null });
     expect(readChildPlay({ can_play: true, invitation: { id: '5', kind: 'cuddle', expires_at: INVITE.expires_at } })?.invitation).toEqual({
       id: 5,
       kind: 'cuddle',
@@ -280,6 +281,7 @@ describe('broadcasts (live updates)', () => {
       media_ready: true,
       invitation: null,
       mood: { happy_until: null, scene: null },
+      fetch: null,
     });
   });
 

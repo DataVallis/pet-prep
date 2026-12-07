@@ -79,9 +79,9 @@ return [
             ->all(),
         // M6-W02 »Želje« store products: `product_id:item_key` pairs, comma-separated.
         // A purchase of one of them = one wish credit (WishCreditService). Item keys:
-        // bed, bowls, toy_1, toy_2, treats, welcome_bundle (shop_items).
+        // bed, bowls, toy_1, toy_2, collar, treats, welcome_bundle (shop_items).
         'wish_products' => collect(explode(',', (string) env('REVENUECAT_WISH_PRODUCTS',
-            'petprep_wish_bed:bed,petprep_wish_bowls:bowls,petprep_wish_toy_1:toy_1,petprep_wish_toy_2:toy_2,'
+            'petprep_wish_bed:bed,petprep_wish_bowls:bowls,petprep_wish_toy_1:toy_1,petprep_wish_toy_2:toy_2,petprep_wish_collar:collar,'
             .'petprep_wish_treats_10:treats,petprep_wish_bundle_welcome:welcome_bundle')))
             ->map(fn (string $pair): array => array_map('trim', explode(':', $pair, 2)))
             ->filter(fn (array $p): bool => count($p) === 2 && $p[0] !== '' && $p[1] !== '')
@@ -168,6 +168,9 @@ return [
         'client_id' => env('APPLE_CLIENT_ID'),
         'token_url' => 'https://appleid.apple.com/auth/token',
         'revoke_url' => 'https://appleid.apple.com/auth/revoke',
+        // iOS app transfer to another team (docs/engineering/IOS_APP_TRANSFER.md A4 / C3):
+        // apple:transfer-prepare / apple:transfer-complete.
+        'user_migration_url' => 'https://appleid.apple.com/auth/usermigrationinfo',
     ],
 
     /*

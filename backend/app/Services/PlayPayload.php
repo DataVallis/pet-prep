@@ -26,6 +26,10 @@ use Carbon\CarbonInterface;
  *   nothing more important shows — not locked, `pet_state` idle or playing
  *   (a need, sleep or a mess always wins; a behaviour scene implies a mess,
  *   i.e. `sick`). `pet_state` and `behaviour.scene` are unchanged.
+ * - `fetch` (M5-R12, dogs only; null for a cat): how well the dog fetches
+ *   (`progress` 0–100, `learned`, `learn_rounds_left` today) and, once learned, today's fetch steps
+ *   (`steps_today` of `steps_max`) and `next_steps_at` (the next round that
+ *   counts, while the 10-minute gap runs; else null).
  *
  * Instants are ISO 8601 in the family timezone.
  */
@@ -33,6 +37,7 @@ final class PlayPayload
 {
     /**
      * @param  array{id: int, kind: 'play'|'cuddle', expires_at: string}|null  $invitation
+     * @param  array{progress: int, learned: bool, learn_rounds_left: int, steps_today: int, steps_max: int, next_steps_at: string|null}|null  $fetch
      */
     public function __construct(
         public readonly bool $canPlay,
@@ -40,6 +45,7 @@ final class PlayPayload
         public readonly ?array $invitation,
         public readonly ?string $happyUntil,
         public readonly ?string $scene,
+        public readonly ?array $fetch = null,
     ) {}
 
     public static function for(Pet $pet, ?User $viewer = null, ?CarbonInterface $now = null): ?self
@@ -75,11 +81,34 @@ final class PlayPayload
             ],
             $happy ? $iso($pet->happy_until) : null,
             $scene,
+            self::fetchOf($pet, $now, $iso),
         );
     }
 
     /**
-     * @return array{can_play: bool, media_ready: bool, invitation: array{id: int, kind: 'play'|'cuddle', expires_at: string}|null, mood: array{happy_until: string|null, scene: 'playing'|null}}
+     * @param  callable(CarbonInterface): string  $iso
+     * @return array{progress: int, learned: bool, learn_rounds_left: int, steps_today: int, steps_max: int, next_steps_at: string|null}|null
+     */
+    private static function fetchOf(Pet $pet, CarbonImmutable $now, callable $iso): ?array
+    {
+        $fetch = app(FetchService::class);
+        if (! $fetch->appliesTo($pet)) {
+            return null;
+        }
+        $state = $fetch->state($pet, $now);
+
+        return [
+            'progress' => $state['progress'],
+            'learned' => $state['learned'],
+            'learn_rounds_left' => $state['learn_rounds_left'],
+            'steps_today' => $state['steps_today'],
+            'steps_max' => $state['steps_max'],
+            'next_steps_at' => $state['next_steps_at'] === null ? null : $iso($state['next_steps_at']),
+        ];
+    }
+
+    /**
+     * @return array{can_play: bool, media_ready: bool, invitation: array{id: int, kind: 'play'|'cuddle', expires_at: string}|null, mood: array{happy_until: string|null, scene: 'playing'|null}, fetch: array{progress: int, learned: bool, learn_rounds_left: int, steps_today: int, steps_max: int, next_steps_at: string|null}|null}
      */
     public function toArray(): array
     {
@@ -104,6 +133,13 @@ final class PlayPayload
                  */
                 'scene' => $this->scene,
             ],
+            /**
+             * M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+             * once learned today's fetch steps of the daily maximum and the next counted round.
+             *
+             * @var array{progress: int, learned: bool, learn_rounds_left: int, steps_today: int, steps_max: int, next_steps_at: string|null}|null
+             */
+            'fetch' => $this->fetch,
         ];
     }
 }

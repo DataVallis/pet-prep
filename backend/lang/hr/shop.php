@@ -33,6 +33,8 @@ return [
     'pdf_title' => 'Poklon-bon',
     'pdf_product' => '12-tjedni PetPrep izazov',
     'pdf_tagline' => 'Ne poklanjajte štene. Poklonite probu.',
+    // Line for the child on the printed voucher (website voucher.child) — informal on purpose.
+    'pdf_child' => 'Tvoj ljubimac te već čeka.',
     'pdf_for' => 'Za',
     'pdf_from' => 'Od',
     'pdf_code' => 'Kod',

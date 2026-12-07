@@ -25,6 +25,7 @@ import {
   showTreatButton,
   treatFailureOf,
   treatsPreparing,
+  WISH_PRODUCT_IDS,
   type ChildWishItem,
 } from '@/modules/wishes/wishes';
 import { normalizeChildState } from '@/modules/childPet/childPetView';
@@ -296,6 +297,11 @@ describe('»what you get« keys (David 2026-11-27)', () => {
     expect(aboutKey('welcome_bundle', 'dog')).toBe('dog_bundle');
     expect(parentAboutKey('toy_2', 'cat')).toBe('wishes:about.cat_feather.parent');
     expect(childAboutKey('cat_feather')).toBe('wishes:about.cat_feather.child');
+    // M6-W06: the collar.
+    expect(aboutKey('collar', 'dog')).toBe('dog_collar');
+    expect(parentAboutKey('collar', 'cat')).toBe('wishes:about.cat_collar.parent');
+    expect(WISH_PRODUCT_IDS.collar).toBe('petprep_wish_collar');
+    expect(keysOfProduct('petprep_wish_collar')).toEqual(['collar']);
   });
 
   it('shown on the child row only before the pet has it', () => {

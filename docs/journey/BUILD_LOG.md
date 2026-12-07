@@ -8,17 +8,53 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-07 — Administracija, ki pokaže družine (in številke za vlagatelje)
+
+**Kaj:** administracija ima novo stran »Družine«: vsaka družina v eni vrstici s starši, otroki in ljubljenčki kot povezavami, državo (iz časovnega pasu telefona), jezikom aplikacije in zadnjo skrbjo. Uporabniki so grupirani po družinah, vsak ljubljenček pa ima povezavo nazaj na družino in otroke, ki zanj skrbijo. Nova stran »Statistika za investitorje« pokaže rast, aktivne družine, DAU / MAU, zadrževanje po tednih registracije, države in pasme — brez naših testnih računov.
+**Zakaj je pomembno:** David je imel 40 uporabnikov v ravni tabeli in ni videl, kdo spada h komu in od kod so. Za vlagatelje rabimo številke, ki jih lahko pokažemo brez popravljanja na roko.
+**Kako povedati:** *vlagatelji* — »Vidimo vsako kohorto družin: koliko jih po 1, 2, 4 in 8 tednih še skrbi za ljubljenčka, in iz katerih držav prihajajo.« *starši* — za lokacijo ne zbiramo nič novega: država izhaja iz časovnega pasu telefona, brez IP naslova ali GPS.
+
+## 2026-12-07 — Trgovina, ki se jo vidi
+
+**Kaj:** petprep.si ima zdaj svojo »Trgovino«: v glavi strani z ikono vrečke, v meniju na telefonu, v nogi in kot trak »Kupite že danes« pod ceniki. Na eni strani sta oba izdelka, ki ju prodajamo na spletu (darilni bon 49,99 €, komplet »Obljuba o ljubljenčku« 6,90 €), s ceno in gumbom za nakup. Stran darilnega bona se zdaj začne s sliko pravega bona, ceno in gumbom, namesto z maskoto in odstavki.
+**Zakaj je pomembno:** isti dan, ko je bon začel prodajati v živo, je David opazil, da obiskovalec sploh ne vidi, da kaj prodajamo. Trgovina, ki je ni videti, ne prodaja.
+**Kako povedati:** *starši* — »Darilo za otroka, ki prosi za kužka: bon za 12-tedenski preizkus, natisnete ga doma.« *Vlagatelji* — prvi spletni prihodki gredo skozi lastno trgovino (Stripe), poleg nakupov v aplikaciji.
+
 ## 2026-12-06 — Poglavje 2 »Najstnik«: isti kuža raste naprej
 
 **Kaj:** začeli smo graditi poglavja. Po 12-tedenskem izzivu se kuža zdaj ne postara več sam od sebe — ostane, kakršen je bil na koncu, dokler družina ne kupi naslednjega poglavja. Strežnik že zna kupiti in začeti poglavje 2 »Najstnik« (8 tednov), ob koncu pa izda svoj certifikat »Najstnik«. Zaslon v aplikaciji, najstniški ukazi in otrokova želja so *načrt*.
 **Zakaj je pomembno:** otrok ne izgubi kuže, s katerim je preživel 12 tednov — zgodba gre naprej z istim ljubljenčkom. Družina plača samo, če želi nadaljevati (19,99 €), mi pa ne plačujemo AI medijev za staranje, ki ga nihče ni kupil.
 **Za koga:** 👩 *starši* — »po izzivu se nič ne zgodi brez vas; nadaljujete, ko ste pripravljeni«; 🧒 *otroci* — »tvoj kuža postane najstnik — in najstniki so trmasti«; 💼 — drugi nakup iste družine (odgovor na B8: premajhen prihodek na družino); 🛠 — starost je zdaj funkcija poglavja: zamrznitev ob koncu, nadaljevanje od zamrznjene starosti.
 
+## 2026-12-06 — Namesto tačke prava pasma
+
+**Kaj:** ko starš izbere plačljivo pasmo in barvo, se lastna AI-slika ljubljenčka pripravlja nekaj minut (pri novi kombinaciji pasme in barve), redko pa tudi ne uspe. Do zdaj je otrok takrat videl le tačko in ime pasme. Zdaj vidi fotografijo izbrane pasme v izbrani barvi — isto, kot jo je starš videl pri izbiri in kot je v registru na petprep.si. Ko je prava slika gotova, jo zamenja sama.
+**Zakaj:** prvi trenutek z novim ljubljenčkom ne sme biti prazen; rezerva ne stane nič, ker fotografije za vse barve že obstajajo, in nikoli ne pokaže psa napačne barve (David je izbral to možnost pred »rezervnim videzom z videi«).
+**Za publike:** 👩 »Kuža je takoj tu, tudi če se njegova slika še pripravlja.« · 🛠 rezervni medij brez dodatnega AI klica: javna slika iz registra pasem, podpisane povezave ostanejo samo za lastne medije.
+
+## 2026-12-06 — Ovratnica za ljubljenčka
+
+**Kaj:** v »Želje« je prišla šesta stvar: ovratnica. Pes izbira med rdečo z obeskom, rjavo usnjeno in modro s tačkami, muca med rdečo z zvončkom, rožnato s pentljo in zeleno z ribico. Otrok prosi, starš kupi (5,99 €), ljubljenček pa jo potem nosi, ko počiva — AI naredi njegovo sliko in kratek posnetek z ravno to ovratnico.
+**Zakaj je pomembno:** ovratnica je prva stvar, ki jo ima vsak pravi pes; otrok se nauči, da tudi ta stane. Rešitev stane ≈ 0,49 $ AI na dizajn in videz (skupno za vse z istim videzom) namesto ≈ 12 $ za cel nov videz — zato je cena ista kot pri postelji.
+**Za koga:** 🧒 *otroci* — »izberi ovratnico, ki je všeč tebi in kužku«; 👩 *starši* — »samo videz, brez vpliva na igro, in odločite vi«; 💼 — še en izdelek v »Želje« brez novega stroška razvoja medijev. Nakup bo deloval, ko bo izdelek v App Store in Google Play.
+
+---
+
+## 2026-12-06 — Kuža se uči prinašati
+
+**Kaj:** igra z žogo ni več samo za veselje. Kuža se prinašanja uči postopoma — prvi trije krogi na dan mu dodajo po 10 %, po približno štirih dneh zna. Potem vsak krog žoge šteje 10 % dnevnega gibanja, a največ 40 % na dan in največ en krog na 10 minut. Vsaj 60 % mora ostati pravi sprehod s telefonom v žepu — in dan samo z igro je še vedno dan brez sprehoda.
+**Zakaj je pomembno:** pravi pes se igre nauči, igra prinašanja je resnično gibanje, a sprehoda ne nadomesti. Otrok dobi nagrado za trud pri učenju, izdelek pa ostane zvest bistvu: hoditi z njim.
+**Kako povedati:** 🧒 »Nauči kužka prinašati — ko zna, ti igra pomaga pri dnevnem gibanju.« · 👩 »Igra šteje največ 40 % gibanja; brez pravega sprehoda kuža zboli kot prej.« · 🛠 »Brez novih AI posnetkov, samo pravila na strežniku in vrstica na zaslonu — gre z OTA.«
+
+---
+
 ## 2026-12-06 — Pozabljeno geslo in potrditev e-pošte
 
 **Kaj:** starš, ki pozabi geslo, si ga zdaj nastavi sam: v prijavi tapne »Pozabljeno geslo?«, dobi 6-mestno kodo po e-pošti (velja 30 minut) in vpiše novo geslo. Ob registraciji dobi še kodo za potrditev e-naslova; na nadzorni plošči ga čaka nevsiljiva kartica »Potrdi e-pošto«. E-pošta je v vseh 15 jezikih, koda je v bazi shranjena samo kot podpis (nikoli v čitljivi obliki), po 5 napačnih poskusih propade. Nič ni zaklenjeno: vsi obstoječi računi veljajo za potrjene, nepotrjen račun deluje normalno. Za telefone pride z izdajo 4.1.9 v trgovinah (M2-10b).
 **Zakaj je pomembno:** do zdaj je pozabljeno geslo pomenilo pisanje podpori; to je zadnji manjkajoči kos osnovnega upravljanja računa pred javno izdajo. Potrjen e-naslov je pogoj za zanesljiva obvestila in račune za nakupe.
 **Kako povedati:** 👩 »Pozabili geslo? Koda po e-pošti in v minuti ste nazaj — tudi otrokov ljubljenček vas počaka.« · 🛠 »Kode namesto povezav: brez deep linkov, brez spletne strani za ponastavitev; koda kot HMAC, ena živa koda na namen, omejitve pošiljanja.« · 💼 »Osnovni računski tokovi so zaključeni za lansiranje.«
+
+---
 
 ## 2026-12-06 — »Ali ste vedeli?« tudi za starše
 
@@ -44,6 +80,11 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-06 — Avtomatski otrok, ki 12 tednov skrbi za psa in muco
+
+**Kaj:** napisali smo test, ki v eni uri odigra celih 12 tednov: »priden otrok« vsake pol ure pogleda v aplikacijo in naredi to, kar mu ponuja (nahrani, napoji, počisti, pelje ven, sprehod, igra s palico, lopatka za stranišče, česanje), strežnik pa medtem teče kot v produkciji. Muca: brez ene same napake. Kuža: brez napak, razen enega primera, o katerem odloča David — če kuža naredi kakec tik pred spanjem, ga otrok ne more več počistiti, staršu pa ponoči zasveti alarm. Oba ljubljenčka sta dobila certifikat s 100 točkami. Ragdoll ima zdaj še 7 ročno preverjenih zanimivosti, ki čakajo Davidovo potrditev.
+**Zakaj je pomembno:** napake, ki se pokažejo šele v 5. ali 9. tednu, človek pri ročnem preizkušanju skoraj nikoli ne najde. Zdaj jih poišče stroj, kadarkoli ga poženemo.
+**Za koga:** *starši* — »aplikacijo smo preizkusili skozi celih 12 tednov, preden jo dobi vaš otrok«; *vlagatelji* — avtomatiziran preizkus celotnega izziva (85 dni, dva ljubljenčka) v ~1 uri; 🛠 — test sam je odkril, da je testna baza v eni dolgi transakciji počasnela (ne produkcija).
 ## 2026-12-06 — Pregled aplikacije skozi oči otroka (12 tednov)
 
 **Kaj:** po hrošču »pes prede« smo celotno aplikacijo prešli kot otrok, ki 12 tednov skrbi za psa ali muco. Besedila po vrstah so že zaščitena s testi (vsak pasji stavek ima mačjo različico ali razlog, zakaj je samo pasji). Našli in popravili smo tri stvari: certifikat za muco je govoril o »sprehodih« (zdaj »igra in čiščenje stranišča«), ragdoll ni imel nobene zanimivosti »Ali si vedel?« (zdaj ima, test pa odslej zahteva zanimivosti za vsako pasmo), in »Luna je zrasel!« pri psički z dekliškim imenom (zdaj »Kuža Luna je zrasel!«).

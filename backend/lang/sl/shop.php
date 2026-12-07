@@ -33,6 +33,8 @@ return [
     'pdf_title' => 'Darilni bon',
     'pdf_product' => '12-tedenski izziv PetPrep',
     'pdf_tagline' => 'Ne podarite kužka. Podarite preizkus.',
+    // Line for the child on the printed voucher (website voucher.child) — informal on purpose.
+    'pdf_child' => 'Tvoj ljubljenček te že čaka.',
     'pdf_for' => 'Za',
     'pdf_from' => 'Od',
     'pdf_code' => 'Koda',

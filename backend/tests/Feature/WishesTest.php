@@ -165,7 +165,13 @@ describe('catalogue', function () {
             ->assertJsonPath('items.2.variant', 'dog_rope')
             ->assertJsonPath('items.3.variant', 'dog_squeaky')
             ->assertJsonPath('items.4', ['key' => 'treats', 'kind' => 'consumable', 'variant' => 'dog_treats', 'designs' => [], 'design' => null, 'status' => 'available', 'treats_left' => 0])
-            ->assertJsonCount(5, 'items');
+            // M6-W06 (David 2026-12-06): the collar — after the treats, three designs.
+            ->assertJsonPath('items.5.key', 'collar')
+            ->assertJsonPath('items.5.kind', 'durable')
+            ->assertJsonPath('items.5.variant', 'dog_collar')
+            ->assertJsonCount(3, 'items.5.designs')
+            ->assertJsonPath('items.5.designs.0.key', 'dog_collar_red_nylon')
+            ->assertJsonCount(6, 'items');
     });
 
     it('uses the cat variants for a cat', function () {
@@ -178,7 +184,9 @@ describe('catalogue', function () {
             ->assertJsonPath('items.2.variant', 'cat_mouse')
             ->assertJsonPath('items.3.variant', 'cat_feather')
             ->assertJsonPath('items.0.designs.0.key', 'cat_basket_wicker_cream')
-            ->assertJsonPath('items.3.designs.2.key', 'cat_wand_peacock');
+            ->assertJsonPath('items.3.designs.2.key', 'cat_wand_peacock')
+            ->assertJsonPath('items.5.variant', 'cat_collar')
+            ->assertJsonPath('items.5.designs.0.key', 'cat_collar_red_bell');
     });
 
     it('answers 404 no_pet for a child without a pet', function () {
@@ -561,6 +569,23 @@ describe('webhook (W02)', function () {
 
 // ─────────────────────────────────────────────────────────────────────────
 describe('redeem', function () {
+    it('M6-W06: a collar is wished in a design, bought through petprep_wish_collar and owned in that design', function () {
+        [$parent, $child, $pet] = wiFamily();
+        wiAs($child);
+        $id = postJson('/api/child/wishes', ['item_key' => 'collar', 'design' => 'dog_collar_blue_paws'])->assertCreated()
+            ->assertJsonPath('wish.design', 'dog_collar_blue_paws')->json('wish.id');
+        wiBuy($parent, 'petprep_wish_collar');
+        wiRedeem($parent, $pet, 'petprep_wish_collar', $id)->assertOk()->assertJsonPath('status', 'assigned');
+        expect(PetWish::find($id)->status)->toBe(WishStatus::Bought)
+            ->and(PetItem::where('pet_id', $pet->id)->where('item_key', 'collar')->value('design'))->toBe('dog_collar_blue_paws');
+        wiAs($child);
+        getJson('/api/child/wishes')->assertJsonPath('items.5.status', 'owned')->assertJsonPath('items.5.design', 'dog_collar_blue_paws');
+        // A cat design is refused for a dog.
+        [, $child2] = wiFamily();
+        wiAs($child2);
+        postJson('/api/child/wishes', ['item_key' => 'collar', 'design' => 'cat_collar_red_bell'])->assertStatus(422)->assertJsonPath('reason', 'invalid_design');
+    });
+
     it('answers 409 no_credit before the webhook and 200 after it; marks the wish bought', function () {
         [$parent, $child, $pet] = wiFamily();
         $id = wiWish($child, 'bed')->json('wish.id');

@@ -33,6 +33,8 @@ return [
     'pdf_title' => 'Geschenkgutschein',
     'pdf_product' => '12-wöchige PetPrep-Challenge',
     'pdf_tagline' => 'Verschenken Sie keinen Welpen. Verschenken Sie einen Probelauf.',
+    // Line for the child on the printed voucher (website voucher.child) — informal on purpose.
+    'pdf_child' => 'Dein Haustier wartet schon auf dich.',
     'pdf_for' => 'Für',
     'pdf_from' => 'Von',
     'pdf_code' => 'Code',

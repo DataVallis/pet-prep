@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\FamilyRole;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -20,6 +21,7 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property string $timezone
  * @property Carbon|null $timezone_changed_at
+ * @property bool $is_internal
  */
 class Family extends Model
 {
@@ -38,7 +40,32 @@ class Family extends Model
         return [
             // Last parent change of the family zone (FamilySettingsService, once per 24 h).
             'timezone_changed_at' => 'datetime',
+            // Investor statistics (David 2026-12-07): test / internal family, set in /admin.
+            'is_internal' => 'boolean',
         ];
+    }
+
+    /**
+     * Families that count in the investor statistics (David 2026-12-07): not
+     * marked internal and without a superadmin member (our own test families).
+     *
+     * @param  Builder<Family>  $query
+     */
+    public function scopeCounted(Builder $query): void
+    {
+        $query->where('families.is_internal', false)
+            ->whereNotExists(fn ($q) => $q->selectRaw('1')
+                ->from('family_user')
+                ->join('users', 'users.id', '=', 'family_user.user_id')
+                ->whereColumn('family_user.family_id', 'families.id')
+                ->where('users.is_superadmin', true));
+    }
+
+    /** Left out of the investor statistics (flag or a superadmin member). */
+    public function isInternal(): bool
+    {
+        return $this->is_internal
+            || $this->users()->where('users.is_superadmin', true)->exists();
     }
 
     public function members(): HasMany

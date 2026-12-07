@@ -83,6 +83,8 @@ export function makeMedia(overrides: Partial<PetMedia> = {}): PetMedia {
   return {
     status: 'disabled',
     reference_image_url: null,
+    // M4-06 (additive): no breed + colour photo.
+    fallback_image_url: null,
     videos: {},
     current_video_url: null,
     states: ['idle', 'sleeping'],
@@ -509,6 +511,14 @@ export function makePlayState(
     media_ready?: boolean;
     invitation?: { id: number; kind: 'play' | 'cuddle'; expires_at: string } | null;
     mood?: { happy_until: string | null; scene: 'playing' | null };
+    fetch?: {
+      progress: number;
+      learned: boolean;
+      learn_rounds_left: number;
+      steps_today: number;
+      steps_max: number;
+      next_steps_at: string | null;
+    } | null;
   } = {},
 ) {
   return {
@@ -516,6 +526,7 @@ export function makePlayState(
     media_ready: true,
     invitation: null,
     mood: { happy_until: null, scene: null },
+    fetch: null,
     ...overrides,
   };
 }

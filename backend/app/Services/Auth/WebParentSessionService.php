@@ -114,9 +114,8 @@ class WebParentSessionService
         }
 
         // Read only — never an e-mail fallback, never a link (the app links; the web never writes).
-        $account = UserSocialAccount::where('provider', $provider->value)
-            ->where('subject', $identity->subject)
-            ->first();
+        // Apple after an app transfer: also by `transfer_sub` (read only — the app switches the subject).
+        $account = UserSocialAccount::findForIdentity($identity);
         $user = $account !== null ? User::find($account->user_id) : null;
         if ($user === null) {
             throw new WebSessionException(WebSessionException::ACCOUNT_NOT_FOUND);

@@ -33,6 +33,8 @@ return [
     'pdf_title' => 'Cadeaubon',
     'pdf_product' => 'PetPrep-uitdaging van 12 weken',
     'pdf_tagline' => 'Geef geen puppy. Geef een proefperiode.',
+    // Line for the child on the printed voucher (website voucher.child) — informal on purpose.
+    'pdf_child' => 'Je huisdier wacht al op je.',
     'pdf_for' => 'Voor',
     'pdf_from' => 'Van',
     'pdf_code' => 'Code',

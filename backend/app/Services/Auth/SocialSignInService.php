@@ -71,13 +71,13 @@ class SocialSignInService
         ?AcquisitionAnswer $acquisition,
     ): SocialSignInResult {
         return DB::transaction(function () use ($identity, $termsAccepted, $timezone, $requestName, $deviceName, $acquisition): SocialSignInResult {
-            $link = UserSocialAccount::where('provider', $identity->provider->value)
-                ->where('subject', $identity->subject)
-                ->first();
+            $link = UserSocialAccount::findForIdentity($identity);
 
             if ($link !== null) {
                 $user = User::whereKey($link->user_id)->lockForUpdate()->firstOrFail();
                 $this->assertMaySignIn($user);
+                // Apple app transfer: found via `transfer_sub` → store the new team's `sub`.
+                $link->adoptSubject($identity->subject);
 
                 return new SocialSignInResult($user, $this->issueToken($user, $deviceName), false);
             }

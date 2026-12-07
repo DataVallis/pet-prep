@@ -31,6 +31,12 @@ describe('PetThumbnail', () => {
     expect(screen.getByTestId('pet-thumbnail-image').props.source).toEqual({ uri: IMG });
   });
 
+  it('M4-06: shows the breed + colour photo while the own picture is missing', () => {
+    const photo = 'https://petprep.si/animals/dogs/labrador-retriever--chocolate.webp';
+    render(<PetThumbnail media={{ ...withImage(null, 'failed'), fallbackImageUrl: photo }} />);
+    expect(screen.getByTestId('pet-thumbnail-image').props.source).toEqual({ uri: photo });
+  });
+
   it('pending → soft placeholder labelled "Kuža se pripravlja…"; failed / disabled → paw placeholder', () => {
     const { rerender } = render(<PetThumbnail media={withImage(null, 'pending')} />);
     expect(screen.getByTestId('pet-thumbnail-pending').props.accessibilityLabel).toBe(PET_MEDIA_STRINGS.pending);

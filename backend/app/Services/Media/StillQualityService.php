@@ -701,20 +701,21 @@ class StillQualityService
     }
 
     /**
-     * @return array{rubric: string, species: Species, scene: string}
+     * @return array{rubric: string, species: Species, scene: string, worn: bool}
      */
     private function itemRubric(ItemMedia $row): array
     {
         $description = ItemDesigns::description($row->design) ?? $row->design;
 
         if ($row->isPicture()) {
-            return ['rubric' => MediaVisionCheck::RUBRIC_OBJECT, 'species' => Species::Dog, 'scene' => $description];
+            return ['rubric' => MediaVisionCheck::RUBRIC_OBJECT, 'species' => Species::Dog, 'scene' => $description, 'worn' => false];
         }
 
         $species = $this->itemSpecies($row);
 
         // David 2026-11-19: the item rubric — the animal questions + grounded / integrated / scale.
-        return ['rubric' => MediaVisionCheck::RUBRIC_ITEM, 'species' => $species, 'scene' => $this->itemSceneOf($row, $species)];
+        // M6-W06: a worn item (the collar) is judged on the neck, not on the floor.
+        return ['rubric' => MediaVisionCheck::RUBRIC_ITEM, 'species' => $species, 'scene' => $this->itemSceneOf($row, $species), 'worn' => PetAppearancePrompt::isWorn($row->item_key)];
     }
 
     private function itemSpecies(ItemMedia $row): Species
@@ -871,7 +872,7 @@ class StillQualityService
                     $row->isDrinkClip() ? PetAppearancePrompt::itemDrinkClipIntent($species) : PetAppearancePrompt::itemClipIntent($row->item_key, $species),
                     $row->isDrinkClip() ? $this->itemDrinkSceneOf($row, $species)
                         : ($row->item_key === 'bowls' ? $this->itemEatSceneOf($row, $species) : $this->itemSceneOf($row, $species)),
-                    $this->itemSheetUrl($check), $this->items->falFetchUrl($image), $row->pet_id, (int) $row->id);
+                    $this->itemSheetUrl($check), $this->items->falFetchUrl($image), $row->pet_id, (int) $row->id, PetAppearancePrompt::isWorn($row->item_key));
 
                 if (in_array($ai['status'], [PetMediaQualityCheck::AI_SKIPPED_BUDGET, PetMediaQualityCheck::AI_DISABLED], true) && (float) $ai['cost_usd'] === 0.0) {
                     $this->media->disk()->delete($tech['sheet_path']);

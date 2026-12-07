@@ -69,6 +69,7 @@ describe('normalizePetMedia', () => {
     expect(media).toEqual({
       status: 'partial',
       referenceImageUrl: signed(1, 'img'),
+      fallbackImageUrl: null,
       videos: { idle: signed(2, 'i'), sleeping: signed(3, 's') },
       currentVideoUrl: signed(2, 'i'),
       states: ['idle', 'sleeping'],
@@ -211,6 +212,15 @@ describe('selectMediaSource — fallback chain', () => {
   it('→ reference image → placeholder', () => {
     expect(selectMediaSource(info({ referenceImageUrl: signed(1, 'img') }), 'idle')).toMatchObject({ kind: 'image' });
     expect(selectMediaSource(info(), 'idle')).toEqual({ kind: 'placeholder' });
+  });
+
+  it('M4-06: the breed + colour photo stands in for a missing reference image, never for the own picture', () => {
+    const photo = 'https://petprep.si/animals/dogs/labrador-retriever--chocolate.webp';
+    expect(selectMediaSource(info({ status: 'pending', fallbackImageUrl: photo }), 'idle')).toEqual({ kind: 'image', url: photo, key: photo });
+    expect(selectMediaSource(info({ status: 'failed', fallbackImageUrl: photo }), null)).toMatchObject({ kind: 'image', url: photo });
+    expect(selectMediaSource(info({ referenceImageUrl: signed(1, 'img'), fallbackImageUrl: photo }), 'idle')).toMatchObject({ kind: 'image', url: signed(1, 'img') });
+    expect(normalizePetMedia({ status: 'pending', fallback_image_url: photo }).fallbackImageUrl).toBe(photo);
+    expect(normalizePetMedia({ status: 'pending' }).fallbackImageUrl).toBeNull(); // older server
   });
 
   it('no video while locked (wanted = null) — image instead', () => {

@@ -33,6 +33,8 @@ return [
     'pdf_title' => 'Gavekort',
     'pdf_product' => '12 uker lang PetPrep-utfordring',
     'pdf_tagline' => 'Ikke gi bort en valp. Gi bort en prøveperiode.',
+    // Line for the child on the printed voucher (website voucher.child) — informal on purpose.
+    'pdf_child' => 'Kjæledyret ditt venter allerede på deg.',
     'pdf_for' => 'Til',
     'pdf_from' => 'Fra',
     'pdf_code' => 'Kode',

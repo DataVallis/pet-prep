@@ -18,6 +18,9 @@ use Illuminate\Support\Number;
  *   --verify       also compare MD5 of every file with the object (re-uploads a mismatch once)
  *   --prune-local  after a fully clean --verify run, delete the LOCAL copies that were
  *                  verified — only while PET_MEDIA_DISK=s3 is live; asks first (--force skips)
+ *   --to-local     ROLLBACK: copy bucket → local disk (objects the DB references that are missing
+ *                  or of another size locally), only while PET_MEDIA_DISK=s3 is live; with
+ *                  --dry-run / --limit / --verify; deletes nothing. Then remove PET_MEDIA_DISK=s3.
  *
  * Exit 1 when anything failed / still mismatches, or when the setup is not ready.
  */
@@ -28,9 +31,10 @@ class MoveMediaToObjectStorageCommand extends Command
         {--limit= : Copy at most this many files in this run}
         {--verify : Compare checksums of every file with its object}
         {--prune-local : After a clean --verify run, delete the verified LOCAL copies (PET_MEDIA_DISK=s3 only)}
-        {--force : Do not ask before --prune-local}';
+        {--force : Do not ask before --prune-local}
+        {--to-local : Rollback: copy bucket → local disk (PET_MEDIA_DISK=s3 only; deletes nothing)}';
 
-    protected $description = 'Copy pet media from the local disk to object storage (idempotent, verifiable; never deletes unless --prune-local)';
+    protected $description = 'Copy pet media from the local disk to object storage, or back with --to-local (idempotent, verifiable; never deletes unless --prune-local)';
 
     public function handle(ObjectStorageMover $mover, MediaStorage $storage): int
     {
@@ -42,6 +46,18 @@ class MoveMediaToObjectStorageCommand extends Command
 
         if (($problem = $mover->problem()) !== null) {
             $this->error($problem);
+
+            return self::FAILURE;
+        }
+
+        $back = (bool) $this->option('to-local');
+        if ($back && $prune) {
+            $this->error('--to-local and --prune-local cannot be combined.');
+
+            return self::FAILURE;
+        }
+        if ($back && ! $dryRun && ! $storage->usesObjectStorage()) {
+            $this->error('PET_MEDIA_DISK is not s3 — the local disk is already live; refusing to copy back over it (use --dry-run to look).');
 
             return self::FAILURE;
         }
@@ -65,18 +81,19 @@ class MoveMediaToObjectStorageCommand extends Command
             return self::FAILURE;
         }
 
-        $this->info(sprintf('%s pet media: local → bucket %s%s', $dryRun ? 'DRY RUN —' : 'Copying', (string) $status['bucket'], $verify ? ' (with checksum verify)' : ''));
+        $this->info(sprintf('%s pet media: %s%s', $dryRun ? 'DRY RUN —' : 'Copying', $back ? 'bucket '.$status['bucket'].' → local disk' : 'local → bucket '.$status['bucket'], $verify ? ' (with checksum verify)' : ''));
 
-        $counts = $mover->run($dryRun, $limit, $verify, function (string $path, string $outcome): void {
-            if ($this->output->isVerbose() || ! in_array($outcome, ['copied', 'would copy'], true)) {
+        $report = function (string $path, string $outcome): void {
+            if ($this->output->isVerbose() || ! in_array($outcome, ['copied', 'would copy', 'copied back', 'would copy back'], true)) {
                 $this->line("{$outcome}: {$path}");
             }
-        });
+        };
+        $counts = $back ? $mover->runBack($dryRun, $limit, $verify, $report) : $mover->run($dryRun, $limit, $verify, $report);
 
         $this->table(['files', 'copied', 'already there', 'would copy', 'remaining (limit)', 'verified', 'mismatched', 'repaired', 'failed', 'bytes moved', 'DB paths on neither disk', 'orphans (not copied)', 'vanished'], [[
             $counts['total'], $counts['copied'], $counts['already'], $counts['would_copy'], $counts['remaining'],
             $verify ? $counts['verified'] : '—', $verify ? $counts['mismatched'] : '—', $verify ? $counts['repaired'] : '—',
-            $counts['failed'], Number::fileSize($counts['bytes'], 1), $counts['missing_in_db'], $counts['orphans'], $counts['vanished'],
+            $counts['failed'], Number::fileSize($counts['bytes'], 1), $counts['missing_in_db'], $back ? '—' : $counts['orphans'], $counts['vanished'],
         ]]);
 
         $unresolved = $counts['failed'] + ($counts['mismatched'] - $counts['repaired']);

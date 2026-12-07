@@ -335,7 +335,7 @@ sequenceDiagram
     API->>K: GET keys (cached by max-age; unknown kid → one re-fetch / min; 5 s timeout)
     K-->>API: JWKS (or failure → 503 provider_unavailable)
     API->>API: RS256 signature, iss, aud ∈ our client ids, exp/iat (60 s leeway),<br/>Apple nonce == sha256(raw) — else 401 invalid_token
-    API->>DB: transaction: find (provider, sub) in user_social_accounts
+    API->>DB: transaction: find (provider, sub) in user_social_accounts<br/>(Apple after an app transfer: else by the token's transfer_sub claim → switch the link to the new sub)
     alt linked
       API->>DB: token (ability parent)
       API-->>App: 200 {token, user, …, created: false}
@@ -1523,7 +1523,7 @@ sequenceDiagram
   API-->>App: 403 (also < 5 s left) / 404 (no stored file) — or 302 Location: presigned bucket URL<br/>(≤ 300 s, ≤ expires, HEAD → HeadObject, no-store, no-referrer)
   App->>S3: GET presigned URL (Range 206 for AVPlayer)
   S3-->>App: bytes (Content-Type / inline / private max-age from the presign)
-  Note over API,S3: fal fetches start frames through the same redirect.<br/>media:move-to-object-storage copies the local files first (same keys, --verify MD5, never deletes);<br/>--prune-local only after the switch.
+  Note over API,S3: fal fetches start frames through the same redirect.<br/>media:move-to-object-storage copies the local files first (same keys, --verify MD5, never deletes);<br/>--prune-local only after the switch; --to-local copies back for a rollback.
   Q->>Mirror: nightly backup-offsite.sh: rclone sync → current/, deleted/<date>/ kept 35 days<br/>(empty bucket → no sync; ≤ 10 % deletions; mirror bucket in a separate Hetzner project)
 ```
 

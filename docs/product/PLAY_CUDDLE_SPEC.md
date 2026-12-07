@@ -26,6 +26,7 @@
 ## 1. Namen
 - Ko je otrok vse naredil (hrana, voda, čiščenje, sprehod), v aplikaciji ni ničesar za početi. Pravi pes si tedaj želi **pozornosti**: igre in bližine. To je del skrbi, ki je ne merimo s točkami.
 - Igra ostane **pozitivna**: ni roka, ni zamude, ni opomnika. Uči, da pes ni le seznam opravil.
+- **Izjema od 6. 12. 2026 (M5-R12, David):** igra z žogo psa uči prinašanje in, ko ga kuža zna, en krog doda 10 % dnevnega cilja korakov (največ 40 % na dan, 1 krog na 10 min) — `GAMES_SPEC.md` §4.5. Crkljanje in muca ostaneta brez točk.
 - Mini-igre so kratke (pod pol minute), brez pusha — aplikacija otroka ne kliče zaradi igre.
 
 ## 2. Kdo ima igro in crkljanje
@@ -195,6 +196,7 @@ CHECKs: `source = free` ⇒ `status = done` ∧ `scheduled_at IS NULL`; `source 
 ### 12.6 Isolation from scoring (must hold, tested)
 - `RoutineLedgerService`, `CareScoreService`, `EscalationService`, `HardStopService`, semafor, weekly chart, reports and certificate ignore `pet_play_events` and the two activity types (explicit allow-lists, not "all activities").
 - `happy_until` never changes metrics, decay, escalation timers, illness or game over.
+- Exception M5-R12 (David 2026-12-06, GAMES_SPEC §4.5): a learned dog's ball round adds walk steps through `FetchService` (energy, daily walk) — the play rows and activity types themselves are still ignored by scoring, and the walk illness ignores fetch steps.
 - Pest: a pet that never plays for 7 days has identical Care Score / routines to one that plays 20× a day.
 
 ### 12.7 Mobile

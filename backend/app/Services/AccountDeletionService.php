@@ -153,15 +153,16 @@ class AccountDeletionService
             $this->failReauth($key);
         }
 
-        $linked = UserSocialAccount::where('user_id', $user->id)
-            ->where('provider', $identity->provider->value)
-            ->where('subject', $identity->subject)
-            ->exists();
+        $link = UserSocialAccount::findForIdentity($identity, $user->id);
         $fresh = $identity->issuedAt->getTimestamp() >= now()->getTimestamp() - self::REAUTH_MAX_AGE_SECONDS;
 
-        if (! $linked || ! $fresh) {
+        if ($link === null || ! $fresh) {
             $this->failReauth($key);
         }
+
+        // Apple app transfer: matched via `transfer_sub` → store the new team's `sub`, so the
+        // revocation job checks Apple's answer against the right id.
+        $link->adoptSubject($identity->subject);
 
         RateLimiter::clear($key);
 

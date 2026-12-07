@@ -3496,7 +3496,7 @@ export interface components {
                  *     while it is made, for a pet without AI media, and when the item is shown without
                  *     content). `image` = the pet with its item (key image), `video` = the clip made from
                  *     it (null when only the picture could be made), `video_seconds` = its length,
-                 *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                 *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                  *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                  *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                  *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -3530,6 +3530,12 @@ export interface components {
                         video_seconds: number | null;
                         loop: boolean;
                     };
+                    collar?: {
+                        image: string | null;
+                        video: string | null;
+                        video_seconds: number | null;
+                        loop: boolean;
+                    };
                     treats?: {
                         image: string | null;
                         video: string | null;
@@ -3537,6 +3543,15 @@ export interface components {
                         loop: boolean;
                     };
                 };
+                /**
+                 * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                 *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                 *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                 *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                 *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                 *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                 */
+                fallback_image_url: string | null;
             };
             /**
              * @description M5-R13: the weekly brushing routine can apply to this pet (every profiled
@@ -6194,7 +6209,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -6228,6 +6243,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -6235,6 +6256,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -6614,6 +6644,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -6977,7 +7019,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -7268,7 +7310,7 @@ export interface operations {
                                  *     while it is made, for a pet without AI media, and when the item is shown without
                                  *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                  *     it (null when only the picture could be made), `video_seconds` = its length,
-                                 *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                 *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                  *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                  *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                  *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -7302,6 +7344,12 @@ export interface operations {
                                         video_seconds: number | null;
                                         loop: boolean;
                                     };
+                                    collar?: {
+                                        image: string | null;
+                                        video: string | null;
+                                        video_seconds: number | null;
+                                        loop: boolean;
+                                    };
                                     treats?: {
                                         image: string | null;
                                         video: string | null;
@@ -7309,6 +7357,15 @@ export interface operations {
                                         loop: boolean;
                                     };
                                 };
+                                /**
+                                 * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                 *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                 *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                 *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                 *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                 *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                 */
+                                fallback_image_url: string | null;
                             };
                             /**
                              * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -7688,6 +7745,18 @@ export interface operations {
                                  */
                                 scene: "playing" | null;
                             };
+                            /**
+                             * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                             *     once learned today's fetch steps of the daily maximum and the next counted round.
+                             */
+                            fetch: {
+                                progress: number;
+                                learned: boolean;
+                                learn_rounds_left: number;
+                                steps_today: number;
+                                steps_max: number;
+                                next_steps_at: string | null;
+                            } | null;
                         } | null;
                         /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                         wand: {
@@ -8051,7 +8120,7 @@ export interface operations {
                             open_count: number;
                             items: {
                                 /** @enum {string} */
-                                key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                 variant: string;
                                 media_ready: boolean;
                             }[];
@@ -8363,7 +8432,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -8397,6 +8466,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -8404,6 +8479,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -8783,6 +8867,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -9146,7 +9242,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -9456,7 +9552,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -9490,6 +9586,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -9497,6 +9599,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -9876,6 +9987,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -10239,7 +10362,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -10549,7 +10672,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -10583,6 +10706,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -10590,6 +10719,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -10969,6 +11107,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -11332,7 +11482,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -11642,7 +11792,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -11676,6 +11826,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -11683,6 +11839,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -12062,6 +12227,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -12425,7 +12602,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -12735,7 +12912,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -12769,6 +12946,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -12776,6 +12959,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -13155,6 +13347,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -13518,7 +13722,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -13832,7 +14036,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -13866,6 +14070,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -13873,6 +14083,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -14252,6 +14471,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -14615,7 +14846,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -14929,7 +15160,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -14963,6 +15194,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -14970,6 +15207,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -15349,6 +15595,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -15712,7 +15970,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -16026,7 +16284,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -16060,6 +16318,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -16067,6 +16331,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -16446,6 +16719,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -16809,7 +17094,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -17123,7 +17408,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -17157,6 +17442,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -17164,6 +17455,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -17543,6 +17843,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -17906,7 +18218,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -18220,7 +18532,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -18254,6 +18566,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -18261,6 +18579,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -18640,6 +18967,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -19003,7 +19342,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -19313,7 +19652,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -19347,6 +19686,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -19354,6 +19699,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -19733,6 +20087,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -20096,7 +20462,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -20406,7 +20772,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -20440,6 +20806,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -20447,6 +20819,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -20826,6 +21207,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -21189,7 +21582,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -21503,7 +21896,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -21537,6 +21930,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -21544,6 +21943,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -21923,6 +22331,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -22286,7 +22706,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -22596,7 +23016,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -22630,6 +23050,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -22637,6 +23063,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -23016,6 +23451,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -23379,7 +23826,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -23693,7 +24140,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -23727,6 +24174,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -23734,6 +24187,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -24113,6 +24575,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -24476,7 +24950,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -24786,7 +25260,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -24820,6 +25294,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -24827,6 +25307,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -25206,6 +25695,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -25569,7 +26070,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -25883,7 +26384,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -25917,6 +26418,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -25924,6 +26431,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -26303,6 +26819,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -26666,7 +27194,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -26980,7 +27508,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -27014,6 +27542,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -27021,6 +27555,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -27400,6 +27943,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -27763,7 +28318,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -28077,7 +28632,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -28111,6 +28666,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -28118,6 +28679,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -28497,6 +29067,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -28860,7 +29442,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -29174,7 +29756,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -29208,6 +29790,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -29215,6 +29803,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -29594,6 +30191,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -29957,7 +30566,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -30271,7 +30880,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -30305,6 +30914,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -30312,6 +30927,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -30691,6 +31315,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -31054,7 +31690,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -32060,7 +32696,7 @@ export interface operations {
                                  *     while it is made, for a pet without AI media, and when the item is shown without
                                  *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                  *     it (null when only the picture could be made), `video_seconds` = its length,
-                                 *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                 *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                  *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                  *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                  *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -32094,6 +32730,12 @@ export interface operations {
                                         video_seconds: number | null;
                                         loop: boolean;
                                     };
+                                    collar?: {
+                                        image: string | null;
+                                        video: string | null;
+                                        video_seconds: number | null;
+                                        loop: boolean;
+                                    };
                                     treats?: {
                                         image: string | null;
                                         video: string | null;
@@ -32101,6 +32743,15 @@ export interface operations {
                                         loop: boolean;
                                     };
                                 };
+                                /**
+                                 * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                 *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                 *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                 *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                 *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                 *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                 */
+                                fallback_image_url: string | null;
                             };
                         };
                         child: {
@@ -32487,7 +33138,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -32521,6 +33172,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -32528,6 +33185,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T05b: the care guide »Kako skrbim za …« — the very block the child state
@@ -33140,7 +33806,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -33174,6 +33840,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -33181,6 +33853,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T05b: the care guide »Kako skrbim za …« — the very block the child state
@@ -34639,7 +35320,7 @@ export interface operations {
                             child_id: number;
                             child_name: string | null;
                             /** @enum {string} */
-                            item_key: "bed" | "bowls" | "toy_1" | "toy_2" | "treats";
+                            item_key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar" | "treats";
                             variant: string;
                             design: string | null;
                             product_id: string | null;
@@ -34657,7 +35338,7 @@ export interface operations {
                             bundle_product_id: string | null;
                             items: {
                                 /** @enum {string} */
-                                key: "bed" | "bowls" | "toy_1" | "toy_2" | "treats";
+                                key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar" | "treats";
                                 variant: string;
                                 product_id: string;
                                 designs: {
@@ -34674,7 +35355,7 @@ export interface operations {
                         unassigned_credits: {
                             product_id: string;
                             /** @enum {string} */
-                            item_key: "bed" | "bowls" | "toy_1" | "toy_2" | "treats" | "welcome_bundle";
+                            item_key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar" | "treats" | "welcome_bundle";
                             count: number;
                         }[];
                     };
@@ -34754,7 +35435,7 @@ export interface operations {
                         status: "assigned" | "already_assigned";
                         items: {
                             /** @enum {string} */
-                            key: "bed" | "bowls" | "toy_1" | "toy_2" | "treats";
+                            key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar" | "treats";
                             variant: string;
                             product_id: string;
                             designs: {
@@ -34814,7 +35495,7 @@ export interface operations {
                         blocked_reason: "game_over" | "pet_not_started" | "payment_required" | null;
                         items: {
                             /** @enum {string} */
-                            key: "bed" | "bowls" | "toy_1" | "toy_2" | "treats";
+                            key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar" | "treats";
                             /** @enum {string} */
                             kind: "durable" | "consumable";
                             variant: string;
@@ -34870,7 +35551,7 @@ export interface operations {
                         wish: {
                             id: number;
                             /** @enum {string} */
-                            item_key: "bed" | "bowls" | "toy_1" | "toy_2" | "treats";
+                            item_key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar" | "treats";
                             /** @description M6-W03: the design picked (null for treats). */
                             design: string | null;
                             /** @constant */
@@ -35175,7 +35856,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -35209,6 +35890,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -35216,6 +35903,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -35595,6 +36291,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -35958,7 +36666,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];
@@ -36250,7 +36958,7 @@ export interface operations {
                                      *     while it is made, for a pet without AI media, and when the item is shown without
                                      *     content). `image` = the pet with its item (key image), `video` = the clip made from
                                      *     it (null when only the picture could be made), `video_seconds` = its length,
-                                     *     `loop` = play it looped (bed, toys) or once (bowls, treats). The OWNED design.
+                                     *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
                                      *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
                                      *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
                                      *     `drink_video_seconds` its length — null until it is stored and passed its check, or
@@ -36284,6 +36992,12 @@ export interface operations {
                                             video_seconds: number | null;
                                             loop: boolean;
                                         };
+                                        collar?: {
+                                            image: string | null;
+                                            video: string | null;
+                                            video_seconds: number | null;
+                                            loop: boolean;
+                                        };
                                         treats?: {
                                             image: string | null;
                                             video: string | null;
@@ -36291,6 +37005,15 @@ export interface operations {
                                             loop: boolean;
                                         };
                                     };
+                                    /**
+                                     * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                     *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                     *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                     *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                     *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                     *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                     */
+                                    fallback_image_url: string | null;
                                 };
                                 /**
                                  * @description M5-T06: is the pet ready (everything it shows stored), what is still on its way,
@@ -36670,6 +37393,18 @@ export interface operations {
                                      */
                                     scene: "playing" | null;
                                 };
+                                /**
+                                 * @description M5-R12 fetch game (dogs only, null for a cat): progress 0–100, learned at 100;
+                                 *     once learned today's fetch steps of the daily maximum and the next counted round.
+                                 */
+                                fetch: {
+                                    progress: number;
+                                    learned: boolean;
+                                    learn_rounds_left: number;
+                                    steps_today: number;
+                                    steps_max: number;
+                                    next_steps_at: string | null;
+                                } | null;
                             } | null;
                             /** @description M5-R06-04 cat wand play (the cat's daily play routine); null for a dog. */
                             wand: {
@@ -37033,7 +37768,7 @@ export interface operations {
                                 open_count: number;
                                 items: {
                                     /** @enum {string} */
-                                    key: "bed" | "bowls" | "toy_1" | "toy_2";
+                                    key: "bed" | "bowls" | "toy_1" | "toy_2" | "collar";
                                     variant: string;
                                     media_ready: boolean;
                                 }[];

@@ -1,7 +1,7 @@
 /**
  * The AI dog on screen (M4-03 app side): plays the stored state video for the pet's
  * current state — looping, muted, `cover`, no controls — and falls back to the idle
- * video, then the reference image, then a breed placeholder.
+ * video, then the reference image, then the photo of its breed + colour (M4-06), then a breed placeholder.
  *
  * - **Crossfade:** a state change mounts the new video in a hidden layer; the previous
  *   one keeps playing until the new one renders its first frame, then the new one fades
@@ -27,7 +27,7 @@
  * - **Battery:** players pause while the app is in the background or `active` is
  *   false (screen covered); they don't keep the screen on.
  * - The child never sees a media error: pending shows a gentle "getting ready" hint,
- *   failed / disabled just show the image or the placeholder.
+ *   failed / disabled just show the image (own picture or the breed + colour photo) or the placeholder.
  * - **State media (M5-T08, `modules/petMedia/statePlayer.ts`):** a state loop that starts and
  *   ends on its key image plays with the native loop (no visible restart); a state change with
  *   a stored transition clip plays it ONCE (`playToEnd`), the target loop preloaded hidden
@@ -446,8 +446,8 @@ export default function PetMediaView({
       : target.kind === 'clip' && target.item !== undefined && media.items[target.item]?.image
         ? (media.items[target.item]?.image ?? null)
       : media.stateMedia
-        ? (poseImageUrl(media, target.kind === 'clip' ? target.state : wanted) ?? media.referenceImageUrl)
-        : media.referenceImageUrl;
+        ? (poseImageUrl(media, target.kind === 'clip' ? target.state : wanted) ?? media.referenceImageUrl ?? media.fallbackImageUrl)
+        : (media.referenceImageUrl ?? media.fallbackImageUrl);
   const image = useStableUrl(stillUrl);
   const localImage = useLocalMediaUri(image.uri, 'image');
   const onImageError = useCallback(() => {

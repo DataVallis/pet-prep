@@ -13,6 +13,7 @@ use App\Services\BehaviourEventService;
 use App\Services\HygieneEventService;
 use Database\Seeders\BreedConfigsSeeder;
 use Database\Seeders\BreedStageParamsSeeder;
+use Illuminate\Foundation\Testing\DatabaseTruncation;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Cache;
@@ -30,6 +31,9 @@ use Tests\TestCase;
 */
 
 uses(TestCase::class, RefreshDatabase::class)->in('Feature', 'Unit');
+// The 12-week journey (opt-in, .github/workflows/journey.yml) commits as it goes: one
+// test-long transaction would keep every dead `pets` row version and slow the run down.
+uses(TestCase::class, DatabaseTruncation::class)->in('Journey');
 
 /*
 |--------------------------------------------------------------------------
