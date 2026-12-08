@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-08 — Kuža brez ovratnice, ki je nihče ni kupil
+
+**Kaj:** AI je Bafu v videu, ko je jedel iz skled, sam od sebe nadel ovratnico s špičkami. Odslej vsak poziv za slike in videe pove, da žival ne nosi ničesar, AI-preverjanje pa tak posnetek zavrne. Ovratnico ima kuža samo, če jo otrok dobi v »Željah«. Pregledali smo 156 zadnjih posnetkov: napaka je bila samo v tem enem.
+**Zakaj:** ovratnica je stvar, ki si jo otrok zaželi in jo starš kupi; če se pojavi sama, je to zmedeno in razvrednoti nakup.
+**Za koga:** 🛠 tehnična publika — video modeli dodajajo stvari, ki jih nihče ni zahteval; pomaga negativni poziv + preverjanje vsakega posnetka z drugim AI-modelom. 👩 starši — kar kupite, je res nekaj posebnega.
+
 ## 2026-12-07 — Teden zastonj namesto mešančka za vedno
 
 **Kaj:** strežnik zna 7-dnevni preizkus: v novi aplikaciji je vsak nov ljubljenček (katerakoli pasma, tudi mešanček) na 12-tedenskem izzivu, prvi v družini pa ima 7 dni brezplačno s celotno igro in vsemi videi. Potem kuža spi, dokler starš ne kupi, in se nato nadaljuje, kjer je ostal. En preizkus na družino, opomniki samo staršem.

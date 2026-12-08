@@ -30,10 +30,26 @@ class PetAppearancePrompt
 {
     public const STYLE = 'Full body in frame, standing on all four paws, three-quarter side view at the dog\'s eye level. '
         .'Natural soft daylight, plain neutral home interior background, sharp focus, true-to-life fur texture and colours, '
-        .'realistic 35mm photograph. Only the dog: no people, no children, no hands, no text, no watermark, no logo.';
+        .'realistic 35mm photograph. Only the dog: no people, no children, no hands, no text, no watermark, no logo.'.' '.self::NO_GEAR;
+
+    /**
+     * David 2026-12-08 (production: Bafo's bowls eating clip, look #1, grew a studded collar that
+     * was neither in its key image nor asked for): the animal never wears anything in generated
+     * media — the collar is its own »Želje« item (M6-W06) and only its own picture / clip shows it
+     * (withoutGear()). Appended to every animal style below; GEAR_NEGATIVE goes into NEGATIVE.
+     */
+    public const NO_GEAR = 'The animal wears nothing: no collar, no harness, no leash, no name tag, no bandana and no clothes.';
+
+    public const GEAR_NEGATIVE = 'collar, studded collar, harness, leash, name tag, bandana, clothes';
+
+    /** M6-W06: the worn item (the collar) — its own prompts drop the »wears nothing« rule. */
+    public static function withoutGear(string $text): string
+    {
+        return str_replace([' '.self::NO_GEAR, ', '.self::GEAR_NEGATIVE], '', $text);
+    }
 
     public const NEGATIVE = 'cartoon, illustration, drawing, 3d render, anime, painting, deformed anatomy, extra legs, '
-        .'extra tail, missing legs, blurry, low quality, text, letters, watermark, logo, people, person, child, hands';
+        .'extra tail, missing legs, blurry, low quality, text, letters, watermark, logo, people, person, child, hands, '.self::GEAR_NEGATIVE;
 
     /** Adopted dogs (M5-R01): neutral — no "sad shelter dog" clichés (David 2026-10-05). */
     public const ADOPTED_AVOID = 'Not sad, not scared, not thin, not injured, no cage, no kennel bars, no shelter background.';
@@ -81,12 +97,12 @@ class PetAppearancePrompt
      */
     public const STAGE_EDIT_STYLE = 'The same room, background, light and camera distance and angle as in the reference image, so the change in size is visible. '
         .'Full body in frame, standing on all four paws, three-quarter side view at the dog\'s eye level. '
-        .'Sharp focus, true-to-life fur texture and colours, realistic 35mm photograph. Only the dog: no people, no children, no hands, no text, no watermark, no logo.';
+        .'Sharp focus, true-to-life fur texture and colours, realistic 35mm photograph. Only the dog: no people, no children, no hands, no text, no watermark, no logo.'.' '.self::NO_GEAR;
 
     /** State videos (M4-03): the same dog, subtle realistic motion, nothing else changes. */
     public const VIDEO_STYLE = 'Keep the dog\'s exact appearance, size, coat colours and markings from the image; the same single dog throughout. '
         .'Static locked-off camera, no zoom, no pan, no cuts, same room and natural light. '
-        .'Subtle, slow, realistic dog motion that could loop seamlessly. No people, no hands, no other animals, no text.';
+        .'Subtle, slow, realistic dog motion that could loop seamlessly. No people, no hands, no other animals, no text.'.' '.self::NO_GEAR;
 
     public const VIDEO_NEGATIVE = self::NEGATIVE.', camera movement, camera shake, zoom, pan, scene cut, morphing, '
         .'second dog, other animals, changing fur colour, changing markings, fast motion';
@@ -96,7 +112,7 @@ class PetAppearancePrompt
     /** Cats sit or stand naturally (a cat rarely poses "standing on all four paws" like a show dog). */
     public const CAT_STYLE = 'Full body in frame, sitting or standing naturally, three-quarter side view at the cat\'s eye level. '
         .'Natural soft daylight, plain neutral home interior background, sharp focus, true-to-life fur texture and colours, '
-        .'realistic 35mm photograph. Only the cat: no people, no children, no hands, no text, no watermark, no logo.';
+        .'realistic 35mm photograph. Only the cat: no people, no children, no hands, no text, no watermark, no logo.'.' '.self::NO_GEAR;
 
     /** Same as NEGATIVE (it has no species word) + the classic cat-anatomy failures. */
     public const CAT_NEGATIVE = self::NEGATIVE.', extra ears, missing whiskers';
@@ -123,7 +139,7 @@ class PetAppearancePrompt
     /** David 2026-11-28: as STAGE_EDIT_STYLE for a cat (sitting or standing). */
     public const CAT_STAGE_EDIT_STYLE = 'The same room, background, light and camera distance and angle as in the reference image, so the change in size is visible. '
         .'Full body in frame, sitting or standing naturally, three-quarter side view at the cat\'s eye level. '
-        .'Sharp focus, true-to-life fur texture and colours, realistic 35mm photograph. Only the cat: no people, no children, no hands, no text, no watermark, no logo.';
+        .'Sharp focus, true-to-life fur texture and colours, realistic 35mm photograph. Only the cat: no people, no children, no hands, no text, no watermark, no logo.'.' '.self::NO_GEAR;
 
     /**
      * AI Lab custom motion (training / game clips, 2026-10-20): same look lock,
@@ -132,15 +148,15 @@ class PetAppearancePrompt
      */
     public const CUSTOM_MOTION_STYLE = 'Keep the dog\'s exact appearance, size, coat colours and markings from the image; the same single dog throughout. '
         .'Static locked-off camera, no zoom, no pan, no cuts, same room and natural light. '
-        .'Realistic, natural dog movement with correct anatomy and weight. No people, no hands, no other animals, no text.';
+        .'Realistic, natural dog movement with correct anatomy and weight. No people, no hands, no other animals, no text.'.' '.self::NO_GEAR;
 
     public const CAT_CUSTOM_MOTION_STYLE = 'Keep the cat\'s exact appearance, size, coat colours and markings from the image; the same single cat throughout. '
         .'Static locked-off camera, no zoom, no pan, no cuts, same room and natural light. '
-        .'Realistic, natural cat movement with correct anatomy and weight. No people, no hands, no other animals, no text.';
+        .'Realistic, natural cat movement with correct anatomy and weight. No people, no hands, no other animals, no text.'.' '.self::NO_GEAR;
 
     public const CAT_VIDEO_STYLE = 'Keep the cat\'s exact appearance, size, coat colours and markings from the image; the same single cat throughout. '
         .'Static locked-off camera, no zoom, no pan, no cuts, same room and natural light. '
-        .'Subtle, slow, realistic cat motion that could loop seamlessly. No people, no hands, no other animals, no text.';
+        .'Subtle, slow, realistic cat motion that could loop seamlessly. No people, no hands, no other animals, no text.'.' '.self::NO_GEAR;
 
     public const CAT_VIDEO_NEGATIVE = self::CAT_NEGATIVE.', camera movement, camera shake, zoom, pan, scene cut, morphing, '
         .'second cat, other animals, changing fur colour, changing markings, fast motion';
@@ -512,7 +528,7 @@ class PetAppearancePrompt
         .'semi-transparent paws, legs or body parts on the floor or anywhere else, and no second %1$s — where it was before there is only the empty floor.';
 
     public const KEYFRAME_STYLE = 'Realistic 35mm photograph, sharp focus, true-to-life fur texture and colours. '
-        .'Only the animal: no people, no children, no hands, no text, no watermark, no logo.';
+        .'Only the animal: no people, no children, no hands, no text, no watermark, no logo.'.' '.self::NO_GEAR;
 
     /**
      * Loop clip (fix 2026-10-23): sent with the key image as the START frame only —
@@ -524,11 +540,11 @@ class PetAppearancePrompt
     /** Loop style: VIDEO_STYLE's look lock, camera and safety rules — without "subtle, slow". */
     public const LOOP_STYLE = 'Keep the dog\'s exact appearance, size, coat colours and markings from the image; the same single dog throughout. '
         .'Static locked-off camera, no zoom, no pan, no cuts, same room and natural light. '
-        .'Realistic, natural, lively dog motion with correct anatomy and weight. No people, no hands, no other animals, no text.';
+        .'Realistic, natural, lively dog motion with correct anatomy and weight. No people, no hands, no other animals, no text.'.' '.self::NO_GEAR;
 
     public const CAT_LOOP_STYLE = 'Keep the cat\'s exact appearance, size, coat colours and markings from the image; the same single cat throughout. '
         .'Static locked-off camera, no zoom, no pan, no cuts, same room and natural light. '
-        .'Realistic, natural, lively cat motion with correct anatomy and weight. No people, no hands, no other animals, no text.';
+        .'Realistic, natural, lively cat motion with correct anatomy and weight. No people, no hands, no other animals, no text.'.' '.self::NO_GEAR;
 
     /** Negative prompt of a start-only clip (loop / same-pose phase): VIDEO_NEGATIVE without "fast motion". */
     public const LOOP_NEGATIVE = self::NEGATIVE.', camera movement, camera shake, zoom, pan, scene cut, morphing, '
@@ -554,11 +570,11 @@ class PetAppearancePrompt
 
     public const SLEEP_STYLE = 'Keep the dog\'s exact appearance, size, coat colours and markings from the image; the same single dog throughout. '
         .'Static locked-off camera, no zoom, no pan, no cuts, same room and natural light. '
-        .'Calm, realistic sleeping dog with correct anatomy and weight. No people, no hands, no other animals, no text.';
+        .'Calm, realistic sleeping dog with correct anatomy and weight. No people, no hands, no other animals, no text.'.' '.self::NO_GEAR;
 
     public const CAT_SLEEP_STYLE = 'Keep the cat\'s exact appearance, size, coat colours and markings from the image; the same single cat throughout. '
         .'Static locked-off camera, no zoom, no pan, no cuts, same room and natural light. '
-        .'Calm, realistic sleeping cat with correct anatomy and weight. No people, no hands, no other animals, no text.';
+        .'Calm, realistic sleeping cat with correct anatomy and weight. No people, no hands, no other animals, no text.'.' '.self::NO_GEAR;
 
     /** What a sleep clip must never do (Kling v3 Pro `negative_prompt` — supports_negative_prompt in config/media.php). */
     public const SLEEP_AVOID = 'waking up, opening eyes, lifting the head, raising the head, getting up, standing up, '
@@ -790,7 +806,7 @@ class PetAppearancePrompt
 
     /** Item key image style: KEYFRAME_STYLE without »sharp focus« — the focus of the reference image. */
     public const ITEM_STYLE = 'Realistic 35mm photograph with the same natural light, focus and depth of field as the reference image, '
-        .'true-to-life fur texture and colours. Only the animal and this one object: no people, no children, no hands, no text, no watermark, no logo.';
+        .'true-to-life fur texture and colours. Only the animal and this one object: no people, no children, no hands, no text, no watermark, no logo.'.' '.self::NO_GEAR;
 
     public const ITEM_PICTURE_STYLE = 'Realistic product photograph, the object alone and whole in the centre of the frame, '
         .'on a plain soft light-grey background, soft even studio light, a gentle shadow under it, sharp focus, true-to-life materials and colours. '
@@ -840,7 +856,8 @@ class PetAppearancePrompt
         $contact = self::itemContact($itemKey, $noun);
         $integration = (self::isWorn($itemKey) ? self::WORN_INTEGRATION : self::ITEM_INTEGRATION).($contact !== '' ? ' '.$contact : '').($withPicture ? ' '.self::ITEM_REFERENCE_DESIGN_ONLY : '');
 
-        return match (true) {
+        // David 2026-12-08: only the worn item (the collar) itself may be worn — NO_GEAR is dropped there.
+        $prompt = match (true) {
             $variant === 0 => 'The same '.$noun.' as in the first reference image ('.$subject.'), now '.$action.'. '.$anatomy.' '.$integration.' '.self::ITEM_KEEP.' '.self::ITEM_STYLE,
             // David 2026-11-19: the last retry of a bed / bowls key image leads with the floor contact.
             $variant >= 2 && $contact !== '' => self::CONTACT_FIRST.' A realistic photograph, taken in one shot, of the same '.$noun.' as in the first reference image ('.$subject.') in the same room: the '.$noun.' is '.$action.'. '
@@ -848,6 +865,8 @@ class PetAppearancePrompt
             default => 'A realistic photograph of the same '.$noun.' as in the first reference image ('.$subject.') in the same room: the '.$noun.' is '.$action.'. '
                 .$anatomy.' '.$integration.' '.self::ITEM_KEEP.' '.self::ITEM_STYLE,
         };
+
+        return self::isWorn($itemKey) ? self::withoutGear($prompt) : $prompt;
     }
 
     /** David 2026-11-19: the floor contact of the bed / the bowls in their key image ('' for toys / treats). */
@@ -953,9 +972,12 @@ class PetAppearancePrompt
             };
         }
 
-        return $variant === 0
+        $prompt = $variant === 0
             ? 'The same '.$subject.' as in the image, '.$motion.'. The object stays exactly as in the image ('.$description.'). '.$grounded.' '.$note.' '.$style
             : 'A realistic video of the same '.$subject.' as in the start image: '.$motion.'. '.$grounded.' '.$note.' '.$style;
+
+        // David 2026-12-08: the collar clip keeps its collar — NO_GEAR is dropped only there.
+        return self::isWorn($itemKey) ? self::withoutGear($prompt) : $prompt;
     }
 
     /** Negative prompt of an item clip (start frame only, like a loop; the bed: a sleep clip — David 2026-11-19). */
@@ -965,7 +987,8 @@ class PetAppearancePrompt
             'bed' => $this->sleepNegativePrompt($species),
             // 2026-11-20: the eating clip never drinks (drinking is its own clip).
             'bowls' => $this->loopNegativePrompt($species).', '.self::EAT_NEGATIVE,
-            default => $this->loopNegativePrompt($species),
+            // David 2026-12-08: »collar« is negative everywhere except in the collar's own clip.
+            default => self::isWorn($itemKey) ? self::withoutGear($this->loopNegativePrompt($species)) : $this->loopNegativePrompt($species),
         };
     }
 
@@ -999,11 +1022,11 @@ class PetAppearancePrompt
     /** The drinking clip is calm: LOOP_STYLE with calm instead of lively motion. */
     public const DRINK_STYLE = 'Keep the dog\'s exact appearance, size, coat colours and markings from the image; the same single dog throughout. '
         .'Static locked-off camera, no zoom, no pan, no cuts, same room and natural light. '
-        .'Realistic, natural, calm dog motion with correct anatomy and weight. No people, no hands, no other animals, no text.';
+        .'Realistic, natural, calm dog motion with correct anatomy and weight. No people, no hands, no other animals, no text.'.' '.self::NO_GEAR;
 
     public const CAT_DRINK_STYLE = 'Keep the cat\'s exact appearance, size, coat colours and markings from the image; the same single cat throughout. '
         .'Static locked-off camera, no zoom, no pan, no cuts, same room and natural light. '
-        .'Realistic, natural, calm cat motion with correct anatomy and weight. No people, no hands, no other animals, no text.';
+        .'Realistic, natural, calm cat motion with correct anatomy and weight. No people, no hands, no other animals, no text.'.' '.self::NO_GEAR;
 
     /** Added to the loop negative prompt of a drinking clip: never eating, never leaving the bowls. */
     public const DRINK_NEGATIVE = 'eating kibble, eating food, chewing food, food in the mouth, head in the food bowl, touching the food bowl, sniffing the kibble, '

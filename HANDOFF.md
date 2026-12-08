@@ -207,6 +207,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-08 (thread session, opus, `fix/no-collar-in-generated-media`, collar on Bafo's bowls clip)
+- David: Bafo (pet 7, mutt look #1) wore a studded collar in item_media 89 (bowls eating clip). Cause (fal history): key image item 88 had no collar; Kling added it while the dog lowered its head to eat (both eating attempts 2026-12-03), no prompt or check forbade it. Scan of all 156 distinct Kling clips since 2026-11-14 (fal `video-understanding`, ≈ 1.6 $): collar only in this clip and its rejected first try.
+- Fix: `PetAppearancePrompt::NO_GEAR` appended to every animal style, `GEAR_NEGATIVE` in `NEGATIVE`; the collar item's own image / clip / negative drop them (`withoutGear()`); `MediaVisionCheck::gearRule()` fails gear in animal / item stills, item clips and state clips (not on the worn item). Dog prompt snapshot re-recorded on purpose. Test `NoGearPromptTest`.
+- Next: after this reaches production, Regenerate item_media 89 (/admin → Item media, ≈ 0.8 $) — regenerating before the deploy would likely repeat the collar.
+
 ### 2026-12-07 (thread session, opus, `claude/project-thread-edjo63`, M6-T03 app part 1)
 - #1810 (M6-T01) merged 3c0023bd. App: `trial_v1` in `CLIENT_FEATURES` + `TRIAL_BUILD`; `PetPickerStep` `trialMode` (challenge + puppy only, trial hint), `AddChildScreen` starts from `TRIAL_PICKER_CHOICE` and shows `picker.trialStarts` when generate-pin says `trial_available: true`. JS only → OTA. Tests: `PetPickerStep.trial.test.tsx`; old picker tests pin `TRIAL_BUILD: false`.
 - Not built yet: day-7 report + certificate preview, Apple 0 € »7-day Trial« product, mutt looks in the picker (M6-T02), website / stores (M6-T05), inactive deletion (M6-T04).
