@@ -91,7 +91,7 @@ class AdminMcpServer
             'instructions' => implode("\n", [
                 'Read-only view of the PetPrep production admin (/admin at api.petprep.si): system health, server errors, failed queue jobs, mobile app errors, the Laravel log, platform / investor numbers, families, users, pets and AI media.',
                 'Nothing here can change data. All times are UTC (ISO 8601) unless a field says otherwise; the admin wall clock is Europe/Ljubljana.',
-                'Children are minors: tools never return a child\'s name or e-mail; do not try to infer them. Do not copy personal data (parent e-mails) into public places.',
+                'Personal data stays on the server: tools return users by id only (no names, no e-mails; children are minors). Do not try to infer identities; for contact details the admin opens admin_url.',
                 'Start with system_health for "is anything wrong?", then list_errors / get_error, list_failed_jobs / get_failed_job, list_app_errors and read_log.',
             ]),
         ];

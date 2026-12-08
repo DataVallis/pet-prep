@@ -63,9 +63,17 @@ abstract class BaseTool implements AdminMcpTool
         return mb_strlen($text) > $max ? mb_substr($text, 0, $max - 1).'…' : $text;
     }
 
-    /** Remove e-mail addresses and bearer-like secrets from free text (log lines, exception messages). */
+    /**
+     * Remove personal data and secrets from free text (log lines, exception traces):
+     * the SQL of a QueryException (Laravel puts the bindings in it UNQUOTED — a child's
+     * nickname or birth year could be there) from »SQL: « to the end of the line, Postgres
+     * »DETAIL: « / »Key (…)=(…)« lines, e-mail addresses and bearer-like tokens.
+     */
     protected static function redact(string $text): string
     {
+        $text = (string) preg_replace('/SQL: .*$/m', 'SQL: [removed]', $text);
+        $text = (string) preg_replace('/DETAIL: .*$/m', 'DETAIL: [removed]', $text);
+        $text = (string) preg_replace('/\bKey \(.*$/m', 'Key [removed]', $text);
         $text = (string) preg_replace('/[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}/i', '[email]', $text);
         $text = (string) preg_replace('/\b(Bearer\s+)[A-Za-z0-9._|\-]{12,}/i', '$1[token]', $text);
         $text = (string) preg_replace('/\b(\d+\|)[A-Za-z0-9]{20,}\b/', '$1[token]', $text);

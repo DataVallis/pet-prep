@@ -1081,6 +1081,8 @@ return [
         'create' => 'New token',
         'created' => 'Token created — copy it now.',
         'name' => 'Name',
+        'password' => 'Your password',
+        'password_wrong' => 'The password is not correct.',
         'days' => 'Valid for (days)',
         'tokens' => 'Tokens',
         'owner' => 'Owner',

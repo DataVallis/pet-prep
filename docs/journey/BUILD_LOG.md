@@ -12,7 +12,7 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 **Kaj:** PetPrep ima strežnik MCP (`api.petprep.si/mcp`): Claude se z osebnim žetonom superadmina poveže na administracijo in sam prebere zdravje sistema, napake strežnika in aplikacije, neuspela opravila, dnevnik, številke za investitorje, družine, ljubljenčke in AI medije. 14 orodij, vsa samo za branje; vsak klic je zapisan, žeton se prekliče z enim klikom.
 **Zakaj:** do zdaj je moral David za vsako napako na strežnik prek SSH s svojega računalnika in kopirati izpise; zdaj Claude sam najde napako, preden jo kdo opazi.
-**Za koga:** 🛠 tehnična publika — MCP (Model Context Protocol) prek HTTP v Laravelu brez dodatnega paketa, prijava z žetonom v glavi, revizijski dnevnik. 💼 investitorji — majhna ekipa z AI-operaterjem, ki sam nadzira produkcijo. 👩 starši — otrokovih imen in e-naslovov Claude ne vidi; vidi samo številke in id-je.
+**Za koga:** 🛠 tehnična publika — MCP (Model Context Protocol) prek HTTP v Laravelu brez dodatnega paketa, prijava z žetonom v glavi, revizijski dnevnik. 💼 investitorji — majhna ekipa z AI-operaterjem, ki sam nadzira produkcijo. 👩 starši — imen in e-naslovov (ne otrok ne staršev) Claude ne vidi; vidi samo številke in id-je.
 
 ## 2026-12-08 — Kuža brez ovratnice, ki je nihče ni kupil
 

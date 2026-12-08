@@ -65,7 +65,8 @@ class ReadLogTool extends BaseTool
         fclose($handle);
         if ($offset > 0) {
             // Drop the partial first line.
-            $text = (string) substr($text, (int) strpos($text, "\n") + 1);
+            $newline = strpos($text, "\n");
+            $text = $newline === false ? '' : (string) substr($text, $newline + 1);
         }
 
         // Split into entries at the »[2026-12-08 10:00:00] production.ERROR: …« headers.

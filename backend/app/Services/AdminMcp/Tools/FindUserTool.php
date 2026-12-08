@@ -20,7 +20,7 @@ class FindUserTool extends BaseTool
 
     public function description(): string
     {
-        return 'One user by id or by a parent\'s e-mail: role, created, last app use, family id; for a parent also name, e-mail, verification, linked sign-in providers. For a child only id, parent id and dates (never a child\'s name). Children cannot be looked up by name.';
+        return 'One user by id or by a parent\'s e-mail: role, created, last app use, family id; for a parent also e-mail verification, linked sign-in providers and time zone. Names and e-mails are never returned (open admin_url for contact details); a child\'s e-mail cannot be looked up.';
     }
 
     public function inputSchema(): array

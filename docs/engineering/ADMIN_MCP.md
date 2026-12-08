@@ -35,17 +35,25 @@ window instead.
   `php artisan admin:mcp-token <email> [--name=] [--days=]` and
   `php artisan admin:mcp-token <email> --revoke-all`.
 - Why a static token and not OAuth: claude.ai custom connectors accept a fixed request
-  header (`static_headers`); OAuth would need our own authorization server (DCR / CIMD,
+  header (`static_headers`, all plans — checked 2026-12-08 in
+  https://claude.com/docs/connectors/building/authentication, »Static credentials in
+  request headers«: `authorization` / `x-api-key` work, never a query parameter); OAuth would need our own authorization server (DCR / CIMD,
   consent page). The token is revocable, expires, is tied to one superadmin and every use
   is audited. OAuth can replace it later without changing the tools.
-- Rate limit `admin-mcp`: 120 requests / minute per client IP (before the token check).
+- Rate limits: `admin-mcp` 120 requests / minute per client IP (before the token check)
+  and 120 / minute per token (429 with `Retry-After`).
+- A browser `Origin` other than `https://claude.ai` / `https://claude.com` → 403
+  (DNS-rebinding guard of the MCP spec; server-to-server calls send no Origin).
+- Creating a token in /admin asks for the superadmin's password again (a token outlives
+  the session). Any superadmin sees and can revoke every superadmin's tokens.
 - Kill switch: `ADMIN_MCP_ENABLED=false` → 404 for everyone (tokens stay).
 
 ## Audit log
 
 `admin_mcp_calls`: every request with an id (method, tool, arguments ≤ 2 KB, outcome
-`ok` / `error` / `denied`, error text, duration, IP, token, user) and every refused
-request (`denied`, no token / unknown token). The latest 50 rows are on the MCP access
+`ok` / `error` / `denied`, error text, duration, IP, token, user) and refused requests
+(`denied`, no / unknown token — at most one row per IP per minute). A looked-up e-mail
+(`find_user`) is stored only as its domain (`…@example.com`). The latest 50 rows are on the MCP access
 page. `admin-mcp:prune` (daily 03:59 UTC) deletes rows older than 90 days and tokens
 expired / revoked more than 90 days ago.
 
@@ -66,9 +74,15 @@ expired / revoked more than 90 days ago.
 
 ## Data rules
 
-- **Children are minors:** a child is returned as id, role, parent id and dates only — never
-  a name, e-mail or birth year. `find_user` refuses a child's e-mail.
-- Parents: name, e-mail, verification, providers (what /admin shows, for support).
+- **Users only by id** (QA #1819, David's rule »no child PII to third parties«, and parent
+  data would make Anthropic a new processor): a child is id, role, parent id and dates; a
+  parent adds e-mail verification, sign-in providers and time zone — **never a name or
+  e-mail** of anyone. `find_user` finds a parent by e-mail (the caller already knows it)
+  and refuses a child's. For contact details the admin opens `admin_url`.
+- Free text (failed-job traces, log entries, AI media errors) goes through
+  `BaseTool::redact()`: the SQL of a QueryException (Laravel inlines the bindings
+  unquoted) from `SQL: ` to the line end, Postgres `DETAIL:` / `Key (…)=(…)`, e-mails and
+  tokens. Server / app error rows are already scrubbed when they are written.
 - Never returned: passwords, 2FA secrets, recovery codes, Sanctum / MCP tokens, pairing
   PINs, RevenueCat ids, queued job payloads, `.env` values.
 - Pet names are the parent's label (not a child's data) and are returned.

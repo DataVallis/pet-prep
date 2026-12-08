@@ -1080,6 +1080,8 @@ return [
         'create' => 'Nov žeton',
         'created' => 'Žeton je ustvarjen — kopiraj ga zdaj.',
         'name' => 'Ime',
+        'password' => 'Tvoje geslo',
+        'password_wrong' => 'Geslo ni pravilno.',
         'days' => 'Velja (dni)',
         'tokens' => 'Žetoni',
         'owner' => 'Lastnik',

@@ -65,10 +65,19 @@ function mcpFamily(): array
 }
 
 describe('authentication', function () {
-    it('refuses a request without a token with 401 and logs it as denied', function () {
+    it('refuses a request without a token with 401 and logs it as denied once a minute per IP', function () {
         mcp('initialize')->assertStatus(401)->assertHeader('WWW-Authenticate');
+        mcp('initialize')->assertStatus(401);
+        $this->postJson('/mcp', ['method' => ['x']])->assertStatus(401);
 
         expect(AdminMcpCall::query()->where('outcome', 'denied')->count())->toBe(1);
+    });
+
+    it('refuses a foreign browser origin and allows claude.ai', function () {
+        $this->withHeaders(['Authorization' => 'Bearer '.$this->plain, 'Origin' => 'https://evil.example'])
+            ->postJson('/mcp', ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'ping'])->assertForbidden();
+        $this->withHeaders(['Authorization' => 'Bearer '.$this->plain, 'Origin' => 'https://claude.ai'])
+            ->postJson('/mcp', ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'ping'])->assertOk();
     });
 
     it('refuses an unknown, revoked or expired token', function () {
@@ -122,8 +131,12 @@ describe('protocol', function () {
             ->assertJsonPath('result.protocolVersion', AdminMcpServer::PROTOCOL_VERSIONS[0]);
     });
 
-    it('answers a notification with 202 and no body', function () {
+    it('answers a notification with 202 and no body, a request without a method with -32600', function () {
         mcp('notifications/initialized', [], $this->plain, null)->assertStatus(202);
+
+        $this->withHeaders(['Authorization' => 'Bearer '.$this->plain])
+            ->postJson('/mcp', ['jsonrpc' => '2.0', 'id' => 7])
+            ->assertJsonPath('id', 7)->assertJsonPath('error.code', -32600);
     });
 
     it('lists every tool as read-only', function () {
@@ -213,6 +226,24 @@ describe('tools', function () {
             ->and($job['attempts'])->toBe(3);
     });
 
+    it('never returns the bindings of a failed SQL statement (child nickname / birth year)', function () {
+        $sqlLine = 'Illuminate\\Database\\QueryException: SQLSTATE[22001]: String data too long (Connection: pgsql, SQL: insert into "users" ("name", "birth_year", "role") values (Maja Novak, 2016, child)) in /var/www/html/vendor/Connection.php:838';
+        DB::table('failed_jobs')->insert([
+            'uuid' => 'u-sql', 'connection' => 'redis', 'queue' => 'default',
+            'payload' => json_encode(['displayName' => 'App\\Jobs\\X']),
+            'exception' => $sqlLine."\n#0 /app/X.php(1): run()\nNext ".$sqlLine."\nDETAIL:  Key (name)=(Maja Novak) already exists.",
+            'failed_at' => now(),
+        ]);
+        $path = sys_get_temp_dir().'/admin-mcp-sql-'.uniqid().'.log';
+        file_put_contents($path, '[2026-12-08 10:00:00] production.ERROR: '.$sqlLine.' {"exception":"[object] ('.$sqlLine.')"}'."\nDETAIL:  Key (name)=(Maja Novak)\n");
+        config(['admin_mcp.log_path' => $path]);
+
+        foreach ([mcpData('list_failed_jobs'), mcpData('get_failed_job', ['uuid' => 'u-sql']), mcpData('read_log')] as $data) {
+            expect(json_encode($data, JSON_UNESCAPED_UNICODE))->not->toContain('Maja')->not->toContain('2016');
+        }
+        @unlink($path);
+    });
+
     it('shows a family without the child\'s name or e-mail', function () {
         [$family, $parent, $child, $pet] = mcpFamily();
 
@@ -221,15 +252,19 @@ describe('tools', function () {
 
         $data = mcpData('get_family', ['id' => $family->id]);
         $text = json_encode($data);
-        expect($text)->toContain('mama@example.com')->toContain('Bafo')
-            ->not->toContain('Lina')->not->toContain('lina-child@example.com');
+        expect($text)->toContain('Bafo')
+            ->not->toContain('Lina')->not->toContain('lina-child@example.com')
+            ->not->toContain('mama@example.com')->not->toContain('Mama');
     });
 
     it('finds a parent by e-mail, never a child', function () {
         [, $parent, $child] = mcpFamily();
 
         $data = mcpData('find_user', ['email' => 'mama@example.com']);
-        expect($data['id'])->toBe($parent->id)->and($data['email'])->toBe('mama@example.com');
+        expect($data['id'])->toBe($parent->id)->and($data)->not->toHaveKey('email')->not->toHaveKey('name');
+
+        // The audit log keeps only the domain of a looked-up e-mail.
+        expect(AdminMcpCall::query()->where('tool', 'find_user')->first()->arguments)->toBe(['email' => '…@example.com']);
 
         expect(mcpTool('find_user', ['email' => 'lina-child@example.com'])['isError'])->toBeTrue();
 
@@ -288,8 +323,15 @@ describe('admin page and commands', function () {
     it('lets a superadmin create a token (shown once) and revoke it', function () {
         $this->actingAs($this->admin);
 
+        $this->admin->forceFill(['password' => 'correct-horse-1A'])->save();
+
+        Livewire::test(McpAccess::class)
+            ->callAction('createToken', ['current_password' => 'wrong', 'name' => 'Nope', 'days' => 30])
+            ->assertHasActionErrors(['current_password']);
+        expect(AdminMcpToken::query()->where('name', 'Nope')->exists())->toBeFalse();
+
         $page = Livewire::test(McpAccess::class)
-            ->callAction('createToken', ['name' => 'Laptop', 'days' => 30]);
+            ->callAction('createToken', ['current_password' => 'correct-horse-1A', 'name' => 'Laptop', 'days' => 30]);
         $plain = $page->get('newToken');
         expect($plain)->toStartWith('ppmcp_');
 

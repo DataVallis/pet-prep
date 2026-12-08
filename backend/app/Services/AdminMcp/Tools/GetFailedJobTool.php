@@ -44,7 +44,7 @@ class GetFailedJobTool extends BaseTool
         $payload = json_decode($job->payload, true);
         $payload = is_array($payload) ? $payload : [];
         $lines = preg_split('/\R/', $job->exception) ?: [];
-        $first = ErrorText::scrub((string) array_shift($lines), 600);
+        $first = ErrorText::scrub(self::redact((string) array_shift($lines)), 600);
         $rest = self::redact(implode("\n", array_slice($lines, 0, 80)));
 
         return [

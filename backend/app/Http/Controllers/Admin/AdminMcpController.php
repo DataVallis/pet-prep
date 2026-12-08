@@ -37,11 +37,11 @@ class AdminMcpController extends Controller
         $id = $message['id'] ?? null;
         $method = $message['method'] ?? null;
 
-        // A response or a notification from the client: nothing to answer.
-        if (! array_key_exists('id', $message) || ! is_string($method)) {
+        // A notification or a response from the client (no id): nothing to answer.
+        if (! array_key_exists('id', $message)) {
             return response()->noContent(202);
         }
-        if (($message['jsonrpc'] ?? null) !== '2.0' || ! (is_string($id) || is_int($id))) {
+        if (($message['jsonrpc'] ?? null) !== '2.0' || ! is_string($method) || ! (is_string($id) || is_int($id))) {
             return $this->error(is_string($id) || is_int($id) ? $id : null, McpError::INVALID_REQUEST, 'Invalid request.');
         }
 
@@ -80,6 +80,26 @@ class AdminMcpController extends Controller
         return response('', 405, ['Allow' => 'POST']);
     }
 
+    /**
+     * Arguments as stored in the audit log: bounded (≤ 2 KB) and without a parent's
+     * e-mail (`find_user`) — only its domain is kept (QA #1819 m6).
+     *
+     * @param  array<string, mixed>|null  $arguments
+     * @return array<string, mixed>|null
+     */
+    public static function auditArguments(?array $arguments): ?array
+    {
+        if ($arguments === null) {
+            return null;
+        }
+        if (isset($arguments['email']) && is_string($arguments['email'])) {
+            $at = strrpos($arguments['email'], '@');
+            $arguments['email'] = '…'.($at === false ? '' : substr($arguments['email'], $at));
+        }
+
+        return strlen((string) json_encode($arguments)) <= 2048 ? $arguments : ['truncated' => true];
+    }
+
     private function error(string|int|null $id, int $code, string $message): JsonResponse
     {
         return response()->json(['jsonrpc' => '2.0', 'id' => $id, 'error' => ['code' => $code, 'message' => $message]]);
@@ -101,8 +121,7 @@ class AdminMcpController extends Controller
                 'user_id' => $token?->user_id,
                 'method' => mb_substr($method, 0, 60),
                 'tool' => $isCall && is_string($params['name'] ?? null) ? mb_substr($params['name'], 0, 60) : null,
-                // Small and bounded: the arguments are filters / ids, never stored above 2 KB.
-                'arguments' => $arguments !== null && strlen((string) json_encode($arguments)) <= 2048 ? $arguments : ($arguments === null ? null : ['truncated' => true]),
+                'arguments' => self::auditArguments($arguments),
                 'outcome' => $outcome,
                 'error' => $error === null ? null : mb_substr($error, 0, 255),
                 'duration_ms' => (int) round((microtime(true) - $started) * 1000),

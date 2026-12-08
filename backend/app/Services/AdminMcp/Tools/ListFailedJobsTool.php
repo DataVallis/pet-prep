@@ -63,7 +63,7 @@ class ListFailedJobsTool extends BaseTool
                 'job' => $job->displayName(),
                 'queue' => $job->queue,
                 'connection' => $job->connection,
-                'exception' => ErrorText::scrub($job->exceptionHeadline(), 300),
+                'exception' => ErrorText::scrub(self::redact($job->exceptionHeadline()), 300),
                 'failed_at' => self::iso($job->failed_at),
             ])->all(),
         ];

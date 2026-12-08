@@ -9,7 +9,7 @@ use App\Models\Pet;
 use App\Services\AdminMcp\ToolFailure;
 use App\Support\FamilyLocation;
 
-/** One family: members (parents with e-mail, children by id only), pets and credits. */
+/** One family: members (by id only), pets and credits. */
 class GetFamilyTool extends BaseTool
 {
     public function name(): string
@@ -24,7 +24,7 @@ class GetFamilyTool extends BaseTool
 
     public function description(): string
     {
-        return 'One family by id: time zone / country, internal flag, members (parents: id, name, e-mail, verified, created; children: id and created only — never a child\'s name), pets (id, name, species, breed, life stage, plan, active / game over, born) and challenge credits.';
+        return 'One family by id: time zone / country, internal flag, members by id only (parents: id, verified, sign-in providers, created, last app use; children: id, created, last app use — no names or e-mails), pets (id, name, species, breed, life stage, plan, active / game over, born) and challenge credits.';
     }
 
     public function inputSchema(): array

@@ -15,6 +15,8 @@ use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Hash;
+use Livewire\Attributes\Locked;
 
 /**
  * MCP access (David 2026-12-08, superadmin only): personal tokens for the admin
@@ -34,7 +36,11 @@ class McpAccess extends Page implements HasTable
 
     protected static string $view = 'filament.pages.mcp-access';
 
-    /** The plain token right after it was created (shown once, cleared on »Done«). */
+    /**
+     * The plain token right after it was created (shown once). Locked (the browser
+     * can't set it) and cleared by »Done« or by any table action (QA #1819 m2).
+     */
+    #[Locked]
     public ?string $newToken = null;
 
     public static function getNavigationGroup(): ?string
@@ -97,6 +103,17 @@ class McpAccess extends Page implements HasTable
                 ->icon('heroicon-o-plus')
                 ->authorize(fn (): bool => static::canAccess())
                 ->form([
+                    // QA #1819 m3: a token outlives the session — confirm with the password.
+                    Forms\Components\TextInput::make('current_password')
+                        ->label(__('admin.mcp.password'))
+                        ->password()
+                        ->required()
+                        ->rule(fn () => function (string $attribute, mixed $value, \Closure $fail): void {
+                            $user = auth()->user();
+                            if (! $user instanceof User || ! is_string($value) || ! Hash::check($value, (string) $user->getAuthPassword())) {
+                                $fail(__('admin.mcp.password_wrong'));
+                            }
+                        }),
                     Forms\Components\TextInput::make('name')
                         ->label(__('admin.mcp.name'))
                         ->default('Claude')
@@ -157,6 +174,7 @@ class McpAccess extends Page implements HasTable
                     ->visible(fn (AdminMcpToken $record): bool => $record->revoked_at === null && $record->expires_at->isFuture())
                     ->action(function (AdminMcpToken $record): void {
                         $this->authorizeAccess();
+                        $this->newToken = null;
                         $record->revoke();
                         Notification::make()->title(__('admin.mcp.revoked_done'))->success()->send();
                     }),
