@@ -1,6 +1,6 @@
 # Prenos iOS aplikacije PetPrep na drug Apple Developer račun
 
-> Stanje: načrt 26. 11. 2026 (Claude, klepet brez repozitorija); 7. 12. 2026 v repozitoriju, A4 / C3 kot ukaza `apple:transfer-prepare` / `apple:transfer-complete`. Iz: Data Vallis d.o.o. (Team ID `4345XU4MU8`) → račun »David Tacer s.p.«.
+> Stanje: načrt 26. 11. 2026 (Claude, klepet brez repozitorija); 7. 12. 2026 v repozitoriju, A4 / C3 kot ukaza `apple:transfer-prepare` / `apple:transfer-complete`. Iz: Data Vallis d.o.o. (Team ID `4345XU4MU8`) → račun »David Tacer s.p.« (Team ID **`48KD9937DT`**, David 8. 12. 2026).
 > David 7. 12.: prenos zdaj, aplikacija še ni javna; status trgovca (DSA) novega računa je še »In Review« (sprejeto). Ostane na s.p.; RevenueCat isti projekt, samo novi ključi. Gradnja 4.1.9 **po** prenosu, z novo ekipo.
 > David 26. 11.: aplikacija je bila že izdana v App Store, zato je pravi prenos (App Transfer) mogoč.
 > Bundle ID, Apple ID aplikacije, ocene, izdelki za nakup in Expo / EAS projekt ostanejo isti. Zamenja se Apple ekipa (Team ID) in z njo vsi ključi.
@@ -21,8 +21,8 @@
 4. **Prijava z Apple — prenosni identifikatorji (PRED prenosom, B1 šele, ko je to zeleno):** na strežniku, s ključem STARE ekipe (trenutni `APPLE_TEAM_ID` / `APPLE_KEY_ID` / `APPLE_SIGN_IN_PRIVATE_KEY` v `/opt/petprep/.env`):
    ```bash
    ssh -i ~/.ssh/petprep_deploy_key deploy@138.199.172.97
-   docker compose -f /opt/petprep/repo/backend/compose.production.yaml exec app php artisan apple:transfer-prepare --target-team=<TEAM_ID_SP> --dry-run
-   docker compose -f /opt/petprep/repo/backend/compose.production.yaml exec app php artisan apple:transfer-prepare --target-team=<TEAM_ID_SP>
+   docker compose -f /opt/petprep/repo/backend/compose.production.yaml exec app php artisan apple:transfer-prepare --target-team=48KD9937DT --dry-run
+   docker compose -f /opt/petprep/repo/backend/compose.production.yaml exec app php artisan apple:transfer-prepare --target-team=48KD9937DT
    ```
    `--dry-run` samo prešteje. Ukaz za vsak zapis `user_social_accounts` s ponudnikom `apple` pri Applu pridobi `transfer_sub` za novo ekipo in ga shrani (`transfer_sub`, `transfer_team_id`); izpiše samo števila. Uspeh = »All Apple identities are ready for the transfer.« (ali »No parent uses Sign in with Apple« — potem A4 ni potreben). Ponovni zagon je varen (preskoči že pridobljene). Če javi `invalid_client`: na strežniku ni ključa stare ekipe — preveri `APPLE_SIGN_IN_PRIVATE_KEY` (base64 `.p8`) in `APPLE_KEY_ID`. Kdor se z Apple na novo registrira med A4 in B1, nima identifikatorja: tik pred B1 ukaz zaženi še enkrat. Services ID za prijavo na petprep.si/redeem pusti povezan z aplikacijo — prenese se z njo (Apple: Services ID-jev ni treba razdružiti).
 5. **RevenueCat:** v nastavitvah iOS aplikacije preveri, da je vpisan *app-specific shared secret* (rezerva med prenosom). Ničesar ne briši.
