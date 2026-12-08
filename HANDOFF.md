@@ -207,7 +207,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
-### 2026-12-08 (thread session, opus, `claude/trial-end-card`, M6-T03 end-of-trial card)
+### 2026-12-08 (thread session, opus, `claude/project-thread-edjo63`, M6-T03 end-of-trial card)
 - `PetPlanPayload` adds `trial_ended: true` (only when `trial_granted`, `payment_required`, `trial_ends_at` ≤ now). App: `trialEnded(plan)`, `TrialEndCard` on the child detail above the 7-day report + buy button, certificate preview with the pet's name only. Tests: `SevenDayTrialTest` (flag), `ChildDetailScreen.test.tsx`, `trialEnded.test.ts`.
 - Reaches phones only with store build 4.1.9 (native runtime changed since 4.1.8). Still open: Apple 0 € »7-day Trial« product (David), M6-T04, M6-T05.
 
