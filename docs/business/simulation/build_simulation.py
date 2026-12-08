@@ -9,7 +9,7 @@ A = wb.active; A.title = "Predpostavke"
 H = Font(bold=True); INP = PatternFill("solid", fgColor="FFF4CC"); HEAD = PatternFill("solid", fgColor="2F3437")
 WH = Font(bold=True, color="FFFFFF")
 SC = {"Previdno": "C", "Osnovno": "D", "Optimistično": "E"}
-A["A1"] = "PetPrep — 5-letna simulacija prihodkov (VSE SO PREDPOSTAVKE, nič ni izmerjeno) · 5. 12. 2026"; A["A1"].font = Font(bold=True, size=13)
+A["A1"] = "PetPrep — 5-letna simulacija prihodkov (VSE SO PREDPOSTAVKE, nič ni izmerjeno) · 5. 12. 2026, preizkus 7 dni 8. 12. 2026"; A["A1"].font = Font(bold=True, size=13)
 A["A2"] = "Rumene celice lahko spremeniš — vsi zavihki Model_* in Povzetek se preračunajo. Začetek simulacije: januar 2027 (mesec 1)."
 A.append([])
 A.append(["Ključ", "Predpostavka", "Previdno", "Osnovno", "Optimistično", "Opomba / vir"])
@@ -57,9 +57,10 @@ row("churn", "Mesečni odpad naročnikov", [.08,.06,.045], "", P)
 sec("Želje (priboljški, postelje, sklede, paket)")
 row("w_share", "Plačljive družine, ki kupijo vsaj eno željo", [.25,.35,.50], "cene 2,99 / 5,99 / 15,99 € (SHOP_SPEC S6, S12)", P)
 row("w_bask", "… povprečna bruto vsota na tako družino", [8,10,14], "", E)
-row("free", "Brezplačne družine (mešanček) na enega kupca izziva", [2,3,4], "", '0.0')
-row("fw_share", "Brezplačne družine, ki kupijo željo", [.03,.05,.08], "", P)
-row("fw_bask", "… povprečna bruto vsota", [6,7,9], "", E)
+row("trial_conv", "Preizkus 7 dni → nakup izziva (delež preizkusov)", [.25,.35,.50], "TRIAL_SPEC (7. 12. 2026): brez brezplačnega mešančka, preizkus brez kartice", P)
+row("fw_share", "Družine po preizkusu brez nakupa, ki med preizkusom kupijo željo", [.02,.03,.05], "", P)
+row("fw_bask", "… povprečna bruto vsota", [5,6,8], "", E)
+row("c_trial", "AI in strežnik na preizkus brez nakupa (7 dni, enkratno)", 0.40, "kuža nato spi; neaktiven račun se po 12 mesecih izbriše (T10)", E)
 sec("Partnerji (neto, B2B)")
 row("ref", "Napotitev ob certifikatu (zavetišče, vzreditelj, šola)", [.05,.10,.20], "delež družin s certifikatom", P)
 row("ref_eur", "… provizija na napotitev", [15,20,25], "BUSINESS_MODEL §5a: povpr. 20 €", E)
@@ -124,8 +125,8 @@ for sname, sc in SC.items():
         f["P2 nov iz izziva"] = f"=IF($A{r}>={g('p2_launch')},{lag('P1 skupaj', g('p2_lag'))}*{g('p2_conv')},0)"
         f["P2 aktivni"] = f"={c('P2 nov samost.')}+{c('P2 nov iz izziva')}" + (f"+{CI['P2 aktivni']}{r-1}*(1-{g('churn')})" if m > 1 else "")
         f["Želje bruto plačljivi"] = f"={c('P1 skupaj')}*{g('w_share')}*{g('w_bask')}"
-        f["Želje bruto brezpl."] = f"={c('Novi P1')}*{g('free')}*{g('fw_share')}*{g('fw_bask')}"
-        f["Kupci želja"] = f"={c('P1 skupaj')}*{g('w_share')}+{c('Novi P1')}*{g('free')}*{g('fw_share')}"
+        f["Želje bruto brezpl."] = f"={c('Novi P1')}*((1-{g('trial_conv')})/{g('trial_conv')})*{g('fw_share')}*{g('fw_bask')}"
+        f["Kupci želja"] = f"={c('P1 skupaj')}*{g('w_share')}+{c('Novi P1')}*((1-{g('trial_conv')})/{g('trial_conv')})*{g('fw_share')}"
         f["Bruto P1"] = f"={c('P1 skupaj')}*{g('p_ch1')}"
         f["Bruto poglavja 2-3"] = f"={c('P2 posam.')}*{g('p_ch2')}+{c('Paket 2+3')}*{g('p_bun')}+{c('P3 posam.')}*{g('p_ch3')}"
         f["Bruto želje"] = f"={c('Želje bruto plačljivi')}+{c('Želje bruto brezpl.')}"
@@ -139,13 +140,13 @@ for sname, sc in SC.items():
         K = g('looks')
         cum2 = f"SUM(${CI['P2 posam.']}$2:{c('P2 posam.')})+SUM(${CI['Paket 2+3']}$2:{c('Paket 2+3')})"
         cum3 = f"SUM(${CI['P3 posam.']}$2:{c('P3 posam.')})+SUM(${CI['Paket 2+3']}$2:{c('Paket 2+3')})"
-        f["Pokriti videzi P1"] = f"={K}*(1-(1-1/{K})^{c('Kum. P1')})"
-        f["Pokriti videzi P2"] = f"={K}*(1-(1-1/{K})^({cum2}))"
-        f["Pokriti videzi P3"] = f"={K}*(1-(1-1/{K})^({cum3}))"
+        f["Pokriti videzi P1"] = f"={K}*(1-(1-1/{K})^MIN({c('Kum. P1')}/{g('trial_conv')},20000))"
+        f["Pokriti videzi P2"] = f"={K}*(1-(1-1/{K})^MIN({cum2},20000))"
+        f["Pokriti videzi P3"] = f"={K}*(1-(1-1/{K})^MIN({cum3},20000))"
         d = lambda n: f"({c(n)}" + (f"-{CI[n]}{r-1})" if m > 1 else ")")
         f["Strošek AI mediji"] = f"=({d('Pokriti videzi P1')}*{g('c_look1')}+{d('Pokriti videzi P2')}*{g('c_look2')}+{d('Pokriti videzi P3')}*{g('c_look3')})*{g('fx')}"
-        f["Strošek AI tekoči"] = f"={c('P1 skupaj')}*{g('c_fam')}+{c('Kupci želja')}*{g('c_wish')}+{c('P2 aktivni')}*{g('c_p2')}"
-        f["Strošek infra+orodja"] = f"={g('c_infra')}+{g('c_tools')}+({c('Kum. P1')}*(1+{g('free')})+{c('P2 aktivni')})*{g('c_infra_v')}"
+        f["Strošek AI tekoči"] = f"={c('P1 skupaj')}*{g('c_fam')}+{c('Novi P1')}*((1-{g('trial_conv')})/{g('trial_conv')})*{g('c_trial')}+{c('Kupci želja')}*{g('c_wish')}+{c('P2 aktivni')}*{g('c_p2')}"
+        f["Strošek infra+orodja"] = f"={g('c_infra')}+{g('c_tools')}+({c('Kum. P1')}+{c('P2 aktivni')})*{g('c_infra_v')}"
         f["Strošek marketing"] = f"={c('Novi P1')}*{g('cac1')}+{c('P2 nov samost.')}*{g('cac2')}"
         f["STROŠKI SKUPAJ"] = "=" + "+".join(c(n) for n in ["Strošek AI mediji","Strošek AI tekoči","Strošek infra+orodja","Strošek marketing"])
         f["PRISPEVEK"] = f"={c('NETO SKUPAJ')}-{c('STROŠKI SKUPAJ')}"
@@ -225,8 +226,8 @@ F.append(["Mesec", "Kaj se zgodi", "Kos", "Cena bruto", "Bruto", "Neto PetPrep"]
 for c in F[2]: c.font = WH; c.fill = HEAD
 D = lambda k: f"Predpostavke!$D${R[k]}"
 NET = f"/(1+{D('vat')})*(1-{D('fee')})"
-ev = [("jan 2027","Hči (9 let) dobi brezplačnega mešančka",1,"0"),
-      ("feb 2027","Starša kupita 12-tedenski izziv (nadgradnja istega mešančka)",1,D('p_ch1')),
+ev = [("jan 2027","Hči (9 let) začne 7-dnevni brezplačni preizkus (brez kartice)",1,"0"),
+      ("jan 2027","Starša kupita 12-tedenski izziv (isti kuža, preizkus šteje kot 1. teden)",1,D('p_ch1')),
       ("feb 2027","Paket »Dobrodošlica« (postelja, skledi, igrača)",1,"15.99"),
       ("mar–apr 2027","Priboljški (10 kosov) — trikrat",3,"2.99"),
       ("maj 2027","Certifikat ✓ → paket poglavij 2 + 3",1,D('p_bun')),
