@@ -386,6 +386,8 @@ return [
         'ready_help' => 'Per life stage: basic set (picture + idle and sleeping) or full set (every challenge clip), with the number of ready files.',
         'set' => 'Media set',
         'set_full' => 'full set',
+        'offered' => 'In picker',
+        'offered_help' => 'Position in the parents\' look picker (1 = first). Empty = not offered. Shown only once the look has a puppy picture.',
         'set_basic' => 'basic set',
         'set_none' => 'no picture yet',
         'stage' => 'Life stage has a picture',

@@ -78,9 +78,13 @@ describe('readColours', () => {
     expect(byBreed.labrador_retriever).toEqual(LAB_COLOURS);
     expect(byBreed.border_collie).toEqual([]);
     expect(byBreed.mutt).toEqual([]);
-    // A free breed never gets a colour choice, even if a server sent one by mistake.
+    // A free breed never gets a coat colour choice, even if a server sent one by mistake —
+    // only its offered looks (`look-{id}`, M6-T02).
     const odd = readBreedCatalogue({ species: ['dog'], breeds: [entry('mutt', false, 0, LAB_COLOURS)] }) as BreedCatalogue;
     expect(odd.breeds[0].colours).toEqual([]);
+    const look = { key: 'look-4', label: 'Videz 1', image_url: 'https://api.petprep.si/m/4' };
+    const looks = readBreedCatalogue({ species: ['dog'], breeds: [entry('mutt', false, 0, [...LAB_COLOURS, look])] }) as BreedCatalogue;
+    expect(looks.breeds[0].colours).toEqual([look]);
     expect(FALLBACK_CATALOGUE.breeds.every((b) => b.colours.length === 0)).toBe(true);
   });
 });

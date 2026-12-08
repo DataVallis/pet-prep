@@ -57,6 +57,8 @@ class GeneratePinRequest extends FormRequest
             // M5-R21 (David 2026-10-14): coat colour key of a paid breed, from
             // `colours` of GET /api/breeds. Needs `breed`; a key the breed does not
             // have → 422 `colour_invalid`. Omitted (old builds) → sampled by weight.
+            // M6-T02: for the free breed (mutt / domestic cat) a look key `look-{id}`
+            // from its `colours` (offered pool looks); not offered → 422 `colour_invalid`.
             'colour' => ['sometimes', 'nullable', 'string', 'max:40', 'prohibited_if:breed,null', 'prohibited_unless:pet_id,null', 'prohibited_if:child_id,null'],
             'origin' => ['nullable', 'required_with:breed,age_stage', 'required_if:species,cat', Rule::enum(PetOrigin::class), 'prohibited_unless:pet_id,null', 'prohibited_if:child_id,null'],
             'age_stage' => ['nullable', 'required_with:breed,origin', 'required_if:species,cat', Rule::enum(LifeStage::class), 'prohibited_unless:pet_id,null', 'prohibited_if:child_id,null'],

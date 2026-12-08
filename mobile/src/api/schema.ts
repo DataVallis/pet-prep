@@ -1869,6 +1869,8 @@ export interface paths {
          *     `colours` in GET /api/breeds (paid breeds; needs `breed`) → returned as
          *     `pet_profile.colour`; 422 `colour_invalid` for a colour the breed does
          *     not have. Omitted → `null`, the colour is sampled by the breed's weights.
+         *     M6-T02: for the free breed a look key `look-{id}` from its `colours` (the
+         *     picker's »Videz N«) picks that pool look; omitted → a random pool look.
          *
          *     Optional `features` (M5-R02, PR #42): the UI features of this app
          *     build (`behaviour_events`, `training`; ≤ 10 strings, unknown values
@@ -3201,6 +3203,8 @@ export interface components {
              * @description M5-R21 (David 2026-10-14): coat colour key of a paid breed, from
              *     `colours` of GET /api/breeds. Needs `breed`; a key the breed does not
              *     have → 422 `colour_invalid`. Omitted (old builds) → sampled by weight.
+             *     M6-T02: for the free breed (mutt / domestic cat) a look key `look-{id}`
+             *     from its `colours` (offered pool looks); not offered → 422 `colour_invalid`.
              */
             colour?: string | null;
             origin?: components["schemas"]["PetOrigin"] | null;

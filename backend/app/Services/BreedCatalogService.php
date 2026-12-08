@@ -6,6 +6,7 @@ use App\Enums\BreedType;
 use App\Enums\Species;
 use App\Models\BreedConfig;
 use App\Services\Media\BreedColourCatalogue;
+use App\Services\Media\PetLookPoolService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -162,7 +163,11 @@ class BreedCatalogService
                 'challenge_allowed' => $entry['premium'] || $freeBreedChallenge,
                 'suitability' => $this->suitability->for(BreedType::from($entry['breed'])),
                 // M5-R21: the colour picker of a paid breed (labels in the request language).
-                'colours' => $entry['premium'] ? app(BreedColourCatalogue::class)->pickerFor(BreedType::from($entry['breed']), app()->getLocale()) : [],
+                // M6-T02: for builds that may take the free breed into the challenge, its
+                // offered pool looks (»Videz 1 … 8«, key look-{id}) in the same list.
+                'colours' => $entry['premium']
+                    ? app(BreedColourCatalogue::class)->pickerFor(BreedType::from($entry['breed']), app()->getLocale())
+                    : ($freeBreedChallenge ? app(PetLookPoolService::class)->pickerFor(BreedType::from($entry['breed']), app()->getLocale()) : []),
             ];
         }
 

@@ -3,8 +3,10 @@
 namespace App\Services\Media;
 
 use App\Enums\BreedType;
+use App\Enums\LifeStage;
 use App\Models\Pet;
 use App\Models\PetLook;
+use App\Models\PetMedia;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 
@@ -36,6 +38,9 @@ class PetLookPoolService
     /** Attempts to create a look before falling back to an existing one (index / fingerprint race). */
     private const CREATE_ATTEMPTS = 3;
 
+    /** M6-T02: picker key of an offered look (`look-{id}`), sent back as generate-pin `colour`. */
+    public const PICKER_KEY_PREFIX = 'look-';
+
     public function __construct(private readonly PetDnaService $dna) {}
 
     public function enabled(): bool
@@ -65,9 +70,9 @@ class PetLookPoolService
      * pet must already have an id and a family. Never rewrites the DNA of a
      * pet that has one.
      */
-    public function assignTo(Pet $pet): PetLook
+    public function assignTo(Pet $pet, ?PetLook $chosen = null): PetLook
     {
-        $look = $this->pickFor($pet);
+        $look = $chosen ?? $this->pickFor($pet);
 
         $pet->forceFill(['pet_dna' => $this->dnaFor($look), 'pet_look_id' => $look->id])->saveQuietly();
 
@@ -103,6 +108,85 @@ class PetLookPoolService
         $unused = $looks->reject(fn (PetLook $look) => isset($family[$look->trait_fingerprint]));
 
         return ($unused->isNotEmpty() ? $unused : $looks)->random();
+    }
+
+    /**
+     * M6-T02: the looks the parent may pick for a free breed, in picker order —
+     * offered (`offered_order` set) and with a stored puppy picture (the picker
+     * photo; a look without one is left out until it has it). Labels »Videz N« /
+     * »Look N« in $locale (en | sl, like BreedColourCatalogue::pickerFor()).
+     *
+     * @return list<array{key: string, label: string, image_url: string|null}>
+     */
+    public function pickerFor(BreedType $breed, string $locale): array
+    {
+        if (! $this->enabled() || $breed->isPremium()) {
+            return [];
+        }
+
+        $label = $locale === 'sl' ? 'Videz' : 'Look';
+        $media = app(PetMediaService::class);
+        $expires = $media->urlExpiry();
+        $rows = [];
+
+        foreach ($this->offeredLooks($breed) as $look) {
+            /** @var PetMedia|null $image */
+            $image = $look->media->first();
+            if ($image === null || ! $image->isServable()) {
+                continue;
+            }
+            $rows[] = [
+                'key' => self::PICKER_KEY_PREFIX.$look->id,
+                'label' => $label.' '.(count($rows) + 1),
+                'image_url' => $media->signedUrl($image, $expires),
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * M6-T02: the offered look behind a picker key of this breed, or null (not a
+     * look key, another breed, not offered, no picture yet).
+     */
+    public function findOffered(BreedType $breed, ?string $key): ?PetLook
+    {
+        if ($key === null || ! str_starts_with($key, self::PICKER_KEY_PREFIX)) {
+            return null;
+        }
+        $id = substr($key, strlen(self::PICKER_KEY_PREFIX));
+        if (! ctype_digit($id)) {
+            return null;
+        }
+
+        return $this->offeredLooks($breed)
+            ->first(fn (PetLook $look): bool => $look->id === (int) $id && ($look->media->first()?->isServable() ?? false));
+    }
+
+    public static function isLookKey(?string $key): bool
+    {
+        return $key !== null && str_starts_with($key, self::PICKER_KEY_PREFIX);
+    }
+
+    /**
+     * Offered pool looks of the breed with their ready puppy picture eager-loaded.
+     *
+     * @return Collection<int, PetLook>
+     */
+    private function offeredLooks(BreedType $breed): Collection
+    {
+        return PetLook::query()
+            ->where('breed_type', $breed->value)
+            ->whereNull('colour_key')
+            ->whereNotNull('offered_order')
+            ->with(['media' => fn ($q) => $q
+                ->where('kind', PetMedia::KIND_IMAGE)
+                ->where('life_stage', LifeStage::Puppy->value)
+                ->where('status', PetMedia::STATUS_READY)
+                ->orderByDesc('id')])
+            ->orderBy('offered_order')
+            ->orderBy('pool_index')
+            ->get();
     }
 
     /**

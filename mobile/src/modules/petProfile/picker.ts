@@ -58,6 +58,9 @@ export const PICKER_STRINGS = strings('pet', 'picker', {
   colourOnly: (colour: string) => t('pet:picker.colourOnly', { colour }),
   colourA11y: (colour: string) => t('pet:picker.colourA11y', { colour }),
   colourPhotoA11y: (breed: string, colour: string) => t('pet:picker.colourPhotoA11y', { breed, colour }),
+  /** M6-T02: the free breed's offered looks (»Videz N«) reuse the colour UI with these labels. */
+  lookA11y: (look: string) => t('pet:picker.lookA11y', { look }),
+  lookPhotoA11y: (breed: string, look: string) => t('pet:picker.lookPhotoA11y', { breed, look }),
   cat: {
     title: (name: string) => t('pet:picker.cat.title', { name }),
   },
@@ -2079,8 +2082,8 @@ function readEntry(raw: unknown): CatalogueBreed | null {
       : [],
     sort_order: typeof o.sort_order === 'number' && Number.isFinite(o.sort_order) ? o.sort_order : 0,
     suitability: readSuitability(o.suitability),
-    // Only a paid breed has a colour choice (the server sends [] for a free one anyway).
-    colours: premium ? readColours(o.colours) : NO_COLOURS,
+    // A paid breed's coat colours; the free breed only its offered looks (`look-{id}`, M6-T02).
+    colours: premium ? readColours(o.colours) : readColours(o.colours).filter((c) => isLookKey(c.key)),
   };
 }
 
@@ -2247,8 +2250,8 @@ export const INITIAL_PICKER_CHOICE: PickerChoice = { species: null, plan: null, 
 export const TRIAL_PICKER_CHOICE: PickerChoice = { ...INITIAL_PICKER_CHOICE, plan: 'challenge', age_stage: 'puppy' };
 
 /**
- * The colours the parent chooses from for this choice: those of the chosen paid breed on the
- * challenge; none on the free plan, before a plan or for a breed without colours.
+ * The colours the parent chooses from for this choice: those of the chosen breed on the
+ * challenge (a paid breed's coat colours, the free breed's looks — M6-T02); none on the free plan, before a plan or for a breed without colours.
  */
 export function coloursFor(choice: PickerChoice, breeds: readonly CatalogueBreed[]): readonly BreedColour[] {
   if (choice.plan !== 'challenge' || choice.breed === null) return NO_COLOURS;
@@ -2260,6 +2263,11 @@ export function coloursFor(choice: PickerChoice, breeds: readonly CatalogueBreed
  * still fits stays; otherwise the breed's FIRST colour is preselected, so the colour never
  * blocks the PIN and a breed change never carries a colour of another breed. No colours → null.
  */
+/** M6-T02: a key of the free breed's look picker (`look-{id}`), not a coat colour. */
+export function isLookKey(key: string | null | undefined): boolean {
+  return typeof key === 'string' && key.startsWith('look-');
+}
+
 export function withValidColour(choice: PickerChoice, breeds: readonly CatalogueBreed[]): PickerChoice {
   const colours = coloursFor(choice, breeds);
   const current = choice.colour ?? null;

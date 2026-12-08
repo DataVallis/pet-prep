@@ -364,7 +364,7 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 ## M6-T — 7-dnevni preizkus namesto brezplačnega mešančka (David, 7. 12. 2026; spec `docs/product/TRIAL_SPEC.md`, smer potrdil David 7. 12. 2026, gradnja teče)
 
 - [x] M6-T01 Strežnik: 7-dnevni preizkus ob rojstvu, en na družino, poln nabor medijev v preizkusu, mešanček plačljiv za nove aplikacije (zmožnost `trial_v1`), stikalo, opomniki staršu (−1 d, konec, +7 d, +30 d) — **QA: plačila, en krog**
-- [ ] M6-T02 Videzi mešančka v izbirniku (8 izbranih, slika za izbirnik)
+- [x] M6-T02 Videzi mešančka v izbirniku (8 izbranih, slika za izbirnik) — 8. 12. 2026: `pet_looks.offered_order`, videzi v `colours` mešančka, izbira `look-{id}` ob generate-pin
 - [ ] M6-T03 (delno 7. 12. 2026: `trial_v1`, izbira samo izziv + mladiček, besedila o preizkusu; manjka poročilo 7. dne + predogled certifikata, Apple izdelek »7-day Trial«) Aplikacija: zaslon pred preizkusom, »še N dni«, otrok »kuža spi«, poročilo 7. dan + predogled certifikata, Apple izdelek »7-day Trial« (0 €) — **QA: plačila, en krog**
 - [ ] M6-T04 Izbris neaktivnih računov po 12 mesecih + politika zasebnosti (15 jezikov) — **QA: izbris podatkov, en krog**
 - [ ] M6-T05 Spletna stran (15 jezikov), opisi v trgovinah, FEATURES, audiences, deck
