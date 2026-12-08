@@ -10,6 +10,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\TrustProxies as BaseTrustProxies;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Middleware\CheckAbilities;
 use Laravel\Sanctum\Http\Middleware\CheckForAnyAbility;
 
@@ -19,6 +20,10 @@ return Application::configure(basePath: dirname(__DIR__))
         api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        // Admin MCP server (David 2026-12-08): POST /mcp, no web / api middleware group.
+        then: function () {
+            Route::middleware([])->group(base_path('routes/mcp.php'));
+        },
     )
     // M1-08: channel auth for the mobile apps with the Sanctum bearer token —
     // POST /api/broadcasting/auth (no session / CSRF). Only private channels.

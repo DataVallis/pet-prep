@@ -52,6 +52,7 @@ This document describes all environment variables used by the PetPrep production
 | `SESSION_DRIVER` | Required | No | Session storage driver | `database` or `redis` |
 | `SESSION_SECURE_COOKIE` | Set by compose | No | Session cookie only over HTTPS (security fix 2026-12-05, AUDIT-2026-11-25 §1.2). `compose.production.yaml` sets `true` for every PHP container; override only for a test server without TLS | `true` |
 | `ADMIN_TWO_FACTOR` | Optional | No | Every superadmin must pass a TOTP code for `/admin` (M0-16). Never `false` in production — it exists for the test suite | `true` |
+| `ADMIN_MCP_ENABLED` | Optional | No | Admin MCP server `POST /mcp` (M5-11, `docs/engineering/ADMIN_MCP.md`). `false` = 404 for everyone (kill switch); tokens are created in /admin → MCP access | `true` |
 | `SUPERADMIN_EMAIL` / `SUPERADMIN_PASSWORD` | Optional | **Yes** (password) | Only for a first `db:seed` on an empty database: `SuperadminSeeder` creates this superadmin if it does not exist. Without both, nothing is created in production; an existing account is never changed. Remove the password from `.env` after the first seed | — |
 
 ---

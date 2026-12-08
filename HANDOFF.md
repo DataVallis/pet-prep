@@ -54,6 +54,7 @@
 
 *David 25. 10. 2026: vsak korak, ki ga mora narediti David, je tukaj z natančnimi kliki / vrsticami. Številke točk so stalne (enake kot prej, ker se nanje sklicujejo drugi dokumenti), zato manjkajo zaprte točke (0 priboljški, 7, 10, 12, 13, 17 …) — te so z ✅ v arhivu, blok »Archived 2026-11-21«, kjer so tudi celotni stari koraki. Brez skrivnosti: `<…>` so vrednosti iz upravitelja gesel. Strežnik: `ssh -i ~/.ssh/petprep_deploy_key deploy@138.199.172.97`.*
 
+- **Poveži Clauda z administracijo (M5-11, 8. 12.):** po produkcijskem deployu (dnevni ob 03:17 ali ročni »CI & Deploy«): 1. `https://api.petprep.si/admin` → levo **System → MCP access** (»Dostop MCP«) → **New token** (ime npr. »Claude«, 90 dni) → kopiraj žeton `ppmcp_…` (prikazan samo enkrat). 2. claude.ai → **Settings → Connectors → Add custom connector**: ime *PetPrep admin*, URL `https://api.petprep.si/mcp`, pri avtentikaciji **request header** ime `Authorization`, vrednost `Bearer ppmcp_…`. 3. V projektu PetPrep vklopi konektor. Uhajanje žetona → na isti strani **Revoke**. Podrobnosti: `docs/engineering/ADMIN_MCP.md`.
 - **Testne družine izloči iz statistike za investitorje (M5-10, 7. 12.):** po produkcijskem deployu odpri `https://api.petprep.si/admin` → levo **Upravljanje → Družine** (»Families«). Za vsako družino, ki je tvoja ali testna (npr. dva računa Rene Tobias), klikni v vrstici **»Označi kot interno / test«** → **Potrdi**. Družina s superadminom (tvoja `david@petprep.si`) je izločena sama. Nato **Statistika za investitorje** (levo zgoraj) pokaže samo prave družine; filter »V statistiki za investitorje« na Družinah pokaže, kaj je izločeno.
 - **Barvne slike pasem (16. 11.):** `/admin` → *AI budget* → **AI Lab** za čas zaostanka (~2 tedna) na **8 $ / dan** in **80 $ / mesec**; potem ga lahko vrneš. Iz repoja se ne vidi, ali je nastavljeno (nočne barvne PR-je #1345, #1383, #1430, #1471 so združeni).
 - **Varnostne kopije:** enkrat na mesec `backup-offsite.sh verify` (`docs/PRODUCTION_DEPLOYMENT.md` §6b); po želji `BACKUP_HEALTHCHECK_URL`.
@@ -206,6 +207,17 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 ## 6. Session log
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
+
+### 2026-12-08 (thread session, opus, `claude/project-thread-u5kk3o`, M5-11 admin MCP server)
+- David: »dajma naredit mcp za našega admina … da lahko sam hodiš gledat info pa napake«. Built `POST /mcp` (MCP Streamable HTTP, stateless JSON, own code — no `laravel/mcp` package), personal superadmin tokens (`admin_mcp_tokens`, SHA-256 only, /admin → MCP access + `admin:mcp-token`), audit log `admin_mcp_calls` (`admin-mcp:prune` 03:59 UTC), 14 read-only tools (health, errors, failed jobs, app errors, log tail, stats, families, users, pets, AI media). Users (parents and children) only as ids — no names / e-mails leave the server. Static header instead of OAuth (claude.ai custom connectors support `static_headers`). Test `AdminMcpTest`. Runbook `docs/engineering/ADMIN_MCP.md`.
+- Not verified on production (reaches it with the next deploy; David creates the token + connector — §1b). Not done: write tools (only on David's request), OAuth.
+- Done in this thread itself (no separate cloud session tool was available); one QA round as an in-process `qa-reviewer` (opus) — fixed: QueryException SQL bindings (child nickname / birth year) in log / failed-job traces, parent name / e-mail no longer returned, password to create a token, `#[Locked]` token, Origin check, per-token limit, denied rows 1 / IP / min, e-mail masked in the audit.
+- Debt: the same unquoted-SQL gap exists in /admin System health (failed jobs scrub only the first line via `ErrorText`) — first-party, not fixed here.
+
+### 2026-12-08 (thread session, opus, `claude/project-thread-dq08yh`, Item media overview)
+- David: a dashboard at the top of /admin → Item media (how many, breeds covered, total cost, average generation). Checked: Item media = every »Želje« item file (catalogue, key images, clips, drinking clips) for looks and own-media pets; pet pictures / videos stay in Shared looks.
+- Added `ItemMediaOverview` (6 tiles, follows the table filters via `ExposesTableToWidgets`) + `Filament\Support\ItemMediaStats`; fixed the »Given up« / »Needs review« filters (closure `$q` → `$query`, they threw). Test `AdminItemMediaOverviewTest`.
+- Not verified on production data (reaches /admin with the next daily deploy).
 
 ### 2026-12-08 (thread session, opus, `fix/no-collar-in-generated-media`, collar on Bafo's bowls clip)
 - David: Bafo (pet 7, mutt look #1) wore a studded collar in item_media 89 (bowls eating clip). Cause (fal history): key image item 88 had no collar; Kling added it while the dog lowered its head to eat (both eating attempts 2026-12-03), no prompt or check forbade it. Scan of all 156 distinct Kling clips since 2026-11-14 (fal `video-understanding`, ≈ 1.6 $): collar only in this clip and its rejected first try.

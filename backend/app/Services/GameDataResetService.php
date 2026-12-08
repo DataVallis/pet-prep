@@ -91,6 +91,10 @@ class GameDataResetService
         'email_signups',
         // M6-S06 anonymous breed-quiz counters from petprep.si: website statistics, not game data.
         'breed_quiz_stats',
+        // M5-11 admin MCP server: superadmin tokens (superadmins are kept) and the MCP audit
+        // log (user_id → users SET NULL) — admin data, not game data; pruned after 90 days.
+        'admin_mcp_tokens',
+        'admin_mcp_calls',
     ];
 
     /** Tables where only some rows go (see keptQuery()). */
