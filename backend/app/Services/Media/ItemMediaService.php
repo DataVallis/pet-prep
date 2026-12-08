@@ -838,7 +838,7 @@ class ItemMediaService
         return [
             'target' => (string) $image->storage_path,
             'stage' => $image->life_stage,
-            'submit' => fn (): array => $this->fal->submitItemClip($prompt, $negative, $this->falFetchUrl($image), $petId, $row->id),
+            'submit' => fn (): array => $this->fal->submitItemClip($prompt, $negative, $this->falFetchUrl($image), $petId, $row->id, $this->videoProfileOf($row)),
         ];
     }
 
@@ -1279,6 +1279,7 @@ class ItemMediaService
      */
     public function retryAfterCheck(ItemMedia $row, string $candidate, string $reason): bool
     {
+        $this->rememberGearFailure($row, $reason);
         $variant = min($row->prompt_variant + 1, PetAppearancePrompt::ITEM_PROMPT_VARIANTS - 1);
         $retried = ItemMedia::query()->whereKey($row->id)->where('status', ItemMedia::STATUS_RUNNING)->where('candidate_path', $candidate)
             ->update([
@@ -1318,6 +1319,8 @@ class ItemMediaService
      */
     public function failQuality(ItemMedia $row, string $candidate, string $reason): bool
     {
+        $this->rememberGearFailure($row, $reason);
+
         return ItemMedia::query()->whereKey($row->id)->where('status', ItemMedia::STATUS_RUNNING)->where('candidate_path', $candidate)
             ->update([
                 'status' => ItemMedia::STATUS_FAILED,
@@ -1344,6 +1347,7 @@ class ItemMediaService
 
     public function giveUpQuality(ItemMedia $row, string $candidate, string $reason): bool
     {
+        $this->rememberGearFailure($row, $reason);
         $what = match (true) {
             // David 2026-11-20: a given-up drinking clip only means »nothing extra on Voda« — the item is unaffected.
             $row->isDrinkClip() => 'no drinking clip is played (the bowls and their eating clip are unaffected)',
@@ -1860,6 +1864,42 @@ class ItemMediaService
         }
     }
 
+    /** Gear words in a check reason (David 2026-12-08: generated animals never wear anything). */
+    public const GEAR_FAILURE_PATTERN = '/\b(collar|harness|leash|name tag|bandana|clothes|clothing)/i';
+
+    /**
+     * David 2026-12-08 (Bafo, item_media 89): Kling 3.0 Pro kept adding a collar to one dog whatever
+     * the prompt said. A CLIP whose check reason names gear on the animal keeps using
+     * `media.item_media.gear_fallback_video_profile` for every later try (also after Regenerate).
+     * The worn collar item itself is exempt (its clip shows the collar on purpose).
+     */
+    public function rememberGearFailure(ItemMedia $row, string $reason): void
+    {
+        $fallback = (string) config('media.item_media.gear_fallback_video_profile', '');
+        if ($fallback === '' || ! $row->isClip() || $row->video_profile === $fallback
+            || PetAppearancePrompt::isWorn((string) $row->item_key) || preg_match(self::GEAR_FAILURE_PATTERN, $reason) !== 1) {
+            return;
+        }
+        if (! $this->profiles->video($fallback)->enabled) {
+            return;
+        }
+
+        ItemMedia::query()->whereKey($row->id)->update(['video_profile' => $fallback]);
+        $row->video_profile = $fallback;
+        Log::warning('ItemMediaService: clip showed gear on the animal — next tries use the fallback video profile', ['item_media_id' => $row->id, 'profile' => $fallback]);
+    }
+
+    /** The video profile a clip row is submitted with: its own (gear fallback) or null = the default. */
+    private function videoProfileOf(ItemMedia $row): ?string
+    {
+        $key = $row->video_profile;
+        if (! filled($key) || ! is_array(config("media.profiles.video.{$key}")) || ! $this->profiles->video((string) $key)->enabled) {
+            return null;
+        }
+
+        return (string) $key;
+    }
+
     /** Today's budget / balance allow this row's call (AiSpendGuard; the submit is guarded again). */
     private function canSpendOn(ItemMedia $row): bool
     {
@@ -1930,6 +1970,8 @@ class ItemMediaService
         if ($row->status === ItemMedia::STATUS_RUNNING && $row->updated_at !== null && $row->updated_at->gt(now()->subMinutes(self::STALE_CLAIM_MINUTES))) {
             return false;
         }
+        // David 2026-12-08: a clip given up for gear before this rule existed (item_media 89) switches too.
+        $this->rememberGearFailure($row, trim($row->error.' '.$row->quality_reason));
 
         $this->resetChain($row);
         GenerateItemMedia::dispatch($row->id);

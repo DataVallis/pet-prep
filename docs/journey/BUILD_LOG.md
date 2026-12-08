@@ -14,6 +14,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 **Zakaj:** ovratnica je stvar, ki si jo otrok zaželi in jo starš kupi; če se pojavi sama, je to zmedeno in razvrednoti nakup.
 **Za koga:** 🛠 tehnična publika — video modeli dodajajo stvari, ki jih nihče ni zahteval; pomaga negativni poziv + preverjanje vsakega posnetka z drugim AI-modelom. 👩 starši — kar kupite, je res nekaj posebnega.
 
+## 2026-12-08 — Ko model trmasto vztraja pri ovratnici
+
+**Kaj:** tudi z novimi pozivi je video model Kling 3.0 Bafu pri jedi vsakič nadel tanko belo ovratnico; preverjanje je vseh 6 poskusov zavrnilo. Preizkusili smo štiri poti (močnejši poziv, končno sliko, Veo, starejši Kling 2.6). Samo Kling 2.6 Pro je naredil posnetek brez ovratnice, kjer kuža res je. Zdaj sistem po taki zavrnitvi sam preklopi na Kling 2.6.
+**Zakaj:** negativni poziv ni zagotovilo; preverjanje vsakega posnetka in rezervni model skupaj preprečita, da bi otrok videl napačen posnetek, in ustavita trošenje za ponovitve, ki ne morejo uspeti.
+**Za koga:** 🛠 tehnična publika — en model ima lahko »trmo« pri določeni živali; pomaga zamenjava modela, ne daljši poziv. 💼 investitorji — AI-stroški so pod nadzorom: neuspeli poskus sproži zamenjavo modela, ne neskončnih ponovitev.
+
 ## 2026-12-07 — Najstnik je trmast
 
 **Kaj:** v poglavju 2 se kuža nauči treh novih ukazov — »K nogi«, »Pusti« in »Počakaj« — in postane trmast: ukaz, ki ga že zna, včasih preprosto preskoči. Trma izgine, če otrok vadi vsaj štiri dni v tednu.

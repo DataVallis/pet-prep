@@ -207,6 +207,11 @@ return [
         'picture_aspect_ratio' => '1:1',
         'max_auto_retries' => 2,
         'retry_after_minutes' => 30,
+        // David 2026-12-08 (Bafo's bowls clip, item_media 89): Kling 3.0 Pro kept adding a collar to
+        // one dog whatever the prompt / negative prompt said (8 tries; also cfg 0.9 and an end frame).
+        // Kling 2.6 Pro made the same clip without it (tested 2026-12-08). Once a clip's check finds
+        // gear on the animal, that row's next tries use this profile (5 s, 0.35 $). '' = off.
+        'gear_fallback_video_profile' => env('AI_ITEM_GEAR_FALLBACK_VIDEO_PROFILE', 'kling_v26_pro'),
         // QA #1139 M2: the daily watchdog reports active pets whose treats (an ACTION item) have
         // been »preparing« for more than this many hours (ItemMediaService::watch()).
         'watchdog_hours' => 2,

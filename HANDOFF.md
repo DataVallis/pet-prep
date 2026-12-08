@@ -212,6 +212,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 - Fix: `PetAppearancePrompt::NO_GEAR` appended to every animal style, `GEAR_NEGATIVE` in `NEGATIVE`; the collar item's own image / clip / negative drop them (`withoutGear()`); `MediaVisionCheck::gearRule()` fails gear in animal / item stills, item clips and state clips (not on the worn item). Dog prompt snapshot re-recorded on purpose. Test `NoGearPromptTest`.
 - Next: after this reaches production, Regenerate item_media 89 (/admin → Item media, ≈ 0.8 $) — regenerating before the deploy would likely repeat the collar.
 
+### 2026-12-08 (thread session, opus, `fix/item-clip-gear-fallback`, collar keeps coming back on Bafo's clip)
+- After #1815 was live, Regenerate of item_media 89 ran 6 Kling 3.0 Pro tries, all rejected by the new check (thin white collar mid-clip), row given up, 2.33 $. fal tests (David approved, ≈ 1.8 $): Kling 3 with cfg 0.9 + »bare neck« sentence → collar (2×); Kling 3 with end frame = start image → no collar but the dog froze; Veo 3.1 Lite → no collar, no eating; **Kling 2.6 Pro → no collar, eats** (minor mouth morphing).
+- Fix: `item_media.video_profile` (migration `2027_05_28_120000`); a clip whose check reason names gear switches to `media.item_media.gear_fallback_video_profile` (`kling_v26_pro`) for all later tries incl. Regenerate; Regenerate also switches a row given up for gear before this rule. Test in `ItemClipRealismTest`.
+- Not verified: a real production clip with the fallback. Next: after deploy, David clicks Regenerate on item_media 89 (first try already Kling 2.6 Pro, ≤ 3 tries × 0.35 $).
+
 ### 2026-12-08 (thread session, opus, `claude/project-thread-edjo63`, M6-T03 end-of-trial card)
 - `PetPlanPayload` adds `trial_ended: true` (only when `trial_granted`, `payment_required`, `trial_ends_at` ≤ now). App: `trialEnded(plan)`, `TrialEndCard` on the child detail above the 7-day report + buy button, certificate preview with the pet's name only. Tests: `SevenDayTrialTest` (flag), `ChildDetailScreen.test.tsx`, `trialEnded.test.ts`.
 - Reaches phones only with store build 4.1.9 (native runtime changed since 4.1.8). Still open: Apple 0 € »7-day Trial« product (David), M6-T04, M6-T05.
