@@ -104,13 +104,13 @@ function ircClipBytes(): string
  *
  * @param  callable(ItemMedia, string): list<string>|null  $fails
  */
-function ircFakeFal(?callable $fails = null): void
+function ircFakeFal(?callable $fails = null, string $failReason = 'the bed floats above the floor like a pasted photo'): void
 {
     fakeFalJwks();
     $n = 0;
     $fails ??= fn () => [];
     Http::fake([
-        'fal.run/openrouter/router/vision' => function (Request $r) use ($fails) {
+        'fal.run/openrouter/router/vision' => function (Request $r) use ($fails, $failReason) {
             $row = ircRowOf((string) ($r->data()['image_urls'][0] ?? ''));
             $rubric = match (true) {
                 $row === null => MediaVisionCheck::RUBRIC_OBJECT,
@@ -132,7 +132,7 @@ function ircFakeFal(?callable $fails = null): void
                 $answer[$key] = false;
             }
 
-            return Http::response(['output' => json_encode($answer + ['verdict' => $bad === [] ? 'pass' : 'fail', 'reason' => $bad === [] ? 'looks real' : 'the bed floats above the floor like a pasted photo']), 'usage' => ['cost' => 0.0008]]);
+            return Http::response(['output' => json_encode($answer + ['verdict' => $bad === [] ? 'pass' : 'fail', 'reason' => $bad === [] ? 'looks real' : $failReason]), 'usage' => ['cost' => 0.0008]]);
         },
         'queue.fal.run/fal-ai/nano-banana-pro/edit*' => function () use (&$n) {
             $n++;
@@ -925,5 +925,71 @@ describe('bowls neutral pose and puppy size', function () {
             ->and(ircVision()->first(fn (array $b) => str_contains((string) $b['image_urls'][0], "/api/media/items/{$image->id}"))['prompt'])
             ->toContain('mouth closed — not eating or drinking yet')->toContain('sized for this puppy')
             ->and([ircRow($pet, 'clip')->source_path, ircRow($pet, 'drink_clip')->source_path])->toBe([$image->storage_path, $image->storage_path]);
+    });
+});
+
+/* ─────────────────────────── Gear on the animal (David 2026-12-08) ─────────────────────────── */
+
+describe('gear fallback video profile', function () {
+    it('a clip whose check finds a collar is made again with Kling 2.6 Pro (5 s), also after Regenerate', function () {
+        ircNeedsFfmpeg();
+        ircFakeFal(fn (ItemMedia $row) => $row->isClip() ? ['no_artifacts'] : [], 'A white collar-like band appears around the dog\'s neck mid-clip.');
+        $pet = ircPet();
+        app(ItemMediaService::class)->ensure($pet);
+        ircComplete(3);
+
+        $clip = ircRow($pet, ItemMedia::KIND_CLIP);
+        $first = Http::recorded(fn (Request $r) => str_starts_with($r->url(), 'https://queue.fal.run/fal-ai/kling-video/') && ! str_contains($r->url(), '/requests/'))
+            ->map(fn (array $pair) => $pair[0]->url())->values();
+
+        expect($clip->video_profile)->toBe('kling_v26_pro')
+            ->and($first->first())->toContain('kling-video/v3/pro/image-to-video')
+            ->and($first->last())->toContain('kling-video/v2.6/pro/image-to-video')
+            ->and(ircSubmits('kling')->last()['duration'])->toBe('5')
+            ->and(ircSubmits('kling')->last())->not->toHaveKey('cfg_scale');
+
+        // Regenerate keeps the fallback (Kling 3.0 Pro would add the collar again).
+        app(ItemMediaService::class)->regenerate($clip->fresh());
+        expect($clip->fresh()->video_profile)->toBe('kling_v26_pro');
+    });
+
+    it('only gear reasons on clips switch; the worn collar item and stills never do; off when the config is empty', function () {
+        ircFakeFal();
+        $pet = ircPet();
+        app(ItemMediaService::class)->ensure($pet);
+        ircComplete();
+        $service = app(ItemMediaService::class);
+        $clip = ircRow($pet, ItemMedia::KIND_CLIP);
+        $image = ircRow($pet, ItemMedia::KIND_IMAGE);
+
+        $service->rememberGearFailure($clip, 'the bed floats above the floor');
+        $service->rememberGearFailure($image, 'the dog wears a collar');
+        expect($clip->fresh()->video_profile)->toBeNull()->and($image->fresh()->video_profile)->toBeNull();
+
+        $clip->forceFill(['item_key' => 'collar'])->save();
+        $service->rememberGearFailure($clip->fresh(), 'the dog wears a studded collar');
+        expect($clip->fresh()->video_profile)->toBeNull();
+
+        $clip->forceFill(['item_key' => 'bed'])->save();
+        config(['media.item_media.gear_fallback_video_profile' => '']);
+        $service->rememberGearFailure($clip->fresh(), 'a harness appears');
+        expect($clip->fresh()->video_profile)->toBeNull();
+
+        config(['media.item_media.gear_fallback_video_profile' => 'kling_v26_pro']);
+        $service->rememberGearFailure($clip->fresh(), 'a harness appears');
+        expect($clip->fresh()->video_profile)->toBe('kling_v26_pro');
+    });
+
+    it('Regenerate of a clip given up for a collar before this rule (item_media 89) switches to the fallback', function () {
+        ircFakeFal();
+        $pet = ircPet();
+        app(ItemMediaService::class)->ensure($pet);
+        ircComplete();
+        $clip = ircRow($pet, ItemMedia::KIND_CLIP);
+        $clip->forceFill(['quality_reason' => 'A collar appears on the dog\'s neck mid-clip.'])->save();
+
+        app(ItemMediaService::class)->regenerate($clip->fresh());
+
+        expect($clip->fresh()->video_profile)->toBe('kling_v26_pro');
     });
 });

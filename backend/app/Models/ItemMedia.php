@@ -122,6 +122,8 @@ class ItemMedia extends Model
         'seed_override', 'quality_retries', 'candidate_path', 'candidate_bytes', 'candidate_mime', 'quality', 'quality_reason',
         // David 2026-11-19 (QA #1414 M3): when a stored file was flagged (hidden) — null for rows flagged before.
         'flagged_at',
+        // David 2026-12-08: the video profile a clip uses after its check found gear (collar …) on the animal.
+        'video_profile',
     ];
 
     protected function casts(): array

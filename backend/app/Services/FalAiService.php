@@ -2744,9 +2744,11 @@ class FalAiService
      *
      * @throws AiCallException
      */
-    public function submitItemClip(string $prompt, string $negativePrompt, string $startImageUrl, ?int $petId, int $itemMediaId): array
+    public function submitItemClip(string $prompt, string $negativePrompt, string $startImageUrl, ?int $petId, int $itemMediaId, ?string $videoProfile = null): array
     {
-        $profile = $this->profiles->clipVideo('item');
+        // David 2026-12-08: a clip whose check found gear on the animal uses its own profile
+        // (item_media.video_profile = media.item_media.gear_fallback_video_profile) at that profile's length.
+        $profile = filled($videoProfile) ? $this->profiles->video((string) $videoProfile) : $this->profiles->clipVideo('item');
 
         if (! $this->isEnabled()) {
             throw new AiCallException(AiCallFailure::Disabled);
