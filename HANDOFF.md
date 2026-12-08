@@ -208,6 +208,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-08 (thread session, opus, `claude/project-thread-1k0vcc`, revenue simulation for the 7-day trial)
+- David (»ja«): 5-letna simulacija preračunana za 7-dnevni preizkus (TRIAL_SPEC) namesto brezplačnega mešančka. `build_simulation.py`: nova predpostavka `trial_conv` (preizkus → nakup 25 / 35 / 50 %), želje med preizkusom (`fw_share` 2 / 3 / 5 %, `fw_bask` 5 / 6 / 8 €), strošek preizkusa brez nakupa `c_trial` 0,40 €, strežnik brez brezplačnih družin, AI mediji videzov štejejo tudi preizkuse brez nakupa (eksponent omejen na 20.000 zaradi `#NUM!` v LibreOffice); primer družine začne s preizkusom. Rezultat: osnovno 3,38 mio € (prej 3,40), previdno 0,69, optimistično 12,72 (prej 12,95). Število kupcev izziva ostaja nespremenjena predpostavka.
+- Investitorski deck za pošiljanje v8.5 (graf + številke) in odrski deck v12 (kartica »7-day trial« namesto »Free pet«) sta v Drive mapi PetPrep; transcript posodobljen. Google Sheet simulacije zamenjan z novo kopijo (stara v mapi OLD).
+- Ni preverjeno: nič od tega ni izmerjeno. Naslednji korak: test pridobivanja (H7) izmeri CAC in delež preizkus → nakup.
+
 ### 2026-12-08 (thread session, opus, `claude/project-thread-u5kk3o`, M5-11 admin MCP server)
 - David: »dajma naredit mcp za našega admina … da lahko sam hodiš gledat info pa napake«. Built `POST /mcp` (MCP Streamable HTTP, stateless JSON, own code — no `laravel/mcp` package), personal superadmin tokens (`admin_mcp_tokens`, SHA-256 only, /admin → MCP access + `admin:mcp-token`), audit log `admin_mcp_calls` (`admin-mcp:prune` 03:59 UTC), 14 read-only tools (health, errors, failed jobs, app errors, log tail, stats, families, users, pets, AI media). Users (parents and children) only as ids — no names / e-mails leave the server. Static header instead of OAuth (claude.ai custom connectors support `static_headers`). Test `AdminMcpTest`. Runbook `docs/engineering/ADMIN_MCP.md`.
 - Not verified on production (reaches it with the next deploy; David creates the token + connector — §1b). Not done: write tools (only on David's request), OAuth.
@@ -378,7 +383,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 ### 2026-12-05 (thread session, opus, docs only, `claude/project-thread-vo07xp`)
 - (dopolnitev) Preglednica dobila zavihek »Kako brati« in razlage / komentarje v slovenščini (David: »ga slabo razumem«); številke nespremenjene.
-- **5-letna simulacija prihodkov** `docs/business/REVENUE_SIMULATION_5Y.md` + preglednica (zavihek Predpostavke, 3 scenariji, primer družine, 30 naključnih družin) in graf v `docs/business/simulation/`. Osnovno: 3,4 mio € neto v 5 letih (previdno 0,69, optimistično 12,95) — vse predpostavke. Ni verificirano z nobenim merjenjem. Naslednji korak: test pridobivanja (CAC), nato popraviti predpostavke.
+- **5-letna simulacija prihodkov** `docs/business/REVENUE_SIMULATION_5Y.md` + preglednica (zavihek Predpostavke, 3 scenariji, primer družine, 30 naključnih družin) in graf v `docs/business/simulation/`. Osnovno: 3,38 mio € neto v 5 letih (previdno 0,69, optimistično 12,72; preračunano 8. 12. 2026 za 7-dnevni preizkus namesto brezplačnega mešančka) — vse predpostavke. Ni verificirano z nobenim merjenjem. Naslednji korak: test pridobivanja (CAC), nato popraviti predpostavke.
 
 ### 2026-12-05 (thread session, opus, docs, `claude/chapters-spec-1796478204`)
 - **CHAPTERS_SPEC.md** (osnutek poglavij 2 in 3, odprta O1–O7 s priporočili), BUSINESS_MODEL §5a projekcija (+17–33 % neto na družino, predpostavke), REVENUE_MODELS R6, INVESTORS + PARENTS (načrt), DECISIONS. Spletna stran (ločen PR v pet-prep-website): cene (poglavja kot načrt), »Moj pravi ljubljenček« brez izziva, /investors — čaka Davidov pregled besedil pred merge. **Naslednje:** David odgovori na O1–O7.
