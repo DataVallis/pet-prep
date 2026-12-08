@@ -588,6 +588,8 @@ class VetRecoveryService
             $out[$r->pet_id][CarbonImmutable::instance($r->illness_started_at)->utc()->toIso8601String()] = [
                 'shared' => $shared,
                 'lesson_children' => $r->lessons->pluck('user_id')->filter()->map(fn ($id) => (int) $id)->values()->all(),
+                // The pet score keeps a passed lesson of a child deleted since (user_id null) — no rewritten history.
+                'lesson_any' => $r->lessons->isNotEmpty(),
             ];
         }
 

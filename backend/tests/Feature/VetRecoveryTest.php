@@ -249,3 +249,38 @@ it('decides one »medicine due« push to the children when a dose window opens',
     expect($rows)->toHaveCount(1)
         ->and($rows[0]->metric)->toStartWith('dose:');
 });
+
+it('keeps a passed lesson of a deleted child (user_id null on delete) in the pet score', function () {
+    [, $child, $pet] = vrFamily();
+    vrAt('2026-12-08 15:00');
+    vrMakeIll($pet);
+    actingAsRole($child);
+    $this->postJson('/api/child/pet/recovery/lesson/start')->assertOk();
+    vrAnswer($child);
+
+    $recovery = PetRecovery::where('pet_id', $pet->id)->sole();
+    $key = CarbonImmutable::instance($recovery->illness_started_at)->utc();
+    $pointsAfter = fn () => CareScoreService::illnessPenalty(['recoveries' => app(VetRecoveryService::class)->recoveryPoints([$pet->id])], $pet, [$key], null);
+    expect($pointsAfter())->toBe(7);
+
+    // FK null on delete: the lesson row stays without its child, the pet score doesn't change.
+    PetRecoveryLesson::where('recovery_id', $recovery->id)->update(['user_id' => null]);
+    expect($pointsAfter())->toBe(7)
+        ->and(CareScoreService::illnessPenalty(['recoveries' => app(VetRecoveryService::class)->recoveryPoints([$pet->id])], $pet, [$key], $child->id))->toBe(10);
+});
+
+it('refuses the child routes to a parent and the dose while the parent paused the game', function () {
+    [$parent, $child, $pet] = vrFamily();
+    vrAt('2026-12-08 15:00');
+    vrMakeIll($pet);
+
+    actingAsRole($parent);
+    $this->postJson('/api/child/pet/recovery/lesson/start')->assertForbidden();
+    $this->postJson('/api/child/pet/recovery/dose', ['form' => 'tablet'])->assertForbidden();
+
+    vrAt('2026-12-10 07:30');
+    app(VetRecoveryService::class)->processDue();
+    $pet->refresh()->forceFill(['is_hard_stopped' => true])->save();
+    actingAsRole($child);
+    $this->postJson('/api/child/pet/recovery/dose', ['form' => 'tablet'])->assertStatus(423);
+});

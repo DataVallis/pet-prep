@@ -873,7 +873,7 @@ class CareScoreService
             $r = $board['recoveries'][$pet->id][$at->utc()->toIso8601String()] ?? null;
             $back = 0;
             if ($r !== null) {
-                $lesson = $childId === null ? $r['lesson_children'] !== [] : in_array($childId, $r['lesson_children'], true);
+                $lesson = $childId === null ? ($r['lesson_any'] ?? $r['lesson_children'] !== []) : in_array($childId, $r['lesson_children'], true);
                 $back = $r['shared'] + ($lesson ? VetRecoveryService::POINTS_PER_PART : 0);
             }
             $penalty += max(1, self::ILLNESS_PENALTY - $back);

@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Schema;
  * New tables only (expand). Only illnesses that start after this migration get a
  * recovery (David: »Samo nove bolezni«); older illnesses keep −10.
  * Push type `medicine_due` (a dose window opened) is added to the constraint.
+ * Rollback deletes the `medicine_due` push rows (the constraint can't hold them otherwise).
  */
 return new class extends Migration
 {
