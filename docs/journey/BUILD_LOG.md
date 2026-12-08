@@ -14,6 +14,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 **Zakaj:** ovratnica je stvar, ki si jo otrok zaželi in jo starš kupi; če se pojavi sama, je to zmedeno in razvrednoti nakup.
 **Za koga:** 🛠 tehnična publika — video modeli dodajajo stvari, ki jih nihče ni zahteval; pomaga negativni poziv + preverjanje vsakega posnetka z drugim AI-modelom. 👩 starši — kar kupite, je res nekaj posebnega.
 
+## 2026-12-07 — Najstnik je trmast
+
+**Kaj:** v poglavju 2 se kuža nauči treh novih ukazov — »K nogi«, »Pusti« in »Počakaj« — in postane trmast: ukaz, ki ga že zna, včasih preprosto preskoči. Trma izgine, če otrok vadi vsaj štiri dni v tednu.
+**Zakaj je pomembno:** številka ni izmišljena — raziskava Asher idr. (2020) je pokazala, da psi pri osmih mesecih skrbnika ubogajo redkeje (2,14-krat večji obeti neubogljivosti). Otrok se nauči, da doslednost premaga trmo.
+**Za koga:** 👩 *starši* — »najstnik ni poreden, samo preizkuša — tako kot pravi pes«; 🧒 *otroci* — »vadi vsak dan in kuža te bo spet poslušal«; 💼 — vsebina drugega plačljivega poglavja; 🛠 — trma kot razmerje obetov, pogojeno z doslednostjo.
+
 ## 2026-12-07 — Teden zastonj namesto mešančka za vedno
 
 **Kaj:** strežnik zna 7-dnevni preizkus: v novi aplikaciji je vsak nov ljubljenček (katerakoli pasma, tudi mešanček) na 12-tedenskem izzivu, prvi v družini pa ima 7 dni brezplačno s celotno igro in vsemi videi. Potem kuža spi, dokler starš ne kupi, in se nato nadaljuje, kjer je ostal. En preizkus na družino, opomniki samo staršem.

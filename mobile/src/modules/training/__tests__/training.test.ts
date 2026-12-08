@@ -186,3 +186,22 @@ describe('texts', () => {
     ]);
   });
 });
+
+describe('M6-C02 teen commands', () => {
+  const entry = (command: string, progress = 0) => ({ command, progress, learned: false, last_practised_at: null, learned_at: null });
+
+  it('keeps the four base commands for a chapter-1 pet and adds no teen command', () => {
+    const t = readPetTraining({ enabled: true, commands: [entry('sit', 40)], today_done: false, session: null });
+    expect(t.commands.map((c) => c.command)).toEqual(['sit', 'come', 'place', 'potty']);
+  });
+
+  it('shows the teen commands the server lists (chapter 2), after the base ones', () => {
+    const t = readPetTraining({
+      enabled: true,
+      commands: [entry('wait', 10), entry('sit', 100), entry('heel'), entry('leave')],
+      today_done: false,
+      session: null,
+    });
+    expect(t.commands.map((c) => c.command)).toEqual(['sit', 'come', 'place', 'potty', 'heel', 'leave', 'wait']);
+  });
+});

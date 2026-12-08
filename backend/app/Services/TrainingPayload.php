@@ -47,8 +47,8 @@ use Illuminate\Support\Collection;
 final class TrainingPayload
 {
     /**
-     * @param  list<array{command: 'sit'|'come'|'place'|'potty', progress: int, learned: bool, last_practised_at: string|null, learned_at: string|null}>  $commands
-     * @param  array{id: string, command: 'sit'|'come'|'place'|'potty', started_at: string, ends_at: string, expires_at: string, mine: bool, duration_ms: int|null, praise_window_ms: int|null, min_reaction_ms: int|null, trials: list<array{index: int, cue_at_ms: int, obeys: bool, perform_at_ms?: int|null, obey_at_ms: int|null, window_end_ms: int|null, release_at_ms?: int|null}>|null, rules_version?: int, mask_ms?: int, round_break_ms?: int, round_breaks_ms?: list<int>, rounds?: list<array{round: int, first_index: int, last_index: int, start_ms: int, end_ms: int}>}|null  $session
+     * @param  list<array{command: 'sit'|'come'|'place'|'potty'|'heel'|'leave'|'wait', progress: int, learned: bool, last_practised_at: string|null, learned_at: string|null}>  $commands
+     * @param  array{id: string, command: 'sit'|'come'|'place'|'potty'|'heel'|'leave'|'wait', started_at: string, ends_at: string, expires_at: string, mine: bool, duration_ms: int|null, praise_window_ms: int|null, min_reaction_ms: int|null, trials: list<array{index: int, cue_at_ms: int, obeys: bool, perform_at_ms?: int|null, obey_at_ms: int|null, window_end_ms: int|null, release_at_ms?: int|null}>|null, rules_version?: int, mask_ms?: int, round_break_ms?: int, round_breaks_ms?: list<int>, rounds?: list<array{round: int, first_index: int, last_index: int, start_ms: int, end_ms: int}>}|null  $session
      */
     public function __construct(
         public readonly bool $enabled,
@@ -131,13 +131,14 @@ final class TrainingPayload
 
     /**
      * @param  Collection<string, PetTrainingSkill>  $skills
-     * @return list<array{command: 'sit'|'come'|'place'|'potty', progress: int, learned: bool, last_practised_at: string|null, learned_at: string|null}>
+     * @return list<array{command: 'sit'|'come'|'place'|'potty'|'heel'|'leave'|'wait', progress: int, learned: bool, last_practised_at: string|null, learned_at: string|null}>
      */
     private static function commandsOf(Pet $pet, $skills, ?string $tz = null): array
     {
         $tz ??= $pet->effectiveTimezone();
         $out = [];
-        foreach (TrainingCommand::cases() as $command) {
+        // M6-C02: the teen commands only for a pet in chapter ≥ 2.
+        foreach (TrainingCommand::forPet($pet) as $command) {
             $skill = $skills->get($command->value);
             $progress = Pet::displayValue((float) ($skill->progress ?? 0.0));
             $out[] = [
@@ -162,7 +163,7 @@ final class TrainingPayload
     /**
      * Full object for the child state.
      *
-     * @return array{enabled: bool, commands: list<array{command: 'sit'|'come'|'place'|'potty', progress: int, learned: bool, last_practised_at: string|null, learned_at: string|null}>, today_done: bool, session: array{id: string, command: 'sit'|'come'|'place'|'potty', started_at: string, ends_at: string, expires_at: string, mine: bool, duration_ms: int|null, praise_window_ms: int|null, min_reaction_ms: int|null, trials: list<array{index: int, cue_at_ms: int, obeys: bool, perform_at_ms?: int|null, obey_at_ms: int|null, window_end_ms: int|null, release_at_ms?: int|null}>|null, rules_version?: int, mask_ms?: int, round_break_ms?: int, round_breaks_ms?: list<int>, rounds?: list<array{round: int, first_index: int, last_index: int, start_ms: int, end_ms: int}>}|null, session_seconds: int, daily_budget_seconds: int, daily_budget_left_seconds: int, children_sharing: int, my_share_seconds: int, my_seconds_left: int, treat_token: bool}
+     * @return array{enabled: bool, commands: list<array{command: 'sit'|'come'|'place'|'potty'|'heel'|'leave'|'wait', progress: int, learned: bool, last_practised_at: string|null, learned_at: string|null}>, today_done: bool, session: array{id: string, command: 'sit'|'come'|'place'|'potty'|'heel'|'leave'|'wait', started_at: string, ends_at: string, expires_at: string, mine: bool, duration_ms: int|null, praise_window_ms: int|null, min_reaction_ms: int|null, trials: list<array{index: int, cue_at_ms: int, obeys: bool, perform_at_ms?: int|null, obey_at_ms: int|null, window_end_ms: int|null, release_at_ms?: int|null}>|null, rules_version?: int, mask_ms?: int, round_break_ms?: int, round_breaks_ms?: list<int>, rounds?: list<array{round: int, first_index: int, last_index: int, start_ms: int, end_ms: int}>}|null, session_seconds: int, daily_budget_seconds: int, daily_budget_left_seconds: int, children_sharing: int, my_share_seconds: int, my_seconds_left: int, treat_token: bool}
      */
     public function toArray(): array
     {
@@ -172,7 +173,7 @@ final class TrainingPayload
             /**
              * Every command with displayed progress 0–100 (empty when not enabled).
              *
-             * @var list<array{command: 'sit'|'come'|'place'|'potty', progress: int, learned: bool, last_practised_at: string|null, learned_at: string|null}>
+             * @var list<array{command: 'sit'|'come'|'place'|'potty'|'heel'|'leave'|'wait', progress: int, learned: bool, last_practised_at: string|null, learned_at: string|null}>
              */
             'commands' => $this->commands,
             // A session was completed today (the daily training routine).
@@ -181,7 +182,7 @@ final class TrainingPayload
              * The running session (any caretaker), `mine` = started by this child; else null.
              * For `mine` also the schedule (duration_ms, praise_window_ms, min_reaction_ms, trials) to resume.
              *
-             * @var array{id: string, command: 'sit'|'come'|'place'|'potty', started_at: string, ends_at: string, expires_at: string, mine: bool, duration_ms: int|null, praise_window_ms: int|null, min_reaction_ms: int|null, trials: list<array{index: int, cue_at_ms: int, obeys: bool, perform_at_ms?: int|null, obey_at_ms: int|null, window_end_ms: int|null, release_at_ms?: int|null}>|null, rules_version?: int, mask_ms?: int, round_break_ms?: int, round_breaks_ms?: list<int>, rounds?: list<array{round: int, first_index: int, last_index: int, start_ms: int, end_ms: int}>}|null
+             * @var array{id: string, command: 'sit'|'come'|'place'|'potty'|'heel'|'leave'|'wait', started_at: string, ends_at: string, expires_at: string, mine: bool, duration_ms: int|null, praise_window_ms: int|null, min_reaction_ms: int|null, trials: list<array{index: int, cue_at_ms: int, obeys: bool, perform_at_ms?: int|null, obey_at_ms: int|null, window_end_ms: int|null, release_at_ms?: int|null}>|null, rules_version?: int, mask_ms?: int, round_break_ms?: int, round_breaks_ms?: list<int>, rounds?: list<array{round: int, first_index: int, last_index: int, start_ms: int, end_ms: int}>}|null
              */
             'session' => $this->session,
             // At most this many seconds per session (the budget reserves it at the start; the started
@@ -210,14 +211,14 @@ final class TrainingPayload
     /**
      * Summary for the parent dashboard and PetUpdated ("Kuža zna: sedi ✓, pridi 60 %").
      *
-     * @return array{enabled: bool, commands: list<array{command: 'sit'|'come'|'place'|'potty', progress: int, learned: bool, last_practised_at: string|null, learned_at: string|null}>, today_done: bool, session_active: bool}
+     * @return array{enabled: bool, commands: list<array{command: 'sit'|'come'|'place'|'potty'|'heel'|'leave'|'wait', progress: int, learned: bool, last_practised_at: string|null, learned_at: string|null}>, today_done: bool, session_active: bool}
      */
     public function summary(): array
     {
         return [
             'enabled' => $this->enabled,
             /**
-             * @var list<array{command: 'sit'|'come'|'place'|'potty', progress: int, learned: bool, last_practised_at: string|null, learned_at: string|null}>
+             * @var list<array{command: 'sit'|'come'|'place'|'potty'|'heel'|'leave'|'wait', progress: int, learned: bool, last_practised_at: string|null, learned_at: string|null}>
              */
             'commands' => $this->commands,
             'today_done' => $this->todayDone,

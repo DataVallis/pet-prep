@@ -40,6 +40,16 @@ enum PetPhaseClip: string
     case SchoolPottyAttention = 'school_potty_attention';
     case SchoolPottyPerforming = 'school_potty_performing';
     case SchoolPottySuccess = 'school_potty_success';
+    // M6-C02: chapter-2 teen commands (made only for a pet in chapter ≥ 2 — MediaEntitlementService).
+    case SchoolHeelAttention = 'school_heel_attention';
+    case SchoolHeelPerforming = 'school_heel_performing';
+    case SchoolHeelSuccess = 'school_heel_success';
+    case SchoolLeaveAttention = 'school_leave_attention';
+    case SchoolLeavePerforming = 'school_leave_performing';
+    case SchoolLeaveSuccess = 'school_leave_success';
+    case SchoolWaitAttention = 'school_wait_attention';
+    case SchoolWaitPerforming = 'school_wait_performing';
+    case SchoolWaitSuccess = 'school_wait_success';
     case BallWaiting = 'ball_waiting';
     case BallRunning = 'ball_running';
     case BallFetching = 'ball_fetching';
@@ -117,6 +127,10 @@ enum PetPhaseClip: string
             TrainingCommand::Come => PetPose::Come,
             TrainingCommand::Place => PetPose::Place,
             TrainingCommand::Potty => PetPose::Door,
+            // M6-C02: the teen commands end in an existing pose (no new pose images).
+            TrainingCommand::Heel => PetPose::Come,
+            TrainingCommand::Leave => PetPose::Sit,
+            TrainingCommand::Wait => PetPose::Door,
         };
     }
 
@@ -186,12 +200,18 @@ enum PetPhaseClip: string
                     TrainingCommand::Come => 'hears the command and walks toward the camera with natural steps, the legs moving one after the other, then stops close in front of it and looks up; one smooth natural movement that starts right away, the body and legs keep their shape the whole time',
                     TrainingCommand::Place => 'hears the command, walks to the dog mat with natural steps, steps onto it, then lowers itself front legs first and lies down on it; one smooth natural movement that starts right away, the body and legs keep their shape the whole time',
                     TrainingCommand::Potty => 'hears the command, turns and walks to the door with natural steps and stops there with the nose close to the door; one smooth natural movement that starts right away, the body and legs keep their shape the whole time',
+                    TrainingCommand::Heel => 'hears the command and walks calmly toward the camera with natural steps on a loose lead, staying close and not pulling, then stops close in front of it and looks up; one smooth natural movement that starts right away, the body and legs keep their shape the whole time',
+                    TrainingCommand::Leave => 'sniffs toward a dog treat lying on the floor, hears the command, turns its head away from the treat, sits down and looks up at the camera instead, leaving the treat where it is; one smooth natural movement that starts right away, the body and legs keep their shape the whole time',
+                    TrainingCommand::Wait => 'hears the command, walks to the closed door with natural steps and sits down calmly in front of it, waiting and not trying to go through; one smooth natural movement that starts right away, the body and legs keep their shape the whole time',
                 },
                 default => match ($command) {
                     TrainingCommand::Sit => 'stays sitting proudly, looking up at the camera happily, the tail wagging clearly across the floor, the head tilting, not getting up',
                     TrainingCommand::Come => 'stays close in front of the camera, looking up happily, the tail wagging hard, the body wiggling with joy, not walking away',
                     TrainingCommand::Place => 'stays lying on the mat, happy and proud, the tail wagging clearly, the head lifting and turning, not getting up',
                     TrainingCommand::Potty => 'waits at the door, looking back at the camera happily, the tail wagging clearly, staying there',
+                    TrainingCommand::Heel => 'stays close in front of the camera, calm and proud, looking up happily, the tail wagging, not walking away',
+                    TrainingCommand::Leave => 'stays sitting proudly, looking up at the camera happily, the tail wagging clearly across the floor, the head tilting, not getting up',
+                    TrainingCommand::Wait => 'stays sitting calmly at the door, looking back at the camera happily, the tail wagging clearly, staying there',
                 },
             };
         }

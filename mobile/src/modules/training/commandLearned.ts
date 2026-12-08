@@ -17,7 +17,7 @@ import type { MediaMode } from '@/modules/petMedia/statePlayer';
 import { isTrainingCommand, TRAINING_STRINGS, TRAINING_COMMANDS, type CommandLearned, type CommandProgress, type TrainingCommand } from '@/modules/training/training';
 
 /** The end pose of each command (same key as the school's `COMMAND_POSE`). */
-const COMMAND_POSE: Record<TrainingCommand, string> = { sit: 'sit', come: 'come', place: 'place', potty: 'door' };
+const COMMAND_POSE: Record<TrainingCommand, string> = { sit: 'sit', come: 'come', place: 'place', potty: 'door', heel: 'come', leave: 'sit', wait: 'door' };
 
 /** The milestone of THIS result, or null (the result screen stays as it was). */
 export function milestoneFor(learned: CommandLearned | null | undefined, resultCommand: TrainingCommand): CommandLearned | null {

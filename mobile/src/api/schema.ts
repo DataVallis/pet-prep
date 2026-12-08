@@ -4081,6 +4081,9 @@ export interface components {
              *     | `come` <br/> "Pridi" (recall). |
              *     | `place` <br/> "Prostor" (go to your place / stay there). Reduces chewing (proposal). |
              *     | `potty` <br/> "Lulat zunaj" (house training). Reduces puppy accidents (proposal). |
+             *     | `heel` <br/> "K nogi" (heel — walks at the child's side). |
+             *     | `leave` <br/> "Pusti" (leave it — turns away from food on the floor). |
+             *     | `wait` <br/> "Počakaj" (wait at the door until released). |
              */
             command: components["schemas"]["TrainingCommand"];
             /** @description GAMES_SPEC §7.2: the school rules the app implements (1 = v1, 2 = rounds + mask). */
@@ -4248,9 +4251,12 @@ export interface components {
          *     | `come` <br/> "Pridi" (recall). |
          *     | `place` <br/> "Prostor" (go to your place / stay there). Reduces chewing (proposal). |
          *     | `potty` <br/> "Lulat zunaj" (house training). Reduces puppy accidents (proposal). |
+         *     | `heel` <br/> "K nogi" (heel — walks at the child's side). |
+         *     | `leave` <br/> "Pusti" (leave it — turns away from food on the floor). |
+         *     | `wait` <br/> "Počakaj" (wait at the door until released). |
          * @enum {string}
          */
-        TrainingCommand: "sit" | "come" | "place" | "potty";
+        TrainingCommand: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
         /**
          * UnregisterDeviceRequest
          * @description POST /api/devices/unregister (M3-02, PR #35 review): stop pushes to this
@@ -6523,7 +6529,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -6538,7 +6544,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -6676,7 +6682,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -6762,7 +6768,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -6809,7 +6815,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -7624,7 +7630,7 @@ export interface operations {
                             /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                             commands: {
                                 /** @enum {string} */
-                                command: "sit" | "come" | "place" | "potty";
+                                command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                 progress: number;
                                 learned: boolean;
                                 last_practised_at: string | null;
@@ -7639,7 +7645,7 @@ export interface operations {
                             session: {
                                 id: string;
                                 /** @enum {string} */
-                                command: "sit" | "come" | "place" | "potty";
+                                command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                 started_at: string;
                                 ends_at: string;
                                 expires_at: string;
@@ -7777,7 +7783,7 @@ export interface operations {
                             session: {
                                 id: string;
                                 /** @enum {string} */
-                                command: "sit" | "come" | "place" | "potty";
+                                command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                 started_at: string;
                                 ends_at: string;
                                 expires_at: string;
@@ -7863,7 +7869,7 @@ export interface operations {
                             session: {
                                 id: string;
                                 /** @enum {string} */
-                                command: "sit" | "come" | "place" | "potty";
+                                command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                 started_at: string;
                                 ends_at: string;
                                 expires_at: string;
@@ -7910,7 +7916,7 @@ export interface operations {
                             session: {
                                 id: string;
                                 /** @enum {string} */
-                                command: "sit" | "come" | "place" | "potty";
+                                command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                 started_at: string;
                                 ends_at: string;
                                 expires_at: string;
@@ -8746,7 +8752,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -8761,7 +8767,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -8899,7 +8905,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -8985,7 +8991,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -9032,7 +9038,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -9866,7 +9872,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -9881,7 +9887,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -10019,7 +10025,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -10105,7 +10111,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -10152,7 +10158,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -10986,7 +10992,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -11001,7 +11007,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -11139,7 +11145,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -11225,7 +11231,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -11272,7 +11278,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -12106,7 +12112,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -12121,7 +12127,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -12259,7 +12265,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -12345,7 +12351,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -12392,7 +12398,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -13226,7 +13232,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -13241,7 +13247,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -13379,7 +13385,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -13465,7 +13471,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -13512,7 +13518,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -14350,7 +14356,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -14365,7 +14371,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -14503,7 +14509,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -14589,7 +14595,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -14636,7 +14642,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -15474,7 +15480,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -15489,7 +15495,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -15627,7 +15633,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -15713,7 +15719,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -15760,7 +15766,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -16598,7 +16604,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -16613,7 +16619,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -16751,7 +16757,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -16837,7 +16843,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -16884,7 +16890,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -17722,7 +17728,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -17737,7 +17743,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -17875,7 +17881,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -17961,7 +17967,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -18008,7 +18014,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -18846,7 +18852,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -18861,7 +18867,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -18999,7 +19005,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -19085,7 +19091,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -19132,7 +19138,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -19966,7 +19972,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -19981,7 +19987,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -20119,7 +20125,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -20205,7 +20211,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -20252,7 +20258,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -21086,7 +21092,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -21101,7 +21107,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -21239,7 +21245,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -21325,7 +21331,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -21372,7 +21378,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -22210,7 +22216,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -22225,7 +22231,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -22363,7 +22369,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -22449,7 +22455,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -22496,7 +22502,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -23330,7 +23336,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -23345,7 +23351,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -23483,7 +23489,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -23569,7 +23575,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -23616,7 +23622,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -24454,7 +24460,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -24469,7 +24475,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -24607,7 +24613,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -24693,7 +24699,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -24740,7 +24746,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -25574,7 +25580,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -25589,7 +25595,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -25727,7 +25733,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -25813,7 +25819,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -25860,7 +25866,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -26698,7 +26704,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -26713,7 +26719,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -26851,7 +26857,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -26937,7 +26943,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -26984,7 +26990,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -27822,7 +27828,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -27837,7 +27843,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -27975,7 +27981,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -28061,7 +28067,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -28108,7 +28114,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -28946,7 +28952,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -28961,7 +28967,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -29099,7 +29105,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -29185,7 +29191,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -29232,7 +29238,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -30070,7 +30076,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -30085,7 +30091,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -30223,7 +30229,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -30309,7 +30315,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -30356,7 +30362,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -31194,7 +31200,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -31209,7 +31215,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -31347,7 +31353,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -31433,7 +31439,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -31480,7 +31486,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -32786,7 +32792,7 @@ export interface operations {
                              * @description School milestone (David 2026-11-28): the learned command of a `command_learned` row, else null.
                              * @enum {string|null}
                              */
-                            command: "sit" | "come" | "place" | "potty" | null;
+                            command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait" | null;
                         }[];
                         weekly_performance: {
                             date: string;
@@ -33008,7 +33014,7 @@ export interface operations {
                                     enabled: boolean;
                                     commands: {
                                         /** @enum {string} */
-                                        command: "sit" | "come" | "place" | "potty";
+                                        command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                         progress: number;
                                         learned: boolean;
                                         last_practised_at: string | null;
@@ -33676,7 +33682,7 @@ export interface operations {
                                     enabled: boolean;
                                     commands: {
                                         /** @enum {string} */
-                                        command: "sit" | "come" | "place" | "potty";
+                                        command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                         progress: number;
                                         learned: boolean;
                                         last_practised_at: string | null;
@@ -34166,7 +34172,7 @@ export interface operations {
                              * @description School milestone (David 2026-11-28): the learned command of a `command_learned` row, else null.
                              * @enum {string|null}
                              */
-                            command: "sit" | "come" | "place" | "potty" | null;
+                            command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait" | null;
                         }[];
                         meta: {
                             current_page: number;
@@ -36172,7 +36178,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -36187,7 +36193,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -36325,7 +36331,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -36411,7 +36417,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -36458,7 +36464,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -37274,7 +37280,7 @@ export interface operations {
                                 /** @description Every command with displayed progress 0–100 (empty when not enabled). */
                                 commands: {
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     progress: number;
                                     learned: boolean;
                                     last_practised_at: string | null;
@@ -37289,7 +37295,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -37427,7 +37433,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -37513,7 +37519,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;
@@ -37560,7 +37566,7 @@ export interface operations {
                                 session: {
                                     id: string;
                                     /** @enum {string} */
-                                    command: "sit" | "come" | "place" | "potty";
+                                    command: "sit" | "come" | "place" | "potty" | "heel" | "leave" | "wait";
                                     started_at: string;
                                     ends_at: string;
                                     expires_at: string;

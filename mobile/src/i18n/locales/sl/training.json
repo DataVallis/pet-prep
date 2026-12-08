@@ -119,6 +119,27 @@
         "obeys": "Kuža lula zunaj.",
         "ignores": "Kuža gleda metuljčka …",
         "lower": "lulat zunaj"
+      },
+      "heel": {
+        "name": "K nogi",
+        "cue": "K nogi!",
+        "obeys": "Kuža lepo hodi ob tebi.",
+        "ignores": "Kuža vleče naprej …",
+        "lower": "k nogi"
+      },
+      "leave": {
+        "name": "Pusti",
+        "cue": "Pusti!",
+        "obeys": "Kuža se obrne stran od priboljška.",
+        "ignores": "Kuža voha priboljšek …",
+        "lower": "pusti"
+      },
+      "wait": {
+        "name": "Počakaj",
+        "cue": "Počakaj!",
+        "obeys": "Kuža mirno čaka pri vratih.",
+        "ignores": "Kuža bi rad stekel ven …",
+        "lower": "počakaj"
       }
     },
     "milestone": {
@@ -156,7 +177,10 @@
       "sit": "Kuža voha",
       "come": "Kuža ostane na mestu",
       "place": "Kuža se raje igra",
-      "potty": "Kuža gleda metuljčka"
+      "potty": "Kuža gleda metuljčka",
+      "heel": "Kuža vleče naprej",
+      "leave": "Kuža voha priboljšek",
+      "wait": "Kuža bi rad stekel ven"
     },
     "wait": "Počakaj",
     "waitA11yHint": "Kuža ne uboga — počakaj.",

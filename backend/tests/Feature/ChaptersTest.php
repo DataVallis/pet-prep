@@ -1,13 +1,19 @@
 <?php
 
+use App\Enums\CareRefusal;
 use App\Enums\CertificateOutcome;
 use App\Enums\CertificateReason;
 use App\Enums\ChaptersMode;
+use App\Enums\PetPhaseClip;
 use App\Enums\PetPlan;
+use App\Enums\PetPose;
+use App\Enums\TrainingCommand;
 use App\Models\ChallengeCertificate;
 use App\Models\ChapterCredit;
 use App\Models\Pet;
 use App\Models\PetDailyRoutine;
+use App\Models\PetTrainingSession;
+use App\Models\PetTrainingSkill;
 use App\Models\User;
 use App\Services\AppSettingsService;
 use App\Services\CertificatePdfRenderer;
@@ -16,6 +22,8 @@ use App\Services\ChallengeService;
 use App\Services\ChapterService;
 use App\Services\LifeStageService;
 use App\Services\PetBirthdayService;
+use App\Services\TrainingPayload;
+use App\Services\TrainingService;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
@@ -23,6 +31,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Random\Engine\Xoshiro256StarStar;
+use Random\Randomizer;
 
 use function Pest\Laravel\getJson;
 use function Pest\Laravel\postJson;
@@ -378,5 +388,93 @@ describe('chapter 2 certificate', function () {
             'care_score' => 90, 'number' => 'PP-2027-000001', 'completed_local_date' => '2027-03-07', 'species' => 'dog', 'chapter' => 2,
         ]);
         expect(CertificatePdfRenderer::pageCount($pdf))->toBe(1);
+    });
+});
+
+describe('M6-C02 teen commands and stubbornness', function () {
+    function chapStartChapterTwo(): array
+    {
+        chapSwitch();
+        [$parent, $child, $pet] = chapFinishChapterOne();
+        DB::table('pets')->where('id', $pet->id)->update(['training_enabled' => true]);
+        chapAt('2027-01-10 10:00:00');
+        chapBuy($parent);
+        app(ChapterService::class)->start($pet->fresh(), $parent, 'petprep_chapter_2', 'tx-ch2');
+
+        return [$parent, $child, $pet->fresh()];
+    }
+
+    it('lists the teen commands only for a pet in chapter 2', function () {
+        [, , $pet] = chapFamily(['training_enabled' => true]);
+        $commands = fn (Pet $p) => array_column(TrainingPayload::summaryFor($p)->toArray()['commands'], 'command');
+        expect($commands($pet))->toBe(['sit', 'come', 'place', 'potty'])
+            ->and(TrainingCommand::forPet($pet))->toHaveCount(4);
+
+        [, , $two] = chapStartChapterTwo();
+        expect($commands($two))->toBe(['sit', 'come', 'place', 'potty', 'heel', 'leave', 'wait']);
+    });
+
+    it('refuses a teen command for a chapter-1 pet', function () {
+        [, $child, $pet] = chapFamily(['training_enabled' => true]);
+        chapAt('2026-10-10 10:00:00');
+        $result = app(TrainingService::class)->start($pet->fresh(), $child, TrainingCommand::Heel, now());
+        expect($result['refusal'])->toBe(CareRefusal::TrainingNotAvailable)
+            ->and($result['session'])->toBeNull();
+    });
+
+    it('entitles the teen school clips only from chapter 2', function () {
+        [, , $pet] = chapFamily(['training_enabled' => true]);
+        $teen = fn (Pet $p) => collect(PetPhaseClip::cases())->filter(fn (PetPhaseClip $c) => $c->command()?->isTeen() === true);
+        expect($teen($pet)->count())->toBe(9)
+            ->and(PetPhaseClip::commandPose(TrainingCommand::Wait))->toBe(PetPose::Door);
+    });
+
+    it('a teenager is stubborn unless the school was practised on 4 of the last 7 days', function () {
+        [, $child, $pet] = chapStartChapterTwo();
+        $service = app(TrainingService::class);
+        $first = chapFamily(['training_enabled' => true])[2];
+        expect($service->teenStubborn($first, '2027-01-12'))->toBeFalse() // chapter 1: never
+            ->and($service->teenStubborn($pet, '2027-01-12'))->toBeTrue();
+
+        foreach (['2027-01-08', '2027-01-09', '2027-01-11', '2027-01-12'] as $day) {
+            PetTrainingSession::create([
+                'public_id' => (string) Str::uuid(), 'pet_id' => $pet->id, 'user_id' => $child->id, 'command' => 'sit',
+                'local_date' => $day, 'started_at' => $day.' 10:00:00', 'ends_at' => $day.' 10:01:00', 'expires_at' => $day.' 10:02:00',
+                'duration_ms' => 60000, 'schedule' => [], 'status' => PetTrainingSession::STATUS_COMPLETED, 'progress_before' => 100,
+            ]);
+        }
+        // 01-06 … 01-12: four practice days → consistent; 01-09 … 01-15: three → stubborn again.
+        expect($service->teenStubborn($pet, '2027-01-12'))->toBeFalse()
+            ->and($service->teenStubborn($pet, '2027-01-15'))->toBeTrue();
+    });
+
+    it('stubbornness lowers the obey chance of a trained dog (90 % → about 81 % per cue)', function () {
+        $obeys = function (float $odds): float {
+            $n = 0;
+            $total = 0;
+            $rng = new Randomizer(new Xoshiro256StarStar(str_repeat('a', 32)));
+            for ($i = 0; $i < 400; $i++) {
+                foreach (app(TrainingService::class)->schedule(100, $rng, stubbornOdds: $odds)['trials'] as $t) {
+                    $n += $t['obeys'] ? 1 : 0;
+                    $total++;
+                }
+            }
+
+            return $n / $total;
+        };
+        // Every session keeps at least one »ignores« cue, so the base rate is below 90 %.
+        $base = $obeys(1.0);
+        $teen = $obeys(TrainingService::TEEN_STUBBORN_ODDS);
+        expect($teen)->toBeLessThan($base - 0.04)->toBeGreaterThan($base - 0.15);
+    });
+
+    it('the chapter-2 milestone needs all three teen commands learned', function () {
+        [, , $pet] = chapStartChapterTwo();
+        $chapters = app(ChapterService::class);
+        expect($chapters->milestoneMet($pet))->toBeFalse();
+        foreach (TrainingCommand::teen() as $command) {
+            PetTrainingSkill::create(['pet_id' => $pet->id, 'command' => $command->value, 'progress' => 100, 'sessions_completed' => 5, 'learned_at' => now()]);
+        }
+        expect($chapters->milestoneMet($pet))->toBeTrue();
     });
 });

@@ -178,6 +178,17 @@ class TrainingService
 
     public const OBEY_CHANCE_TRAINED = 0.9;
 
+    /**
+     * Chapter 2 »Najstnik« stubbornness (M6-C02, CHAPTERS_SPEC §3.1, David's decision card
+     * 2026-12-07): for a learned command the odds of NOT obeying are multiplied by this — Asher et
+     * al. 2020 (Biol. Lett. 16: 20200097): adolescent dogs at 8 months had 2.14 × the odds of
+     * repeatedly not responding to »sit« from their caregiver (vs 5 months). Trained 90 % → 81 %.
+     */
+    public const TEEN_STUBBORN_ODDS = 2.14;
+
+    /** Consistency pays (§3.1): practised on at least this many of the last 7 local days → no stubbornness. */
+    public const TEEN_CONSISTENT_DAYS = 4;
+
     /** TTL: a finish is accepted until this long after the scheduled end. */
     public const FINISH_GRACE_SECONDS = 60;
 
@@ -644,6 +655,27 @@ class TrainingService
     }
 
     /**
+     * M6-C02 (CHAPTERS_SPEC §3.1): a pet in chapter ≥ 2 is a stubborn teenager unless the school
+     * was practised (a completed session by anyone) on at least TEEN_CONSISTENT_DAYS of the 7
+     * local days up to $today. Stubbornness touches only the school — never needs, illness or
+     * game over.
+     */
+    public function teenStubborn(Pet $pet, string $today): bool
+    {
+        if ($pet->chapterNumber() < 2) {
+            return false;
+        }
+        $from = CarbonImmutable::parse($today, 'UTC')->subDays(6)->toDateString();
+        $days = PetTrainingSession::where('pet_id', $pet->id)
+            ->where('status', PetTrainingSession::STATUS_COMPLETED)
+            ->whereBetween('local_date', [$from, $today])
+            ->distinct()
+            ->count('local_date');
+
+        return $days < self::TEEN_CONSISTENT_DAYS;
+    }
+
+    /**
      * David 2026-10-28 (home first, school locked): every school phase clip of the pet is
      * shown — or the pet gets none (free / older set / switch off: always ready).
      */
@@ -670,6 +702,11 @@ class TrainingService
             return [...$refusal, 'session' => null];
         }
 
+        // M6-C02: a teen command only in chapter ≥ 2.
+        if (! in_array($command, TrainingCommand::forPet($pet), true)) {
+            return ['refusal' => CareRefusal::TrainingNotAvailable, 'next_allowed_at' => null, 'session' => null];
+        }
+
         $today = $pet->localDate($now);
         $this->learningFactor($pet); // drawn and stored on the first session
         $progress = $this->progressOf($pet, $command);
@@ -678,7 +715,8 @@ class TrainingService
         $rng = $this->scheduleSeed === null
             ? new Randomizer
             : new Randomizer(new Xoshiro256StarStar(hash('sha256', $this->scheduleSeed.'|schedule|'.$now->getTimestamp(), true)));
-        $schedule = $this->schedule($progress, $rng, $timing['performing_ms'], $timing['release_ms'], $rules);
+        $stubborn = PetTrainingSkill::isMasteredProgress($progress) && $this->teenStubborn($pet, $today) ? self::TEEN_STUBBORN_ODDS : 1.0;
+        $schedule = $this->schedule($progress, $rng, $timing['performing_ms'], $timing['release_ms'], $rules, $stubborn);
         $durationMs = $schedule['duration_ms'];
         $endsAt = $now->addMilliseconds($durationMs);
 
@@ -845,7 +883,6 @@ class TrainingService
         return ['refusal' => null, 'session' => $session, 'repeat' => false, 'full' => $round === null, 'learned_at' => $learnedNow ? $now : null];
     }
 
-
     /**
      * School milestone, read-only (QA #1737 M2): the moment `$session` (completed) made the
      * dog learn its command — it started below the threshold and the skill's `learned_at` is
@@ -864,6 +901,7 @@ class TrainingService
 
         return $learnedAt !== null && $learnedAt->equalTo($finishedAt) ? $finishedAt : null;
     }
+
     /**
      * Score taps against a schedule. Taps are assigned to the trial whose
      * slot [cue, next cue) contains them (taps before the first cue are
@@ -972,10 +1010,15 @@ class TrainingService
      *
      * @return array{praise_window_ms: int, min_reaction_ms: int, duration_ms: int, trials: list<array{index: int, cue_at_ms: int, obeys: bool, perform_at_ms: int|null, obey_at_ms: int|null, window_end_ms: int|null, release_at_ms: int|null}>, rules_version?: int, mask_ms?: int, round_break_ms?: int, round_breaks_ms?: list<int>, rounds?: list<array{round: int, first_index: int, last_index: int, start_ms: int, end_ms: int}>}
      */
-    public function schedule(float $progress, Randomizer $rng, int $performingMs = self::DEFAULT_PERFORMING_MS, int $releaseMs = self::DEFAULT_RELEASE_MS, int $rules = self::RULES_V1): array
+    public function schedule(float $progress, Randomizer $rng, int $performingMs = self::DEFAULT_PERFORMING_MS, int $releaseMs = self::DEFAULT_RELEASE_MS, int $rules = self::RULES_V1, float $stubbornOdds = 1.0): array
     {
         $v2 = $rules === self::RULES_V2;
         $chance = self::OBEY_CHANCE_UNTRAINED + (self::OBEY_CHANCE_TRAINED - self::OBEY_CHANCE_UNTRAINED) * max(0.0, min(100.0, $progress)) / 100;
+        if ($stubbornOdds > 1.0) {
+            // M6-C02: the odds of not obeying × $stubbornOdds (TEEN_STUBBORN_ODDS).
+            $odds = $chance / (1 - $chance) / $stubbornOdds;
+            $chance = $odds / (1 + $odds);
+        }
         $performingMs = self::clampPerforming($performingMs);
         $releaseMs = $v2 ? self::MASK_MS : self::clampRelease($releaseMs);
 
