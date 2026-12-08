@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-08 — Kuža brez ovratnice, ki je nihče ni kupil
+
+**Kaj:** AI je Bafu v videu, ko je jedel iz skled, sam od sebe nadel ovratnico s špičkami. Odslej vsak poziv za slike in videe pove, da žival ne nosi ničesar, AI-preverjanje pa tak posnetek zavrne. Ovratnico ima kuža samo, če jo otrok dobi v »Željah«. Pregledali smo 156 zadnjih posnetkov: napaka je bila samo v tem enem.
+**Zakaj:** ovratnica je stvar, ki si jo otrok zaželi in jo starš kupi; če se pojavi sama, je to zmedeno in razvrednoti nakup.
+**Za koga:** 🛠 tehnična publika — video modeli dodajajo stvari, ki jih nihče ni zahteval; pomaga negativni poziv + preverjanje vsakega posnetka z drugim AI-modelom. 👩 starši — kar kupite, je res nekaj posebnega.
+
 ## 2026-12-07 — Najstnik je trmast
 
 **Kaj:** v poglavju 2 se kuža nauči treh novih ukazov — »K nogi«, »Pusti« in »Počakaj« — in postane trmast: ukaz, ki ga že zna, včasih preprosto preskoči. Trma izgine, če otrok vadi vsaj štiri dni v tednu.

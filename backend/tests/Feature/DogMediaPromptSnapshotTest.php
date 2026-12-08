@@ -35,6 +35,8 @@ use App\Services\Media\PetDnaService;
 | Re-recorded on purpose 2026-11-28 (David: mutt »Bafo«'s young image still showed the puppy — stronger
 | stage edit prompts): ONLY the 96 `stage_edit|*` / `v1_stage_edit|*` keys changed (STAGE_EDIT_CHANGES,
 | new EDIT_KEEP, STAGE_EDIT_STYLE); the text-to-image stage cues (`stage_cue*`, `pet_image*`) are unchanged.
+| Re-recorded on purpose 2026-12-08 (David: Bafo's bowls clip grew a studded collar): EVERY image / video prompt
+| and negative changed — the styles end with NO_GEAR (»the animal wears nothing«) and NEGATIVE gained GEAR_NEGATIVE.
 */
 
 const DMP_FIXTURE = __DIR__.'/../Fixtures/dog_media_prompts_snapshot.json';

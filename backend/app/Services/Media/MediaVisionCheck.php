@@ -197,6 +197,16 @@ class MediaVisionCheck
     /** The keys of the item rubrics that judge the OBJECT in the scene (a fail of these in a clip = its start frame is wrong). */
     public const ITEM_PLACEMENT_KEYS = ['item_grounded', 'item_integrated', 'scale_ok'];
 
+    /**
+     * David 2026-12-08 (production: Bafo's bowls clip grew a studded collar mid-clip): the animal
+     * wears nothing — a collar, harness, tag or clothes fails the check. Not for the worn item (the
+     * collar, M6-W06), whose own picture / clip must show exactly that collar. `$clip` = »in any frame«.
+     */
+    private static function gearRule(string $animal, bool $worn = false, bool $clip = false): string
+    {
+        return $worn ? '' : "; the {$animal} wears nothing — no collar, harness, leash, name tag, bandana or clothes".($clip ? ' in any frame' : '');
+    }
+
     /** The item realism questions shared by the key image and the clip rubric (`$animal` = dog | cat). */
     private static function itemQuestions(string $animal, bool $worn = false): string
     {
@@ -252,7 +262,7 @@ class MediaVisionCheck
             ."- same_animal: it is the same {$animal} in every frame (breed, colour, markings).\n"
             ."- action_done: the clip really shows that, with natural movement; when the {$animal} should stay asleep and still, only gentle breathing is right — false if it wakes up, opens its eyes, lifts its head, gets up or wags its tail.\n"
             .self::itemQuestions($animal, $worn)
-            ."- no_artifacts: no visual glitches (flicker, a second animal, people, hands, text, sudden cuts, objects appearing, changing or changing size).\n"
+            .'- no_artifacts: no visual glitches (flicker, a second animal, people, hands, text, sudden cuts, objects appearing, changing or changing size)'.self::gearRule($animal, $worn, true).".\n"
             .'Be strict: if the object looks pasted in, floats, has a detached shadow, or is too small for the '.$animal.', that key is false. Answer only: '.$json;
     }
 
@@ -339,7 +349,7 @@ class MediaVisionCheck
                 ."- legs_ok: the {$animal} has exactly four legs and four paws, each either visible or plausibly hidden by its own body or by the object; one head and one tail; no extra, missing, detached or floating legs or paws (count every paw you can see, also under or beside the object).\n"
                 ."- no_ghost_parts: nothing semi-transparent, ghost-like, faded or duplicated anywhere: no leftover paws, legs, tail, head or body outline on the floor or elsewhere.\n"
                 ."- scene_ok: the picture shows what is described above (the named object is there, and the {$animal} is in, on or with it as described).\n"
-                ."- clean: no text, letters, watermark or logo, and no people, children or hands.\n"
+                .'- clean: no text, letters, watermark or logo, and no people, children or hands'.self::gearRule($animal, $worn).".\n"
                 .self::itemQuestions($animal, $worn)
                 .'Be strict: if the object looks pasted in, floats, has a detached shadow, or is too small for the '.$animal.', that key is false. Answer only: '.$json,
             default => "The image is an AI edit of a photograph of a {$animal}. It should show the {$animal} {$scene}.\n"
@@ -348,7 +358,7 @@ class MediaVisionCheck
                 ."- legs_ok: the {$animal} has exactly four legs and four paws, each either visible or plausibly hidden by its own body or by an object; one head and one tail; no extra, missing, detached or floating legs or paws (count every paw you can see, also under or beside an object).\n"
                 ."- no_ghost_parts: nothing semi-transparent, ghost-like, faded or duplicated anywhere: no leftover paws, legs, tail, head or body outline on the floor or elsewhere (for example remains of the {$animal}'s earlier pose).\n"
                 ."- scene_ok: the picture shows what is described above (an object that is named is there, and the {$animal} is on, in or with it as described).\n"
-                ."- clean: no text, letters, watermark or logo, and no people, children or hands.\n"
+                .'- clean: no text, letters, watermark or logo, and no people, children or hands'.self::gearRule($animal).".\n"
                 .'Answer only: '.$json,
         };
     }
@@ -478,7 +488,7 @@ class MediaVisionCheck
             ."- same_animal: it is the same {$animal} as in the reference photo (breed, colour, markings) in every frame.\n"
             .'- action_done: the clip really shows the action with natural movement'.($hasEndImage ? ' and ends in the pose of image 3 by moving into it, not by morphing' : '')
             ."; when the {$animal} should stay asleep and still, only gentle breathing is right — false if it wakes up, opens its eyes, lifts its head, gets up or wags its tail.\n"
-            ."- artifacts: true if there are visual glitches (flicker, a second animal, people, hands, text, sudden cuts, objects appearing).\n"
+            ."- artifacts: true if there are visual glitches (flicker, a second animal, people, hands, text, sudden cuts, objects appearing) or if the {$animal} wears a collar, harness, leash, name tag, bandana or clothes in any frame.\n"
             .'Answer only: {"anatomy_ok": true|false, "same_animal": true|false, "action_done": true|false, "artifacts": true|false, "verdict": "pass"|"fail", "reason": "<one short sentence>"}';
     }
 

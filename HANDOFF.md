@@ -207,6 +207,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-08 (thread session, opus, `fix/no-collar-in-generated-media`, collar on Bafo's bowls clip)
+- David: Bafo (pet 7, mutt look #1) wore a studded collar in item_media 89 (bowls eating clip). Cause (fal history): key image item 88 had no collar; Kling added it while the dog lowered its head to eat (both eating attempts 2026-12-03), no prompt or check forbade it. Scan of all 156 distinct Kling clips since 2026-11-14 (fal `video-understanding`, ≈ 1.6 $): collar only in this clip and its rejected first try.
+- Fix: `PetAppearancePrompt::NO_GEAR` appended to every animal style, `GEAR_NEGATIVE` in `NEGATIVE`; the collar item's own image / clip / negative drop them (`withoutGear()`); `MediaVisionCheck::gearRule()` fails gear in animal / item stills, item clips and state clips (not on the worn item). Dog prompt snapshot re-recorded on purpose. Test `NoGearPromptTest`.
+- Next: after this reaches production, Regenerate item_media 89 (/admin → Item media, ≈ 0.8 $) — regenerating before the deploy would likely repeat the collar.
+
 ### 2026-12-08 (thread session, opus, `claude/project-thread-edjo63`, M6-T03 end-of-trial card)
 - `PetPlanPayload` adds `trial_ended: true` (only when `trial_granted`, `payment_required`, `trial_ends_at` ≤ now). App: `trialEnded(plan)`, `TrialEndCard` on the child detail above the 7-day report + buy button, certificate preview with the pet's name only. Tests: `SevenDayTrialTest` (flag), `ChildDetailScreen.test.tsx`, `trialEnded.test.ts`.
 - Reaches phones only with store build 4.1.9 (native runtime changed since 4.1.8). Still open: Apple 0 € »7-day Trial« product (David), M6-T04, M6-T05.
