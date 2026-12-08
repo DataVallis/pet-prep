@@ -123,7 +123,7 @@ describe('ParentDashboardScreen — family overview (M2-05)', () => {
   it('red child: game over + fell ill today, illnesses in the score', async () => {
     const child = makeScoredChild({
       traffic_light: { color: 'red', reasons: ['game_over', 'fell_ill_today'] },
-      care_score: { score: 40, done: 10, expected: 20, routines: 20, illnesses: 1, since: null },
+      care_score: { score: 40, done: 10, expected: 20, routines: 20, illnesses: 1, illness_points_back: 0, since: null },
     });
     getParentDashboard.mockResolvedValue(
       makeScoredDashboard([child], [{ ...PET7, is_game_over: true, is_active: false }]),
@@ -149,7 +149,7 @@ describe('ParentDashboardScreen — family overview (M2-05)', () => {
   });
 
   it('null score: "Še ni dovolj podatkov"', async () => {
-    const child = makeScoredChild({ care_score: { score: null, done: 0, expected: 0, routines: null, illnesses: 0, since: null } });
+    const child = makeScoredChild({ care_score: { score: null, done: 0, expected: 0, routines: null, illnesses: 0, illness_points_back: 0, since: null } });
     getParentDashboard.mockResolvedValue(makeScoredDashboard([child], [PET7]));
     renderWithQuery(<ParentDashboardScreen />);
     await flush();
@@ -257,7 +257,7 @@ describe('ParentDashboardScreen — family overview (M2-05)', () => {
   });
 
   it('shared pet: "x od y" uses the shared routines and shows the fair share', async () => {
-    const child = makeScoredChild({ care_score: { score: 100, done: 10, expected: 6, routines: 12, illnesses: 0, since: null } });
+    const child = makeScoredChild({ care_score: { score: 100, done: 10, expected: 6, routines: 12, illnesses: 0, illness_points_back: 0, since: null } });
     getParentDashboard.mockResolvedValue(makeScoredDashboard([child], [PET7]));
     renderWithQuery(<ParentDashboardScreen />);
     await flush();

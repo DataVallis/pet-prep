@@ -10,7 +10,7 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ## 2026-12-08 — Pot nazaj po bolezni
 
-**Kaj:** otrok je skrbel za psa skoraj ves dan, a en nered je ostal nepočiščen 6 ur in pes je zbolel — četrtič. Z −10 točkami na bolezen je bilo potrdilo (70) nedosegljivo in otrok ni imel več razloga skrbeti. Zdaj lahko za vsako novo bolezen dobi nazaj do 9 točk: lekcija pri veterinarju (5 vprašanj o vzroku in negi, vse pravilno), veterinarjeva naloga 3 dni in zdravila ob pravem času — tableta, ki jo kuža lahko izpljune, sirup z brizgo v lice, ampula proti bolham med lopatice. Ena točka je vedno izgubljena. *Strežnik narejen, aplikacija sledi.*
+**Kaj:** otrok je skrbel za psa skoraj ves dan, a en nered je ostal nepočiščen 6 ur in pes je zbolel — četrtič. Z −10 točkami na bolezen je bilo potrdilo (70) nedosegljivo in otrok ni imel več razloga skrbeti. Zdaj lahko za vsako novo bolezen dobi nazaj do 9 točk: lekcija pri veterinarju (5 vprašanj o vzroku in negi, vse pravilno), veterinarjeva naloga 3 dni in zdravila ob pravem času — tableta, ki jo kuža lahko izpljune, sirup z brizgo v lice, ampula proti bolham med lopatice. Ena točka je vedno izgubljena. *Strežnik in aplikacija narejena 8. 12. 2026, na telefonu še ni preverjeno.*
 **Zakaj:** kazen brez poti nazaj ubije motivacijo; prelahka pot nazaj pa nauči, da se zanemarjanje »odkupi«. Prava pot je tista, ki jo pozna vsak lastnik psa: veterinar, navodila, zdravila ob uri.
 **Za koga:** 👩 starši — napaka ni konec, otrok se iz nje nauči, kaj je šlo narobe. 🧒 otroci — »Suki je zbolel, ker nisem počistil. Zdaj vem.« 🤝 veterinarji — vprašanja z viri (RSPCA, PDSA, CDC, iCatCare), ki jih bo pregledal veterinar. 🛠 tehnična publika — vse risano, brez novih AI-videov (0 $ dodatnih stroškov).
 

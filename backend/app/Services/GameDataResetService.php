@@ -116,6 +116,10 @@ class GameDataResetService
         // payments (M6-U01: purchase intents → credits, pets, users, families)
         'challenge_purchase_intents',
         'challenge_credits',
+        // M6-V01 recovery after an illness (doses / lessons → recoveries → pets, users)
+        'pet_recovery_doses',
+        'pet_recovery_lessons',
+        'pet_recoveries',
         // M6-W01 / W02 »Želje« (treats → items → credits → purchase_events)
         'pet_treat_events',
         'pet_items',

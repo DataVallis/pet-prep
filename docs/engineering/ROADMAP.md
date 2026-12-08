@@ -373,7 +373,7 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 ## M6-V — Okrevanje po bolezni (David, 8. 12. 2026; spec `docs/product/VET_RECOVERY_SPEC.md`)
 
 - [x] M6-V01 *(8. 12. 2026, strežnik)* Okrevanje: `pet_recoveries` / lekcije / odmerki, kviz (46 vprašanj SL + EN), naloga veterinarja (packa v 1 h / cilj sprehoda), zdravila (5 oblik, 6 odmerkov), push `medicine_due`, Care Score −10 + do 9 nazaj (vsaj −1), samo nove bolezni
-- [ ] M6-V02 Aplikacija: lekcija na zaslonu »pri veterinarju«, oznaka »Čas za zdravilo« z gibi (tableta izpljune / priboljšek, brizga, ampula, kapljice), kartica naloge, starš: točke okrevanja
+- [x] M6-V02 *(8. 12. 2026, aplikacija — na telefonu še ni preverjeno)* Lekcija na zaslonu »pri veterinarju« (`VetLessonEntry`), oznaka »Okrevanje« + `RecoveryOverlay` (kviz, naloga, zdravila z gibi: tableta izpljune / priboljšek, brizga, ampula, kapljice), starš: vrnjene točke pri bolezni
 - [ ] M6-V03 Strokovni pregled vprašanj lekcije (veterinar) in viri na ravni posamezne strani
 
 ## Po MVP (backlog)

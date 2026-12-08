@@ -237,6 +237,10 @@ function rgSeed(): array
         'quantity_total' => 10, 'quantity_left' => 9, 'acquired_at' => $now,
     ]);
     rgInsert('pet_treat_events', ['pet_id' => $pet->id, 'child_user_id' => $child->id, 'pet_item_id' => $itemId, 'given_at' => $now, 'local_date' => $today]);
+    // M6-V01: a recovery after an illness, the child's lesson and one dose.
+    $recoveryId = rgInsert('pet_recoveries', ['pet_id' => $pet->id, 'illness_started_at' => $now, 'cause' => 'hygiene']);
+    rgInsert('pet_recovery_lessons', ['recovery_id' => $recoveryId, 'user_id' => $child->id, 'attempts' => 1]);
+    rgInsert('pet_recovery_doses', ['recovery_id' => $recoveryId, 'slot' => 1, 'form' => 'tablet', 'opens_at' => $now, 'closes_at' => $now, 'given_by' => $child->id, 'given_at' => $now]);
     // M6-W03: item content (a catalogue picture + a pet row) and its notice go with the game data.
     rgInsert('item_media', ['scope' => 'catalogue', 'item_key' => 'bed', 'design' => 'dog_bed_round_grey', 'kind' => 'picture', 'status' => 'pending']);
     $itemImageId = rgInsert('item_media', ['scope' => 'pet', 'pet_id' => $pet->id, 'item_key' => 'treats', 'design' => 'dog_treats', 'kind' => 'image', 'status' => 'pending']);

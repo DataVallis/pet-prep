@@ -289,6 +289,8 @@ export function makeChildState(
     care_guide: null as unknown as ChildPetState['care_guide'],
     // M6-W04: older servers send no `wishes` — the default fixture leaves it out (no »Želje»).
     wishes: undefined as unknown as ChildPetState['wishes'],
+    // M6-V02: no recovery running (Scramble types the block as a string).
+    recovery: null as unknown as ChildPetState['recovery'],
   };
 }
 
@@ -341,6 +343,8 @@ export interface LiveStateOverrides {
   /** M5-R14 / R15 / R19 / R20 `care_tasks` / `walk_heat` (raw); omitted = none. */
   care_tasks?: unknown;
   walk_heat?: unknown;
+  /** M6-V02 `recovery` (raw); omitted = none. */
+  recovery?: unknown;
   /** M5-T02 `sleep` (raw); default awake, `'absent'` drops the key (older server). */
   sleep?: unknown;
   /** M5-T05 `care_guide` (raw); omitted = null (older server, no »?« button). */
@@ -494,6 +498,7 @@ export function makeLiveChildState(o: LiveStateOverrides = {}): ChildPetState {
     ...(o.socialisation !== undefined ? { socialisation: o.socialisation } : {}),
     ...(o.care_tasks !== undefined ? { care_tasks: o.care_tasks } : {}),
     ...(o.walk_heat !== undefined ? { walk_heat: o.walk_heat } : {}),
+    ...(o.recovery !== undefined ? { recovery: o.recovery } : {}),
     sleep: o.sleep === 'absent' ? undefined : o.sleep === undefined ? base.sleep : o.sleep,
     ...(o.care_guide !== undefined ? { care_guide: o.care_guide } : {}),
     settings: { ...base.settings, ...o.settings },
@@ -559,7 +564,7 @@ export function makeFamilyChild(overrides: Partial<FamilyChild> = {}): FamilyChi
     },
     // M2-06 defaults: a child without a pet (green, no score, no progress).
     traffic_light: { color: 'green', reasons: [] },
-    care_score: { score: null, done: 0, expected: 0, routines: null, illnesses: 0, since: null },
+    care_score: { score: null, done: 0, expected: 0, routines: null, illnesses: 0, illness_points_back: 0, since: null },
     today: { date: '2026-10-04', expected: 0, done: 0, done_by_child: 0, pending: 0, missed_count: 0, missed: [] },
     last_7_days: [],
     progress: null,
@@ -610,7 +615,7 @@ export function makeScoredChild(overrides: Partial<FamilyChild> = {}): FamilyChi
     devices: 1,
     contract_signed: true,
     traffic_light: { color: 'green', reasons: [] },
-    care_score: { score: 86, done: 31, expected: 36, routines: 36, illnesses: 0, since: '2026-09-21T16:00:00+02:00' },
+    care_score: { score: 86, done: 31, expected: 36, routines: 36, illnesses: 0, illness_points_back: 0, since: '2026-09-21T16:00:00+02:00' },
     today: { date: '2026-10-04', expected: 4, done: 3, done_by_child: 3, pending: 1, missed_count: 0, missed: [] },
     last_7_days: makeLast7Days(),
     progress: { started_at: '2026-09-21T16:00:00+02:00', days_elapsed: 13, week: 2, weeks_total: 12, completed: false },
@@ -698,7 +703,7 @@ export function makeFamilyPet(overrides: Partial<FamilyPetFixture> = {}): Family
     // M5-R18 / R20: no groomer / bath reminder.
     care_reminders: [],
     traffic_light: { color: 'green', reasons: [] },
-    care_score: { score: null, done: 0, expected: 0, illnesses: 0, since: '2026-10-01T08:00:00+00:00' },
+    care_score: { score: null, done: 0, expected: 0, illnesses: 0, illness_points_back: 0, since: '2026-10-01T08:00:00+00:00' },
     today: {
       date: '2026-10-04',
       expected: 0,
@@ -1172,4 +1177,27 @@ export function makeFactOfTheDay(overrides: Partial<FactOfTheDayResponse> = {}):
 /** M5-T17: the same child view with »Lažje kretnje« on (hold / button mode in the games). */
 export function withEasyGestures<V extends { settings: { media_display: 'video' | 'picture'; easy_gestures: boolean } }>(view: V, on = true): V {
   return { ...view, settings: { ...view.settings, easy_gestures: on } };
+}
+
+/** M6-V02: the child state's `recovery` block (raw) — back from the vet, a tablet due now. */
+export function makeRecovery(o: Record<string, unknown> = {}): Record<string, unknown> {
+  return {
+    cause: 'hygiene',
+    illness_started_at: '2026-10-04T08:00:00+02:00',
+    returned_at: '2026-10-04T20:00:00+02:00',
+    days_from: '2026-10-05',
+    days_to: '2026-10-07',
+    points_per_part: 3,
+    lesson: { available: true, in_progress: false, passed: false, attempts: 0, max_attempts: 3, next_allowed_at: null },
+    task: { status: 'active', kind: 'clean_within_hour' },
+    medicine: {
+      status: 'active',
+      given: 0,
+      total: 6,
+      open_dose: { form: 'tablet', closes_at: '2026-10-05T09:00:00+02:00' },
+      next_dose: { form: 'liquid', opens_at: '2026-10-05T19:00:00+02:00' },
+    },
+    points_back: 0,
+    ...o,
+  };
 }

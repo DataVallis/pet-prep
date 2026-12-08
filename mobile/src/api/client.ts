@@ -1473,6 +1473,28 @@ export const api = {
       body: { task, session_id: sessionId, strokes: strokes.map((t) => ({ t })) } satisfies components['schemas']['FinishCareTaskRequest'],
     }),
 
+  /**
+   * M6-V02 — recovery after an illness (VET_RECOVERY_SPEC). All three answer `{status, …, state}`;
+   * 422 `{status: refused, reason, next_allowed_at, state}`, 423 locked. Bodies untyped →
+   * read with `modules/recovery`.
+   * POST /api/child/pet/recovery/lesson/start → `{lesson: {attempt, max_attempts, questions[{question, options[]}]}}`.
+   */
+  startRecoveryLesson: () => apiRequest<unknown>('/api/child/pet/recovery/lesson/start', { method: 'POST' }),
+
+  /** POST /api/child/pet/recovery/lesson/answer {answers: int[]} → `{result: {passed, correct, total, points, attempts_left, questions[]}}`. */
+  answerRecoveryLesson: (answers: readonly number[]) =>
+    apiRequest<unknown>('/api/child/pet/recovery/lesson/answer', {
+      method: 'POST',
+      body: { answers: [...answers] } satisfies components['schemas']['RecoveryLessonAnswerRequest'],
+    }),
+
+  /** POST /api/child/pet/recovery/dose {form} — the open dose was given (a spat-out tablet is never posted). 422 `medicine_not_due` / `medicine_wrong_form`. */
+  giveRecoveryDose: (form: components['schemas']['RecoveryDoseRequest']['form']) =>
+    apiRequest<unknown>('/api/child/pet/recovery/dose', {
+      method: 'POST',
+      body: { form } satisfies components['schemas']['RecoveryDoseRequest'],
+    }),
+
   /** POST /api/child/pet/scratching/start — carry the cat to the scratcher (`land_at_ms`). 422 `scratching_not_needed` / `scratching_session_active` / `care_session_active`. */
   startScratching: () => apiRequest<unknown>('/api/child/pet/scratching/start', { method: 'POST' }),
 

@@ -206,7 +206,7 @@ class AccountExportService
             return;
         }
 
-        foreach (['activities_log', 'pet_daily_steps', 'parent_walk_entries', 'pet_daily_walks', 'pet_daily_routines', 'pet_status_periods', 'pet_hygiene_events', 'pet_training_sessions', 'pet_care_sessions', 'pet_wishes', 'pet_treat_events'] as $table) {
+        foreach (['activities_log', 'pet_daily_steps', 'parent_walk_entries', 'pet_daily_walks', 'pet_daily_routines', 'pet_status_periods', 'pet_hygiene_events', 'pet_training_sessions', 'pet_care_sessions', 'pet_wishes', 'pet_treat_events', 'pet_recoveries'] as $table) {
             $rows += DB::table($table)->whereIn('pet_id', $petIds)->count();
         }
         // M5-R05: free plays are exported as daily counts — only invitations are rows.
@@ -423,6 +423,13 @@ class AccountExportService
         $wishes = $byPet('pet_wishes', ['child_user_id', 'item_key', 'design', 'status', 'decided_by_user_id', 'decided_at', 'created_at'], 'created_at');
         $items = $byPet('pet_items', ['item_key', 'kind', 'variant', 'design', 'quantity_total', 'quantity_left', 'acquired_at', 'revoked_at'], 'acquired_at');
         $treats = $byPet('pet_treat_events', ['child_user_id', 'given_at', 'local_date'], 'given_at');
+        // M6-V01 recovery after an illness: the recovery, every lesson attempt summary and every dose (who gave it).
+        $recoveries = $byPet('pet_recoveries', ['id', 'illness_started_at', 'cause', 'returned_at', 'days_from', 'days_to', 'task_status', 'rehab_status'], 'illness_started_at');
+        $recoveryIds = $recoveries->flatten(1)->pluck('id')->all();
+        $recoveryLessons = DB::table('pet_recovery_lessons')->whereIn('recovery_id', $recoveryIds)->orderBy('id')
+            ->get(['recovery_id', 'user_id', 'attempts', 'last_attempt_at', 'passed_at'])->groupBy('recovery_id');
+        $recoveryDoses = DB::table('pet_recovery_doses')->whereIn('recovery_id', $recoveryIds)->orderBy('slot')
+            ->get(['recovery_id', 'slot', 'form', 'opens_at', 'closes_at', 'given_at', 'given_by', 'excused'])->groupBy('recovery_id');
         // M5-R05: invitations as rows (≤ 2 a day); free plays — unlimited — as one
         // count per day, child and kind, so play can never make the export too large.
         $plays = DB::table('pet_play_events')->whereIn('pet_id', $petIds)->where('source', 'invitation')
@@ -437,7 +444,7 @@ class AccountExportService
         // M2-01d: finished challenges (certificate / report) per pet, with the printed names.
         $certificates = ChallengeCertificate::whereIn('pet_id', $petIds)->orderBy('id')->get()->groupBy('pet_id');
 
-        return $pets->map(function (Pet $pet) use ($certificates, $caretakers, $contracts, $activities, $steps, $parentWalks, $walks, $routines, $periods, $hygiene, $skills, $sessions, $careSessions, $plays, $freePlays, $expires, $wishes, $items, $treats): array {
+        return $pets->map(function (Pet $pet) use ($certificates, $caretakers, $contracts, $activities, $steps, $parentWalks, $walks, $routines, $periods, $hygiene, $skills, $sessions, $careSessions, $plays, $freePlays, $expires, $wishes, $items, $treats, $recoveries, $recoveryLessons, $recoveryDoses): array {
             $dna = is_array($pet->pet_dna) ? $pet->pet_dna : [];
             $rows = fn (Collection $group) => $group->get($pet->id, collect());
             $album = $this->growth->albumFor($pet, $expires)->toArray()['growth'];
@@ -640,6 +647,30 @@ class AccountExportService
                     'child_id' => $r->child_user_id,
                     'given_at' => $this->iso($r->given_at),
                     'local_date' => $this->date($r->local_date),
+                ])->values()->all(),
+                'recoveries' => $rows($recoveries)->map(fn ($r) => [
+                    'illness_started_at' => $this->iso($r->illness_started_at),
+                    'cause' => $r->cause,
+                    'returned_at' => $this->iso($r->returned_at),
+                    'days_from' => $this->date($r->days_from),
+                    'days_to' => $this->date($r->days_to),
+                    'task_status' => $r->task_status,
+                    'medicine_status' => $r->rehab_status,
+                    'lessons' => $recoveryLessons->get($r->id, collect())->map(fn ($l) => [
+                        'child_id' => $l->user_id,
+                        'attempts' => (int) $l->attempts,
+                        'last_attempt_at' => $this->iso($l->last_attempt_at),
+                        'passed_at' => $this->iso($l->passed_at),
+                    ])->values()->all(),
+                    'doses' => $recoveryDoses->get($r->id, collect())->map(fn ($d) => [
+                        'slot' => (int) $d->slot,
+                        'form' => $d->form,
+                        'opens_at' => $this->iso($d->opens_at),
+                        'closes_at' => $this->iso($d->closes_at),
+                        'given_at' => $this->iso($d->given_at),
+                        'given_by' => $d->given_by,
+                        'excused' => (bool) $d->excused,
+                    ])->values()->all(),
                 ])->values()->all(),
                 'certificates' => $certificates->get($pet->id, collect())->map(fn (ChallengeCertificate $c) => [
                     'child_id' => $c->child_user_id,

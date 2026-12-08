@@ -9,6 +9,7 @@ use App\Models\PetRecovery;
 use App\Models\PetRecoveryLesson;
 use App\Models\PushNotification;
 use App\Models\User;
+use App\Services\AccountExportService;
 use App\Services\CareScoreService;
 use App\Services\EscalationService;
 use App\Services\VetRecoveryService;
@@ -65,7 +66,7 @@ function vrAnswer(User $child, bool $allRight = true): array
 afterEach(fn () => Carbon::setTestNow());
 
 it('starts a recovery with the illness and lets the child take the lesson while at the vet', function () {
-    [, $child, $pet] = vrFamily();
+    [$parent, $child, $pet] = vrFamily();
     vrAt('2026-12-08 15:00');
     vrMakeIll($pet);
 
@@ -88,6 +89,12 @@ it('starts a recovery with the illness and lets the child take the lesson while 
     // Passed — no new attempt.
     actingAsRole($child);
     $this->postJson('/api/child/pet/recovery/lesson/start')->assertStatus(422)->assertJsonPath('reason', 'lesson_passed');
+
+    // GDPR export: the recovery and the child's lesson are in it (ids only).
+    $export = app(AccountExportService::class)->exportFor($parent);
+    expect($export['pets'][0]['recoveries'][0]['cause'])->toBe('hygiene')
+        ->and($export['pets'][0]['recoveries'][0]['lessons'][0]['child_id'])->toBe($child->id)
+        ->and($export['pets'][0]['recoveries'][0]['lessons'][0]['passed_at'])->not->toBeNull();
 });
 
 it('gives no points for one wrong answer, waits an hour and stops after 3 attempts', function () {

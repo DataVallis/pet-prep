@@ -184,6 +184,7 @@
     "noScore": "Not enough data yet",
     "noScoreHint": "The score appears once the first routine is due.",
     "illnessPenalty": "{{illnesses}} (−{{points}} points)",
+    "illnessPenaltyBack": "{{illnesses}} (−{{points}} points; {{back}} won back by recovery)",
     "today": "Today",
     "todayDone": "Done {{n}}",
     "todayOwn": "{{name}}: {{n}}",
