@@ -2128,6 +2128,10 @@ class PetMediaService
     {
         foreach (MediaEntitlementService::FRUGAL_PHASE_SOURCES as $target => $source) {
             $clip = PetPhaseClip::from($target);
+            // M6-C02: a teen command's attention only for a pet in chapter ≥ 2 (entitlement).
+            if ($clip->command()?->isTeen() === true && $pet->chapterNumber() < 2) {
+                continue;
+            }
             if (! isset($phases[$source]) || $this->entitlements->phaseSourceOf($pet, $clip, $slots)->value !== $source) {
                 continue;
             }
