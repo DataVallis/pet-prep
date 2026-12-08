@@ -97,9 +97,9 @@ class ItemMediaResource extends Resource
                 // David 2026-11-20: the bowls' drinking clip is its own kind.
                 Tables\Filters\SelectFilter::make('kind')->options(self::KIND_LABELS),
                 Tables\Filters\Filter::make('exhausted')->label('Given up (durable: shown without content · treats: »Treat« stays locked)')
-                    ->query(fn ($q) => $q->whereNotNull('exhausted_at')),
+                    ->query(fn ($query) => $query->whereNotNull('exhausted_at')),
                 Tables\Filters\Filter::make('quality')->label('Needs review / failed check')
-                    ->query(fn ($q) => $q->where(fn ($q) => $q->where(fn ($q) => $q->where('error_reason', 'quality_failed')->whereNotNull('candidate_path'))
+                    ->query(fn ($query) => $query->where(fn ($q) => $q->where(fn ($q) => $q->where('error_reason', 'quality_failed')->whereNotNull('candidate_path'))
                         ->orWhereIn('quality', [PetMedia::QUALITY_FLAGGED, PetMedia::QUALITY_SHADOW_FAILED]))),
             ]);
     }
@@ -219,6 +219,12 @@ class ItemMediaResource extends Resource
         $text = $r->needsReview() || ($r->isInFlight() && $r->quality_retries > 0) ? $r->error : $r->quality_reason;
 
         return $text !== null ? mb_strimwidth($text, 0, 160, '…') : null;
+    }
+
+    /** David 2026-12-08: the overview at the top of the list. */
+    public static function getWidgets(): array
+    {
+        return [ItemMediaResource\Widgets\ItemMediaOverview::class];
     }
 
     public static function getPages(): array

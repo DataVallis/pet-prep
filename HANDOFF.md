@@ -207,6 +207,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-08 (thread session, opus, `claude/project-thread-dq08yh`, Item media overview)
+- David: a dashboard at the top of /admin → Item media (how many, breeds covered, total cost, average generation). Checked: Item media = every »Želje« item file (catalogue, key images, clips, drinking clips) for looks and own-media pets; pet pictures / videos stay in Shared looks.
+- Added `ItemMediaOverview` (6 tiles, follows the table filters via `ExposesTableToWidgets`) + `Filament\Support\ItemMediaStats`; fixed the »Given up« / »Needs review« filters (closure `$q` → `$query`, they threw). Test `AdminItemMediaOverviewTest`.
+- Not verified on production data (reaches /admin with the next daily deploy).
+
 ### 2026-12-08 (thread session, opus, `fix/no-collar-in-generated-media`, collar on Bafo's bowls clip)
 - David: Bafo (pet 7, mutt look #1) wore a studded collar in item_media 89 (bowls eating clip). Cause (fal history): key image item 88 had no collar; Kling added it while the dog lowered its head to eat (both eating attempts 2026-12-03), no prompt or check forbade it. Scan of all 156 distinct Kling clips since 2026-11-14 (fal `video-understanding`, ≈ 1.6 $): collar only in this clip and its rejected first try.
 - Fix: `PetAppearancePrompt::NO_GEAR` appended to every animal style, `GEAR_NEGATIVE` in `NEGATIVE`; the collar item's own image / clip / negative drop them (`withoutGear()`); `MediaVisionCheck::gearRule()` fails gear in animal / item stills, item clips and state clips (not on the worn item). Dog prompt snapshot re-recorded on purpose. Test `NoGearPromptTest`.
