@@ -51,7 +51,7 @@ describe('PetPickerStep — mutt looks (M6-T02)', () => {
     expect(screen.getByTestId('colour-title')).toHaveTextContent(/Videz|Look/);
     expect(screen.getByTestId('colour-option-look-7')).toBeTruthy();
     expect(screen.getByTestId('colour-option-look-3')).toBeTruthy();
-    expect(screen.getByText(/Tako bo videti vaš mladiček|This is how your puppy will look/)).toBeTruthy();
+    expect(screen.getByText(/Tako bo videti vaš ljubljenček|This is how your pet will look/)).toBeTruthy();
 
     fireEvent.press(screen.getByTestId('colour-option-look-3'));
     expect(screen.getByTestId('colour-option-look-3').props.accessibilityState).toEqual({ checked: true });
