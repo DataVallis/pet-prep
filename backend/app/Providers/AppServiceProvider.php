@@ -169,6 +169,15 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(240)->by('media:'.ClientIp::rateLimitKey($request->ip()));
         });
 
+        // Admin MCP server (David 2026-12-08): per client IP, before the token check.
+        RateLimiter::for('admin-mcp', function (Request $request) {
+            if (app()->environment('testing')) {
+                return Limit::none();
+            }
+
+            return Limit::perMinute((int) config('admin_mcp.per_minute', 120))->by('admin-mcp:'.ClientIp::rateLimitKey($request->ip()));
+        });
+
         RateLimiter::for('child-actions', function (Request $request) {
             if (app()->environment('testing')) {
                 return Limit::none();
