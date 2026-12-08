@@ -8,19 +8,17 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
-<<<<<<< HEAD
 ## 2026-12-07 — Najstnik je trmast
 
 **Kaj:** v poglavju 2 se kuža nauči treh novih ukazov — »K nogi«, »Pusti« in »Počakaj« — in postane trmast: ukaz, ki ga že zna, včasih preprosto preskoči. Trma izgine, če otrok vadi vsaj štiri dni v tednu.
 **Zakaj je pomembno:** številka ni izmišljena — raziskava Asher idr. (2020) je pokazala, da psi pri osmih mesecih skrbnika ubogajo redkeje (2,14-krat večji obeti neubogljivosti). Otrok se nauči, da doslednost premaga trmo.
 **Za koga:** 👩 *starši* — »najstnik ni poreden, samo preizkuša — tako kot pravi pes«; 🧒 *otroci* — »vadi vsak dan in kuža te bo spet poslušal«; 💼 — vsebina drugega plačljivega poglavja; 🛠 — trma kot razmerje obetov, pogojeno z doslednostjo.
-=======
+
 ## 2026-12-07 — Teden zastonj namesto mešančka za vedno
 
 **Kaj:** strežnik zna 7-dnevni preizkus: v novi aplikaciji je vsak nov ljubljenček (katerakoli pasma, tudi mešanček) na 12-tedenskem izzivu, prvi v družini pa ima 7 dni brezplačno s celotno igro in vsemi videi. Potem kuža spi, dokler starš ne kupi, in se nato nadaljuje, kjer je ostal. En preizkus na družino, opomniki samo staršem.
 **Zakaj:** brezplačni mešanček za vedno nas stane strežnik in AI brez konca, staršu pa da odgovor, za katerega bi moral plačati. Teden polne izkušnje pokaže vrednost, nato pa odloči starš.
 **Za koga:** starši — »teden zastonj, brez kartice«; vlagatelji — jasen lijak preizkus → nakup, strošek AI omejen na kombinacijo pasma + barva; partnerji — nič novega.
->>>>>>> origin/main
 
 ## 2026-12-07 — Administracija, ki pokaže družine (in številke za vlagatelje)
 
