@@ -89,7 +89,7 @@ GUIDE = [
 ],
 [
 "Rezultat",
-"Osnovni scenarij: 3,4 mio € neto prihodka v 5 letih (previdno 0,69, optimistično 12,95). Največji strošek so oglasi; AI slike in videi so skupni za vse in po ~300 videzih skoraj ne stanejo več."
+"Osnovni scenarij: 3,38 mio € neto prihodka v 5 letih (previdno 0,69, optimistično 12,72). Največji strošek so oglasi; AI slike in videi so skupni za vse in po ~300 videzih skoraj ne stanejo več."
 ],
 [
 "",
@@ -125,7 +125,7 @@ GUIDE = [
 ],
 [
 "a) Novi kupci",
-"Letni cilj (npr. 3.000 v 2028) ÷ 12 × sezonski faktor. December ×1,6 (darila), poletje ×0,8."
+"Letni cilj (npr. 3.000 v 2028) ÷ 12 × sezonski faktor. December ×1,6 (darila), poletje ×0,8. Kupci pridejo iz 7-dnevnega brezplačnega preizkusa (brez kartice): na 35 % preizkusov, ki kupijo, pride ~1,9 preizkusa brez nakupa (strošek 0,40 € vsak, kuža potem spi)."
 ],
 [
 "b) Certifikat",
@@ -217,7 +217,7 @@ GUIDE = [
 ],
 [
 "»Zakaj naročnina?«",
-"Izziv je enkraten nakup. Moj pravi ljubljenček prinese ponavljajoč prihodek in raste tudi brez izziva — leta 2031 je že ~35 % letnega neto prihodka."
+"Izziv je enkraten nakup. Moj pravi ljubljenček prinese ponavljajoč prihodek in raste tudi brez izziva — leta 2031 je že ~36 % letnega neto prihodka."
 ],
 [
 "»Koliko stane AI?«",
