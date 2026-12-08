@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Services\AdminMcp\AdminMcpServer;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Testing\TestResponse;
 use Livewire\Livewire;
 
 /*
@@ -24,7 +25,7 @@ beforeEach(function () {
 });
 
 /** @param  array<string, mixed>  $params */
-function mcp(string $method, array $params = [], ?string $token = null, int|string|null $id = 1): \Illuminate\Testing\TestResponse
+function mcp(string $method, array $params = [], ?string $token = null, int|string|null $id = 1): TestResponse
 {
     $body = ['jsonrpc' => '2.0', 'method' => $method, 'params' => $params];
     if ($id !== null) {
@@ -150,8 +151,7 @@ describe('protocol', function () {
             ->postJson('/mcp', [['jsonrpc' => '2.0', 'id' => 1, 'method' => 'ping']])
             ->assertJsonPath('error.code', -32600);
 
-        $this->withHeaders(['Authorization' => 'Bearer '.$this->plain, 'Content-Type' => 'application/json'])
-            ->call('POST', '/mcp', [], [], [], [], '{nope')
+        $this->call('POST', '/mcp', [], [], [], ['HTTP_AUTHORIZATION' => 'Bearer '.$this->plain, 'CONTENT_TYPE' => 'application/json'], '{nope')
             ->assertJsonPath('error.code', -32700);
     });
 
