@@ -207,6 +207,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-08 (thread session, opus, `claude/project-thread-edjo63`, M6-T02 mutt looks in the picker)
+- #1811 merged b6f0e872; production deploy on David's tap 2026-12-08 ~09:10 (run 48015048478 green). OTA sent nothing (native runtime changed since 4.1.8 → needs store build 4.1.9; David: wait).
+- M6-T02: `pet_looks.offered_order` (backfill pool_index 1–8), `PetLookPoolService::pickerFor()/findOffered()`, mutt `colours` = offered looks with a ready puppy image (`look-{id}`, »Videz N«) for `free_breed_challenge` builds; generate-pin `colour: look-{id}` → that look (422 `colour_invalid` otherwise); admin column »V izbirniku«. App: free breed keeps only `look-` colours, colour picker shows »Videz« wording. Tests `MuttLookPickerTest`, `PetPickerStep.looks.test.tsx`, `colours.test.ts`.
+- Not verified: how many of the 11 production mutt looks have a puppy picture (only those show). Next: M6-T03 rest (day-7 report, certificate preview), M6-T05 website / stores.
+
 ### 2026-12-07 (thread session, opus, `claude/project-thread-edjo63`, M6-T03 app part 1)
 - #1810 (M6-T01) merged 3c0023bd. App: `trial_v1` in `CLIENT_FEATURES` + `TRIAL_BUILD`; `PetPickerStep` `trialMode` (challenge + puppy only, trial hint), `AddChildScreen` starts from `TRIAL_PICKER_CHOICE` and shows `picker.trialStarts` when generate-pin says `trial_available: true`. JS only → OTA. Tests: `PetPickerStep.trial.test.tsx`; old picker tests pin `TRIAL_BUILD: false`.
 - Not built yet: day-7 report + certificate preview, Apple 0 € »7-day Trial« product, mutt looks in the picker (M6-T02), website / stores (M6-T05), inactive deletion (M6-T04).

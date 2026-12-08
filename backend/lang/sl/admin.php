@@ -385,6 +385,8 @@ return [
         'ready_help' => 'Po življenjskih obdobjih: osnovni nabor (slika + miruje in spi) ali poln nabor (vsi posnetki izziva), s številom pripravljenih datotek.',
         'set' => 'Nabor',
         'set_full' => 'poln nabor',
+        'offered' => 'V izbirniku',
+        'offered_help' => 'Mesto v izbirniku videzov mešančka za starše (1 = prvi). Prazno = ni ponujen. Prikaže se šele, ko ima videz sliko mladička.',
         'set_basic' => 'osnovni nabor',
         'set_none' => 'še brez slike',
         'stage' => 'Obdobje ima sliko',

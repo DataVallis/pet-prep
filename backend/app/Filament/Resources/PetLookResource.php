@@ -108,6 +108,13 @@ class PetLookResource extends Resource
                     ->weight('bold')
                     ->wrap()
                     ->extraAttributes(['style' => 'min-width:16rem;max-width:22rem']),
+                Tables\Columns\TextInputColumn::make('offered_order')
+                    ->label(__('admin.looks.offered'))
+                    ->tooltip(__('admin.looks.offered_help'))
+                    ->type('number')
+                    ->rules(['nullable', 'integer', 'min:1', 'max:99'])
+                    ->disabled(fn (PetLook $record): bool => $record->colour_key !== null || ! static::canAccess())
+                    ->extraAttributes(['style' => 'max-width:5rem']),
                 Tables\Columns\TextColumn::make('stages')
                     ->label(__('admin.looks.ready'))
                     ->tooltip(__('admin.looks.ready_help'))

@@ -61,6 +61,8 @@ class PairingController extends Controller
      * `colours` in GET /api/breeds (paid breeds; needs `breed`) → returned as
      * `pet_profile.colour`; 422 `colour_invalid` for a colour the breed does
      * not have. Omitted → `null`, the colour is sampled by the breed's weights.
+     * M6-T02: for the free breed a look key `look-{id}` from its `colours` (the
+     * picker's »Videz N«) picks that pool look; omitted → a random pool look.
      *
      * Optional `features` (M5-R02, PR #42): the UI features of this app
      * build (`behaviour_events`, `training`; ≤ 10 strings, unknown values
