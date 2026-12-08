@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $trait_fingerprint
  * @property array<string, mixed> $dna
  * @property string|null $colour_key M5-R21: shared look of a paid breed (one per breed + colour); null = free pool look
+ * @property int|null $offered_order M6-T02: position in the parent's picker (free pool looks only); null = not offered
  */
 class PetLook extends Model
 {
@@ -31,6 +32,7 @@ class PetLook extends Model
         'trait_fingerprint',
         'dna',
         'colour_key',
+        'offered_order',
     ];
 
     /**
@@ -41,6 +43,7 @@ class PetLook extends Model
         return [
             'breed_type' => BreedType::class,
             'pool_index' => 'integer',
+            'offered_order' => 'integer',
             'dna' => 'array',
         ];
     }

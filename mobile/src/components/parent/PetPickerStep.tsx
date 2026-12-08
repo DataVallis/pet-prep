@@ -51,6 +51,7 @@ import {
   choiceWithPlan,
   choiceWithSpecies,
   colourLabel,
+  isLookKey,
   coloursFor,
   completeChoice,
   considerLabel,
@@ -729,12 +730,15 @@ function ColourChoice({
   onPick: (colour: string) => void;
 }) {
   const shown = colours.find((c) => c.key === selected) ?? colours[0];
-  const photo = shown ? <ColourPhoto colour={shown} breedLabel={breedLabel} all={colours} /> : null;
+  // M6-T02: the free breed's offered looks (»Videz N«) — same UI, look wording.
+  const looks = isLookKey(colours[0]?.key);
+  const title = looks ? S.lookTitle : S.colourTitle;
+  const photo = shown ? <ColourPhoto colour={shown} breedLabel={breedLabel} all={colours} looks={looks} /> : null;
   if (colours.length === 1) {
     return (
       <View style={styles.colourSection}>
         <Text style={styles.sectionTitle} accessibilityRole="header">
-          {S.colourTitle}
+          {title}
         </Text>
         {photo}
         <Text style={styles.optionHint} testID="colour-only">
@@ -746,11 +750,11 @@ function ColourChoice({
   return (
     <View style={styles.colourSection}>
       <FieldLabel required style={styles.sectionTitleText} containerStyle={styles.sectionTitleRow} accessibilityRole="header" testID="colour-title">
-        {S.colourTitle}
+        {title}
       </FieldLabel>
       {photo}
-      <Text style={styles.note}>{S.colourHint}</Text>
-      <View style={styles.colourChips} accessibilityRole="radiogroup" accessibilityLabel={S.colourTitle} testID="colour-choice">
+      <Text style={styles.note}>{looks ? S.lookHint : S.colourHint}</Text>
+      <View style={styles.colourChips} accessibilityRole="radiogroup" accessibilityLabel={title} testID="colour-choice">
         {colours.map((colour) => {
           const checked = colour.key === selected;
           return (
@@ -760,7 +764,7 @@ function ColourChoice({
               style={({ pressed }) => [styles.colourChip, checked && styles.colourChipSelected, pressed && styles.pressed]}
               accessibilityRole="radio"
               accessibilityState={{ checked }}
-              accessibilityLabel={S.colourA11y(colour.label)}
+              accessibilityLabel={looks ? S.lookA11y(colour.label) : S.colourA11y(colour.label)}
               testID={`colour-option-${colour.key}`}
             >
               {checked && <Check color={palette.white} size={14} />}
@@ -777,7 +781,17 @@ function ColourChoice({
  * The colour photo: square, the website's fog-grey backdrop while it loads; every colour's
  * photo is prefetched once so switching chips is instant; a URL that fails is hidden for good.
  */
-function ColourPhoto({ colour, breedLabel, all }: { colour: BreedColour; breedLabel: string; all: readonly BreedColour[] }) {
+function ColourPhoto({
+  colour,
+  breedLabel,
+  all,
+  looks = false,
+}: {
+  colour: BreedColour;
+  breedLabel: string;
+  all: readonly BreedColour[];
+  looks?: boolean;
+}) {
   const [failed, setFailed] = useState<ReadonlySet<string>>(() => new Set());
   const urls = all.map((c) => c.image_url).filter((u): u is string => typeof u === 'string');
   const urlsKey = urls.join('|');
@@ -797,11 +811,11 @@ function ColourPhoto({ colour, breedLabel, all }: { colour: BreedColour; breedLa
         resizeMode="cover"
         accessible
         accessibilityRole="image"
-        accessibilityLabel={S.colourPhotoA11y(breedLabel, colour.label)}
+        accessibilityLabel={looks ? S.lookPhotoA11y(breedLabel, colour.label) : S.colourPhotoA11y(breedLabel, colour.label)}
         onError={() => setFailed((prev) => new Set(prev).add(url))}
         testID={`colour-photo-${colour.key}`}
       />
-      <Text style={styles.colourPhotoCaption}>{S.colourPhotoCaption}</Text>
+      <Text style={styles.colourPhotoCaption}>{looks ? S.lookPhotoCaption : S.colourPhotoCaption}</Text>
     </View>
   );
 }
@@ -811,7 +825,7 @@ function Summary({ profile, text, colour }: { profile: NewPetProfile; text: Pick
   const rows: Array<[string, string]> = [
     [S.summary.species, speciesName(profile.species)],
     [S.summary.breed, breedName(profile.breed, profile.species)],
-    ...(colour !== null ? ([[S.summary.colour, colour]] as Array<[string, string]>) : []),
+    ...(colour !== null ? ([[isLookKey(profile.colour) ? S.lookTitle : S.summary.colour, colour]] as Array<[string, string]>) : []),
     [S.summary.origin, text.origins[profile.origin]],
     [S.summary.age, text.ages[profile.age_stage]],
     [S.summary.plan, S.planNames[profile.plan]],

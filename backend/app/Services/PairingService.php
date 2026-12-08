@@ -280,6 +280,15 @@ class PairingService
      */
     public function assertColourAllowed(PetProfileChoice $profile): void
     {
+        if ($profile->colour !== null && PetLookPoolService::isLookKey($profile->colour)) {
+            // M6-T02: a look of the free breed's picker (»Videz N«) instead of a colour.
+            if ($this->lookPool->findOffered($profile->breed, $profile->colour) === null) {
+                throw new FamilyException('colour_invalid', 'This look is not available for this breed.');
+            }
+
+            return;
+        }
+
         if ($profile->colour !== null && app(BreedColourCatalogue::class)->find($profile->breed, $profile->colour) === null) {
             throw new FamilyException('colour_invalid', 'This colour is not available for this breed.');
         }
@@ -507,7 +516,8 @@ class PairingService
             // paid breed shares the look of its breed + colour while the admin
             // switch "unique AI media per pet" is off (default); on → unique DNA v2.
             if ($this->lookPool->appliesTo($breed, $arrivalAge)) {
-                $this->lookPool->assignTo($pet);
+                // M6-T02: the look the parent picked (»Videz N«), else the random pool rule.
+                $this->lookPool->assignTo($pet, $this->lookPool->findOffered($breed, $profile?->colour));
             } elseif ($this->sharedLooks->appliesTo($breed, $arrivalAge)) {
                 $this->sharedLooks->assignTo($pet, $colour);
             } else {
