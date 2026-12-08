@@ -84,6 +84,9 @@ import CatCareOverlay from '@/modules/catCare/CatCareOverlay';
 import { CareTaskChip } from '@/modules/careTasks/CareTaskChip';
 import { CareTaskOverlayHost } from '@/modules/careTasks/CareTaskOverlay';
 import HeatNote from '@/modules/careTasks/HeatNote';
+import { RecoveryChip } from '@/modules/recovery/RecoveryChip';
+import RecoveryOverlay from '@/modules/recovery/RecoveryOverlay';
+import { recoveryActionDue, showRecoveryChip } from '@/modules/recovery/recovery';
 import PuppyGrewUpNote from '@/modules/behaviour/PuppyGrewUpNote';
 import { puppyGrewUpShort, puppyGrewUpText, usePuppyGrewUp } from '@/modules/behaviour/puppyGrewUp';
 import { heatWarningActive, showCareTaskChip } from '@/modules/careTasks/careTasks';
@@ -593,6 +596,8 @@ export default function ChildHudScreen() {
   }, [lockedNow]);
   // M5-R17: the puppy's weekly "Nova izkušnja" card (UI-only state, like the language sheet).
   const [isSocialisationVisible, setSocialisationVisible] = useState(false);
+  // M6-V02: the recovery after an illness (lesson, vet's task, medicine).
+  const [isRecoveryVisible, setRecoveryVisible] = useState(false);
   // M5-T05: the care guide »Kako skrbim za …« — opens by itself once per pet on this device,
   // then from the »?« button (never over a lock).
   // M5-T06: the set-up screen covers the HUD (capped: a clip that hangs never blocks the pet).
@@ -905,7 +910,10 @@ export default function ChildHudScreen() {
   const showCareTask = careTaskOverlay !== null && catGameOpen && !showAlbum && !showTraining && !showCatGame;
   const showSlipper =
     slipperOpen && messGames !== null && !locked && view.behaviour.can_resolve_chewing && !showCleaning && !catGameOpen && !showTraining && !showAlbum && playOverlay === null;
-  const coveredByOverlay = isWalkModalVisible || showCleaning || showTraining || showAlbum || showPlay || showCatGame || showCareTask || showSlipper;
+  // M6-V02: the recovery layer covers the HUD like a care mini-game (never over a lock or another layer).
+  const showRecovery =
+    isRecoveryVisible && !locked && view.recovery !== null && !isWalkModalVisible && !showCleaning && !showTraining && !showAlbum && !showPlay && !showCatGame && !showCareTask && !showSlipper;
+  const coveredByOverlay = isWalkModalVisible || showCleaning || showTraining || showAlbum || showPlay || showCatGame || showCareTask || showSlipper || showRecovery;
   // David 2026-10-31 (»Meals today prestaviš dol«): the card sits directly above the dock, outside
   // the top stack — visible also while the stack is collapsed or a mess card is open; not under a
   // lock (the lock screen covers the HUD) or under a full-screen layer (walk, cleaning, games, album).
@@ -921,6 +929,7 @@ export default function ChildHudScreen() {
   const chipNotes = chips.flatMap((c) => (c.note !== null ? [{ kind: c.kind, text: c.note }] : []));
   // M5-R17: "Nova izkušnja" while this puppy week's task is open (the server's block decides).
   const socialisationChip = !cat && !coveredByOverlay && showSocialisationChip(view.socialisation, locked);
+  const recoveryChip = !coveredByOverlay && showRecoveryChip(view.recovery, locked);
   const scratcherShown = !coveredByOverlay && showScratcherButton(view);
   const firstAid = showFirstAid(view);
   // M5-R16: after a meal of a breed with the GDV advice — only a note, the walk stays enabled.
@@ -1014,7 +1023,7 @@ export default function ChildHudScreen() {
   ];
   // M6-W04: »Priboljšek« only while the pet has treats (never over a lock).
   const treatChip = showTreatButton(view.wishes, locked);
-  const hasChips = hasTraining || entry.kind === 'button' || chips.length > 0 || careTaskChips.length > 0 || socialisationChip || treatChip;
+  const hasChips = hasTraining || entry.kind === 'button' || chips.length > 0 || careTaskChips.length > 0 || socialisationChip || recoveryChip || treatChip;
   // The chips; `compact` = the collapsed stack's icon-only buttons (same actions, full a11y labels).
   const renderChips = (compact: boolean) => (
     <>
@@ -1050,6 +1059,7 @@ export default function ChildHudScreen() {
           />
         );
       })}
+      {recoveryChip && <RecoveryChip compact={compact} due={recoveryActionDue(view.recovery)} onPress={() => setRecoveryVisible(true)} />}
       {socialisationChip && view.socialisation !== null && (
         <SocialisationChip compact={compact} pending={view.socialisation.can_record} onPress={() => setSocialisationVisible(true)} />
       )}
@@ -1562,6 +1572,8 @@ export default function ChildHudScreen() {
       {showCatGame && <CatCareOverlay view={view} />}
       {/* M5-R14 / R15 / R19 / R20: the breed care mini-games (teeth, folds, ears, nails). */}
       {showCareTask && <CareTaskOverlayHost view={view} />}
+      {/* M6-V02: recovery after an illness — lesson, vet's task, medicine (drawn, no clips). */}
+      {showRecovery && <RecoveryOverlay view={view} onClose={() => setRecoveryVisible(false)} />}
       {showPlay && playOverlay !== null && (
         <PlayOverlay
           view={view}

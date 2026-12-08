@@ -62,6 +62,8 @@ export interface CareScore {
   /** Child only: the shared routines, undivided (null on pet scores / older payloads). */
   routines: number | null;
   illnesses: number;
+  /** M6-V01: points won back by recoveries after an illness (0 for an older server). */
+  illness_points_back: number;
   since: string | null;
 }
 
@@ -228,6 +230,7 @@ export function readCareScore(value: unknown): CareScore {
     expected: num(o.expected),
     routines: numOrNull(o.routines),
     illnesses: num(o.illnesses),
+    illness_points_back: num(o.illness_points_back),
     since: strOrNull(o.since),
   };
 }

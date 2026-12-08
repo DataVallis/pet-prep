@@ -81,6 +81,7 @@ return [
     // M5-T12 (QA, zasebnost): eno nevtralno besedilo za vse otroke — brez enote (koraki / potiski
     // vozička), ker gre obvestilo prek Expo / APNs / FCM in se vidi na zaklenjenem zaslonu.
     'walk_reminder' => 'Tvoj kuža si želi na pravi sprehod. Gremo?',
+    'medicine_due' => 'Čas je za zdravilo od veterinarja. Odpri aplikacijo in ga daj zdaj.',
 
     // M5-R02 (David 8. 11. 2026, »ja, daj 30 min«): noč (tihe ure) se je končala, mladiček mora
     // kmalu ven. Samo otrokom, brez imen; brez števila minut (rok se šteje izven tihih ur).

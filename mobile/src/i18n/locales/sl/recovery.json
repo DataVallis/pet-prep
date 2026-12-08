@@ -1,0 +1,102 @@
+{
+  "common": {
+    "title": "Okrevanje",
+    "chip": "Okrevanje",
+    "chipA11y": "Okrevanje po veterinarju: lekcija, veterinarjeva naloga in zdravila",
+    "intro": "Tvoj ljubljenček je zbolel in izgubil 10 točk. Nazaj jih lahko dobiš do 9: 3 za lekcijo pri veterinarju, 3 za veterinarjevo nalogo in 3 za zdravila ob pravem času.",
+    "points": "Točke nazaj: {{points}} / {{max}}",
+    "lessonTitle": "Lekcija pri veterinarju",
+    "lessonIntro": "5 vprašanj o tem, zakaj je ljubljenček zbolel in kako zanj skrbeti. Če so vsi odgovori pravilni, dobiš 3 točke. Imaš 3 poskuse, med njimi vsaj uro.",
+    "lessonStart": "Začni lekcijo",
+    "lessonResume": "Nadaljuj lekcijo",
+    "lessonPassed": "Lekcija opravljena — 3 točke nazaj!",
+    "lessonClosed": "Lekcija je zaprta.",
+    "attempts": "Porabljeni poskusi: {{attempts}} / {{max}}",
+    "nextAttempt": "Naslednji poskus {{time}}",
+    "question": "Vprašanje {{n}} od {{total}}",
+    "next": "Naprej",
+    "submit": "Preveri odgovore",
+    "score": "Pravilnih: {{correct}} od {{total}}",
+    "passedTitle": "Vse pravilno!",
+    "passedBody": "Veš, kaj je šlo narobe in kako to preprečiti. 3 točke nazaj.",
+    "failedTitle": "Skoraj",
+    "failedBody": "Preberi, kaj pomeni vsak odgovor. Čez eno uro lahko poskusiš znova.",
+    "failedNoTries": "Za to bolezen ni več poskusov — ampak zdaj veš.",
+    "learned": "Kaj sem se naučil",
+    "right": "Pravilno",
+    "wrong": "Ne čisto",
+    "taskTitle": "Veterinarjeva naloga",
+    "medicineTitle": "Zdravila",
+    "medicineCount": "Danih odmerkov: {{given}} / {{total}}",
+    "doseNow": "Čas za zdravilo",
+    "doseUntil": "Daj ga do {{time}}",
+    "nextDose": "Naslednje: {{name}} {{time}}",
+    "giveDose": "Daj zdravilo",
+    "back": "Nazaj",
+    "close": "Zapri",
+    "saving": "Shranjujem …",
+    "loading": "Veterinar pripravlja vprašanja …",
+    "gameNote": "To je igra. Pravi ljubljenček dobi samo zdravilo, ki ga je predpisal veterinar, in tako, kot ti je pokazal veterinar."
+  },
+  "status": {
+    "pending": "Začne se, ko je ljubljenček spet doma",
+    "active": "Poteka",
+    "passed": "Opravljeno — 3 točke nazaj",
+    "failed": "Tokrat zamujeno"
+  },
+  "task": {
+    "clean_within_hour": "3 dni počisti vsak nered v eni uri.",
+    "walk_goal_daily": "3 dni vsak dan dosezi cilj sprehoda."
+  },
+  "forms": {
+    "tablet": {
+      "name": "tableta",
+      "how": "Tablete je težko dati — ljubljenčki jih radi izpljunejo. Poskusi kar tako ali jo skrij v priboljšek.",
+      "action": "Daj tableto",
+      "treat": "Skrij jo v priboljšek",
+      "spat": "Ptuj! Tableto je izpljunil. Poskusi znova — ali jo skrij v priboljšek.",
+      "done": "Pogoltnil jo je! Bravo."
+    },
+    "liquid": {
+      "name": "sirup",
+      "how": "Konico brizge daj ob strani v usta, za zobe. Stiskaj počasi — gumb drži vsaj 2 sekundi.",
+      "action": "Drži in počasi stiskaj",
+      "tooFast": "Prehitro — nekaj ga je izpljunil. Stiskaj počasneje.",
+      "done": "Vse je popil. Bravo!"
+    },
+    "spot_on": {
+      "name": "ampula proti bolham",
+      "how": "Razmakni dlako in ampulo iztisni na kožo tja, kjer se ljubljenček ne more polizati. Kam?",
+      "head": "Na glavo",
+      "shoulders": "Med lopatici",
+      "tail": "Pri repu",
+      "wrong": "Tam bi se lahko polizal. Izberi mesto, ki ga ne doseže.",
+      "done": "Tako je — med lopatici. Zaščiten je pred bolhami in klopi."
+    },
+    "ear_drops": {
+      "name": "kapljice za uho",
+      "how": "Kapni kapljice v uho, nato nežno masiraj dno uhlja, da se razporedijo.",
+      "drip": "Kapni v uho",
+      "massage": "Drži za masažo",
+      "done": "Kapljice so prišle do konca. Bravo!"
+    },
+    "eye_drops": {
+      "name": "kapljice za oko",
+      "how": "Ljubljenčki se ustrašijo kapalke, ki jim gre proti očesu. Kako mu kapneš?",
+      "front": "Naravnost od spredaj",
+      "above": "Od zgoraj, z roko za glavo",
+      "wrong": "Videl je kapalko in se obrnil stran. Pridi od zgoraj, izza glave.",
+      "done": "Nežno — kapalke sploh ni videl."
+    }
+  },
+  "refusal": {
+    "lesson_not_available": "Lekcija zdaj ni odprta.",
+    "lesson_passed": "To lekcijo si že opravil.",
+    "lesson_no_attempts": "Za to lekcijo ni več poskusov.",
+    "lesson_too_soon": "Malo počivaj — naslednji poskus se odpre kmalu.",
+    "lesson_not_started": "Začni lekcijo znova.",
+    "medicine_not_due": "Zdaj ni čas za zdravilo.",
+    "medicine_wrong_form": "To je drugo zdravilo — na zaslonu je zdaj pravo.",
+    "unknown": "Tokrat ni uspelo. Poskusi znova."
+  }
+}

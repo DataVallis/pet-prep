@@ -210,7 +210,7 @@ Pragovi se primerjajo s prikazano (zaokroženo) vrednostjo.
 
 ## 7. Kazni
 
-- **Bolezen:** higiena 0 % > 6 h (izven tihih ur) **ali** včeraj ni bilo sprehoda (glej "Dnevni sprehod") → zaslon sivo, video težkega dihanja, **12 h timeout** ("na opazovanju pri veterinarju"), otrok ne more ničesar.
+- **Bolezen:** higiena 0 % > 6 h (izven tihih ur) **ali** včeraj ni bilo sprehoda (glej "Dnevni sprehod") → zaslon sivo, video težkega dihanja, **12 h timeout** ("na opazovanju pri veterinarju"), otrok ne more ničesar — razen **lekcije pri veterinarju** (kviz, M6-V); po vrnitvi sledijo 3 dnevi okrevanja z nalogo veterinarja in zdravilom (`VET_RECOVERY_SPEC.md`).
   - *Pojasnilo (M1-04, 3. 10. 2026):* 6 ur higiene se šteje **samo izven tihih ur** (med tihimi urami števec stoji), čas hard stopa in bolezni pa se ne šteje. Primer — tihe ure spanje 22:00–06:00, kakec ob 09:00, nihče ne počisti → pes zboli ob 15:00.
   - **Ozdravitev = nov začetek (David, 3. 10. 2026):** ko 12 h bolezni mine, se kuža vrne od veterinarja **čist — higiena 100 %**, in **vse ure zanemarjanja začnejo teči znova od trenutka ozdravitve** (alarm faze 3 po 1 h, bolezen po 6 h, game over po 24 h). Lakota in žeja ostaneta, kakršni sta bili (otrok ju zdaj spet lahko napolni); energija ostane vezana na korake; opomniki (faze) začnejo znova od 0. Če je med boleznijo vklopljen hard stop, je kuža ob koncu bolezni ozdravljen, ure pa stojijo, dokler starš hard stopa ne izklopi. Tako pes po ozdravitvi ne zboli takoj spet (prejšnja "neskončna zanka bolezni"); če ga otrok spet zanemari, zboli po običajnih 6 h izven tihih ur.
 - **Dnevni sprehod (David, 3. 10. 2026):** ob lokalni polnoči družine se dan zaključi enkrat na psa: zapišemo včerajšnje korake, cilj pasme (od M5-R01: cilj starosti psa tisti dan) in ali je bil cilj dosežen (za starševski pregled).
@@ -329,10 +329,12 @@ Zaključeni dnevi se zapišejo (strežnik) in se pozneje ne preračunajo: spreme
 ### 11.2 Care Score (0–100) (David, 4. 10. 2026)
 **Care Score = (opravljene rutine / pričakovane rutine) × 100 − 10 za vsako bolezen**, omejeno na 0–100, zaokroženo na celo število. Brez pričakovanih rutin ocene še ni (prazno).
 
+**Okrevanje po bolezni (M6-V, David 8. 12. 2026, [`VET_RECOVERY_SPEC.md`](VET_RECOVERY_SPEC.md)):** pri vsaki bolezni od uvedbe naprej otrok dobi nazaj do **9 od 10 točk**: lekcija pri veterinarju (kviz, vsi odgovori pravilni, +3, za vsakega otroka posebej), naloga veterinarja v 3 dneh okrevanja (+3) in zdravilo zjutraj in zvečer 3 dni (+3; skupni del za vse otroke ljubljenčka). Bolezen vedno stane vsaj −1. Pretekle bolezni ostanejo −10.
+
 **Po otroku — "pošten delež" (skupni pes; David, 4. 10. 2026):**
 - vsaka rutina psa šteje **1 / n** vsakemu od **n otrok, ki so takrat skrbeli za psa** (od podpisa svoje pogodbe; pri starih psih brez pogodbe od rojstva);
 - **opravljene** = rutine, ki jih je opravil **ta otrok** (zapisano pod njegovim imenom);
-- ocena otroka = min(100, opravljene / pošteni delež × 100) − 10 za vsako bolezen psa, odkar otrok skrbi zanj; omejeno 0–100;
+- ocena otroka = min(100, opravljene / pošteni delež × 100) − 10 za vsako bolezen psa, odkar otrok skrbi zanj (manj točke, vrnjene z okrevanjem — M6-V, vsaj −1 na bolezen); omejeno 0–100;
 - **sprehod** (*Claudova razlaga "poštenega deleža", čaka Davida*): šteje otroku kot opravljen, če je pes dosegel cilj **in** je ta otrok prehodil vsaj **cilj / n** korakov (npr. 2 otroka, cilj 4.000 → vsak vsaj 2.000);
 - otrok sam s psom: enaka formula z n = 1 (= formula psa).
 - Primer: dva otroka, eden opravi vse → 100 in 0. Otrok, ki se pridruži kasneje, deli samo rutine, ki se začnejo po njegovi pogodbi.

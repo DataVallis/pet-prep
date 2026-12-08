@@ -1,0 +1,102 @@
+{
+  "common": {
+    "title": "Getting better",
+    "chip": "Getting better",
+    "chipA11y": "Getting better after the vet: lesson, vet's task and medicine",
+    "intro": "Your pet was ill and lost 10 points. You can win back up to 9: 3 for the vet lesson, 3 for the vet's task and 3 for medicine on time.",
+    "points": "Points back: {{points}} / {{max}}",
+    "lessonTitle": "Vet lesson",
+    "lessonIntro": "5 questions about why your pet got ill and how to care for it. Get every answer right for 3 points. You have 3 tries, at least an hour apart.",
+    "lessonStart": "Start the lesson",
+    "lessonResume": "Continue the lesson",
+    "lessonPassed": "Lesson passed — 3 points back!",
+    "lessonClosed": "The lesson is closed.",
+    "attempts": "Tries used: {{attempts}} / {{max}}",
+    "nextAttempt": "Next try {{time}}",
+    "question": "Question {{n}} of {{total}}",
+    "next": "Next",
+    "submit": "Check answers",
+    "score": "{{correct}} of {{total}} right",
+    "passedTitle": "All correct!",
+    "passedBody": "You know what went wrong and how to prevent it. 3 points back.",
+    "failedTitle": "Almost",
+    "failedBody": "Read what each answer means. You can try again in an hour.",
+    "failedNoTries": "No tries left for this illness — but now you know.",
+    "learned": "What I learned",
+    "right": "Right",
+    "wrong": "Not quite",
+    "taskTitle": "The vet's task",
+    "medicineTitle": "Medicine",
+    "medicineCount": "Doses given: {{given}} / {{total}}",
+    "doseNow": "Time for the medicine",
+    "doseUntil": "Give it before {{time}}",
+    "nextDose": "Next: {{name}} {{time}}",
+    "giveDose": "Give the medicine",
+    "back": "Back",
+    "close": "Close",
+    "saving": "Saving …",
+    "loading": "The vet is getting the questions ready …",
+    "gameNote": "This is a game. A real pet only gets medicine the vet prescribed, given the way the vet showed you."
+  },
+  "status": {
+    "pending": "Starts when your pet is back home",
+    "active": "Running",
+    "passed": "Done — 3 points back",
+    "failed": "Missed this time"
+  },
+  "task": {
+    "clean_within_hour": "For 3 days, clean up every mess within an hour.",
+    "walk_goal_daily": "For 3 days, reach the walk goal every day."
+  },
+  "forms": {
+    "tablet": {
+      "name": "tablet",
+      "how": "Tablets are hard to give — pets often spit them out. Try it straight, or hide it in a treat.",
+      "action": "Give the tablet",
+      "treat": "Hide it in a treat",
+      "spat": "Ptui! It spat the tablet out. Try again — or hide it in a treat.",
+      "done": "Swallowed! Good job."
+    },
+    "liquid": {
+      "name": "liquid medicine",
+      "how": "Put the syringe tip into the side of the mouth, behind the teeth. Squeeze slowly — hold the button for at least 2 seconds.",
+      "action": "Hold to squeeze slowly",
+      "tooFast": "Too fast — it spat some out. Squeeze more slowly.",
+      "done": "All down. Well done!"
+    },
+    "spot_on": {
+      "name": "flea drops",
+      "how": "Part the fur and squeeze the pipette onto the skin where your pet can't lick it off. Where?",
+      "head": "On the head",
+      "shoulders": "Between the shoulder blades",
+      "tail": "Near the tail",
+      "wrong": "Your pet could lick it off there. Try the place it can't reach.",
+      "done": "Right — between the shoulder blades. Protected against fleas and ticks."
+    },
+    "ear_drops": {
+      "name": "ear drops",
+      "how": "Drip the drops into the ear, then gently massage the base of the ear so they spread.",
+      "drip": "Drip into the ear",
+      "massage": "Hold to massage",
+      "done": "The drops reached all the way in. Well done!"
+    },
+    "eye_drops": {
+      "name": "eye drops",
+      "how": "Pets get scared of a dropper coming at their eye. How do you give the drops?",
+      "front": "Straight from the front",
+      "above": "From above, hand behind the head",
+      "wrong": "It saw the dropper and turned away. Come from above, from behind the head.",
+      "done": "Gently done — it didn't even see the dropper."
+    }
+  },
+  "refusal": {
+    "lesson_not_available": "The lesson is not open now.",
+    "lesson_passed": "You already passed this lesson.",
+    "lesson_no_attempts": "No tries left for this lesson.",
+    "lesson_too_soon": "Take a little break — the next try opens soon.",
+    "lesson_not_started": "Start the lesson again.",
+    "medicine_not_due": "It isn't time for the medicine now.",
+    "medicine_wrong_form": "That's a different medicine — the screen has the right one now.",
+    "unknown": "That didn't work this time. Try again."
+  }
+}

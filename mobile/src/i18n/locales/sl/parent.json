@@ -188,6 +188,7 @@
     "noScore": "Še ni dovolj podatkov",
     "noScoreHint": "Ocena se pokaže, ko pride prva rutina na vrsto.",
     "illnessPenalty": "{{illnesses}} (−{{points}} točk)",
+    "illnessPenaltyBack": "{{illnesses}} (−{{points}} točk; {{back}} vrnjenih z okrevanjem)",
     "today": "Danes",
     "todayDone": "Opravljeno {{n}}",
     "todayOwn": "{{name}}: {{n}}",

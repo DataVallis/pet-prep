@@ -169,10 +169,18 @@ enum PushType: string
      */
     case CommandLearned = 'command_learned';
 
+    /**
+     * M6-V01 (VET_RECOVERY_SPEC §6, David 2026-12-08): a recovery medicine dose window
+     * opened — »Čas je za zdravilo« to the caretaker children. Metric `dose:{id}`, once
+     * per dose (VetRecoveryService marks `push_decided`); dropped at delivery once the
+     * dose is given or its window closed. Normal priority, held over quiet hours.
+     */
+    case MedicineDue = 'medicine_due';
+
     /** Phase 2 and above (not the walk reminder, not billing news): high priority, Android channel "alarm". */
     public function isUrgent(): bool
     {
-        return ! in_array($this, [self::SoftWarning, self::WalkReminder, self::PlayReminder, self::LitterReminder, self::TakeOutReminder, self::TrialEnding, self::PaymentRequired, self::ChallengeCompleted, self::PetReady, self::PetBirthday, self::CareReminder, self::WishCreated, self::ItemReady, self::UpgradeReminder, self::CommandLearned, self::TrialFollowUp], true);
+        return ! in_array($this, [self::SoftWarning, self::WalkReminder, self::PlayReminder, self::LitterReminder, self::TakeOutReminder, self::TrialEnding, self::PaymentRequired, self::ChallengeCompleted, self::PetReady, self::PetBirthday, self::CareReminder, self::WishCreated, self::ItemReady, self::UpgradeReminder, self::CommandLearned, self::TrialFollowUp, self::MedicineDue], true);
     }
 
     /**

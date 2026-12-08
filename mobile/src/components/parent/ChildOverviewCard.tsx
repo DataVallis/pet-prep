@@ -65,7 +65,10 @@ import { noPushesHintDue } from '@/modules/steps/adaptedPushHint';
 
 /** All user-visible strings of the card (`parent:childCard`, M1-18). */
 export const CHILD_CARD_STRINGS = strings('parent', 'childCard', {
-  illnessPenalty: (n: number) => t('parent:childCard.illnessPenalty', { illnesses: illnessesText(n), points: n * 10 }),
+  illnessPenalty: (n: number, back = 0) =>
+    back > 0
+      ? t('parent:childCard.illnessPenaltyBack', { illnesses: illnessesText(n), points: Math.max(0, n * 10 - back), back })
+      : t('parent:childCard.illnessPenalty', { illnesses: illnessesText(n), points: n * 10 }),
   todayDone: (n: number) => t('parent:childCard.todayDone', { n }),
   todayOwn: (name: string, n: number) => t('parent:childCard.todayOwn', { name, n }),
   todayPending: (n: number) => t('parent:childCard.todayPending', { n }),
@@ -257,7 +260,7 @@ export default function ChildOverviewCard({ child, pet, timezone, onOpen, onChil
               )}
               {score.illnesses > 0 && (
                 <Text style={styles.penalty} testID={`child-illnesses-${id}`}>
-                  {S.illnessPenalty(score.illnesses)}
+                  {S.illnessPenalty(score.illnesses, score.illness_points_back)}
                 </Text>
               )}
             </View>

@@ -16,7 +16,7 @@ Run everything through Sail: `./vendor/bin/sail artisan …`, `./vendor/bin/sail
 | Authorization | `app/Policies/*` + Sanctum token abilities (`parent`, `child` — `App\Enums\TokenAbility`) |
 | Response shape | `app/Http/Resources/*Resource.php` (introduce; controllers currently build arrays inline) |
 | Enums | `app/Enums/*` — mirror any new value in a DB CHECK constraint migration |
-| Tunable game numbers | `breed_configs` table (+ seeder), never constants in services (scoring rules that are not per breed — 2 h cleaning deadline, −10 per illness, yellow after > 2 missed — are constants on `RoutineLedgerService` / `CareScoreService`, documented in PRODUCT_SPEC §11) |
+| Tunable game numbers | `breed_configs` table (+ seeder), never constants in services (scoring rules that are not per breed — 2 h cleaning deadline, −10 per illness (minus the M6-V recovery points, `CareScoreService::illnessPenalty`), yellow after > 2 missed — are constants on `RoutineLedgerService` / `CareScoreService`, documented in PRODUCT_SPEC §11) |
 | Scheduled work | `routes/console.php` — **every `withoutOverlapping()` names an explicit expiry in minutes** fitted to its cadence / longest run, with a comment (never the 24 h default — a killed run would block the event that long: DEPLOYMENT.md D34, incident 2026-11-04; `GameLoopStallAlertTest` fails above 60) |
 
 ## Game-loop invariants (see PRODUCT_SPEC §4–7)

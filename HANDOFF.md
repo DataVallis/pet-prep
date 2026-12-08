@@ -208,6 +208,15 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-08 (thread session, opus, `claude/project-thread-a88n0m`, M6-V01 + V02 vet recovery — server + app)
+- Suki (pet 8) at the vet = no bug: random mess 13:19 local never cleaned, hygiene 0 % for 6 h → illness 19:19. David then asked for a way back to the certificate.
+- Built (server): `VET_RECOVERY_SPEC.md`; tables `pet_recoveries` / `_lessons` / `_doses`; `VetRecoveryService` (start on illness, `recoveries` tick stage, lesson 46 sourced questions in `config/vet_lessons.php`, doses, push `medicine_due`); 3 child routes; `recovery` block in the child state; `CareScoreService::illnessPenalty()` (−10 + up to 9 back, min 1). Only new illnesses.
+- Tests: `VetRecoveryTest` (7) + neighbours green; push snapshot re-recorded (only `medicine_due` added); RoutineScoring query bound 65 → 66.
+- App (M6-V02, same PR because the schema change needed the mobile fixtures): `modules/recovery/` (reader, give rules, `RecoveryOverlay`, `RecoveryChip`, `VetLessonEntry` on the vet lock screen), `useRecovery.ts`, namespace `recovery` (en/sl), parent `illness_points_back` in the child card. Jest 19 new tests.
+- Also: recovery tables in the GDPR export (`pets[].recoveries`) and in `GameDataResetService::DELETE_ORDER`.
+- Not verified: nothing on a phone yet (needs the next OTA after the production deploy); quiz questions not reviewed by a vet (M6-V03).
+- Next: David tests on a phone after the deploy; M6-V03.
+
 ### 2026-12-08 (thread session, opus, `claude/project-thread-1k0vcc`, revenue simulation for the 7-day trial)
 - David (»ja«): 5-letna simulacija preračunana za 7-dnevni preizkus (TRIAL_SPEC) namesto brezplačnega mešančka. `build_simulation.py`: nova predpostavka `trial_conv` (preizkus → nakup 25 / 35 / 50 %), želje med preizkusom (`fw_share` 2 / 3 / 5 %, `fw_bask` 5 / 6 / 8 €), strošek preizkusa brez nakupa `c_trial` 0,40 €, strežnik brez brezplačnih družin, AI mediji videzov štejejo tudi preizkuse brez nakupa (eksponent omejen na 20.000 zaradi `#NUM!` v LibreOffice); primer družine začne s preizkusom. Rezultat: osnovno 3,38 mio € (prej 3,40), previdno 0,69, optimistično 12,72 (prej 12,95). Število kupcev izziva ostaja nespremenjena predpostavka.
 - Investitorski deck za pošiljanje v8.5 (graf + številke) in odrski deck v12 (kartica »7-day trial« namesto »Free pet«) sta v Drive mapi PetPrep; transcript posodobljen. Google Sheet simulacije zamenjan z novo kopijo (stara v mapi OLD).

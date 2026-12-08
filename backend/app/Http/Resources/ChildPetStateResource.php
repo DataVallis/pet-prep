@@ -30,6 +30,7 @@ use App\Services\SleepPayload;
 use App\Services\SocialisationPayload;
 use App\Services\TrainingPayload;
 use App\Services\TrainingService;
+use App\Services\VetRecoveryService;
 use App\Services\WandPayload;
 use App\Services\WishService;
 use Carbon\CarbonInterface;
@@ -457,6 +458,8 @@ class ChildPetStateResource extends JsonResource
             // M6-W01 »Želje«: open wishes for this pet (all children), the pet's durable items, treats (left / today / limit).
             /** @var array{open_count: int, items: list<array{key: 'bed'|'bowls'|'toy_1'|'toy_2'|'collar', variant: string, media_ready: bool}>, treats: array{left: int, given_today: int, daily_limit: int, ready: bool}} */
             'wishes' => app(WishService::class)->stateBlock($pet, $actor, $now),
+            // M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running.
+            'recovery' => app(VetRecoveryService::class)->payloadFor($pet, $actor, $now, $tz),
         ];
     }
 }

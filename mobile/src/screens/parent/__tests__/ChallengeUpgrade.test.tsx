@@ -242,7 +242,7 @@ describe('score choice at the upgrade (M6-U03, U7)', () => {
   });
   const familyScored = (score: number | null): FamilyOverview => {
     const dashboard = makeScoredDashboard(
-      [makeScoredChild({ care_score: { score, done: 0, expected: 0, routines: 0, illnesses: 0, since: null } })],
+      [makeScoredChild({ care_score: { score, done: 0, expected: 0, routines: 0, illnesses: 0, illness_points_back: 0, since: null } })],
       [makeFamilyPet({ id: 7, breed_type: 'mutt', name: 'Luna', caretakers: [{ child_id: 2, contract_signed: true }], plan: FREE_PLAN, upgrade: UPGRADEABLE } as never)],
     );
     return familyFromDashboard(dashboard as unknown as ParentDashboardResponse) as FamilyOverview;

@@ -3,6 +3,7 @@ import { Text } from '@/components/ui/Text';
 import { Lock } from 'lucide-react-native';
 
 import ParentExitLink from '@/components/ParentExitLink';
+import { VetLessonEntry } from '@/modules/recovery/VetLessonEntry';
 import { deviceTimeZone, lockClockWithFallback } from '@/modules/childPet/familyTime';
 import { useAppStore, type LockDetails, type LockState } from '@/store/appStore';
 import type { VideoState } from '@/modules/petMedia/petMedia';
@@ -111,6 +112,8 @@ export default function LockedScreen() {
           </Text>
         )}
       </View>
+      {/* M6-V02: the vet lesson — the one thing the child can do while the pet is at the vet. */}
+      {lockState === 'illness' && <VetLessonEntry />}
       {/* David 2026-10-14: no dead end on a shared phone — a parent can sign the child out
           (behind the parental gate) and get back to the parent login. */}
       <View style={styles.exit}>
