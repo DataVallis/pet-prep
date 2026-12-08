@@ -96,7 +96,7 @@ it('keeps a mastered dog at 100 % on days the child trains', function (?string $
     if ($petZone !== null) {
         Pet::whereKey($pet->id)->update(['timezone' => $petZone]);
     }
-    foreach (TrainingCommand::cases() as $command) {
+    foreach (TrainingCommand::forPet($pet) as $command) {
         PetTrainingSkill::updateOrCreate(['pet_id' => $pet->id, 'command' => $command->value], ['progress' => 100.0]);
     }
     $pet = $pet->fresh();
@@ -123,7 +123,7 @@ it('keeps a mastered French Bulldog puppy at 100 % with quiet hours, rules v2 an
     if ($petZone !== null) {
         Pet::whereKey($pet->id)->update(['timezone' => $petZone]);
     }
-    foreach (TrainingCommand::cases() as $command) {
+    foreach (TrainingCommand::forPet($pet) as $command) {
         PetTrainingSkill::updateOrCreate(['pet_id' => $pet->id, 'command' => $command->value], ['progress' => 100.0]);
     }
     $pet = $pet->fresh();
@@ -133,7 +133,7 @@ it('keeps a mastered French Bulldog puppy at 100 % with quiet hours, rules v2 an
     foreach (['2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05'] as $day) {
         $at = Carbon::parse($day.' 17:00:00', $zone)->utc();
         tdmRun($pet, $cursor, $at->toDateTimeString());
-        foreach (TrainingCommand::cases() as $i => $command) {
+        foreach (TrainingCommand::forPet($pet) as $i => $command) {
             tdmSession($child, $at->copy()->addMinutes(3 * $i)->toDateTimeString(), $command->value, 2);
         }
         $cursor = Carbon::now()->utc()->toDateTimeString();
@@ -146,7 +146,7 @@ it('keeps a mastered French Bulldog puppy at 100 % with quiet hours, rules v2 an
 it('keeps a mastered dog at 100 % across a pet zone move to Lisbon', function (string $moveUtc, string $localTime) {
     [$child, $pet] = tdmFamily('2026-11-01 08:00:00');
     withoutQuietHours($pet);
-    foreach (TrainingCommand::cases() as $command) {
+    foreach (TrainingCommand::forPet($pet) as $command) {
         PetTrainingSkill::updateOrCreate(['pet_id' => $pet->id, 'command' => $command->value], ['progress' => 100.0]);
     }
     $parent = User::findOrFail($child->parent_id);

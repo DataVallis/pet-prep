@@ -220,6 +220,9 @@ describe('submit: same frame → start frame only', function () {
             ->and(array_map(fn (PetPhaseClip $c) => $c->value, PetPhaseClip::sameFrameCases()))->toBe([
                 'school_sit_attention', 'school_sit_success', 'school_come_attention', 'school_come_success',
                 'school_place_attention', 'school_place_success', 'school_potty_attention', 'school_potty_success',
+                // M6-C02 chapter-2 teen commands.
+                'school_heel_attention', 'school_heel_success', 'school_leave_attention', 'school_leave_success',
+                'school_wait_attention', 'school_wait_success',
                 'ball_waiting', 'wand_pouncing',
             ]);
     });

@@ -274,6 +274,9 @@ return [
             'come' => 'Pridi',
             'place' => 'Prostor',
             'potty' => 'Lulat zunaj',
+            'heel' => 'K nogi',
+            'leave' => 'Pusti',
+            'wait' => 'Počakaj',
         ],
     ],
 

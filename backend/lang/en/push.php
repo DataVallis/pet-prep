@@ -271,6 +271,9 @@ return [
             'come' => 'Come',
             'place' => 'Place',
             'potty' => 'Potty outside',
+            'heel' => 'Heel',
+            'leave' => 'Leave it',
+            'wait' => 'Wait',
         ],
     ],
 

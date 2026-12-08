@@ -77,7 +77,7 @@ export interface PhaseMoment {
   startAtMs?: number;
 }
 
-const COMMAND_POSE: Record<TrainingCommand, string> = { sit: 'sit', come: 'come', place: 'place', potty: 'door' };
+const COMMAND_POSE: Record<TrainingCommand, string> = { sit: 'sit', come: 'come', place: 'place', potty: 'door', heel: 'come', leave: 'sit', wait: 'door' };
 
 /** The pet's set has phase clips of this group (else: the caller's older stage). */
 export function usesPhaseClips(media: PetMediaInfo, group: PhaseGroup): boolean {

@@ -322,7 +322,7 @@ describe('schedule', function () {
 describe('derived clips', function () {
     it('names the derived key of every school phase clip', function () {
         expect(SchoolClipDerivativeService::keys())->toContain('school_sit_attention_loop', 'school_sit_success_loop', 'school_sit_release', 'school_potty_release')
-            ->toHaveCount(12)
+            ->toHaveCount(21) // 7 commands × 3 (M6-C02: + heel, leave, wait)
             ->and(SchoolClipDerivativeService::derivedPath('looks/4/school_sit_attention-puppy-g2.mp4', 'loop'))->toBe('looks/4/school_sit_attention-puppy-g2-loop.mp4')
             ->and(SchoolClipDerivativeService::scaleFilter(1080, 1920))->toBe('scale=-2:1280,')
             ->and(SchoolClipDerivativeService::scaleFilter(1920, 1080))->toBe('scale=1280:-2,')
