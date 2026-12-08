@@ -198,8 +198,8 @@ function phcSwitch(bool $on): void
 /* ─────────────────────────── Phases + entitlement ─────────────────────────── */
 
 describe('phase clips (enum + entitlement)', function () {
-    it('every training command has attention → performing → success; the commands are sit, come, place, potty', function () {
-        expect(TrainingCommand::values())->toBe(['sit', 'come', 'place', 'potty']);
+    it('every training command has attention → performing → success; the commands are sit, come, place, potty + the chapter-2 heel, leave, wait (M6-C02)', function () {
+        expect(TrainingCommand::values())->toBe(['sit', 'come', 'place', 'potty', 'heel', 'leave', 'wait']);
 
         foreach (TrainingCommand::cases() as $command) {
             $pose = PetPhaseClip::commandPose($command);

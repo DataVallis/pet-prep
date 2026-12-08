@@ -16,6 +16,7 @@ use App\Models\PetContract;
 use App\Models\PetTrainingSkill;
 use App\Models\PurchaseEvent;
 use App\Models\User;
+use App\Services\Media\PetMediaService;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
@@ -62,11 +63,10 @@ class ChapterService
     public const AGE_FREEZE_MARGIN_SECONDS = 7200;
 
     /**
-     * Chapter 2 milestone (O4): the teen command set (§3.2 proposal: »k nogi«, »pusti«,
-     * »počakaj pri vratih«). Built in the next PR (TrainingCommand cases + clips); until then no
-     * pet can have them, so no chapter-2 certificate is possible — chapters stay switched off.
+     * Chapter 2 milestone (O4): the teen command set (§3.2: »k nogi«, »pusti«, »počakaj«) —
+     * TrainingCommand::teen() (M6-C02).
      */
-    public const TEEN_COMMANDS = ['heel', 'leave_it', 'wait_at_door'];
+    public const TEEN_COMMANDS = ['heel', 'leave', 'wait'];
 
     public function __construct(
         private readonly AppSettingsService $settings,
@@ -303,6 +303,19 @@ class ChapterService
 
             Log::info('Chapter started', ['pet_id' => $locked->id, 'chapter' => $chapter, 'credit_id' => $credit->id, 'parent_id' => $parent->id]);
             PetUpdated::afterCommit($locked, 'chapter_started');
+            // M6-C02: the chapter's own clips (teen-command school clips) are queued when it is
+            // bought (media rule — never on first use); the school waits for them (»se še pripravlja«).
+            $petId = $locked->id;
+            DB::afterCommit(function () use ($petId): void {
+                try {
+                    if (($fresh = Pet::find($petId)) !== null) {
+                        app(PetMediaService::class)->queueStateVideos($fresh);
+                    }
+                } catch (\Throwable $e) {
+                    Log::error('Chapter: media not queued', ['pet_id' => $petId, 'error' => $e->getMessage()]);
+                    report($e);
+                }
+            });
 
             return ['status' => 'started', 'pet' => $locked];
         });

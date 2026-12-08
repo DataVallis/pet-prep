@@ -22,8 +22,11 @@ import { familyClock } from '@/modules/childPet/familyTime';
 import { t } from '@/i18n';
 import { strings } from '@/i18n/strings';
 
-export type TrainingCommand = 'sit' | 'come' | 'place' | 'potty';
-export const TRAINING_COMMANDS: readonly TrainingCommand[] = ['sit', 'come', 'place', 'potty'];
+export type TrainingCommand = 'sit' | 'come' | 'place' | 'potty' | 'heel' | 'leave' | 'wait';
+/** Every command the app knows, in the fixed order (chapter-2 teen commands last). */
+export const TRAINING_COMMANDS: readonly TrainingCommand[] = ['sit', 'come', 'place', 'potty', 'heel', 'leave', 'wait'];
+/** M6-C02: chapter-2 »Najstnik« commands — shown only when the server lists them (a pet in chapter ≥ 2). */
+export const TEEN_COMMANDS: readonly TrainingCommand[] = ['heel', 'leave', 'wait'];
 
 export type TrialOutcome = 'in_time' | 'too_early' | 'too_late' | 'no_praise' | 'waited' | 'praised_without_obeying';
 const OUTCOMES: readonly TrialOutcome[] = ['in_time', 'too_early', 'too_late', 'no_praise', 'waited', 'praised_without_obeying'];
@@ -288,7 +291,7 @@ function clampProgress(value: number): number {
   return Math.max(0, Math.min(100, Math.round(value)));
 }
 
-/** Commands in the fixed order (sit, come, place, potty); unknown entries dropped, missing ones at 0 %. */
+/** Commands in the fixed order (sit, come, place, potty, then the teen commands the server lists); unknown entries dropped, missing base ones at 0 %. */
 function readCommands(value: unknown): CommandProgress[] {
   if (!Array.isArray(value)) return [];
   const byCommand = new Map<TrainingCommand, CommandProgress>();
@@ -304,7 +307,7 @@ function readCommands(value: unknown): CommandProgress[] {
     });
   }
   if (byCommand.size === 0) return [];
-  return TRAINING_COMMANDS.map(
+  return TRAINING_COMMANDS.filter((command) => !TEEN_COMMANDS.includes(command) || byCommand.has(command)).map(
     (command) => byCommand.get(command) ?? { command, progress: 0, learned: false, last_practised_at: null, learned_at: null },
   );
 }
