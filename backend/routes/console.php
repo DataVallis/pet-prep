@@ -280,3 +280,12 @@ Schedule::command('ai:budget-check')
     ->cron('3-59/5 * * * *')
     ->name('ai-budget-check')
     ->description('Warn the superadmins when an AI budget reaches 80 % / 100 % or the fal.ai balance is low');
+
+// Daily (admin MCP server, David 2026-12-08): delete MCP audit rows older than 90 days
+// and tokens expired / revoked more than 90 days ago. 03:59 UTC — after the other prunes.
+Schedule::command('admin-mcp:prune')
+    ->dailyAt('03:59')
+    // Two DELETE queries; 30 min covers any run (D34: explicit expiry).
+    ->withoutOverlapping(30)
+    ->name('prune-admin-mcp')
+    ->description('Delete admin MCP audit rows older than 90 days and long-dead MCP tokens');
