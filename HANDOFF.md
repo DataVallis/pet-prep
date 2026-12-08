@@ -214,8 +214,8 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 - Tests: `VetRecoveryTest` (7) + neighbours green; push snapshot re-recorded (only `medicine_due` added); RoutineScoring query bound 65 → 66.
 - App (M6-V02, same PR because the schema change needed the mobile fixtures): `modules/recovery/` (reader, give rules, `RecoveryOverlay`, `RecoveryChip`, `VetLessonEntry` on the vet lock screen), `useRecovery.ts`, namespace `recovery` (en/sl), parent `illness_points_back` in the child card. Jest 19 new tests.
 - Also: recovery tables in the GDPR export (`pets[].recoveries`) and in `GameDataResetService::DELETE_ORDER`.
-- Not verified: nothing on a phone yet (needs the next OTA after the production deploy); quiz questions not reviewed by a vet (M6-V03).
-- Next: David tests on a phone after the deploy; M6-V03.
+- Not verified: nothing on a phone yet (needs the next OTA after the production deploy); quiz questions are sourced but not vet-reviewed — David 2026-12-08: no vet review (M6-V03 dropped).
+- Next: David tests on a phone after the deploy.
 
 ### 2026-12-08 (thread session, opus, `claude/project-thread-1k0vcc`, revenue simulation for the 7-day trial)
 - David (»ja«): 5-letna simulacija preračunana za 7-dnevni preizkus (TRIAL_SPEC) namesto brezplačnega mešančka. `build_simulation.py`: nova predpostavka `trial_conv` (preizkus → nakup 25 / 35 / 50 %), želje med preizkusom (`fw_share` 2 / 3 / 5 %, `fw_bask` 5 / 6 / 8 €), strošek preizkusa brez nakupa `c_trial` 0,40 €, strežnik brez brezplačnih družin, AI mediji videzov štejejo tudi preizkuse brez nakupa (eksponent omejen na 20.000 zaradi `#NUM!` v LibreOffice); primer družine začne s preizkusom. Rezultat: osnovno 3,38 mio € (prej 3,40), previdno 0,69, optimistično 12,72 (prej 12,95). Število kupcev izziva ostaja nespremenjena predpostavka.
