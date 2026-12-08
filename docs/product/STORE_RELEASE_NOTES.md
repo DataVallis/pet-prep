@@ -4,7 +4,7 @@ One section per store version, newest first. Paste into **App Store Connect → 
 
 Rules: facts only (no planned features), no child personal data, iOS and Android notes differ only where a change is platform-specific (Health Connect = Android). Character counts are checked with a script (Unicode code points, as both consoles count).
 
-## 4.1.9 — security + parent check store build (prepared 2026-12-06, not yet submitted)
+## 4.1.9 — security + parent check + 7-day trial store build (prepared 2026-12-06, trial lines added 2026-12-08, not yet submitted)
 
 **Why a store build:** PR #1772 (security audit 2026-11-25) made store builds HTTPS-only (iOS `NSAllowsArbitraryLoads: false`; Android cleartext only in development builds via `withCleartextForDev` in `app.config.ts`). That is a native change → both native fingerprints change → **no OTA reaches the 4.1.8 store builds** until 4.1.9 is installed. Everything merged after #1772 that touches `mobile/` (e.g. #1781 dog cuddle sound, the Health Connect parent check) reaches phones only with this build or OTA on top of it.
 
@@ -12,150 +12,180 @@ Rules: facts only (no planned features), no child personal data, iOS and Android
 
 ### App Store — What's New (per localization, max 4000)
 
-**English** — App Store Connect: en-US · 339/4000
+**English** — App Store Connect: en-US · 550/4000
 
 ```
 What's new in 4.1.9
+• New families: your first pet gets the full challenge free for 7 days, no card. Then it sleeps until you buy the challenge, and carries on. Existing free pets stay free.
+• Mixed breed: you now choose its look.
 • Safer connection: PetPrep now talks to our servers only over encrypted HTTPS.
 • For parents only: opening the Certificate of Responsibility PDF from your child's screen now asks for a quick parent check first.
 • Dogs now pant happily when they are cuddled. Purring stays with the cats.
 • Small fixes and improvements.
 ```
 
-**Slovenščina** — App Store Connect: Slovenian · 321/4000
+**Slovenščina** — App Store Connect: Slovenian · 548/4000
 
 ```
 Novo v 4.1.9
+• Nove družine: prvi ljubljenček ima 7 dni brezplačnega izziva, brez kartice. Potem zaspi, dokler izziva ne kupite, in se nadaljuje. Obstoječi brezplačni ljubljenčki ostanejo brezplačni.
+• Mešanček: zdaj izberete njegov videz.
 • Varnejša povezava: PetPrep se s strežnikom povezuje samo prek šifrirane povezave HTTPS.
 • Samo za starše: odpiranje PDF certifikata odgovornosti na otrokovem zaslonu zdaj najprej zahteva kratko preverjanje starša.
 • Psi ob crkljanju zdaj veselo sopihajo. Predejo samo muce.
 • Manjši popravki in izboljšave.
 ```
 
-**Deutsch** — App Store Connect: German (de-DE) · 399/4000
+**Deutsch** — App Store Connect: German (de-DE) · 654/4000
 
 ```
 Neu in 4.1.9
+• Neue Familien: Das erste Haustier hat die volle Challenge 7 Tage gratis, ohne Karte. Danach schläft es, bis Sie die Challenge kaufen, und macht dann weiter. Bestehende kostenlose Haustiere bleiben kostenlos.
+• Mischling: Sie wählen jetzt sein Aussehen.
 • Sicherere Verbindung: PetPrep kommuniziert mit unseren Servern jetzt nur noch über verschlüsseltes HTTPS.
 • Nur für Eltern: Das PDF des Verantwortungszertifikats öffnet sich auf dem Bildschirm Ihres Kindes jetzt erst nach einer kurzen Elternabfrage.
 • Hunde hecheln jetzt fröhlich, wenn sie gekuschelt werden. Schnurren bleibt den Katzen.
 • Kleine Fehlerbehebungen und Verbesserungen.
 ```
 
-**Français** — App Store Connect: French (fr-FR) · 428/4000
+**Français** — App Store Connect: French (fr-FR) · 699/4000
 
 ```
 Nouveautés de la version 4.1.9
+• Nouvelles familles : le premier animal profite du défi complet gratuitement pendant 7 jours, sans carte. Ensuite il dort jusqu'à l'achat du défi, puis continue. Les animaux gratuits existants restent gratuits.
+• Chien croisé : vous choisissez maintenant son apparence.
 • Connexion plus sûre : PetPrep communique désormais avec nos serveurs uniquement via HTTPS chiffré.
 • Réservé aux parents : ouvrir le PDF du certificat de responsabilité depuis l'écran de votre enfant demande désormais une rapide vérification parentale.
 • Les chiens halètent maintenant de joie quand on les câline. Le ronronnement reste réservé aux chats.
 • Petites corrections et améliorations.
 ```
 
-**Español** — App Store Connect: Spanish (es-ES) · 393/4000
+**Español** — App Store Connect: Spanish (es-ES) · 641/4000
 
 ```
 Novedades de la 4.1.9
+• Familias nuevas: la primera mascota tiene el reto completo gratis durante 7 días, sin tarjeta. Después duerme hasta que compres el reto y luego continúa. Las mascotas gratuitas existentes siguen siendo gratis.
+• Mestizo: ahora eliges su aspecto.
 • Conexión más segura: PetPrep ahora se comunica con nuestros servidores solo mediante HTTPS cifrado.
 • Solo para padres: abrir el PDF del certificado de responsabilidad desde la pantalla de tu hijo ahora pide antes una breve comprobación parental.
 • Los perros ahora jadean contentos cuando les das mimos. El ronroneo es cosa de gatos.
 • Pequeñas correcciones y mejoras.
 ```
 
-**Italiano** — App Store Connect: Italian (it / it-IT) · 391/4000
+**Italiano** — App Store Connect: Italian (it / it-IT) · 624/4000
 
 ```
 Novità della 4.1.9
+• Nuove famiglie: il primo animale ha la sfida completa gratis per 7 giorni, senza carta. Poi dorme finché non acquisti la sfida e poi continua. Gli animali gratuiti esistenti restano gratuiti.
+• Meticcio: ora scegli il suo aspetto.
 • Connessione più sicura: PetPrep ora comunica con i nostri server solo tramite HTTPS crittografato.
 • Solo per i genitori: aprire il PDF del certificato di responsabilità dallo schermo di tuo figlio ora richiede prima una breve verifica del genitore.
 • Ora i cani ansimano felici quando ricevono le coccole. Le fusa restano ai gatti.
 • Piccole correzioni e miglioramenti.
 ```
 
-**Português** — App Store Connect: Portuguese (pt-PT) · 376/4000
+**Português** — App Store Connect: Portuguese (pt-PT) · 609/4000
 
 ```
 Novidades da 4.1.9
+• Novas famílias: o primeiro animal tem o desafio completo grátis durante 7 dias, sem cartão. Depois dorme até comprar o desafio e continua. Os animais gratuitos existentes continuam gratuitos.
+• Rafeiro: agora escolhe o seu aspeto.
 • Ligação mais segura: a PetPrep comunica agora com os nossos servidores apenas por HTTPS encriptado.
 • Só para pais: abrir o PDF do certificado de responsabilidade no ecrã do seu filho pede agora primeiro uma breve verificação parental.
 • Os cães agora arfam de alegria quando recebem mimos. O ronronar fica para os gatos.
 • Pequenas correções e melhorias.
 ```
 
-**Nederlands** — App Store Connect: Dutch (nl-NL) · 381/4000
+**Nederlands** — App Store Connect: Dutch (nl-NL) · 632/4000
 
 ```
 Nieuw in 4.1.9
+• Nieuwe gezinnen: het eerste huisdier krijgt de volledige uitdaging 7 dagen gratis, zonder kaart. Daarna slaapt het tot je de uitdaging koopt en gaat dan verder. Bestaande gratis huisdieren blijven gratis.
+• Kruising: je kiest nu zelf het uiterlijk.
 • Veiligere verbinding: PetPrep communiceert nu alleen via versleutelde HTTPS met onze servers.
 • Alleen voor ouders: de pdf van het verantwoordelijkheidscertificaat openen op het scherm van je kind vraagt nu eerst om een korte oudercontrole.
 • Honden hijgen nu vrolijk als ze geknuffeld worden. Spinnen laten we aan de katten.
 • Kleine verbeteringen en oplossingen.
 ```
 
-**Polski** — App Store Connect: Polish (pl / pl-PL) · 374/4000
+**Polski** — App Store Connect: Polish (pl / pl-PL) · 617/4000
 
 ```
 Nowości w 4.1.9
+• Nowe rodziny: pierwszy zwierzak ma pełne wyzwanie za darmo przez 7 dni, bez karty. Potem śpi, dopóki nie kupisz wyzwania, i gra toczy się dalej. Dotychczasowe darmowe zwierzaki pozostają darmowe.
+• Kundelek: teraz sam wybierasz jego wygląd.
 • Bezpieczniejsze połączenie: PetPrep łączy się teraz z naszymi serwerami wyłącznie przez szyfrowany HTTPS.
 • Tylko dla rodziców: otwarcie pliku PDF z certyfikatem odpowiedzialności na ekranie dziecka wymaga teraz najpierw krótkiej weryfikacji rodzica.
 • Psy teraz radośnie dyszą, gdy się je przytula. Mruczenie zostaje kotom.
 • Drobne poprawki i ulepszenia.
 ```
 
-**Čeština** — App Store Connect: Czech (cs / cs-CZ) · 326/4000
+**Čeština** — App Store Connect: Czech (cs / cs-CZ) · 534/4000
 
 ```
 Novinky ve verzi 4.1.9
+• Nové rodiny: první mazlíček má celou výzvu 7 dní zdarma, bez karty. Pak spí, dokud výzvu nekoupíte, a pak pokračuje. Stávající bezplatní mazlíčci zůstávají zdarma.
+• Kříženec: nyní si vyberete jeho vzhled.
 • Bezpečnější připojení: PetPrep teď komunikuje s našimi servery pouze přes šifrované HTTPS.
 • Jen pro rodiče: otevření PDF certifikátu odpovědnosti na obrazovce dítěte teď nejdřív vyžaduje krátké ověření rodiče.
 • Psi teď při mazlení spokojeně funí. Předení zůstává kočkám.
 • Drobné opravy a vylepšení.
 ```
 
-**Hrvatski** — App Store Connect: Croatian (hr) · 344/4000
+**Hrvatski** — App Store Connect: Croatian (hr) · 567/4000
 
 ```
 Novo u verziji 4.1.9
+• Nove obitelji: prvi ljubimac ima cijeli izazov besplatno 7 dana, bez kartice. Zatim spava dok ne kupite izazov, a onda nastavlja. Postojeći besplatni ljubimci ostaju besplatni.
+• Mješanac: sada sami birate njegov izgled.
 • Sigurnija veza: PetPrep sada s našim poslužiteljima komunicira samo putem šifriranog HTTPS-a.
 • Samo za roditelje: otvaranje PDF-a certifikata odgovornosti na djetetovu zaslonu sada najprije traži kratku roditeljsku provjeru.
 • Psi sada veselo dahću kad ih mazite. Predenje ostaje mačkama.
 • Sitni popravci i poboljšanja.
 ```
 
-**Svenska** — App Store Connect: Swedish (sv / sv-SE) · 345/4000
+**Svenska** — App Store Connect: Swedish (sv / sv-SE) · 583/4000
 
 ```
 Nytt i 4.1.9
+• Nya familjer: det första husdjuret får hela utmaningen gratis i 7 dagar, utan kort. Sedan sover det tills ni köper utmaningen och fortsätter därefter. Befintliga gratis husdjur förblir gratis.
+• Blandras: nu väljer ni själva utseendet.
 • Säkrare anslutning: PetPrep kommunicerar nu med våra servrar endast via krypterad HTTPS.
 • Bara för föräldrar: att öppna PDF:en med ansvarscertifikatet på barnets skärm kräver nu först en snabb föräldrakontroll.
 • Hundar flämtar nu glatt när man gosar med dem. Spinnandet lämnar vi åt katterna.
 • Små rättningar och förbättringar.
 ```
 
-**Dansk** — App Store Connect: Danish (da / da-DK) · 341/4000
+**Dansk** — App Store Connect: Danish (da / da-DK) · 576/4000
 
 ```
 Nyt i 4.1.9
+• Nye familier: det første kæledyr får hele udfordringen gratis i 7 dage, uden kort. Derefter sover det, til I køber udfordringen, og fortsætter så. Eksisterende gratis kæledyr forbliver gratis.
+• Blanding: nu vælger I selv udseendet.
 • Mere sikker forbindelse: PetPrep kommunikerer nu kun med vores servere via krypteret HTTPS.
 • Kun for forældre: Når ansvarscertifikatets PDF åbnes på dit barns skærm, kræves der nu først et hurtigt forældretjek.
 • Hunde peser nu glade, når de bliver kælet for. Spinden overlader vi til kattene.
 • Små rettelser og forbedringer.
 ```
 
-**Suomi** — App Store Connect: Finnish (fi / fi-FI) · 358/4000
+**Suomi** — App Store Connect: Finnish (fi / fi-FI) · 606/4000
 
 ```
 Uutta versiossa 4.1.9
+• Uudet perheet: ensimmäinen lemmikki saa koko haasteen ilmaiseksi 7 päiväksi ilman korttia. Sen jälkeen se nukkuu, kunnes ostatte haasteen, ja jatkaa sitten. Nykyiset ilmaiset lemmikit pysyvät ilmaisina.
+• Sekarotuinen: valitset nyt sen ulkonäön.
 • Turvallisempi yhteys: PetPrep viestii nyt palvelimiemme kanssa vain salatun HTTPS-yhteyden kautta.
 • Vain vanhemmille: vastuutodistuksen PDF:n avaaminen lapsen näytöllä vaatii nyt ensin lyhyen vanhemman tarkistuksen.
 • Koirat läähättävät nyt iloisesti, kun niitä rapsutetaan. Kehräys jää kissoille.
 • Pieniä korjauksia ja parannuksia.
 ```
 
-**Norsk bokmål** — App Store Connect: Norwegian (no) · 331/4000
+**Norsk bokmål** — App Store Connect: Norwegian (no) · 580/4000
 
 ```
 Nytt i 4.1.9
+• Nye familier: det første kjæledyret får hele utfordringen gratis i 7 dager, uten kort. Deretter sover det til dere kjøper utfordringen, og fortsetter så. Eksisterende gratis kjæledyr forblir gratis.
+• Blandingshund: nå velger dere selv utseendet.
 • Tryggere tilkobling: PetPrep kommuniserer nå bare med serverne våre via kryptert HTTPS.
 • Bare for foreldre: Å åpne PDF-en med ansvarsbeviset på barnets skjerm krever nå først en rask foreldresjekk.
 • Hunder peser nå fornøyd når de blir kost med. Maling overlater vi til kattene.
@@ -169,6 +199,7 @@ Paste the whole block below into *Release notes*; if Play complains about a lang
 ```
 <en-US>
 What's new in 4.1.9
+• New families: the first pet is free for 7 days, no card.
 • Safer connection: PetPrep now talks to our servers only over encrypted HTTPS.
 • For parents only: opening the Certificate PDF or installing Health Connect from your child's screen now asks for a quick parent check first.
 • Dogs now pant happily when they are cuddled. Purring stays with the cats.
@@ -176,6 +207,7 @@ What's new in 4.1.9
 </en-US>
 <sl>
 Novo v 4.1.9
+• Nove družine: prvi ljubljenček je 7 dni brezplačen, brez kartice.
 • Varnejša povezava: PetPrep se s strežnikom povezuje samo prek šifrirane povezave HTTPS.
 • Samo za starše: odpiranje PDF certifikata ali namestitev Health Connect na otrokovem zaslonu zdaj najprej zahteva preverjanje starša.
 • Psi ob crkljanju zdaj veselo sopihajo. Predejo samo muce.
@@ -183,6 +215,7 @@ Novo v 4.1.9
 </sl>
 <de-DE>
 Neu in 4.1.9
+• Neue Familien: Das erste Haustier ist 7 Tage gratis, ohne Karte.
 • Sicherere Verbindung: PetPrep kommuniziert mit unseren Servern jetzt nur noch über verschlüsseltes HTTPS.
 • Nur für Eltern: Zertifikats-PDF öffnen oder Health Connect installieren geht auf dem Bildschirm Ihres Kindes jetzt erst nach einer kurzen Elternabfrage.
 • Hunde hecheln jetzt fröhlich, wenn sie gekuschelt werden. Schnurren bleibt den Katzen.
@@ -190,13 +223,14 @@ Neu in 4.1.9
 </de-DE>
 <fr-FR>
 Nouveautés de la version 4.1.9
+• Nouvelles familles : le premier animal est gratuit 7 jours, sans carte.
 • Connexion plus sûre : PetPrep communique désormais avec nos serveurs uniquement via HTTPS chiffré.
 • Réservé aux parents : ouvrir le PDF du certificat ou installer Health Connect depuis l'écran de votre enfant demande désormais une rapide vérification parentale.
 • Les chiens halètent maintenant de joie quand on les câline. Le ronronnement reste réservé aux chats.
-• Petites corrections et améliorations.
 </fr-FR>
 <es-ES>
 Novedades de la 4.1.9
+• Familias nuevas: la primera mascota es gratis 7 días, sin tarjeta.
 • Conexión más segura: PetPrep ahora se comunica con nuestros servidores solo mediante HTTPS cifrado.
 • Solo para padres: abrir el PDF del certificado o instalar Health Connect desde la pantalla de tu hijo ahora pide antes una breve comprobación parental.
 • Los perros ahora jadean contentos cuando les das mimos. El ronroneo es cosa de gatos.
@@ -204,6 +238,7 @@ Novedades de la 4.1.9
 </es-ES>
 <it-IT>
 Novità della 4.1.9
+• Nuove famiglie: il primo animale è gratis per 7 giorni, senza carta.
 • Connessione più sicura: PetPrep ora comunica con i nostri server solo tramite HTTPS crittografato.
 • Solo per i genitori: aprire il PDF del certificato o installare Health Connect dallo schermo di tuo figlio ora richiede prima una breve verifica del genitore.
 • Ora i cani ansimano felici quando ricevono le coccole. Le fusa restano ai gatti.
@@ -211,6 +246,7 @@ Novità della 4.1.9
 </it-IT>
 <pt-PT>
 Novidades da 4.1.9
+• Novas famílias: o primeiro animal é grátis durante 7 dias, sem cartão.
 • Ligação mais segura: a PetPrep comunica agora com os nossos servidores apenas por HTTPS encriptado.
 • Só para pais: abrir o PDF do certificado ou instalar o Health Connect no ecrã do seu filho pede agora primeiro uma breve verificação parental.
 • Os cães agora arfam de alegria quando recebem mimos. O ronronar fica para os gatos.
@@ -218,6 +254,7 @@ Novidades da 4.1.9
 </pt-PT>
 <nl-NL>
 Nieuw in 4.1.9
+• Nieuwe gezinnen: het eerste huisdier is 7 dagen gratis, zonder kaart.
 • Veiligere verbinding: PetPrep communiceert nu alleen via versleutelde HTTPS met onze servers.
 • Alleen voor ouders: de certificaat-pdf openen of Health Connect installeren op het scherm van je kind vraagt nu eerst om een korte oudercontrole.
 • Honden hijgen nu vrolijk als ze geknuffeld worden. Spinnen laten we aan de katten.
@@ -225,6 +262,7 @@ Nieuw in 4.1.9
 </nl-NL>
 <pl-PL>
 Nowości w 4.1.9
+• Nowe rodziny: pierwszy zwierzak przez 7 dni za darmo, bez karty.
 • Bezpieczniejsze połączenie: PetPrep łączy się teraz z naszymi serwerami wyłącznie przez szyfrowany HTTPS.
 • Tylko dla rodziców: otwarcie PDF certyfikatu lub instalacja Health Connect na ekranie dziecka wymaga teraz najpierw krótkiej weryfikacji rodzica.
 • Psy teraz radośnie dyszą, gdy się je przytula. Mruczenie zostaje kotom.
@@ -232,6 +270,7 @@ Nowości w 4.1.9
 </pl-PL>
 <cs-CZ>
 Novinky ve verzi 4.1.9
+• Nové rodiny: první mazlíček je 7 dní zdarma, bez karty.
 • Bezpečnější připojení: PetPrep teď komunikuje s našimi servery pouze přes šifrované HTTPS.
 • Jen pro rodiče: otevření PDF certifikátu nebo instalace Health Connect na obrazovce dítěte teď nejdřív vyžaduje krátké ověření rodiče.
 • Psi teď při mazlení spokojeně funí. Předení zůstává kočkám.
@@ -239,6 +278,7 @@ Novinky ve verzi 4.1.9
 </cs-CZ>
 <hr>
 Novo u verziji 4.1.9
+• Nove obitelji: prvi ljubimac je 7 dana besplatan, bez kartice.
 • Sigurnija veza: PetPrep sada s našim poslužiteljima komunicira samo putem šifriranog HTTPS-a.
 • Samo za roditelje: otvaranje PDF-a certifikata ili instalacija Health Connecta na djetetovu zaslonu sada najprije traži kratku roditeljsku provjeru.
 • Psi sada veselo dahću kad ih mazite. Predenje ostaje mačkama.
@@ -246,6 +286,7 @@ Novo u verziji 4.1.9
 </hr>
 <sv-SE>
 Nytt i 4.1.9
+• Nya familjer: det första husdjuret är gratis i 7 dagar, utan kort.
 • Säkrare anslutning: PetPrep kommunicerar nu med våra servrar endast via krypterad HTTPS.
 • Bara för föräldrar: att öppna certifikat-PDF:en eller installera Health Connect på barnets skärm kräver nu först en snabb föräldrakontroll.
 • Hundar flämtar nu glatt när man gosar med dem. Spinnandet lämnar vi åt katterna.
@@ -253,6 +294,7 @@ Nytt i 4.1.9
 </sv-SE>
 <da-DK>
 Nyt i 4.1.9
+• Nye familier: det første kæledyr er gratis i 7 dage, uden kort.
 • Mere sikker forbindelse: PetPrep kommunikerer nu kun med vores servere via krypteret HTTPS.
 • Kun for forældre: Når certifikatets PDF åbnes eller Health Connect installeres på dit barns skærm, kræves der nu først et hurtigt forældretjek.
 • Hunde peser nu glade, når de bliver kælet for. Spinden overlader vi til kattene.
@@ -260,6 +302,7 @@ Nyt i 4.1.9
 </da-DK>
 <fi-FI>
 Uutta versiossa 4.1.9
+• Uudet perheet: ensimmäinen lemmikki on 7 päivää ilmainen, ilman korttia.
 • Turvallisempi yhteys: PetPrep viestii nyt palvelimiemme kanssa vain salatun HTTPS-yhteyden kautta.
 • Vain vanhemmille: todistuksen PDF:n avaaminen tai Health Connectin asentaminen lapsen näytöllä vaatii nyt ensin lyhyen vanhemman tarkistuksen.
 • Koirat läähättävät nyt iloisesti, kun niitä rapsutetaan. Kehräys jää kissoille.
@@ -267,6 +310,7 @@ Uutta versiossa 4.1.9
 </fi-FI>
 <no-NO>
 Nytt i 4.1.9
+• Nye familier: det første kjæledyret er gratis i 7 dager, uten kort.
 • Tryggere tilkobling: PetPrep kommuniserer nå bare med serverne våre via kryptert HTTPS.
 • Bare for foreldre: Å åpne bevis-PDF-en eller installere Health Connect på barnets skjerm krever nå først en rask foreldresjekk.
 • Hunder peser nå fornøyd når de blir kost med. Maling overlater vi til kattene.
@@ -274,6 +318,6 @@ Nytt i 4.1.9
 </no-NO>
 ```
 
-Character counts (limit 500): en-US 350, sl 331, de-DE 410, fr-FR 438, es-ES 400, it-IT 401, pt-PT 385, nl-NL 382, pl-PL 377, cs-CZ 343, hr 363, sv-SE 364, da-DK 367, fi-FI 385, no-NO 350.
+Character counts (limit 500): en-US 409, sl 399, de-DE 477, fr-FR 472, es-ES 469, it-IT 472, pt-PT 458, nl-NL 454, pl-PL 444, cs-CZ 401, hr 428, sv-SE 433, da-DK 433, fi-FI 460, no-NO 420. Where the trial line would pass 500, »Small fixes and improvements« is left out.
 
 **Conditional lines — remove before pasting if the PR is not in the build:** the dog line needs #1781 merged before the build; the Health Connect half of the Android parent line needs #1784 (parent check before Google Play for Health Connect) merged before the build — without it use the iOS parent line in that language.

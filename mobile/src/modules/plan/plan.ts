@@ -75,7 +75,14 @@ export function readPetPlan(raw: unknown): PetPlan {
     ...(challengeStartedAt !== null ? { challenge_started_at: challengeStartedAt } : {}),
     // M6-U03: only when the parent kept the Care Score at that upgrade.
     ...(challengeStartedAt !== null && o.challenge_score_kept === true ? { challenge_score_kept: true } : {}),
+    // M6-T03: the 7-day trial is over and the pet waits for the purchase.
+    ...(type === 'challenge' && o.trial_ended === true ? { trial_ended: true } : {}),
   };
+}
+
+/** M6-T03: the family's 7-day trial of this pet ended without a purchase (end-of-trial card). */
+export function trialEnded(plan: PetPlan): boolean {
+  return plan.type === 'challenge' && plan.status === 'payment_required' && plan.trial_ended === true;
 }
 
 /** M6-U01: when a purchase upgraded this (former free) pet to the challenge; null otherwise. */

@@ -32,6 +32,9 @@ use Carbon\CarbonInterface;
  * `challenge_score_kept` (M6-U03, additive, present only when true): the parent chose at that purchase to keep the
  * Care Score so far — only the 12 weeks count from the purchase, the score from each
  * child's own start.
+ * `trial_ended` (M6-T03, additive, present only when true): the family's 7-day trial of this
+ * pet is over and it waits for the purchase (TRIAL_SPEC §8) — the parent app shows the end-of-
+ * trial card (week report + certificate preview). Absent otherwise.
  */
 final class PetPlanPayload
 {
@@ -49,6 +52,7 @@ final class PetPlanPayload
         public readonly ?string $displayType = null,
         public readonly ?string $challengeStartedAt = null,
         public readonly bool $challengeScoreKept = false,
+        public readonly bool $trialEnded = false,
     ) {}
 
     /**
@@ -84,11 +88,16 @@ final class PetPlanPayload
         /** @var 'free'|'challenge' $displayType */
         $displayType = self::displaysAsFree($pet) ? PetPlan::Free->value : $type;
 
-        return new self($type, $status, $iso($pet->trial_ends_at), $iso($pet->challenge_paid_at), Pet::paymentsEnforced(), $displayType, $iso($pet->challenge_started_at), (bool) $pet->challenge_score_kept);
+        // M6-T03: the 7-day trial ran out and nobody bought the challenge yet.
+        // (Before birth `trial_ends_at` is null — an unborn trial pet has not started its week.)
+        $trialEnded = $pet->trial_granted && $status === 'payment_required'
+            && $pet->trial_ends_at !== null && $pet->trial_ends_at->lessThanOrEqualTo($now ?? now());
+
+        return new self($type, $status, $iso($pet->trial_ends_at), $iso($pet->challenge_paid_at), Pet::paymentsEnforced(), $displayType, $iso($pet->challenge_started_at), (bool) $pet->challenge_score_kept, $trialEnded);
     }
 
     /**
-     * @return array{type: 'free'|'challenge', status: 'trial'|'payment_required'|'paid'|null, trial_ends_at: string|null, paid_at: string|null, payments_enforced: bool, display_type: 'free'|'challenge', challenge_started_at: string|null, challenge_score_kept?: true}
+     * @return array{type: 'free'|'challenge', status: 'trial'|'payment_required'|'paid'|null, trial_ends_at: string|null, paid_at: string|null, payments_enforced: bool, display_type: 'free'|'challenge', challenge_started_at: string|null, challenge_score_kept?: true, trial_ended?: true}
      */
     public function toArray(): array
     {
@@ -116,6 +125,9 @@ final class PetPlanPayload
             // start, no day is »pred izzivom«). Absent otherwise: every other plan stays byte
             // for byte as before (older apps, regression snapshots).
             ...($this->challengeScoreKept ? ['challenge_score_kept' => true] : []),
+            // M6-T03: `trial_ended: true` — only present when the family's 7-day trial of this pet
+            // is over and it waits for the purchase; absent otherwise (byte for byte as before).
+            ...($this->trialEnded ? ['trial_ended' => true] : []),
         ];
     }
 }

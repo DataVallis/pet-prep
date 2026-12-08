@@ -188,6 +188,31 @@ describe('ChildDetailScreen', () => {
     expect(screen.queryByTestId('detail-buy-challenge')).toBeNull();
   });
 
+  it('M6-T03: the 7-day trial ended → end-of-trial card with a certificate preview (pet name only) above the buy button', async () => {
+    const ended = familyFromDashboard(
+      makeScoredDashboard([LUKA], [
+        makeFamilyPet({
+          id: 7,
+          name: 'Luna',
+          breed_type: 'mutt',
+          plan: { type: 'challenge', status: 'payment_required', trial_ends_at: '2026-10-12T10:00:00+02:00', paid_at: null, payments_enforced: true, display_type: 'challenge', challenge_started_at: null, trial_ended: true },
+          caretakers: [{ child_id: 2, contract_signed: true }],
+        }),
+      ]) as never,
+    ) as FamilyOverview;
+    const { unmount } = renderWithQuery(<ChildDetailScreen child={LUKA} family={ended} onBack={jest.fn()} onOpenChallenge={jest.fn()} />);
+    await flush();
+    expect(screen.getByTestId('detail-trial-end')).toHaveTextContent(/Prvi teden je za vami/);
+    expect(screen.getByTestId('detail-trial-end-preview')).toHaveTextContent(/Luna/);
+    expect(screen.getByTestId('detail-trial-end-preview')).not.toHaveTextContent(new RegExp(LUKA.name));
+    unmount();
+
+    // A paid / running pet has no such card.
+    renderWithQuery(<ChildDetailScreen child={LUKA} family={FAMILY} onBack={jest.fn()} />);
+    await flush();
+    expect(screen.queryByTestId('detail-trial-end')).toBeNull();
+  });
+
   it('M5-R04: a legacy pet shows no dog card (and an old server without profile does not crash)', async () => {
     const legacy = familyFromDashboard(
       makeScoredDashboard([LUKA], [makeFamilyPet({ id: 7, profile: makeLegacyPetProfile(), caretakers: [{ child_id: 2, contract_signed: true }] })]) as never,

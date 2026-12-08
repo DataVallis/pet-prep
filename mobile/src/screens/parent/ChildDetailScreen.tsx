@@ -29,6 +29,7 @@ import { Check, ChevronLeft, GraduationCap, Heart, Sparkles, X } from 'lucide-re
 import { ApiError } from '@/api/client';
 import { useServerOutage } from '@/store/serverStatusStore';
 import { useChildReport, usePetActivities } from '@/hooks/queries/useParentQueries';
+import TrialEndCard from '@/components/parent/TrialEndCard';
 import {
   Card,
   ErrorBanner,
@@ -55,7 +56,7 @@ import { noPushesHintDue } from '@/modules/steps/adaptedPushHint';
 import CareRemindersCard, { reminderDate } from '@/components/parent/CareRemindersCard';
 import { careReminderTitle } from '@/modules/careTasks/careTasks';
 import { canBuyChallenge } from '@/modules/plan/purchaseEntry';
-import { preChallengeBefore } from '@/modules/plan/plan';
+import { preChallengeBefore, trialEnded } from '@/modules/plan/plan';
 import ChallengeUpgradeEntry from '@/components/parent/ChallengeUpgradeEntry';
 import { parentPetGrowthKey, useGrowthRefresh, useParentPetGrowth } from '@/hooks/queries/usePetGrowth';
 import PetAlbum from '@/components/PetAlbum';
@@ -348,6 +349,8 @@ export default function ChildDetailScreen({
             onOpenReport={() => setDays(84)}
             testID="detail-certificate"
           />
+          {/* M6-T03: the 7-day trial ended without a purchase — what now + certificate preview. */}
+          {pet !== null && trialEnded(pet.plan) && <TrialEndCard petName={pet.name ?? child.name} testID="detail-trial-end" />}
           {/* M5-T12: no pushes yet today (after noon) — parent-only hint (David 2026-10-26). */}
           {showNoPushes && <NoPushesHint onLogWalk={scrollToLogWalk} testID="detail-no-pushes" />}
           {/* M5-T12: in adapted mode the parent can log walk minutes (no Apple Watch needed). */}

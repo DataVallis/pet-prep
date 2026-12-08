@@ -100,6 +100,7 @@ Brez imena otroka v obvestilu. Nikoli v tihih urah. Po nakupu, game overu ali iz
 
 - Poročilo tedna za starša: dnevi, ko je otrok skrbel, pravočasnost hranjenja in sprehodov, šola (naučeni ukazi), semafor. Gradimo na obstoječem tedenskem poročilu.
 - **Predogled certifikata:** certifikat z imenom ljubljenčka in oznako »Primer — certifikat dobi otrok po 12 tednih«. Brez imena otroka v predogledu, ki bi ga starš delil.
+- *Zgrajeno 8. 12. 2026 (M6-T03):* kartica `TrialEndCard` na strani otroka (ko strežnik pošlje `plan.trial_ended: true`) nad obstoječim 7-dnevnim poročilom; predogled je narisan v aplikaciji, ne PDF.
 
 ## 9. Neaktivni računi (T10)
 
