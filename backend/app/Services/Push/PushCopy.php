@@ -201,6 +201,8 @@ final class PushCopy
             PushType::TrialEnding => $line('trial_ending'),
             // M6-T01: 7 and 30 days after the trial ended, the pet still sleeps (parents only).
             PushType::TrialFollowUp => $line('trial_follow_up'),
+            // M6-V01: a recovery medicine dose is due (children; species-neutral).
+            PushType::MedicineDue => $line('medicine_due'),
             // `no_trial` = the challenge started without a free trial (every birth since
             // M3-13) — parents get no "the free trial has ended".
             // M6-T01 `trial_ended` = the end of the family's 7-day trial (both audiences have own copy).

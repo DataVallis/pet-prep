@@ -370,6 +370,12 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 - [ ] M6-T04 Izbris neaktivnih računov po 12 mesecih + politika zasebnosti (15 jezikov) — **QA: izbris podatkov, en krog**
 - [ ] M6-T05 Spletna stran (15 jezikov), opisi v trgovinah, FEATURES, audiences, deck
 
+## M6-V — Okrevanje po bolezni (David, 8. 12. 2026; spec `docs/product/VET_RECOVERY_SPEC.md`)
+
+- [x] M6-V01 *(8. 12. 2026, strežnik)* Okrevanje: `pet_recoveries` / lekcije / odmerki, kviz (46 vprašanj SL + EN), naloga veterinarja (packa v 1 h / cilj sprehoda), zdravila (5 oblik, 6 odmerkov), push `medicine_due`, Care Score −10 + do 9 nazaj (vsaj −1), samo nove bolezni
+- [ ] M6-V02 Aplikacija: lekcija na zaslonu »pri veterinarju«, oznaka »Čas za zdravilo« z gibi (tableta izpljune / priboljšek, brizga, ampula, kapljice), kartica naloge, starš: točke okrevanja
+- [ ] M6-V03 Strokovni pregled vprašanj lekcije (veterinar) in viri na ravni posamezne strani
+
 ## Po MVP (backlog)
 - **Poglavja izziva + partnerski priročnik ob certifikatu** (David 5. 12. 2026; *načrt*, smer v `docs/business/BUSINESS_MODEL.md` §3a, odgovor na B8): poglavje 2 »Najstnik« (~19,99 €, nov certifikat), poglavje 3 »Starost« (zelo previdno, nadzor starša); priročnik s partnerji pred nakupom (zavetišča, vzreditelji, šole za mladičke, začetni paket). Osnutek specifikacije: `docs/product/CHAPTERS_SPEC.md` (5. 12. 2026). David je 5. 12. 2026 odgovoril na O1–O7 (staranje se po poglavju ustavi + želja za naslednje poglavje, brez kastracije). Pred gradnjo: viri, strokovni pregled poglavja 3.
 - **Album dosežkov (nalepke)** (David 22. 11. 2026, ideja po peaksters.pro; *načrt*, specifikacija `docs/product/ACHIEVEMENTS_SPEC.md`): nalepke praznujejo učenje in rast ljubljenčka, nikoli osnovne skrbi; brez nizov, nakupov in vpliva na oceno. Gradnja po 8. tednu validacije ali kot test v valu 2 (odloči David, spec §8).

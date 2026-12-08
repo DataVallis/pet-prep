@@ -79,6 +79,7 @@ return [
     // M5-T12 (QA, privacy): one neutral body for every child — it names no unit (steps / wheelchair
     // pushes), because push texts pass Expo / APNs / FCM and show on the lock screen.
     'walk_reminder' => 'Your pup is longing for a proper walk. Shall we go?',
+    'medicine_due' => 'Time for the medicine from the vet. Open the app and give it now.',
 
     // M5-R02 (David 2026-11-08): the night's quiet hours ended, the puppy must go out soon.
     // Children only, no names; no minute count (the deadline is counted outside quiet hours).

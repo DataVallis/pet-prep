@@ -12,6 +12,7 @@ use App\Services\RoutineLedgerService;
 use App\Services\SystemHealth\SystemHealthService;
 use App\Services\TrialReminderService;
 use App\Services\UpgradeReminderService;
+use App\Services\VetRecoveryService;
 use Illuminate\Console\Command;
 use Throwable;
 
@@ -64,6 +65,14 @@ class ProcessPetDecayCommand extends Command
         $ok = $this->stage('routines', function () use ($ledger): void {
             $r = $ledger->closeDueDays();
             $this->info("Routines: checked {$r['pets']} pets, closed {$r['days']} days.");
+        }) && $ok;
+
+        // M6-V01: recoveries after an illness — plan the recovery days, judge the vet's
+        // task and the medicine, the »medicine due« push. Before the certificates, so a
+        // recovery decided this tick already counts.
+        $ok = $this->stage('recoveries', function (): void {
+            $r = app(VetRecoveryService::class)->processDue();
+            $this->info("Recoveries: checked {$r['checked']} pets, changed {$r['changed']}, failed {$r['failed']}.");
         }) && $ok;
 
         // M2-01d: children whose 12-week challenge just ended (84 program days, or

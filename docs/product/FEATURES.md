@@ -264,7 +264,8 @@ Samo za nove pse iz različice aplikacije, ki šolanje zna. **📱 Na telefonu 7
 | Funkcija | Kaj naredi | Za koga | Stanje | Roadmap ID | Od kdaj |
 |---|---|---|---|---|---|
 | Rutine | Vsak dan: vsako okno hranjenja, 3 vode, vsak nered (rešiti v 2 urah izven tihih ur), sprehod, vaja v šoli. Opravljena ali zamujena — nič vmes. Čas hard stopa, veterinarja in tihih ur se ne šteje proti otroku. | starš | ✅ | M2-06 | 2026-10-04 |
-| Care Score (0–100) | Opravljene / pričakovane rutine × 100, −10 za vsako bolezen. Prikaz »31 od 36 rutin«; zaključeni dnevi se ne spreminjajo. | starš | ✅ | M2-06 | 2026-10-04 |
+| Care Score (0–100) | Opravljene / pričakovane rutine × 100, −10 za vsako bolezen (z okrevanjem nazaj do 9 točk, M6-V). Prikaz »31 od 36 rutin«; zaključeni dnevi se ne spreminjajo. | starš | ✅ | M2-06 | 2026-10-04 |
+| Okrevanje po bolezni | Lekcija pri veterinarju (kviz 5 vprašanj, +3), naloga veterinarja 3 dni (+3), zdravila zjutraj in zvečer 3 dni — tableta, tekočina z brizgo, ampula, kapljice (+3). Bolezen stane najmanj −1. Samo bolezni od uvedbe naprej. | otrok | 🛠 | M6-V01 | 2026-12-08 |
 | Pošten delež | Pri skupnem psu vsak otrok nosi svoj del rutin, šteje samo, kar je naredil sam (eden naredi vse → 100 in 0). | starš | ✅ | M2-01c | 2026-10-04 |
 | Semafor z razlogi | Za vsakega otroka in psa: rdeča (zbolel danes, alarm, zavetišče), rumena (> 2 zamujeni rutini danes), zelena. Razlog z besedami. Rdeča »Nujno« zaradi alarma velja samo, dokler metrika **zdaj** kaže 0 % več kot 1 uro; zamujena rutina od prej danes je pod »Zamujeno« (popravek 4. 11. 2026, strežnik). | starš | ✅ | M2-06 | 2026-11-04 |
 | Nadzorna plošča | Kartica na otroka: semafor, Care Score, »Teden N od 12«, današnje rutine (zamujene z uro), zadnjih 7 dni, stanje in slika psa, obdobje in starost psa. Svetla, mirna tema. | starš | ✅ | M2-05, M5-R04 | 2026-10-04 |

@@ -482,6 +482,9 @@ class EscalationService
             'value' => -1, // Special value indicating illness trigger
         ]);
 
+        // M6-V01: the recovery (vet lesson, vet's task, medicine) of this illness.
+        app(VetRecoveryService::class)->start($pet, $start, $reason);
+
         // Broadcast illness state to parent and child
         PetUpdated::afterCommit($pet, 'illness_triggered');
         $this->notifications()->escalation($pet, PushType::Illness, $reason === 'missed_walk' ? 'walk' : $reason);

@@ -236,6 +236,8 @@ class CareScoreService
             'challenge_started' => $challengeStarted,
             'ends' => $ends,
             'illnesses' => $illnesses->map(fn ($rows) => $rows->map(fn ($r) => CarbonImmutable::instance($r->started_at)->utc())->values()->all())->all(),
+            // M6-V01: points won back per illness (VetRecoveryService) — keyed pet → illness start ISO.
+            'recoveries' => app(VetRecoveryService::class)->recoveryPoints($ids),
             'steps' => $steps,
             'push_days' => $pushDays,
             'logged_minutes' => $loggedMinutes,
@@ -259,15 +261,19 @@ class CareScoreService
         $routines = array_values(array_filter($board['routines'][$pet->id] ?? [], fn (Routine $r) => ! $r->isPending() && self::challengeCounts($r, $since)));
         $done = count(array_filter($routines, fn (Routine $r) => $r->isDone()));
         $expected = count($routines);
-        $illnesses = count(array_filter($board['illnesses'][$pet->id] ?? [], fn (CarbonImmutable $at) => $since === null || $at->greaterThanOrEqualTo($since)));
+        $counted = array_values(array_filter($board['illnesses'][$pet->id] ?? [], fn (CarbonImmutable $at) => $since === null || $at->greaterThanOrEqualTo($since)));
+        $illnesses = count($counted);
+        $penalty = self::illnessPenalty($board, $pet, $counted, null);
 
         return [
             'traffic_light' => $this->petLight($board, $pet),
             'care_score' => [
-                'score' => $expected > 0 ? $this->clamp($done / $expected * 100 - self::ILLNESS_PENALTY * $illnesses) : null,
+                'score' => $expected > 0 ? $this->clamp($done / $expected * 100 - $penalty) : null,
                 'done' => $done,
                 'expected' => $expected,
                 'illnesses' => $illnesses,
+                // M6-V01: points won back from illnesses (lesson / task / medicine).
+                'illness_points_back' => self::ILLNESS_PENALTY * $illnesses - $penalty,
                 'since' => $since !== null ? $since->toIso8601String() : $pet->born_at?->toIso8601String(),
             ],
             'today' => $this->dayBlock($board, $pet, null, self::todayOf($board, $pet)),
@@ -370,16 +376,18 @@ class CareScoreService
             }
         }
 
-        $illnesses = count(array_filter(
+        $counted = array_values(array_filter(
             $board['illnesses'][$pet->id] ?? [],
             fn (CarbonImmutable $at) => $at->greaterThanOrEqualTo($start)
                 && ($fromDate === null || $at->setTimezone(self::zoneOf($board, $pet))->toDateString() >= $fromDate)
                 && ($toDate === null || $at->setTimezone(self::zoneOf($board, $pet))->toDateString() <= $toDate),
         ));
+        $illnesses = count($counted);
+        $penalty = self::illnessPenalty($board, $pet, $counted, $childId);
 
         return [
             'score' => $fair > 0
-                ? $this->clamp(min(100.0, $done / $fair * 100) - self::ILLNESS_PENALTY * $illnesses)
+                ? $this->clamp(min(100.0, $done / $fair * 100) - $penalty)
                 : null,
             'done' => $done,
             // Fair-share expected routines (1 / n per shared routine).
@@ -387,6 +395,8 @@ class CareScoreService
             // Routines of the pet this child shared (not divided).
             'routines' => $count,
             'illnesses' => $illnesses,
+            // M6-V01: points won back from illnesses (this child's lesson + shared task / medicine).
+            'illness_points_back' => self::ILLNESS_PENALTY * $illnesses - $penalty,
             'since' => $start->toIso8601String(),
         ];
     }
@@ -846,6 +856,30 @@ class CareScoreService
     private function emptyDay(string $date): array
     {
         return ['date' => $date, 'expected' => 0, 'done' => 0, 'done_by_child' => 0, 'pending' => 0, 'missed_count' => 0, 'missed' => []];
+    }
+
+    /**
+     * M6-V01 (VET_RECOVERY_SPEC §1): what the counted illnesses cost — −10 each,
+     * minus the points won back by its recovery (task + medicine shared; the
+     * lesson for this child, or for the pet score any child). Never below 1 each.
+     *
+     * @param  array<string, mixed>  $board
+     * @param  list<CarbonImmutable>  $illnesses
+     */
+    public static function illnessPenalty(array $board, Pet $pet, array $illnesses, ?int $childId): int
+    {
+        $penalty = 0;
+        foreach ($illnesses as $at) {
+            $r = $board['recoveries'][$pet->id][$at->utc()->toIso8601String()] ?? null;
+            $back = 0;
+            if ($r !== null) {
+                $lesson = $childId === null ? $r['lesson_children'] !== [] : in_array($childId, $r['lesson_children'], true);
+                $back = $r['shared'] + ($lesson ? VetRecoveryService::POINTS_PER_PART : 0);
+            }
+            $penalty += max(1, self::ILLNESS_PENALTY - $back);
+        }
+
+        return $penalty;
     }
 
     private function clamp(float $value): int

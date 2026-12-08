@@ -167,6 +167,7 @@ Vsak dan ima kuža **rutine** — po vašem lokalnem času:
 | Sprehod | 1 (4.000 korakov) | dan se konča z doseženim ciljem |
 
 **Care Score = opravljene rutine / pričakovane rutine × 100, minus 10 točk za vsako bolezen** (najmanj 0, največ 100).
+- **Okrevanje po bolezni** *(načrt: strežnik narejen 8. 12. 2026, aplikacija sledi)*: otrok lahko za vsako novo bolezen dobi nazaj do 9 od 10 točk — 3 za lekcijo pri veterinarju (5 vprašanj, vse pravilno, največ 3 poskusi), 3 za veterinarjevo nalogo v 3 dneh po vrnitvi (vsak nered počiščen v 1 uri ali vsak dan dosežen sprehod) in 3 za zdravila ob pravem času (zjutraj in zvečer 3 dni: tableta, ki jo kuža lahko izpljune, sirup z brizgo, kapljice proti bolham …). Ena točka je vedno izgubljena; nova bolezen med okrevanjem prekine odprte dele.
 - **Ne šteje se proti otroku:** čas, ko ste vi pritisnili **hard stop**, ko je kuža **pri veterinarju**, po odvzemu psa, pred podpisom pogodbe; na dan rojstva samo rutine po rojstvu (sprehoda ta dan ni); okno hranjenja, ki je v celoti v tihih urah. Če je otrok rutino vseeno opravil, šteje kot opravljena.
 - **Skupni pes — pošten delež:** dva otroka si delita vsako rutino na pol, šteje pa samo to, kar je otrok naredil sam. Če eden naredi vse, ima 100, drugi 0. Sprehod šteje otroku, če je kuža dosegel cilj in je ta otrok prehodil vsaj svoj del (pri dveh otrocih polovico). Otrok, ki se pridruži kasneje, se ocenjuje od podpisa svoje pogodbe.
 - Pretekli dnevi se zapišejo in se ne spreminjajo — če spremenite tihe ure, se pretekle ocene ne popravijo.

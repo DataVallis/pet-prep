@@ -16,6 +16,7 @@ use App\Http\Controllers\ChildAuthController;
 use App\Http\Controllers\ChildContractController;
 use App\Http\Controllers\ChildPetController;
 use App\Http\Controllers\ChildProfileController;
+use App\Http\Controllers\ChildRecoveryController;
 use App\Http\Controllers\ChildReportController;
 use App\Http\Controllers\ChildSettingsController;
 use App\Http\Controllers\DeviceController;
@@ -431,6 +432,10 @@ Route::middleware(['auth:sanctum', 'ability:child', 'throttle:api'])
             Route::post('pet/care-task/start', [ChildPetController::class, 'startCareTask']);
             Route::post('pet/care-task/finish', [ChildPetController::class, 'finishCareTask']);
             Route::post('pet/steps', [ChildPetController::class, 'steps']);
+            // M6-V01 recovery after an illness: vet lesson (also while at the vet) + medicine.
+            Route::post('pet/recovery/lesson/start', [ChildRecoveryController::class, 'startLesson']);
+            Route::post('pet/recovery/lesson/answer', [ChildRecoveryController::class, 'answerLesson']);
+            Route::post('pet/recovery/dose', [ChildRecoveryController::class, 'dose']);
             Route::post('contract', [ChildContractController::class, 'store']);
         });
     });

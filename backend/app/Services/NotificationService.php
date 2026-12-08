@@ -15,6 +15,7 @@ use App\Jobs\SendPushNotification;
 use App\Models\DevicePushToken;
 use App\Models\Pet;
 use App\Models\PetHygieneEvent;
+use App\Models\PetRecoveryDose;
 use App\Models\PetWish;
 use App\Models\PushNotification;
 use App\Models\PushTicket;
@@ -551,6 +552,12 @@ class NotificationService
 
             return;
         }
+        // M6-V01: the dose was given (or its window closed) since the decision.
+        if ($type === PushType::MedicineDue && ! $this->doseStillDue($notification->metric)) {
+            $this->markSuppressed($notification, 'medicine_given');
+
+            return;
+        }
         // M5-R02 morning / evening rule: the puppy was taken out (or had its accident) since the decision.
         if ($type === PushType::TakeOutReminder && $this->takeOutReminderMetric($pet) !== $notification->metric) {
             $this->markSuppressed($notification, 'taken_out');
@@ -771,7 +778,7 @@ class NotificationService
             ->map(fn (User $u): array => ['user_id' => $u->id, 'audience' => PushNotification::AUDIENCE_PARENT]);
 
         $list = match ($type) {
-            PushType::SoftWarning, PushType::CriticalAlert, PushType::WalkReminder, PushType::PlayReminder, PushType::LitterReminder, PushType::TakeOutReminder => $children(),
+            PushType::SoftWarning, PushType::CriticalAlert, PushType::WalkReminder, PushType::PlayReminder, PushType::LitterReminder, PushType::TakeOutReminder, PushType::MedicineDue => $children(),
             PushType::ParentAlarm => $parents(),
             PushType::Illness, PushType::GameOver => $parents()->concat($children()),
             // M6-U02 (QA #983 m3): a free-breed challenge pet (»mešanček + izziv«) can be bought only
@@ -828,6 +835,10 @@ class NotificationService
         }
         // M5-R18 / R20: once per (task, period) — CareReminderPushService guards with the metric.
         if ($type === PushType::CareReminder) {
+            return false;
+        }
+        // M6-V01: once per dose — VetRecoveryService guards with `push_decided`.
+        if ($type === PushType::MedicineDue) {
             return false;
         }
         // M6-W01: one per wish; WishService limits it to one per child per 10 minutes.
@@ -1297,5 +1308,16 @@ class NotificationService
             'push_notification_id' => $notification->id,
             'reason' => $reason,
         ]);
+    }
+
+    /** M6-V01: a `dose:{id}` medicine push is still worth sending (not given, window open). */
+    private function doseStillDue(?string $metric): bool
+    {
+        if ($metric === null || ! str_starts_with($metric, 'dose:')) {
+            return false;
+        }
+        $dose = PetRecoveryDose::find((int) substr($metric, 5));
+
+        return $dose !== null && $dose->isOpenAt(now());
     }
 }
