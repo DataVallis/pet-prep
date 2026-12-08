@@ -693,6 +693,11 @@ export interface PetPlan {
    * the score counts from the child's own start and no day is »pred izzivom«.
    */
   challenge_score_kept?: boolean;
+  /**
+   * M6-T03: present (true) only when the family's 7-day trial of this pet is over and it waits
+   * for the purchase (TRIAL_SPEC §8) — the parent sees the end-of-trial card.
+   */
+  trial_ended?: boolean;
 }
 
 /** M6-U01: why a free pet can't be upgraded to the challenge (server `upgrade.reason`). */

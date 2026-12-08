@@ -207,6 +207,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-08 (thread session, opus, `claude/trial-end-card`, M6-T03 end-of-trial card)
+- `PetPlanPayload` adds `trial_ended: true` (only when `trial_granted`, `payment_required`, `trial_ends_at` ≤ now). App: `trialEnded(plan)`, `TrialEndCard` on the child detail above the 7-day report + buy button, certificate preview with the pet's name only. Tests: `SevenDayTrialTest` (flag), `ChildDetailScreen.test.tsx`, `trialEnded.test.ts`.
+- Reaches phones only with store build 4.1.9 (native runtime changed since 4.1.8). Still open: Apple 0 € »7-day Trial« product (David), M6-T04, M6-T05.
+
 ### 2026-12-08 (thread session, opus, `claude/project-thread-edjo63`, M6-T02 mutt looks in the picker)
 - #1811 merged b6f0e872; production deploy on David's tap 2026-12-08 ~09:10 (run 48015048478 green). OTA sent nothing (native runtime changed since 4.1.8 → needs store build 4.1.9; David: wait).
 - M6-T02: `pet_looks.offered_order` (backfill pool_index 1–8), `PetLookPoolService::pickerFor()/findOffered()`, mutt `colours` = offered looks with a ready puppy image (`look-{id}`, »Videz N«) for `free_breed_challenge` builds; generate-pin `colour: look-{id}` → that look (422 `colour_invalid` otherwise); admin column »V izbirniku«. App: free breed keeps only `look-` colours, colour picker shows »Videz« wording. Tests `MuttLookPickerTest`, `PetPickerStep.looks.test.tsx`, `colours.test.ts`.

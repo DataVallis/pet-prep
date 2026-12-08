@@ -129,5 +129,13 @@
     "hint": "Z istim kužkom lahko začnete 12-tedenski izziv: program po tednih, potrdilo in celotna zgodovina.",
     "action": "Poglej 12-tedenski izziv",
     "dismiss": "Skrij"
+  },
+  "trialEnd": {
+    "title": "Prvi teden je za vami",
+    "body": "7 dni preizkusa je končanih. {{pet}} zdaj spi in čaka, nič se ne pokvari. Spodaj je poročilo prvega tedna. Ko kupite izziv, se igra nadaljuje, prvi teden pa šteje v 12 tednov.",
+    "previewLabel": "Primer certifikata",
+    "previewTitle": "Certifikat pripravljenosti",
+    "previewFor": "za skrb za ljubljenčka {{pet}}",
+    "previewNote": "Primer. Pravi certifikat dobi otrok po 12 tednih izziva."
   }
 }
