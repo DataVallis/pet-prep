@@ -133,7 +133,8 @@ describe('the trial pet', function () {
             ->and($pet->trial_ends_at->toIso8601String())->toBe($pet->born_at->copy()->addDays(7)->utc()->toIso8601String())
             ->and($pet->inRunningTrial())->toBeTrue()
             ->and(app(MediaEntitlementService::class)->tierFor($pet))->toBe(MediaEntitlementService::TIER_FULL)
-            ->and(PetPlanPayload::for($pet)->status)->toBe('trial');
+            ->and(PetPlanPayload::for($pet)->status)->toBe('trial')
+            ->and(PetPlanPayload::for($pet)->toArray())->not->toHaveKey('trial_ended');
 
         $family = $parent->fresh()->family;
         expect($family->trial_claimed_at)->not->toBeNull()
@@ -147,7 +148,9 @@ describe('the trial pet', function () {
         expect($pet->isPaymentLocked())->toBeTrue()
             ->and($pet->payment_locked_at->toIso8601String())->toBe($end->toIso8601String())
             ->and($pet->inRunningTrial())->toBeFalse()
-            ->and(app(MediaEntitlementService::class)->tierFor($pet))->toBe(MediaEntitlementService::TIER_BASIC);
+            ->and(app(MediaEntitlementService::class)->tierFor($pet))->toBe(MediaEntitlementService::TIER_BASIC)
+            // M6-T03: the parent app shows the end-of-trial card (report + certificate preview).
+            ->and(PetPlanPayload::for($pet)->toArray()['trial_ended'] ?? null)->toBeTrue();
 
         $lockPush = sdtPushes($pet, PushType::PaymentRequired);
         expect($lockPush)->toHaveCount(1)->and($lockPush[0]->metric)->toBe('trial_ended')
@@ -159,7 +162,8 @@ describe('the trial pet', function () {
         $pet = $pet->fresh();
         expect($pet->challengeStatus())->toBe(ChallengeStatus::Paid)
             ->and($pet->isPaymentLocked())->toBeFalse()
-            ->and(app(MediaEntitlementService::class)->tierFor($pet))->toBe(MediaEntitlementService::TIER_FULL);
+            ->and(app(MediaEntitlementService::class)->tierFor($pet))->toBe(MediaEntitlementService::TIER_FULL)
+            ->and(PetPlanPayload::for($pet)->toArray())->not->toHaveKey('trial_ended');
     });
 
     it('is not locked when bought during the trial', function () {

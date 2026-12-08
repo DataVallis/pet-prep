@@ -123,5 +123,13 @@
     "hint": "You can start the 12-week challenge with the same dog: a week-by-week programme, a certificate and the full history.",
     "action": "See the 12-week challenge",
     "dismiss": "Hide"
+  },
+  "trialEnd": {
+    "title": "The first week is done",
+    "body": "The 7-day trial is over. {{pet}} is asleep and waiting, nothing gets worse. The first week's report is below. Buy the challenge and the game continues; the first week counts towards the 12 weeks.",
+    "previewLabel": "Sample certificate",
+    "previewTitle": "Readiness certificate",
+    "previewFor": "for caring for {{pet}}",
+    "previewNote": "Sample. Your child gets the real certificate after the 12-week challenge."
   }
 }
