@@ -1214,7 +1214,9 @@
           "media": "vseh videov — samo mirovanje in spanje, brez posnetkov lakote, utrujenosti, bolezni, igre s palico in prehodov."
         }
       }
-    }
+    },
+    "trialHint": "Prvi ljubljenček v družini ima 7 dni brezplačno, brez kartice. Potem zaspi in počaka, da kupite izziv, nato pa se igra nadaljuje.",
+    "trialStarts": "Preizkus 7 dni se začne, ko {{name}} podpiše pogodbo. Potem ljubljenček zaspi in počaka, dokler v »Nakupi / izziv« ne kupite izziva."
   },
   "breedSuitability": {
     "suitsTitle": "Primerno za:",

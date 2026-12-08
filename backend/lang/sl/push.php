@@ -120,12 +120,19 @@ return [
     ],
 
     // M3-11 (PAYMENTS_SPEC): 6. dan preizkusa (samo starši) in zaklep do plačila.
-    'trial_ending' => 'Preizkus se izteče jutri. Odklenite 12-tedenski izziv v aplikaciji, da se igra nadaljuje.',
+    // M6-T01 (TRIAL_SPEC T9): dan pred koncem 7-dnevnega preizkusa (samo starši).
+    'trial_ending' => 'Jutri se konča brezplačni teden s kužkom. Poglejte, kako je šlo, in v aplikaciji nadaljujte 12-tedenski izziv.',
+
+    // M6-T01: 7 in 30 dni po koncu preizkusa (samo starši, nato nič več).
+    'trial_follow_up' => 'Kuža mirno spi in čaka. 12-tedenski izziv lahko nadaljujete v aplikaciji kadarkoli.',
 
     'payment_required' => [
         'child' => 'Igra počaka na starša. Tvoj kuža je na varnem in počiva.',
         'parent' => 'Brezplačni preizkus je končan. Kuža varno čaka, dokler v aplikaciji ne odklenete 12-tedenskega izziva.',
         'parent_no_trial' => 'Kuža varno čaka, dokler v aplikaciji ne odklenete 12-tedenskega izziva.',
+        // M6-T01: konec 7-dnevnega preizkusa (otrok brez cen in pozivov k nakupu).
+        'parent_trial_ended' => 'Brezplačni teden je za vami. Poročilo vas čaka v aplikaciji, kuža pa mirno spi, dokler ne nadaljujete izziva.',
+        'child_trial_ended' => 'Kuža spi in te čaka.',
     ],
 
     /*
@@ -241,7 +248,12 @@ return [
             'child' => 'Igra počaka na starša. Tvoja muca je na varnem in počiva.',
             'parent' => 'Brezplačni preizkus je končan. Muca varno čaka, dokler v aplikaciji ne odklenete 12-tedenskega izziva.',
             'parent_no_trial' => 'Muca varno čaka, dokler v aplikaciji ne odklenete 12-tedenskega izziva.',
+            'parent_trial_ended' => 'Brezplačni teden je za vami. Poročilo vas čaka v aplikaciji, muca pa mirno spi, dokler ne nadaljujete izziva.',
+            'child_trial_ended' => 'Muca spi in te čaka.',
         ],
+
+        'trial_ending' => 'Jutri se konča brezplačni teden z muco. Poglejte, kako je šlo, in v aplikaciji nadaljujte 12-tedenski izziv.',
+        'trial_follow_up' => 'Muca mirno spi in čaka. 12-tedenski izziv lahko nadaljujete v aplikaciji kadarkoli.',
 
         // M6-U02: opomnik 7. dan (samo starši, brez imen v besedilu).
         'upgrade_reminder' => 'Vaš otrok že 7 dni skrbi za muco. Je čas za pravi preizkus? V aplikaciji lahko z isto muco začnete 12-tedenski izziv.',

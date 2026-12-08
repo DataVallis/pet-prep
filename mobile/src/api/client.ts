@@ -448,7 +448,8 @@ export type ClientFeature =
   | 'socialisation'
   | 'care_tasks'
   | 'free_breed_challenge'
-  | 'email_codes';
+  | 'email_codes'
+  | 'trial_v1';
 
 /**
  * What a build declares: the behaviour events ("Pelji ven", luža, pregrizen copat — M5-R02,
@@ -464,13 +465,17 @@ export function clientFeatures(catUiReady: boolean = CAT_UI_READY): readonly Cli
   // M5-R14 / R15 / R18 / R19 / R20: breed care mini-games, parent reminders, heat note → `care_tasks`.
   // M6-U02 (U4): the picker offers »mešanček + izziv« and the app can buy for such a pet → `free_breed_challenge`.
   // M2-10b: it can type the 6-digit e-mail code (confirmation card, forgotten password) → `email_codes`.
+  // M6-T01 / T03 (TRIAL_SPEC): no free plan — every new pet is a puppy / kitten on the challenge with the family's 7-day trial → `trial_v1`.
   return catUiReady
-    ? ['behaviour_events', 'training', 'species_cat', 'dog_grooming', 'socialisation', 'care_tasks', 'free_breed_challenge', 'email_codes']
-    : ['behaviour_events', 'training', 'dog_grooming', 'socialisation', 'care_tasks', 'free_breed_challenge', 'email_codes'];
+    ? ['behaviour_events', 'training', 'species_cat', 'dog_grooming', 'socialisation', 'care_tasks', 'free_breed_challenge', 'email_codes', 'trial_v1']
+    : ['behaviour_events', 'training', 'dog_grooming', 'socialisation', 'care_tasks', 'free_breed_challenge', 'email_codes', 'trial_v1'];
 }
 
 /** This build's features (see {@link clientFeatures}). */
 export const CLIENT_FEATURES: readonly ClientFeature[] = clientFeatures();
+
+/** M6-T03: this build offers the 7-day trial instead of the free plan (picker: challenge + puppy only). */
+export const TRIAL_BUILD: boolean = CLIENT_FEATURES.includes('trial_v1');
 
 /**
  * Header that carries {@link CLIENT_FEATURES} (comma separated) on every request

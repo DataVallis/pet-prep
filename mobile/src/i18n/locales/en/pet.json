@@ -1206,7 +1206,9 @@
           "media": "full video set — only idle and sleeping, no hungry, tired, sick, play, wand or transition clips."
         }
       }
-    }
+    },
+    "trialHint": "The first pet in the family gets 7 days free, no card needed. After that it sleeps and waits until you buy the challenge — then it carries on.",
+    "trialStarts": "The 7-day trial starts when {{name}} signs the contract. After that the pet sleeps until you buy the challenge under “Purchases / challenge”."
   },
   "breedSuitability": {
     "suitsTitle": "Good for:",

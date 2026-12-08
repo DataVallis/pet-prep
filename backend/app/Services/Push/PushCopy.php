@@ -199,9 +199,16 @@ final class PushCopy
             PushType::GameOver => $line("game_over.{$audience}"),
             // M3-11: only parents got the trial reminder (not sent since M3-13; stored rows still render).
             PushType::TrialEnding => $line('trial_ending'),
+            // M6-T01: 7 and 30 days after the trial ended, the pet still sleeps (parents only).
+            PushType::TrialFollowUp => $line('trial_follow_up'),
             // `no_trial` = the challenge started without a free trial (every birth since
             // M3-13) — parents get no "the free trial has ended".
-            PushType::PaymentRequired => $line('payment_required.'.$audience.($metric === 'no_trial' && $audience === PushNotification::AUDIENCE_PARENT ? '_no_trial' : '')),
+            // M6-T01 `trial_ended` = the end of the family's 7-day trial (both audiences have own copy).
+            PushType::PaymentRequired => $line('payment_required.'.$audience.match (true) {
+                $metric === 'trial_ended' => '_trial_ended',
+                $metric === 'no_trial' && $audience === PushNotification::AUDIENCE_PARENT => '_no_trial',
+                default => '',
+            }),
             // M2-01d: parents only; species-neutral, no names (`report` = no certificate this time).
             PushType::ChallengeCompleted => $line('challenge_completed.'.($metric === 'report' ? 'report' : 'certificate')),
             // M5-T06: the preparation ended. The title carries the name (when set); the body never does.

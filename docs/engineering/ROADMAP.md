@@ -337,7 +337,7 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 ## M6-C — Poglavja istega ljubljenčka (David, 5. 12. 2026; spec `docs/product/CHAPTERS_SPEC.md`, odločitve O1–O7)
 
 - [x] M6-C01 *(6. 12. 2026, PR M6-C01, strežnik; QA plačila + migracija, en krog)* Jedro poglavij: `chapter_credits`, `pets.chapter*` / `age_frozen_at` / `age_resumed_from_months`, staranje se ustavi po poglavju (O1), zamrznitev že končanih ob uvedbi, `GET/POST /api/parent/pets/{pet}/chapters[/start]`, webhook (nakup / vračilo / prenos), potrdilo na poglavje (`milestone`), PDF »Najstnik«, stikalo »Poglavja« (privzeto izklopljeno), izvoz GDPR. Samo pes, ki je prišel kot mladiček.
-- [x] M6-C02 *(7. 12. 2026, PR M6-C02 — strežnik + aplikacija; številke trme čakajo Davidovo potrditev)* Najstniški ukazi »K nogi«, »Pusti«, »Počakaj« v šoli + posnetki (ob začetku poglavja 2); trma v puberteti (§3.1: × 2,14 obeti, doslednost 4 / 7 dni)
+- [x] M6-C02 *(7. 12. 2026, PR M6-C02 — strežnik + aplikacija; številke trme potrdil David 8. 12.)* Najstniški ukazi »K nogi«, »Pusti«, »Počakaj« v šoli + posnetki (ob začetku poglavja 2); trma v puberteti (§3.1: × 2,14 obeti, doslednost 4 / 7 dni)
 - [ ] M6-C03 Otrokova želja za naslednje poglavje (§2a: kartica 7 dni po koncu, nato največ vsakih 30 dni, stikalo staršu, ustavi se po 3× »Ne zdaj«, brez push otroku)
 - [ ] M6-C04 Prvi dopust z varstvom (§3.3)
 - [ ] M6-C05 Obisk pri veterinarju (§3.4)
@@ -361,11 +361,11 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 - [ ] M6-S10 **Job za sinhronizacijo e-naslovov v Klaviyo** (David 17. 11. 2026: »v ozadju naredili en job, ki bo te maile shranjeval v klaviyo oz drugega ponudnika po potrebi«) — queued job, ki stike z `provider_synced_at` NULL ali `last_seen_at > provider_synced_at` (in brez `unsubscribed_at`) pošlje v Klaviyo s segmenti iz `email_signups` (vir, namen, pasma, jezik, UTM) in nastavi `provider_synced_at`; odjava iz Klavyja → `unsubscribed_at`. **Še ni zgrajen** — stolpca v `email_contacts` sta samo oznaki zanj; do takrat ročni uvoz iz CSV v administraciji.
 - [x] M6-S11 **Vidna trgovina na petprep.si + darilni bon s sliko bona** (David 7. 12. 2026: »sploh se na strani ne vidi da kaj prodajamo in kako do tega prideš … da je bon nekje viden … takoj vidno«) — stran `/shop` · `/sl/trgovina` (15 jezikov) z vsemi spletnimi izdelki, ceno in gumbom za nakup; »Trgovina« z ikono vrečke v glavi, mobilnem meniju in nogi (označena tudi na straneh izdelkov); trak izdelkov pod paketi na domači strani in na ceniku; stran darilnega bona prenovljena: prava slika bona (vzorčna koda), cena in nakup nad pregibom, kratke alineje, koraki brez kartic. Stran trgovine obstaja, dokler je vklopljen vsaj en izdelek (`NEXT_PUBLIC_FEATURE_GIFT` / `NEXT_PUBLIC_FEATURE_PROMISE_KIT`). — *pet-prep-website (veja `claude/project-thread-5yd4bx`), design review PASS v 2. krogu.*
 
-## M6-T — 7-dnevni preizkus namesto brezplačnega mešančka (David, 7. 12. 2026; spec `docs/product/TRIAL_SPEC.md`, **osnutek — čaka Davidovo potrditev, nič se ne gradi**)
+## M6-T — 7-dnevni preizkus namesto brezplačnega mešančka (David, 7. 12. 2026; spec `docs/product/TRIAL_SPEC.md`, smer potrdil David 7. 12. 2026, gradnja teče)
 
-- [ ] M6-T01 Strežnik: 7-dnevni preizkus ob rojstvu, en na družino, poln nabor medijev v preizkusu, mešanček plačljiv za nove aplikacije (zmožnost `trial_v1`), stikalo, opomniki staršu (−1 d, konec, +7 d, +30 d) — **QA: plačila, en krog**
+- [x] M6-T01 Strežnik: 7-dnevni preizkus ob rojstvu, en na družino, poln nabor medijev v preizkusu, mešanček plačljiv za nove aplikacije (zmožnost `trial_v1`), stikalo, opomniki staršu (−1 d, konec, +7 d, +30 d) — **QA: plačila, en krog**
 - [ ] M6-T02 Videzi mešančka v izbirniku (8 izbranih, slika za izbirnik)
-- [ ] M6-T03 Aplikacija: zaslon pred preizkusom, »še N dni«, otrok »kuža spi«, poročilo 7. dan + predogled certifikata, Apple izdelek »7-day Trial« (0 €) — **QA: plačila, en krog**
+- [ ] M6-T03 (delno 7. 12. 2026: `trial_v1`, izbira samo izziv + mladiček, besedila o preizkusu; manjka poročilo 7. dne + predogled certifikata, Apple izdelek »7-day Trial«) Aplikacija: zaslon pred preizkusom, »še N dni«, otrok »kuža spi«, poročilo 7. dan + predogled certifikata, Apple izdelek »7-day Trial« (0 €) — **QA: plačila, en krog**
 - [ ] M6-T04 Izbris neaktivnih računov po 12 mesecih + politika zasebnosti (15 jezikov) — **QA: izbris podatkov, en krog**
 - [ ] M6-T05 Spletna stran (15 jezikov), opisi v trgovinah, FEATURES, audiences, deck
 

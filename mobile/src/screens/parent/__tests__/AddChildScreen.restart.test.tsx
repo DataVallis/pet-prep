@@ -16,6 +16,8 @@ jest.mock('@/api/client', () => {
   const actual = jest.requireActual<typeof import('@/api/client')>('@/api/client');
   return {
     ...actual,
+    // The pre-trial picker; the M6-T03 trial picker: PetPickerStep.trial.test.tsx.
+    TRIAL_BUILD: false,
     api: {
       ...actual.api,
       generatePin: jest.fn(),

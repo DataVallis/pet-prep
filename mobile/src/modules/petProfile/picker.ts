@@ -2243,6 +2243,9 @@ export interface PickerChoice {
 
 export const INITIAL_PICKER_CHOICE: PickerChoice = { species: null, plan: null, breed: null, origin: null, age_stage: null };
 
+/** M6-T03 (TRIAL_SPEC T1 / T14): a trial build starts on the challenge with a puppy / kitten — the only choices it offers. */
+export const TRIAL_PICKER_CHOICE: PickerChoice = { ...INITIAL_PICKER_CHOICE, plan: 'challenge', age_stage: 'puppy' };
+
 /**
  * The colours the parent chooses from for this choice: those of the chosen paid breed on the
  * challenge; none on the free plan, before a plan or for a breed without colours.

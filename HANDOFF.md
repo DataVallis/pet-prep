@@ -207,9 +207,22 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+<<<<<<< HEAD
 ### 2026-12-07 (thread session, opus, `claude/project-thread-ln0dvp`, M6-C02 teen commands)
 - Built M6-C02: `TrainingCommand` heel / leave / wait (only for chapter ≥ 2 — `forPet()`), migration `2027_05_27_120000_add_teen_commands` (training + pet_media CHECKs), 9 school phase clips (poses reused: come / sit / door), queued at chapter start; stubbornness × 2.14 odds on learned commands unless 4 of 7 days practised (Asher 2020). App: types, readers (teen commands only when listed), poses, EN / SL texts. Push names.
-- Stubbornness numbers = Claude's recommended option on a decision card, **waits for David**. Not verified: real fal clips of the new commands; whole school locked until the 9 clips exist after a chapter start (debt — per-command readiness would avoid it). Next: M6-C03 wish, M6-C06 purchase screen.
+- Stubbornness numbers confirmed by David 2026-12-08 (decision card, research-based option). Not verified: real fal clips of the new commands; whole school locked until the 9 clips exist after a chapter start (debt — per-command readiness would avoid it). Next: M6-C03 wish, M6-C06 purchase screen.
+=======
+### 2026-12-07 (thread session, opus, `claude/project-thread-edjo63`, M6-T03 app part 1)
+- #1810 (M6-T01) merged 3c0023bd. App: `trial_v1` in `CLIENT_FEATURES` + `TRIAL_BUILD`; `PetPickerStep` `trialMode` (challenge + puppy only, trial hint), `AddChildScreen` starts from `TRIAL_PICKER_CHOICE` and shows `picker.trialStarts` when generate-pin says `trial_available: true`. JS only → OTA. Tests: `PetPickerStep.trial.test.tsx`; old picker tests pin `TRIAL_BUILD: false`.
+- Not built yet: day-7 report + certificate preview, Apple 0 € »7-day Trial« product, mutt looks in the picker (M6-T02), website / stores (M6-T05), inactive deletion (M6-T04).
+
+### 2026-12-07 (thread session, opus, `claude/project-thread-edjo63`, M6-T01 7-day trial — backend)
+- Backup branch of `main` before the rework pushed (tags refused by the GitHub proxy). Spec PR #1808 merged.
+- Backend M6-T01: migration `2027_05_26_120000_add_seven_day_trial` (`pets.trial_granted`, `pets.trial_reminders_sent` bitmask, `families.trial_claimed_at` / `trial_pet_id`, push type `trial_follow_up`), `ClientFeature::Trial` (`trial_v1`), config `payments.trial_enabled` / `trial_days`, `PairingService` claims the family trial at pet creation, `Pet::giveBirth` → `trial_ends_at` = birth + 7 d for the trial pet, `Pet::inRunningTrial()` → full media tier, lock push metric `trial_ended`, `TrialReminderService` (tick stage »trial reminders«). Tests `SevenDayTrialTest`; push snapshots re-recorded (new trial texts only).
+- Not verified on a phone (needs M6-T03 app). Nothing changes for old builds. Payments QA round before merge.
+- QA round (opus) fixed: refunded trial-build mutt re-locks instead of becoming free (`pets.trial_build`), trial-end push parents only, new pet after game over follows trial rules + gets the unclaimed trial, refund re-lock copy, kill switch checked at birth, stale »ends tomorrow« suppressed. **Debt / open for David:** trial claimed at pet creation (purchase before birth or deleting the unborn pet uses it up); `trial_available` from generate-pin is advisory (app must re-read billing after pairing, M6-T03); no protection against a second trial after re-signup (hashed e-mail table not built); keep `unique_pet_media` off while trials run.
+- Next: M6-T02 mutt looks in the picker, M6-T03 app.
+>>>>>>> origin/main
 
 ### 2026-12-06 (thread session, opus, `claude/project-thread-ln0dvp`, M6-C01 chapter 2 core)
 - Built M6-C01 (backend only): chapter credits + webhook, `GET/POST /api/parent/pets/{pet}/chapters[/start]`, ageing stops at the end of a chapter (O1; migration freezes already-finished challenge pets at today's age), chapter 2 = 56 days, per-chapter certificate (`milestone` report without the teen commands), »Najstnik« PDF, admin switch »Poglavja« (default off), GDPR export, reset. Only for a dog that arrived as a puppy (`not_puppy` — confirmed by David 2026-12-07). QA (opus, in-process — no separate cloud-session tool in this thread) found: refund of the chapter-1 purchase during chapter 2 relocked the pet, deploy freeze skipped rows (OFFSET paging) → both fixed with tests; also double tap → `already_started`, a paid family may start after the switch went off.

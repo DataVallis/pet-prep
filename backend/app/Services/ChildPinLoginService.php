@@ -141,6 +141,11 @@ class ChildPinLoginService
             if ($mode === self::MODE_NEW_PET && $planChosen) {
                 $this->pairing->assertPlanAllowed($profile, $plan);
             }
+            // M6-T01 (TRIAL_SPEC T1 / T14, David 2026-12-07): a trial build has no free plan and
+            // only puppies / kittens for a new pet (an older dog comes later, with shelters).
+            if ($mode === self::MODE_NEW_PET) {
+                [$plan, $planChosen] = PairingService::applyTrialRules($profile, $plan, $planChosen);
+            }
             // PAYMENTS_SPEC P4: no plan sent (builds before M3-09) → the challenge only for a
             // paid breed; a free breed (no profile → the mutt) is the free plan (never a
             // lockable challenge). M5-R06-01: "free" = `breed_configs.premium_unlock` false.
@@ -168,7 +173,11 @@ class ChildPinLoginService
                 // M3-13 (David 2026-10-08): no free trial any more. Deprecated, always
                 // null — `false` would make TestFlight 3.0.0 say "already had a free
                 // trial" (QA PR #83 m1). Kept in the shape for old app builds.
-                'trial_available' => null,
+                // M6-T01: a trial build learns whether this family still has its one trial
+                // (null for every older build, as before).
+                'trial_available' => $mode === self::MODE_NEW_PET && PairingService::offersTrial($profile)
+                    ? PairingService::familyHasTrial($family->refresh())
+                    : null,
             ];
         });
     }
@@ -248,6 +257,8 @@ class ChildPinLoginService
                         // M3-11: a PIN from an old app build has no plan → challenge.
                         $locked->plan ?? PetPlan::Challenge,
                         PairingService::allowsFreeBreedChallenge($storedProfile),
+                        // M6-T01: the family's trial — the PARENT's build offered it.
+                        PairingService::offersTrial($storedProfile),
                     );
                 }
 
