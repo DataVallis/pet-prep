@@ -34,7 +34,7 @@
 
 ### 2c. Dnevna skrb za pravo žival — ideje iz pregleda konkurence (David, 25. 11. 2026; *načrt*)
 
-**Odločitev:** Fazo 2 gradimo **sami**, brez partnerstva s pasjimi aplikacijami za lastnike (pregledan Furrkie, furrkie.com — slovenska aplikacija za lastnike: profil in zdravstveni karton, dnevna skrb, skupnost, tržnica varuhov/sprehajalcev/hotelov, posvojitve »kmalu«). **Zakaj:** partnerstvo bi prineslo kvečjemu enkratno provizijo za napotitev, lastna Faza 2 pa **ponavljajoče se prihodke** (naročnina skozi življenje psa — poslovni cilj zgoraj). Furrkie je usmerjen v Slovenijo, PetPrep je v 15 jezikih in cilja svetovni trg; družino imamo že po 12-tednem izzivu (plačilni odnos, certifikat, podatki o navadah).
+**Odločitev:** Fazo 2 gradimo **sami**, brez partnerstva s pasjimi aplikacijami za lastnike (pregledana slovenska aplikacija za lastnike: profil in zdravstveni karton, dnevna skrb, skupnost, tržnica varuhov/sprehajalcev/hotelov, posvojitve »kmalu«). **Zakaj:** partnerstvo bi prineslo kvečjemu enkratno provizijo za napotitev, lastna Faza 2 pa **ponavljajoče se prihodke** (naročnina skozi življenje psa — poslovni cilj zgoraj). Pregledana aplikacija je usmerjena v Slovenijo, PetPrep je v 15 jezikih in cilja svetovni trg; družino imamo že po 12-tednem izzivu (plačilni odnos, certifikat, podatki o navadah).
 
 Funkcije, ki jih uporabniki pri aplikaciji za pravo žival pričakujejo (osnova za naročnino):
 
@@ -48,7 +48,7 @@ Funkcije, ki jih uporabniki pri aplikaciji za pravo žival pričakujejo (osnova 
 | **Več skrbnikov** | Starš, partner in otroci vidijo in delijo naloge — že obstoječi družinski model (ADR-012). |
 | **Kartice za deljenje** | Slika sprehoda ali dosežka za družbena omrežja; deli **starš**, brez otrokovega obraza ali imena (#walkyourpet). |
 
-**Naša prednost (pozicioniranje):** aplikacije za lastnike so narejene za odrasle (Furrkie skupnost samo 18+). PetPrep **otroka obdrži vključenega**: naloge iz simulacije se prenesejo na pravo žival, otrok jih odkljuka, starš vidi, ali jih res opravlja. To je naravno nadaljevanje certifikata odgovornosti.
+**Naša prednost (pozicioniranje):** aplikacije za lastnike so narejene za odrasle (skupnost pregledane aplikacije samo 18+). PetPrep **otroka obdrži vključenega**: naloge iz simulacije se prenesejo na pravo žival, otrok jih odkljuka, starš vidi, ali jih res opravlja. To je naravno nadaljevanje certifikata odgovornosti.
 
 **Ne prevzamemo:** tržnice storitev (varuhi, hoteli, sprehajalci), javne skupnosti z objavami (otroci), rezervacij mladičev z aro — vsaj ne v prvi različici Faze 2.
 

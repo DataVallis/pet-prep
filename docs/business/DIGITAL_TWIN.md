@@ -3,7 +3,7 @@
 > **Status:** ideja (David, 26. 11. 2026: »naredili bomo digitalnega dvojčka poslovanja … ideja za več točk« na razpisih). Opis in predlog korakov je Claudov; **kdaj in v kakšnem obsegu se gradi, David še ni odločil.** Nič od §5 ni zgrajeno.
 > **Dopolnjeno 27. 11. 2026** (David: »mora biti pravilno, profesionalno narejeno«): izrazje in ravni usklajeni s strokovnimi definicijami (§1), dodane prakse (§4), koraki razširjeni s popisom procesov, sinhronizacijo in preverjanjem modela (§5).
 > **Namen:** (1) izhodišče za opis v prijavah na razpise (digitalna preobrazba), (2) načrt, da to ne bo samo beseda. Merila posameznega razpisa je treba prebrati v razpisni dokumentaciji – ta dokument jih ne povzema in ne jamči točk.
-> **Povezano:** `SUSTAINABILITY.md` (zelena nota), `VALIDATION_PLAN.md` (hipoteze, mejniki prihodka), `DUOLINGO_ROVER_LESSONS.md` (ročne simulacije lijaka).
+> **Povezano:** `SUSTAINABILITY.md` (zelena nota), `VALIDATION_PLAN.md` (hipoteze, mejniki prihodka), `HABIT_AND_MARKETPLACE_LESSONS.md` (ročne simulacije lijaka).
 
 ## 1. Kaj je digitalni dvojček (definicije, na katere se opiramo)
 
@@ -36,7 +36,7 @@ Viri: [digitaltwinconsortium.org – definicija](https://www.digitaltwinconsorti
 | E-naslovi s spletne strani | `email_contacts`, `email_signups` | sproti |
 | Zdravje sistema | `/admin/system-health`, napake aplikacije, Discord | sproti |
 | Iskanje | mesečno poročilo Search Console (`seo-report.yml`) | mesečno |
-| Ročne simulacije | `VALIDATION_PLAN.md` §8, `DUOLINGO_ROVER_LESSONS.md` | ročno – digitalni model |
+| Ročne simulacije | `VALIDATION_PLAN.md` §8, `HABIT_AND_MARKETPLACE_LESSONS.md` | ročno – digitalni model |
 
 Manjka: en skupen model nad temi viri, zapisana sinhronizacija, simulator, preverjanje napovedi in povratna smer.
 

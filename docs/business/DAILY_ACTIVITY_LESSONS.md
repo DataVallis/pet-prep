@@ -1,19 +1,19 @@
-# PetPrep: kaj prevzamemo iz Woofina (»Danes s kužkom« in Pot 12 tednov)
+# PetPrep: kaj prevzamemo iz pregleda konkurence (»Danes s kužkom« in Pot 12 tednov)
 
 > **Status:** *načrt*, samo specifikacija. Nič od tega še ni zgrajeno.
-> **Vir:** pregled woofin.com (27. 11. 2026) — aplikacija z dnevnimi aktivnostmi za lastnike pravih psov. Ni partner in ni neposredna konkurenca; gledali smo samo, kaj izboljša našo aplikacijo.
+> **Vir:** pregled ene aplikacije (27. 11. 2026) — aplikacija z dnevnimi aktivnostmi za lastnike pravih psov. Ni partner in ni neposredna konkurenca; gledali smo samo, kaj izboljša našo aplikacijo.
 > **Odločil David 27. 11. 2026:** v specifikacijo gresta (1) »Danes s kužkom« in (2) Pot 12 tednov. Koledar skrbi za zdaj ne.
 > Vse, kar je označeno **(D)**, je osnutek Claude, ki ga David potrdi pred gradnjo (§6).
 > **Kdaj:** VALIDATION_PLAN §2 zamrzne nove funkcije do 8. tedna. Pot 12 tednov samo prikazuje obstoječe podatke (majhno delo); »Danes s kužkom« je nova funkcija za po validaciji.
 
-## 1. Kaj Woofin dela dobro
+## 1. Kaj pregledana aplikacija dela dobro
 
 - Cel produkt stoji na eni resnici o psih: **poleg hrane in sprehoda pes potrebuje miselno zaposlitev**; zdolgočasen pes dela težave.
 - Ena preprosta aktivnost na dan, ne seznam nalog.
 - Izbira po razmerah: notri / zunaj in vrsta (umirjeno, družabno, miselno, aktivno).
 - Aktivnost je kratek vodič po korakih (naprej / nazaj, zaključek).
 - Napredek je narisan kot pot s kamni, ne kot številka.
-- Naročnina Woofin+ (9,99 $ / mesec) prodaja sveže aktivnosti za pravega psa.
+- Njena naročnina (9,99 $ / mesec) prodaja sveže aktivnosti za pravega psa.
 
 ## 2. »Danes s kužkom« (dnevna aktivnost proti dolgčasu)
 
@@ -80,7 +80,7 @@ Otrok danes vidi samo »Teden N od 12«. Številka ne pove, kaj je že za njim i
 
 - Kovanci, XP, stopnje, tedenska lestvica, zamrznitve niza, odklepanje z ogledom oglasa. Vse je že izključeno v ACHIEVEMENTS_SPEC §2: Care Score mora meriti pripravljenost, ne zbiranja.
 - Koledar skrbi (tačka za vsak dan popolne skrbi): predlagano, David 27. 11. 2026 ni izbral.
-- Partnerstvo z Woofinom: ne (David 27. 11. 2026).
+- Partnerstvo s pregledano aplikacijo: ne (David 27. 11. 2026).
 
 ## 5. Kako preverimo, da ne škodi
 
