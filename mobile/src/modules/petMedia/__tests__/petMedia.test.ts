@@ -15,6 +15,7 @@ import {
   nextFailedExpiry,
   normalizePetMedia,
   recordVideoError,
+  STALE_ERROR_MS,
   recordVideoReady,
   sameMedia,
   selectMediaSource,
@@ -281,6 +282,27 @@ describe('video error recovery', () => {
     expect(refetch).toBe(false);
     expect(canPlayUrl(state, resigned, T0 + 1)).toBe(false);
     expect(canPlayUrl(state, resigned, T0 + FAILED_RETRY_MS)).toBe(true);
+  });
+
+  it('an error long after the last wait / cool-down starts again at 1 (refetch) — app back from the background', () => {
+    // 2026-12-09: refetch spent at 16:18, expired URL played at 19:51 → went straight to the cool-down.
+    const once = recordVideoError(NO_VIDEO_ERRORS, first, true, T0).state;
+    const late = recordVideoError(once, first, true, T0 + STALE_ERROR_MS);
+    expect(late.refetch).toBe(true);
+    expect(late.state.failed).toEqual({});
+    expect(late.state.retrying[mediaKey(first)]).toEqual({ url: first, since: T0 + STALE_ERROR_MS });
+    // Just before the stale window it still counts as the second error.
+    expect(recordVideoError(once, first, true, T0 + STALE_ERROR_MS - 1).refetch).toBe(false);
+    // A cool-down that ended long ago does not turn the next error into »failed for good«.
+    const cooling = recordVideoError(NO_VIDEO_ERRORS, first, false, T0).state;
+    const afterCool = recordVideoError(cooling, first, true, T0 + FAILED_RETRY_MS + STALE_ERROR_MS);
+    expect(afterCool.refetch).toBe(true);
+    expect(canPlayUrl(afterCool.state, resigned, T0 + FAILED_RETRY_MS + STALE_ERROR_MS + 1)).toBe(true);
+    // Failed for good stays failed.
+    const later = T0 + 2_000 + FAILED_RETRY_MS;
+    const twice = recordVideoError(once, resigned, true, T0 + 2_000).state;
+    const forGood = recordVideoError(twice, resigned, true, later + 500).state;
+    expect(recordVideoError(forGood, resigned, true, later + 100 * STALE_ERROR_MS).state).toBe(forGood);
   });
 
   it('a frame from the video clears its history (the next expiry refetches again)', () => {

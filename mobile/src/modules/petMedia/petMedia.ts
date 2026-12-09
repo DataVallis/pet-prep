@@ -469,8 +469,13 @@ export function isMediaPending(media: PetMediaInfo): boolean {
  * 4. after that one more try with the current URL; failing again → failed for good
  *    (until the file changes — a new `v` is a new key).
  * A frame from the video clears the key's history (the next expiry starts at 1).
+ * An error long after the last one (`STALE_ERROR_MS`: a wait for a new URL or a cool-down that
+ * ended that long ago) starts again at 1 — e.g. the app came back from hours in the background
+ * with an expired URL (2026-12-09: `item:toy_2 stage=cooldown link=-2h` → 403 because the
+ * one refetch was spent 3.5 h earlier).
  */
 export const FAILED_RETRY_MS = 60_000;
+export const STALE_ERROR_MS = 10 * 60_000;
 
 export interface VideoErrorState {
   /** key → URL that failed once and when (waiting for a re-signed one). */
@@ -488,12 +493,18 @@ function without<T>(record: Readonly<Record<string, T>>, key: string): Record<st
 }
 
 export function recordVideoError(
-  state: VideoErrorState,
+  previous: VideoErrorState,
   url: string,
   canRefetch: boolean,
   nowMs: number,
 ): { state: VideoErrorState; refetch: boolean } {
   const key = mediaKey(url);
+  const waiting = previous.retrying[key];
+  const cooledDown = previous.failed[key];
+  const stale =
+    (waiting !== undefined && nowMs - waiting.since >= STALE_ERROR_MS) ||
+    (typeof cooledDown === 'number' && nowMs - cooledDown >= STALE_ERROR_MS);
+  const state: VideoErrorState = stale ? { retrying: without(previous.retrying, key), failed: without(previous.failed, key) } : previous;
   const failedUntil = state.failed[key];
   if (failedUntil === null) return { state, refetch: false };
   if (failedUntil !== undefined) {
