@@ -207,6 +207,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-09 (thread session, opus, `claude/project-thread-rw71i6`, pet-media app errors)
+- David saw »pet media« errors in /admin. Admin MCP: server side clean (402 pet_media + 105 item_media ready, 0 failed jobs, bucket reachable). The 2 app errors = one child, iOS 4.1.8, `item:toy_2`: local copy failed 16:18 (refetch), then 19:51 an URL expired 2 h earlier → 403 → straight to cool-down, because the one refetch was spent 3.5 h before. Fix: `recordVideoError` treats an error ≥ 10 min after the last wait / cool-down (`STALE_ERROR_MS`) as a 1st error again (refetch). Jest petMedia green. Ships with the next OTA. Next: watch System health for new `pet-media … stage=cooldown link=-…` reports.
+
 ### 2026-12-09 (thread session, opus, `claude/youtube-late-cron-*`)
 - YouTube reels: 7.–9. 12. ni šlo gor nič. Vzroka: (1) GitHub je cron zamaknil ~10 h (01:16/01:46 UTC naslednji dan), skripta pa je spustila samo zagone od 17:00 → zdaj okno 17:00–12:00 (`scheduledWindowOpen`, test). (2) V Drive `CGP/videji/promo` od 6. 12. ni novega reela — reeli so v iCloud PetPrep-inbox, ki ga avtomatika ne bere. Naslednje: David pove, ali reele iz inboxa premaknemo v promo.
 
