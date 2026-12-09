@@ -15,7 +15,7 @@
 | Q3 | Pogostost | ✅ **David 8. 10.: otrok se lahko igra in crklja kadarkoli sam** (vedno mora biti kaj za početi). Vabila ostanejo kot spodbuda: **2 na dan na psa — 1 igra + 1 crkljanje** **(D)**, čakajo 2 h **(D)**. Prosta igra brez omejitve števila, brez točk. |
 | Q4 | Kdaj je kuža »preskrbljen« (za vabilo)? | ✅ **David 8. 10.: tudi današnji sprehod mora biti opravljen.** Uporabimo obstoječi prag rutine »Sprehod« (PRODUCT_SPEC §11.1): **današnji koraki ≥ dnevni cilj** (energija kaže 100 %). Poleg tega **(D)**: ni nereda, lakota in žeja > 30 %, ni zaklepa, niso tihe ure. |
 | Q5 | Razpoloženje | ✅ **David 8. 10.: kot predlagano** — 30 min »vesel«, brez številke in merilnika. |
-| Q6 | Novi AI videi? | ⏳ **odprto** — David sprašuje o interaktivnem 3D psu (v slogu Talking Tom); odgovor ločeno, glej §6.1. **Ta spec gradi na obstoječem videu `playing` + srčkih v aplikaciji**; novih AI generacij ni. |
+| Q6 | Novi AI videi? | ⏳ **odprto** — David sprašuje o interaktivnem 3D psu (v slogu ljubljenčka, ki se odziva na dotik); odgovor ločeno, glej §6.1. **Ta spec gradi na obstoječem videu `playing` + srčkih v aplikaciji**; novih AI generacij ni. |
 | Q7 | Starš in push | ✅ **David 8. 10.: kot predlagano** — vrstica v časovnici, na kartici psa **dnevno število** iger in crkljanj (ne »1 / 2«), **brez pusha**, brez točk. |
 | Q8 | Skupni pes | ✅ **David 8. 10.:** vsak otrok se lahko igra in crklja prosto; vabila so **psova**, opravi jih **prvi** otrok. |
 
@@ -91,7 +91,7 @@ Nič. Vabilo po 2 urah tiho izgine. Brez besedila »zamudil si«, brez opomnika,
 - Možen kasneje: video `cuddle` (≈ 0,70 $ na psa na življenjsko obdobje — Kling 3.0 Pro, 5 s × 0,14 $/s; mladiček Border Collie v izzivu ≈ 1,40 $), šele z žetoni (M4-09).
 
 ### 6.1 Faza 2 / raziskava: interaktivni 3D kuža
-David (8. 10., Q6) sprašuje o **interaktivnem 3D psu** (v slogu Talking Tom: pes se v živo odziva na dotik, žogo, božanje). To je **ločen raziskovalni spike** (izvedljivost v Expo / RN, 3D model iz AI slike ali pasme, animacije, velikost aplikacije, strošek, enakost z AI videzom psa) in **ni del M5-R05**. M5-R05 se gradi tako, da ga 3D kasneje lahko zamenja: mini-igri sta ločena plast (`PlayOverlay`), strežnik pozna le »igra / crkljanje opravljeno«, zato se pogled lahko zamenja brez spremembe API-ja.
+David (8. 10., Q6) sprašuje o **interaktivnem 3D psu** (v slogu ljubljenčka na dotik: pes se v živo odziva na dotik, žogo, božanje). To je **ločen raziskovalni spike** (izvedljivost v Expo / RN, 3D model iz AI slike ali pasme, animacije, velikost aplikacije, strošek, enakost z AI videzom psa) in **ni del M5-R05**. M5-R05 se gradi tako, da ga 3D kasneje lahko zamenja: mini-igri sta ločena plast (`PlayOverlay`), strežnik pozna le »igra / crkljanje opravljeno«, zato se pogled lahko zamenja brez spremembe API-ja.
 
 ## 7. Kaj vidi starš — David 8. 10., Q7
 - **Časovnica:** »♥ 16:20 Igra z žogo · {vzdevek otroka}«, »♥ 18:05 Crkljanje · {vzdevek otroka}«. Ker je igra prosta, **(D)** največ ena vrstica na otroka in vrsto na uro (ponovitve v tej uri se samo preštejejo), da igra ne izrine dejanj skrbi iz seznama zadnjih 20.
