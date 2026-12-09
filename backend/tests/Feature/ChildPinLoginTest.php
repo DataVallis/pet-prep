@@ -551,6 +551,25 @@ describe('POST /api/child/pin-login', function () {
         plLogin($pin, 'x', '192.0.2.200')->assertOk();
     });
 
+    it('security review 2026-12-06: in strict mode fresh IPv6 /64s from one /48 get no extra guesses', function () {
+        $parent = plParent();
+        $pin = plPin($parent, plChild($parent))['pin'];
+
+        for ($i = 0; $i < ChildPinLoginService::STRICT_GLOBAL_FAILURES; $i++) {
+            RateLimiter::hit('child-pin-login:failures:global', ChildPinLoginService::FAILURE_WINDOW_SECONDS);
+        }
+
+        // One wrong code from each of MAX_NET_FAILURES_STRICT different /64s of 2001:db8:7::/48 …
+        for ($i = 0; $i < ChildPinLoginService::MAX_NET_FAILURES_STRICT; $i++) {
+            plLogin(plWrongPin($pin), 'x', sprintf('2001:db8:7:%x::1', $i + 1))->assertUnprocessable();
+        }
+        // … and the next fresh /64 of that /48 is refused, even with the right PIN.
+        plLogin($pin, 'x', '2001:db8:7:ffff::1')->assertStatus(429)->assertJsonPath('reason', 'too_many_attempts');
+
+        // Another network still signs in.
+        plLogin($pin, 'x', '2001:db8:8::1')->assertOk();
+    });
+
     it('pauses PIN login for everyone only at the last-resort global limit', function () {
         Log::spy();
         $parent = plParent();
