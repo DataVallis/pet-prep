@@ -17,7 +17,7 @@
  *   every upload drops a dark lead-in and sets the cover from `Sličica: <s>` in the .md, else the
  *   middle of the longest bright, colourful stretch (pickCover);
  *   --test with --only: upload titled »[TEST] …« (private unless --privacy), not recorded, status re-read after processing — verifies the setup;
- *   --scheduled: the daily cron — only from 17:00 Europe/Ljubljana and only if no reel went up that day)
+ *   --scheduled: the daily cron — only from 17:00 to 12:00 Europe/Ljubljana (late GitHub starts) and only if no reel went up that day)
  *
  * Env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (channel; scopes youtube.upload +
  * youtube.readonly), YT_DRIVE_REFRESH_TOKEN (Drive owner; scope drive.readonly — falls back to
@@ -166,6 +166,16 @@ export function ljubljanaDate(d) {
 }
 
 /** True when a reel was already uploaded on the Ljubljana day of `now` (one per day, David 2026-12-05). */
+/**
+ * Hours (Ljubljana) in which a scheduled run may upload: from 17:00 through the night until noon.
+ * GitHub starts the 15:07 / 16:07 UTC crons up to ~10 h late (01:16 and 01:46 UTC on 2026-12-09,
+ * i.e. 02:xx Ljubljana); a plain »from 17:00« gate skipped those late runs and nothing went up
+ * on 2026-12-07–09 (David 2026-12-09). One reel per Ljubljana day still holds (uploadedToday).
+ */
+export function scheduledWindowOpen(hour) {
+  return hour >= 17 || hour < 12;
+}
+
 export function uploadedToday(state, now) {
   const today = ljubljanaDate(now);
   return (state.uploads ?? []).some((u) => u.videoId && ljubljanaDate(new Date(u.uploadedAt)) === today);
@@ -403,7 +413,7 @@ async function main() {
 
   if (a.scheduled) {
     const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Ljubljana', hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
-    if (hour < 17) { summary(`Scheduled run before 17:00 Ljubljana (${hour}h) — nothing to do.`); return; }
+    if (!scheduledWindowOpen(hour)) { summary(`Scheduled run at ${hour}h Ljubljana, outside 17:00–12:00 — nothing to do.`); return; }
     if (uploadedToday(readState(), new Date())) { summary('A reel was already published today (Ljubljana) — one per day.'); return; }
   }
 

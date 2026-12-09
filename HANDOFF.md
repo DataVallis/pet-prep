@@ -207,6 +207,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-09 (thread session, opus, `claude/youtube-late-cron-*`)
+- YouTube reels: 7.–9. 12. ni šlo gor nič. Vzroka: (1) GitHub je cron zamaknil ~10 h (01:16/01:46 UTC naslednji dan), skripta pa je spustila samo zagone od 17:00 → zdaj okno 17:00–12:00 (`scheduledWindowOpen`, test). (2) V Drive `CGP/videji/promo` od 6. 12. ni novega reela — reeli so v iCloud PetPrep-inbox, ki ga avtomatika ne bere. Naslednje: David pove, ali reele iz inboxa premaknemo v promo.
+
 ### 2026-12-09 (thread session, opus, `claude/project-thread-9zgf21`, docs only — no competitor names in repo)
 - David's rule: never name products we take ideas from in repos / docs / PRs / commits / website. Removed names from PHASE2_SPEC §2c, DECISIONS, PLAY_CUDDLE_SPEC, ROADMAP M5-R07, README, DIGITAL_TWIN; renamed `WOOFIN_LESSONS.md` → `DAILY_ACTIVITY_LESSONS.md` and `DUOLINGO_ROVER_LESSONS.md` → `HABIT_AND_MARKETPLACE_LESSONS.md` (A / B instead of names). Website repo had none. **Not done:** git history and the claude.ai Project copies (`petprep/*.md`) still contain the old names; »Tamagotchi« tagline left as a category term (David to decide). Next: sync the Project copies.
 

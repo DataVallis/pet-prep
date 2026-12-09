@@ -168,3 +168,13 @@ test('pickCover: middle of the longest bright run, never the first 0.5 s or the 
   assert.equal(pickCover(frames, 17), 5.5);
   assert.equal(pickCover([], 10), 0.5);
 });
+
+test('scheduled window: from 17:00 through the night until noon (late GitHub crons)', async () => {
+  const { scheduledWindowOpen } = await import('../youtube-reels.mjs');
+  assert.equal(scheduledWindowOpen(17), true);
+  assert.equal(scheduledWindowOpen(23), true);
+  assert.equal(scheduledWindowOpen(2), true); // 2026-12-09: cron started 01:46 UTC = 02:46 Ljubljana
+  assert.equal(scheduledWindowOpen(11), true);
+  assert.equal(scheduledWindowOpen(12), false);
+  assert.equal(scheduledWindowOpen(16), false);
+});
