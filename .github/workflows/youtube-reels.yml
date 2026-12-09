@@ -11,7 +11,8 @@ name: YouTube reels
 # YT_ENABLED is not `true`. Privacy of uploads = variable YT_PRIVACY (no API audit needed —
 # verified 2026-12-05 with an unlisted test upload, YOUTUBE_REELS.md §3).
 # GitHub cron is UTC and best effort (can start late): 15:07 and 16:07 UTC both run; the script
-# lets a run through only from 17:00 Ljubljana and only if no reel went up that day.
+# lets a run through from 17:00 until 12:00 next day Ljubljana (GitHub started them ~10 h late on
+# 2026-12-08/09) and only if no reel went up that Ljubljana day.
 # Turn it off: Actions → YouTube reels → Disable workflow (or YT_ENABLED = false).
 
 on:
