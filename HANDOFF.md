@@ -207,6 +207,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-10 (thread session, opus, `claude/project-thread-y5onkq`, docs only — groomer listings concept)
+- David's idea: dog groomers pay for a listing under breeds. Concept + spec `docs/business/GROOMER_LISTINGS_SPEC.md` and offer draft `docs/business/GROOMER_OFFER.md` (SL). Website breed pages only (all 15 langs), later parent-only »Moj pravi ljubljenček«; never in the child app. New breed field `professional_grooming` proposed. 19 / 39 €/month, 10 founding salons 3 months free, paid only after measurable traffic. Nothing built. **Open for David:** spec §10 (prices, `deshed`, app placement, invoicing, manual list vs /admin). Starter salon list is in private project files, not in the repo.
+
 ### 2026-12-09 (thread session, opus, `claude/project-thread-rw71i6`, pet-media app errors)
 - David saw »pet media« errors in /admin. Admin MCP: server side clean (402 pet_media + 105 item_media ready, 0 failed jobs, bucket reachable). The 2 app errors = one child, iOS 4.1.8, `item:toy_2`: local copy failed 16:18 (refetch), then 19:51 an URL expired 2 h earlier → 403 → straight to cool-down, because the one refetch was spent 3.5 h before. Fix: `recordVideoError` treats an error ≥ 10 min after the last wait / cool-down (`STALE_ERROR_MS`) as a 1st error again (refetch). Jest petMedia green. Ships with the next OTA. Next: watch System health for new `pet-media … stage=cooldown link=-…` reports.
 
