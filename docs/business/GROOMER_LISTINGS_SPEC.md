@@ -1,6 +1,6 @@
 # Pasji frizerji pri pasmah — plačljiv vpis za partnerje (specifikacija)
 
-> **Stanje 10. 12. 2026:** *načrt*, nič ni zgrajeno. Ideja: David 10. 12. 2026 (»Pasji frizerji pod pasme, reklama … da nam plačajo«). Smer specifikacije in ponudbe potrdil David isti dan (kartica »Napiši spec + ponudbo«). Cene in številke spodaj so **predlogi in predpostavke**, ne izmerjeni podatki — vsako točko, označeno z **[D]**, potrdi David pred gradnjo.
+> **Stanje 10. 12. 2026:** *načrt*, nič ni zgrajeno. Ideja: David 10. 12. 2026 (»Pasji frizerji pod pasme, reklama … da nam plačajo«). Smer specifikacije in ponudbe potrdil David isti dan (kartica »Napiši spec + ponudbo«); zasnovo razdelka »Nega dlake« s kraji brez polja za vnos je potrdil z »ok« (10. 12. 2026), s tem pa privzel tudi priporočene odgovore v §12. Cene in številke spodaj so **predlogi in predpostavke**, ne izmerjeni podatki — vsako točko, označeno z **[D]**, potrdi David pred gradnjo.
 > Ponudba za frizerje: [`GROOMER_OFFER.md`](GROOMER_OFFER.md). Širši okvir: [`BUSINESS_MODEL.md`](BUSINESS_MODEL.md) §3a, [`REVENUE_MODELS.md`](REVENUE_MODELS.md) §4, [`../audiences/PARTNERS.md`](../audiences/PARTNERS.md).
 
 ## 1. Zakaj
@@ -118,11 +118,13 @@ Ko ima kraj več salonov, velja (vsa pravila so javna v ponudbi, da so saloni en
 3. **Prvi stik:** klic ali obisk 20 salonov v Ljubljani in Mariboru; cilj 10 ustanovnih partnerjev v enem mesecu.
 4. **Merilo uspeha pilota:** ≥ 10 ustanovnih partnerjev in ≥ 5, ki po treh mesecih plačajo. Če jih plača manj kot 3, ideja gre v arhiv.
 
-## 12. Odprta vprašanja za Davida
+## 12. Odločitve (David »ok«, 10. 12. 2026)
 
-1. Cene 19 / 39 € in prag obiska pred plačilom (§8).
-2. Ali `deshed` pasme dobijo razdelek s saloni (§3).
-3. Ali vpis v aplikaciji »Moj pravi ljubljenček« sploh želi (§2), ali ostane samo spletna stran.
-4. Kdo izdaja račune (§8).
-5. Ali začnemo z ročnim seznamom na spletni strani (brez backenda) ali takoj z `/admin` (§10).
-6. Ali se salon iz manjšega kraja pridruži bližnjemu večjemu kraju (< 20 km) in največ 12 plačnikov na kraj (§6, §7).
+1. Cene **19 / 39 €** na mesec (brez DDV); prag obiska pred plačilom ostane predlog (≥ 500 ogledov / mesec) do prvih podatkov.
+2. Razdelek s saloni dobijo tudi `deshed` pasme (sezonsko izčesavanje).
+3. **Samo spletna stran** — ne v aplikaciji (tudi ne v »Moj pravi ljubljenček«, dokler David ne reče drugače).
+4. Račune izdaja **PetPrep d.o.o.**
+5. Pilot z **ročnim vnosom do 10 salonov** (brez `/admin`); backend šele, ko bo salonov več.
+6. Še odprto: ali se salon iz manjšega kraja pridruži bližnjemu večjemu kraju (< 20 km) in največ 12 plačnikov na kraj (§6, §7) — predlog ostane, dokler ga David ne spremeni.
+
+**Gradnja se ne začne brez Davidove izrecne zahteve.**
