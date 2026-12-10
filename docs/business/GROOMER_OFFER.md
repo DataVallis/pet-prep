@@ -12,15 +12,16 @@ Ko starši berejo o pasmi, kot so koder, bišon, shih tzu, yorkshirski terier al
 
 ### Kaj dobite
 - Vaš salon v okvirčku **»Pasji frizerji v vaši bližini«** na straneh pasem, ki frizerja res potrebujejo.
-- Prikaz samo obiskovalcem, ki izberejo kraj v **vaši regiji**.
+- Prikaz samo obiskovalcem, ki vpišejo kraj ali poštno številko **v vašem krogu** (privzeto 20 km okoli salona) — nikoli ljudem z drugega konca Slovenije.
+- **Pošteno rotiranje:** v okvirčku so naenkrat 3 saloni, izbrani naključno ob vsakem ogledu, zato ima vsak salon v istem paketu enak delež prikazov. Vsi saloni v bližini so tudi v seznamu »Vsi frizerji v bližini«, razvrščeni po razdalji. Na krog sprejmemo največ 12 salonov.
 - Ime, kraj, storitve, telefon in povezava do vaše strani ali rezervacij.
-- **Mesečno poročilo:** koliko ljudi je videlo vaš salon in koliko jih je kliknilo na telefon ali vašo stran.
+- **Mesečno poročilo:** koliko ljudi je videlo vaš salon (in na katerem mestu) in koliko jih je kliknilo na telefon ali vašo stran.
 
 ### Cena
 | Paket | Mesečno (brez DDV) |
 |---|---|
 | Vpis | 19 € |
-| Izpostavljen (na vrhu, največ 3 saloni na regijo) | 39 € |
+| Izpostavljen (dodatno na 1. mestu z oznako, največ 2 salona na krog) | 39 € |
 | Letno plačilo | 2 meseca gratis |
 
 **Ustanovni partnerji:** prvih 10 salonov ima **3 mesece brezplačno**. Brez vezave, odpoved kadar koli.
