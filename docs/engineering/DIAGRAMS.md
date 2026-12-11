@@ -482,7 +482,7 @@ stateDiagram-v2
   note left of Unborn: waiting for the contract —<br/>no decay, no hygiene events,<br/>no day close, no escalation;<br/>actions 423 contract_required
   OK --> Phase1: displayed hunger / thirst / hygiene ≤ 30 %<br/>(energy is off the ladder: separate daily walk reminder)
   Phase1 --> Phase2: ≤ 10 %
-  Phase2 --> Phase3: hunger / thirst / hygiene 0 % for > 1 h<br/>(parent alarm — never from energy)
+  Phase2 --> Phase3: hunger / thirst / hygiene 0 % for > 1 h outside quiet hours<br/>(parent alarm — never from energy)
   Phase1 --> OK: all ≥ 31 %
   Phase2 --> OK: all ≥ 31 %
   Phase3 --> Ill: hygiene 0 % ≥ 6 h<br/>(counted outside quiet hours only)
@@ -1322,7 +1322,7 @@ flowchart LR
   T & L --> CS["CareScoreService"]
   CS --> PS["Pet: done / expected × 100 − 10 × illnesses"]
   CS --> KS["Child (fair share): min(100, own done / Σ 1/n × 100)<br/>− 10 × illnesses since start"]
-  CS --> TL["Traffic light today:<br/>red = game over · phase 3 now (0 % > 1 h) · ill today<br/>yellow = > 2 missed · else green"]
+  CS --> TL["Traffic light today:<br/>red = game over · phase 3 now (0 % > 1 h outside quiet hours) · ill today<br/>yellow = > 2 missed · else green"]
   PS & KS & TL --> API["GET /api/parent/dashboard (family.children[] / pets[])<br/>GET /api/parent/children/{id}/report (7, 30 or 84 days)"]
 ```
 

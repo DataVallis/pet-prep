@@ -207,6 +207,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-11 (thread session, opus, `claude/project-thread-n1eqp7`, phase 3 outside quiet hours)
+- David's choice on the child-review card: the phase-3 hour (parent alarm, 0 % > 1 h) now counts only outside quiet hours — `EscalationService::phase3NeglectSeconds()` used by the tick (`metricAtZeroForHours`) and the parent traffic light (`parentAlarmMetric`). New EscalationTest case (mess 20:50, bed 21–07 → no phase 3 at night / 07:30, phase 3 at 07:50). Journey test: KNOWN allowlist removed, every parent alarm is a finding again. PRODUCT_SPEC §6, DIAGRAMS, DECISIONS updated.
+- Not verified: journey workflow result on this PR (runs on the PR). Next: when game rules change, run Actions → »12-week journey« (David 2026-12-11 wants to keep using it).
+
 ### 2026-12-10 (thread session, opus, `claude/project-thread-y5onkq`, docs only — groomer listings concept)
 - David's idea: dog groomers pay for a listing under breeds. Concept + spec `docs/business/GROOMER_LISTINGS_SPEC.md` and offer draft `docs/business/GROOMER_OFFER.md` (SL). Website breed pages only (all 15 langs), later parent-only »Moj pravi ljubljenček«; never in the child app. New breed field `professional_grooming` proposed. 19 / 39 €/month, 10 founding salons 3 months free, paid only after measurable traffic. Nothing built. **Open for David:** spec §10 (prices, `deshed`, app placement, invoicing, manual list vs /admin). Starter salon list is in private project files, not in the repo.
 - Same day, after David's feedback (»premalo dodelano«): spec §5–§7 rewritten — salon shown only on grooming breeds, only after the visitor enters kraj / poštna (optional browser location rounded on-device), only if within the salon's 20 km circle (15 km LJ/MB); max 3 in the box, random per view (1st slot featured, max 2 per circle), »Vsi (N)« list by distance, max 12 payers per circle. No IP geolocation.
