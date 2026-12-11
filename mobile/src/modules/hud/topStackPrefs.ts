@@ -69,6 +69,8 @@ interface TopStackPrefsState extends TopStackPrefs {
   touched: boolean;
   setCollapsed: (collapsed: boolean) => void;
   setSeen: (seen: readonly string[]) => void;
+  /** Adds tokens to `seen` (the child collapsed the stack while they were on screen). */
+  markSeen: (tokens: readonly string[]) => void;
   hydrate: () => Promise<void>;
 }
 
@@ -90,6 +92,12 @@ export const useTopStackPrefs = create<TopStackPrefsState>()((set, get) => ({
     set({ seen: [...seen] });
     persist(get());
   },
+  markSeen: (tokens) => {
+    const seen = [...new Set([...get().seen, ...tokens])].slice(-MAX_SEEN);
+    if (sameList(get().seen, seen)) return;
+    set({ seen });
+    persist(get());
+  },
   hydrate: () => {
     if (get().hydrated) return Promise.resolve();
     const run = generation;
@@ -99,7 +107,8 @@ export const useTopStackPrefs = create<TopStackPrefsState>()((set, get) => ({
       .then((prefs) => {
         if (run !== generation) return;
         const { touched } = get();
-        set(touched ? { hydrated: true, seen: prefs.seen } : { ...prefs, hydrated: true });
+        // Touched first: keep the user's choice, and what was seen meanwhile stays seen.
+        set(touched ? { hydrated: true, seen: [...new Set([...prefs.seen, ...get().seen])].slice(-MAX_SEEN) } : { ...prefs, hydrated: true });
       })
       .finally(() => {
         hydrating = null;
