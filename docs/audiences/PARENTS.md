@@ -188,7 +188,7 @@ Vsak dan ima kuža **rutine** — po vašem lokalnem času:
   - otrok **cel dan ni šel na sprehod** (niti en korak) — pes zboli naslednje jutro ob koncu tihih ur (npr. ob 6:00). Če je otrok hodil, a ni dosegel cilja, to vidite kot "cilj ni dosežen", bolezni pa ni.
 - **Vrnitev od veterinarja:** pes se vrne **čist**, vse ure zanemarjanja začnejo teči znova. Lakota in žeja ostaneta, kakršni sta bili — otrok mora takoj poskrbeti zanj.
 - **Nočni mir:** nizka energija ponoči ne sproži nobenega opozorila — ne otroku ne vam.
-- **Odvzem psa:** če hrana, voda ali čistoča ostane neizpolnjena 24 ur, psa "odpelje zavetišče". Vi lahko začnete znova *(od 6. 12. 2026, z naslednjo različico aplikacije; na telefonu še ni preverjeno)*: na kartici otroka tapnite **»Izberi novega ljubljenčka«** in izberite brezplačnega ljubljenčka ali nov 12-tedenski izziv s pasmo po izbiri (nov nakup). Otrok ne potrebuje nove kode — ko odpre aplikacijo, najprej podpiše novo pogodbo. Prejšnji kuža ostane v zavetišču.
+- **Odvzem psa:** če hrana, voda ali čistoča ostane neizpolnjena 24 ur, psa "odpelje zavetišče". Vi lahko začnete znova *(od 6. 12. 2026, z naslednjo različico aplikacije; na telefonu še ni preverjeno)*: na kartici otroka tapnite **»Izberi novega ljubljenčka«** in izberite novega ljubljenčka — to je nov 12-tedenski izziv s pasmo po izbiri (7-dnevni preizkus, če ga družina še ni porabila, sicer nakup) — ali otroka pridružite drugemu ljubljenčku v družini. Otrok ne potrebuje nove kode — ko odpre aplikacijo, najprej podpiše novo pogodbo. Prejšnji kuža ostane v zavetišču.
 
 Neuspeh v aplikaciji je **uspeh za vas**: izvedeli ste, preden je trpela prava žival.
 

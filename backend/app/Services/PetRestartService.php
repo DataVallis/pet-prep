@@ -15,9 +15,9 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * M2-07 (PRODUCT_SPEC §7 »Po game overu«): after game over (»Virtual Shelter«) a
- * parent starts the child again — a new pet chosen like for a new child (the free
- * mutt / domestic cat = the free »Breed Downgrade«, a paid breed = a new 12-week
- * challenge that waits for a new purchase, PAYMENTS_SPEC P7) or joining another
+ * parent starts the child again — a new pet chosen like for a new child (since
+ * M6-T01 a new 12-week challenge: the family's unused trial, else a new purchase,
+ * PAYMENTS_SPEC P7; old builds without the trial still get the free plan) or joining another
  * active pet of the family. The game-over pet is never revived (P7) and stays in
  * the family history.
  *

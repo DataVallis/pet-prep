@@ -222,7 +222,7 @@
       "failed": "Preklop ni uspel. Poskusite znova."
     },
     "restartTitle": "{{pet}} je v zavetišču",
-    "restartHint": "{{name}} lahko začne znova: z brezplačnim ljubljenčkom ali z novim 12-tedenskim izzivom s pasmo po izbiri. Nova koda za prijavo ni potrebna.",
+    "restartHint": "{{name}} lahko začne znova z novim ljubljenčkom ali se pridruži drugemu ljubljenčku v družini. Nova koda za prijavo ni potrebna.",
     "restartButton": "Izberi novega ljubljenčka"
   },
   "petControls": {

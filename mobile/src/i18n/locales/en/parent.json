@@ -218,7 +218,7 @@
       "failed": "Switching didn't work. Please try again."
     },
     "restartTitle": "{{pet}} is at the shelter",
-    "restartHint": "{{name}} can start again: with a free pet or a new 12-week challenge with a breed of your choice. No new sign-in code is needed.",
+    "restartHint": "{{name}} can start again with a new pet or join another pet in the family. No new sign-in code is needed.",
     "restartButton": "Choose a new pet"
   },
   "petControls": {
