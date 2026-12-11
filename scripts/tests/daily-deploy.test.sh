@@ -245,6 +245,23 @@ jq -n '{workflow_runs:[{event:"workflow_dispatch",status:"completed",html_url:"h
 run workflow_dispatch
 check "queued dispatch run: exit 0, nothing dispatched" "0 " "$o_rc $o_dispatch"
 contains "queued dispatch run: named" "$FIX/out" "https://ci/81"
+# 2026-12-11: a run queued for days (never got a runner) no longer blocks the deploy.
+new_case "$NEW"; push_run "$NEW" 1 completed success
+jq -n '{workflow_runs:[{event:"workflow_dispatch",status:"queued",created_at:"2026-06-27T19:27:19Z",html_url:"https://ci/82"}]}' > "$FIX/active.json"
+run workflow_dispatch
+check "stale queued run: ignored, deploy dispatched" "0 $DISPATCH" "$o_rc $o_dispatch"
+contains "stale queued run: warned" "$FIX/out" "::warning title=Daily deploy::ignoring Run workflow run https://ci/82"
+# A fresh queued run (1 h) still blocks; an in_progress run blocks however old it is.
+new_case "$NEW"; push_run "$NEW" 1 completed success
+jq -n '{workflow_runs:[{event:"workflow_dispatch",status:"queued",created_at:"2026-06-27T19:27:19Z",html_url:"https://ci/83"},
+  {event:"workflow_dispatch",status:"queued",created_at:"2026-07-01T00:17:00Z",html_url:"https://ci/84"}]}' > "$FIX/active.json"
+run workflow_dispatch
+check "fresh queued run behind a stale one: no deploy" "0 " "$o_rc $o_dispatch"
+contains "fresh queued run: named" "$FIX/out" "https://ci/84"
+new_case "$NEW"; push_run "$NEW" 1 completed success
+jq -n '{workflow_runs:[{event:"workflow_dispatch",status:"in_progress",created_at:"2026-06-27T19:27:19Z",html_url:"https://ci/85"}]}' > "$FIX/active.json"
+run workflow_dispatch
+check "old in_progress run: no deploy" "0 " "$o_rc $o_dispatch"
 
 echo "== e / f. dispatch, dry run =="
 new_case "$NEW"; push_run "$NEW" 1 completed success

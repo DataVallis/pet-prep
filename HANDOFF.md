@@ -207,6 +207,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-11 (thread session, opus, `claude/project-thread-asgu5u`, PetMediaError → stuck daily deploy)
+- App error `PetMediaError item:toy_2` (iOS 4.1.8, child): the phone's local copy failed after the app was 2 h in the background (iOS »Cannot Complete Action«), the fresh remote URL failed 1 s later → 60 s cool-down; server side clean, no file problem found. The phone still runs the OTA of 2026-12-02.
+- Root of the stale app: **no production deploy / OTA since 2026-12-08** — Run workflow run 47900601985 (12-07) stayed `queued` with no jobs, and `daily-deploy.sh` step d exited 0 (»already queued«) every day. Fix: a queued run older than 6 h (`STALE_QUEUED_SECONDS`) is ignored with a `::warning`; harness +3 cases. DEPLOYMENT.md D21 updated.
+- Not done: cancelling the ghost run (blocked for agents — David: Actions → run 47900601985 → Cancel). Next: after merge the 03:17 run deploys main + OTA (fix #1829 reaches phones).
+
 ### 2026-12-11 (thread session, opus, `claude/project-thread-n1eqp7`, phase 3 outside quiet hours)
 - David's choice on the child-review card: the phase-3 hour (parent alarm, 0 % > 1 h) now counts only outside quiet hours — `EscalationService::phase3NeglectSeconds()` used by the tick (`metricAtZeroForHours`) and the parent traffic light (`parentAlarmMetric`). New EscalationTest case (mess 20:50, bed 21–07 → no phase 3 at night / 07:30, phase 3 at 07:50). Journey test: KNOWN allowlist removed, every parent alarm is a finding again. PRODUCT_SPEC §6, DIAGRAMS, DECISIONS updated.
 - Not verified: journey workflow result on this PR (runs on the PR). Next: when game rules change, run Actions → »12-week journey« (David 2026-12-11 wants to keep using it).
