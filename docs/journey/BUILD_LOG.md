@@ -8,6 +8,11 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-11 — Brez nočnega alarma zaradi poznega kakca
+
+**Kaj:** avtomatski 12-tedenski preizkus je našel nepravičen primer: če je kuža naredil kakec tik pred spanjem, je staršu ponoči zasvetil alarm »Nujno«, čeprav otrok v tihih urah ne more nič narediti. David je izbral pravilo: ura alarma teče samo izven tihih ur, enako kot pri bolezni. Kakec ob 20:50 zdaj sproži alarm šele ob 7:50, če ga zjutraj nihče ne počisti.
+**Zakaj je pomembno:** igra ne kaznuje otroka za čas, ko spi, starš pa ponoči ne dobi lažnega alarma.
+**Za koga:** *starši* — »alarm pomeni, da je otrok res pozabil, ne da je spal«; *vlagatelji* — avtomatski preizkus celotnega izziva je že prvi teden našel in odpravil pravilo, ki ga ročno preizkušanje ne bi.
 ## 2026-12-08 — Pot nazaj po bolezni
 
 **Kaj:** otrok je skrbel za psa skoraj ves dan, a en nered je ostal nepočiščen 6 ur in pes je zbolel — četrtič. Z −10 točkami na bolezen je bilo potrdilo (70) nedosegljivo in otrok ni imel več razloga skrbeti. Zdaj lahko za vsako novo bolezen dobi nazaj do 9 točk: lekcija pri veterinarju (5 vprašanj o vzroku in negi, vse pravilno), veterinarjeva naloga 3 dni in zdravila ob pravem času — tableta, ki jo kuža lahko izpljune, sirup z brizgo v lice, ampula proti bolham med lopatice. Ena točka je vedno izgubljena. *Strežnik in aplikacija narejena 8. 12. 2026, na telefonu še ni preverjeno.*

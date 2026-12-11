@@ -207,6 +207,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-11 (thread session, opus, `claude/project-thread-n1eqp7`, phase 3 outside quiet hours)
+- David's choice on the child-review card: the phase-3 hour (parent alarm, 0 % > 1 h) now counts only outside quiet hours — `EscalationService::phase3NeglectSeconds()` used by the tick (`metricAtZeroForHours`) and the parent traffic light (`parentAlarmMetric`). New EscalationTest case (mess 20:50, bed 21–07 → no phase 3 at night / 07:30, phase 3 at 07:50). Journey test: KNOWN allowlist removed, every parent alarm is a finding again. PRODUCT_SPEC §6, DIAGRAMS, DECISIONS updated.
+- Not verified: journey workflow result on this PR (runs on the PR). Next: when game rules change, run Actions → »12-week journey« (David 2026-12-11 wants to keep using it).
 ### 2026-12-11 (thread session, opus, `claude/project-thread-b2xfwt`, M2-07 after the trial)
 - David asked whether »new pet after game over« is still needed now that the free mutt is gone. Yes (without it the child stays locked forever); M6-T01 already adapted the path (trial if unused, else purchase). Fixed what still said »free«: the parent card hint (sl/en), PRODUCT_SPEC §7, FEATURES, PARENTS, `PetRestartService` docblock; DECISIONS 2026-12-11. The 2026-12-06 decision card was withdrawn.
 - CI on this PR found a real race in the child HUD top stack (not this PR's text change): a × / swipe-up collapse before SecureStore answered was undone when the read landed (seen list empty → every urgent card »new« → auto-expand). Fix: `topStackPrefs.markSeen` on collapse + the late read merges seen lists; regression test in `ChildHudScreen.topStack.test.tsx`. This was the »flaky topStack test« noted earlier. JS only (OTA).

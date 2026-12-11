@@ -348,28 +348,15 @@ it('lets an attentive child care for a dog and a cat for 12 weeks without meetin
                 $findings[] = "{$species} got {$n}× the other species' push {$type}";
             }
         }
-        $known = 0;
         foreach ($pushes as $push) {
             $type = $typeOf($push->type);
             $metric = (string) $push->metric;
-            $hour = (int) Carbon::parse($push->created_at)->setTimezone(TWJ_TZ)->format('G');
             if ($type === 'critical_alert' && $metric === 'hygiene') {
                 continue; // the mess push (see above)
-            }
-            // KNOWN, waiting for David (child review 2026-12-06): a mess in the last minutes
-            // before bedtime stays until morning, and the phase-3 clock (0 % > 1 h) — unlike
-            // illness — also runs in quiet hours, so the parent alarm comes at night.
-            if ($type === 'parent_intervention_alarm' && $metric === 'hygiene' && ($hour >= 21 || $hour < 7)) {
-                $known++;
-
-                continue;
             }
             if (in_array($type, ['critical_alert', 'parent_intervention_alarm', 'illness_triggered', 'game_over_virtual_shelter'], true)) {
                 $findings[] = Carbon::parse($push->created_at)->setTimezone(TWJ_TZ)->format('Y-m-d H:i')." {$species} (attentive child) got {$type} ({$metric})";
             }
-        }
-        if ($known > 0) {
-            fwrite(STDERR, "[12 weeks] KNOWN {$species}: {$known}× night parent alarm after a mess just before bedtime (waiting for David)\n");
         }
         // What led to each parent alarm: the pet's log and messes in the 3 hours before it.
         $local = fn ($at) => Carbon::parse($at)->setTimezone(TWJ_TZ)->format('m-d H:i');

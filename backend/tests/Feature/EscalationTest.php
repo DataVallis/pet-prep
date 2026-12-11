@@ -467,6 +467,39 @@ describe('Neglect counts from the displayed 0 % (decay + escalation)', function 
         expect($tick()->isIll())->toBeTrue();
     });
 
+    it('counts the phase-3 hour only outside quiet hours — a mess just before bedtime alarms the parent next morning, not at night (David 2026-12-11)', function () {
+        $parent = User::factory()->parent()->create(['timezone' => 'Europe/Ljubljana']);
+        $child = User::factory()->child()->create(['parent_id' => $parent->id]);
+        setQuietHours(['parent_id' => $parent->id, 'bedtime_start' => '21:00', 'bedtime_end' => '07:00']);
+        // 20:50 Ljubljana (UTC+1): the puppy's mess ten minutes before bed.
+        $mess = Carbon::parse('2026-11-04 20:50', 'Europe/Ljubljana')->utc();
+        Carbon::setTestNow($mess);
+        $pet = Pet::factory()->create([
+            'user_id' => $child->id,
+            'hunger_level' => 100,
+            'thirst_level' => 100,
+            'energy_level' => 100,
+            'hygiene_level' => 0,
+            'hygiene_zero_since' => $mess,
+            'escalation_level' => 2,
+        ]);
+        $escalation = app(EscalationService::class);
+        $at = function (string $local) use ($pet, $escalation): Pet {
+            Carbon::setTestNow(Carbon::parse($local, 'Europe/Ljubljana')->utc());
+            $escalation->processPetEscalation(Pet::findOrFail($pet->id));
+
+            return Pet::findOrFail($pet->id);
+        };
+
+        foreach (['2026-11-04 22:00', '2026-11-05 03:00', '2026-11-05 07:30'] as $local) {
+            expect($at($local)->escalation_level)->toBe(2, "no phase 3 at {$local}")
+                ->and(EscalationService::parentAlarmMetric(Pet::findOrFail($pet->id)))->toBeNull();
+        }
+        // 10 min before bed + 50 min after 07:00 = the hour.
+        expect($at('2026-11-05 07:50')->escalation_level)->toBe(3)
+            ->and(EscalationService::parentAlarmMetric(Pet::findOrFail($pet->id)))->toBe('hygiene');
+    });
+
     it('ends the game after 24 h at a displayed 0 % hunger', function () {
         $pet = Pet::factory()->create([
             'user_id' => User::factory()->child()->create()->id,

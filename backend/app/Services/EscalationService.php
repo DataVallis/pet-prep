@@ -24,8 +24,8 @@ use Throwable;
  * Phase 2 (Critical Alert at 10%): high-priority push with sound (Android
  *   channel "alarm") to every caretaker child
  *
- * Phase 3 (Parent Intervention at 0% for >1 hour): Reverb event + push to
- *   every parent: "Vaš otrok danes ni poskrbel za psa."
+ * Phase 3 (Parent Intervention at 0% for >1 hour, counted outside quiet hours
+ *   — David 2026-12-11): Reverb event + push to every parent: "Vaš otrok danes ni poskrbel za psa."
  *
  * Pushes (M3-02) go through NotificationService::escalation() — one call per
  * escalation step, inside this per-pet transaction; it applies quiet hours
@@ -626,7 +626,7 @@ class EscalationService
         ];
         foreach ($clocks as $metric => [$column, $zeroSince]) {
             if ($zeroSince !== null && $pet->displayMetric($column) <= 0
-                && $zeroSince->diffInSeconds($end, false) >= self::PARENT_INTERVENTION_HOURS * 3600) {
+                && self::phase3NeglectSeconds($pet, $zeroSince, $end) >= self::PARENT_INTERVENTION_HOURS * 3600) {
                 return $metric;
             }
         }
@@ -668,13 +668,26 @@ class EscalationService
      */
     private function metricAtZeroForHours(Pet $pet, float $hours): ?string
     {
+        $now = now();
         foreach ($this->neglectClocks($pet) as $metric => $zeroSince) {
-            if ($zeroSince && $zeroSince->diffInHours(now()) >= $hours) {
+            if ($zeroSince && self::phase3NeglectSeconds($pet, $zeroSince, $now) >= $hours * 3600) {
                 return $metric;
             }
         }
 
         return null;
+    }
+
+    /**
+     * Phase-3 neglect time (David 2026-12-11, child review): seconds since $zeroSince
+     * counted OUTSIDE the pet's quiet hours only — like the 6 h hygiene illness. A mess
+     * minutes before bedtime no longer raises the parent alarm at night; the clock
+     * resumes when the quiet stretch ends (poop 20:50, bed 21:00 → alarm 07:50 if
+     * nobody cleaned it in the morning).
+     */
+    public static function phase3NeglectSeconds(Pet $pet, CarbonInterface $zeroSince, CarbonInterface $end): float
+    {
+        return QuietHours::splitSecondsBetween($pet->quietHours(), $zeroSince, $end)['normal'];
     }
 
     /**
