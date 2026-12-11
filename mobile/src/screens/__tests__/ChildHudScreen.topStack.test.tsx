@@ -5,6 +5,7 @@
  * (David 2026-10-31: not a stack card, visible also while the stack is collapsed).
  */
 import { configure, fireEvent, screen, within } from '@testing-library/react-native';
+import { act } from 'react';
 import { StyleSheet, type ViewStyle } from 'react-native';
 
 import { api } from '@/api/client';
@@ -188,6 +189,25 @@ describe('ChildHudScreen collapsible top stack (David 2026-10-26)', () => {
     await renderHud(state);
     expect(await screen.findByTestId('hud-top-stack-collapsed')).toBeTruthy();
     expect(screen.queryByTestId('hud-take-out-countdown')).toBeNull();
+  });
+
+  it('a collapse before the device store answers stays collapsed (CI 2026-12-11: the late read expanded it again)', async () => {
+    let answer: (value: string | null) => void = () => undefined;
+    setTopStackPrefsStoreForTests({
+      getItemAsync: () =>
+        new Promise<string | null>((resolve) => {
+          answer = resolve;
+        }),
+      setItemAsync: () => Promise.resolve(),
+    });
+    await renderHud(withPlay());
+    fireEvent.press(screen.getByTestId('hud-top-stack-collapse'));
+    expect(screen.getByTestId('hud-top-stack-collapsed')).toBeTruthy();
+    await act(async () => {
+      answer(null);
+    });
+    expect(screen.getByTestId('hud-top-stack-collapsed')).toBeTruthy();
+    expect(useTopStackPrefs.getState()).toMatchObject({ hydrated: true, collapsed: true });
   });
 
   it('only chips: collapsed shows the icon chips and a ▾ to expand', async () => {

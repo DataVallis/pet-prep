@@ -271,13 +271,17 @@ export default function BehaviourPanel({
     },
     [reduceMotion, setCollapsed],
   );
-  const collapse = useCallback(() => toggle(true), [toggle]);
-  const expand = useCallback(() => toggle(false), [toggle]);
-
   // A NEW urgent item (new mess, clock turning orange / red, first aid) expands a collapsed stack
   // once; the items already seen never do it again (topStack.ts#reconcileAlerts).
   const tokens = alertTokens(entries);
   const tokenKey = tokens.join('|');
+  // The child collapsed the stack while looking at these items: they are seen — also when the
+  // device store answers only after the tap (else its late read would expand the stack again).
+  const collapse = useCallback(() => {
+    if (tokenKey !== '') useTopStackPrefs.getState().markSeen(tokenKey.split('|'));
+    toggle(true);
+  }, [toggle, tokenKey]);
+  const expand = useCallback(() => toggle(false), [toggle]);
   useEffect(() => {
     if (!hydrated) return;
     const prefs = useTopStackPrefs.getState();
