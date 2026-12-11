@@ -26,6 +26,9 @@
 #      the main head every poll; a run not created within MISSING_GRACE_SECONDS counts as
 #      missing). Red, missing or still unfinished → no deploy, ::error + summary, exit 1.
 #   d. a workflow_dispatch run of deploy-production.yml is already queued / running → exit 0.
+#      A run still queued (not in_progress) STALE_QUEUED_SECONDS (6 h) after it was created
+#      never got a runner: it is ignored with a ::warning (2026-12-11, a ghost run from 12-07
+#      silently blocked the daily deploys and OTAs of 12-09 … 12-11).
 #   e. gh workflow run deploy-production.yml --ref main -f target=production; the new run
 #      goes to the job summary. (Residual race: a merge between the last head check and the
 #      dispatch makes the run deploy the newer head — that run tests whatever is not yet green on its tree first, D28.)
@@ -34,7 +37,7 @@
 # Env: EVENT_NAME (schedule | workflow_dispatch), SCHEDULE (github.event.schedule), DRY_RUN,
 # REPO (owner/name), GH_TOKEN, GITHUB_STEP_SUMMARY (optional), WORKFLOW_FILE (default
 # deploy-production.yml), DEPLOY_JOB_NAME, WAIT_SECONDS (1800), POLL_SECONDS (60),
-# MISSING_GRACE_SECONDS (300).
+# MISSING_GRACE_SECONDS (300), STALE_QUEUED_SECONDS (21600).
 # Test hooks: DAILY_DEPLOY_GH (gh binary), DAILY_DEPLOY_NOW (date -d string, default now),
 # DAILY_DEPLOY_SLEEP (sleep binary).
 set -Eeuo pipefail
@@ -48,6 +51,7 @@ DEPLOY_JOB_NAME="${DEPLOY_JOB_NAME:-Deploy to Hetzner Production}"
 WAIT_SECONDS="${WAIT_SECONDS:-1800}"
 POLL_SECONDS="${POLL_SECONDS:-60}"
 MISSING_GRACE_SECONDS="${MISSING_GRACE_SECONDS:-300}"
+STALE_QUEUED_SECONDS="${STALE_QUEUED_SECONDS:-21600}" # 6 h: a queued Run workflow run older than this is a ghost (step d)
 GH="${DAILY_DEPLOY_GH:-gh}"
 SLEEP="${DAILY_DEPLOY_SLEEP:-sleep}"
 NOW="${DAILY_DEPLOY_NOW:-now}"
@@ -201,9 +205,24 @@ summary "- main head \`${head}\` · production runs \`${deployed:-unknown}\`"
 summary "- push CI green: ${ci_url}"
 
 # --- d. no second deploy while one is queued / running --------------------------------
-active="$("$GH" api "repos/${REPO}/actions/workflows/${WORKFLOW_FILE}/runs?event=workflow_dispatch&per_page=30" \
-      --jq '[.workflow_runs[] | select(.event == "workflow_dispatch" and .status != "completed")] | .[0] // empty | .html_url' \
+# A run that is still queued STALE_QUEUED_SECONDS after it was created never got a runner
+# (2026-12-07: run 47900601985 stayed »queued« with no jobs while later runs deployed) — it is
+# ignored with a warning, otherwise it would block every daily deploy for good (12-09 … 12-11).
+stale_cutoff="$(date -u -d "$NOW - ${STALE_QUEUED_SECONDS} seconds" +%Y-%m-%dT%H:%M:%SZ)"
+unfinished="$("$GH" api "repos/${REPO}/actions/workflows/${WORKFLOW_FILE}/runs?event=workflow_dispatch&per_page=30" \
+      --jq '.workflow_runs[] | select(.event == "workflow_dispatch" and .status != "completed") | "\(.status) \(.created_at // "-") \(.html_url)"' \
       2>/dev/null)" || api_fail "the running Run workflow runs"
+active=""
+while read -r run_status run_created run_url; do
+  [ -n "${run_url:-}" ] || continue
+  if [ "$run_status" != in_progress ] && [ "$run_created" != - ] && [[ "$run_created" < "$stale_cutoff" ]]; then
+    echo "::warning title=Daily deploy::ignoring Run workflow run ${run_url} — ${run_status} since ${run_created} (never started; cancel it in Actions)"
+    summary "- ignored stale ${run_status} run ${run_url} (since ${run_created})"
+    continue
+  fi
+  active="$run_url"
+  break
+done <<< "$unfinished"
 if [ -n "$active" ]; then
   done_ok "a Run workflow run of CI & Deploy is already queued or running (${active})."
 fi
