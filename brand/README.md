@@ -29,6 +29,7 @@ live reference implementation: https://petprep.si (repo `DataVallis/pet-prep-web
 | `app-icon/splash-icon.png` | Face on transparent | `expo-splash-screen` image on `#121614` (dark) or `#F3F5F2` (light) |
 | `MASCOT.md` + `mascot/` (incl. `mascot/STORIES.md` story bank) | Curio ("Radovednež"), the 3D mascot for promo videos: role, character DNA, prompting rules, reference images, cutout, social profile pictures | TikTok / Reels / any video with the character |
 | `WALKYOURPET.md` + `marketing/` | #walkyourpet: brand phrase and hashtag (rules, formats, post log) and finished social assets | every PetPrep social post |
+| `stripe/` | Stripe branding (icon 512, logo 1200×350) and Checkout product images (gift voucher, Promise Kit; SL, 1080², rendered from the petprep.si shop mockups). Product images are referenced by raw GitHub URL from Stripe — don't rename or delete | Stripe Dashboard → Branding; `product.images` on both Stripe accounts |
 | `fonts/*.woff2` | Bricolage Grotesque 700/800, Instrument Sans 400–700 (latin + latin-ext) | web only — React Native needs TTF: use `@expo-google-fonts/bricolage-grotesque` and `@expo-google-fonts/instrument-sans` (OFL) |
 
 Mobile: copy the `app-icon/*.png` files over `mobile/assets/` (same file names already referenced in `app.json`),
