@@ -486,7 +486,9 @@ describe('Escalation pushes — recipients and copy', function () {
 
 describe('Escalation pushes — quiet hours and duplicate guard', function () {
     it('suppresses every push during the family quiet hours (local clock)', function () {
-        [$parent, $child, $pet] = pnFamily(['hunger_level' => 0, 'hunger_zero_since' => now()->subHours(2)]);
+        // 0 % since 06:30 local: bedtime till 07:00, then 07:00–08:00 outside quiet hours =
+        // the phase-3 hour (counted outside quiet hours only, David 2026-12-11).
+        [$parent, $child, $pet] = pnFamily(['hunger_level' => 0, 'hunger_zero_since' => now()->subHours(5)->subMinutes(30)]);
         setQuietHours([
             'parent_id' => $parent->id,
             'school_start' => '08:00', 'school_end' => '13:00', // 12:00 local now
