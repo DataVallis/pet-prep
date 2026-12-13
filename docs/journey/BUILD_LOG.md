@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-13 — Prvi korak »Mojega pravega ljubljenčka«
+
+**Kaj:** zgrajeno jedro Faze 2 na strežniku: družina, ki dobi pravega psa ali muco, ga vpiše (ime, pasma, rojstvo, prihod), dobi dnevne naloge (pes: jutranji in večerni sprehod, zajtrk, večerja, voda; muca: hrana, voda, pesek, igra), ki jih **otroci odkljukajo** — starš vidi, kdo je kaj opravil in koliko dni zapored je bilo vse narejeno. Zraven opomniki za cepljenja, zajedavce in veterinarja (»Opravljeno« sam nastavi naslednji datum), teža, sprehodi s tedensko vsoto in zdravstveni dnevnik. Za zdaj skrito za stikalom v administraciji; aplikacija sledi.
+**Zakaj je pomembno:** to je del, ki ostane po izzivu — naročnina skozi življenje živali namesto enkratnega nakupa. In otrok ostane vključen tudi pri pravem psu: naloge iz igre se prenesejo v resnično življenje.
+**Za koga:** 💼 vlagatelji — začetek ponavljajočega se prihodka (*načrt*: naročnina, ko bo v trgovinah). 👩 starši — »vidim, ali otrok res sprehaja psa, kot je obljubil«. 🧒 otroci — kljukica in niz dni tudi za pravega kužka. 🛠 tehnična publika — ločen model od igre (brez razpada, medijev, točk), dan družine v njenem časovnem pasu, izvoz in izbris po GDPR od prvega dne.
+
 ## 2026-12-11 — Brez nočnega alarma zaradi poznega kakca
 
 **Kaj:** avtomatski 12-tedenski preizkus je našel nepravičen primer: če je kuža naredil kakec tik pred spanjem, je staršu ponoči zasvetil alarm »Nujno«, čeprav otrok v tihih urah ne more nič narediti. David je izbral pravilo: ura alarma teče samo izven tihih ur, enako kot pri bolezni. Kakec ob 20:50 zdaj sproži alarm šele ob 7:50, če ga zjutraj nihče ne počisti.

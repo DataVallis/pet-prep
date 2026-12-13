@@ -207,6 +207,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-13 (thread session, opus, `claude/project-thread-c0x8mb`, M6-P01 / M6-P02 »Moj pravi ljubljenček« server core)
+- David: »naredi vse kar mamo v planu, brez podvprašanj«. Phase 2 had direction + name but no build spec → PHASE2_SPEC §6 (P1–P9, Claude's defaults, David may change) + ROADMAP M6-P01…P06.
+- Server behind the new admin switch `real_pet` (/admin → Funkcije, default OFF): `real_pets*` tables (migration `2027_06_01_120000_create_real_pets`, new tables only), `RealPet\RealPetService`, parent CRUD `/api/parent/real-pets…` (profile, tasks + tick, reminders + done, weight / walk / health entries), child `/api/child/real-pets` (today's tasks, tick / untick own), `/api/user` `real_pet`; export `real_pets` + family deletion. `RealPetTest` 20 cases; schema.ts regenerated.
+- Not verified: nothing user-visible yet (switch off, app part M6-P03 next). Debt: no push reminders (M6-P04 — `push_notifications` is pet-bound), subscription products (David, M6-P05). Next: M6-P03 app.
+
 ### 2026-12-11 (thread session, opus, `claude/project-thread-asgu5u`, PetMediaError → stuck daily deploy)
 - App error `PetMediaError item:toy_2` (iOS 4.1.8, child): the phone's local copy failed after the app was 2 h in the background (iOS »Cannot Complete Action«), the fresh remote URL failed 1 s later → 60 s cool-down; server side clean, no file problem found. The phone still runs the OTA of 2026-12-02.
 - Root of the stale app: **no production deploy / OTA since 2026-12-08** — Run workflow run 47900601985 (12-07) stayed `queued` with no jobs, and `daily-deploy.sh` step d exited 0 (»already queued«) every day. Fix: a queued run older than 6 h (`STALE_QUEUED_SECONDS`) is ignored with a `::warning`; harness +3 cases. DEPLOYMENT.md D21 updated.
