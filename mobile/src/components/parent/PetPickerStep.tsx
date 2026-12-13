@@ -57,6 +57,7 @@ import {
   considerLabel,
   freeBreedOf,
   freeTrialText,
+  trialInfoText,
   hasSuitability,
   isBreedLocked,
   isNonPedigreeBreed,
@@ -259,6 +260,7 @@ function PickerBody({
           testID={`plan-option-${plan}`}
         />
       ))}
+      {trialMode && choice.plan === 'challenge' && <TrialInfo species={species} price={challengePrice} />}
       {choice.plan === 'free' && <FreeTrialNotice species={species} />}
 
       <FieldLabel required style={styles.sectionTitleText} containerStyle={styles.sectionTitleRow} accessibilityRole="header" testID="breed-title">
@@ -431,6 +433,25 @@ function lockedNote(reason: BreedLockReason | null, text: PickerText): string {
   if (reason === 'free_only') return text.breedChallengeNote;
   if (reason === 'challenge_only') return text.breedFreeNote;
   return text.breedLockedNote;
+}
+
+// ── Trial build: what the 7 days are and what comes after (M6-T03, TRIAL_SPEC §3) ──
+function TrialInfo({ species, price }: { species: PetSpecies; price: string | null }) {
+  const text = trialInfoText(species, price);
+  return (
+    <View style={styles.trialBox} testID="trial-info" accessible accessibilityLabel={[text.title, ...text.items].join(' ')}>
+      <View style={styles.trialTitleRow}>
+        <Info color={C.link} size={16} />
+        <Text style={styles.trialTitle}>{text.title}</Text>
+      </View>
+      {text.items.map((item) => (
+        <View key={item} style={styles.trialItem}>
+          <Text style={styles.trialBullet}>•</Text>
+          <Text style={[styles.trialBody, styles.flexShrink]}>{item}</Text>
+        </View>
+      ))}
+    </View>
+  );
 }
 
 // ── Free plan: "limited trial" notice (David 2026-10-25) ──────────

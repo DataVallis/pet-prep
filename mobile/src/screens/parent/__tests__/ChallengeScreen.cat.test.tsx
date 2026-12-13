@@ -168,7 +168,7 @@ describe('ChallengeScreen for a cat (M5-R06-09)', () => {
     renderWithQuery(<ChallengeScreen family={family([MAINE_COON, COLLIE])} onBack={jest.fn()} />);
     await flush();
     expect(screen.getByText('Ljubljenčki, ki čakajo na izziv')).toBeTruthy();
-    expect(screen.getByText(/Brezplačni pasmi \(mešanček in domača mačka\) sta brezplačni za vedno\./)).toBeTruthy();
+    expect(screen.getByText(/^Enkratni nakup .* za enega ljubljenčka\. Brez naročnine/)).toBeTruthy();
     expect(screen.getByTestId('challenge-pet-7')).toHaveTextContent(/Muca čaka na varnem/);
     expect(screen.getByTestId('challenge-pet-8')).toHaveTextContent(/Pes čaka na varnem/);
   });

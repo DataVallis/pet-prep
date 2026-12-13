@@ -122,7 +122,7 @@
       "illNoTime": "Your pup is at the vet.",
       "game_over": "Your pup has gone to the shelter. Talk to your parents.",
       "inactive": "The game isn't on right now.",
-      "payment_required": "The game waits until a parent unlocks it."
+      "payment_required": "Your pup is asleep. A parent will wake it up."
     },
     "offline": "No connection. Check the internet and try again.",
     "tooFast": "Slow down! Try again in a moment.",
@@ -160,8 +160,8 @@
       "body": "The game isn't on right now. Ask a parent to check the settings."
     },
     "payment_required": {
-      "title": "The game is waiting for a parent",
-      "body": "The game waits until a parent unlocks it. Your pup is safe."
+      "title": "Your pup is asleep",
+      "body": "Your pup is asleep and waiting for you. When it’s time, a parent will wake it up."
     }
   },
   "cleaning": {

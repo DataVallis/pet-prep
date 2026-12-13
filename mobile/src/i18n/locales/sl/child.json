@@ -122,7 +122,7 @@
       "illNoTime": "Kuža je pri veterinarju.",
       "game_over": "Kuža je odšel v zavetišče. Pogovori se s starši.",
       "inactive": "Igra trenutno ni aktivna.",
-      "payment_required": "Igra počaka, da jo starš odklene."
+      "payment_required": "Kuža spi. Zbudil ga bo starš."
     },
     "offline": "Ni povezave. Preveri internet in poskusi znova.",
     "tooFast": "Počasi! Poskusi čez trenutek.",
@@ -160,8 +160,8 @@
       "body": "Igra trenutno ni aktivna. Prosi starša, da preveri nastavitve."
     },
     "payment_required": {
-      "title": "Igra počaka na starša",
-      "body": "Igra počaka, da jo starš odklene. Kuža je na varnem."
+      "title": "Kuža spi",
+      "body": "Kuža spi in te čaka. Ko bo pripravljen, ga bo zbudil starš."
     }
   },
   "cleaning": {

@@ -400,6 +400,9 @@ describe('payments for a cat (M5-R06-09: paywall, purchase entry, deletion ack)'
     'paywall:challenge.honest',
     // Bug 2026-10-14: without a store price the honest text has no number.
     'paywall:challenge.honestNoPrice',
+    // M6-T03: the same in a trial build (no free breed; the trial days count).
+    'paywall:challenge.honestTrial',
+    'paywall:challenge.honestTrialNoPrice',
     'paywall:challenge.petsTitle',
     'paywall:challenge.allPaid',
     'paywall:result.restoredNoCredit',

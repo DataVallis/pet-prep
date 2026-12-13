@@ -2,22 +2,23 @@
   "plan": {
     "badge": {
       "free": "Free",
-      "pausesInDays_one": "Not bought: pauses in {{count}} day",
-      "pausesInDays_other": "Not bought: pauses in {{count}} days",
-      "pausesToday": "Not bought: pauses within 24 h",
+      "pausesToday": "Free trial: last day",
       "notBought": "Challenge not bought yet",
       "paymentRequired": "Waiting for purchase",
-      "paid": "Paid"
+      "paid": "Paid",
+      "pausesInDays_one": "Free trial: {{count}} day left",
+      "pausesInDays_other": "Free trial: {{count}} days left"
     },
     "badgeA11y": "Plan: {{label}}"
   },
   "banner": {
     "paymentRequiredTitle": "Waiting for the purchase",
     "paymentRequired": "The 12-week challenge ({{names}}) starts when you buy it. Until then the dog waits safely: its needs don't drop and nothing is lost.",
-    "pauseSoonTitle": "The game pauses soon",
-    "pauseSoon": "The game ({{names}}) pauses in less than 24 hours until you buy the challenge. Nothing is charged automatically.",
+    "pauseSoonTitle": "The free week is ending",
+    "pauseSoon": "The free week ({{names}}) ends in less than 24 hours. Then the pet falls asleep and waits until you buy the challenge. Nothing is charged automatically.",
     "open": "Unlock the challenge",
-    "openSoon": "See the challenge"
+    "openSoon": "See the challenge",
+    "paymentRequiredAfterTrial": "The free week ({{names}}) is over. The pet is asleep and waiting: its needs don’t drop and nothing is lost. When you buy the challenge, it carries on where it left off."
   },
   "entry": {
     "buy": "12-week challenge — buy",
@@ -66,7 +67,9 @@
     "retry": "Try again",
     "offeringMissing": "The challenge can't be loaded from the store right now. Please try again later.",
     "retryStore": "Reload the price",
-    "busy": "Please wait …"
+    "busy": "Please wait …",
+    "honestTrial": "One-time purchase of {{price}} for one dog. No subscription and no automatic payment. The free trial days count towards the challenge.",
+    "honestTrialNoPrice": "One-time purchase for one dog. No subscription and no automatic payment. The free trial days count towards the challenge."
   },
   "result": {
     "unlocked": "Thank you! The challenge is unlocked and the game continues.",

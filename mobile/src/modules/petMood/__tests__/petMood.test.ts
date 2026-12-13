@@ -75,7 +75,7 @@ describe('moodText', () => {
     expect(ALL.map((k) => text(k, 'dog'))).toEqual([
       'Zadovoljen', 'Igriv', 'Spi', 'Utrujen — rabi sprehod', 'Lačen', 'Žejen', 'Bolan',
       'Luža na tleh — počisti', 'Pregrizen copat — pospravi', 'Opraskan kavč', 'Igra ustavljena', 'Treba počistiti',
-      'Kuža je pri veterinarju', 'Igra počaka na starša', 'Kuža je v zavetišču', 'Igra ni aktivna', 'Kuža čaka na podpis pogodbe',
+      'Kuža je pri veterinarju', 'Kuža spi', 'Kuža je v zavetišču', 'Igra ni aktivna', 'Kuža čaka na podpis pogodbe',
     ]);
   });
 

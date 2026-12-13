@@ -6,9 +6,10 @@
  *
  * - `free` — forever free mixed breed, no "week N of 12", 7 days of parent history.
  * - `challenge` — `payment_required` from creation on (unborn too: buy before the contract;
- *   born = server lock, like a hard stop) → `paid`. `trial` only for a dog that still runs a
- *   pre-M3-13 trial (until `trial_ends_at`), or while the server's kill switch is off. The UI
- *   never says "trial" any more.
+ *   born = server lock, like a hard stop) → `paid`. `trial` for a pet in its 7-day trial (M6-T01,
+ *   until `trial_ends_at`), a pre-M3-13 trial, or while the server's kill switch is off. Since
+ *   M6-T03 (TRIAL_SPEC §3) the PARENT sees »Brezplačni preizkus: še N dni«; the child never
+ *   sees the word »trial«, a countdown or a price.
  * - A payload without `plan` (server before M3-11) reads as challenge / paid: nothing locked.
  * - `display_type` (M5-F02): what the parent sees — `free` for a grandfathered mutt too.
  * - `challenge_started_at` (M6-U01): a free pet upgraded by a purchase — its 12 weeks start
@@ -160,9 +161,9 @@ export interface PlanBadge {
 }
 
 /**
- * "Brezplačno" · "Čaka na nakup" · "Plačano" — and, only for a dog that still runs a
- * pre-M3-13 trial, "Brez nakupa: ustavi se čez N dni" / "… v 24 urah" (no "trial" wording
- * since M3-13, David 2026-10-08). A mutt the family never bought a challenge for
+ * "Brezplačno" · "Čaka na nakup" · "Plačano" — and for a pet in its trial (the 7-day trial,
+ * M6-T03 / TRIAL_SPEC §3: the parent sees "Brezplačni preizkus: še N dni" / "… zadnji dan";
+ * the child never sees the word "trial"). A mutt the family never bought a challenge for
  * (grandfathered) is "Brezplačno" (M5-F02). An end that has passed but the server hasn't
  * flipped yet reads as the last day; `trial` without a known end (kill switch) → "Še ni kupljeno".
  */
@@ -196,6 +197,8 @@ export type PlanBanner = 'payment_required' | 'pause_soon';
 
 export function planBanner(plan: PetPlan, now: number = Date.now()): PlanBanner | null {
   if (isPaymentRequired(plan)) return 'payment_required';
-  if (isTrialLastDay(plan, now) || (trialMsLeft(plan, now) ?? 1) <= 0) return 'pause_soon';
+  // M6-T03 QA m5: an end that has already passed (cached state before the refetch) shows no
+  // »ends in 24 h« banner — the server flips the pet to payment_required.
+  if (isTrialLastDay(plan, now)) return 'pause_soon';
   return null;
 }

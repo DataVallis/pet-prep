@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-13 — Starš pred preizkusom ve, kaj sledi; otrok vidi, da kuža spi
+
+**Kaj:** v aplikaciji (nove gradnje s preizkusom) starš ob izbiri ljubljenčka vidi okvir »7 dni brezplačno, brez kartice«: prvi teden je celoten izziv in šteje v 12 tednov, brez nakupa kuža zaspi in počaka, nadaljevanje je enkraten nakup po ceni iz trgovine, brez naročnine. Med preizkusom kartica pove »Brezplačni preizkus: še N dni«. Otrok, čigar ljubljenček čaka na nakup, ne vidi več »Igra počaka na starša«, ampak »Kuža spi in te čaka. Ko bo pripravljen, ga bo zbudil starš.«
+**Zakaj:** David 7. 12. (TRIAL_SPEC): starš mora pred začetkom jasno vedeti trajanje, posledico in ceno; otrok ne sme dobiti občutka krivde ali poziva k nakupu.
+**Kako povedati:** *starši* — »Brez kartice, brez naročnine. Po 7 dneh se nič ne zaračuna, kuža samo zaspi.« *Otroci* — »Kuža spi in te čaka.« *Vlagatelji* — pošten preizkus brez temnih vzorcev (pomembno za trgovine in starše).
+
 ## 2026-12-13 — Otrok lahko staršem pove, da si želi naslednje poglavje
 
 **Kaj:** teden dni po koncu 12-tedenskega izziva otrok v aplikaciji vidi mirno kartico: »Tvoj kuža je pripravljen na novo dogodivščino: poglavje »Najstnik«. Želiš staršem povedati?« Z enim dotikom pošlje željo, starš dobi eno obvestilo in na kartici poglavja vidi, da si otrok to želi. »Ne zdaj« (otrokov ali staršev) kartico skrije za 30 dni; po trikrat »Ne zdaj« od starša se opomniki ustavijo sami, starš jih lahko kadarkoli izklopi ali spet vklopi.

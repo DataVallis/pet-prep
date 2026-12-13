@@ -406,7 +406,8 @@
         "locked": {
           "ill": "Muca je pri veterinarju do {{until}}.",
           "illNoTime": "Muca je pri veterinarju.",
-          "game_over": "Muca je odšla v zavetišče. Pogovori se s starši."
+          "game_over": "Muca je odšla v zavetišče. Pogovori se s starši.",
+          "payment_required": "Muca spi. Zbudil jo bo starš."
         }
       },
       "locked": {
@@ -420,7 +421,8 @@
           "body": "Muca je odšla v virtualno zavetišče. Pogovori se s starši o novem začetku."
         },
         "payment_required": {
-          "body": "Igra počaka, da jo starš odklene. Muca je na varnem."
+          "title": "Muca spi",
+          "body": "Muca spi in te čaka. Ko bo pripravljena, jo bo zbudil starš."
         }
       },
       "cleaning": {
@@ -637,7 +639,9 @@
         "petsTitle": "Muce, ki čakajo na izziv",
         "unborn": "Še ni rojena. Kupite izziv zdaj in muca zaživi takoj, ko otrok podpiše pogodbo.",
         "paused": "Igra je ustavljena. Muca čaka na varnem, napredek ostane.",
-        "allPaid": "Nobena muca ne čaka na nakup. Vsi izzivi so odklenjeni."
+        "allPaid": "Nobena muca ne čaka na nakup. Vsi izzivi so odklenjeni.",
+        "honestTrial": "Enkratni nakup {{price}} za eno muco. Brez naročnine in brez samodejnega plačila. Dnevi brezplačnega preizkusa štejejo v izziv.",
+        "honestTrialNoPrice": "Enkratni nakup za eno muco. Brez naročnine in brez samodejnega plačila. Dnevi brezplačnega preizkusa štejejo v izziv."
       },
       "result": {
         "restoredNoCredit": "Nakupi so obnovljeni, a ni neuporabljenega izziva. Vsak izziv velja za eno muco.",
@@ -681,7 +685,9 @@
         "honest": "Enkratni nakup {{price}} za enega ljubljenčka. Brez naročnine in brez samodejnega plačila: izziv se začne, ko ga kupite. Bi najprej poskusili? Brezplačni pasmi (mešanček in domača mačka) sta brezplačni za vedno.",
         "honestNoPrice": "Enkratni nakup za enega ljubljenčka. Brez naročnine in brez samodejnega plačila: izziv se začne, ko ga kupite. Bi najprej poskusili? Brezplačni pasmi (mešanček in domača mačka) sta brezplačni za vedno.",
         "petsTitle": "Ljubljenčki, ki čakajo na izziv",
-        "allPaid": "Noben ljubljenček ne čaka na nakup. Vsi izzivi so odklenjeni."
+        "allPaid": "Noben ljubljenček ne čaka na nakup. Vsi izzivi so odklenjeni.",
+        "honestTrial": "Enkratni nakup {{price}} za enega ljubljenčka. Brez naročnine in brez samodejnega plačila. Dnevi brezplačnega preizkusa štejejo v izziv.",
+        "honestTrialNoPrice": "Enkratni nakup za enega ljubljenčka. Brez naročnine in brez samodejnega plačila. Dnevi brezplačnega preizkusa štejejo v izziv."
       },
       "result": {
         "restoredNoCredit": "Nakupi so obnovljeni, a ni neuporabljenega izziva. Vsak izziv velja za enega ljubljenčka."

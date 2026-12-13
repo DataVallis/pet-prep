@@ -123,7 +123,7 @@ export function sleepingText(until: string | null, timezone: string | null): str
   return clock ? RULE_STRINGS.sleepingUntil(clock) : RULE_STRINGS.sleeping;
 }
 
-/** The lock's title ("Igra počaka na starša", "Kuža je pri veterinarju" …). */
+/** The lock's title ("Kuža spi", "Kuža je pri veterinarju" …). */
 export function lockText(reason: LockReason): string {
   switch (reason) {
     case 'contract_required':

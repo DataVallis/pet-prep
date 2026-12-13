@@ -124,13 +124,13 @@ describe('plan helpers', () => {
     expect(screen.getByTestId('badge').props.accessibilityLabel).toBe('Načrt: Brezplačno');
   });
 
-  it('a dog that still runs a pre-M3-13 trial: countdown to the pause, never the word "preizkus" (M3-13)', () => {
+  it('a pet in its 7-day trial: the parent sees »Brezplačni preizkus: še N dni« (M6-T03, TRIAL_SPEC §3)', () => {
     const plan = readPetPlan(trialPlan(3 * 24 + 1));
     expect(trialDaysLeft(plan, NOW)).toBe(4);
-    expect(planBadge(plan, NOW)).toEqual({ tone: 'info', label: 'Ni kupljeno: ustavi se čez 4 dni' });
+    expect(planBadge(plan, NOW)).toEqual({ tone: 'info', label: 'Brezplačni preizkus: še 4 dni' });
     expect(planBanner(plan, NOW)).toBeNull();
     expect(planBanner(readPetPlan(trialPlan(5)), NOW)).toBe('pause_soon');
-    expect(planBadge(readPetPlan(trialPlan(5)), NOW)).toEqual({ tone: 'warn', label: 'Ni kupljeno: ustavi se v 24 urah' });
+    expect(planBadge(readPetPlan(trialPlan(5)), NOW)).toEqual({ tone: 'warn', label: 'Brezplačni preizkus: zadnji dan' });
     expect(planBadge(readPetPlan({ type: 'free' }), NOW).label).toBe('Brezplačno');
   });
 
@@ -141,23 +141,17 @@ describe('plan helpers', () => {
     expect(planBadge(waiting, NOW)).toEqual({ tone: 'danger', label: 'Čaka na nakup' });
   });
 
-  it('no badge or banner text mentions a trial, in Slovenian or English', async () => {
-    const plans = [trialPlan(80), trialPlan(5), { type: 'challenge', status: 'payment_required' }, { type: 'challenge', status: null }];
+  it('only the trial countdown names the trial; a waiting or paid pet never does (M6-T03)', async () => {
+    const plans = [{ type: 'challenge', status: 'payment_required' }, { type: 'challenge', status: null }];
     for (const lang of ['sl', 'en']) {
       await i18n.changeLanguage(lang);
+      expect(planBadge(readPetPlan(trialPlan(80)), NOW).label).toMatch(/preizkus|trial/i);
       for (const raw of plans) {
         expect(planBadge(readPetPlan(raw), NOW).label).not.toMatch(/preizkus|trial/i);
       }
-      const bannerTexts = [
-        i18n.t('paywall:banner.paymentRequiredTitle'),
-        i18n.t('paywall:banner.paymentRequired', { names: 'Luka' }),
-        i18n.t('paywall:banner.pauseSoonTitle'),
-        i18n.t('paywall:banner.pauseSoon', { names: 'Luka' }),
-      ];
-      for (const text of bannerTexts) {
+      for (const text of [i18n.t('paywall:banner.paymentRequiredTitle'), i18n.t('paywall:banner.paymentRequired', { names: 'Luka' })]) {
         expect(text).not.toMatch(/preizkus|trial/i);
       }
-      expect(i18n.t('paywall:challenge.honest', { price: '49,99 €' })).not.toMatch(/preizkus|trial|7/i);
       expect(i18n.t('pet:picker.plans.challenge.title', { price: '49,99 €' })).not.toMatch(/preizkus|trial|7 d/i);
       expect(i18n.t('pet:picker.plans.challenge.hint')).not.toMatch(/preizkus|trial|7 d/i);
     }

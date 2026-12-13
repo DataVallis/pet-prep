@@ -404,7 +404,8 @@
         "locked": {
           "ill": "Your kitty is at the vet until {{until}}.",
           "illNoTime": "Your kitty is at the vet.",
-          "game_over": "Your kitty has gone to the shelter. Talk to your parents."
+          "game_over": "Your kitty has gone to the shelter. Talk to your parents.",
+          "payment_required": "Your kitty is asleep. A parent will wake it up."
         }
       },
       "locked": {
@@ -418,7 +419,8 @@
           "body": "Your kitty has gone to a pretend shelter. Talk to your parents about starting again."
         },
         "payment_required": {
-          "body": "The game waits until a parent unlocks it. Your kitty is safe."
+          "title": "Your kitty is asleep",
+          "body": "Your kitty is asleep and waiting for you. When it’s time, a parent will wake it up."
         }
       },
       "cleaning": {
@@ -629,7 +631,9 @@
         "petsTitle": "Cats waiting for the challenge",
         "unborn": "Not born yet. Buy the challenge now and the cat starts as soon as the contract is signed.",
         "paused": "The game is paused. The cat is safe and progress is kept.",
-        "allPaid": "No cat is waiting for a purchase. All challenges are unlocked."
+        "allPaid": "No cat is waiting for a purchase. All challenges are unlocked.",
+        "honestTrial": "One-time purchase of {{price}} for one cat. No subscription and no automatic payment. The free trial days count towards the challenge.",
+        "honestTrialNoPrice": "One-time purchase for one cat. No subscription and no automatic payment. The free trial days count towards the challenge."
       },
       "result": {
         "restoredNoCredit": "Your purchases have been restored, but there is no unused challenge. Each challenge covers one cat.",
@@ -671,7 +675,9 @@
         "honest": "One-time purchase of {{price}} for one pet. No subscription and no automatic charge: the challenge starts once you buy it. Want to try first? The free breeds (mixed breed and domestic cat) are free forever.",
         "honestNoPrice": "One-time purchase for one pet. No subscription and no automatic charge: the challenge starts once you buy it. Want to try first? The free breeds (mixed breed and domestic cat) are free forever.",
         "petsTitle": "Pets waiting for the challenge",
-        "allPaid": "No pet is waiting for a purchase. All challenges are unlocked."
+        "allPaid": "No pet is waiting for a purchase. All challenges are unlocked.",
+        "honestTrial": "One-time purchase of {{price}} for one pet. No subscription and no automatic payment. The free trial days count towards the challenge.",
+        "honestTrialNoPrice": "One-time purchase for one pet. No subscription and no automatic payment. The free trial days count towards the challenge."
       },
       "result": {
         "restoredNoCredit": "Your purchases have been restored, but there is no unused challenge. Each challenge covers one pet."
