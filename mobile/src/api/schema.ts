@@ -1688,6 +1688,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/child/real-pets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** GET /api/child/real-pets */
+        get: operations["childRealPet.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/child/real-pets/{realPet}/tasks/{task}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Tick a task for today (idempotent). POST /api/child/real-pets/{realPet}/tasks/{task}/check */
+        post: operations["childRealPet.check"];
+        /** Take back the child's own tick of today (403 `not_your_check`). DELETE …/tasks/{task}/check */
+        delete: operations["childRealPet.uncheck"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/child/pet/recovery/lesson/start": {
         parameters: {
             query?: never;
@@ -2569,6 +2604,199 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/parent/real-pets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The family's real pets. `enabled: false` = not offered to this family (admin switch)
+         * @description GET /api/parent/real-pets
+         */
+        get: operations["realPet.index"];
+        put?: never;
+        /**
+         * Add a real pet (»Dobili smo …«). It starts with the species' preset daily tasks.
+         *     422 `too_many_pets` (5), `pet_not_found` (from_pet_id), `invalid_date`
+         * @description POST /api/parent/real-pets
+         */
+        post: operations["realPet.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/parent/real-pets/{realPet}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One real pet in full: today's tasks (who ticked them), streak, reminders with status,
+         *     weights (last 30), walks (this / last week minutes, last 14), health log (last 20)
+         * @description GET /api/parent/real-pets/{realPet}
+         */
+        get: operations["realPet.show"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete the real pet with everything logged about it (cannot be undone)
+         * @description DELETE /api/parent/real-pets/{realPet}
+         */
+        delete: operations["realPet.destroy"];
+        options?: never;
+        head?: never;
+        /** PATCH /api/parent/real-pets/{realPet} */
+        patch: operations["realPet.update"];
+        trace?: never;
+    };
+    "/parent/real-pets/{realPet}/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** POST /api/parent/real-pets/{realPet}/tasks — 422 `too_many_tasks` (12), `title_required` */
+        post: operations["realPet.storeTask"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/parent/real-pets/{realPet}/tasks/{task}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** DELETE /api/parent/real-pets/{realPet}/tasks/{task} */
+        delete: operations["realPet.destroyTask"];
+        options?: never;
+        head?: never;
+        /** PATCH /api/parent/real-pets/{realPet}/tasks/{task} — rename (`title`; null = the preset name) */
+        patch: operations["realPet.updateTask"];
+        trace?: never;
+    };
+    "/parent/real-pets/{realPet}/tasks/{task}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Tick a task for today (idempotent). POST /api/parent/real-pets/{realPet}/tasks/{task}/check */
+        post: operations["realPet.check"];
+        /** Take back today's tick (any tick). DELETE /api/parent/real-pets/{realPet}/tasks/{task}/check */
+        delete: operations["realPet.uncheck"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/parent/real-pets/{realPet}/reminders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** POST /api/parent/real-pets/{realPet}/reminders — 422 `too_many_reminders` (30), `title_required` */
+        post: operations["realPet.storeReminder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/parent/real-pets/{realPet}/reminders/{reminder}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** DELETE /api/parent/real-pets/{realPet}/reminders/{reminder} */
+        delete: operations["realPet.destroyReminder"];
+        options?: never;
+        head?: never;
+        /** PATCH /api/parent/real-pets/{realPet}/reminders/{reminder} */
+        patch: operations["realPet.updateReminder"];
+        trace?: never;
+    };
+    "/parent/real-pets/{realPet}/reminders/{reminder}/done": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Mark done: a health log entry; a repeating reminder moves to done date + repeat_days
+         * @description POST /api/parent/real-pets/{realPet}/reminders/{reminder}/done
+         */
+        post: operations["realPet.completeReminder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/parent/real-pets/{realPet}/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** POST /api/parent/real-pets/{realPet}/entries — 422 `too_many_entries` (20 per type and day), `invalid_date` */
+        post: operations["realPet.storeEntry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/parent/real-pets/{realPet}/entries/{entry}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** DELETE /api/parent/real-pets/{realPet}/entries/{entry} */
+        delete: operations["realPet.destroyEntry"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/webhooks/revenuecat": {
         parameters: {
             query?: never;
@@ -3085,6 +3313,16 @@ export interface components {
              *     needs `species_cat` (else 422 app_update_required).
              */
             features?: string[] | null;
+        };
+        /**
+         * CompleteRealPetReminderRequest
+         * @description POST /api/parent/real-pets/{realPet}/reminders/{reminder}/done (M6-P02): optional `on_date`
+         *     (Y-m-d, default today in the family zone) and `note`.
+         */
+        CompleteRealPetReminderRequest: {
+            /** Format: date */
+            on_date?: string | null;
+            note?: string | null;
         };
         /**
          * ConfirmCareReminderRequest
@@ -3925,6 +4163,49 @@ export interface components {
             kind: components["schemas"]["PlayKind"];
         };
         /**
+         * RealPetEntryRequest
+         * @description POST /api/parent/real-pets/{realPet}/entries (M6-P02): a log entry — `weight` (weight_grams
+         *     1–150 000), `walk` (minutes 1–600) or `health` (kind, optional title, e.g. a vet visit);
+         *     optional `on_date` (Y-m-d, default today) and `note`.
+         */
+        RealPetEntryRequest: {
+            /** @enum {string} */
+            type: "weight" | "walk" | "health";
+            /** Format: date */
+            on_date?: string | null;
+            weight_grams?: number | null;
+            minutes?: number | null;
+            /** @enum {string|null} */
+            kind?: "vaccination" | "parasites" | "vet_check" | "medication" | "grooming" | "other" | null;
+            title?: string | null;
+            note?: string | null;
+        };
+        /**
+         * RealPetReminderRequest
+         * @description POST /api/parent/real-pets/{realPet}/reminders and PATCH …/reminders/{reminder} (M6-P02):
+         *     a health reminder — `kind`, optional `title` (required for `other`), `next_due_on` (Y-m-d,
+         *     2000-01-01 … 2100-12-31), `repeat_days` (1–730, null = once), `note` (≤ 500).
+         */
+        RealPetReminderRequest: {
+            /** @enum {string} */
+            kind: "vaccination" | "parasites" | "vet_check" | "medication" | "grooming" | "other";
+            title?: string | null;
+            /** Format: date */
+            next_due_on?: string | null;
+            repeat_days?: number | null;
+            note?: string | null;
+        };
+        /**
+         * RealPetTaskRequest
+         * @description POST /api/parent/real-pets/{realPet}/tasks (`kind` + optional `title`; `custom` needs a title)
+         *     and PATCH …/tasks/{task} (only `title`) — M6-P02.
+         */
+        RealPetTaskRequest: {
+            /** @enum {string} */
+            kind: "walk_morning" | "walk_evening" | "feed_morning" | "feed_evening" | "water" | "litter" | "play" | "brush" | "custom";
+            title?: string | null;
+        };
+        /**
          * RecoveryDoseRequest
          * @description POST /api/child/pet/recovery/dose (M6-V01): the child gave the open dose.
          *     `form` = the medicine the app showed (must match the open dose).
@@ -4362,6 +4643,26 @@ export interface components {
             locale?: "en" | "sl" | "de" | "fr" | "es" | "it" | "pt" | "nl" | "pl" | "cs" | "hr" | "sv" | "da" | "fi" | "nb" | null;
         };
         /**
+         * StoreRealPetRequest
+         * @description POST /api/parent/real-pets (M6-P02 »Moj pravi ljubljenček«): add the family's real pet.
+         *     Dates are Y-m-d, from 2000-01-01 to today in the family zone (422 `invalid_date`).
+         */
+        StoreRealPetRequest: {
+            /** @enum {string} */
+            species: "dog" | "cat";
+            name: string;
+            breed_slug?: string | null;
+            breed_name?: string | null;
+            /** Format: date */
+            birth_date?: string | null;
+            /** @enum {string|null} */
+            sex?: "male" | "female" | null;
+            /** Format: date */
+            arrived_on?: string | null;
+            /** @description The virtual pet whose certificate led here (»Dobili smo …«); must be in the family. */
+            from_pet_id?: number | null;
+        };
+        /**
          * StoreSummaryLeadRequest
          * @description POST /api/summary-leads (M6-S05, THREEJS_OPPORTUNITIES T9). Public. Kept for old cached pages since M6-S09
          *     (stored in the unified `email_contacts` / `email_signups`); new pages use StoreEmailSignupRequest.
@@ -4563,6 +4864,22 @@ export interface components {
             timezone?: string;
             /** @description Optional ISO weekdays 1 (Mon) … 7 (Sun) of the school window (David 2026-11-22); missing = keep the stored days. */
             school_days?: number[];
+        };
+        /**
+         * UpdateRealPetRequest
+         * @description PATCH /api/parent/real-pets/{realPet} (M6-P02): change the profile; only the sent fields
+         *     change, `null` clears an optional one. The species cannot change.
+         */
+        UpdateRealPetRequest: {
+            name?: string;
+            breed_slug?: string | null;
+            breed_name?: string | null;
+            /** Format: date */
+            birth_date?: string | null;
+            /** @enum {string|null} */
+            sex?: "male" | "female" | null;
+            /** Format: date */
+            arrived_on?: string | null;
         };
         /**
          * UpdateTimeFormatRequest
@@ -5124,6 +5441,7 @@ export interface operations {
                          */
                         acquisition_source: "friend_family" | "instagram" | "tiktok" | "facebook" | "youtube" | "school_kindergarten" | "search" | "website" | "ad" | "other" | null;
                         validation_signals: boolean;
+                        real_pet: boolean;
                     };
                 };
             };
@@ -32448,6 +32766,190 @@ export interface operations {
             422: components["responses"]["ValidationException"];
         };
     };
+    "childRealPet.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        enabled: boolean;
+                        pets: {
+                            id: number;
+                            name: string;
+                            species: string;
+                            today: string;
+                            tasks: {
+                                id: number;
+                                kind: string;
+                                title: string | null;
+                                done: boolean;
+                                done_by_me: boolean;
+                                done_by: {
+                                    id: number;
+                                    name: string;
+                                    /** @enum {string} */
+                                    role: "parent" | "child";
+                                } | null;
+                            }[];
+                            streak_days: number;
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "childRealPet.check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+                task: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        enabled: boolean;
+                        pets: {
+                            id: number;
+                            name: string;
+                            species: string;
+                            today: string;
+                            tasks: {
+                                id: number;
+                                kind: string;
+                                title: string | null;
+                                done: boolean;
+                                done_by_me: boolean;
+                                done_by: {
+                                    id: number;
+                                    name: string;
+                                    /** @enum {string} */
+                                    role: "parent" | "child";
+                                } | null;
+                            }[];
+                            streak_days: number;
+                        }[];
+                    } | string;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        message: "»My real pet« is not available for your family yet.";
+                        /** @constant */
+                        reason: "real_pet_unavailable";
+                    };
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        message: "Not found in your family.";
+                        /** @constant */
+                        reason: "not_found";
+                    };
+                };
+            };
+        };
+    };
+    "childRealPet.uncheck": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+                task: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        enabled: boolean;
+                        pets: {
+                            id: number;
+                            name: string;
+                            species: string;
+                            today: string;
+                            tasks: {
+                                id: number;
+                                kind: string;
+                                title: string | null;
+                                done: boolean;
+                                done_by_me: boolean;
+                                done_by: {
+                                    id: number;
+                                    name: string;
+                                    /** @enum {string} */
+                                    role: "parent" | "child";
+                                } | null;
+                            }[];
+                            streak_days: number;
+                        }[];
+                    } | string;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        message: "»My real pet« is not available for your family yet.";
+                        /** @constant */
+                        reason: "real_pet_unavailable";
+                    };
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        message: "Not found in your family.";
+                        /** @constant */
+                        reason: "not_found";
+                    };
+                };
+            };
+        };
+    };
     "childRecovery.startLesson": {
         parameters: {
             query?: never;
@@ -38773,6 +39275,423 @@ export interface operations {
                 };
             };
             422: components["responses"]["ValidationException"];
+        };
+    };
+    "realPet.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        enabled: boolean;
+                        /** @constant */
+                        access: "preview";
+                        limits: {
+                            /** @constant */
+                            pets: 5;
+                            /** @constant */
+                            tasks: 12;
+                            /** @constant */
+                            reminders: 30;
+                        };
+                        pets: unknown[][];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "realPet.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreRealPetRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "realPet.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "realPet.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "realPet.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateRealPetRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "realPet.storeTask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RealPetTaskRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "realPet.destroyTask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+                task: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "realPet.updateTask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+                task: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RealPetTaskRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "realPet.check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+                task: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "realPet.uncheck": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+                task: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "realPet.storeReminder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RealPetReminderRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "realPet.destroyReminder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+                reminder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "realPet.updateReminder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+                reminder: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RealPetReminderRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "realPet.completeReminder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+                reminder: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CompleteRealPetReminderRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "realPet.storeEntry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RealPetEntryRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "realPet.destroyEntry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+                entry: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
         };
     };
     "revenueCatWebhook.handle": {

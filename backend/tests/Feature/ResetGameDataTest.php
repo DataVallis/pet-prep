@@ -237,6 +237,12 @@ function rgSeed(): array
         'quantity_total' => 10, 'quantity_left' => 9, 'acquired_at' => $now,
     ]);
     rgInsert('pet_treat_events', ['pet_id' => $pet->id, 'child_user_id' => $child->id, 'pet_item_id' => $itemId, 'given_at' => $now, 'local_date' => $today]);
+    // M6-P01 »Moj pravi ljubljenček«: a real pet with a task, a check, a reminder and an entry.
+    $realPetId = rgInsert('real_pets', ['family_id' => $family->id, 'species' => 'dog', 'name' => 'Bobi', 'from_pet_id' => $pet->id]);
+    $realTaskId = rgInsert('real_pet_tasks', ['real_pet_id' => $realPetId, 'kind' => 'walk_morning', 'position' => 0]);
+    rgInsert('real_pet_task_checks', ['task_id' => $realTaskId, 'local_date' => $today, 'user_id' => $child->id, 'checked_at' => $now]);
+    $realReminderId = rgInsert('real_pet_reminders', ['real_pet_id' => $realPetId, 'kind' => 'vaccination', 'next_due_on' => $today]);
+    rgInsert('real_pet_entries', ['real_pet_id' => $realPetId, 'type' => 'health', 'on_date' => $today, 'reminder_id' => $realReminderId, 'kind' => 'vaccination', 'user_id' => $parent->id]);
     // M6-V01: a recovery after an illness, the child's lesson and one dose.
     $recoveryId = rgInsert('pet_recoveries', ['pet_id' => $pet->id, 'illness_started_at' => $now, 'cause' => 'hygiene']);
     rgInsert('pet_recovery_lessons', ['recovery_id' => $recoveryId, 'user_id' => $child->id, 'attempts' => 1]);

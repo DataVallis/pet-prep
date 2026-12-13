@@ -19,6 +19,7 @@ use App\Models\User;
 use App\Models\UserSocialAccount;
 use App\Services\Media\PetGrowthService;
 use App\Services\Media\PetMediaService;
+use App\Services\RealPet\RealPetService;
 use App\Services\Validation\Phase2InterestService;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
@@ -37,7 +38,8 @@ use Laravel\Sanctum\PersonalAccessToken;
  * drawing, SVG path data or base64 PNG), the full history (activities, steps,
  * walks, routines, pause / illness periods, hygiene events), scores (Care
  * Score + traffic light per child and pet), the finished challenges with
- * their certificate PDFs (M2-01d) and signed, expiring URLs of the stored AI
+ * their certificate PDFs (M2-01d), the real pets of »Moj pravi ljubljenček« (M6-P02: profile,
+ * tasks + ticks, reminders, weight / walk / health log) and signed, expiring URLs of the stored AI
  * images / videos (no binaries).
  *
  * Never exported: provider user ids (`sub`), password hashes, remember tokens, API tokens (only a device
@@ -102,6 +104,7 @@ class AccountExportService
                 'quiet_hours_changes' => [],
                 'invites' => [],
                 'pets' => [],
+                'real_pets' => [],
                 'wish_purchases' => [],
                 'breed_facts' => $this->breedFacts([$parent->id], []),
                 'scores' => ['children' => [], 'pets' => []],
@@ -113,7 +116,7 @@ class AccountExportService
         $childIds = $members->filter(fn (FamilyMember $m) => $m->role === FamilyRole::Child)->pluck('user_id')->map(fn ($id) => (int) $id)->all();
         $petIds = Pet::where('family_id', $family->id)->orderBy('id')->pluck('id')->map(fn ($id) => (int) $id)->all();
 
-        $this->assertSize($petIds, $parentIds);
+        $this->assertSize($petIds, $parentIds, app(RealPetService::class)->exportRowCount($family));
 
         $devices = $this->deviceCounts(array_merge($parentIds, $childIds));
         $push = $this->pushDevices(array_merge($parentIds, $childIds));
@@ -160,6 +163,8 @@ class AccountExportService
                     'used_by' => $r->used_by,
                 ])->all(),
             'pets' => $this->pets($petIds),
+            // M6-P02 »Moj pravi ljubljenček«: the family's real pets with tasks, ticks, reminders and log.
+            'real_pets' => app(RealPetService::class)->exportFor($family),
             // M6-W02 »Želje«: the family's item purchases (store product, when, which pet).
             'wish_purchases' => DB::table('wish_credits')->where('family_id', $family->id)->orderBy('purchased_at')->orderBy('id')
                 ->get(['product_id', 'item_key', 'store', 'purchased_at', 'pet_id', 'assigned_at', 'revoked_at'])
@@ -196,10 +201,11 @@ class AccountExportService
      *
      * @throws AccountDeletionException
      */
-    private function assertSize(array $petIds, array $parentIds = []): void
+    private function assertSize(array $petIds, array $parentIds = [], int $extraRows = 0): void
     {
         // H6: dashboard opens are rows too (≤ 48 a day per parent, kept 400 days).
-        $rows = $parentIds === [] ? 0 : ParentDashboardOpen::whereIn('user_id', $parentIds)->count();
+        // M6-P02: + the real pets' log entries and task ticks ($extraRows).
+        $rows = $extraRows + ($parentIds === [] ? 0 : ParentDashboardOpen::whereIn('user_id', $parentIds)->count());
         if ($petIds === []) {
             $this->assertRows($rows);
 

@@ -116,6 +116,13 @@ class GameDataResetService
         // payments (M6-U01: purchase intents → credits, pets, users, families)
         'challenge_purchase_intents',
         'challenge_credits',
+        // M6-P01 »Moj pravi ljubljenček« (checks / entries → tasks / reminders → real_pets →
+        // families, users, pets)
+        'real_pet_task_checks',
+        'real_pet_entries',
+        'real_pet_tasks',
+        'real_pet_reminders',
+        'real_pets',
         // M6-V01 recovery after an illness (doses / lessons → recoveries → pets, users)
         'pet_recovery_doses',
         'pet_recovery_lessons',

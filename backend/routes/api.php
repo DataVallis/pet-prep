@@ -17,6 +17,7 @@ use App\Http\Controllers\ChildChapterWishController;
 use App\Http\Controllers\ChildContractController;
 use App\Http\Controllers\ChildPetController;
 use App\Http\Controllers\ChildProfileController;
+use App\Http\Controllers\ChildRealPetController;
 use App\Http\Controllers\ChildRecoveryController;
 use App\Http\Controllers\ChildReportController;
 use App\Http\Controllers\ChildSettingsController;
@@ -37,6 +38,7 @@ use App\Http\Controllers\PetQuietHoursController;
 use App\Http\Controllers\PetRestartController;
 use App\Http\Controllers\PetTimezoneController;
 use App\Http\Controllers\QuietHoursController;
+use App\Http\Controllers\RealPetController;
 use App\Http\Controllers\RevenueCatWebhookController;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\StripeWebhookController;
@@ -340,6 +342,25 @@ Route::middleware(['auth:sanctum', 'ability:parent', 'throttle:api'])
         Route::post('pets/{pet}/chapters/wish/decline', [ChapterController::class, 'declineWish']);
         Route::put('pets/{pet}/chapters/reminders', [ChapterController::class, 'reminders']);
 
+        // M6-P02 »Moj pravi ljubljenček« (PHASE2_SPEC §6): the family's real pet — profile, daily
+        // tasks, health reminders, weight / walk / health log. Admin switch `real_pet` (default off).
+        Route::get('real-pets', [RealPetController::class, 'index']);
+        Route::post('real-pets', [RealPetController::class, 'store']);
+        Route::get('real-pets/{realPet}', [RealPetController::class, 'show']);
+        Route::patch('real-pets/{realPet}', [RealPetController::class, 'update']);
+        Route::delete('real-pets/{realPet}', [RealPetController::class, 'destroy']);
+        Route::post('real-pets/{realPet}/tasks', [RealPetController::class, 'storeTask']);
+        Route::patch('real-pets/{realPet}/tasks/{task}', [RealPetController::class, 'updateTask']);
+        Route::delete('real-pets/{realPet}/tasks/{task}', [RealPetController::class, 'destroyTask']);
+        Route::post('real-pets/{realPet}/tasks/{task}/check', [RealPetController::class, 'check']);
+        Route::delete('real-pets/{realPet}/tasks/{task}/check', [RealPetController::class, 'uncheck']);
+        Route::post('real-pets/{realPet}/reminders', [RealPetController::class, 'storeReminder']);
+        Route::patch('real-pets/{realPet}/reminders/{reminder}', [RealPetController::class, 'updateReminder']);
+        Route::delete('real-pets/{realPet}/reminders/{reminder}', [RealPetController::class, 'destroyReminder']);
+        Route::post('real-pets/{realPet}/reminders/{reminder}/done', [RealPetController::class, 'completeReminder']);
+        Route::post('real-pets/{realPet}/entries', [RealPetController::class, 'storeEntry']);
+        Route::delete('real-pets/{realPet}/entries/{entry}', [RealPetController::class, 'destroyEntry']);
+
         // M6-W01 / W02 »Želje«: the family's wish list, »Ne zdaj«, and putting a bought item on a pet.
         Route::get('wishes', [WishController::class, 'parentIndex']);
         Route::post('wishes/{wish}/decline', [WishController::class, 'decline']);
@@ -405,8 +426,12 @@ Route::middleware(['auth:sanctum', 'ability:child', 'throttle:api'])
         Route::get('wishes', [WishController::class, 'childIndex']);
         // M6-C03: the card »new adventure« (wish for the next chapter).
         Route::get('pet/chapter-wish', [ChildChapterWishController::class, 'show']);
+        // M6-P02 »Moj pravi ljubljenček«: the family's real pets + today's tasks the child ticks.
+        Route::get('real-pets', [ChildRealPetController::class, 'index']);
 
         Route::middleware('throttle:child-actions')->group(function () {
+            Route::post('real-pets/{realPet}/tasks/{task}/check', [ChildRealPetController::class, 'check']);
+            Route::delete('real-pets/{realPet}/tasks/{task}/check', [ChildRealPetController::class, 'uncheck']);
             // M6-W01 »Želje«: wish for an item; give a treat (looks only, max 2 / day).
             Route::post('wishes', [WishController::class, 'store']);
             Route::post('pet/chapter-wish', [ChildChapterWishController::class, 'send']);
