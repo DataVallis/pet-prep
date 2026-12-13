@@ -1,0 +1,130 @@
+{
+  "row": {
+    "title": "My real pet",
+    "subtitleEmpty": "Got a real dog or cat? Add them here.",
+    "subtitlePets": "Done today: {{done}} of {{total}}",
+    "badge": "Preview"
+  },
+  "title": "My real pet",
+  "back": "Back",
+  "intro": {
+    "title": "For your real dog or cat",
+    "body": "Daily tasks the children tick off, reminders for vaccinations and the vet, weight and walks — in one place for the whole family.",
+    "preview": "This is a preview. It is free while we test it.",
+    "cta": "We got …"
+  },
+  "add": {
+    "title": "Who joined your family?",
+    "species": "Species",
+    "dog": "Dog",
+    "cat": "Cat",
+    "name": "Name",
+    "namePlaceholder": "e.g. Max",
+    "breed": "Breed (optional)",
+    "breedPlaceholder": "e.g. Labrador or mixed breed",
+    "birth": "Date of birth (optional)",
+    "datePlaceholder": "e.g. 15. 3. 2026",
+    "save": "Save",
+    "cancel": "Cancel",
+    "another": "Add another"
+  },
+  "today": {
+    "title": "Today",
+    "streak_one": "{{count}} day in a row, everything done",
+    "streak_other": "{{count}} days in a row, everything done",
+    "streakNone": "Once everything is ticked, a streak begins.",
+    "doneBy": "Done by {{name}}",
+    "empty": "No tasks. Add some below.",
+    "edit": "Edit tasks",
+    "addTask": "Add task",
+    "taskPlaceholder": "e.g. Brush teeth",
+    "remove": "Remove {{task}}"
+  },
+  "tasks": {
+    "walk_morning": "Morning walk",
+    "walk_evening": "Evening walk",
+    "feed_morning": "Breakfast",
+    "feed_evening": "Dinner",
+    "water": "Fresh water",
+    "litter": "Clean the litter box",
+    "play": "Play",
+    "brush": "Brushing",
+    "custom": "Task"
+  },
+  "health": {
+    "title": "Health",
+    "empty": "No reminders. Add a vaccination, parasite protection or a check-up.",
+    "add": "Add reminder",
+    "kind": "Type",
+    "titleField": "Title (optional)",
+    "titleRequired": "Title",
+    "due": "Next",
+    "repeat": "Repeat",
+    "repeatOnce": "Once",
+    "repeatDays": "every {{count}} days",
+    "repeat30": "Monthly",
+    "repeat90": "Every 3 months",
+    "repeat365": "Yearly",
+    "done": "Done",
+    "noDate": "No date",
+    "log": "Recently done",
+    "kinds": {
+      "vaccination": "Vaccination",
+      "parasites": "Parasites",
+      "vet_check": "Vet check-up",
+      "medication": "Medicine",
+      "grooming": "Grooming",
+      "other": "Other"
+    },
+    "status": {
+      "overdue": "Overdue",
+      "due_today": "Today",
+      "due_soon": "Soon",
+      "later": "Later"
+    },
+    "note": "These are your family's notes, not veterinary advice."
+  },
+  "weight": {
+    "title": "Weight",
+    "empty": "No measurements yet.",
+    "placeholder": "kg, e.g. 12.5",
+    "add": "Add",
+    "latest": "{{kg}} kg ({{date}})",
+    "change": "{{sign}}{{kg}} kg since the last one"
+  },
+  "walks": {
+    "title": "Walks",
+    "week": "This week {{minutes}} min · last week {{last}} min",
+    "placeholder": "minutes",
+    "add": "Log a walk"
+  },
+  "delete": {
+    "button": "Delete {{name}}",
+    "confirm": "Delete {{name}} and everything recorded? This cannot be undone.",
+    "yes": "Delete",
+    "no": "No"
+  },
+  "errors": {
+    "offline": "No connection. Please try again.",
+    "failed": "That didn't work. Please try again.",
+    "unavailable": "This area is not switched on for your family.",
+    "name": "Enter a name.",
+    "date": "Enter the date as day. month. year, today at the latest.",
+    "number": "Enter a number.",
+    "too_many_pets": "You can add up to 5 pets.",
+    "too_many_tasks": "Up to 12 tasks.",
+    "too_many_reminders": "Up to 30 reminders.",
+    "too_many_entries": "That's enough entries for today.",
+    "title_required": "Enter a title."
+  },
+  "child": {
+    "entry": "My real pet",
+    "entryHint": "Tasks for your real pet",
+    "title": "Today's tasks",
+    "hint": "Tick what you did. Your parents can see who did what.",
+    "close": "Close",
+    "notYours": "Someone else ticked this.",
+    "streak_one": "{{count}} day in a row, everything done",
+    "streak_other": "{{count}} days in a row, everything done"
+  }
+}

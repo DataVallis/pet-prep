@@ -380,7 +380,7 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 
 - [x] M6-P01 *(13. 12. 2026)* Jedro za gradnjo — PHASE2_SPEC §6 (P1–P9), privzete izbire Claude, David lahko spremeni
 - [x] M6-P02 *(13. 12. 2026, strežnik, za stikalom `real_pet` — privzeto izključeno)* Pravi ljubljenček: profil, dnevne naloge (otrok odkljuka, starš vidi kdo), niz dni, opomniki za zdravje z »Opravljeno«, teža, sprehodi, zdravstveni dnevnik; izvoz + izbris; `/api/user` `real_pet`
-- [ ] M6-P03 Aplikacija: del »Moj pravi ljubljenček« za starša (profil, naloge, zdravje, teža, sprehodi) in otroka (današnje naloge), za stikalom
+- [x] M6-P03 *(13. 12. 2026, aplikacija — JS, pride z OTA; na telefonu še ni preverjeno)* Aplikacija: del »Moj pravi ljubljenček« za starša (vrstica na nadzorni plošči namesto lažnih vrat, »Dobili smo …«, naloge, zdravje, teža, sprehodi, izbris) in otroka (vrstica v nastavitvah, današnje naloge), za stikalom
 - [ ] M6-P04 Push opomniki staršem za zdravje (zjutraj na dan roka, čas družine) in nežen opomnik pred prekinitvijo niza
 - [ ] M6-P05 Naročnina v trgovinah (izdelki — David), dostop po plačilu, kaj ostane po izteku (odločitev David)
 - [ ] M6-P06 Prenos iz izziva: »Dobili smo …« ob certifikatu (z M6-C06) predizpolni vrsto, pasmo in naloge iz virtualnega ljubljenčka

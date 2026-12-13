@@ -1,0 +1,654 @@
+/**
+ * M6-P03 »Moj pravi ljubljenček« (PHASE2_SPEC §6) — the parent's area for the family's real dog or
+ * cat: »Dobili smo …« → add form; then today's tasks (who ticked them, streak), health reminders
+ * with »Opravljeno«, weight and walks. Behind the admin switch (`GET /api/parent/real-pets`
+ * `enabled`); a free preview while the subscription is not sold. Rules live on the server — the
+ * screen only sends what the parent typed and shows the server's answer.
+ */
+
+import { useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Check, ChevronLeft, Plus, X } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
+
+import { api } from '@/api/client';
+import { Text, TextInput } from '@/components/ui/Text';
+import { PARENT_COLORS as C } from '@/components/parent/ParentUi';
+import { animateDisclosure, ExpandRow } from '@/components/parent/Disclosure';
+import { useReduceMotion } from '@/hooks/useReduceMotion';
+import { useRealPet, useRealPets, useRealPetWrite } from '@/hooks/queries/useRealPetQueries';
+import {
+  errorText,
+  formatDay,
+  formatKg,
+  mapRealPetError,
+  parseDay,
+  parseKg,
+  parseMinutes,
+  REMINDER_KINDS,
+  reminderLabel,
+  REPEAT_CHOICES,
+  taskLabel,
+  weightChange,
+  type RealPetDetail,
+  type RealPetError,
+  type RealPetSpecies,
+  type ReminderKind,
+} from '@/modules/realPet/realPet';
+import { t } from '@/i18n';
+import { fonts, light, MIN_TOUCH, palette, radius, tightTracking } from '@/theme';
+
+type FormError = RealPetError | 'name' | 'date' | 'number';
+const message = (e: FormError) => (e === 'name' || e === 'date' || e === 'number' ? t(`realPet:errors.${e}`) : errorText(e));
+
+export default function RealPetScreen({ onBack }: { onBack: () => void }) {
+  const backRef = useRef(onBack);
+  backRef.current = onBack;
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      backRef.current();
+      return true;
+    });
+    return () => sub.remove();
+  }, []);
+
+  const pets = useRealPets();
+  const [selected, setSelected] = useState<number | null>(null);
+  const [adding, setAdding] = useState(false);
+  const list = pets.data?.pets ?? [];
+  const current = list.find((p) => p.id === selected) ?? list[0] ?? null;
+
+  let body: React.ReactNode;
+  if (pets.isLoading) body = <ActivityIndicator color={C.accent} style={styles.loading} />;
+  else if (!pets.data?.enabled) body = <Text style={styles.muted} testID="real-pet-unavailable">{t('realPet:errors.unavailable')}</Text>;
+  else if (adding || list.length === 0)
+    body = (
+      <AddRealPetForm
+        intro={list.length === 0 && !adding}
+        onCancel={list.length > 0 ? () => setAdding(false) : undefined}
+        onCreated={(id) => {
+          setAdding(false);
+          setSelected(id);
+        }}
+      />
+    );
+  else
+    body = (
+      <>
+        <View style={styles.chips}>
+          {list.map((p) => (
+            <Pressable
+              key={p.id}
+              onPress={() => setSelected(p.id)}
+              style={[styles.chip, current?.id === p.id && styles.chipOn]}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: current?.id === p.id }}
+              testID={`real-pet-tab-${p.id}`}
+            >
+              <Text style={styles.chipText}>{p.name}</Text>
+            </Pressable>
+          ))}
+          <Pressable onPress={() => setAdding(true)} style={styles.chip} accessibilityRole="button" accessibilityLabel={t('realPet:add.another')} testID="real-pet-add-another">
+            <Plus color={C.accent} size={16} />
+          </Pressable>
+        </View>
+        {current && <RealPetDetailView id={current.id} onDeleted={() => setSelected(null)} />}
+      </>
+    );
+
+  return (
+    <View style={styles.root} testID="real-pet-screen">
+      <View style={styles.header}>
+        <Pressable onPress={onBack} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('realPet:back')} testID="real-pet-back">
+          <ChevronLeft color={C.accent} size={26} />
+        </Pressable>
+        <Text style={styles.headerTitle} numberOfLines={1}>
+          {t('realPet:title')}
+        </Text>
+      </View>
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.flex}>
+        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+          {body}
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </View>
+  );
+}
+
+function AddRealPetForm({ intro, onCancel, onCreated }: { intro: boolean; onCancel?: () => void; onCreated: (id: number) => void }) {
+  const [open, setOpen] = useState(!intro);
+  const [species, setSpecies] = useState<RealPetSpecies>('dog');
+  const [name, setName] = useState('');
+  const [breed, setBreed] = useState('');
+  const [birth, setBirth] = useState('');
+  const [error, setError] = useState<FormError | null>(null);
+  const create = useRealPetWrite(api.createRealPet);
+
+  if (!open) {
+    return (
+      <View style={styles.card} testID="real-pet-intro">
+        <Text style={styles.title} accessibilityRole="header">
+          {t('realPet:intro.title')}
+        </Text>
+        <Text style={styles.body}>{t('realPet:intro.body')}</Text>
+        <Text style={styles.muted}>{t('realPet:intro.preview')}</Text>
+        <PrimaryButton label={t('realPet:intro.cta')} onPress={() => setOpen(true)} testID="real-pet-got" />
+      </View>
+    );
+  }
+
+  const save = async () => {
+    if (create.isPending) return;
+    if (name.trim() === '') return setError('name');
+    const birthDate = parseDay(birth);
+    if (birthDate === null) return setError('date');
+    setError(null);
+    try {
+      const detail = await create.mutateAsync({ species, name: name.trim(), breed_name: breed.trim() || null, birth_date: birthDate ?? null });
+      if (detail) onCreated(detail.id);
+    } catch (err) {
+      setError(mapRealPetError(err));
+    }
+  };
+
+  return (
+    <View style={styles.card} testID="real-pet-add">
+      <Text style={styles.title} accessibilityRole="header">
+        {t('realPet:add.title')}
+      </Text>
+      <Text style={styles.label}>{t('realPet:add.species')}</Text>
+      <View style={styles.chips} accessibilityRole="radiogroup">
+        {(['dog', 'cat'] as const).map((s) => (
+          <Pressable
+            key={s}
+            onPress={() => setSpecies(s)}
+            style={[styles.chip, species === s && styles.chipOn]}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: species === s }}
+            testID={`real-pet-species-${s}`}
+          >
+            <Text style={styles.chipText}>{t(`realPet:add.${s}`)}</Text>
+          </Pressable>
+        ))}
+      </View>
+      <Field label={t('realPet:add.name')} value={name} onChange={setName} placeholder={t('realPet:add.namePlaceholder')} maxLength={40} testID="real-pet-name" />
+      <Field label={t('realPet:add.breed')} value={breed} onChange={setBreed} placeholder={t('realPet:add.breedPlaceholder')} maxLength={60} testID="real-pet-breed" />
+      <Field label={t('realPet:add.birth')} value={birth} onChange={setBirth} placeholder={t('realPet:add.datePlaceholder')} maxLength={12} testID="real-pet-birth" />
+      {error && <ErrorText text={message(error)} />}
+      <PrimaryButton label={t('realPet:add.save')} onPress={() => void save()} busy={create.isPending} testID="real-pet-save" />
+      {onCancel && <SecondaryButton label={t('realPet:add.cancel')} onPress={onCancel} testID="real-pet-cancel" />}
+    </View>
+  );
+}
+
+function RealPetDetailView({ id, onDeleted }: { id: number; onDeleted: () => void }) {
+  const detail = useRealPet(id);
+  const pet = detail.data;
+  if (detail.isLoading) return <ActivityIndicator color={C.accent} style={styles.loading} />;
+  if (!pet) return <ErrorText text={errorText(mapRealPetError(detail.error))} />;
+  return (
+    <View style={styles.sections} testID={`real-pet-detail-${pet.id}`}>
+      <TodaySection pet={pet} />
+      <HealthSection pet={pet} />
+      <WeightSection pet={pet} />
+      <WalksSection pet={pet} />
+      <DeleteSection pet={pet} onDeleted={onDeleted} />
+    </View>
+  );
+}
+
+function TodaySection({ pet }: { pet: RealPetDetail }) {
+  const tick = useRealPetWrite((v: { taskId: number; done: boolean }) => api.setRealPetTask(pet.id, v.taskId, v.done));
+  const addTask = useRealPetWrite((title: string) => api.addRealPetTask(pet.id, { kind: 'custom', title }));
+  const removeTask = useRealPetWrite((taskId: number) => api.deleteRealPetTask(pet.id, taskId));
+  const [editing, setEditing] = useState(false);
+  const [newTask, setNewTask] = useState('');
+  const [error, setError] = useState<FormError | null>(null);
+  const reduceMotion = useReduceMotion();
+  const run = async (p: Promise<unknown>) => {
+    setError(null);
+    try {
+      await p;
+      return true;
+    } catch (err) {
+      setError(mapRealPetError(err));
+      return false;
+    }
+  };
+
+  return (
+    <View style={styles.card} testID="real-pet-today">
+      <Text style={styles.sectionTitle}>{t('realPet:today.title')}</Text>
+      <Text style={styles.muted} testID="real-pet-streak">
+        {pet.streakDays > 0 ? t('realPet:today.streak', { count: pet.streakDays }) : t('realPet:today.streakNone')}
+      </Text>
+      {pet.tasks.length === 0 && <Text style={styles.muted}>{t('realPet:today.empty')}</Text>}
+      {pet.tasks.map((task) => (
+        <Pressable
+          key={task.id}
+          style={styles.taskRow}
+          onPress={() => void run(tick.mutateAsync({ taskId: task.id, done: !task.done }))}
+          disabled={tick.isPending}
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: task.done, disabled: tick.isPending }}
+          accessibilityLabel={taskLabel(task)}
+          testID={`real-pet-task-${task.id}`}
+        >
+          <View style={[styles.box, task.done && styles.boxOn]}>{task.done && <Check color={palette.white} size={14} />}</View>
+          <View style={styles.flex}>
+            <Text style={styles.taskText}>{taskLabel(task)}</Text>
+            {task.done && task.doneBy && <Text style={styles.small}>{t('realPet:today.doneBy', { name: task.doneBy.name })}</Text>}
+          </View>
+        </Pressable>
+      ))}
+      <ExpandRow
+        label={t('realPet:today.edit')}
+        accessibilityLabel={t('realPet:today.edit')}
+        expanded={editing}
+        onToggle={() => {
+          animateDisclosure(reduceMotion);
+          setEditing((v) => !v);
+        }}
+        testID="real-pet-edit-tasks"
+      />
+      {editing && (
+        <View style={styles.sections}>
+          {pet.tasks.map((task) => (
+            <View key={task.id} style={styles.editRow}>
+              <Text style={[styles.taskText, styles.flex]}>{taskLabel(task)}</Text>
+              <Pressable
+                onPress={() => void run(removeTask.mutateAsync(task.id))}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel={t('realPet:today.remove', { task: taskLabel(task) })}
+                testID={`real-pet-remove-task-${task.id}`}
+              >
+                <X color={C.muted} size={18} />
+              </Pressable>
+            </View>
+          ))}
+          <InlineAdd
+            value={newTask}
+            onChange={setNewTask}
+            placeholder={t('realPet:today.taskPlaceholder')}
+            button={t('realPet:today.addTask')}
+            maxLength={60}
+            busy={addTask.isPending}
+            onAdd={async () => {
+              if (newTask.trim() === '') return setError('title_required');
+              if (await run(addTask.mutateAsync(newTask.trim()))) setNewTask('');
+            }}
+            testID="real-pet-new-task"
+          />
+        </View>
+      )}
+      {error && <ErrorText text={message(error)} />}
+    </View>
+  );
+}
+
+function HealthSection({ pet }: { pet: RealPetDetail }) {
+  const done = useRealPetWrite((reminderId: number) => api.completeRealPetReminder(pet.id, reminderId));
+  const remove = useRealPetWrite((reminderId: number) => api.deleteRealPetReminder(pet.id, reminderId));
+  const add = useRealPetWrite((body: { kind: ReminderKind; title: string | null; next_due_on: string | null; repeat_days: number | null }) =>
+    api.addRealPetReminder(pet.id, body),
+  );
+  const reduceMotion = useReduceMotion();
+  const [adding, setAdding] = useState(false);
+  const [kind, setKind] = useState<ReminderKind>('vaccination');
+  const [title, setTitle] = useState('');
+  const [due, setDue] = useState('');
+  const [repeat, setRepeat] = useState<number | null>(365);
+  const [error, setError] = useState<FormError | null>(null);
+
+  const run = async (p: Promise<unknown>) => {
+    setError(null);
+    try {
+      await p;
+      return true;
+    } catch (err) {
+      setError(mapRealPetError(err));
+      return false;
+    }
+  };
+  const save = async () => {
+    const dueOn = parseDay(due);
+    if (dueOn === null) return setError('date');
+    if (kind === 'other' && title.trim() === '') return setError('title_required');
+    if (await run(add.mutateAsync({ kind, title: title.trim() || null, next_due_on: dueOn ?? null, repeat_days: repeat }))) {
+      setAdding(false);
+      setTitle('');
+      setDue('');
+    }
+  };
+  const repeatLabel = (r: number | null) =>
+    r === null ? t('realPet:health.repeatOnce') : r === 30 ? t('realPet:health.repeat30') : r === 90 ? t('realPet:health.repeat90') : r === 365 ? t('realPet:health.repeat365') : t('realPet:health.repeatDays', { count: r });
+
+  return (
+    <View style={styles.card} testID="real-pet-health">
+      <Text style={styles.sectionTitle}>{t('realPet:health.title')}</Text>
+      {pet.reminders.length === 0 && <Text style={styles.muted}>{t('realPet:health.empty')}</Text>}
+      {pet.reminders.map((r) => (
+        <View key={r.id} style={styles.reminderRow} testID={`real-pet-reminder-${r.id}`}>
+          <View style={styles.flex}>
+            <Text style={styles.taskText}>{reminderLabel(r)}</Text>
+            <Text style={styles.small}>
+              {r.nextDueOn ? `${t('realPet:health.due')}: ${formatDay(r.nextDueOn)}` : t('realPet:health.noDate')} · {repeatLabel(r.repeatDays)}
+            </Text>
+          </View>
+          {r.status !== 'none' && r.status !== 'later' && (
+            <View style={[styles.pill, r.status === 'overdue' ? styles.pillDanger : styles.pillWarn]}>
+              <Text style={styles.pillText}>{t(`realPet:health.status.${r.status}`)}</Text>
+            </View>
+          )}
+          <Pressable
+            onPress={() => void run(done.mutateAsync(r.id))}
+            style={styles.smallButton}
+            accessibilityRole="button"
+            accessibilityLabel={`${t('realPet:health.done')}: ${reminderLabel(r)}`}
+            testID={`real-pet-reminder-done-${r.id}`}
+          >
+            <Text style={styles.smallButtonText}>{t('realPet:health.done')}</Text>
+          </Pressable>
+          <Pressable onPress={() => void run(remove.mutateAsync(r.id))} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('realPet:delete.button', { name: reminderLabel(r) })}>
+            <X color={C.muted} size={16} />
+          </Pressable>
+        </View>
+      ))}
+      {pet.healthLog.length > 0 && (
+        <Text style={styles.small} testID="real-pet-health-log">
+          {t('realPet:health.log')}: {pet.healthLog.slice(0, 3).map((e) => `${e.title ?? t(`realPet:health.kinds.${(REMINDER_KINDS as readonly string[]).includes(e.kind ?? '') ? (e.kind as ReminderKind) : 'other'}`)} ${formatDay(e.onDate)}`).join(' · ')}
+        </Text>
+      )}
+      <ExpandRow
+        label={t('realPet:health.add')}
+        accessibilityLabel={t('realPet:health.add')}
+        expanded={adding}
+        onToggle={() => {
+          animateDisclosure(reduceMotion);
+          setAdding((v) => !v);
+        }}
+        testID="real-pet-add-reminder"
+      />
+      {adding && (
+        <View style={styles.sections}>
+          <Text style={styles.label}>{t('realPet:health.kind')}</Text>
+          <View style={styles.chips}>
+            {REMINDER_KINDS.map((k) => (
+              <Pressable key={k} onPress={() => setKind(k)} style={[styles.chip, kind === k && styles.chipOn]} accessibilityRole="radio" accessibilityState={{ checked: kind === k }} testID={`real-pet-kind-${k}`}>
+                <Text style={styles.chipText}>{t(`realPet:health.kinds.${k}`)}</Text>
+              </Pressable>
+            ))}
+          </View>
+          <Field label={kind === 'other' ? t('realPet:health.titleRequired') : t('realPet:health.titleField')} value={title} onChange={setTitle} maxLength={60} testID="real-pet-reminder-title" />
+          <Field label={t('realPet:health.due')} value={due} onChange={setDue} placeholder={t('realPet:add.datePlaceholder')} maxLength={12} testID="real-pet-reminder-due" />
+          <Text style={styles.label}>{t('realPet:health.repeat')}</Text>
+          <View style={styles.chips}>
+            {REPEAT_CHOICES.map((r) => (
+              <Pressable key={String(r)} onPress={() => setRepeat(r)} style={[styles.chip, repeat === r && styles.chipOn]} accessibilityRole="radio" accessibilityState={{ checked: repeat === r }} testID={`real-pet-repeat-${String(r)}`}>
+                <Text style={styles.chipText}>{repeatLabel(r)}</Text>
+              </Pressable>
+            ))}
+          </View>
+          <PrimaryButton label={t('realPet:add.save')} onPress={() => void save()} busy={add.isPending} testID="real-pet-reminder-save" />
+        </View>
+      )}
+      {error && <ErrorText text={message(error)} />}
+      <Text style={styles.small}>{t('realPet:health.note')}</Text>
+    </View>
+  );
+}
+
+function WeightSection({ pet }: { pet: RealPetDetail }) {
+  const { i18n } = useTranslation();
+  const add = useRealPetWrite((grams: number) => api.addRealPetEntry(pet.id, { type: 'weight', weight_grams: grams }));
+  const [value, setValue] = useState('');
+  const [error, setError] = useState<FormError | null>(null);
+  const latest = pet.weights[0];
+  const change = weightChange(pet.weights);
+  return (
+    <View style={styles.card} testID="real-pet-weight">
+      <Text style={styles.sectionTitle}>{t('realPet:weight.title')}</Text>
+      {latest?.weightGrams != null ? (
+        <Text style={styles.taskText} testID="real-pet-weight-latest">
+          {t('realPet:weight.latest', { kg: formatKg(latest.weightGrams, i18n.language), date: formatDay(latest.onDate) })}
+          {change !== null && change !== 0 ? ` · ${t('realPet:weight.change', { sign: change > 0 ? '+' : '−', kg: formatKg(Math.abs(change), i18n.language) })}` : ''}
+        </Text>
+      ) : (
+        <Text style={styles.muted}>{t('realPet:weight.empty')}</Text>
+      )}
+      <InlineAdd
+        value={value}
+        onChange={setValue}
+        placeholder={t('realPet:weight.placeholder')}
+        button={t('realPet:weight.add')}
+        keyboard="decimal-pad"
+        maxLength={7}
+        busy={add.isPending}
+        onAdd={async () => {
+          const grams = parseKg(value);
+          if (grams === null) return setError('number');
+          setError(null);
+          try {
+            await add.mutateAsync(grams);
+            setValue('');
+          } catch (err) {
+            setError(mapRealPetError(err));
+          }
+        }}
+        testID="real-pet-weight-input"
+      />
+      {error && <ErrorText text={message(error)} />}
+    </View>
+  );
+}
+
+function WalksSection({ pet }: { pet: RealPetDetail }) {
+  const add = useRealPetWrite((minutes: number) => api.addRealPetEntry(pet.id, { type: 'walk', minutes }));
+  const [value, setValue] = useState('');
+  const [error, setError] = useState<FormError | null>(null);
+  return (
+    <View style={styles.card} testID="real-pet-walks">
+      <Text style={styles.sectionTitle}>{t('realPet:walks.title')}</Text>
+      <Text style={styles.taskText} testID="real-pet-walks-week">
+        {t('realPet:walks.week', { minutes: pet.walks.thisWeekMinutes, last: pet.walks.lastWeekMinutes })}
+      </Text>
+      <InlineAdd
+        value={value}
+        onChange={setValue}
+        placeholder={t('realPet:walks.placeholder')}
+        button={t('realPet:walks.add')}
+        keyboard="number-pad"
+        maxLength={3}
+        busy={add.isPending}
+        onAdd={async () => {
+          const minutes = parseMinutes(value);
+          if (minutes === null) return setError('number');
+          setError(null);
+          try {
+            await add.mutateAsync(minutes);
+            setValue('');
+          } catch (err) {
+            setError(mapRealPetError(err));
+          }
+        }}
+        testID="real-pet-walk-input"
+      />
+      {error && <ErrorText text={message(error)} />}
+    </View>
+  );
+}
+
+function DeleteSection({ pet, onDeleted }: { pet: RealPetDetail; onDeleted: () => void }) {
+  const [confirming, setConfirming] = useState(false);
+  const [error, setError] = useState<FormError | null>(null);
+  const remove = useRealPetWrite(() => api.deleteRealPet(pet.id));
+  return (
+    <View style={styles.sections}>
+      {confirming ? (
+        <View style={styles.card} testID="real-pet-delete-confirm">
+          <Text style={styles.body}>{t('realPet:delete.confirm', { name: pet.name })}</Text>
+          <PrimaryButton
+            label={t('realPet:delete.yes')}
+            danger
+            busy={remove.isPending}
+            onPress={async () => {
+              try {
+                await remove.mutateAsync(undefined);
+                onDeleted();
+              } catch (err) {
+                setError(mapRealPetError(err));
+              }
+            }}
+            testID="real-pet-delete-yes"
+          />
+          <SecondaryButton label={t('realPet:delete.no')} onPress={() => setConfirming(false)} testID="real-pet-delete-no" />
+          {error && <ErrorText text={message(error)} />}
+        </View>
+      ) : (
+        <SecondaryButton label={t('realPet:delete.button', { name: pet.name })} onPress={() => setConfirming(true)} testID="real-pet-delete" />
+      )}
+    </View>
+  );
+}
+
+function Field(props: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; maxLength: number; testID: string }) {
+  return (
+    <View style={styles.field}>
+      <Text style={styles.label}>{props.label}</Text>
+      <TextInput
+        style={styles.input}
+        value={props.value}
+        onChangeText={props.onChange}
+        placeholder={props.placeholder}
+        placeholderTextColor={light.inkFaint}
+        accessibilityLabel={props.label}
+        maxLength={props.maxLength}
+        testID={props.testID}
+      />
+    </View>
+  );
+}
+
+function InlineAdd(props: {
+  value: string;
+  onChange: (v: string) => void;
+  placeholder: string;
+  button: string;
+  onAdd: () => Promise<unknown>;
+  busy: boolean;
+  maxLength: number;
+  keyboard?: 'default' | 'number-pad' | 'decimal-pad';
+  testID: string;
+}) {
+  return (
+    <View style={styles.inline}>
+      <TextInput
+        style={[styles.input, styles.flex]}
+        value={props.value}
+        onChangeText={props.onChange}
+        placeholder={props.placeholder}
+        placeholderTextColor={light.inkFaint}
+        accessibilityLabel={props.placeholder}
+        keyboardType={props.keyboard ?? 'default'}
+        maxLength={props.maxLength}
+        testID={props.testID}
+      />
+      <Pressable
+        onPress={() => void props.onAdd()}
+        disabled={props.busy}
+        style={[styles.smallButton, styles.addButton]}
+        accessibilityRole="button"
+        accessibilityState={{ disabled: props.busy, busy: props.busy }}
+        testID={`${props.testID}-add`}
+      >
+        {props.busy ? <ActivityIndicator color={C.accent} /> : <Text style={styles.smallButtonText}>{props.button}</Text>}
+      </Pressable>
+    </View>
+  );
+}
+
+function PrimaryButton({ label, onPress, busy = false, danger = false, testID }: { label: string; onPress: () => void; busy?: boolean; danger?: boolean; testID: string }) {
+  return (
+    <Pressable
+      style={({ pressed }) => [styles.primary, danger && styles.danger, busy && styles.disabled, pressed && styles.pressed]}
+      onPress={onPress}
+      disabled={busy}
+      accessibilityRole="button"
+      accessibilityState={{ disabled: busy, busy }}
+      testID={testID}
+    >
+      {busy ? <ActivityIndicator color={C.card} /> : <Text style={styles.primaryText}>{label}</Text>}
+    </Pressable>
+  );
+}
+
+function SecondaryButton({ label, onPress, testID }: { label: string; onPress: () => void; testID: string }) {
+  return (
+    <Pressable style={({ pressed }) => [styles.secondary, pressed && styles.pressed]} onPress={onPress} accessibilityRole="button" testID={testID}>
+      <Text style={styles.secondaryText}>{label}</Text>
+    </Pressable>
+  );
+}
+
+function ErrorText({ text }: { text: string }) {
+  return (
+    <Text style={styles.error} accessibilityRole="alert" testID="real-pet-error">
+      {text}
+    </Text>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: C.bg },
+  flex: { flex: 1 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingTop: 56, paddingBottom: 12 },
+  headerTitle: { flex: 1, fontSize: 20, color: C.text, fontFamily: fonts.display, letterSpacing: tightTracking(20) },
+  content: { padding: 16, gap: 12, paddingBottom: 48 },
+  loading: { marginTop: 32 },
+  sections: { gap: 10 },
+  card: { gap: 10, padding: 16, borderRadius: radius.card, borderWidth: 1, borderColor: C.border, backgroundColor: C.card },
+  title: { fontSize: 20, color: C.text, fontFamily: fonts.display, letterSpacing: tightTracking(20) },
+  sectionTitle: { fontSize: 16, fontWeight: '700', color: C.text },
+  body: { fontSize: 15, lineHeight: 21, color: C.text },
+  muted: { fontSize: 14, color: C.muted },
+  small: { fontSize: 12, color: C.muted },
+  label: { fontSize: 13, fontWeight: '600', color: C.muted },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chip: {
+    minHeight: 36,
+    paddingHorizontal: 12,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: C.border,
+    backgroundColor: C.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  chipOn: { backgroundColor: C.accentSoft, borderColor: C.accentBorder },
+  chipText: { fontSize: 14, fontWeight: '600', color: C.text },
+  taskRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: MIN_TOUCH },
+  taskText: { fontSize: 15, color: C.text },
+  editRow: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 36 },
+  reminderRow: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: MIN_TOUCH },
+  box: { width: 24, height: 24, borderRadius: 6, borderWidth: 2, borderColor: C.border, alignItems: 'center', justifyContent: 'center' },
+  boxOn: { backgroundColor: C.green, borderColor: C.green },
+  pill: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999 },
+  pillWarn: { backgroundColor: C.yellowSoft },
+  pillDanger: { backgroundColor: C.redSoft },
+  pillText: { fontSize: 11, fontWeight: '700', color: C.text },
+  field: { gap: 4 },
+  input: { minHeight: MIN_TOUCH, paddingHorizontal: 12, borderRadius: radius.input, borderWidth: 1, borderColor: C.border, color: C.text, fontSize: 15, backgroundColor: C.card },
+  inline: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  smallButton: { minHeight: 36, paddingHorizontal: 12, borderRadius: 999, borderWidth: 1, borderColor: C.border, alignItems: 'center', justifyContent: 'center' },
+  addButton: { minHeight: MIN_TOUCH },
+  smallButtonText: { fontSize: 13, fontWeight: '700', color: C.accent },
+  primary: { minHeight: MIN_TOUCH, borderRadius: radius.button, backgroundColor: C.accent, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
+  danger: { backgroundColor: C.red },
+  primaryText: { color: C.card, fontSize: 15, fontWeight: '700' },
+  secondary: { minHeight: MIN_TOUCH, borderRadius: radius.button, borderWidth: 1, borderColor: C.border, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
+  secondaryText: { color: C.accent, fontSize: 15, fontWeight: '600' },
+  error: { color: C.red, fontSize: 13, fontWeight: '600' },
+  disabled: { opacity: 0.6 },
+  pressed: { opacity: 0.85 },
+});

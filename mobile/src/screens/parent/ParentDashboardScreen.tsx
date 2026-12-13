@@ -58,6 +58,9 @@ import { pushTargetChild } from '@/modules/certificate/certificate';
 import AcquisitionCard from '@/components/parent/AcquisitionCard';
 import EmailVerificationCard from '@/components/parent/EmailVerificationCard';
 import Phase2Row from '@/components/parent/Phase2Row';
+import RealPetRow from '@/components/parent/RealPetRow';
+import RealPetScreen from '@/screens/parent/RealPetScreen';
+import { useRealPets } from '@/hooks/queries/useRealPetQueries';
 import Phase2InterestScreen from '@/screens/parent/Phase2InterestScreen';
 import { readPhase2Interest } from '@/modules/validation/phase2';
 import { useDashboardOpenedSignal } from '@/modules/validation/useDashboardOpenedSignal';
@@ -95,6 +98,8 @@ type Overlay =
   | { kind: 'wishes' }
   /** M5-08 H7 fake door »Dobili smo pravo žival« (v pripravi). */
   | { kind: 'phase2' }
+  /** M6-P03 »Moj pravi ljubljenček« (admin switch on for the family). */
+  | { kind: 'realPet' }
   /** M5-R09d »Vodnik po pasmi« (dashboard card or »O pasmi« in a child's detail → back there). */
   | { kind: 'breedGuide'; petId: number; backToChildId?: number };
 
@@ -170,6 +175,10 @@ export default function ParentDashboardScreen() {
   const phase2 = readPhase2Interest(dashboard.data);
   // Off → hidden, except the thank-you row for a parent with a live »Obvestite me« (GDPR withdrawal).
   const phase2Mode = phase2RowMode(signalsOn, phase2, children.length > 0);
+  // M6-P03: »Moj pravi ljubljenček« — shown only while the server says it is on for this family;
+  // then it replaces the fake door. Older server / off → hidden.
+  const realPets = useRealPets(parentId !== null);
+  const realPetOn = realPets.data?.enabled === true;
   const openPhase2 = () => {
     // Fire and forget — a failure never blocks the screen; never with the switch off (withdraw-only row).
     if (phase2Mode === 'full') void api.reportPhase2Viewed().catch(() => undefined);
@@ -287,6 +296,10 @@ export default function ParentDashboardScreen() {
       );
     }
 
+    if (overlay.kind === 'realPet') {
+      return <RealPetScreen onBack={closeOverlay} />;
+    }
+
     if (overlay.kind === 'phase2') {
       return <Phase2InterestScreen state={phase2} accountEmail={user?.email ?? null} onBack={closeOverlay} />;
     }
@@ -374,7 +387,7 @@ export default function ParentDashboardScreen() {
             <ChapterOfferCards
               kids={children}
               petName={(petId) => family.pets.find((p) => p.id === petId)?.name ?? ''}
-              onRealPet={phase2 !== null && phase2Mode !== 'hidden' ? openPhase2 : undefined}
+              onRealPet={realPetOn ? () => setOverlay({ kind: 'realPet' }) : phase2 !== null && phase2Mode !== 'hidden' ? openPhase2 : undefined}
             />
           )}
           {/* David 2026-11-09: per pet — only the pets cared for on this phone are suggested. */}
@@ -429,7 +442,8 @@ export default function ParentDashboardScreen() {
           )}
           {/* M5-08: once-only »Kje ste izvedeli za PetPrep?« and the calm H7 row, below the children. */}
           {dashboard.data && parentId !== null && signalsOn && <AcquisitionCard userId={parentId} />}
-          {phase2 !== null && phase2Mode !== 'hidden' && <Phase2Row state={phase2} onPress={openPhase2} />}
+          {realPetOn && realPets.data && <RealPetRow pets={realPets.data.pets} onPress={() => setOverlay({ kind: 'realPet' })} />}
+          {!realPetOn && phase2 !== null && phase2Mode !== 'hidden' && <Phase2Row state={phase2} onPress={openPhase2} />}
         </ScrollView>
 
         <BottomNavBar activeTab={activeTab} onSelect={setActiveTab} onHeight={setTabBarHeight} />

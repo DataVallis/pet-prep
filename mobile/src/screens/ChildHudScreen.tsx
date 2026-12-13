@@ -178,6 +178,8 @@ import { moodText, petMoodOf } from '@/modules/petMood/petMood';
 import { profileHeaderA11y, profileSheetRows } from '@/modules/petProfile/profileSheet';
 import PetProfileSheet from '@/components/PetProfileSheet';
 import CareGuideSheet from '@/modules/careGuide/CareGuideSheet';
+import ChildRealPetSheet from '@/modules/realPet/ChildRealPetSheet';
+import { useChildRealPets } from '@/hooks/queries/useRealPetQueries';
 import { useCareGuide } from '@/modules/careGuide/careGuideSeen';
 import BirthdayCard from '@/modules/birthday/BirthdayCard';
 import BirthdayHat from '@/modules/birthday/BirthdayHat';
@@ -539,6 +541,10 @@ export default function ChildHudScreen() {
   const [isSettingsVisible, setSettingsVisible] = useState(false);
   // M6-W04 »Želje«: the catalogue sheet (UI state) and the treat moment (clip or brief hearts).
   const [isWishesVisible, setWishesVisible] = useState(false);
+  // M6-P03 »Moj pravi ljubljenček«: the real pets of the family (row only while on and a pet exists).
+  const [isRealPetVisible, setRealPetVisible] = useState(false);
+  const childRealPets = useChildRealPets();
+  const realPetsOn = childRealPets.data?.enabled === true && childRealPets.data.pets.length > 0;
   /** One opener for both entries: the settings row `hud-wishes-open` and the header gift (David 2026-11-29). */
   const openWishes = useCallback(() => setWishesVisible(true), []);
   const [treatHearts, setTreatHearts] = useState(false);
@@ -1607,10 +1613,14 @@ export default function ChildHudScreen() {
         wishes={
           view.wishes !== null ? { label: t('wishes:child.entry'), hint: t('wishes:child.entryA11y'), onOpen: openWishes } : undefined
         }
+        realPet={
+          realPetsOn ? { label: t('realPet:child.entry'), hint: t('realPet:child.entryHint'), onOpen: () => setRealPetVisible(true) } : undefined
+        }
         exit={{ label: childExit.shared ? PARENTAL_GATE_STRINGS.backToParent : HUD_STRINGS.logout, onPress: handleLogout }}
         timeZone={view.timezone}
         wsStatus={wsStatus}
       />
+      {realPetsOn && <ChildRealPetSheet visible={isRealPetVisible} onClose={() => setRealPetVisible(false)} />}
       {view.wishes !== null && (
         <WishesSheet visible={isWishesVisible} onClose={() => setWishesVisible(false)} nowMs={() => Date.now() + view.clockSkewMs} />
       )}

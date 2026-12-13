@@ -207,6 +207,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-13 (thread session, opus, `claude/project-thread-c0x8mb`, M6-P03 »Moj pravi ljubljenček« in the app)
+- App part of Phase 2 behind the same admin switch `real_pet` (default OFF): parent row »Moj pravi ljubljenček« on the dashboard (replaces the Phase-2 interest row while the switch is on), `RealPetScreen` (add a dog / cat, daily tasks with who ticked them + streak, health reminders with status and »Opravljeno«, weight and walks log, edit / delete), child sheet from the HUD settings (»Naš pravi ljubljenček«: today's tasks, tick / untick own). The chapter card's »Dobili smo pravega psa« opens the new area when the switch is on. i18n namespace `realPet` (sl + en). Model: opus.
+- Tests: Jest `realPet.test.ts`, `RealPetScreen.test.tsx`, parent / i18n suites green locally; tsc clean.
+- Not verified: nothing on a phone (switch off; JS reaches phones with 4.1.9 / OTA). Debt: no push reminders (M6-P04), no subscription (M6-P05, store product — David). Next: David turns the switch on for test families (/admin → Funkcije → »Moj pravi ljubljenček« → Testne družine) and tries it.
+
 ### 2026-12-13 (thread session, opus, `claude/project-thread-c0x8mb`, M6-P01 / M6-P02 »Moj pravi ljubljenček« server core)
 - David: »naredi vse kar mamo v planu, brez podvprašanj«. Phase 2 had direction + name but no build spec → PHASE2_SPEC §6 (P1–P9, Claude's defaults, David may change) + ROADMAP M6-P01…P06.
 - Server behind the new admin switch `real_pet` (/admin → Funkcije, default OFF): `real_pets*` tables (migration `2027_06_01_120000_create_real_pets`, new tables only), `RealPet\RealPetService`, parent CRUD `/api/parent/real-pets…` (profile, tasks + tick, reminders + done, weight / walk / health entries), child `/api/child/real-pets` (today's tasks, tick / untick own), `/api/user` `real_pet`; export `real_pets` + family deletion. `RealPetTest` 20 cases; schema.ts regenerated.
