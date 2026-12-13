@@ -171,6 +171,7 @@ describe('migration backfill', function () {
         // M2-01d certificates reference families too.
         // M6-C01 chapters: chapter_credits reference purchase_events / families / pets and
         // alter challenge_certificates — roll them back before both.
+        (require database_path('migrations/2027_06_01_120000_create_real_pets.php'))->down(); // M6-P01 real pets reference families / pets / users
         (require database_path('migrations/2027_05_26_120000_add_chapters.php'))->down();
         (require database_path('migrations/2026_11_30_120000_create_challenge_certificates.php'))->down();
         // M6-W01 wishes reference purchase_events / families / pets too.
@@ -248,6 +249,7 @@ describe('migration backfill', function () {
         // M2-02 depends on families: roll it back first.
         // M3-08 ledger references families too.
         // M2-01d certificates reference families too.
+        (require database_path('migrations/2027_06_01_120000_create_real_pets.php'))->down(); // M6-P01 real pets reference families / pets / users
         (require database_path('migrations/2027_05_26_120000_add_chapters.php'))->down(); // M6-C01
         (require database_path('migrations/2026_11_30_120000_create_challenge_certificates.php'))->down();
         // M6-W01 wishes reference purchase_events / families / pets too.
@@ -282,6 +284,7 @@ describe('migration backfill', function () {
         // M2-02 depends on families: roll it back first.
         // M3-08 ledger references families too.
         // M2-01d certificates reference families too.
+        (require database_path('migrations/2027_06_01_120000_create_real_pets.php'))->down(); // M6-P01 real pets reference families / pets / users
         (require database_path('migrations/2027_05_26_120000_add_chapters.php'))->down(); // M6-C01
         (require database_path('migrations/2026_11_30_120000_create_challenge_certificates.php'))->down();
         // M6-W01 wishes reference purchase_events / families / pets too.
