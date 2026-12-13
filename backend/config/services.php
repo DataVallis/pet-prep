@@ -182,4 +182,17 @@ return [
         'alerts_webhook_url' => env('DISCORD_ALERTS_WEBHOOK_URL'),
     ],
 
+    /*
+    | M6-S10 (David 2026-11-17 »v ozadju en job, ki bo te maile shranjeval v klaviyo«): website
+    | e-mail contacts are pushed to Klaviyo every hour (EmailContactKlaviyoSync). The private key is
+    | a SECRET (Klaviyo → Settings → API keys, scopes: profiles read/write, lists read/write,
+    | subscriptions write, data privacy write). Without key or list id nothing is sent.
+    */
+    'klaviyo' => [
+        'private_key' => env('KLAVIYO_PRIVATE_KEY'),
+        'list_id' => env('KLAVIYO_LIST_ID'),
+        'base_url' => 'https://a.klaviyo.com',
+        'revision' => '2026-07-15',
+    ],
+
 ];

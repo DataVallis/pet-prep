@@ -14,6 +14,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 **Zakaj je pomembno:** nakup poglavja 2 se začne pri otroku, ki psa pozna — brez cene, brez pritiska in brez »kuža je žalosten«. Starš ima ves čas nadzor.
 **Za koga:** *starši* — »otrok vas lahko prosi, odločite vi; opomnike lahko izklopite«; *vlagatelji* — merljiv lijak želja → nakup za drugi nakup iste družine (delež poslanih želja, delež nakupov iz želje, delež izklopljenih opomnikov).
 
+## 2026-12-13 — E-naslovi same od sebe v Klaviyo
+
+**Kaj:** strežnik vsako uro pošlje nove e-naslove za zgodnji dostop s spletne strani v Klaviyo, z jezikom, stranjo in pasmo, ki jo je starš izbral. Kdor se odjavi v Klaviyu, je odjavljen tudi pri nas; kdor zahteva izbris, izgine iz obeh. Odjave nikoli ne razveljavimo.
+**Zakaj je pomembno:** konec ročnega izvoza CSV; novice lahko gredo ciljano (npr. lastnikom bodočih koderjev), zasebnost ostane taka, kot jo obljublja stran.
+**Za koga:** *starši* — »odjava in izbris delujeta povsod naenkrat«; *vlagatelji* — e-poštni seznam raste sam in je segmentiran.
+
 ## 2026-12-13 — Nega dlake pri pasmah in prostor za pasje frizerje
 
 **Kaj:** pri 37 pasmah, ki po virih potrebujejo frizerja (koder, shih tzu, šnavcerji, terierji, samojed …), ima stran pasme na petprep.si nov razdelek »Nega dlake«: kaj naredi frizer (striženje, trimanje, izčesavanje podlanke), kako pogosto (npr. »približno na 6–8 tednov«) in koliko česanja je doma — vse z viri, v 15 jezikih. Pod nasvetom so pripravljena mesta za salone partnerje: gumbi samo za kraje, kjer salon je, do trije saloni naključno, jasna oznaka »Partner · oglasno sporočilo«.

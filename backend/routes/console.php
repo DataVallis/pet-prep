@@ -80,6 +80,15 @@ Schedule::command('partner-inquiries:prune')
     ->name('prune-partner-inquiries')
     ->description('Delete partner inquiries older than 12 months');
 
+// Hourly (M6-S10, David 2026-11-17): website e-mail contacts → Klaviyo, Klaviyo unsubscribes → here.
+// Does nothing until KLAVIYO_PRIVATE_KEY and KLAVIYO_LIST_ID are set. :37 — off the busy minutes.
+Schedule::command('klaviyo:sync-contacts')
+    ->hourlyAt(37)
+    // Only queues a unique job; 10 min covers the dispatch (D34: explicit expiry).
+    ->withoutOverlapping(10)
+    ->name('sync-klaviyo')
+    ->description('Queue the website e-mail contacts → Klaviyo sync');
+
 // Daily (H6, VALIDATION_PLAN §4.1, David 2026-11-21): delete parent dashboard opens older
 // than 400 days. 03:53 UTC — off the hour, after the other nightly prunes.
 Schedule::command('dashboard-opens:prune')
