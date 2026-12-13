@@ -208,6 +208,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-13 (thread session, opus, `claude/project-thread-odpmhy`, M0-06 .env.example)
+- `backend/.env.example` gains the `REVERB_*` keys (empty secrets) and every key `docs/PRODUCTION_ENV.md` names that `config/*` reads (payments / trial, admin 2FA + MCP, disk tile, fal model ids, clip technical thresholds, compression), commented with the config default. No code change.
+
 ### 2026-12-13 (thread session, opus, `claude/project-thread-odpmhy`, M5-T18b re-check after the vision outage)
 - `media:still-check --include-errors` (manual only): also selects item key images / pet key + pose images whose current generation has only `ai_status = error` check rows (2026-12-02 outage) and checks each once with the new trigger `error_recheck` (migration `2027_05_31_120000_add_error_recheck_trigger`; `StillQualityService::erroredItemImages()` / `erroredPetStills()`); the estimate counts them on their own line. Tests: `StillQualityCheckTest` (26). Not run in production — David's OK after the dry run (§1b.28). Done directly in the thread (no separate cloud sessions available).
 
