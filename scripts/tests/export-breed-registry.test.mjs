@@ -4646,3 +4646,20 @@ test('Icelandic Sheepdog (M5-R10-147): Dogs NSW 40 min, FCI height + WebMD weigh
   const json = JSON.stringify(d);
   assert.doesNotMatch(json, /hypoallergenic|odds ratio|\d %\)|\d%|merle|dapple|brindle|saddle/i);
 });
+
+test('professional grooming: a sourced statement only where a source names a groomer, clipping or stripping (groomer listings spec §3)', () => {
+  const pg = (id) => registry.breeds.find((b) => b.id === id).facts.filter((f) => f.field === 'professional_grooming');
+  const [shih] = pg('shih_tzu');
+  assert.deepEqual(shih.value, { kind: 'clip', every: { unit: 'weeks', min: 6, max: 8 } });
+  assert.equal(shih.group, 'grooming');
+  assert.equal(shih.kind, 'statement');
+  assert.deepEqual(shih.source_ids, ['S233']);
+  assert.deepEqual(pg('standard_poodle')[0].value, { kind: 'clip', every: null });
+  for (const id of ['rottweiler', 'beagle', 'labrador_retriever', 'border_collie']) assert.equal(pg(id).length, 0, id);
+  for (const b of registry.breeds) {
+    for (const f of b.facts.filter((x) => x.field === 'professional_grooming')) {
+      assert.ok(['clip', 'hand_strip', 'clip_or_strip', 'deshed', 'groom'].includes(f.value.kind), b.id);
+      assert.ok(f.source_ids.length > 0, b.id);
+    }
+  }
+});

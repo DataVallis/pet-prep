@@ -14,6 +14,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 **Zakaj je pomembno:** nakup poglavja 2 se začne pri otroku, ki psa pozna — brez cene, brez pritiska in brez »kuža je žalosten«. Starš ima ves čas nadzor.
 **Za koga:** *starši* — »otrok vas lahko prosi, odločite vi; opomnike lahko izklopite«; *vlagatelji* — merljiv lijak želja → nakup za drugi nakup iste družine (delež poslanih želja, delež nakupov iz želje, delež izklopljenih opomnikov).
 
+## 2026-12-13 — Nega dlake pri pasmah in prostor za pasje frizerje
+
+**Kaj:** pri 37 pasmah, ki po virih potrebujejo frizerja (koder, shih tzu, šnavcerji, terierji, samojed …), ima stran pasme na petprep.si nov razdelek »Nega dlake«: kaj naredi frizer (striženje, trimanje, izčesavanje podlanke), kako pogosto (npr. »približno na 6–8 tednov«) in koliko česanja je doma — vse z viri, v 15 jezikih. Pod nasvetom so pripravljena mesta za salone partnerje: gumbi samo za kraje, kjer salon je, do trije saloni naključno, jasna oznaka »Partner · oglasno sporočilo«.
+**Zakaj je pomembno:** družina pred nakupom vidi, da nekatere pasme pomenijo tudi redne obiske pri frizerju. To je hkrati prvi plačljiv partnerski izdelek brez vpliva na otroško aplikacijo.
+**Za koga:** *starši* — »preden izberete kodra, vedite, da gre k frizerju vsakih 6–8 tednov«; *partnerji* — »vaš salon tam, kjer družine izbirajo pasmo«; *vlagatelji* — prvi ponavljajoči se prihodek od lokalnih partnerjev (pilot, prvi salon še ni podpisan).
+
 ## 2026-12-13 — Prvi korak »Mojega pravega ljubljenčka«
 
 **Kaj:** zgrajeno jedro Faze 2 na strežniku: družina, ki dobi pravega psa ali muco, ga vpiše (ime, pasma, rojstvo, prihod), dobi dnevne naloge (pes: jutranji in večerni sprehod, zajtrk, večerja, voda; muca: hrana, voda, pesek, igra), ki jih **otroci odkljukajo** — starš vidi, kdo je kaj opravil in koliko dni zapored je bilo vse narejeno. Zraven opomniki za cepljenja, zajedavce in veterinarja (»Opravljeno« sam nastavi naslednji datum), teža, sprehodi s tedensko vsoto in zdravstveni dnevnik. Isti dan še del v aplikaciji: starš ga odpre z nadzorne plošče (»Dobili smo …«), otrok v nastavitvah odkljuka svoje naloge. Za zdaj skrito za stikalom v administraciji.
