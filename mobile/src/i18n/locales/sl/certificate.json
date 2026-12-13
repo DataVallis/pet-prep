@@ -19,7 +19,15 @@
     "reportGameOver": "Izziv se je končal predčasno, ker je ljubljenček odšel v zavetišče. Certifikat zato ni bil izdan.",
     "reportHint": "Celoten pregled 12 tednov najdete v poročilu otroka.",
     "openReport": "Odpri 12-tedenski pregled",
-    "openReportA11y": "Odpri 12-tedenski pregled za {{name}}"
+    "openReportA11y": "Odpri 12-tedenski pregled za {{name}}",
+    "chapter2": {
+      "readyTitle": "Poglavje 2 »Najstnik« je končano",
+      "readyBody": "{{name}}: poglavje 2 »Najstnik« je uspešno končano. Zdaj lahko ustvarite certifikat »Najstnik«.",
+      "generatedTitle": "Certifikat »Najstnik«",
+      "reportTitle": "Poročilo o poglavju 2",
+      "reportMilestone": "Končni Care Score je {{score}}, vendar se kuža ni naučil vseh treh najstniških ukazov (K nogi, Pusti, Počakaj), zato certifikat ni bil izdan.",
+      "reportMilestoneNoScore": "Kuža se ni naučil vseh treh najstniških ukazov (K nogi, Pusti, Počakaj), zato certifikat ni bil izdan."
+    }
   },
   "form": {
     "title": "Certifikat odgovornosti",
@@ -68,7 +76,31 @@
     "finishedTitle": "Izziv je končan",
     "finishedBody": "Izziv je končan. Hvala za vso skrb za tvojega ljubljenčka!",
     "lockedFinished": "Tvoj 12-tedenski izziv je končan. Hvala za vso skrb za tvojega ljubljenčka.",
-    "close": "Zapri"
+    "close": "Zapri",
+    "chapter2": {
+      "badge": "PetPrep poglavje 2: Najstnik"
+    }
   },
-  "date": "{{day}}. {{month}} {{year}}"
+  "date": "{{day}}. {{month}} {{year}}",
+  "chapters": {
+    "title": "Kaj zdaj, ko je izziv končan?",
+    "question": "{{pet}}: 12-tedenski izziv je končan. Ste že dobili pravega psa?",
+    "realPet": "Dobili smo pravega psa",
+    "notYet": "Še ne",
+    "realPetThanks": "Čestitamo! Virtualni ljubljenček ostane kot spomin. Če boste želeli nadaljevati, najdete poglavje 2 v podrobnostih otroka.",
+    "offerTitle": "Poglavje 2 »Najstnik«",
+    "offerWeeks": "Isti ljubljenček, {{weeks}} novih tednov",
+    "offerBody": "Kuža postane najstnik: včasih ne uboga ukaza, ki ga že zna. Otrok vadi potrpežljivost in doslednost ter ga nauči treh novih ukazov (K nogi, Pusti, Počakaj). Osnovna skrb ostane enaka.",
+    "offerCertificate": "Na koncu: certifikat »Najstnik« (Care Score vsaj 70 in vsi trije novi ukazi).",
+    "buy": "Kupi poglavje 2 · {{price}}",
+    "buyLoading": "Nalagam ceno …",
+    "notInStore": "Nakup poglavja 2 trenutno ni mogoč. Poskusite znova pozneje.",
+    "notNow": "Ne zdaj",
+    "retry": "Poskusi znova",
+    "result": {
+      "started": "Poglavje 2 se je začelo. Novi ukazi bodo v šoli na voljo v nekaj minutah.",
+      "pending": "Nakup je zabeležen. Poglavje se začne, ko trgovina potrdi nakup — čez nekaj minut tapnite »Poskusi znova«.",
+      "refused": "Poglavja zdaj ni mogoče začeti. Osvežite pregled in poskusite znova."
+    }
+  }
 }

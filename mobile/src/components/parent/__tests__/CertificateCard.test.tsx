@@ -117,6 +117,20 @@ describe('CertificateCard — which card', () => {
     expect(screen.getByText('Celoten pregled 12 tednov najdete v poročilu otroka.')).toBeTruthy();
   });
 
+  it('M6-C06 chapter 2: »Najstnik« titles; a missed teen-command milestone is its own reason', () => {
+    renderCard(makeCertificatePayload({ chapter: 2 }));
+    expect(screen.getByText('Poglavje 2 »Najstnik« je končano')).toBeTruthy();
+    expect(screen.getByText(/Zdaj lahko ustvarite certifikat »Najstnik«/)).toBeTruthy();
+  });
+
+  it('M6-C06 chapter 2 report (milestone): the teen commands, not the 70-point threshold', () => {
+    renderCard(makeReportPayload({ reason: 'milestone', care_score: 84, chapter: 2 }));
+    expect(screen.getByText('Poročilo o poglavju 2')).toBeTruthy();
+    expect(screen.getByTestId(`${ID}-reason`)).toHaveTextContent(
+      'Končni Care Score je 84, vendar se kuža ni naučil vseh treh najstniških ukazov (K nogi, Pusti, Počakaj), zato certifikat ni bil izdan.',
+    );
+  });
+
   it('English', async () => {
     await act(async () => {
       await i18n.changeLanguage('en');

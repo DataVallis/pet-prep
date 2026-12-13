@@ -41,6 +41,9 @@ const DOG_ONLY: Readonly<Record<string, string>> = {
   'wishes:about.dog_collar': 'per-variant item description — a cat gets `wishes:about.cat_collar`',
   'wishes:about.dog_treats': 'per-variant item description — a cat gets `wishes:about.cat_treats`',
   'wishes:about.dog_bundle': 'per-species bundle description — a cat gets `wishes:about.cat_bundle`',
+  // M6-C06: chapter 2 »Najstnik« is offered only for a dog (server `next.status = not_dog`; cats get their own spec first, CHAPTERS_SPEC §1).
+  'certificate:chapters': 'M6-C06 chapter 2 offer — dogs only until the cat chapters are specified',
+  'certificate:parent.chapter2': 'M6-C06 chapter 2 certificate texts — dogs only',
   'child:walk': 'walk / steps — a cat plays with the feather wand instead (CAT_SPEC Q1)',
   'family:children.logWalk': 'M5-T12 parent-logged walk — only offered for a dog (a cat has no steps)',
   'child:grooming': "dog brushing (M5-R13) — a brushed cat reads its own `cat:chore.grooming` / `cat:hud.chips` texts",

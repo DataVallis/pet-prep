@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-13 — Kaj zdaj, ko je izziv končan?
+
+**Kaj:** ko otrok konča 12-tedenski izziv, starš v aplikaciji dobi eno samo vprašanje: »Ste že dobili pravega psa?«. Če ja, virtualni kuža ostane kot spomin. Če še ne, aplikacija ponudi poglavje 2 »Najstnik«: isti kuža, 8 novih tednov, trmasta puberteta in trije novi ukazi (K nogi, Pusti, Počakaj), na koncu certifikat »Najstnik«. Nakup je enkraten (cena iz trgovine), poglavje se začne samo.
+**Zakaj je pomembno:** družina, ki še ni pripravljena na pravega psa, ne izgubi ljubljenčka, ki ga otrok pozna — in PetPrep dobi drugi nakup od iste družine brez pritiska (ena kartica, »Ne zdaj« jo skrije).
+**Za koga:** *starši* — »če še niste pripravljeni, otrok vadi naprej z istim kužem«; *vlagatelji* — drugi enkratni nakup po izzivu (poglavja, BUSINESS_MODEL §3a), izdelek v trgovinah je zadnji korak.
+
 ## 2026-12-11 — Brez nočnega alarma zaradi poznega kakca
 
 **Kaj:** avtomatski 12-tedenski preizkus je našel nepravičen primer: če je kuža naredil kakec tik pred spanjem, je staršu ponoči zasvetil alarm »Nujno«, čeprav otrok v tihih urah ne more nič narediti. David je izbral pravilo: ura alarma teče samo izven tihih ur, enako kot pri bolezni. Kakec ob 20:50 zdaj sproži alarm šele ob 7:50, če ga zjutraj nihče ne počisti.

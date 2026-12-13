@@ -595,7 +595,7 @@ class ChallengeCertificateService
         }
 
         if (! $certificate->isCertificate()) {
-            return new ChildCertificatePayload('report', false, null, null, null, null, null, null, null);
+            return new ChildCertificatePayload('report', false, null, null, null, null, null, null, null, (int) $certificate->chapter);
         }
 
         /** @var 'en'|'sl'|null $locale */
@@ -611,6 +611,7 @@ class ChallengeCertificateService
             completedAt: $certificate->completed_at->copy()->setTimezone($timezone)->toIso8601String(),
             locale: $locale,
             pdfUrl: $this->signedPdfUrl($certificate),
+            chapter: (int) $certificate->chapter,
         );
     }
 }

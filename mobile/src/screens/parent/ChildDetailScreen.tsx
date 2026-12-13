@@ -50,6 +50,7 @@ import { parentBirthdayLine, readBirthday } from '@/modules/birthday/birthday';
 import PetMediaView from '@/components/PetMediaView';
 import ChallengeBuyButton from '@/components/parent/ChallengeBuyButton';
 import CertificateCard from '@/components/parent/CertificateCard';
+import ChapterOfferCard from '@/components/parent/ChapterOfferCard';
 import LogWalkCard from '@/components/parent/LogWalkCard';
 import NoPushesHint from '@/components/parent/NoPushesHint';
 import { noPushesHintDue } from '@/modules/steps/adaptedPushHint';
@@ -349,6 +350,10 @@ export default function ChildDetailScreen({
             onOpenReport={() => setDays(84)}
             testID="detail-certificate"
           />
+          {/* M6-C06: the chapter ended → the next chapter's offer (always here while the server offers it). */}
+          {pet !== null && child.certificate !== null && child.certificate.pet_id === pet.id && (
+            <ChapterOfferCard petId={pet.id} petName={pet.name ?? child.name} mode="detail" testID="detail-chapter-offer" />
+          )}
           {/* M6-T03: the 7-day trial ended without a purchase — what now + certificate preview. */}
           {pet !== null && trialEnded(pet.plan) && <TrialEndCard petName={pet.name ?? child.name} testID="detail-trial-end" />}
           {/* M5-T12: no pushes yet today (after noon) — parent-only hint (David 2026-10-26). */}

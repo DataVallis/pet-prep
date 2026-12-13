@@ -252,6 +252,9 @@ export type GiveTreatResponse = operations['wish.treat']['responses'][200]['cont
 export type ParentWishesResponse = operations['wish.parentIndex']['responses'][200]['content']['application/json'];
 export type DeclineWishResponse = operations['wish.decline']['responses'][200]['content']['application/json'];
 export type RedeemPetItemResponse = operations['wish.redeem']['responses'][200]['content']['application/json'];
+/** M6-C06: `GET /api/parent/pets/{pet}/chapters` 200 — read through `readChapterSummary`. */
+export type ChapterSummaryResponse = operations['chapter.show']['responses'][200]['content']['application/json'];
+export type StartChapterResponse = operations['chapter.start']['responses'][200]['content']['application/json'];
 
 /** M5-08 H6: what brought the parent to the dashboard (`POST /api/parent/dashboard-opened`). */
 export type DashboardOpenTrigger = NonNullable<components['schemas']['DashboardOpenedRequest']['trigger']>;
@@ -1719,6 +1722,22 @@ export const api = {
         ...(body.design != null ? { design: body.design } : {}),
         ...(body.designs != null && Object.keys(body.designs).length > 0 ? { designs: body.designs } : {}),
       },
+      ...(idempotencyKey ? { headers: { 'Idempotency-Key': idempotencyKey } } : {}),
+    }),
+
+  /** GET /api/parent/pets/{pet}/chapters (M6-C06) — the pet's chapter and whether the next one can be bought. */
+  getPetChapters: (petId: number) => apiRequest<ChapterSummaryResponse>(`/api/parent/pets/${petId}/chapters`),
+
+  /**
+   * POST /api/parent/pets/{pet}/chapters/start (M6-C06) — start the next chapter with the family's
+   * chapter purchase. `Idempotency-Key` = the store transaction id when known. 409 `no_credit` =
+   * the purchase has not reached the server yet (retry later).
+   */
+  startChapter: (petId: number, productId: string, idempotencyKey: string | null, options: { timeoutMs?: number } = {}) =>
+    apiRequest<StartChapterResponse>(`/api/parent/pets/${petId}/chapters/start`, {
+      method: 'POST',
+      ...(options.timeoutMs !== undefined ? { timeoutMs: options.timeoutMs } : {}),
+      body: { product_id: productId },
       ...(idempotencyKey ? { headers: { 'Idempotency-Key': idempotencyKey } } : {}),
     }),
 

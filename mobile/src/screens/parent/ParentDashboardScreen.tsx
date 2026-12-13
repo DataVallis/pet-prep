@@ -39,6 +39,7 @@ import ControlsScreen from '@/screens/parent/ControlsScreen';
 import ChallengeScreen from '@/screens/parent/ChallengeScreen';
 import UnusedPurchasePrompt from '@/components/parent/UnusedPurchasePrompt';
 import UpgradeReminderCards from '@/components/parent/UpgradeReminderCards';
+import { ChapterOfferCards } from '@/components/parent/ChapterOfferCard';
 import { canUpgradePet } from '@/modules/plan/purchaseEntry';
 import ChallengeBanner from '@/components/parent/ChallengeBanner';
 import TimezoneSuggestionBanner from '@/components/parent/TimezoneSuggestionBanner';
@@ -368,6 +369,14 @@ export default function ParentDashboardScreen() {
           <UnusedPurchasePrompt family={family} onChoose={() => openChallenge()} />
           {/* M6-U02 (U5 / D1): a free pet's first 7 days went well → »Je čas za pravi preizkus?« */}
           <UpgradeReminderCards family={family} onUpgrade={(petId) => openChallenge(undefined, petId)} />
+          {/* M6-C06 (CHAPTERS_SPEC §2.3): the challenge ended → »Ste že dobili pravega psa?« / chapter 2. */}
+          {family && (
+            <ChapterOfferCards
+              kids={children}
+              petName={(petId) => family.pets.find((p) => p.id === petId)?.name ?? ''}
+              onRealPet={phase2 !== null && phase2Mode !== 'hidden' ? openPhase2 : undefined}
+            />
+          )}
           {/* David 2026-11-09: per pet — only the pets cared for on this phone are suggested. */}
           <TimezoneSuggestionBanner familyZone={family?.timezone ?? null} pets={family?.pets ?? []} />
           {wishesOpenCount !== null && children.length > 0 && (

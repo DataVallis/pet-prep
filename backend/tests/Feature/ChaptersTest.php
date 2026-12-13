@@ -382,6 +382,27 @@ describe('chapter 2 certificate', function () {
             ->and(ChallengeCertificate::where('pet_id', $pet->id)->where('chapter', 1)->value('outcome'))->toBe(CertificateOutcome::Certificate);
     });
 
+    it('M6-C06: the child and parent payloads name the chapter of the row', function () {
+        chapSwitch();
+        [$parent, $child, $pet] = chapFinishChapterOne();
+        $service = app(ChallengeCertificateService::class);
+        expect($service->childPayload($pet->fresh(), $child, 'Europe/Ljubljana')?->toArray()['chapter'])->toBe(1);
+
+        chapAt('2027-01-10 10:00:00');
+        chapBuy($parent);
+        app(ChapterService::class)->start($pet->fresh(), $parent, 'petprep_chapter_2', null);
+        chapPlant($pet, $child, 100, '2027-01-11');
+        // While chapter 2 runs the child sees no row (only the current chapter's).
+        expect($service->childPayload($pet->fresh(), $child, 'Europe/Ljubljana'))->toBeNull();
+
+        chapAt('2027-03-07 10:00:00');
+        $service->processCompletions();
+        $row = ChallengeCertificate::where('pet_id', $pet->id)->where('chapter', 2)->firstOrFail();
+        expect($service->childPayload($pet->fresh(), $child, 'Europe/Ljubljana')?->toArray())
+            ->toMatchArray(['outcome' => 'report', 'chapter' => 2])
+            ->and($service->payload($row, 'Europe/Ljubljana')->toArray())->toMatchArray(['reason' => 'milestone', 'chapter' => 2]);
+    });
+
     it('renders a chapter-2 certificate with its own title', function () {
         $pdf = app(CertificatePdfRenderer::class)->render([
             'locale' => 'sl', 'child_name' => 'Maja', 'pet_name' => 'Luna', 'breed_label' => 'Labradorec',
