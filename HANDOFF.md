@@ -36,11 +36,8 @@
 
 | Milestone | ROADMAP checkboxes 2026-11-21 (done / partial / open, incl. sub-items) | Realistic |
 |---|---|---|
-| M0 Repo hygiene | 12 / 1 (M0-06) / 2 (M0-11 PHP version, M0-12 EAS key rotation) | ~80 % |
-| M1 Core loop | 21 / 3 (M1-11, M1-17, M1-19) / 0 | ~90 % |
-
 | M0 Repo hygiene | 13 / 0 / 2 (M0-11 PHP version, M0-12 EAS key rotation) | ~80 % |
-| M1 Core loop | 20 / 4 (M1-10, M1-11, M1-17, M1-19) / 0 | ~90 % |
+| M1 Core loop | 21 / 3 (M1-11, M1-17, M1-19) / 0 | ~90 % |
 | M2 Parent + auth | 23 / 6 / 9 (M2-01b, M2-08a/b, Facebook, (D) rules) | ~75 % |
 | M3 Notifications, sensors, payments | 9 / 5 (M3-01, M3-04 … M3-07 device checks; M3-03 built 2026-12-06, not on a phone) / 0 | ~80 % |
 | M4 AI media | 10 / 1 (M4-05b) / 3 (M4-05 object storage switch, M4-06 fallback, M4-09 tokens) | ~80 % |
@@ -178,9 +175,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 11. **Media storage:** pet media on Hetzner Object Storage since 2026-12-08 (`PET_MEDIA_DISK=s3`; local copies kept until `--prune-local`; backup mirror bucket in the SAME Hetzner project — known risk, §1b.1); no CDN; no per-IP connection limit in Caddy (M4-05b). Disk hygiene automatic since D31; journald cap manual (§1b.18).
 12. **Time zones:** after a zone change today's routines are computed live in the new zone (an earlier meal may fall outside a moved window — not forgiven); child state has no zone label.
 13. **Breeds hard-coded in the app** (`KNOWN_BREEDS`) — a new breed reaches phones only with an OTA (and Android only while its fingerprint matches a store build).
-14. **Code debt:** `backend/.env.example` lacks `REVERB_*` (M0-06); 9 services still call `isParent()` / `isChild()` (M2-03); no `expo-dev-client` (M3-01); fragile double `Queue::fake` in `PetPreparationTest`.
-
-14. **Code debt:** 9 services still call `isParent()` / `isChild()` (M2-03); no »24-h day« test (M1-10); no `expo-dev-client` (M3-01); fragile double `Queue::fake` in `PetPreparationTest`.
+14. **Code debt:** 9 services still call `isParent()` / `isChild()` (M2-03); no `expo-dev-client` (M3-01); fragile double `Queue::fake` in `PetPreparationTest`.
 15. **Website:** 13 languages not reviewed by native speakers; »Try <breed> in PetPrep« CTA does not pass the breed; hub cards »Kako velik bo zares?« / »Je vaš dom pripravljen?« are »Kmalu«.
 16. **Docs drift found in this refresh:** ROADMAP M6-K rows are unticked although K0 / K1 / K4 content ships; nightly breed / language runs continue during the validation freeze (§1).
 17. **Privacy policy lines for the validation signals (VALIDATION_PLAN §4, flagged by QA #1480) — wording in website PR #798 (2026-12-06), waits for David's OK + merge + website deploy:** the website privacy policy (`pet-prep-website`, all 15 languages) must name the acquisition answer, the parent dashboard opens (kept 400 days) and the »Obvestite me« e-mail left in the app (withdraw in the app / deleted with the account). Until then the admin switch »Validation signals« stays **Off** or **Only test families** (David 2026-11-22); **Everyone** only after the policy is live (§1b). Needs a website PR + David's approval of the wording.
