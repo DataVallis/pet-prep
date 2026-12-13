@@ -261,6 +261,10 @@ return [
     // Parents only; title = the pet's name (when set), the body never names the pet or the child. No price.
     'upgrade_reminder' => 'Your child has been looking after the dog for 7 days. Time for the real test? In the app you can start the 12-week challenge with the same dog.',
 
+    // M6-C03 (CHAPTERS_SPEC §2a): a child sent the wish for the next chapter. Parents only;
+    // the title is the pet's name (when set), the body never names the child or a price.
+    'chapter_wish' => 'Your child would like the next chapter, “Teenager”. You can read about it in the app.',
+
     // School milestone (David 2026-11-28): the dog learned a command for the first time. Parents only;
     // title = the pet's name (when set), the body never names the child. Command names = the app (training.json).
     'command_learned' => [

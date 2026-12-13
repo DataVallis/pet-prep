@@ -5,7 +5,7 @@ import Purchases from 'react-native-purchases';
 import { ApiError, api } from '@/api/client';
 import ChapterOfferCard, { ChapterOfferCards } from '@/components/parent/ChapterOfferCard';
 import { i18n } from '@/i18n';
-import { answeredOffers } from '@/modules/chapters/chapterOfferPrefs';
+import { answeredOffers, markOfferAnswered } from '@/modules/chapters/chapterOfferPrefs';
 import { START_RETRIES } from '@/modules/chapters/chapters';
 import { resetPurchasesForTests } from '@/modules/purchases/purchases';
 import { useAppStore } from '@/store/appStore';
@@ -13,7 +13,7 @@ import { renderWithQuery } from '@/test-utils/renderWithQuery';
 
 jest.mock('@/api/client', () => {
   const actual = jest.requireActual<typeof import('@/api/client')>('@/api/client');
-  return { ...actual, api: { ...actual.api, getPetChapters: jest.fn(), startChapter: jest.fn() } };
+  return { ...actual, api: { ...actual.api, getPetChapters: jest.fn(), startChapter: jest.fn(), declineChapterWish: jest.fn(), setChapterReminders: jest.fn() } };
 });
 jest.mock('@/config/env', () => {
   const actual = jest.requireActual<typeof import('@/config/env')>('@/config/env');
@@ -26,6 +26,8 @@ jest.mock('expo-constants', () => {
 
 const getPetChapters = api.getPetChapters as jest.Mock;
 const startChapter = api.startChapter as jest.Mock;
+const declineChapterWish = api.declineChapterWish as jest.Mock;
+const setChapterReminders = api.setChapterReminders as jest.Mock;
 const getProducts = Purchases.getProducts as jest.Mock;
 const purchaseStoreProduct = Purchases.purchaseStoreProduct as jest.Mock;
 
@@ -152,5 +154,41 @@ describe('ChapterOfferCard', () => {
     await flush();
     expect(onRealPet).toHaveBeenCalled();
     expect(screen.getByTestId('chapter-offer-thanks')).toBeTruthy();
+  });
+
+  it('M6-C03: a child\'s open wish brings an answered pet\'s card back; »Ne zdaj« answers the wish on the server', async () => {
+    await markOfferAnswered(7, 2);
+    getPetChapters.mockResolvedValue({ ...AVAILABLE, wish: { wished_at: '2027-01-09T11:00:00+01:00' }, reminders_enabled: true });
+    declineChapterWish.mockResolvedValue({ ...AVAILABLE, wish: null, reminders_enabled: true });
+    renderWithQuery(<ChapterOfferCards kids={[{ pet_id: 7, certificate: { pet_id: 7 } }]} petName={() => 'Bafo'} />);
+    await flush();
+    expect(screen.getByTestId('chapter-offer-wish')).toHaveTextContent('Vaš otrok si želi naslednje poglavje.');
+    // The offer directly (the question was answered before).
+    expect(screen.getByText('Isti ljubljenček, 8 novih tednov')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('chapter-offer-not-now'));
+    await flush();
+    expect(declineChapterWish).toHaveBeenCalledWith(7);
+    expect(screen.queryByTestId('chapter-offer-7')).toBeNull();
+  });
+
+  it('M6-C03: an answered pet without a wish shows nothing', async () => {
+    await markOfferAnswered(7, 2);
+    getPetChapters.mockResolvedValue({ ...AVAILABLE, wish: null, reminders_enabled: true });
+    renderWithQuery(<ChapterOfferCards kids={[{ pet_id: 7, certificate: { pet_id: 7 } }]} petName={() => 'Bafo'} />);
+    await flush();
+    expect(screen.queryByTestId('chapter-offer-7')).toBeNull();
+  });
+
+  it('M6-C03: detail carries the switch »Opomniki za nova poglavja«', async () => {
+    getPetChapters.mockResolvedValue({ ...AVAILABLE, wish: null, reminders_enabled: true });
+    setChapterReminders.mockResolvedValue({ ...AVAILABLE, wish: null, reminders_enabled: false });
+    renderWithQuery(<ChapterOfferCard petId={7} petName="Bafo" mode="detail" />);
+    await flush();
+    const toggle = screen.getByTestId('chapter-offer-reminders-switch');
+    expect(toggle.props.value).toBe(true);
+    fireEvent(toggle, 'valueChange', false);
+    await flush();
+    expect(setChapterReminders).toHaveBeenCalledWith(7, false);
+    expect(screen.getByTestId('chapter-offer-reminders-switch').props.value).toBe(false);
   });
 });

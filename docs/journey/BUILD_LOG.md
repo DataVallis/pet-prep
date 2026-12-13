@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-13 — Otrok lahko staršem pove, da si želi naslednje poglavje
+
+**Kaj:** teden dni po koncu 12-tedenskega izziva otrok v aplikaciji vidi mirno kartico: »Tvoj kuža je pripravljen na novo dogodivščino: poglavje »Najstnik«. Želiš staršem povedati?« Z enim dotikom pošlje željo, starš dobi eno obvestilo in na kartici poglavja vidi, da si otrok to želi. »Ne zdaj« (otrokov ali staršev) kartico skrije za 30 dni; po trikrat »Ne zdaj« od starša se opomniki ustavijo sami, starš jih lahko kadarkoli izklopi ali spet vklopi.
+**Zakaj je pomembno:** nakup poglavja 2 se začne pri otroku, ki psa pozna — brez cene, brez pritiska in brez »kuža je žalosten«. Starš ima ves čas nadzor.
+**Za koga:** *starši* — »otrok vas lahko prosi, odločite vi; opomnike lahko izklopite«; *vlagatelji* — merljiv lijak želja → nakup za drugi nakup iste družine (delež poslanih želja, delež nakupov iz želje, delež izklopljenih opomnikov).
+
 ## 2026-12-13 — Kaj zdaj, ko je izziv končan?
 
 **Kaj:** ko otrok konča 12-tedenski izziv, starš v aplikaciji dobi eno samo vprašanje: »Ste že dobili pravega psa?«. Če ja, virtualni kuža ostane kot spomin. Če še ne, aplikacija ponudi poglavje 2 »Najstnik«: isti kuža, 8 novih tednov, trmasta puberteta in trije novi ukazi (K nogi, Pusti, Počakaj), na koncu certifikat »Najstnik«. Nakup je enkraten (cena iz trgovine), poglavje se začne samo.

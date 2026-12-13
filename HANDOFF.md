@@ -207,6 +207,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-13 (thread session, opus, `claude/project-thread-odpmhy`, M6-C03 child's wish for the next chapter)
+- Built M6-C03 (CHAPTERS_SPEC §2a): `ChapterWishService` + migration `2027_05_30_120000_add_chapter_wish` (5 hidden `pets` columns, push type `chapter_wish`), child `GET/POST /api/child/pet/chapter-wish[/dismiss]`, parent `POST …/chapters/wish/decline`, `PUT …/chapters/reminders`; summary adds `wish` + `reminders_enabled`; GDPR export fields. App: HUD stack card `ChapterWishNote` (dogs, no price), parent wish note + »Ne zdaj« on the wish + switch »Opomniki za nova poglavja« on the detail card, push `chapter_wish`. Push body names no child (DECISIONS 2026-12-13).
+- Tests: Pest ChaptersTest »M6-C03« (7), DogPushTextSnapshotTest excludes `chapter_wish`; Jest ChapterWishNote, ChapterOfferCard (+3), chapters readers. schema.ts regenerated locally (`scripts/ci-api-types.sh` against a local Postgres).
+- Not verified: nothing on a phone (4.1.9). Debt: the HUD has no screen test for the card (component test only). Next: M6-C04 / C05 need David (media cost, design); C07 expert review.
+
 ### 2026-12-13 (thread session, opus, `claude/project-thread-odpmhy`, M6-C06 chapter 2 in the app)
 - David: »razvijaj naprej faze, brez vprašanj«. Built M6-C06: parent overview card after the challenge »Ste že dobili pravega psa?« (»Dobili smo pravega psa« → keepsake + the »Moj pravi ljubljenček« row when shown; »Še ne« → chapter-2 offer with the store price → buy → `POST …/chapters/start`, 409 → retries → »Poskusi znova«); »Ne zdaj« remembered per phone; the child detail keeps the offer. Certificate cards chapter-aware (»Najstnik« titles, reason `milestone`), child certificate badge »PetPrep poglavje 2: Najstnik« — server adds `chapter` to the child `certificate` payload. »Teden N od 8« already came from the server's `weeks_total`.
 - Tests: Jest `chapters.test.ts`, `ChapterOfferCard.test.tsx`, certificate tests; Pest ChaptersTest (+1). Separate cloud sessions (`create_session`) are not available in this thread, so the work ran in this session directly.

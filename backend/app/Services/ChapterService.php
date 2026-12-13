@@ -149,7 +149,10 @@ class ChapterService
      * `next.status`: available | not_finished | not_puppy | not_dog | not_challenge | legacy |
      * game_over | refunded | last_chapter | unavailable (switch off for this family).
      *
-     * @return array{chapter: int, weeks_total: int, started_at: string|null, ends_at: string|null, ended: bool, age_frozen: bool, next: array{chapter: int, status: string, product_id: string|null, weeks_total: int}|null}
+     * M6-C03: `wish` = the open wish of a child for the next chapter (`{wished_at}`, null when none —
+     * never the child's name), `reminders_enabled` = the parent's switch »Opomniki za nova poglavja«.
+     *
+     * @return array{chapter: int, weeks_total: int, started_at: string|null, ends_at: string|null, ended: bool, age_frozen: bool, next: array{chapter: int, status: string, product_id: string|null, weeks_total: int}|null, wish: array{wished_at: string}|null, reminders_enabled: bool}
      */
     public function summary(Pet $pet, ?CarbonInterface $now = null): array
     {
@@ -171,6 +174,8 @@ class ChapterService
                 'product_id' => self::productFor($next),
                 'weeks_total' => intdiv(self::CHAPTER_DAYS[$next], 7),
             ],
+            'wish' => $pet->chapter_wish_at === null ? null : ['wished_at' => CarbonImmutable::instance($pet->chapter_wish_at)->utc()->toIso8601String()],
+            'reminders_enabled' => ! $pet->chapter_reminders_off,
         ];
     }
 
@@ -299,6 +304,11 @@ class ChapterService
                 'age_resumed_from_months' => $age,
                 // A new chapter = a new certificate to look for.
                 'certificate_next_check_at' => null,
+                // M6-C03: a child's wish for this chapter is fulfilled; the reminders start over after it.
+                'chapter_wish_at' => null,
+                'chapter_wish_child_id' => null,
+                'chapter_reminder_next_at' => null,
+                'chapter_reminder_declines' => 0,
             ])->save();
 
             Log::info('Chapter started', ['pet_id' => $locked->id, 'chapter' => $chapter, 'credit_id' => $credit->id, 'parent_id' => $parent->id]);

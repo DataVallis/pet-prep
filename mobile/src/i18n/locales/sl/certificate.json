@@ -101,6 +101,23 @@
       "started": "Poglavje 2 se je začelo. Novi ukazi bodo v šoli na voljo v nekaj minutah.",
       "pending": "Nakup je zabeležen. Poglavje se začne, ko trgovina potrdi nakup — čez nekaj minut tapnite »Poskusi znova«.",
       "refused": "Poglavja zdaj ni mogoče začeti. Osvežite pregled in poskusite znova."
+    },
+    "wish": {
+      "note": "Vaš otrok si želi naslednje poglavje."
+    },
+    "reminders": {
+      "label": "Opomniki za nova poglavja",
+      "hint": "Otrok vidi kartico, s katero vam lahko pošlje željo (največ enkrat na 30 dni).",
+      "error": "Nastavitve ni bilo mogoče shraniti. Poskusite znova."
+    },
+    "child": {
+      "ask": "Tvoj kuža je pripravljen na novo dogodivščino: poglavje »Najstnik« ({{weeks}} tednov). Želiš staršem povedati?",
+      "short": "Nova dogodivščina",
+      "send": "Pošlji željo",
+      "notNow": "Ne zdaj",
+      "sent": "Starši so dobili tvojo željo. Odločili se bodo sami.",
+      "close": "Zapri",
+      "error": "Želje ni bilo mogoče poslati. Poskusi kasneje."
     }
   }
 }

@@ -264,6 +264,10 @@ return [
     // Samo starši (»vi«); naslov je ime ljubljenčka (če ga ima), besedilo nikoli ne omenja ne ljubljenčka ne otroka. Brez cene.
     'upgrade_reminder' => 'Vaš otrok že 7 dni skrbi za kužka. Je čas za pravi preizkus? V aplikaciji lahko z istim kužkom začnete 12-tedenski izziv.',
 
+    // M6-C03 (CHAPTERS_SPEC §2a, David 5. 12. 2026): otrok je poslal željo za naslednje poglavje. Samo starši (»vi«);
+    // naslov je ime ljubljenčka (če ga ima), besedilo nikoli ne omenja otrokovega imena ne cene.
+    'chapter_wish' => 'Vaš otrok si želi naslednje poglavje »Najstnik«. Več o njem najdete v aplikaciji.',
+
     // Šola, mejnik (David 28. 11. 2026): kuža se je prvič naučil ukaza. Samo starši; naslov je ime
     // ljubljenčka (če ga ima), besedilo nikoli ne omenja otroka. Imena ukazov = aplikacija (training.json).
     'command_learned' => [

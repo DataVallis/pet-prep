@@ -4,6 +4,7 @@ import {
   offerableNext,
   petsWithFinishedChapter,
   readChapterSummary,
+  readChildChapterWish,
   startChapterWithRetry,
   START_RETRIES,
 } from '@/modules/chapters/chapters';
@@ -21,7 +22,7 @@ const SUMMARY = {
 describe('readChapterSummary / offerableNext', () => {
   it('reads the server summary and offers an available next chapter', () => {
     const s = readChapterSummary(SUMMARY);
-    expect(s).toEqual({ chapter: 1, weeks_total: 12, ended: true, age_frozen: true, next: { chapter: 2, status: 'available', product_id: 'petprep_chapter_2', weeks_total: 8 } });
+    expect(s).toEqual({ chapter: 1, weeks_total: 12, ended: true, age_frozen: true, next: { chapter: 2, status: 'available', product_id: 'petprep_chapter_2', weeks_total: 8 }, wish: null, reminders_enabled: true });
     expect(offerableNext(s)?.product_id).toBe('petprep_chapter_2');
   });
 
@@ -89,5 +90,21 @@ describe('startChapterWithRetry', () => {
     });
     await expect(startChapterWithRetry({ petId: 7, productId: 'p', transactionId: null }, { start: offline, sleep })).resolves.toEqual({ status: 'refused', reason: null });
     expect(offline).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('M6-C03 readers', () => {
+  it('summary: wish + reminders (older server → no wish, reminders on)', () => {
+    expect(readChapterSummary(SUMMARY)).toMatchObject({ wish: null, reminders_enabled: true });
+    expect(readChapterSummary({ ...SUMMARY, wish: { wished_at: '2027-01-09T11:00:00+01:00' }, reminders_enabled: false })).toMatchObject({
+      wish: { wished_at: '2027-01-09T11:00:00+01:00' },
+      reminders_enabled: false,
+    });
+  });
+
+  it('child card: unknown / missing → none', () => {
+    expect(readChildChapterWish({ status: 'ask', chapter: 2, weeks_total: 8 })).toEqual({ status: 'ask', chapter: 2, weeks_total: 8 });
+    expect(readChildChapterWish({ status: 'later' })).toEqual({ status: 'none', chapter: null, weeks_total: null });
+    expect(readChildChapterWish(null).status).toBe('none');
   });
 });

@@ -13,6 +13,7 @@ use App\Http\Controllers\CareReminderController;
 use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\ChapterController;
 use App\Http\Controllers\ChildAuthController;
+use App\Http\Controllers\ChildChapterWishController;
 use App\Http\Controllers\ChildContractController;
 use App\Http\Controllers\ChildPetController;
 use App\Http\Controllers\ChildProfileController;
@@ -335,6 +336,9 @@ Route::middleware(['auth:sanctum', 'ability:parent', 'throttle:api'])
         // Chapters (CHAPTERS_SPEC, David 2026-12-05): the pet's chapter card + starting chapter 2 »Najstnik».
         Route::get('pets/{pet}/chapters', [ChapterController::class, 'show']);
         Route::post('pets/{pet}/chapters/start', [ChapterController::class, 'start']);
+        // M6-C03: the parent's »Ne zdaj« on the child's chapter wish + the reminders switch.
+        Route::post('pets/{pet}/chapters/wish/decline', [ChapterController::class, 'declineWish']);
+        Route::put('pets/{pet}/chapters/reminders', [ChapterController::class, 'reminders']);
 
         // M6-W01 / W02 »Želje«: the family's wish list, »Ne zdaj«, and putting a bought item on a pet.
         Route::get('wishes', [WishController::class, 'parentIndex']);
@@ -399,10 +403,14 @@ Route::middleware(['auth:sanctum', 'ability:child', 'throttle:api'])
 
         // M6-W01 »Želje«: the child's wish catalogue for their pet.
         Route::get('wishes', [WishController::class, 'childIndex']);
+        // M6-C03: the card »new adventure« (wish for the next chapter).
+        Route::get('pet/chapter-wish', [ChildChapterWishController::class, 'show']);
 
         Route::middleware('throttle:child-actions')->group(function () {
             // M6-W01 »Želje«: wish for an item; give a treat (looks only, max 2 / day).
             Route::post('wishes', [WishController::class, 'store']);
+            Route::post('pet/chapter-wish', [ChildChapterWishController::class, 'send']);
+            Route::post('pet/chapter-wish/dismiss', [ChildChapterWishController::class, 'dismiss']);
             Route::post('pet/treat', [WishController::class, 'treat']);
             Route::post('pet/feed', [ChildPetController::class, 'feed']);
             Route::post('pet/water', [ChildPetController::class, 'water']);

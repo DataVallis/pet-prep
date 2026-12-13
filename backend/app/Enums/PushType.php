@@ -177,10 +177,19 @@ enum PushType: string
      */
     case MedicineDue = 'medicine_due';
 
+    /**
+     * M6-C03 (CHAPTERS_SPEC §2a): a child sent a wish for the next chapter — »Vaš otrok si želi
+     * naslednje poglavje« to the family's parents (never the children; title = the pet's name
+     * when set; the body never names the child, never a price). Once per wish (ChapterWishService
+     * writes `pets.chapter_wish_at` once); dropped at delivery when the wish is no longer open.
+     * Normal priority; held (not dropped) over quiet hours; not dropped while the pet is locked.
+     */
+    case ChapterWish = 'chapter_wish';
+
     /** Phase 2 and above (not the walk reminder, not billing news): high priority, Android channel "alarm". */
     public function isUrgent(): bool
     {
-        return ! in_array($this, [self::SoftWarning, self::WalkReminder, self::PlayReminder, self::LitterReminder, self::TakeOutReminder, self::TrialEnding, self::PaymentRequired, self::ChallengeCompleted, self::PetReady, self::PetBirthday, self::CareReminder, self::WishCreated, self::ItemReady, self::UpgradeReminder, self::CommandLearned, self::TrialFollowUp, self::MedicineDue], true);
+        return ! in_array($this, [self::SoftWarning, self::WalkReminder, self::PlayReminder, self::LitterReminder, self::TakeOutReminder, self::TrialEnding, self::PaymentRequired, self::ChallengeCompleted, self::PetReady, self::PetBirthday, self::CareReminder, self::WishCreated, self::ItemReady, self::UpgradeReminder, self::CommandLearned, self::TrialFollowUp, self::MedicineDue, self::ChapterWish], true);
     }
 
     /**
@@ -202,7 +211,7 @@ enum PushType: string
     public function holdsOverQuietHours(): bool
     {
         return $this->isLockNews() || $this === self::PetBirthday || $this === self::CareReminder || $this === self::WishCreated || $this === self::ItemReady
-            || $this === self::UpgradeReminder || $this === self::CommandLearned;
+            || $this === self::UpgradeReminder || $this === self::CommandLearned || $this === self::ChapterWish;
     }
 
     /**
@@ -257,6 +266,8 @@ enum PushType: string
             self::UpgradeReminder => 12 * 3600,
             // School milestone: still news later that day.
             self::CommandLearned => 12 * 3600,
+            // M6-C03: the wish waits on the dashboard anyway.
+            self::ChapterWish => 12 * 3600,
         };
     }
 }

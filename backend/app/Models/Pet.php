@@ -323,6 +323,12 @@ class Pet extends Model
         'simple_activities',
         // David 2026-11-09: last change of the pet's own time zone (24 h limit, PetTimezoneService).
         'timezone_changed_at',
+        // M6-C03 bookkeeping (the parent gets GET …/chapters `wish` / `reminders_enabled`, the child GET /api/child/pet/chapter-wish).
+        'chapter_wish_at',
+        'chapter_wish_child_id',
+        'chapter_reminder_next_at',
+        'chapter_reminder_declines',
+        'chapter_reminders_off',
     ];
 
     /**
@@ -391,6 +397,12 @@ class Pet extends Model
             'chapter_revoked_at' => 'datetime',
             'age_frozen_at' => 'datetime',
             'age_resumed_from_months' => 'integer',
+            // M6-C03 (CHAPTERS_SPEC §2a): the child's wish for the next chapter + the reminder rhythm.
+            'chapter_wish_at' => 'datetime',
+            'chapter_wish_child_id' => 'integer',
+            'chapter_reminder_next_at' => 'datetime',
+            'chapter_reminder_declines' => 'integer',
+            'chapter_reminders_off' => 'boolean',
             'happy_until' => 'datetime',
             'fetch_progress' => 'integer',
             'coat_matted_at' => 'datetime',

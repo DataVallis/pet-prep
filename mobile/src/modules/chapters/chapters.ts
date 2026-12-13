@@ -51,6 +51,10 @@ export interface ChapterSummary {
   ended: boolean;
   age_frozen: boolean;
   next: ChapterNext | null;
+  /** M6-C03: a child's open wish for the next chapter (never the child's name). */
+  wish: { wished_at: string } | null;
+  /** M6-C03: the parent's switch »Opomniki za nova poglavja« (default on; older servers send nothing). */
+  reminders_enabled: boolean;
 }
 
 type Obj = Record<string, unknown>;
@@ -85,6 +89,32 @@ export function readChapterSummary(raw: unknown): ChapterSummary | null {
             product_id: typeof n.product_id === 'string' && n.product_id !== '' ? n.product_id : null,
             weeks_total: int(n.weeks_total, 8),
           },
+    wish: typeof obj(c.wish)?.wished_at === 'string' ? { wished_at: obj(c.wish)?.wished_at as string } : null,
+    reminders_enabled: c.reminders_enabled !== false,
+  };
+}
+
+// ──────────────────────────────────────────────────────────────
+//  M6-C03: the child's wish for the next chapter (CHAPTERS_SPEC §2a)
+// ──────────────────────────────────────────────────────────────
+
+export type ChildChapterWishStatus = 'ask' | 'wished' | 'none';
+
+export interface ChildChapterWish {
+  /** `ask` = show the card, `wished` = the parents have the wish, `none` = nothing. */
+  status: ChildChapterWishStatus;
+  chapter: number | null;
+  weeks_total: number | null;
+}
+
+/** Reader of `GET /api/child/pet/chapter-wish`; anything unexpected reads as `none` (no card). */
+export function readChildChapterWish(raw: unknown): ChildChapterWish {
+  const c = obj(raw);
+  const st = c?.status;
+  return {
+    status: st === 'ask' || st === 'wished' ? st : 'none',
+    chapter: typeof c?.chapter === 'number' ? Math.round(c.chapter) : null,
+    weeks_total: typeof c?.weeks_total === 'number' ? Math.round(c.weeks_total) : null,
   };
 }
 
