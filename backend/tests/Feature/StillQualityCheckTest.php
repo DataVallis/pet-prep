@@ -825,6 +825,62 @@ describe('media:still-check', function () {
     });
 });
 
+describe('media:still-check --include-errors (M5-T18b)', function () {
+    it('re-checks a still whose AI check errored in the outage once — only with the flag, never twice', function () {
+        config(['media.quality_check.stills_mode' => 'off', 'media.quality_check.pet_stills_mode' => 'off']);
+        sqFakeFal();
+        $pet = sqItemPet();
+        app(ItemMediaService::class)->ensure($pet);
+        sqCompleteItems();
+        $image = sqItemRow($pet, 'image');
+        // The outage: a decided pipeline check without an AI verdict ($0).
+        ItemMediaQualityCheck::create([
+            'item_media_id' => $image->id, 'generation' => $image->generation, 'trigger' => PetMediaQualityCheck::TRIGGER_PIPELINE,
+            'status' => PetMediaQualityCheck::STATUS_DECIDED, 'ai_status' => PetMediaQualityCheck::AI_ERROR, 'ai_cost_usd' => 0,
+            'verdict' => PetMediaQualityCheck::VERDICT_PASS, 'reason' => 'Not AI-checked: 422', 'decided_at' => now(),
+        ]);
+        config(['media.quality_check.stills_mode' => 'enforce']);
+        $stills = app(StillQualityService::class);
+        expect($stills->uncheckedItemImages()->count())->toBe(0)->and($stills->erroredItemImages()->count())->toBe(1);
+
+        // Without the flag nothing is picked up.
+        $this->artisan('media:still-check')->assertSuccessful()->expectsOutputToContain('Unchecked stored stills: 0 item key image(s)');
+        $this->artisan('media:still-check --include-errors --dry-run')->assertSuccessful()
+            ->expectsOutputToContain('Unchecked stored stills: 1 item key image(s)')
+            ->expectsOutputToContain('Of these, with an AI check that errored (outage, re-checked once each): 1 item key image(s), 0 pet key / pose image(s).')
+            ->expectsOutputToContain('Dry run');
+        expect(sqVisionCalls())->toBe(0);
+
+        $this->artisan('media:still-check --include-errors')->assertSuccessful()->expectsOutputToContain('passed 1');
+        expect(sqVisionCalls())->toBe(1)
+            ->and(ItemMediaQualityCheck::where('item_media_id', $image->id)->where('trigger', PetMediaQualityCheck::TRIGGER_ERROR_RECHECK)->value('ai_status'))->toBe(PetMediaQualityCheck::AI_PASSED)
+            ->and(sqItemRow($pet, 'image')->quality)->toBe(PetMedia::QUALITY_PASSED)
+            ->and($stills->erroredItemImages()->count())->toBe(0);
+
+        $this->artisan('media:still-check --include-errors')->assertSuccessful();
+        expect(sqVisionCalls())->toBe(1);
+    });
+
+    it('--pets --include-errors takes pet stills with an errored check; one with an AI verdict is left alone', function () {
+        config(['media.quality_check.stills_mode' => 'off', 'media.quality_check.pet_stills_mode' => 'off']);
+        sqFakeFal();
+        $pet = sqPet();
+        app(PetMediaService::class)->queueStateVideos($pet);
+        sqCompletePet();
+        $errored = sqKey($pet, 'sleeping');
+        $judged = sqKey($pet, 'hungry');
+        foreach ([[$errored, PetMediaQualityCheck::AI_ERROR], [$judged, PetMediaQualityCheck::AI_PASSED]] as [$row, $ai]) {
+            PetMediaQualityCheck::create([
+                'pet_media_id' => $row->id, 'generation' => $row->generation, 'trigger' => PetMediaQualityCheck::TRIGGER_PIPELINE,
+                'status' => PetMediaQualityCheck::STATUS_DECIDED, 'ai_status' => $ai, 'ai_cost_usd' => 0,
+                'verdict' => PetMediaQualityCheck::VERDICT_PASS, 'reason' => 'x', 'decided_at' => now(),
+            ]);
+        }
+        $ids = app(StillQualityService::class)->erroredPetStills()->pluck('id')->all();
+        expect($ids)->toBe([$errored->id]);
+    });
+});
+
 /* ─────────────────────────── Prompts + profile ─────────────────────────── */
 
 describe('prompts and profile', function () {

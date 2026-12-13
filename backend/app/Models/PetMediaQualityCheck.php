@@ -32,6 +32,9 @@ class PetMediaQualityCheck extends Model
 
     public const TRIGGER_COMMAND = 'command';
 
+    /** M5-T18b: `media:still-check --include-errors` — a still whose AI check errored (outage), checked once more. */
+    public const TRIGGER_ERROR_RECHECK = 'error_recheck';
+
     public const STATUS_RUNNING = 'running';
 
     public const STATUS_DECIDED = 'decided';

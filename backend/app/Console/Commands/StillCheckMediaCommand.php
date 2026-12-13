@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Enums\AiSpendPurpose;
 use App\Models\AppSettingChange;
 use App\Models\ItemMedia;
+use App\Models\PetMediaQualityCheck;
 use App\Services\AppSettingsService;
 use App\Services\Media\AiSpendGuard;
 use App\Services\Media\ItemMediaService;
@@ -26,6 +27,10 @@ use Illuminate\Console\Command;
  *   --pets                READY pet key / pose images (own media + shared look rows). NEVER
  *                         scheduled (cost): verdicts are only recorded (fail = `shadow_failed`, shown;
  *                         /admin → Pet → AI media → Regenerate / »Approve anyway«).
+ *   --include-errors      M5-T18b (QA PR #1749 M1): ALSO the selected stills whose AI check
+ *                         errored (the ~2026-12-02 vision-model outage, `ai_status = error`, $0) and
+ *                         never got a verdict — each once (trigger `error_recheck`). Never
+ *                         scheduled: dry run first, the real run only after David's OK.
  *   --dry-run             count + estimated cost only — no paid call, nothing written.
  *   --limit=N             at most N files this run.
  * QA #736 M2: the estimate also prices the worst case of the regenerations (every checked item key
@@ -38,6 +43,7 @@ class StillCheckMediaCommand extends Command
     protected $signature = 'media:still-check
         {--items : READY item key images (the default when neither --items nor --pets is given)}
         {--pets : READY pet key / pose images (manual only — cost)}
+        {--include-errors : Also stills whose AI check errored (outage) and never got a verdict — once each (manual, after David\'s OK)}
         {--dry-run : Count and estimated cost only, no paid call, nothing written}
         {--limit=0 : At most this many files (0 = all)}';
 
@@ -57,10 +63,15 @@ class StillCheckMediaCommand extends Command
             return self::SUCCESS;
         }
 
+        $errors = (bool) $this->option('include-errors');
         $itemQuery = $items ? $stills->uncheckedItemImages() : null;
         $petQuery = $pets ? $stills->uncheckedPetStills() : null;
-        $itemCount = $itemQuery?->count() ?? 0;
-        $petCount = $petQuery?->count() ?? 0;
+        $erroredItemQuery = $items && $errors ? $stills->erroredItemImages() : null;
+        $erroredPetQuery = $pets && $errors ? $stills->erroredPetStills() : null;
+        $erroredItemCount = $erroredItemQuery?->count() ?? 0;
+        $erroredPetCount = $erroredPetQuery?->count() ?? 0;
+        $itemCount = ($itemQuery?->count() ?? 0) + $erroredItemCount;
+        $petCount = ($petQuery?->count() ?? 0) + $erroredPetCount;
         $total = $limit > 0 ? min($limit, $itemCount + $petCount) : $itemCount + $petCount;
         $perCheck = $stills->costUsd();
         $estimate = round($total * $perCheck, 4);
@@ -73,6 +84,9 @@ class StillCheckMediaCommand extends Command
         $this->line(sprintf('Unchecked stored stills: %d item key image(s), %d pet key / pose image(s)%s. To check now: %d × ≈ $%.4f = ≈ $%.4f (production AI budget; left today $%.2f of $%.2f). Still check mode: %s.',
             $itemCount, $petCount, $pets ? '' : ' (pets not selected — --pets)', $total, $perCheck, $estimate,
             max(0, $guard->dailyCapUsd() - $guard->spentTodayUsd()), $guard->dailyCapUsd(), $mode));
+        if ($errors) {
+            $this->line(sprintf('Of these, with an AI check that errored (outage, re-checked once each): %d item key image(s), %d pet key / pose image(s).', $erroredItemCount, $erroredPetCount));
+        }
         $this->line(sprintf('Regenerations if they fail (enforce, at most %d per run): up to %d × ≈ $%.2f (new key image + its clips — worst case the bowls: eating + drinking) = ≈ $%.2f — worst case of this run ≈ $%.2f.',
             $regenCap, $regenerations, $perRegeneration, $regenerations * $perRegeneration, $estimate + $regenerations * $perRegeneration));
 
@@ -101,7 +115,13 @@ class StillCheckMediaCommand extends Command
         $failedIds = [];
         $rows = [];
 
-        foreach ([$itemQuery, $petQuery] as $query) {
+        $passes = [
+            [$itemQuery, PetMediaQualityCheck::TRIGGER_COMMAND],
+            [$erroredItemQuery, PetMediaQualityCheck::TRIGGER_ERROR_RECHECK],
+            [$petQuery, PetMediaQualityCheck::TRIGGER_COMMAND],
+            [$erroredPetQuery, PetMediaQualityCheck::TRIGGER_ERROR_RECHECK],
+        ];
+        foreach ($passes as [$query, $trigger]) {
             if ($query === null) {
                 continue;
             }
@@ -114,7 +134,7 @@ class StillCheckMediaCommand extends Command
 
                     break;
                 }
-                $result = $row instanceof ItemMedia ? $stills->recheckItem($row) : $stills->recheckPet($row);
+                $result = $row instanceof ItemMedia ? $stills->recheckItem($row, $trigger) : $stills->recheckPet($row, $trigger);
                 if ($result['outcome'] === 'waiting') {
                     $this->warn('Out of AI budget — the remaining files wait for the next run.');
 
@@ -142,7 +162,7 @@ class StillCheckMediaCommand extends Command
                 'key' => StillQualityService::AUDIT_COMMAND,
                 'user_id' => null,
                 'old' => null,
-                'new' => ['items' => $items, 'pets' => $pets, 'checked' => $done, 'outcomes' => $outcomes, 'cost_usd' => round($cost, 4), 'failed' => array_slice($failedIds, 0, 50)],
+                'new' => ['items' => $items, 'pets' => $pets, 'include_errors' => $errors, 'checked' => $done, 'outcomes' => $outcomes, 'cost_usd' => round($cost, 4), 'failed' => array_slice($failedIds, 0, 50)],
             ]);
         }
 

@@ -1022,6 +1022,56 @@ class StillQualityService
     }
 
     /**
+     * M5-T18b (QA PR #1749 M1): READY item key images whose CURRENT generation was checked, but the
+     * AI never gave a verdict because the vision call errored (the ~2026-12-02 model outage: a row
+     * with `ai_status = error`, $0) — no row of that generation has an AI pass / fail, and no
+     * `error_recheck` row exists yet (so a file is re-checked at most once). Only through
+     * `media:still-check --include-errors` (never scheduled; David's OK after the dry run).
+     *
+     * @return Builder<ItemMedia>
+     */
+    public function erroredItemImages(): Builder
+    {
+        $checks = 'item_media_quality_checks';
+
+        return ItemMedia::query()->where('kind', ItemMedia::KIND_IMAGE)->where('status', ItemMedia::STATUS_READY)
+            ->whereNotNull('storage_path')
+            ->whereExists(fn ($q) => $q->select(DB::raw(1))->from($checks)
+                ->whereColumn("{$checks}.item_media_id", 'item_media.id')
+                ->whereColumn("{$checks}.generation", 'item_media.generation')
+                ->where("{$checks}.ai_status", PetMediaQualityCheck::AI_ERROR))
+            ->whereNotExists(fn ($q) => $q->select(DB::raw(1))->from($checks)
+                ->whereColumn("{$checks}.item_media_id", 'item_media.id')
+                ->whereColumn("{$checks}.generation", 'item_media.generation')
+                ->where(fn ($w) => $w->whereIn("{$checks}.ai_status", [PetMediaQualityCheck::AI_PASSED, PetMediaQualityCheck::AI_FAILED])
+                    ->orWhere("{$checks}.trigger", PetMediaQualityCheck::TRIGGER_ERROR_RECHECK)))
+            ->orderBy('id');
+    }
+
+    /**
+     * M5-T18b: the same for READY pet key / pose images (file owners: own-media slots and look rows).
+     *
+     * @return Builder<PetMedia>
+     */
+    public function erroredPetStills(): Builder
+    {
+        $checks = 'pet_media_quality_checks';
+
+        return PetMedia::query()->whereIn('kind', [PetMedia::KIND_KEYFRAME, PetMedia::KIND_POSE])
+            ->where('status', PetMedia::STATUS_READY)->whereNotNull('storage_path')->whereNull('look_media_id')
+            ->whereExists(fn ($q) => $q->select(DB::raw(1))->from($checks)
+                ->whereColumn("{$checks}.pet_media_id", 'pet_media.id')
+                ->whereColumn("{$checks}.generation", 'pet_media.generation')
+                ->where("{$checks}.ai_status", PetMediaQualityCheck::AI_ERROR))
+            ->whereNotExists(fn ($q) => $q->select(DB::raw(1))->from($checks)
+                ->whereColumn("{$checks}.pet_media_id", 'pet_media.id')
+                ->whereColumn("{$checks}.generation", 'pet_media.generation')
+                ->where(fn ($w) => $w->whereIn("{$checks}.ai_status", [PetMediaQualityCheck::AI_PASSED, PetMediaQualityCheck::AI_FAILED])
+                    ->orWhere("{$checks}.trigger", PetMediaQualityCheck::TRIGGER_ERROR_RECHECK)))
+            ->orderBy('id');
+    }
+
+    /**
      * Check one STORED item key image. Fail + stills mode enforce → the file is flagged and HIDDEN at
      * once (David 2026-11-19: `flagged_at`, ItemMedia::isShown(); its pets get one PetUpdated) and the
      * row is regenerated (a new chain whose first try counts as one of its `max_still_retries`; the
@@ -1029,10 +1079,10 @@ class StillQualityService
      *
      * @return array{outcome: string, reason: string|null, cost_usd: float}
      */
-    public function recheckItem(ItemMedia $row): array
+    public function recheckItem(ItemMedia $row, string $trigger = PetMediaQualityCheck::TRIGGER_COMMAND): array
     {
         $path = (string) $row->storage_path;
-        $check = $this->claim(ItemMediaQualityCheck::class, 'item_media_id', $row->id, $row->generation, PetMediaQualityCheck::TRIGGER_COMMAND);
+        $check = $this->claim(ItemMediaQualityCheck::class, 'item_media_id', $row->id, $row->generation, $trigger);
 
         if ($check === null) {
             return ['outcome' => 'busy', 'reason' => null, 'cost_usd' => 0.0];
@@ -1204,10 +1254,10 @@ class StillQualityService
      *
      * @return array{outcome: string, reason: string|null, cost_usd: float}
      */
-    public function recheckPet(PetMedia $row): array
+    public function recheckPet(PetMedia $row, string $trigger = PetMediaQualityCheck::TRIGGER_COMMAND): array
     {
         $path = (string) $row->storage_path;
-        $check = $this->claim(PetMediaQualityCheck::class, 'pet_media_id', $row->id, $row->generation, PetMediaQualityCheck::TRIGGER_COMMAND);
+        $check = $this->claim(PetMediaQualityCheck::class, 'pet_media_id', $row->id, $row->generation, $trigger);
 
         if ($check === null) {
             return ['outcome' => 'busy', 'reason' => null, 'cost_usd' => 0.0];
