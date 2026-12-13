@@ -175,6 +175,8 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 11. **Media storage:** pet media on Hetzner Object Storage since 2026-12-08 (`PET_MEDIA_DISK=s3`; local copies kept until `--prune-local`; backup mirror bucket in the SAME Hetzner project — known risk, §1b.1); no CDN; no per-IP connection limit in Caddy (M4-05b). Disk hygiene automatic since D31; journald cap manual (§1b.18).
 12. **Time zones:** after a zone change today's routines are computed live in the new zone (an earlier meal may fall outside a moved window — not forgiven); child state has no zone label.
 13. **Breeds hard-coded in the app** (`KNOWN_BREEDS`) — a new breed reaches phones only with an OTA (and Android only while its fingerprint matches a store build).
+14. **Code debt:** `backend/.env.example` lacks `REVERB_*` (M0-06); 9 services still call `isParent()` / `isChild()` (M2-03); no `expo-dev-client` (M3-01); fragile double `Queue::fake` in `PetPreparationTest`.
+
 14. **Code debt:** 9 services still call `isParent()` / `isChild()` (M2-03); no »24-h day« test (M1-10); no `expo-dev-client` (M3-01); fragile double `Queue::fake` in `PetPreparationTest`.
 15. **Website:** 13 languages not reviewed by native speakers; »Try <breed> in PetPrep« CTA does not pass the breed; hub cards »Kako velik bo zares?« / »Je vaš dom pripravljen?« are »Kmalu«.
 16. **Docs drift found in this refresh:** ROADMAP M6-K rows are unticked although K0 / K1 / K4 content ships; nightly breed / language runs continue during the validation freeze (§1).
@@ -207,6 +209,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 ## 6. Session log
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
+
+### 2026-12-13 (thread session, opus, `claude/project-thread-odpmhy`, M1-10 24-hour day test)
+- New `backend/tests/Feature/TwentyFourHourDayTest.php`: one dog, the real tick every 5 min for 24 h, an attentive child acting on what the child state offers (07–21, every 30 min), quiet hours 21–07; asserts no 5xx / refused offered action / illness / game over / critical push (mess push excepted), ≥ 2 meals, water, steps, no action at night. ~20 s, runs in every CI shard.
 
 ### 2026-12-13 (thread session, opus, `claude/project-thread-odpmhy`, M0-06 .env.example)
 - `backend/.env.example` gains the `REVERB_*` keys (empty secrets) and every key `docs/PRODUCTION_ENV.md` names that `config/*` reads (payments / trial, admin 2FA + MCP, disk tile, fal model ids, clip technical thresholds, compression), commented with the config default. No code change.
