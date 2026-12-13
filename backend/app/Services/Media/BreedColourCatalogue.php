@@ -13,7 +13,7 @@ use App\Enums\BreedType;
 class BreedColourCatalogue
 {
     /**
-     * @return list<array{key: string, value: string, en: string, sl: string}>
+     * @return list<array{key: string, value: string, en: string, sl: string, de?: string}>
      */
     public function for(BreedType $breed): array
     {
@@ -28,7 +28,7 @@ class BreedColourCatalogue
     }
 
     /**
-     * @return array{key: string, value: string, en: string, sl: string}|null
+     * @return array{key: string, value: string, en: string, sl: string, de?: string}|null
      */
     public function find(BreedType $breed, ?string $key): ?array
     {
@@ -77,7 +77,7 @@ class BreedColourCatalogue
      * media: a missing picker list must never silently give every new pet its
      * own (paid) generation. Such keys are not offered in the picker.
      *
-     * @return list<array{key: string, value: string, en: string, sl: string}>
+     * @return list<array{key: string, value: string, en: string, sl: string, de?: string}>
      */
     public function lookColours(BreedType $breed): array
     {
@@ -93,7 +93,7 @@ class BreedColourCatalogue
             if (! is_string($value) || $value === '') {
                 continue;
             }
-            $colours[] = ['key' => self::derivedKey($value), 'value' => $value, 'en' => $value, 'sl' => $value];
+            $colours[] = ['key' => self::derivedKey($value), 'value' => $value, 'en' => $value, 'sl' => $value, 'de' => $value];
         }
 
         return $colours;
@@ -111,17 +111,17 @@ class BreedColourCatalogue
     }
 
     /**
-     * The picker list for the app, labels in $locale (en | sl; anything else → en).
+     * The picker list for the app, labels in $locale (en | sl | de; anything else → en).
      *
      * @return list<array{key: string, label: string, image_url: string|null}>
      */
     public function pickerFor(BreedType $breed, string $locale): array
     {
-        $lang = $locale === 'sl' ? 'sl' : 'en';
+        $lang = in_array($locale, ['sl', 'de'], true) ? $locale : 'en';
 
         return array_map(fn (array $c): array => [
             'key' => $c['key'],
-            'label' => $c[$lang],
+            'label' => $c[$lang] ?? $c['en'],
             'image_url' => $this->imageUrl($breed, $c['key']),
         ], $this->for($breed));
     }

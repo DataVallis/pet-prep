@@ -38,6 +38,7 @@ class SendGiftRedeemedPush implements ShouldQueue
     public const BODY = [
         'sl' => 'Kupljen 12-tedenski izziv vas čaka v aplikaciji. Izberite, kateri ljubljenček ga dobi.',
         'en' => 'A purchased 12-week challenge is waiting in the app. Choose which pet it is for.',
+        'de' => 'Eine gekaufte 12-Wochen-Challenge wartet in der App auf Sie. Wählen Sie, welches Haustier sie bekommt.',
     ];
 
     public int $tries = 3;

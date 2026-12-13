@@ -1,0 +1,190 @@
+{
+  "items": {
+    "dog_bed": "Hundebett",
+    "cat_basket": "Katzenkorb",
+    "dog_bowls": "Futter- und Wassernapf",
+    "cat_bowls": "Futter- und Wassernapf",
+    "dog_rope": "Zerrseil",
+    "cat_mouse": "Plüschmaus",
+    "dog_squeaky": "Quietschspielzeug",
+    "cat_feather": "Federangel",
+    "dog_collar": "Halsband",
+    "cat_collar": "Halsband",
+    "dog_treats": "Leckerlis (10)",
+    "cat_treats": "Leckerlis (10)",
+    "welcome_bundle": "Willkommenspaket"
+  },
+  "about": {
+    "dog_bed": {
+      "parent": "Wenn der Hund schläft, sehen Sie ihn in diesem Bett. Es ändert weder den Schlaf noch den Care Score.",
+      "child": "Wenn dein Hund einschläft, schläft er in diesem Bett."
+    },
+    "cat_basket": {
+      "parent": "Wenn die Katze schläft, sehen Sie sie in diesem Korb. Er ändert weder den Schlaf noch den Care Score.",
+      "child": "Wenn deine Katze einschläft, schläft sie in diesem Korb."
+    },
+    "dog_bowls": {
+      "parent": "Wenn Ihr Kind den Hund füttert oder ihm Wasser gibt, sehen Sie kurz, wie er aus diesen Näpfen frisst oder trinkt. Füttern funktioniert auch ohne sie gleich.",
+      "child": "Wenn du ihn fütterst oder ihm Wasser gibst, frisst und trinkt er aus diesen Näpfen."
+    },
+    "cat_bowls": {
+      "parent": "Wenn Ihr Kind die Katze füttert oder ihr Wasser gibt, sehen Sie kurz, wie sie aus diesen Näpfen frisst oder trinkt. Füttern funktioniert auch ohne sie gleich.",
+      "child": "Wenn du sie fütterst oder ihr Wasser gibst, frisst und trinkt sie aus diesen Näpfen."
+    },
+    "dog_rope": {
+      "parent": "Der Hund spielt von sich aus mit dem Seil, wenn er verspielt ist — so sehen Sie ihn in der App. Das Ballspiel Ihres Kindes funktioniert auch ohne gleich.",
+      "child": "Wenn dein Hund verspielt ist, spielt er von sich aus mit dem Seil."
+    },
+    "cat_mouse": {
+      "parent": "Die Katze spielt von sich aus mit der Maus, wenn sie verspielt ist — so sehen Sie sie in der App. Das Federangel-Spiel Ihres Kindes funktioniert auch ohne gleich.",
+      "child": "Wenn deine Katze verspielt ist, spielt sie von sich aus mit der Maus."
+    },
+    "dog_squeaky": {
+      "parent": "Der Hund spielt von sich aus mit dem Quietschspielzeug, wenn er verspielt ist — so sehen Sie ihn in der App. Das Ballspiel Ihres Kindes funktioniert auch ohne gleich.",
+      "child": "Wenn dein Hund verspielt ist, spielt er von sich aus mit dem Spielzeug."
+    },
+    "cat_feather": {
+      "parent": "Die Katze spielt von sich aus mit dieser Angel, wenn sie verspielt ist — so sehen Sie sie in der App. Es ist keine Angel für Ihr Kind: Das tägliche Spiel \"Federangel\" funktioniert auch ohne Kauf gleich.",
+      "child": "Wenn deine Katze verspielt ist, spielt sie von sich aus mit der Angel. Dein eigenes Angelspiel bleibt gleich."
+    },
+    "dog_collar": {
+      "parent": "Wenn der Hund sich ausruht, sehen Sie ihn mit diesem Halsband. In den anderen Szenen (Schlafen, Fressen, Spielen) trägt er es nicht. Das Spiel und der Care Score bleiben gleich.",
+      "child": "Wenn dein Hund sich ausruht, trägt er dieses Halsband."
+    },
+    "cat_collar": {
+      "parent": "Wenn die Katze sich ausruht, sehen Sie sie mit diesem Halsband. In den anderen Szenen (Schlafen, Fressen, Spielen) trägt sie es nicht. Das Spiel und der Care Score bleiben gleich.",
+      "child": "Wenn deine Katze sich ausruht, trägt sie dieses Halsband."
+    },
+    "dog_treats": {
+      "parent": "10 Leckerlis, die Ihr Kind mit dem Knopf \"Leckerli\" gibt — bis zu 2 am Tag, nicht während das Haustier schläft. Der Hund frisst es; Hunger und Care Score ändern sich nicht.",
+      "child": "Du gibst sie mit dem Knopf \"Leckerli\" — bis zu zwei am Tag."
+    },
+    "cat_treats": {
+      "parent": "10 Leckerlis, die Ihr Kind mit dem Knopf \"Leckerli\" gibt — bis zu 2 am Tag, nicht während das Haustier schläft. Die Katze frisst es; Hunger und Care Score ändern sich nicht.",
+      "child": "Du gibst sie mit dem Knopf \"Leckerli\" — bis zu zwei am Tag."
+    },
+    "dog_bundle": {
+      "parent": "Sie sehen den Hund in seinem neuen Bett, wenn er schläft, an den neuen Näpfen, wenn er frisst oder trinkt, und mit dem Seil, wenn er verspielt ist. Das Spiel und der Care Score bleiben gleich."
+    },
+    "cat_bundle": {
+      "parent": "Sie sehen die Katze in ihrem neuen Korb, wenn sie schläft, an den neuen Näpfen, wenn sie frisst oder trinkt, und mit der Maus, wenn sie verspielt ist. Das Spiel und der Care Score bleiben gleich."
+    }
+  },
+  "child": {
+    "entry": "Wünsche",
+    "entryA11y": "Wünsche: Bitte deine Eltern um Dinge für dein Haustier",
+    "title": "Wünsche",
+    "intro": "Such aus, was deinem Haustier gefallen würde. Deine Eltern entscheiden.",
+    "close": "Schließen",
+    "ask": "Eltern fragen",
+    "askA11y": "Eltern fragen nach: {{item}}",
+    "requested": "Wunsch geschickt",
+    "owned": "Hat es schon",
+    "onTheWay": "Unterwegs …",
+    "giftOnTheWay": "Ein Geschenk ist unterwegs: {{item}}. Das kann ein paar Minuten dauern.",
+    "giftsOnTheWay": "Geschenke sind unterwegs. Das kann ein paar Minuten dauern.",
+    "declined": "Vielleicht ein andermal",
+    "blocked": "Du kannst gerade nicht nach neuen Dingen fragen.",
+    "limit": "Du hast schon {{count}} offene Wünsche. Warte, bis deine Eltern antworten.",
+    "treatsLeft_one": "Noch {{count}} Leckerli",
+    "treatsLeft_other": "Noch {{count}} Leckerlis",
+    "sent": "Wunsch geschickt! Deine Eltern sehen ihn.",
+    "loading": "Wird geladen …",
+    "loadError": "Die Wünsche wurden nicht geladen.",
+    "retry": "Nochmal versuchen",
+    "unavailable": "Wünsche gibt es hier noch nicht.",
+    "errors": {
+      "already_owned": "Dein Haustier hat das schon.",
+      "already_requested": "Danach hast du schon gefragt.",
+      "declined_recently": "Vielleicht ein andermal.",
+      "wish_limit_reached": "Du hast schon 3 offene Wünsche. Warte, bis deine Eltern antworten.",
+      "treats_still_left": "Es sind noch genug Leckerlis da.",
+      "blocked": "Du kannst gerade nicht nach neuen Dingen fragen.",
+      "offline": "Keine Verbindung. Versuch es noch einmal.",
+      "failed": "Das hat nicht geklappt. Versuch es noch einmal.",
+      "invalid_design": "Diese Auswahl gibt es nicht mehr. Such noch einmal aus."
+    },
+    "treat": {
+      "button": "Leckerli",
+      "a11y_one": "Ein Leckerli geben (noch {{count}})",
+      "a11y_other": "Ein Leckerli geben (noch {{count}})",
+      "given": "Mmh! Was für ein Leckerli.",
+      "limit": "Heute schon zwei Leckerlis. Morgen gibt's mehr.",
+      "noTreats": "Keine Leckerlis mehr übrig.",
+      "sleeping": "Dein Haustier schläft. Gib das Leckerli, wenn es aufwacht.",
+      "preparing": "Die Leckerlis werden noch vorbereitet — das kann ein paar Minuten dauern",
+      "failed": "Das hat nicht geklappt. Versuch es noch einmal."
+    }
+  },
+  "parent": {
+    "row": "Wünsche ({{count}})",
+    "rowSubtitle_one": "{{count}} Wunsch wartet auf Sie",
+    "rowSubtitle_other": "{{count}} Wünsche warten auf Sie",
+    "rowSubtitleNone": "Wünsche Ihrer Kinder und Überraschungen für Haustiere",
+    "title": "Wünsche",
+    "back": "Zurück",
+    "intro": "Ihre Kinder fragen, Sie entscheiden. Dinge ändern nur, wie das Haustier aussieht — nie das Spiel, den Care Score oder das Zertifikat.",
+    "honest": "Einmaliger Kauf, kein Abo. Der Store zeigt den endgültigen Preis.",
+    "loading": "Wünsche werden geladen …",
+    "loadError": "Die Wünsche konnten nicht geladen werden.",
+    "offline": "Keine Verbindung. Prüfen Sie Ihr Internet.",
+    "retry": "Nochmal versuchen",
+    "unavailable": "Wünsche sind auf dem Server noch nicht verfügbar.",
+    "openTitle": "Wünsche",
+    "noOpen": "Gerade keine offenen Wünsche.",
+    "wishMeta": "{{child}} · für {{pet}} · {{when}}",
+    "buy": "Um {{price}} kaufen",
+    "buyA11y": "{{item}} für {{pet}} um {{price}} kaufen",
+    "decline": "Jetzt nicht",
+    "declineA11y": "Jetzt nicht: {{item}} für {{pet}}",
+    "bundle": "Paket um {{price}} kaufen",
+    "bundleA11y": "Willkommenspaket (Bett, Näpfe und Zerrseil) für {{pet}} um {{price}} kaufen",
+    "bundleIntro": "Drei Startartikel, die das Haustier noch nicht hat — in einem Kauf.",
+    "bundleContents": "Paket für {{pet}}: Bett, Näpfe und Zerrseil",
+    "bundleSeparately": "Einzeln insgesamt {{sum}}",
+    "notAvailable": "Kauf noch nicht verfügbar",
+    "priceLoading": "Store-Preis wird geladen …",
+    "surpriseTitle": "Ohne Wunsch kaufen",
+    "surpriseIntro": "Eine Überraschung: Wählen Sie zuerst das Haustier, dann den Artikel.",
+    "pickPetA11y": "{{pet}} wählen",
+    "owned": "Hat es schon",
+    "onTheWay": "Unterwegs …",
+    "treatsLeft_one": "Noch {{count}} Leckerli",
+    "treatsLeft_other": "Noch {{count}} Leckerlis",
+    "treatsPreparing": "Die Leckerlis werden noch vorbereitet — das kann ein paar Minuten dauern",
+    "creditsTitle": "Gekauft, noch keinem Haustier gegeben",
+    "creditLine": "{{item}} ({{count}}×)",
+    "assign": "Wer bekommt es?",
+    "assignA11y": "Wählen Sie, wer {{item}} bekommt",
+    "assignTo": "{{pet}} geben",
+    "busy": "Bitte warten …",
+    "result": {
+      "assigned": "Erledigt — der Artikel wurde hinzugefügt.",
+      "assignedOnTheWay": "Erledigt — der Artikel ist unterwegs. In ein paar Minuten ist er beim Haustier; Ihr Kind bekommt eine Benachrichtigung, wenn er da ist.",
+      "pending": "Der Kauf ist erfasst; der Artikel wird bald hinzugefügt.",
+      "alreadyOwned": "Dieses Haustier hat diesen Artikel schon. Der Kauf bleibt unter „Wer bekommt es?“ für ein anderes Haustier.",
+      "refused": "Der Artikel konnte nicht hinzugefügt werden. Der Kauf bleibt unter „Wer bekommt es?“.",
+      "declined": "Wunsch abgelehnt. Ihr Kind sieht „Vielleicht ein andermal“.",
+      "declineFailed": "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.",
+      "checkFailed": "Der Wunsch konnte gerade nicht geprüft werden. Es wurde nichts abgebucht — bitte versuchen Sie es noch einmal.",
+      "handledElsewhere": "Ein anderer Elternteil hat diesen Wunsch schon erledigt.",
+      "stale": {
+        "wish_gone": "Ein anderer Elternteil hat diesen Wunsch schon erledigt. Es wurde nichts abgebucht.",
+        "pet_gone": "Dieses Haustier kann gerade keine Artikel bekommen. Es wurde nichts abgebucht.",
+        "owned": "Das Haustier hat diesen Artikel schon. Es wurde nichts abgebucht.",
+        "bundle_not_eligible": "Das Haustier hat schon einen der drei Artikel, daher ist das Willkommenspaket nicht verfügbar. Es wurde nichts abgebucht."
+      }
+    },
+    "unknownItem": "Artikel"
+  },
+  "designs": {
+    "childHint": "Welches würdest du nehmen? Tippe auf ein Bild.",
+    "pickFirst": "Such zuerst eines aus",
+    "pickA11y": "Auswählen: {{design}}",
+    "back": "Zurück",
+    "requested": "Möchte: {{design}}",
+    "parentPick": "Aussehen wählen: {{item}}",
+    "buyA11y": "Das gewählte Aussehen für {{pet}} um {{price}} kaufen",
+    "cancel": "Abbrechen"
+  }
+}

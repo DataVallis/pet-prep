@@ -15,7 +15,7 @@ final class ChildCertificatePayload
 {
     /**
      * @param  'certificate'|'report'  $outcome
-     * @param  'en'|'sl'|null  $locale
+     * @param  'en'|'sl'|'de'|null  $locale
      */
     public function __construct(
         public readonly string $outcome,
@@ -31,7 +31,7 @@ final class ChildCertificatePayload
     ) {}
 
     /**
-     * @return array{outcome: 'certificate'|'report', generated: bool, child_name: string|null, pet_name: string|null, care_score: int|null, number: string|null, completed_at: string|null, locale: 'en'|'sl'|null, pdf_url: string|null, chapter: int}
+     * @return array{outcome: 'certificate'|'report', generated: bool, child_name: string|null, pet_name: string|null, care_score: int|null, number: string|null, completed_at: string|null, locale: 'en'|'sl'|'de'|null, pdf_url: string|null, chapter: int}
      */
     public function toArray(): array
     {
@@ -45,7 +45,7 @@ final class ChildCertificatePayload
             'care_score' => $this->careScore,
             'number' => $this->number,
             'completed_at' => $this->completedAt,
-            /** @var 'en'|'sl'|null */
+            /** @var 'en'|'sl'|'de'|null */
             'locale' => $this->locale,
             'pdf_url' => $this->pdfUrl,
             // Chapters (CHAPTERS_SPEC, M6-C06): 1 = the 12-week challenge, 2 = »Najstnik« (8 weeks).

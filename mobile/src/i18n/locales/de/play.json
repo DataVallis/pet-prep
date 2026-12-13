@@ -1,0 +1,104 @@
+{
+  "play": {
+    "chip": "Spielen",
+    "chipA11y": "Mit deinem Hund spielen",
+    "pickBall": "Ball",
+    "pickCuddle": "Kuscheln",
+    "invite": "Dein Hund hat dir einen Ball gebracht. Magst du spielen?",
+    "start": "Spielen",
+    "hint": "Wisch den Ball nach oben, um ihn zu werfen.",
+    "holdHint": "Halte den Ball oder den Knopf gedrückt, um Kraft zu sammeln, und lass los, um zu werfen.",
+    "throwButton": "Ball werfen",
+    "throwA11y": "Wirf den Ball für deinen Hund",
+    "charging": "Wurfkraft: {{percent}} %",
+    "holdA11yHint": "Halte gedrückt für einen stärkeren Wurf, lass los zum Werfen.",
+    "progress": "Wurf {{n}} von 3",
+    "fetching": "Dein Hund rennt dem Ball nach …",
+    "done": "Danke fürs Spielen! Dein Hund freut sich so sehr."
+  },
+  "ball": {
+    "hint": "Zieh am Ball und lass los!",
+    "holdHint": "Halte den Ball fest, dann lass los!",
+    "preparing": "Dein Hund macht sich bereit …",
+    "call": "Rufen!",
+    "catch": "Fangen!",
+    "again": "Noch eine Runde",
+    "done": "Super! Dein Hund freut sich so sehr.",
+    "fb": {
+      "throw": "Schöner Wurf!",
+      "called": "Komm!",
+      "caught": "Gefangen!"
+    },
+    "a11y": {
+      "throw": "Ball werfen",
+      "throwHint": "Halte gedrückt für einen stärkeren Wurf, lass los zum Werfen.",
+      "call": "Ruf deinen Hund",
+      "catch": "Fang den Ball",
+      "progress": "Wurf {{n}} von 3, gefangene Bälle: {{stars}}",
+      "stars": "Gefangene Bälle: {{stars}} von 3"
+    }
+  },
+  "fetch": {
+    "learning": "Dein Hund lernt Apportieren: {{percent}} %",
+    "roundsLeft_one": "Heute noch {{count}} Übungsrunde.",
+    "roundsLeft_other": "Heute noch {{count}} Übungsrunden.",
+    "tomorrow": "Genug geübt für heute. Morgen geht's weiter.",
+    "learned": "Dein Hund kann apportieren!",
+    "steps": "Spielen heute: {{steps}} von {{max}} Bewegungsschritten",
+    "nextAt": "Die nächste Runde zählt um {{clock}}.",
+    "full": "Spielen zählt heute schon so viel wie möglich. Zeit für einen Spaziergang!"
+  },
+  "cuddle": {
+    "invite": "Dein Hund kuschelt sich an dich. Magst du ihn streicheln?",
+    "start": "Kuscheln",
+    "hint": "Streichle deinen Hund sanft mit dem Finger.",
+    "holdButton": "Gedrückt halten zum Kuscheln",
+    "areaA11y": "Dein Hund. Streichle ihn mit dem Finger oder nutze den Knopf unten.",
+    "progress": "Streicheln {{n}} von 5",
+    "done": "Dein Hund liebt das. Danke fürs Kuscheln!"
+  },
+  "cuddleV2": {
+    "slow": "Streichle langsam, 3 Sekunden.",
+    "wait": "Warte …",
+    "more": "Mehr!",
+    "doneLine": "Er liebt es! ♥♥♥",
+    "done": "Er liebt es! Danke fürs Kuscheln.",
+    "button": "Streicheln",
+    "buttonHint": "Gedrückt halten zum Streicheln, loslassen für eine Pause.",
+    "tooFastA11y": "Langsamer, bitte.",
+    "a11y": {
+      "progress": "Herzen: {{n}} von 3",
+      "area": "Streichle langsam mit dem Finger."
+    }
+  },
+  "mood": {
+    "happy": "Dein Hund ist glücklich"
+  },
+  "moment": {
+    "dismiss": "Vielleicht später",
+    "title": "Spielzeit",
+    "pickTitle": "Was möchtest du machen?",
+    "close": "Schließen",
+    "finish": "Fertig"
+  },
+  "unavailable": {
+    "sleeping": "Dein Hund schläft. Spiel mit ihm, wenn er aufwacht.",
+    "dirty": "Erst sauber machen, dann spielen.",
+    "other": "Du kannst gerade nicht spielen.",
+    "sleepingUntil": "Dein Hund schläft bis {{clock}}. Dann könnt ihr spielen!",
+    "preparing": "Das Spiel wird noch vorbereitet."
+  },
+  "parent": {
+    "timeline": {
+      "play": "Ballspiel · {{child}}",
+      "cuddle": "Kuscheln · {{child}}",
+      "playCount": "Ballspiel ×{{n}} · {{child}}",
+      "cuddleCount": "Kuscheln ×{{n}} · {{child}}",
+      "playAnon": "Ballspiel",
+      "cuddleAnon": "Kuscheln",
+      "playAnonCount": "Ballspiel ×{{n}}",
+      "cuddleAnonCount": "Kuscheln ×{{n}}"
+    },
+    "today": "Heute: {{play}}× Ballspiel, {{cuddle}}× Kuscheln"
+  }
+}

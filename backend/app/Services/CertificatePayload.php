@@ -21,8 +21,8 @@ final class CertificatePayload
     /**
      * @param  'certificate'|'report'  $outcome
      * @param  'low_score'|'game_over'|'milestone'|null  $reason
-     * @param  'en'|'sl'|null  $locale
-     * @param  array{child_name: string, pet_name: string, locale: 'en'|'sl'}  $defaults
+     * @param  'en'|'sl'|'de'|null  $locale
+     * @param  array{child_name: string, pet_name: string, locale: 'en'|'sl'|'de'}  $defaults
      */
     public function __construct(
         public readonly int $id,
@@ -54,7 +54,7 @@ final class CertificatePayload
     }
 
     /**
-     * @return array{id: int, child_id: int, child_nickname: string|null, pet_id: int, species: string, breed_type: string, outcome: 'certificate'|'report', reason: 'low_score'|'game_over'|'milestone'|null, care_score: int|null, number: string|null, started_at: string, completed_at: string, completed_local_date: string, generated: bool, generated_at: string|null, child_name: string|null, pet_name: string|null, locale: 'en'|'sl'|null, defaults: array{child_name: string, pet_name: string, locale: 'en'|'sl'}, pdf_url: string|null, chapter: int}
+     * @return array{id: int, child_id: int, child_nickname: string|null, pet_id: int, species: string, breed_type: string, outcome: 'certificate'|'report', reason: 'low_score'|'game_over'|'milestone'|null, care_score: int|null, number: string|null, started_at: string, completed_at: string, completed_local_date: string, generated: bool, generated_at: string|null, child_name: string|null, pet_name: string|null, locale: 'en'|'sl'|'de'|null, defaults: array{child_name: string, pet_name: string, locale: 'en'|'sl'|'de'}, pdf_url: string|null, chapter: int}
      */
     public function toArray(): array
     {
@@ -90,7 +90,7 @@ final class CertificatePayload
             // As printed on the last generated PDF (null before the first generation).
             'child_name' => $this->childName,
             'pet_name' => $this->petName,
-            /** @var 'en'|'sl'|null */
+            /** @var 'en'|'sl'|'de'|null */
             'locale' => $this->locale,
             'defaults' => $this->defaults,
             'pdf_url' => $this->pdfUrl,

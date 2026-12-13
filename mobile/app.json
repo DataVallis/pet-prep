@@ -79,11 +79,13 @@
           "supportedLocales": {
             "ios": [
               "en",
-              "sl"
+              "sl",
+              "de"
             ],
             "android": [
               "en",
-              "sl"
+              "sl",
+              "de"
             ]
           }
         }
@@ -124,7 +126,8 @@
     },
     "owner": "petprep",
     "locales": {
-      "sl": "./locales/sl.json"
+      "sl": "./locales/sl.json",
+      "de": "./locales/de.json"
     }
   }
 }

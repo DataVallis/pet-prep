@@ -1,0 +1,62 @@
+{
+  "child": {
+    "chip": "Neues Erlebnis",
+    "chipA11y": "Ein neues Erlebnis für deinen Hund. Diese Woche noch offen.",
+    "title": "Ein neues Erlebnis",
+    "week": "Welpenwoche {{week}}",
+    "intro": "Welpen lernen die Welt durch neue Erlebnisse kennen. Zeig deinem Hund diese Woche etwas Neues. Was wird es sein?",
+    "pick": "Wenn dein Hund es erlebt hat, tippe auf deine Wahl.",
+    "tip": "Geh es langsam an und lob ihn viel. Wenn dein Hund Angst bekommt, geh einen Schritt zurück und probier es an einem anderen Tag.",
+    "success": "Super! Dein Hund hat etwas Neues entdeckt.",
+    "doneWith": "Diese Woche erledigt ✓ ({{experience}})",
+    "saving": "Wird gespeichert …",
+    "close": "Schließen"
+  },
+  "experiences": {
+    "person": {
+      "label": "Ein neuer Mensch",
+      "hint": "Dein Hund lernt jemanden Neues kennen – einen Nachbarn, die Oma oder einen Freund."
+    },
+    "dog": {
+      "label": "Ein anderer Hund",
+      "hint": "Dein Hund begrüßt ruhig einen anderen freundlichen Hund."
+    },
+    "sound": {
+      "label": "Ein neues Geräusch",
+      "hint": "Dein Hund hört etwas Neues – einen Staubsauger, die Türklingel oder Regen am Fenster."
+    },
+    "place": {
+      "label": "Ein neuer Ort",
+      "hint": "Dein Hund besucht einen neuen Ort – einen Park, eine neue Straße oder eine Autofahrt."
+    }
+  },
+  "errors": {
+    "socialisation_not_available": "Dein Hund hat diese Woche kein neues Erlebnis.",
+    "socialisation_week_done": "Das neue Erlebnis dieser Woche ist schon erledigt. Das nächste wartet {{when}}.",
+    "socialisation_week_done_no_time": "Das neue Erlebnis dieser Woche ist schon erledigt. Super gemacht!",
+    "socialisation_quiet_hours": "Dein Hund schläft gerade. Zeig ihm {{when}} etwas Neues.",
+    "socialisation_quiet_hours_no_time": "Dein Hund schläft gerade. Zeig ihm nach den Ruhezeiten etwas Neues.",
+    "offline": "Keine Verbindung. Versuch es noch einmal.",
+    "other": "Das hat nicht geklappt. Versuch es noch einmal."
+  },
+  "parent": {
+    "label": "Neues Erlebnis (Welpe)",
+    "weeksOf_one": "{{done}} von {{count}} Woche",
+    "weeksOf_other": "{{done}} von {{count}} Wochen",
+    "missed_one": "{{count}} verpasst",
+    "missed_other": "{{count}} verpasst",
+    "excused_one": "{{count}} entschuldigt",
+    "excused_other": "{{count}} entschuldigt",
+    "open": "diese Woche noch offen",
+    "notScored": "Einmal pro Woche, solange der Hund ein Welpe ist. Zählt nicht zum Care Score. Eine Woche, die größtenteils krank, pausiert oder vor dem Beitritt Ihres Kindes war, ist entschuldigt.",
+    "experiences": {
+      "person": "ein neuer Mensch",
+      "dog": "ein anderer Hund",
+      "sound": "ein neues Geräusch",
+      "place": "ein neuer Ort"
+    },
+    "timeline": "Neues Erlebnis: {{what}}",
+    "timelinePlain": "Neues Erlebnis",
+    "timelineBy": "{{text}} · {{child}}"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "language": {
+    "title": "Sprache",
+    "label": "App-Sprache",
+    "hint": "Gilt für dieses Gerät."
+  },
+  "clock": {
+    "am": "AM",
+    "pm": "PM",
+    "title": "Zeitformat",
+    "label": "So werden Uhrzeiten angezeigt",
+    "auto": "Automatisch",
+    "h24": "24 Stunden",
+    "h12": "12 Stunden",
+    "hint": "Automatisch folgt der Einstellung Ihres Handys. Gilt auch für Uhrzeiten in Benachrichtigungen.",
+    "saveError": "Das Zeitformat konnte nicht gespeichert werden. Es gilt auf diesem Handy; versuchen Sie es später noch einmal.",
+    "hour": "Stunde",
+    "minute": "Minute",
+    "period": "AM oder PM",
+    "none": "Aus",
+    "change": "Ändern"
+  },
+  "errors": {
+    "crashTitle": "Etwas ist schiefgelaufen"
+  },
+  "format": {
+    "thousands": ".",
+    "percent": "{{value}} %"
+  },
+  "serverUpdating": {
+    "title": "PetPrep wird aktualisiert – gleich wieder da.",
+    "a11y": "PetPrep wird aktualisiert. Wir sind gleich wieder da, alles ist gespeichert.",
+    "actionLater": "PetPrep wird gerade aktualisiert. Versuch es gleich noch einmal."
+  },
+  "parentalGate": {
+    "link": "Elternteil?",
+    "linkA11y": "Für Eltern: Kind abmelden",
+    "linkA11ySwitch": "Für Eltern: Anmeldung für Eltern",
+    "backToParent": "Zurück zu den Eltern",
+    "title": "Für Eltern",
+    "prompt": "Um fortzufahren, beantworten Sie bitte:",
+    "question": "Wie viel ist {{a}} × {{b}}?",
+    "answerLabel": "Antwort",
+    "submit": "Bestätigen",
+    "cancel": "Abbrechen",
+    "wrong": "Das stimmt leider nicht. Bitte versuchen Sie es noch einmal."
+  },
+  "required": {
+    "a11y": "{{label}}, Pflichtfeld",
+    "legend": "* Pflichtfeld",
+    "legendA11y": "Mit Sternchen markierte Felder sind Pflichtfelder."
+  },
+  "appVersion": {
+    "update": "Update {{id}}",
+    "updateUnknown": "Update",
+    "embedded": "integrierte Version",
+    "dateTime": "{{day}}.{{month}}. {{time}}",
+    "childA11y": "App-Version: {{line}}",
+    "details": {
+      "version": "Version",
+      "build": "Build",
+      "runtime": "Runtime",
+      "bundle": "Code",
+      "bundleUpdate": "Update (OTA)",
+      "bundleEmbedded": "integrierte Version",
+      "updateId": "Update",
+      "createdAt": "Veröffentlicht",
+      "commit": "Commit",
+      "channel": "Kanal"
+    }
+  },
+  "game": {
+    "close": "Spiel schließen",
+    "stuck": "Das Spiel reagiert nicht.",
+    "back": "Zurück",
+    "backHint": "Tippe auf ×, um das Spiel zu beenden."
+  }
+}

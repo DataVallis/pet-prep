@@ -34,15 +34,17 @@ describe('language resolution', () => {
   it('normalises tags and ignores unsupported languages', () => {
     expect(normaliseLanguage('sl-SI')).toBe('sl');
     expect(normaliseLanguage('EN_us')).toBe('en');
-    expect(normaliseLanguage('de-DE')).toBeNull();
+    expect(normaliseLanguage('de-AT')).toBe('de');
+    expect(normaliseLanguage('fr-FR')).toBeNull();
     expect(normaliseLanguage('')).toBeNull();
     expect(normaliseLanguage(null)).toBeNull();
   });
 
   it('takes the first supported device language, else English (the default)', () => {
-    expect(pickDeviceLanguage(['de-AT', 'sl-SI', 'en-GB'])).toBe('sl');
+    expect(pickDeviceLanguage(['fr-FR', 'sl-SI', 'en-GB'])).toBe('sl');
     expect(pickDeviceLanguage(['en-US', 'sl-SI'])).toBe('en');
-    expect(pickDeviceLanguage(['hr-HR', 'de-DE'])).toBe('en');
+    expect(pickDeviceLanguage(['de-AT', 'en-GB'])).toBe('de');
+    expect(pickDeviceLanguage(['hr-HR', 'fr-FR'])).toBe('en');
     expect(pickDeviceLanguage([])).toBe('en');
   });
 

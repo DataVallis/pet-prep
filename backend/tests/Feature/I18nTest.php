@@ -36,9 +36,11 @@ describe('Accept-Language parsing', function () {
         'plain sl' => ['sl', 'sl'],
         'app tag sl-SI' => ['sl-SI', 'sl'],
         'app tag en-GB' => ['en-GB', 'en'],
+        'app tag de-AT' => ['de-AT', 'de'],
         'underscore + case' => ['SL_si', 'sl'],
-        'unsupported only' => ['de-DE, fr;q=0.8', null],
-        'unsupported first, sl later' => ['de-DE, sl;q=0.5', 'sl'],
+        'unsupported only' => ['fr-FR, it;q=0.8', null],
+        'unsupported first, sl later' => ['fr-FR, sl;q=0.5', 'sl'],
+        'German before English' => ['de-AT, de;q=0.9, en;q=0.8', 'de'],
         'q-values decide' => ['en;q=0.4, sl;q=0.9', 'sl'],
         'tie keeps header order' => ['en, sl', 'en'],
         'iOS style list' => ['en-US;q=1, sl-SI;q=0.9', 'en'],
@@ -60,7 +62,7 @@ describe('Accept-Language parsing', function () {
     });
 
     it('reads the supported list and the default from config/locales.php', function () {
-        expect(RequestLocale::supported())->toBe(['en', 'sl'])
+        expect(RequestLocale::supported())->toBe(['en', 'sl', 'de'])
             ->and(RequestLocale::default())->toBe('en');
 
         config(['locales.supported' => ['en', 'sl', 'hr']]);
@@ -92,11 +94,15 @@ describe('SetRequestLocale middleware (API group)', function () {
     });
 
     it('has every lang key in every supported language', function () {
-        foreach (['push', 'account', 'admin'] as $file) {
-            $keys = fn (string $locale): array => array_keys(Arr::dot(require lang_path("{$locale}/{$file}.php")));
+        $keys = fn (string $locale, string $file): array => array_keys(Arr::dot(require lang_path("{$locale}/{$file}.php")));
+        foreach (['push', 'account', 'auth_mail', 'breeds', 'certificate', 'clock', 'gift', 'life_stages', 'shop', 'web_session'] as $file) {
             foreach (RequestLocale::supported() as $locale) {
-                expect($keys($locale))->toBe($keys('en'), "lang/{$locale}/{$file}.php");
+                expect($keys($locale, $file))->toBe($keys('en', $file), "lang/{$locale}/{$file}.php");
             }
+        }
+        // The superadmin panel has its own, shorter language list (German is app-only).
+        foreach ((array) config('locales.admin') as $locale) {
+            expect($keys($locale, 'admin'))->toBe($keys('en', 'admin'), "lang/{$locale}/admin.php");
         }
     });
 });
@@ -110,6 +116,10 @@ describe('Deletion confirmation word (ConfirmDeletionRequest)', function () {
         ['Izbriši', true],
         ['DELETE', true],
         [' delete ', true],
+        ['LÖSCHEN', true],
+        [' löschen ', true],
+        'NFD German (O + combining diaeresis)' => ["LO\u{0308}SCHEN", true],
+        ['LOSCHEN', false], // "ö" required
         'NFD (S + combining caron)' => ["IZBRIS\u{030C}I", true],
         'NFD lower case' => ["izbris\u{030C}i", true],
         ['IZBRISI', false], // "š" required, as in the app
@@ -129,6 +139,7 @@ describe('Deletion confirmation word (ConfirmDeletionRequest)', function () {
     })->with([
         'IZBRIŠI from a Slovenian app' => ['IZBRIŠI', 'sl-SI'],
         'DELETE from an English app' => ['DELETE', 'en-GB'],
+        'LÖSCHEN from a German app' => ['LÖSCHEN', 'de-AT'],
         'IZBRIŠI from an English request' => ['izbriši', 'en'],
         'IZBRIŠI typed in NFD' => ["IZBRIS\u{030C}I", 'sl-SI'],
     ]);
@@ -189,7 +200,7 @@ describe('Deletion confirmation word (ConfirmDeletionRequest)', function () {
 });
 
 describe('GDPR export in the request language', function () {
-    it('writes `about` and the file name in Slovenian or English', function () {
+    it('writes `about` and the file name in Slovenian, English or German', function () {
         $parent = User::factory()->parent()->create(['timezone' => 'Europe/Ljubljana']);
         actingAsRole($parent);
 
@@ -200,6 +211,9 @@ describe('GDPR export in the request language', function () {
         $en = getJson('/api/parent/account/export', ['Accept-Language' => 'en-GB'])->assertOk();
         expect($en->json('about'))->toStartWith('Family data export from the PetPrep app (GDPR Art. 15 and 20). ')
             ->and($en->headers->get('Content-Disposition'))->toStartWith('attachment; filename="petprep-export-');
+
+        $de = getJson('/api/parent/account/export', ['Accept-Language' => 'de-AT'])->assertOk()->assertHeader('Content-Language', 'de');
+        expect($de->json('about'))->toStartWith('Export der Familiendaten aus der PetPrep-App (DSGVO Art. 15 und 20). ');
     });
 
     it('lists each push device with its language', function () {

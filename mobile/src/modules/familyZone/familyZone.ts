@@ -64,6 +64,29 @@ const CITY_SL: Readonly<Record<string, string>> = {
   'Pacific/Auckland': 'Auckland',
 };
 
+/** German city names where they differ from the IANA city (2026-12-13, German app language). */
+const CITY_DE: Readonly<Record<string, string>> = {
+  'Europe/Ljubljana': 'Ljubljana',
+  'Europe/Lisbon': 'Lissabon',
+  'Europe/Rome': 'Rom',
+  'Europe/Vienna': 'Wien',
+  'Europe/Zurich': 'Zürich',
+  'Europe/Prague': 'Prag',
+  'Europe/Zagreb': 'Zagreb',
+  'Europe/Belgrade': 'Belgrad',
+  'Europe/Warsaw': 'Warschau',
+  'Europe/Athens': 'Athen',
+  'Europe/Moscow': 'Moskau',
+  'Europe/Kyiv': 'Kiew',
+  'Europe/Brussels': 'Brüssel',
+  'Europe/Copenhagen': 'Kopenhagen',
+  'Atlantic/Canary': 'Kanarische Inseln',
+  'America/Mexico_City': 'Mexiko-Stadt',
+  'Asia/Tokyo': 'Tokio',
+  'Asia/Singapore': 'Singapur',
+  'Asia/Kolkata': 'Kalkutta',
+};
+
 /**
  * Used when the device's Intl can't list zones (`Intl.supportedValuesOf` missing): the zones
  * above plus a spread over every offset. The phone's own zone is always offered first anyway.
@@ -150,9 +173,10 @@ export function formatUtcOffset(minutes: number): string {
   return `UTC${sign}${h}${m === 0 ? '' : `:${String(m).padStart(2, '0')}`}`;
 }
 
-/** Friendly city of a zone: Slovenian name when known, else the IANA city ("New_York" → "New York"). */
+/** Friendly city of a zone: Slovenian / German name when known, else the IANA city ("New_York" → "New York"). */
 export function zoneCity(zone: string, language: Language): string {
   if (language === 'sl' && CITY_SL[zone]) return CITY_SL[zone];
+  if (language === 'de' && CITY_DE[zone]) return CITY_DE[zone];
   const last = zone.split('/').pop() ?? zone;
   return last.replace(/_/g, ' ');
 }

@@ -63,9 +63,11 @@ const CPT_DOG_ONLY = [
 /** A dog noun (EN) or a Slovenian dog noun / masculine agreement that must not reach a cat. */
 function cptDogWords(string $locale): string
 {
-    return $locale === 'sl'
-        ? '/(?<!\p{L})(kuž\p{L}*|pes|psa|psu|psom|psi|mladič\p{L}*|zbolel|lačen|žejen|živel|odšel|dobil|bil)(?!\p{L})/iu'
-        : '/\b(dog|dogs|puppy|puppies|pup|lead)\b|dog’s/i';
+    return match ($locale) {
+        'sl' => '/(?<!\p{L})(kuž\p{L}*|pes|psa|psu|psom|psi|mladič\p{L}*|zbolel|lačen|žejen|živel|odšel|dobil|bil)(?!\p{L})/iu',
+        'de' => '/(?<!\p{L})(hund\p{L}*|welpe\p{L}*|gassi\p{L}*|leine|er|ihn|ihm)(?!\p{L})/iu',
+        default => '/\b(dog|dogs|puppy|puppies|pup|lead)\b|dog’s/i',
+    };
 }
 
 /** @return list<string> */
@@ -332,11 +334,11 @@ describe('rendering per species (EN + SL)', function () {
         foreach ($types as $type) {
             foreach ([null, 'hunger', 'thirst', 'hygiene', 'energy', 'walk', 'no_trial'] as $metric) {
                 foreach (['child', 'parent'] as $audience) {
-                    foreach ([...cptLocales(), null, 'de'] as $locale) {
+                    foreach ([...cptLocales(), null, 'fr'] as $locale) {
                         foreach ($variants as $variant) {
                             $body = PushCopy::body($type, $metric, $audience, $locale, $variant, ['time' => '17:00'], Species::Cat);
                             expect($body)->not->toBe('')->not->toStartWith('push.')->not->toContain(':time');
-                            expect(preg_match(cptDogWords($locale === 'sl' ? 'sl' : 'en'), $body))->toBe(0, "{$type->value} {$metric} {$audience} {$locale} {$variant}: {$body}");
+                            expect(preg_match(cptDogWords(in_array($locale, ['sl', 'de'], true) ? $locale : 'en'), $body))->toBe(0, "{$type->value} {$metric} {$audience} {$locale} {$variant}: {$body}");
                             $checked++;
                         }
                     }

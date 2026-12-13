@@ -284,11 +284,11 @@ export function parseMinutes(input: string): number | null {
   return n >= 1 && n <= 600 ? n : null;
 }
 
-/** grams → `12,5` (sl) / `12.5` (en), at most one decimal. */
+/** grams → `12,5` (sl, de) / `12.5` (en), at most one decimal. */
 export function formatKg(grams: number, language: string): string {
   const kg = Math.round(grams / 100) / 10;
   const text = Number.isInteger(kg) ? String(kg) : kg.toFixed(1);
-  return language === 'sl' ? text.replace('.', ',') : text;
+  return language === 'en' ? text : text.replace('.', ',');
 }
 
 /** Change between the newest two weights (newest first), or null. */

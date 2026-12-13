@@ -1,0 +1,124 @@
+{
+  "parent": {
+    "readyTitle": "Challenge abgeschlossen",
+    "readyBody": "{{name}}: Die 12-Wochen-Challenge ist abgeschlossen. Sie können jetzt das Verantwortungszertifikat erstellen.",
+    "finalScore": "Endgültiger Care Score",
+    "scoreOf": "{{score}} von 100",
+    "noScore": "Keine Punkte",
+    "create": "Zertifikat erstellen",
+    "generatedTitle": "Verantwortungszertifikat",
+    "number": "Nr. {{number}}",
+    "completed": "Abgeschlossen am {{date}}",
+    "printedFor": "Auf dem Zertifikat: {{child}} · {{pet}}",
+    "open": "Zertifikat öffnen",
+    "edit": "Bearbeiten und neu erstellen",
+    "openError": "Das Zertifikat konnte nicht geöffnet werden. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal.",
+    "reportTitle": "Bericht zur Challenge",
+    "reportLowScore": "Der endgültige Care Score ist {{score}}. Für ein Zertifikat sind mindestens {{min}} Punkte nötig, daher wurde kein Zertifikat ausgestellt.",
+    "reportLowScoreNoScore": "Während der Challenge wurden keine Routinen bewertet. Für ein Zertifikat sind mindestens {{min}} Punkte nötig, daher wurde kein Zertifikat ausgestellt.",
+    "reportGameOver": "Die Challenge endete vorzeitig, weil das Haustier ins Tierheim kam. Es wurde kein Zertifikat ausgestellt.",
+    "reportHint": "Die vollständige 12-Wochen-Übersicht finden Sie im Bericht des Kindes.",
+    "openReport": "12-Wochen-Übersicht öffnen",
+    "openReportA11y": "12-Wochen-Übersicht für {{name}} öffnen",
+    "chapter2": {
+      "readyTitle": "Kapitel 2 „Teenager“ ist abgeschlossen",
+      "readyBody": "{{name}}: Kapitel 2 „Teenager“ ist abgeschlossen. Sie können jetzt das „Teenager“-Zertifikat erstellen.",
+      "generatedTitle": "„Teenager“-Zertifikat",
+      "reportTitle": "Bericht zu Kapitel 2",
+      "reportMilestone": "Der endgültige Care Score ist {{score}}, aber der Hund hat nicht alle drei Teenager-Kommandos gelernt (Fuß, Lass es, Warte), daher wurde kein Zertifikat ausgestellt.",
+      "reportMilestoneNoScore": "Der Hund hat nicht alle drei Teenager-Kommandos gelernt (Fuß, Lass es, Warte), daher wurde kein Zertifikat ausgestellt."
+    }
+  },
+  "form": {
+    "title": "Verantwortungszertifikat",
+    "editTitle": "Zertifikat bearbeiten",
+    "language": "Sprache des Zertifikats",
+    "languages": {
+      "en": "English",
+      "sl": "Slovenščina",
+      "de": "Deutsch"
+    },
+    "childName": "Name des Kindes auf dem Zertifikat",
+    "petName": "Name des Haustiers",
+    "nameHint": "Der Name wird auf das Zertifikat gedruckt. Ein Nachname ist nicht nötig.",
+    "counter": "{{count}}/{{max}}",
+    "submit": "Erstellen",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "errors": {
+      "required": "Geben Sie einen Namen ein.",
+      "name_too_long": "Der Name ist zu lang (höchstens {{max}} Zeichen).",
+      "name_invalid": "Der Name enthält Zeichen, die nicht erlaubt sind.",
+      "name_not_allowed": "Bitte wählen Sie einen anderen Namen.",
+      "name_unsupported_script": "Das Zertifikat kann nur lateinische Buchstaben drucken. Bitte schreiben Sie den Namen in lateinischen Buchstaben.",
+      "locale_invalid": "Wählen Sie die Sprache des Zertifikats.",
+      "not_eligible": "Für diese Challenge kann kein Zertifikat erstellt werden.",
+      "not_found": "Dieses Zertifikat gibt es nicht mehr. Aktualisieren Sie die Übersicht.",
+      "forbidden": "Nur ein Elternteil kann das Zertifikat erstellen.",
+      "offline": "Keine Verbindung. Versuchen Sie es noch einmal.",
+      "server": "Das Zertifikat konnte nicht erstellt werden. Versuchen Sie es noch einmal."
+    }
+  },
+  "child": {
+    "open": "Mein Zertifikat",
+    "finishedOpen": "Challenge abgeschlossen",
+    "title": "Verantwortungszertifikat",
+    "badge": "12-Wochen-PetPrep-Challenge",
+    "awardedTo": "Dieses Zertifikat wird verliehen an",
+    "careScore": "Care Score",
+    "outOf": "von 100",
+    "pet": "Haustier",
+    "completed": "Abgeschlossen",
+    "number": "Nr. {{number}}",
+    "openPdf": "PDF öffnen",
+    "openError": "Das PDF konnte nicht geöffnet werden. Versuch es noch einmal.",
+    "waitingTitle": "Challenge geschafft!",
+    "waitingBody": "Deine Eltern bereiten dein Zertifikat vor.",
+    "finishedTitle": "Challenge abgeschlossen",
+    "finishedBody": "Challenge abgeschlossen. Danke für all die Pflege, die du deinem Haustier gegeben hast!",
+    "lockedFinished": "Deine 12-Wochen-Challenge ist zu Ende. Danke für all die Pflege, die du deinem Haustier gegeben hast.",
+    "close": "Schließen",
+    "chapter2": {
+      "badge": "PetPrep Kapitel 2: Teenager"
+    }
+  },
+  "date": "{{day}}. {{month}} {{year}}",
+  "chapters": {
+    "title": "Was nun, da die Challenge vorbei ist?",
+    "question": "{{pet}}: Die 12-Wochen-Challenge ist vorbei. Haben Sie schon einen echten Hund?",
+    "realPet": "Wir haben einen echten Hund",
+    "notYet": "Noch nicht",
+    "realPetThanks": "Herzlichen Glückwunsch! Das virtuelle Haustier bleibt als Erinnerung. Wenn Sie weitermachen möchten, finden Sie Kapitel 2 in den Details des Kindes.",
+    "offerTitle": "Kapitel 2 „Teenager“",
+    "offerWeeks": "Dasselbe Haustier, {{weeks}} neue Wochen",
+    "offerBody": "Der Welpe wird zum Teenager: Manchmal ignoriert er ein Kommando, das er schon kennt. Ihr Kind übt Geduld und Konsequenz und bringt ihm drei neue Kommandos bei (Fuß, Lass es, Warte). Die tägliche Pflege bleibt gleich.",
+    "offerCertificate": "Am Ende: das „Teenager“-Zertifikat (Care Score von mindestens 70 und alle drei neuen Kommandos).",
+    "buy": "Kapitel 2 kaufen · {{price}}",
+    "buyLoading": "Preis wird geladen …",
+    "notInStore": "Kapitel 2 kann gerade nicht gekauft werden. Bitte versuchen Sie es später noch einmal.",
+    "notNow": "Jetzt nicht",
+    "retry": "Nochmal versuchen",
+    "result": {
+      "started": "Kapitel 2 hat begonnen. Die neuen Kommandos sind in ein paar Minuten in der Schule bereit.",
+      "pending": "Ihr Kauf ist erfasst. Das Kapitel beginnt, sobald der Store ihn bestätigt — tippen Sie in ein paar Minuten auf „Nochmal versuchen“.",
+      "refused": "Das Kapitel kann gerade nicht gestartet werden. Aktualisieren Sie die Übersicht und versuchen Sie es noch einmal."
+    },
+    "wish": {
+      "note": "Ihr Kind wünscht sich das nächste Kapitel."
+    },
+    "reminders": {
+      "label": "Erinnerungen an neue Kapitel",
+      "hint": "Ihr Kind sieht eine Karte, um Ihnen einen Wunsch zu schicken (höchstens einmal alle 30 Tage).",
+      "error": "Die Einstellung konnte nicht gespeichert werden. Versuchen Sie es noch einmal."
+    },
+    "child": {
+      "ask": "Dein Hund ist bereit für ein neues Abenteuer: das Kapitel „Teenager“ ({{weeks}} Wochen). Magst du es deinen Eltern sagen?",
+      "short": "Ein neues Abenteuer",
+      "send": "Wunsch schicken",
+      "notNow": "Jetzt nicht",
+      "sent": "Deine Eltern haben deinen Wunsch bekommen. Sie entscheiden.",
+      "close": "Schließen",
+      "error": "Der Wunsch konnte nicht geschickt werden. Versuch es später noch einmal."
+    }
+  }
+}

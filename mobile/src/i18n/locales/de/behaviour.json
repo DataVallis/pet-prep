@@ -1,0 +1,65 @@
+{
+  "child": {
+    "takeOut": "Rausgehen",
+    "resolveChewing": "Aufräumen & Spielzeug geben",
+    "success": {
+      "take_out": "Super gemacht! Dein Hund hat draußen sein Geschäft gemacht.",
+      "resolve_chewing": "Super gemacht! Der Hausschuh ist weggeräumt und dein Hund spielt mit einem Spielzeug."
+    },
+    "unchanged": {
+      "take_out": "Dein Hund war gerade erst draußen.",
+      "resolve_chewing": "Es gibt nichts mehr aufzuräumen."
+    },
+    "takeOutNotNeeded": "Dein Hund muss gerade nicht raus.",
+    "takeOutIn": "Dein Hund muss innerhalb von {{duration}} raus.",
+    "takeOutAt": "Dein Hund muss spätestens {{when}} raus.",
+    "takeOutNow": "Dein Hund muss raus.",
+    "takeOutHowTo": "Drück auf „Rausgehen“, bevor die Zeit abläuft.",
+    "nextTakeOutIn": "Nächstes Mal in {{duration}}.",
+    "nextTakeOutAt": "Nächstes Mal {{when}}.",
+    "hintNow": "jetzt",
+    "scene": {
+      "accident": "Hoppla, eine Pfütze! Dein Hund war noch zu klein, um es zu halten.",
+      "chewing": "Dein Hund hat einen Hausschuh zerkaut. Ihm war langweilig.",
+      "scratching": "Deine Katze hat am Sofa gekratzt. Katzen müssen kratzen — zeig ihr den Kratzbaum."
+    },
+    "sceneA11y": {
+      "accident": "Pfütze auf dem Boden",
+      "chewing": "Zerkauter Hausschuh",
+      "scratching": "Zerkratztes Sofa"
+    },
+    "cleanChewing": "Hausschuh wegräumen",
+    "takeOutShortIn": "Raus innerhalb von {{duration}}",
+    "takeOutShortAt": "Raus spätestens {{when}}",
+    "takeOutShortNow": "Dein Hund muss jetzt raus",
+    "takeOutEvening": "Raus vor dem Schlafengehen — spätestens um {{time}}",
+    "takeOutEveningWindow": "Raus vor dem Schlafengehen — zwischen {{start}} und {{end}}",
+    "takeOutEveningWindowHowTo": "Drück zwischen {{start}} und {{end}} auf „Rausgehen“. Früher zählt nicht.",
+    "takeOutHintFrom": "ab {{time}}",
+    "takeOutBeforeEvening": "Fein, dein Hund war draußen! Geh vor dem Schlafengehen noch einmal mit ihm raus (zwischen {{start}} und {{end}}).",
+    "takeOutBeforeEveningUnchanged": "Dein Hund war gerade erst draußen. Geh vor dem Schlafengehen noch einmal mit ihm raus (zwischen {{start}} und {{end}}).",
+    "grewUp": "{{name}} ist erwachsen geworden! Ab morgen keine Pipi-Runden mehr — jetzt zählen die Spaziergänge.",
+    "grewUpNoName": "Dein Hund ist erwachsen geworden! Ab morgen keine Pipi-Runden mehr — jetzt zählen die Spaziergänge.",
+    "grewUpShort": "{{name}} ist erwachsen geworden!",
+    "grewUpShortNoName": "Dein Hund ist erwachsen geworden!",
+    "grewUpDismiss": "Schließen"
+  },
+  "parent": {
+    "title": "Verhalten",
+    "kinds": {
+      "poop": "Häufchen",
+      "accident": "Pfütze",
+      "chewing": "Zerkauter Hausschuh",
+      "litter_accident": "Malheur neben dem Katzenklo",
+      "scratching": "Zerkratztes Sofa"
+    },
+    "openEvent": "{{label}} — bis {{due}} aufräumen",
+    "takeOut": "Der Welpe muss {{when}} raus (kann es ~{{hold}} h halten)",
+    "lastTakenOut": "Zuletzt draußen um {{at}}",
+    "lastDay": "Letzter Tag",
+    "lastDays_one": "Letzter {{count}} Tag",
+    "lastDays_other": "Letzte {{count}} Tage",
+    "statsTakenOut": "{{n}}× draußen",
+    "statsChewing": "Hausschuh {{n}}× weggeräumt"
+  }
+}

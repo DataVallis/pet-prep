@@ -1,0 +1,130 @@
+{
+  "row": {
+    "title": "Mein echtes Haustier",
+    "subtitleEmpty": "Sie haben einen echten Hund oder eine echte Katze? Fügen Sie sie hier hinzu.",
+    "subtitlePets": "Heute erledigt: {{done}} von {{total}}",
+    "badge": "Vorschau"
+  },
+  "title": "Mein echtes Haustier",
+  "back": "Zurück",
+  "intro": {
+    "title": "Für Ihren echten Hund oder Ihre echte Katze",
+    "body": "Tägliche Aufgaben, die die Kinder abhaken, Erinnerungen an Impfungen und den Tierarzt, Gewicht und Spaziergänge — an einem Ort für die ganze Familie.",
+    "preview": "Das ist eine Vorschau. Solange wir sie testen, ist sie kostenlos.",
+    "cta": "Wir haben …"
+  },
+  "add": {
+    "title": "Wer ist neu in Ihrer Familie?",
+    "species": "Tierart",
+    "dog": "Hund",
+    "cat": "Katze",
+    "name": "Name",
+    "namePlaceholder": "z. B. Max",
+    "breed": "Rasse (optional)",
+    "breedPlaceholder": "z. B. Labrador oder Mischling",
+    "birth": "Geburtsdatum (optional)",
+    "datePlaceholder": "z. B. 15. 3. 2026",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "another": "Weiteres hinzufügen"
+  },
+  "today": {
+    "title": "Heute",
+    "streak_one": "{{count}} Tag in Folge alles erledigt",
+    "streak_other": "{{count}} Tage in Folge alles erledigt",
+    "streakNone": "Sobald alles abgehakt ist, beginnt eine Serie.",
+    "doneBy": "Erledigt von {{name}}",
+    "empty": "Keine Aufgaben. Fügen Sie unten welche hinzu.",
+    "edit": "Aufgaben bearbeiten",
+    "addTask": "Aufgabe hinzufügen",
+    "taskPlaceholder": "z. B. Zähne putzen",
+    "remove": "{{task}} entfernen"
+  },
+  "tasks": {
+    "walk_morning": "Morgenspaziergang",
+    "walk_evening": "Abendspaziergang",
+    "feed_morning": "Frühstück",
+    "feed_evening": "Abendessen",
+    "water": "Frisches Wasser",
+    "litter": "Katzenklo sauber machen",
+    "play": "Spielen",
+    "brush": "Bürsten",
+    "custom": "Aufgabe"
+  },
+  "health": {
+    "title": "Gesundheit",
+    "empty": "Keine Erinnerungen. Fügen Sie eine Impfung, einen Parasitenschutz oder eine Kontrolle hinzu.",
+    "add": "Erinnerung hinzufügen",
+    "kind": "Art",
+    "titleField": "Titel (optional)",
+    "titleRequired": "Titel",
+    "due": "Nächstes Mal",
+    "repeat": "Wiederholen",
+    "repeatOnce": "Einmal",
+    "repeatDays": "alle {{count}} Tage",
+    "repeat30": "Monatlich",
+    "repeat90": "Alle 3 Monate",
+    "repeat365": "Jährlich",
+    "done": "Erledigt",
+    "noDate": "Kein Datum",
+    "log": "Zuletzt erledigt",
+    "kinds": {
+      "vaccination": "Impfung",
+      "parasites": "Parasiten",
+      "vet_check": "Tierarztkontrolle",
+      "medication": "Medikament",
+      "grooming": "Fellpflege",
+      "other": "Sonstiges"
+    },
+    "status": {
+      "overdue": "Überfällig",
+      "due_today": "Heute",
+      "due_soon": "Bald",
+      "later": "Später"
+    },
+    "note": "Das sind Notizen Ihrer Familie, kein tierärztlicher Rat."
+  },
+  "weight": {
+    "title": "Gewicht",
+    "empty": "Noch keine Messungen.",
+    "placeholder": "kg, z. B. 12,5",
+    "add": "Hinzufügen",
+    "latest": "{{kg}} kg ({{date}})",
+    "change": "{{sign}}{{kg}} kg seit der letzten Messung"
+  },
+  "walks": {
+    "title": "Spaziergänge",
+    "week": "Diese Woche {{minutes}} min · letzte Woche {{last}} min",
+    "placeholder": "Minuten",
+    "add": "Spaziergang eintragen"
+  },
+  "delete": {
+    "button": "{{name}} löschen",
+    "confirm": "{{name}} und alle Einträge löschen? Das kann nicht rückgängig gemacht werden.",
+    "yes": "Löschen",
+    "no": "Nein"
+  },
+  "errors": {
+    "offline": "Keine Verbindung. Bitte versuchen Sie es noch einmal.",
+    "failed": "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.",
+    "unavailable": "Dieser Bereich ist für Ihre Familie nicht eingeschaltet.",
+    "name": "Geben Sie einen Namen ein.",
+    "date": "Geben Sie das Datum als Tag. Monat. Jahr ein, spätestens heute.",
+    "number": "Geben Sie eine Zahl ein.",
+    "too_many_pets": "Sie können bis zu 5 Haustiere hinzufügen.",
+    "too_many_tasks": "Bis zu 12 Aufgaben.",
+    "too_many_reminders": "Bis zu 30 Erinnerungen.",
+    "too_many_entries": "Für heute sind das genug Einträge.",
+    "title_required": "Geben Sie einen Titel ein."
+  },
+  "child": {
+    "entry": "Mein echtes Haustier",
+    "entryHint": "Aufgaben für dein echtes Haustier",
+    "title": "Aufgaben für heute",
+    "hint": "Hak ab, was du gemacht hast. Deine Eltern sehen, wer was gemacht hat.",
+    "close": "Schließen",
+    "notYours": "Das hat jemand anderes abgehakt.",
+    "streak_one": "{{count}} Tag in Folge alles erledigt",
+    "streak_other": "{{count}} Tage in Folge alles erledigt"
+  }
+}

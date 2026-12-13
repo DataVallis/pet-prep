@@ -1,0 +1,704 @@
+{
+  "common": {
+    "close": "Schließen",
+    "stop": "Stopp",
+    "stopA11y": "Spiel beenden. Es zählt nicht, und das ist in Ordnung — du kannst jederzeit neu anfangen.",
+    "retry": "Nochmal versuchen",
+    "done": "Fertig",
+    "back": "Zurück",
+    "starting": "Deine Katze macht sich bereit …",
+    "finishing": "Wird gespeichert …",
+    "secondsLeft": "Noch {{seconds}} s",
+    "resumed": "Machen wir das Spiel fertig, das du vorhin begonnen hast.",
+    "badResponse": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
+    "expiredWhileAway": "Das Spiel ist abgelaufen, während die App geschlossen war, daher hat es diesmal nicht gezählt. Starte ein neues.",
+    "noPenalty": "Kein Problem — es passiert nichts Schlimmes. Du kannst es gleich noch einmal versuchen.",
+    "stored": "Dieses Spiel ist schon gespeichert. So ist es gelaufen."
+  },
+  "time": {
+    "at": "um {{time}}",
+    "tomorrowAt": "morgen um {{time}}",
+    "weekdayAt": "am {{weekday}} um {{time}}",
+    "weekdays": {
+      "sun": "Sonntag",
+      "mon": "Montag",
+      "tue": "Dienstag",
+      "wed": "Mittwoch",
+      "thu": "Donnerstag",
+      "fri": "Freitag",
+      "sat": "Samstag"
+    }
+  },
+  "wand": {
+    "title": "Federangel",
+    "intro": "Zieh die Feder über den Bildschirm. Zieh sie von deiner Katze weg, wie eine kleine Maus, die davonläuft — das jagen Katzen am liebsten.",
+    "tip": "Wedle nicht direkt vor dem Gesicht deiner Katze. Wenn sie springt, zieh die Feder schnell weg!",
+    "today": "Spiele heute: {{done}} von {{goal}}",
+    "todayDone": "Das Spielziel für heute ist erledigt ✓",
+    "length": "Ein Spiel dauert {{seconds}} s.",
+    "start": "Spiel starten",
+    "stalking": "Deine Katze beobachtet die Feder …",
+    "crouching": "Deine Katze macht sich sprungbereit …",
+    "pouncing": "Sprung! Zieh die Feder weg!",
+    "catching": "Gleich fängt sie die Feder …",
+    "caught": "Erwischt! Deine Katze hat die Feder gefangen.",
+    "feedbackAway": "Fein — die Feder ist davongelaufen!",
+    "feedbackToward": "Zieh sie von deiner Katze weg, nicht zu ihrem Gesicht hin.",
+    "feedbackPounce": "Toll ausgewichen!",
+    "pullAway": "Feder wegziehen",
+    "pullAwayA11y": "Zieh die Feder von deiner Katze weg",
+    "waveWand": "Angel schwingen",
+    "waveWandA11y": "Schwing die Angel — die Feder entwischt deiner Katze",
+    "holdHint": "Halte deinen Finger auf dem Bildschirm oder dem Knopf unten — die Feder läuft von selbst vor deiner Katze davon.",
+    "holdA11yHint": "Gedrückt halten, damit sich die Feder bewegt.",
+    "stageA11y": "Spielfeld: deine Katze und eine Feder an einer Angel. Zieh die Feder von ihr weg.",
+    "quarterA11y": "Viertel {{n}} des Spiels",
+    "result": {
+      "successTitle": "Was für eine Jagd!",
+      "success": "Deine Katze hat gespielt und die Feder gefangen. Dieses Spiel zählt für heute.",
+      "failTitle": "Dieses Spiel hat nicht gezählt",
+      "storedTitle": "Dieses Spiel ist schon gespeichert",
+      "reasons": {
+        "too_few_moves": "Die Feder muss öfter davonlaufen — zieh sie in der Minute viele Male weg.",
+        "not_spread": "Beweg die Feder die ganze Minute lang, nicht nur einen Teil davon.",
+        "wrong_technique": "Zieh die Feder von deiner Katze weg, wie eine Maus, die davonläuft — nicht in ihr Gesicht.",
+        "missed_pounces": "Wenn deine Katze springt, zieh die Feder schnell weg.",
+        "too_uniform": "Beweg die Feder auf deine eigene Art — kleine Pausen und Starts machen das Spiel lustig.",
+        "unknown": "Versuchen wir es noch einmal."
+      },
+      "escapes_one": "Die Feder ist {{count}}-mal davongelaufen.",
+      "escapes_other": "Die Feder ist {{count}}-mal davongelaufen.",
+      "again": "Nochmal spielen",
+      "done": "Fertig"
+    }
+  },
+  "wandV2": {
+    "title": "Federangel",
+    "preparing": "Deine Katze macht sich bereit …",
+    "ruleLine": "Wenn sie sich duckt, lass los!",
+    "intro": "Zieh die Feder herum. Deine Katze schleicht sich an.",
+    "rules": {
+      "crouch": "Wenn sie sich duckt 👀, lass los.",
+      "pounce": "Sie springt und fängt sie.",
+      "catch": "Eine Katze muss ihre Beute fangen."
+    },
+    "easyIntro": "Die Feder schwebt von selbst. Wenn sie sich duckt 👀, tippe auf »Loslassen!«.",
+    "start": "Jagd starten",
+    "letGo": "Jetzt loslassen!",
+    "fb": {
+      "caught": "Sie hat sie gefangen!"
+    },
+    "saving": "Die Jagd wird gespeichert …",
+    "letGoButton": "Loslassen!",
+    "result": {
+      "success": "Was für eine Jagd!",
+      "again": "Noch eine Jagd?",
+      "counts": "Dieses Spiel zählt für heute.",
+      "stored": "Diese Jagd ist schon gespeichert.",
+      "learn": "Eine Katze muss am Ende ihre Beute fangen – das macht die Jagd zu einer glücklichen.",
+      "againButton": "Noch eine Jagd",
+      "done": "Fertig"
+    },
+    "hint": {
+      "letGo": "Wenn sie sich duckt 👀, lass los."
+    },
+    "a11y": {
+      "crouch": "Sie duckt sich. Lass los.",
+      "pounce": "Sprung!",
+      "field": "Spielfeld mit der Feder",
+      "letGoHint": "Tippe, wenn sich deine Katze duckt.",
+      "progress": "Fänge: {{done}} von {{total}}",
+      "stars": "Sterne: {{stars}} von {{max}}"
+    }
+  },
+  "scoop": {
+    "title": "Katzenklo sauber machen",
+    "intro": "Deine Katze war auf dem Katzenklo. Schaufle jeden Klumpen heraus, damit das Klo sauber bleibt.",
+    "clumpA11y": "Einen Klumpen herausschaufeln",
+    "progress": "Herausgeschaufelt: {{done}} von {{total}}",
+    "nothing": "Das Katzenklo ist sauber — gerade gibt es nichts zu schaufeln.",
+    "dueAt": "Schaufle es spätestens {{when}} aus.",
+    "messNearby": "Neben dem Klo ist auch ein Malheur. Mach es mit dem Putzen-Knopf sauber.",
+    "saving": "Wird gespeichert …",
+    "success": "Super gemacht! Das Katzenklo ist sauber.",
+    "unchanged": "Das Katzenklo war schon sauber.",
+    "done": "Fertig",
+    "game": {
+      "line": "Zieh die Schaufel durch den Sand.",
+      "shakeLine": "Schüttel es in das Sackerl!",
+      "holdLine": "Tippe auf einen Klumpen oder den Knopf.",
+      "button": "Einen Klumpen schaufeln",
+      "fb": "Im Sackerl!"
+    }
+  },
+  "chore": {
+    "grooming": {
+      "title": "Bürste deine Katze",
+      "intro": "Bürste ihr Fell sanft mit dem Finger, Strich für Strich, vom Kopf bis zum Schwanz.",
+      "matted": "Ihr Fell hat einen Knoten. Dieses Bürsten dauert etwas länger ({{seconds}} s) und löst den Knoten.",
+      "week": "Bürsten diese Woche: {{done}} von {{goal}}",
+      "weekDone": "Das ganze Bürsten dieser Woche ist erledigt ✓",
+      "start": "Mit dem Bürsten beginnen",
+      "stroke": "Einmal bürsten",
+      "strokeA11y": "Bürste deine Katze einmal",
+      "stageA11y": "Deine Katze. Streich mit dem Finger über sie, um ihr Fell zu bürsten.",
+      "steps": {
+        "1": "Kopf und Hals",
+        "2": "Rücken",
+        "3": "Seiten und Schwanz"
+      },
+      "result": {
+        "successTitle": "Weich und glänzend!",
+        "success": "Das Fell deiner Katze ist gebürstet. Dieses Bürsten zählt für die Woche.",
+        "failTitle": "Dieses Bürsten hat nicht gezählt"
+      },
+      "brush": {
+        "holdHint": "Halte deinen Finger auf deine Katze oder halte den Knopf unten gedrückt.",
+        "swipeHint": "Wisch mit dem Finger über deine Katze, vom Kopf bis zum Schwanz.",
+        "bar": "Gebürstet: {{percent}} %",
+        "clean": "Das ganze Fell ist gebürstet! Einen Moment …",
+        "action": "Bürsten",
+        "holdA11yHint": "Gedrückt halten, um weiterzubürsten."
+      }
+    },
+    "litter_change": {
+      "title": "Die ganze Streu wechseln",
+      "intro": "Einmal pro Woche kommt die ganze Streu raus: Klo leeren, auswaschen und mit frischer Streu füllen. Schrubb mit dem Finger.",
+      "introPlay": "Einmal pro Woche kommt die ganze Streu raus. Drei Schritte, jeder mit eigener Bewegung: Zieh das Klo zum Mistkübel, reib es sauber und halte das Sackerl gedrückt, um frische Streu einzufüllen.",
+      "play": {
+        "1": "Zieh das Klo zum Mistkübel",
+        "2": "Reib die schmutzigen Stellen weg",
+        "3": "Halte das Streusackerl gedrückt"
+      },
+      "playDone": {
+        "1": "Leer! Gut gemacht!",
+        "2": "Sauber! Gut gemacht!",
+        "3": "Voll bis zur Linie! Gut gemacht!"
+      },
+      "playHold": {
+        "1": "Halte den Knopf „Leeren“ gedrückt",
+        "2": "Halte den Knopf „Waschen“ gedrückt",
+        "3": "Halte den Knopf „Füllen“ gedrückt"
+      },
+      "playButton": {
+        "1": "Leeren",
+        "2": "Waschen",
+        "3": "Füllen"
+      },
+      "playButtonA11y": {
+        "1": "Katzenklo leeren. Gedrückt halten, um die Streu in den Mistkübel zu schütten.",
+        "2": "Katzenklo waschen. Gedrückt halten, um die Flecken wegzureiben.",
+        "3": "Frische Streu einfüllen. Gedrückt halten, um bis zur Linie zu füllen."
+      },
+      "playReadout": {
+        "old": "Alte Streu übrig: {{percent}} %.",
+        "spots": "Schmutzige Stellen übrig: {{n}}.",
+        "fresh": "Frische Streu: {{percent}} % bis zur Linie."
+      },
+      "weekDone": "Der Streuwechsel dieser Woche ist erledigt ✓",
+      "weekOpen": "Wechsle die Streu spätestens {{when}}.",
+      "overdue": "Der Wechsel letzte Woche wurde verpasst, daher riecht das Klo — schaufle schnell, bis du die Streu wechselst.",
+      "start": "Wechsel starten",
+      "stroke": "Einmal schrubben",
+      "strokeA11y": "Das Katzenklo einmal schrubben",
+      "stageA11y": "Das Katzenklo. Schrubb es mit dem Finger.",
+      "steps": {
+        "1": "Klo leeren",
+        "2": "Auswaschen",
+        "3": "Frische Streu einfüllen"
+      },
+      "result": {
+        "successTitle": "Frisch und sauber!",
+        "success": "Die ganze Streu ist frisch. Der Wechsel dieser Woche ist erledigt.",
+        "failTitle": "Der Wechsel hat nicht gezählt"
+      },
+      "scrub": {
+        "holdHint": "Halte deinen Finger auf das Katzenklo oder halte den Knopf unten gedrückt.",
+        "swipeHint": "Schrubb das Katzenklo mit dem Finger.",
+        "bar": "Sauber: {{percent}} %",
+        "clean": "Alles sauber! Warte, bis der Wechsel fertig ist …",
+        "action": "Schrubben",
+        "holdA11yHint": "Gedrückt halten, um weiterzuschrubben."
+      }
+    },
+    "mattedFixed": "Der Knoten ist weg!",
+    "progress": "Striche: {{done}} von {{min}}",
+    "stepA11y": "Schritt {{n}} von 3",
+    "reasons": {
+      "too_few_strokes": "Nächstes Mal ein paar Striche mehr — mach weiter, bis die Zeit um ist.",
+      "not_spread": "Mach alle drei Schritte bis zum Ende.",
+      "too_uniform": "Streich auf deine eigene Art — mal schneller, mal langsamer.",
+      "unknown": "Versuchen wir es noch einmal."
+    },
+    "count": "Striche: {{strokes}}.",
+    "again": "Nochmal versuchen",
+    "done": "Fertig"
+  },
+  "scratching": {
+    "title": "Zum Kratzbaum",
+    "intro": "Deine Katze hat am Sofa gekratzt. Das ist nicht schlimm — Katzen müssen kratzen. Trag sie zu ihrem Kratzbaum und lob sie sofort, wenn sie am Kratzbaum kratzt.",
+    "never": "Schrei sie nie an und bestraf sie nie — zeig ihr einfach den richtigen Platz und lob sie.",
+    "nothing": "Deine Katze hat nichts zerkratzt. Alles gut!",
+    "dueAt": "Zeig ihr spätestens {{when}} den Kratzbaum.",
+    "start": "Zum Kratzbaum tragen",
+    "carrying": "Du trägst sie zum Kratzbaum …",
+    "landed": "Sie kratzt am Kratzbaum — lob sie jetzt!",
+    "praise": "Loben",
+    "praiseA11y": "Lob deine Katze",
+    "waitHint": "Ein bisschen früh — diesmal zählt es nicht, versuch es noch einmal.",
+    "result": {
+      "successTitle": "Gut gemacht!",
+      "success": "Sie liebt ihren Kratzbaum. Das Sofa ist jetzt sicher.",
+      "failTitle": "Versuchen wir es noch einmal",
+      "reasons": {
+        "too_early": "Ein bisschen früh — lob sie, wenn sie am Kratzbaum kratzt.",
+        "too_late": "Ein bisschen spät — lob sie genau dann, wenn sie am Kratzbaum kratzt.",
+        "no_praise": "Sie hat am Kratzbaum gekratzt — lob sie nächstes Mal!",
+        "unknown": "Versuchen wir es noch einmal."
+      },
+      "again": "Nochmal versuchen",
+      "done": "Fertig"
+    },
+    "layer": {
+      "carrying": "Katze wird zum Kratzbaum getragen …",
+      "landed": "Lob die Katze jetzt!",
+      "early": "Ein bisschen früh."
+    }
+  },
+  "errors": {
+    "needs_cleaning": "Mach zuerst das Malheur sauber, dann kannst du das machen.",
+    "needs_scratcher_first": "Trag deine Katze zuerst zum Kratzbaum und lob sie.",
+    "wand_not_available": "Die Federangel ist für dieses Haustier nicht verfügbar.",
+    "wand_quiet_hours": "Deine Katze schläft gerade. Du kannst {{when}} wieder spielen.",
+    "wand_quiet_hours_no_time": "Deine Katze schläft gerade. Spiel nach den Ruhezeiten wieder.",
+    "wand_too_soon": "Deine Katze ruht sich nach dem letzten Spiel aus. Spiel {{when}} wieder.",
+    "wand_too_soon_no_time": "Deine Katze ruht sich nach dem letzten Spiel aus. Spiel etwas später wieder.",
+    "wand_session_active": "Jemand anderes spielt mit deiner Katze. Versuch es {{when}} noch einmal.",
+    "wand_session_active_no_time": "Jemand anderes spielt mit deiner Katze. Versuch es in einer Minute noch einmal.",
+    "wand_day_ending": "Der Tag ist fast vorbei — deine Katze geht schlafen. Spiel morgen wieder!",
+    "wand_session_invalid": "Dieses Spiel gibt es nicht mehr. Starte ein neues.",
+    "wand_session_not_over": "Das Spiel ist noch nicht ganz vorbei. Versuch es noch einmal.",
+    "wand_session_expired": "Das Spiel ist abgelaufen, bevor wir es speichern konnten, daher hat es nicht gezählt. Starte ein neues.",
+    "wand_session_interrupted": "Das Spiel wurde pausiert, daher hat es nicht gezählt. Starte später ein neues.",
+    "wand_invalid_moves": "Beim Zählen ist etwas schiefgelaufen. Starte ein neues Spiel.",
+    "litter_not_available": "Dieses Haustier hat kein Katzenklo.",
+    "litter_change_done": "Du hast die Streu diese Woche schon gewechselt. Der nächste Wechsel ist {{when}}.",
+    "litter_change_done_no_time": "Du hast die Streu diese Woche schon gewechselt. Gut gemacht!",
+    "litter_change_session_active": "Jemand anderes wechselt gerade die Streu. Versuch es {{when}} noch einmal.",
+    "litter_change_session_active_no_time": "Jemand anderes wechselt gerade die Streu. Versuch es in einer Minute noch einmal.",
+    "grooming_not_available": "Diese Katze muss nicht gebürstet werden.",
+    "grooming_done_today": "Deine Katze wurde heute schon gebürstet. Bürste sie {{when}} wieder.",
+    "grooming_done_today_no_time": "Deine Katze wurde heute schon gebürstet. Bürste sie morgen wieder.",
+    "grooming_week_done": "Das ganze Bürsten dieser Woche ist erledigt. Nächstes Bürsten {{when}}.",
+    "grooming_week_done_no_time": "Das ganze Bürsten dieser Woche ist erledigt. Gut gemacht!",
+    "grooming_quiet_hours": "Deine Katze schläft gerade. Bürste sie {{when}}.",
+    "grooming_quiet_hours_no_time": "Deine Katze schläft gerade. Bürste sie nach den Ruhezeiten.",
+    "grooming_session_active": "Jemand anderes bürstet gerade deine Katze. Versuch es {{when}} noch einmal.",
+    "grooming_session_active_no_time": "Jemand anderes bürstet gerade deine Katze. Versuch es in einer Minute noch einmal.",
+    "scratching_not_needed": "Deine Katze hat nichts zerkratzt. Alles gut!",
+    "scratching_session_active": "Jemand anderes trägt deine Katze gerade zum Kratzbaum. Versuch es {{when}} noch einmal.",
+    "scratching_session_active_no_time": "Jemand anderes trägt deine Katze gerade zum Kratzbaum. Versuch es in einer Minute noch einmal.",
+    "care_session_active": "Jemand anderes macht gerade etwas mit deiner Katze. Versuch es {{when}} noch einmal.",
+    "care_session_active_no_time": "Jemand anderes macht gerade etwas mit deiner Katze. Versuch es in einer Minute noch einmal.",
+    "care_session_invalid": "Dieses Spiel gibt es nicht mehr. Starte ein neues.",
+    "care_session_not_over": "Es ist noch nicht ganz vorbei. Versuch es noch einmal.",
+    "care_session_expired": "Die Zeit ist abgelaufen, bevor wir es speichern konnten, daher hat es nicht gezählt. Fang neu an.",
+    "care_session_interrupted": "Das Spiel wurde pausiert, daher hat es nicht gezählt. Fang später neu an.",
+    "care_session_invalid_input": "Beim Zählen ist etwas schiefgelaufen. Fang neu an.",
+    "unknown": "Das geht gerade nicht. Versuch es später noch einmal.",
+    "media_not_ready": "Das Spiel wird noch vorbereitet. Versuch es etwas später noch einmal."
+  },
+  "locked": {
+    "ill": "Deine Katze ist bis {{until}} beim Tierarzt.",
+    "illNoTime": "Deine Katze ist beim Tierarzt.",
+    "game_over": "Deine Katze ist ins Tierheim gekommen. Sprich mit deinen Eltern."
+  },
+  "hud": {
+    "scoop": "Katzenklo",
+    "wand": "Spielen",
+    "scoopA11y": "Katzenklo sauber machen",
+    "wandA11y": "Mit der Federangel spielen",
+    "hints": {
+      "litterClean": "Sauber",
+      "wandCount": "{{done}}/{{goal}}",
+      "wandDone": "Fertig ✓",
+      "scratcherFirst": "Erst Kratzbaum",
+      "asleep": "Schläft",
+      "preparing": "Wird vorbereitet"
+    },
+    "scratcher": "Zum Kratzbaum",
+    "scratcherA11y": "Trag deine Katze zum Kratzbaum und lob sie",
+    "chips": {
+      "grooming": "Bürsten",
+      "groomingA11y": "Bürste deine Katze. Diese Woche: {{done}} von {{goal}}.",
+      "groomingMatted": "Ihr Fell hat einen Knoten — bürste es.",
+      "litterChange": "Streu wechseln",
+      "litterChangeA11y": "Die ganze Streu wechseln (einmal pro Woche)",
+      "litterChangeOverdue": "Das Katzenklo riecht — wechsle die ganze Streu.",
+      "cuddle": "Kuscheln",
+      "cuddleA11y": "Kuschel mit deiner Katze",
+      "pendingA11y": "Kann jetzt gemacht werden."
+    },
+    "litterMess": {
+      "title": "Hoppla, ein Malheur neben dem Katzenklo! Mach es sauber.",
+      "hint": "Tippe auf die Flecken, um sie sauber zu machen."
+    },
+    "firstAid": {
+      "title": "Gut zu wissen",
+      "body": "Eine echte Katze darf nie lange ohne Futter sein. Wenn eine Katze nicht mehr frisst, muss sie bald zum Tierarzt."
+    }
+  },
+  "contract": {
+    "bodyWithBrushing": "Ich verspreche, mich jeden einzelnen Tag gut um meine virtuelle Katze zu kümmern:\n\n• Ich füttere sie zur richtigen Zeit.\n• Ich gebe ihr jeden Tag frisches Wasser.\n• Ich mache jeden Tag ihr Katzenklo sauber und wechsle einmal pro Woche die ganze Streu.\n• Ich spiele jeden Tag mit ihr, damit sie gesund und glücklich bleibt.\n• Ich bürste sie regelmäßig, damit ihr Fell nicht verfilzt.\n• Ich reagiere auf Warnungen, bevor sie krank wird oder ins virtuelle Tierheim muss.\n\nÜbernimmst du diese Verantwortung?"
+  },
+  "parent": {
+    "playDay": "Spielen {{done}}/{{goal}}",
+    "playDayNone": "Keine Spielroutine",
+    "firstAid": {
+      "title": "Gut zu wissen",
+      "body": "Bei einer echten Katze ist Nicht-Fressen ernst: Eine Katze, die nicht mehr frisst, kann eine gefährliche Lebererkrankung (hepatische Lipidose) bekommen. Wenn eine Katze nicht mehr frisst, wenden Sie sich rasch an einen Tierarzt — warten Sie nicht."
+    },
+    "petsMixed": "{{dogs}} · {{cats}}",
+    "openScratching": "{{label}} — bis {{due}} zum Kratzbaum"
+  },
+  "override": {
+    "child": {
+      "hud": {
+        "metrics": {
+          "energy": "Spielen"
+        },
+        "profileSheet": {
+          "title": "Über deine Katze",
+          "openHint": "Zeigt alles über deine Katze"
+        },
+        "loading": "Deine Katze wird geholt …",
+        "loadFailed": "Wir konnten deine Katze nicht laden.",
+        "moods": {
+          "idle": "Fröhlich und verspielt",
+          "playing": "Verspielt",
+          "hungry": "Hungrige Katze",
+          "sleeping": "Ruht sich aus",
+          "low_energy": "Gelangweilt",
+          "sick": "Fühlt sich nicht gut"
+        }
+      },
+      "actions": {
+        "success": {
+          "feed": "Mmh! Deine Katze ist satt.",
+          "water": "Frisches Wasser! Deine Katze hat keinen Durst mehr."
+        },
+        "unchanged": {
+          "feed": "Deine Katze ist schon satt.",
+          "water": "Der Wassernapf ist schon voll."
+        },
+        "emergencyFeed": "Mmh! Deine Katze ist satt. Diese Mahlzeit kam zu spät, daher zählt sie nicht als pünktlich. Die nächste Mahlzeit ist {{when}}.",
+        "emergencyFeedNoTime": "Mmh! Deine Katze ist satt. Diese Mahlzeit kam zu spät, daher zählt sie nicht als pünktlich.",
+        "emergencyFeedCovers": "Mmh! Deine Katze ist satt. Die verpasste Mahlzeit zählt trotzdem als zu spät, aber diese zählt auch als {{window}}. Die nächste Mahlzeit ist {{when}}.",
+        "emergencyFeedCoversNoTime": "Mmh! Deine Katze ist satt. Die verpasste Mahlzeit zählt trotzdem als zu spät, aber diese zählt auch als {{window}}.",
+        "refused": {
+          "alreadyFed": "Deine Katze hat schon gefressen. Du kannst sie {{when}} wieder füttern.",
+          "alreadyFedNoTime": "Deine Katze hat schon gefressen.",
+          "waterDailyLimit": "Deine Katze hat genug frisches Wasser bis morgen. Morgen kannst du nachfüllen!",
+          "needsCleaning": "Mach zuerst hinter deiner Katze sauber!"
+        },
+        "locked": {
+          "ill": "Deine Katze ist bis {{until}} beim Tierarzt.",
+          "illNoTime": "Deine Katze ist beim Tierarzt.",
+          "game_over": "Deine Katze ist ins Tierheim gekommen. Sprich mit deinen Eltern.",
+          "payment_required": "Deine Katze schläft. Deine Eltern wecken sie auf."
+        }
+      },
+      "locked": {
+        "illness": {
+          "title": "Deine Katze ist beim Tierarzt",
+          "body": "Deine Katze ist bis {{until}} beim Tierarzt. Sie braucht ein bisschen Ruhe.",
+          "bodyNoTime": "Deine Katze braucht ein bisschen Ruhe. Sie ist bald wieder da."
+        },
+        "game_over": {
+          "title": "Deine Katze ist im Tierheim",
+          "body": "Deine Katze ist in ein Spiel-Tierheim gekommen. Sprich mit deinen Eltern darüber, neu anzufangen."
+        },
+        "payment_required": {
+          "title": "Deine Katze schläft",
+          "body": "Deine Katze schläft und wartet auf dich. Wenn es so weit ist, wecken sie deine Eltern auf."
+        }
+      },
+      "cleaning": {
+        "title": "Mach hinter deiner Katze sauber!"
+      },
+      "hudError": {
+        "body": "Deiner Katze geht es gut. Versuch es noch einmal."
+      },
+      "rules": {
+        "sleeping": "💤 Deine Katze schläft",
+        "sleepingUntil": "💤 Deine Katze schläft bis {{clock}}"
+      }
+    },
+    "play": {
+      "cuddle": {
+        "invite": "Deine Katze streicht um dich herum. Magst du sie streicheln?",
+        "hint": "Streichle deine Katze sanft mit dem Finger — kurz und weich.",
+        "areaA11y": "Deine Katze. Streichle sie mit dem Finger oder nutze den Knopf unten.",
+        "done": "Deine Katze schnurrt. Danke fürs Kuscheln!"
+      },
+      "mood": {
+        "happy": "Deine Katze ist glücklich"
+      },
+      "unavailable": {
+        "sleeping": "Deine Katze schläft. Kuschel mit ihr, wenn sie aufwacht.",
+        "dirty": "Erst sauber machen, dann kuscheln.",
+        "other": "Du kannst gerade nicht kuscheln.",
+        "sleepingUntil": "Deine Katze schläft bis {{clock}}. Dann könnt ihr kuscheln!"
+      }
+    },
+    "contract": {
+      "screen": {
+        "body": "Ich verspreche, mich jeden einzelnen Tag gut um meine virtuelle Katze zu kümmern:\n\n• Ich füttere sie zur richtigen Zeit.\n• Ich gebe ihr jeden Tag frisches Wasser.\n• Ich mache jeden Tag ihr Katzenklo sauber und wechsle einmal pro Woche die ganze Streu.\n• Ich spiele jeden Tag mit ihr, damit sie gesund und glücklich bleibt.\n• Ich reagiere auf Warnungen, bevor sie krank wird oder ins virtuelle Tierheim muss.\n\nÜbernimmst du diese Verantwortung?",
+        "locked": {
+          "inactive": "Deine Katze ist gerade nicht aktiv. Bitte deine Eltern, die Einstellungen zu prüfen.",
+          "ill": "Deine Katze ist beim Tierarzt. Versuch es bitte später noch einmal."
+        }
+      }
+    },
+    "pet": {
+      "media": {
+        "pending": "Deine Katze macht sich bereit…",
+        "a11y": "Deine Katze ({{breed}})",
+        "pendingParent": "Die Katze wird vorbereitet…"
+      },
+      "album": {
+        "title": "Meine Katze",
+        "empty": "Deine Katze macht sich noch bereit. Ihre Fotos und Videos sind bald hier.",
+        "parentTitle": "Fotos und Videos der Katze"
+      },
+      "growth": {
+        "section": "Wie deine Katze gewachsen ist"
+      },
+      "profile": {
+        "stages": {
+          "puppy": "Kätzchen",
+          "young": "Junge Katze",
+          "adult": "Erwachsene Katze",
+          "senior": "Seniorkatze"
+        },
+        "stagesLower": {
+          "puppy": "ein Kätzchen",
+          "young": "eine junge Katze",
+          "adult": "eine erwachsene Katze",
+          "senior": "eine Seniorkatze"
+        },
+        "origins": {
+          "bought": "Vom Züchter gekauft",
+          "adopted": "Aus dem Tierheim oder von Bekannten adoptiert"
+        }
+      },
+      "mood": {
+        "idle": "Zufrieden",
+        "playing": "Verspielt",
+        "low_energy": "Müde — braucht ein Spiel",
+        "hungry": "Hungrig",
+        "thirsty": "Durstig",
+        "sick": "Krank"
+      }
+    },
+    "push": {
+      "push": {
+        "prePrompt": {
+          "child": {
+            "title": "Darf deine Katze dich rufen?",
+            "message": "Wenn deine Katze Hunger oder Durst hat, ihr Katzenklo sauber gemacht werden muss oder sie spielen will, schicken wir dir eine Benachrichtigung. Während der Schule und in der Nacht (Ruhezeiten) schicken wir nie etwas."
+          }
+        },
+        "channels": {
+          "default": "Katzen-Erinnerungen"
+        },
+        "mealReminder": {
+          "body": "Essenszeit hat begonnen (bis {{end}}). Schau nach, was deine Katze braucht."
+        }
+      }
+    },
+    "family": {
+      "activities": {
+        "fed_pet": "hat die Katze gefüttert",
+        "groomed_pet": "hat die Katze gebürstet"
+      },
+      "reasons": {
+        "game_over": "Die Katze wurde weggenommen — das Spiel ist vorbei.",
+        "phase3_alarm": "Die Katze hat seit über einer Stunde kein Futter, kein Wasser oder keine Reinigung bekommen.",
+        "fell_ill_today": "Die Katze ist heute krank geworden und beim Tierarzt."
+      },
+      "petStatus": {
+        "game_over": "Spiel vorbei — die Katze wurde weggenommen",
+        "awaiting_contract": "Die Katze wartet auf die Unterschrift des Vertrags",
+        "inactive": "Die Katze ist nicht aktiv",
+        "ill": "Die Katze ist beim Tierarzt"
+      },
+      "children": {
+        "deleteErrors": {
+          "paid_challenge": "Dabei wird eine Katze gelöscht, deren 12-Wochen-Challenge gekauft wurde. Setzen Sie das Häkchen, um zu bestätigen, dass der Kauf damit verbraucht ist."
+        }
+      },
+      "systemActivities": {
+        "pet_coat_matted": "Das Fell der Katze ist verfilzt"
+      }
+    },
+    "parent": {
+      "dashboard": {
+        "counts": {
+          "dogs_one": "{{count}} Katze",
+          "dogs_other": "{{count}} Katzen"
+        }
+      },
+      "addChild": {
+        "joinPet": "Einer Katze beitreten: {{label}}",
+        "joinPetHintNames": "Wird schon von {{names}} gepflegt. Eine gemeinsame Katze — jedes Kind hat seine eigenen Punkte.",
+        "joinPetHint": "Eine gemeinsame Katze — jedes Kind hat seine eigenen Punkte.",
+        "stepLines": {
+          "new_pet": {
+            "finish": "Ihr Kind unterschreibt den Verantwortungsvertrag und die Katze wird geboren."
+          },
+          "join_pet": {
+            "finish": "Ihr Kind unterschreibt seinen eigenen Verantwortungsvertrag und kann sich dann um die Katze kümmern."
+          },
+          "relogin": {
+            "finish": "Die Katze und der Fortschritt bleiben gleich."
+          }
+        },
+        "pairedBody": {
+          "new_pet": "{{name}} kann jetzt auf seinem Handy den Verantwortungsvertrag unterschreiben — dann wird die Katze geboren.",
+          "join_pet": "{{name}} kann jetzt seinen eigenen Verantwortungsvertrag unterschreiben und sich dann um die Katze kümmern.",
+          "relogin": "{{name}} ist auf dem neuen Gerät angemeldet. Die Katze ist noch dieselbe."
+        },
+        "errors": {
+          "pet_not_joinable": "Dieser Katze kann man nicht mehr beitreten. Wählen Sie ein anderes Haustier oder ein neues.",
+          "invalid_profile": "Die Katzenwahl konnte nicht gespeichert werden. Bitte wählen Sie noch einmal.",
+          "challenge_requires_paid_breed": "Die 12-Wochen-Challenge braucht eine kostenpflichtige Rasse. Die Hauskatze ist die Katze des kostenlosen Tarifs — wählen Sie eine andere Rasse oder den kostenlosen Tarif."
+        },
+        "changeDog": "Eine andere Katze wählen",
+        "editDog": "Katze ändern",
+        "previousChoicePin": "Dieser Code gilt noch für die vorherige Katzenwahl. Erstellen Sie einen neuen Code für die neue Wahl."
+      },
+      "childDetail": {
+        "album": "Alle Videos der Katze"
+      },
+      "childCard": {
+        "pet": "Katze",
+        "awaitingContract": "Die Katze wartet darauf, dass {{name}} den Verantwortungsvertrag unterschreibt.",
+        "metrics": {
+          "energy": "Spielen"
+        }
+      },
+      "petControls": {
+        "confirmStop": "Spiel pausieren? Die Katze friert ein und Ihr Kind kann nichts tun, bis Sie das Spiel fortsetzen.",
+        "confirmStopFor": "Spiel für {{names}} pausieren? Die Katze friert ein und Ihr Kind kann nichts tun, bis Sie das Spiel fortsetzen.",
+        "confirmResume": "Spiel fortsetzen? Die Katze taut auf und Ihr Kind kann sich wieder um sie kümmern.",
+        "errors": {
+          "not_found": "Diese Katze gehört nicht mehr zu den aktiven Haustieren der Familie."
+        }
+      }
+    },
+    "account": {
+      "counts": {
+        "dogs_one": "{{count}} Katze",
+        "dogs_other": "{{count}} Katzen"
+      },
+      "card": {
+        "deleteErrors": {
+          "paid_challenge": "Dabei wird eine Katze gelöscht, deren 12-Wochen-Challenge gekauft wurde. Setzen Sie das Häkchen, um zu bestätigen, dass der Kauf damit verbraucht ist."
+        }
+      },
+      "deletionForm": {
+        "paidWarning": "Für diese Katze wurde eine 12-Wochen-Challenge gekauft. Wenn Sie sie löschen, ist der Kauf verbraucht — für eine neue Katze muss die Challenge erneut gekauft werden."
+      }
+    },
+    "paywall": {
+      "banner": {
+        "paymentRequired": "Die 12-Wochen-Challenge ({{names}}) beginnt, wenn Sie sie kaufen. Bis dahin wartet die Katze sicher: Ihre Bedürfnisse sinken nicht und nichts geht verloren."
+      },
+      "entry": {
+        "buyA11y": "Die 12-Wochen-Challenge für die Katze von {{name}} kaufen",
+        "rowWaiting_one": "{{count}} Katze wartet auf einen Kauf",
+        "rowWaiting_other": "{{count}} Katzen warten auf einen Kauf",
+        "rowAllPaid": "Keine Katze wartet auf einen Kauf. Hier können Sie auch Käufe auf einem neuen Handy wiederherstellen."
+      },
+      "challenge": {
+        "intro": "In 12 Wochen zeigt die Challenge, ob Ihr Kind für eine echte Katze bereit ist. Ein Kauf gilt für eine Katze.",
+        "includes": {
+          "media": "Eine personalisierte KI-Katze mit einem Video für jeden Zustand"
+        },
+        "honest": "Einmaliger Kauf um {{price}} für eine Katze. Kein Abo und keine automatische Abbuchung: Die Challenge beginnt, sobald Sie sie kaufen. Möchten Sie es zuerst ausprobieren? Die Hauskatze ist für immer kostenlos.",
+        "honestNoPrice": "Einmaliger Kauf für eine Katze. Kein Abo und keine automatische Abbuchung: Die Challenge beginnt, sobald Sie sie kaufen. Möchten Sie es zuerst ausprobieren? Die Hauskatze ist für immer kostenlos.",
+        "petsTitle": "Katzen, die auf die Challenge warten",
+        "unborn": "Noch nicht geboren. Kaufen Sie die Challenge jetzt, und die Katze startet, sobald der Vertrag unterschrieben ist.",
+        "paused": "Das Spiel ist pausiert. Die Katze ist sicher und der Fortschritt bleibt erhalten.",
+        "allPaid": "Keine Katze wartet auf einen Kauf. Alle Challenges sind freigeschaltet.",
+        "honestTrial": "Einmaliger Kauf um {{price}} für eine Katze. Kein Abo und keine automatische Zahlung. Die Gratis-Testtage zählen zur Challenge.",
+        "honestTrialNoPrice": "Einmaliger Kauf für eine Katze. Kein Abo und keine automatische Zahlung. Die Gratis-Testtage zählen zur Challenge."
+      },
+      "result": {
+        "restoredNoCredit": "Ihre Käufe wurden wiederhergestellt, aber es gibt keine unbenutzte Challenge. Jede Challenge gilt für eine Katze.",
+        "refused": "Diese Katze braucht keine Challenge (kostenloser Tarif oder bereits bezahlt)."
+      },
+      "upgradeReminder": {
+        "body": "{{child}} kümmert sich seit 7 Tagen um {{name}}. Zeit für den echten Test?",
+        "bodyNoName": "{{child}} kümmert sich seit 7 Tagen um die Katze. Zeit für den echten Test?",
+        "bodyNoChild": "Ihr Kind kümmert sich seit 7 Tagen um {{name}}. Zeit für den echten Test?",
+        "bodyNoChildNoName": "Ihr Kind kümmert sich seit 7 Tagen um die Katze. Zeit für den echten Test?",
+        "hint": "Sie können die 12-Wochen-Challenge mit derselben Katze starten: ein Programm Woche für Woche, ein Zertifikat und der vollständige Verlauf."
+      }
+    },
+    "wishes": {
+      "parent": {
+        "bundleA11y": "Willkommenspaket (Korb, Näpfe und Plüschmaus) für {{pet}} um {{price}} kaufen",
+        "bundleContents": "Paket für {{pet}}: Korb, Näpfe und Plüschmaus"
+      }
+    }
+  },
+  "account": {
+    "whatMixed": "Ihr Konto, {{children}}, {{dogs}} und {{cats}},"
+  },
+  "mixed": {
+    "paywall": {
+      "banner": {
+        "paymentRequired": "Die 12-Wochen-Challenge ({{names}}) beginnt, wenn Sie sie kaufen. Bis dahin wartet jedes Haustier sicher: Seine Bedürfnisse sinken nicht und nichts geht verloren."
+      },
+      "entry": {
+        "rowWaiting_one": "{{count}} Haustier wartet auf einen Kauf",
+        "rowWaiting_other": "{{count}} Haustiere warten auf einen Kauf",
+        "rowAllPaid": "Kein Haustier wartet auf einen Kauf. Hier können Sie auch Käufe auf einem neuen Handy wiederherstellen."
+      },
+      "challenge": {
+        "intro": "In 12 Wochen zeigt die Challenge, ob Ihr Kind für ein echtes Haustier bereit ist. Ein Kauf gilt für ein Haustier.",
+        "includes": {
+          "media": "Ein personalisiertes KI-Haustier mit einem Video für jeden Zustand"
+        },
+        "honest": "Einmaliger Kauf um {{price}} für ein Haustier. Kein Abo und keine automatische Abbuchung: Die Challenge beginnt, sobald Sie sie kaufen. Möchten Sie es zuerst ausprobieren? Die kostenlosen Rassen (Mischling und Hauskatze) sind für immer kostenlos.",
+        "honestNoPrice": "Einmaliger Kauf für ein Haustier. Kein Abo und keine automatische Abbuchung: Die Challenge beginnt, sobald Sie sie kaufen. Möchten Sie es zuerst ausprobieren? Die kostenlosen Rassen (Mischling und Hauskatze) sind für immer kostenlos.",
+        "petsTitle": "Haustiere, die auf die Challenge warten",
+        "allPaid": "Kein Haustier wartet auf einen Kauf. Alle Challenges sind freigeschaltet.",
+        "honestTrial": "Einmaliger Kauf um {{price}} für ein Haustier. Kein Abo und keine automatische Zahlung. Die Gratis-Testtage zählen zur Challenge.",
+        "honestTrialNoPrice": "Einmaliger Kauf für ein Haustier. Kein Abo und keine automatische Zahlung. Die Gratis-Testtage zählen zur Challenge."
+      },
+      "result": {
+        "restoredNoCredit": "Ihre Käufe wurden wiederhergestellt, aber es gibt keine unbenutzte Challenge. Jede Challenge gilt für ein Haustier."
+      }
+    },
+    "family": {
+      "children": {
+        "deleteErrors": {
+          "paid_challenge": "Dabei wird ein Haustier gelöscht, dessen 12-Wochen-Challenge gekauft wurde. Setzen Sie das Häkchen, um zu bestätigen, dass der Kauf damit verbraucht ist."
+        }
+      }
+    },
+    "account": {
+      "card": {
+        "deleteErrors": {
+          "paid_challenge": "Dabei wird ein Haustier gelöscht, dessen 12-Wochen-Challenge gekauft wurde. Setzen Sie das Häkchen, um zu bestätigen, dass der Kauf damit verbraucht ist."
+        }
+      },
+      "deletionForm": {
+        "paidWarning": "Für dieses Haustier wurde eine 12-Wochen-Challenge gekauft. Wenn Sie es löschen, ist der Kauf verbraucht — für ein neues Haustier muss die Challenge erneut gekauft werden."
+      }
+    }
+  }
+}

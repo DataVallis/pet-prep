@@ -33,12 +33,13 @@ export const SIGNUP_STRINGS = strings('auth', 'signup', {
 
 /**
  * Legal texts on petprep.si, in the app's language (English pages have no prefix, Slovenian
- * pages live under /sl/). Google Play review opens the privacy link in the app, so an English
+ * pages live under /sl/, German under /de/). Google Play review opens the privacy link in the app, so an English
  * app must open the English policy (2026-10-22, Play rejection "missing Health Data disclosure").
  */
 const LEGAL_URLS = {
   en: { terms: 'https://petprep.si/terms', privacy: 'https://petprep.si/privacy' },
   sl: { terms: 'https://petprep.si/sl/pogoji', privacy: 'https://petprep.si/sl/zasebnost' },
+  de: { terms: 'https://petprep.si/de/nutzungsbedingungen', privacy: 'https://petprep.si/de/datenschutz' },
 } as const;
 
 export function termsUrl(): string {

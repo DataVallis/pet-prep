@@ -1,11 +1,12 @@
 /**
- * App language (M1-18): English is the default, Slovenian the second language; more follow.
+ * App language (M1-18): English is the default, Slovenian the second language, German (Austria,
+ * `de-AT`) the third (2026-12-13); more follow.
  * Resolution order: the user's explicit choice (SecureStore) → the device's preferred
  * languages (first supported one) → English.
  * Pure helpers only — the i18next instance lives in `./index.ts`.
  */
 
-export const SUPPORTED_LANGUAGES = ['en', 'sl'] as const;
+export const SUPPORTED_LANGUAGES = ['en', 'sl', 'de'] as const;
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
 
 export const DEFAULT_LANGUAGE: Language = 'en';
@@ -14,12 +15,14 @@ export const DEFAULT_LANGUAGE: Language = 'en';
 export const LANGUAGE_NAMES: Record<Language, string> = {
   en: 'English',
   sl: 'Slovenščina',
+  de: 'Deutsch',
 };
 
 /** BCP-47 tag sent to the API (`Accept-Language`) and used for `Intl` formatting. */
 export const LANGUAGE_TAGS: Record<Language, string> = {
   en: 'en-GB',
   sl: 'sl-SI',
+  de: 'de-AT',
 };
 
 export const LANGUAGE_STORE_KEY = 'petprep.language';

@@ -515,7 +515,7 @@ class VetRecoveryService
     {
         $l = app()->getLocale();
 
-        return in_array($l, ['sl', 'en'], true) ? $l : 'en';
+        return in_array($l, ['sl', 'en', 'de'], true) ? $l : 'en';
     }
 
     // ──────────────────────────────────────────────────────────────

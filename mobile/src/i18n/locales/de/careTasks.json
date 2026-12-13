@@ -1,0 +1,212 @@
+{
+  "common": {
+    "starting": "Dein Hund macht sich bereit …",
+    "finishing": "Wird gespeichert …",
+    "again": "Nochmal versuchen",
+    "done": "Fertig",
+    "noPenalty": "Kein Problem — es passiert nichts Schlimmes. Du kannst es gleich noch einmal versuchen.",
+    "stored": "Das ist schon gespeichert. So ist es gelaufen.",
+    "progress": "{{done}} / {{min}}",
+    "count": "Gezählt: {{strokes}}",
+    "stepA11y": "Schritt {{n}}",
+    "reasons": {
+      "too_few_strokes": "Diesmal nicht ganz genug. Versuch es noch einmal — langsam und sanft.",
+      "not_spread": "Jeder Schritt braucht ein bisschen Pflege. Mach nächstes Mal bis zum Ende weiter.",
+      "too_uniform": "Machen wir es von Hand, schön ruhig. Versuch es noch einmal.",
+      "unknown": "Das hat diesmal nicht gezählt. Versuch es noch einmal."
+    },
+    "brush": {
+      "holdHint": "Halte deinen Finger auf deinen Hund oder halte den Knopf unten gedrückt.",
+      "swipeHint": "Wisch sanft mit dem Finger hin und her.",
+      "bar": "Erledigt: {{percent}} %",
+      "clean": "Alles sauber! Einen Moment …",
+      "action": "Sauber machen",
+      "holdA11yHint": "Gedrückt halten, um weiterzumachen."
+    },
+    "nails": {
+      "hint": "Tippe jede Kralle einmal an — nur ganz die Spitze.",
+      "holdHint": "Halte den Knopf gedrückt: Er schneidet eine Kralle nach der anderen.",
+      "clawA11y": "Kralle {{n}} von {{total}}",
+      "clawDoneA11y": "Kralle {{n}} von {{total}}, geschnitten",
+      "next": "Nächste Kralle schneiden",
+      "nextA11yHint": "Schneidet die nächste Kralle. Gedrückt halten, um weiterzumachen.",
+      "allDone": "Alle Krallen geschnitten! Einen Moment …",
+      "leftPaw": "Linke Vorderpfote",
+      "rightPaw": "Rechte Vorderpfote",
+      "layerHint": "Tippe jede Kralle einmal an.",
+      "layerDone": "Alle Krallen geschnitten!"
+    }
+  },
+  "tasks": {
+    "tooth_brushing": {
+      "title": "Zähne putzen",
+      "chipA11y": "Putz deinem Hund die Zähne.",
+      "intro": "Die Rasse deines Hundes braucht Zähneputzen. Putz sanft mit einer Hundezahnbürste — nimm nie Zahnpasta für Menschen.",
+      "start": "Mit dem Putzen beginnen",
+      "stroke": "Einmal putzen",
+      "strokeA11y": "Die Zähne einmal putzen",
+      "stageA11y": "Das Maul deines Hundes. Wisch, um die Zähne zu putzen.",
+      "steps": {
+        "1": "Vorderzähne",
+        "2": "Linke Seite",
+        "3": "Rechte Seite"
+      },
+      "successTitle": "Blitzblanke Zähne!",
+      "success": "Gut gemacht — saubere Zähne halten deinen Hund gesund.",
+      "failTitle": "Fast"
+    },
+    "fold_cleaning": {
+      "title": "Falten auswischen",
+      "chipA11y": "Wisch die Hautfalten deines Hundes aus.",
+      "intro": "Die Rasse deines Hundes hat Hautfalten, die sanft gereinigt werden müssen. Wisch sie weich mit einem feuchten Tuch aus und tupf sie dann trocken.",
+      "start": "Mit dem Auswischen beginnen",
+      "stroke": "Einmal wischen",
+      "strokeA11y": "Die Falten einmal auswischen",
+      "stageA11y": "Das Gesicht deines Hundes. Wisch, um die Falten zu reinigen.",
+      "steps": {
+        "1": "Über der Nase",
+        "2": "Wangen",
+        "3": "Trocken tupfen"
+      },
+      "successTitle": "Sauber und trocken!",
+      "success": "Gut gemacht — saubere, trockene Falten halten die Haut gesund.",
+      "failTitle": "Fast"
+    },
+    "ear_cleaning": {
+      "title": "Ohren reinigen",
+      "chipA11y": "Schau dir die Ohren deines Hundes an und reinige sie.",
+      "intro": "Bei der Rasse deines Hundes müssen die Ohren kontrolliert und gereinigt werden. Schau hinein und wisch dann nur das äußere Ohr sanft aus — steck nie etwas ins Ohr.",
+      "start": "Mit dem Reinigen beginnen",
+      "stroke": "Einmal wischen",
+      "strokeA11y": "Das Ohr einmal auswischen",
+      "stageA11y": "Die Ohren deines Hundes. Wisch, um sie zu reinigen.",
+      "steps": {
+        "1": "Linkes Ohr",
+        "2": "Rechtes Ohr",
+        "3": "Ein letzter Blick"
+      },
+      "successTitle": "Saubere Ohren!",
+      "success": "Gut gemacht — du hast beide Ohren kontrolliert und gereinigt.",
+      "failTitle": "Fast"
+    },
+    "nail_trim": {
+      "title": "Krallen schneiden",
+      "chipA11y": "Schneide deinem Hund die Krallen.",
+      "intro": "Bei der Rasse deines Hundes müssen die Krallen geschnitten werden. In echt hilft ein Erwachsener: nur ganz die Spitze, nie den rosa Teil.",
+      "start": "Mit dem Schneiden beginnen",
+      "stroke": "Eine Kralle schneiden",
+      "strokeA11y": "Die nächste Kralle schneiden",
+      "stageA11y": "Die Vorderpfoten deines Hundes. Tippe jede Kralle an.",
+      "steps": {
+        "1": "Jede Kralle",
+        "2": "Jede Kralle",
+        "3": "Jede Kralle"
+      },
+      "successTitle": "Krallen geschnitten!",
+      "success": "Gut gemacht — kurze Krallen machen das Gehen angenehm.",
+      "failTitle": "Fast"
+    }
+  },
+  "period": {
+    "open": {
+      "week": "Diese Woche: {{done}} von {{goal}}",
+      "twoWeeks": "Diese zwei Wochen: {{done}} von {{goal}}",
+      "month": "Diesen Monat: {{done}} von {{goal}}",
+      "longer": "Diesmal: {{done}} von {{goal}}"
+    },
+    "done": {
+      "week": "Diese Woche alles erledigt ✓",
+      "twoWeeks": "Für diese zwei Wochen alles erledigt ✓",
+      "month": "Diesen Monat alles erledigt ✓",
+      "longer": "Fürs Erste alles erledigt ✓"
+    }
+  },
+  "frequency": {
+    "daily": "jeden Tag",
+    "perWeek_one": "einmal pro Woche",
+    "perWeek_other": "{{count}}-mal pro Woche",
+    "perMonth_one": "einmal im Monat",
+    "perMonth_other": "{{count}}-mal im Monat",
+    "everyMonths_one": "jeden Monat",
+    "everyMonths_other": "alle {{count}} Monate",
+    "everyWeeks_one": "jede Woche",
+    "everyWeeks_other": "alle {{count}} Wochen",
+    "everyDays_one": "jeden Tag",
+    "everyDays_other": "alle {{count}} Tage"
+  },
+  "errors": {
+    "care_task_not_available": "Dein Hund braucht das gerade nicht.",
+    "care_task_period_done": "Fürs Erste ist alles erledigt. Das nächste Mal ist {{when}}.",
+    "care_task_period_done_no_time": "Fürs Erste ist alles erledigt. Gut gemacht!",
+    "care_task_done_today": "Für heute erledigt. Wieder {{when}}.",
+    "care_task_done_today_no_time": "Für heute erledigt. Morgen wieder.",
+    "care_task_quiet_hours": "Dein Hund schläft gerade. Lass ihn ausruhen — du kannst es {{when}} machen.",
+    "care_task_quiet_hours_no_time": "Dein Hund schläft gerade. Lass ihn ausruhen — du kannst es nach den Ruhezeiten machen.",
+    "care_task_session_active": "Jemand anderes macht das gerade mit deinem Hund. Versuch es {{when}}.",
+    "care_task_session_active_no_time": "Jemand anderes macht das gerade mit deinem Hund. Versuch es etwas später."
+  },
+  "heat": {
+    "title": "Zu heiß für einen Spaziergang",
+    "text": "Es ist Sommer und Mittagszeit. Mit seinem flachen Gesicht verträgt dein Hund Hitze schlecht — geh am kühlen Morgen oder Abend spazieren und nimm Wasser mit.",
+    "short": "☀️ Zu heiß — geh morgens oder abends spazieren"
+  },
+  "guide": {
+    "child": {
+      "tooth_brushing": "Putz ihm {{frequency}} die Zähne.",
+      "fold_cleaning": "Wisch {{frequency}} seine Hautfalten aus.",
+      "ear_cleaning": "Kontrollier und reinige {{frequency}} seine Ohren.",
+      "nail_trim": "Schneide ihm {{frequency}} die Krallen.",
+      "groomer_visit": "Ein Erwachsener bringt ihn {{frequency}} zum Hundefriseur.",
+      "bath": "Ein Erwachsener badet ihn {{frequency}}.",
+      "heat": "Im Sommer ({{months}}) keine Spaziergänge zwischen {{from}} und {{to}} — geh am kühlen Morgen oder Abend."
+    },
+    "parent": {
+      "tooth_brushing": "Ihr Kind putzt ihm {{frequency}} die Zähne.",
+      "fold_cleaning": "Ihr Kind wischt {{frequency}} seine Hautfalten aus.",
+      "ear_cleaning": "Ihr Kind kontrolliert und reinigt {{frequency}} seine Ohren.",
+      "nail_trim": "Ihr Kind schneidet ihm {{frequency}} die Krallen.",
+      "groomer_visit": "Erinnerung für Sie: ein professioneller Hundefriseur {{frequency}} — bestätigen Sie es in der App.",
+      "bath": "Erinnerung für Sie: ein Bad {{frequency}} — bestätigen Sie es in der App.",
+      "heat": "Im Sommer ({{months}}) warnt die App vor einem Spaziergang zwischen {{from}} und {{to}}."
+    },
+    "months": {
+      "north": "Juni–August",
+      "south": "Dezember–Februar"
+    }
+  },
+  "parent": {
+    "title": "Pflege-Erinnerungen",
+    "note": "Erinnerungen für Sie. Sie zählen nicht zum Care Score.",
+    "tasks": {
+      "groomer_visit": "Professioneller Hundefriseur",
+      "bath": "Bad"
+    },
+    "every": "Empfohlen {{frequency}}",
+    "dueBy": "Fällig bis {{when}}",
+    "doneOn": "Erledigt ✓ {{when}}",
+    "confirm": "Als erledigt markieren",
+    "confirmA11y": "Für diesen Zeitraum als erledigt markieren",
+    "error": "Das hat nicht geklappt. Versuchen Sie es noch einmal.",
+    "reportTitle": "Pflege-Erinnerungen (für Eltern)",
+    "status": {
+      "done": "erledigt",
+      "open": "offen",
+      "not_done": "nicht erledigt"
+    }
+  },
+  "report": {
+    "tooth_brushing": "Zähne putzen",
+    "fold_cleaning": "Falten auswischen",
+    "ear_cleaning": "Ohren reinigen",
+    "nail_trim": "Krallen schneiden"
+  },
+  "timeline": {
+    "brushed_teeth": "Zähne geputzt",
+    "cleaned_folds": "Falten ausgewischt",
+    "cleaned_ears": "Ohren gereinigt",
+    "trimmed_nails": "Krallen geschnitten",
+    "parent_groomer_visit": "Besuch beim Hundefriseur",
+    "parent_bathed_pet": "Bad",
+    "by": "{{text}} · {{child}}"
+  }
+}

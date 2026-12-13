@@ -35,7 +35,8 @@
     "language": "Jezik certifikata",
     "languages": {
       "en": "English",
-      "sl": "Slovenščina"
+      "sl": "Slovenščina",
+      "de": "Deutsch"
     },
     "childName": "Ime otroka na certifikatu",
     "petName": "Ime ljubljenčka",

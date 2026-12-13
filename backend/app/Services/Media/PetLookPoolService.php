@@ -124,7 +124,11 @@ class PetLookPoolService
             return [];
         }
 
-        $label = $locale === 'sl' ? 'Videz' : 'Look';
+        $label = match ($locale) {
+            'sl' => 'Videz',
+            'de' => 'Aussehen',
+            default => 'Look',
+        };
         $media = app(PetMediaService::class);
         $expires = $media->urlExpiry();
         $rows = [];

@@ -449,6 +449,11 @@ describe('parent API', function () {
         expect($again->json())->toMatchArray(['number' => 'PP-2026-000001', 'care_score' => 86, 'locale' => 'en', 'child_name' => 'Maja'])
             ->and($again->json('completed_at'))->toBe($res->json('completed_at'))
             ->and(Storage::disk('certificates')->allFiles())->toBe([$pet->id.'/certificate-'.$row->id.'.pdf']);
+
+        // German (2026-12-13): same number, the stored language follows the parent's choice.
+        $de = certGenerate($parent, $row, ['locale' => 'de', 'child_name' => 'Lena', 'pet_name' => 'Bello'])->assertOk();
+        expect($de->json())->toMatchArray(['number' => 'PP-2026-000001', 'locale' => 'de', 'child_name' => 'Lena'])
+            ->and(CertificatePdfRenderer::pageCount(Storage::disk('certificates')->get($row->refresh()->pdf_path)))->toBe(1);
     });
 
     it('answers generate and the list on the pet\'s own clock (David 2026-11-09, QA #891 M2)', function () {
@@ -476,9 +481,9 @@ describe('parent API', function () {
         expect(CertificatePdfRenderer::sentenceKey('cat'))->toBe('sentence_cat')
             ->and(CertificatePdfRenderer::sentenceKey('dog'))->toBe('sentence')
             ->and(CertificatePdfRenderer::sentenceKey(null))->toBe('sentence');
-        foreach (['en', 'sl'] as $locale) {
-            expect(trans('certificate.sentence_cat', [], $locale))->not->toMatch('/walk|sprehod/iu')->toMatch('/litter|stranišč/iu')
-                ->and(trans('certificate.sentence', [], $locale))->toMatch('/walks|sprehodi/u');
+        foreach (['en', 'sl', 'de'] as $locale) {
+            expect(trans('certificate.sentence_cat', [], $locale))->not->toMatch('/walk|sprehod|gassi|spazier/iu')->toMatch('/litter|stranišč|katzenklo/iu')
+                ->and(trans('certificate.sentence', [], $locale))->toMatch('/walks|sprehodi|Gassigehen/u');
         }
 
         [$parent, $child, $pet] = certFamily();
@@ -554,7 +559,7 @@ describe('parent API', function () {
         certTick(CERT_DONE);
         $row = certRow($pet, $child);
 
-        certGenerate($parent, $row, ['locale' => 'de'])->assertStatus(422)->assertJsonPath('codes.locale', 'locale_invalid');
+        certGenerate($parent, $row, ['locale' => 'fr'])->assertStatus(422)->assertJsonPath('codes.locale', 'locale_invalid');
         certGenerate($parent, $row, ['child_name' => str_repeat('a', 31)])->assertStatus(422)->assertJsonPath('reason', 'name_too_long');
         certGenerate($parent, $row, ['child_name' => ''])->assertStatus(422)->assertJsonPath('codes.child_name', 'name_invalid');
         certGenerate($parent, $row, ['pet_name' => 'Luna2'])->assertStatus(422)->assertJsonPath('codes.pet_name', 'name_invalid');
@@ -717,7 +722,7 @@ describe('privacy', function () {
 
 describe('texts', function () {
     it('has a breed name in every language for every breed', function () {
-        foreach (['en', 'sl'] as $locale) {
+        foreach (['en', 'sl', 'de'] as $locale) {
             foreach (BreedType::cases() as $breed) {
                 expect(ChallengeCertificateService::breedLabel($breed->value, $locale))->not->toBe($breed->value);
             }

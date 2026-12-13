@@ -18,7 +18,13 @@
 */
 
 return [
-    'supported' => ['en', 'sl'],
+    'supported' => ['en', 'sl', 'de'],
+
+    /*
+    | Languages of the superadmin panel (/admin). German (2026-12-13) is an app
+    | language only; the panel stays English / Slovenian (lang/<code>/admin.php).
+    */
+    'admin' => ['en', 'sl'],
 
     'default' => 'en',
 

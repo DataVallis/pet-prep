@@ -1,0 +1,67 @@
+{
+  "confirmWord": "LÖSCHEN",
+  "exportFile": "petprep-export-{{date}}.json",
+  "exportFileUndated": "petprep-export.json",
+  "counts": {
+    "childProfiles_one": "{{count}} Kinderprofil",
+    "childProfiles_other": "{{count}} Kinderprofile",
+    "dogs_one": "{{count}} Hund",
+    "dogs_other": "{{count}} Hunde"
+  },
+  "card": {
+    "title": "Konto",
+    "exportButton": "Meine Daten exportieren",
+    "exportHint": "Alle Daten Ihrer Familie in einer JSON-Datei (Kinder, Haustiere, Protokoll, Verträge, Punkte). Links zu Bildern und Videos funktionieren etwa eine Stunde lang.",
+    "exportDone": "Ihr Export ist fertig.",
+    "deleteButton": "Konto löschen",
+    "deleteSubmit": "Endgültig löschen",
+    "lastParentLines": {
+      "intro": "Sie sind der einzige Elternteil in der Familie, daher wird die GANZE Familie gelöscht:",
+      "what": "Ihr Konto, {{children}} und {{pets}},",
+      "records": "mit allen Verträgen (Unterschriften), dem Pflegeprotokoll, den Punkten sowie den Bildern und Videos der Haustiere,",
+      "devices": "und jedes Gerät (auch die der Kinder) wird abgemeldet."
+    },
+    "otherParentStaysLines": {
+      "account": "Nur Ihr Konto wird gelöscht und Ihre Geräte werden abgemeldet.",
+      "family": "Die Familie, die Kinder und die Haustiere bleiben beim anderen Elternteil."
+    },
+    "exportFirst": "Tipp: Exportieren Sie Ihre Daten vor dem Löschen.",
+    "deleteErrors": {
+      "invalid_password": "Das Passwort ist falsch.",
+      "protected": "Dieses Konto kann nicht in der App gelöscht werden.",
+      "not_found": "Das Konto wurde nicht gefunden.",
+      "throttled": "Zu viele falsche Passwörter. Bitte versuchen Sie es in 15 Minuten noch einmal.",
+      "invalid": "Geben Sie Ihr Passwort ein und bestätigen Sie das Löschen.",
+      "unknown": "Wir wissen nicht, ob das Löschen geklappt hat — prüfen Sie es, indem Sie sich erneut anmelden.",
+      "server": "Das Löschen hat nicht geklappt. Es wurde nichts gelöscht — bitte versuchen Sie es noch einmal.",
+      "paid_challenge": "Dabei wird ein Hund gelöscht, dessen 12-Wochen-Challenge gekauft wurde. Setzen Sie das Häkchen, um zu bestätigen, dass der Kauf damit verbraucht ist.",
+      "reauth_required": "Die Bestätigung der Anmeldung ist abgelaufen oder passt nicht zu diesem Konto. Es wurde nichts gelöscht — bestätigen Sie noch einmal.",
+      "provider_unavailable": "Der Anmeldedienst ist gerade nicht erreichbar. Es wurde nichts gelöscht — versuchen Sie es gleich noch einmal."
+    },
+    "exportErrors": {
+      "too_large": "Es sind zu viele Daten, um sie in der App zu exportieren. Bitte wenden Sie sich an den Support.",
+      "too_large_to_share": "Der Export ist zu groß, um ihn als Text zu teilen. Der Export in eine Datei ist in Arbeit — wenden Sie sich bis dahin bitte an den Support.",
+      "throttled": "Sie können dreimal pro Stunde exportieren. Bitte versuchen Sie es später noch einmal.",
+      "offline": "Der Server ist nicht erreichbar. Bitte versuchen Sie es noch einmal.",
+      "server": "Der Export hat nicht geklappt. Bitte versuchen Sie es noch einmal."
+    }
+  },
+  "deletionForm": {
+    "passwordLabel": "Ihr Passwort",
+    "passwordPlaceholder": "Ihr Anmeldepasswort",
+    "confirmLabel": "Zur Bestätigung tippen Sie {{word}}",
+    "cancel": "Abbrechen",
+    "irreversible": "Das Löschen erfolgt sofort und kann nicht rückgängig gemacht werden.",
+    "paidWarning": "Für diesen Hund wurde eine 12-Wochen-Challenge gekauft. Wenn Sie ihn löschen, ist der Kauf verbraucht — für einen neuen Hund muss die Challenge erneut gekauft werden.",
+    "paidAck": "Ich verstehe: Der Kauf ist verbraucht und wird nicht erstattet.",
+    "reauth": {
+      "googleHint": "Zur Bestätigung melden Sie sich erneut mit Google an.",
+      "appleHint": "Zur Bestätigung melden Sie sich erneut mit Apple an.",
+      "google": "Mit Google bestätigen",
+      "apple": "Mit Apple bestätigen",
+      "failed": "Wir konnten Ihre Identität nicht bestätigen. Bitte versuchen Sie es noch einmal.",
+      "anyHint": "Melden Sie sich zur Bestätigung erneut mit einem der Konten an, die mit PetPrep verknüpft sind.",
+      "unavailable": "Ihr Konto meldet sich mit einer Methode an, die dieses Handy nicht nutzen kann (zum Beispiel Apple auf Android). Löschen Sie es auf dem Gerät, mit dem Sie sich anmelden."
+    }
+  }
+}
