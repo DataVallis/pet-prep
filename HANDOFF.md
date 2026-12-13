@@ -212,6 +212,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 - Tests: Jest `chapters.test.ts`, `ChapterOfferCard.test.tsx`, certificate tests; Pest ChaptersTest (+1). Separate cloud sessions (`create_session`) are not available in this thread, so the work ran in this session directly.
 - Not verified: nothing on a phone (JS reaches phones only with 4.1.9). Needs David: store product `petprep_chapter_2` (§1b.33). Next: M6-C03 child wish for the next chapter.
 
+### 2026-12-13 (thread session, opus, `claude/project-thread-v0v9u9`, M6-T05 website: 7-day free week)
+- David: build every open, approved website item today without questions. First: M6-T05 website part — pet-prep-website #806 (merged 46b82bd): all 15 languages now say »first 7 days free, no card« instead of »mixed breed free forever« (pricing card »Free first week«, CTA, home, how it works (any breed and colour, puppy / kitten only), parents card, pricing FAQ incl. »What happens after the 7 days?«, general FAQ, investors row, terms §3 / §4 / refund / looks / push, register box »No pedigree«, llms.txt). Docs: ROADMAP M6-T05 [~], FEATURES (challenge row + trial row), PARENTS + INVESTORS pricing.
+- Not done: App Store / Google Play descriptions (texts live in the stores — David). Live on petprep.si with the next daily deploy (03:47).
+
 ### 2026-12-11 (thread session, opus, `claude/project-thread-asgu5u`, PetMediaError → stuck daily deploy)
 - App error `PetMediaError item:toy_2` (iOS 4.1.8, child): the phone's local copy failed after the app was 2 h in the background (iOS »Cannot Complete Action«), the fresh remote URL failed 1 s later → 60 s cool-down; server side clean, no file problem found. The phone still runs the OTA of 2026-12-02.
 - Root of the stale app: **no production deploy / OTA since 2026-12-08** — Run workflow run 47900601985 (12-07) stayed `queued` with no jobs, and `daily-deploy.sh` step d exited 0 (»already queued«) every day. Fix: a queued run older than 6 h (`STALE_QUEUED_SECONDS`) is ignored with a `::warning`; harness +3 cases. DEPLOYMENT.md D21 updated.
