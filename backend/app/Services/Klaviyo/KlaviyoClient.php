@@ -1,0 +1,223 @@
+<?php
+
+namespace App\Services\Klaviyo;
+
+use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Http\Client\Response;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Http;
+
+/**
+ * Thin client for the Klaviyo REST API (M6-S10), revision `services.klaviyo.revision`.
+ *
+ * A non-2xx answer throws KlaviyoException (endpoint + status + Klaviyo error codes only); network
+ * errors throw ConnectionException. Neither the private key nor an e-mail address is ever put into
+ * an exception message or the log.
+ */
+class KlaviyoClient
+{
+    public const TIMEOUT_SECONDS = 20;
+
+    /** Klaviyo limits: bulk import 10,000, bulk subscribe 1,000 profiles, `any(email,…)` filter 100. */
+    public const BATCH = 100;
+
+    /** Pages followed per suppression filter (100 profiles each); hitting it throws (cursor kept). */
+    public const MAX_PAGES = 200;
+
+    /** Sync needs key + list; a deletion only needs the key. */
+    public function isConfigured(): bool
+    {
+        return $this->hasKey() && filled(config('services.klaviyo.list_id'));
+    }
+
+    public function hasKey(): bool
+    {
+        return filled(config('services.klaviyo.private_key'));
+    }
+
+    public function listId(): string
+    {
+        return (string) config('services.klaviyo.list_id');
+    }
+
+    /**
+     * Create or update profiles (email + custom properties) — no consent change.
+     *
+     * @param  list<array{email: string, properties: array<string, mixed>}>  $profiles
+     */
+    public function importProfiles(array $profiles): void
+    {
+        $this->check('profile-bulk-import-jobs', $this->request()->post('/api/profile-bulk-import-jobs', [
+            'data' => [
+                'type' => 'profile-bulk-import-job',
+                'attributes' => ['profiles' => ['data' => array_map(fn (array $p) => [
+                    'type' => 'profile',
+                    'attributes' => ['email' => $p['email'], 'properties' => $p['properties']],
+                ], $profiles)]],
+            ],
+        ]));
+    }
+
+    /**
+     * Subscribe e-mails to marketing on the PetPrep list as a normal (not historical) subscription,
+     * so the list's opt-in setting applies: with double opt-in Klaviyo first sends its confirmation
+     * e-mail (coordinator default 2026-12-13, David can change it in Klaviyo).
+     *
+     * @param  list<string>  $emails
+     */
+    public function subscribe(array $emails): void
+    {
+        $this->check('profile-subscription-bulk-create-jobs', $this->request()->post('/api/profile-subscription-bulk-create-jobs', [
+            'data' => [
+                'type' => 'profile-subscription-bulk-create-job',
+                'attributes' => [
+                    'custom_source' => 'PetPrep website — newsletter / early access (server sync)',
+                    'profiles' => ['data' => array_map(fn (string $email) => [
+                        'type' => 'profile',
+                        'attributes' => [
+                            'email' => $email,
+                            'subscriptions' => ['email' => ['marketing' => ['consent' => 'SUBSCRIBED']]],
+                        ],
+                    ], $emails)],
+                ],
+                'relationships' => ['list' => ['data' => ['type' => 'list', 'id' => $this->listId()]]],
+            ],
+        ]));
+    }
+
+    /**
+     * E-mails (lower case) of these addresses that already have a Klaviyo profile with any e-mail
+     * marketing history: subscribed, unsubscribed, suppressed — anything but "never subscribed".
+     * Those are never subscribed from here (an unsubscribe in Klaviyo is never undone).
+     *
+     * @param  list<string>  $emails  at most BATCH
+     * @return array<string, true>
+     */
+    public function knownToMarketing(array $emails): array
+    {
+        $list = implode(',', array_map(fn (string $e) => '"'.str_replace(['\\', '"'], ['\\\\', '\\"'], $e).'"', $emails));
+        $out = [];
+        $this->eachProfile('profiles', ['filter' => "any(email,[{$list}])", 'additional-fields[profile]' => 'subscriptions', 'page[size]' => 100], function (array $p) use (&$out) {
+            $email = strtolower((string) data_get($p, 'attributes.email'));
+            $m = data_get($p, 'attributes.subscriptions.email.marketing', []);
+            $consent = strtoupper((string) data_get($m, 'consent', ''));
+            $suppressed = ! empty(data_get($m, 'suppression')) || ! empty(data_get($m, 'list_suppressions'));
+            if ($email !== '' && ($suppressed || ($consent !== '' && $consent !== 'NEVER_SUBSCRIBED'))) {
+                $out[$email] = true;
+            }
+        });
+
+        return $out;
+    }
+
+    /**
+     * E-mail addresses that stopped e-mail marketing after `$since`: suppressed in the whole account
+     * (unsubscribe, bounce, spam complaint …) or removed from the PetPrep list.
+     *
+     * @return array<string, Carbon> lower-case e-mail → suppression time
+     */
+    public function suppressedSince(Carbon $since): array
+    {
+        $at = $since->copy()->utc()->format('Y-m-d\TH:i:s\Z');
+        $out = [];
+        foreach ([
+            "greater-than(subscriptions.email.marketing.suppression.timestamp,{$at})",
+            "and(equals(subscriptions.email.marketing.list_suppressions.list_id,\"{$this->listId()}\"),greater-than(subscriptions.email.marketing.list_suppressions.timestamp,{$at}))",
+        ] as $filter) {
+            $this->eachProfile('profiles', ['filter' => $filter, 'additional-fields[profile]' => 'subscriptions', 'page[size]' => 100], function (array $p) use (&$out) {
+                $email = strtolower((string) data_get($p, 'attributes.email'));
+                $time = $this->suppressionTime($p);
+                if ($email !== '' && $time !== null && (! isset($out[$email]) || $time->lt($out[$email]))) {
+                    $out[$email] = $time;
+                }
+            });
+        }
+
+        return $out;
+    }
+
+    /** Ask Klaviyo to delete every profile with this e-mail (asynchronous on their side). */
+    public function requestDeletion(string $email): void
+    {
+        $this->check('data-privacy-deletion-jobs', $this->request()->post('/api/data-privacy-deletion-jobs', [
+            'data' => [
+                'type' => 'data-privacy-deletion-job',
+                'attributes' => ['profile' => ['data' => ['type' => 'profile', 'attributes' => ['email' => $email]]]],
+            ],
+        ]));
+    }
+
+    /**
+     * GET a profile listing and follow `links.next` — the next link already carries the filter and
+     * the cursor, so it is requested as is (no query array: that would replace its query string).
+     *
+     * @param  array<string, mixed>  $query
+     * @param  callable(array<string, mixed>): void  $each
+     */
+    private function eachProfile(string $endpoint, array $query, callable $each): void
+    {
+        $response = $this->request()->get('/api/'.$endpoint, $query);
+        for ($page = 1; ; $page++) {
+            $this->check($endpoint, $response);
+            $json = $response->json();
+            foreach ($json['data'] ?? [] as $profile) {
+                if (is_array($profile)) {
+                    $each($profile);
+                }
+            }
+            $next = data_get($json, 'links.next');
+            if (! is_string($next) || $next === '') {
+                return;
+            }
+            if ($page >= self::MAX_PAGES) {
+                throw new KlaviyoException($endpoint, 0, ['page_limit']);
+            }
+            // Only ever follow Klaviyo's own host with our key (QA m9).
+            if (parse_url($next, PHP_URL_HOST) !== parse_url((string) config('services.klaviyo.base_url'), PHP_URL_HOST)) {
+                throw new KlaviyoException($endpoint, 0, ['foreign_next_link']);
+            }
+            $response = $this->request()->get($next);
+        }
+    }
+
+    private function check(string $endpoint, Response $response): void
+    {
+        if ($response->successful()) {
+            return;
+        }
+        $codes = collect((array) $response->json('errors', []))->pluck('code')->filter(fn ($c) => is_string($c))->unique()->values()->all();
+
+        throw new KlaviyoException($endpoint, $response->status(), $codes);
+    }
+
+    /** @param  array<string, mixed>  $profile */
+    private function suppressionTime(array $profile): ?Carbon
+    {
+        $times = [];
+        $global = data_get($profile, 'attributes.subscriptions.email.marketing.suppression');
+        foreach (is_array($global) && array_is_list($global) ? $global : [$global] as $s) {
+            if (is_array($s) && isset($s['timestamp'])) {
+                $times[] = Carbon::parse($s['timestamp'], 'UTC');
+            }
+        }
+        foreach ((array) data_get($profile, 'attributes.subscriptions.email.marketing.list_suppressions', []) as $s) {
+            if (is_array($s) && ($s['list_id'] ?? null) === $this->listId() && isset($s['timestamp'])) {
+                $times[] = Carbon::parse($s['timestamp'], 'UTC');
+            }
+        }
+
+        return $times === [] ? null : collect($times)->sort()->first()->utc();
+    }
+
+    private function request(): PendingRequest
+    {
+        return Http::baseUrl((string) config('services.klaviyo.base_url'))
+            ->timeout(self::TIMEOUT_SECONDS)
+            ->withHeaders([
+                'Authorization' => 'Klaviyo-API-Key '.config('services.klaviyo.private_key'),
+                'revision' => (string) config('services.klaviyo.revision'),
+                'Accept' => 'application/vnd.api+json',
+            ])
+            ->contentType('application/vnd.api+json');
+    }
+}
