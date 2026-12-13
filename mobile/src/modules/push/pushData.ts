@@ -30,6 +30,8 @@ export const PUSH_TYPES = [
   'upgrade_reminder',
   // David 2026-11-28: a child's dog learned a school command for the first time (parents; `{type, pet_id}`).
   'command_learned',
+  // M6-C03: a child sent the wish for the next chapter (parents only; `{type, pet_id}`, never the child's name).
+  'chapter_wish',
   // M3-03: a LOCAL meal reminder this phone scheduled itself (`modules/reminders`; never sent by the server).
   'meal_reminder',
 ] as const;
@@ -83,6 +85,7 @@ export function isUrgentPush(type: PushType | null | undefined): boolean {
     type !== 'item_ready' &&
     type !== 'upgrade_reminder' &&
     type !== 'command_learned' &&
+    type !== 'chapter_wish' &&
     type !== 'meal_reminder'
   );
 }

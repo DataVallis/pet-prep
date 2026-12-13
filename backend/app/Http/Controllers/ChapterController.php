@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Exceptions\ChapterException;
+use App\Http\Requests\ChapterRemindersRequest;
 use App\Http\Requests\StartChapterRequest;
 use App\Models\Pet;
 use App\Models\User;
 use App\Services\ChapterService;
+use App\Services\ChapterWishService;
 use App\Services\FamilyDashboardService;
 use App\Services\FamilyService;
 use Illuminate\Http\JsonResponse;
@@ -23,6 +25,7 @@ class ChapterController extends Controller
         private readonly FamilyService $families,
         private readonly FamilyDashboardService $dashboard,
         private readonly ChapterService $chapters,
+        private readonly ChapterWishService $wishes,
     ) {}
 
     /**
@@ -74,6 +77,39 @@ class ChapterController extends Controller
             'status' => $result['status'],
             'chapter' => $this->chapters->summary($result['pet']->fresh() ?? $result['pet']),
         ]);
+    }
+
+    /**
+     * M6-C03: the parent's »Ne zdaj« on the child's wish for the next chapter — the wish is
+     * cleared and the child's card stays hidden for 30 days; the third time the reminders turn
+     * off (`reminders_enabled` false). Without an open wish nothing changes.
+     *
+     * POST /api/parent/pets/{pet}/chapters/wish/decline
+     */
+    public function declineWish(Request $request, string $pet): JsonResponse
+    {
+        $target = $this->target($request, $pet);
+        if ($target === null) {
+            return response()->json(['message' => 'No such pet in your family.', 'reason' => 'pet_not_found'], 404);
+        }
+
+        return response()->json($this->chapters->summary($this->wishes->decline($target)));
+    }
+
+    /**
+     * M6-C03: the switch »Opomniki za nova poglavja« (default on). Off = no card for the
+     * children and no push to the parents; on again = the »Ne zdaj« count starts over.
+     *
+     * PUT /api/parent/pets/{pet}/chapters/reminders
+     */
+    public function reminders(ChapterRemindersRequest $request, string $pet): JsonResponse
+    {
+        $target = $this->target($request, $pet);
+        if ($target === null) {
+            return response()->json(['message' => 'No such pet in your family.', 'reason' => 'pet_not_found'], 404);
+        }
+
+        return response()->json($this->chapters->summary($this->wishes->setReminders($target, $request->enabled())));
     }
 
     private function target(Request $request, string $pet): ?Pet

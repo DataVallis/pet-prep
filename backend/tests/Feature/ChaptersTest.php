@@ -7,27 +7,36 @@ use App\Enums\ChaptersMode;
 use App\Enums\PetPhaseClip;
 use App\Enums\PetPlan;
 use App\Enums\PetPose;
+use App\Enums\PushType;
 use App\Enums\TrainingCommand;
 use App\Models\ChallengeCertificate;
 use App\Models\ChapterCredit;
+use App\Models\DevicePushToken;
 use App\Models\Pet;
 use App\Models\PetDailyRoutine;
 use App\Models\PetTrainingSession;
 use App\Models\PetTrainingSkill;
+use App\Models\PushNotification;
 use App\Models\User;
 use App\Services\AppSettingsService;
 use App\Services\CertificatePdfRenderer;
 use App\Services\ChallengeCertificateService;
 use App\Services\ChallengeService;
 use App\Services\ChapterService;
+use App\Services\ChapterWishService;
 use App\Services\LifeStageService;
+use App\Services\NotificationService;
 use App\Services\PetBirthdayService;
+use App\Services\Push\ExpoPushClient;
+use App\Services\Push\PushCopy;
 use App\Services\TrainingPayload;
 use App\Services\TrainingService;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -36,6 +45,7 @@ use Random\Randomizer;
 
 use function Pest\Laravel\getJson;
 use function Pest\Laravel\postJson;
+use function Pest\Laravel\putJson;
 
 /*
 |--------------------------------------------------------------------------
@@ -497,5 +507,168 @@ describe('M6-C02 teen commands and stubbornness', function () {
             PetTrainingSkill::create(['pet_id' => $pet->id, 'command' => $command->value, 'progress' => 100, 'sessions_completed' => 5, 'learned_at' => now()]);
         }
         expect($chapters->milestoneMet($pet))->toBeTrue();
+    });
+});
+
+/*
+| M6-C03 (CHAPTERS_SPEC §2a): the child's wish for the next chapter. Chapter 1 ends 2026-12-28
+| 08:00 UTC → the child's card first shows 7 days later (2027-01-04 08:00 UTC). 2027-01-09 is a
+| Saturday (no school window), 10:00 UTC = 11:00 Ljubljana (not quiet).
+*/
+const CHAP_WISH_DUE = '2027-01-04 08:00:00';
+const CHAP_WISH_DAY = '2027-01-09 10:00:00';
+
+/** @return Collection<int, PushNotification> */
+function chapWishPushes(Pet $pet)
+{
+    return PushNotification::where('pet_id', $pet->id)->where('type', PushType::ChapterWish->value)->get();
+}
+
+function chapChildCard(User $child): array
+{
+    app('auth')->forgetGuards();
+    actingAsRole($child);
+
+    return getJson('/api/child/pet/chapter-wish')->assertOk()->json();
+}
+
+describe('M6-C03 — the child\'s wish for the next chapter', function () {
+    beforeEach(function () {
+        Http::preventStrayRequests();
+        config(['push.enabled' => true]);
+    });
+
+    it('shows the card 7 days after the chapter ends, never while the switch is off, and never a price', function () {
+        [, $child] = chapFinishChapterOne();
+
+        chapAt(CHAP_WISH_DAY);
+        expect(chapChildCard($child)['status'])->toBe('none'); // switch off
+
+        chapSwitch();
+        chapAt('2027-01-04 07:59:00');
+        expect(chapChildCard($child)['status'])->toBe('none');
+        chapAt(CHAP_WISH_DUE);
+        $card = chapChildCard($child);
+        expect($card)->toBe(['status' => 'ask', 'chapter' => 2, 'weeks_total' => 8]);
+    });
+
+    it('sends ONE parent push and shows the open wish to the parent; a repeat sends nothing more', function () {
+        chapSwitch();
+        [$parent, $child, $pet] = chapFinishChapterOne();
+        chapAt(CHAP_WISH_DAY);
+
+        actingAsRole($child);
+        postJson('/api/child/pet/chapter-wish')->assertOk()
+            ->assertJsonPath('result', 'sent')->assertJsonPath('status', 'wished');
+        app('auth')->forgetGuards();
+        actingAsRole($child);
+        postJson('/api/child/pet/chapter-wish')->assertOk()->assertJsonPath('result', 'already_sent');
+
+        $push = chapWishPushes($pet)->sole();
+        expect(collect($push->recipients)->pluck('user_id')->all())->toBe([$parent->id])
+            ->and(collect($push->recipients)->pluck('audience')->unique()->all())->toBe([PushNotification::AUDIENCE_PARENT]);
+        expect(PushCopy::body(PushType::ChapterWish, null, PushNotification::AUDIENCE_PARENT, 'sl'))
+            ->toBe('Vaš otrok si želi naslednje poglavje »Najstnik«. Več o njem najdete v aplikaciji.')
+            ->and(PushCopy::body(PushType::ChapterWish, null, PushNotification::AUDIENCE_PARENT, 'en'))
+            ->toBe('Your child would like the next chapter, “Teenager”. You can read about it in the app.');
+
+        app('auth')->forgetGuards();
+        actingAsRole($parent);
+        getJson("/api/parent/pets/{$pet->id}/chapters")->assertOk()
+            ->assertJsonPath('wish.wished_at', Carbon::parse(CHAP_WISH_DAY, 'UTC')->toIso8601String())
+            ->assertJsonPath('reminders_enabled', true);
+        expect($pet->fresh()->chapter_wish_child_id)->toBe($child->id);
+    });
+
+    it('the child\'s »Ne zdaj« hides the card for 30 days', function () {
+        chapSwitch();
+        [, $child] = chapFinishChapterOne();
+        chapAt(CHAP_WISH_DAY);
+
+        actingAsRole($child);
+        postJson('/api/child/pet/chapter-wish/dismiss')->assertOk()->assertJsonPath('status', 'none');
+
+        chapAt('2027-02-08 09:59:00');
+        expect(chapChildCard($child)['status'])->toBe('none');
+        chapAt('2027-02-08 10:00:00');
+        expect(chapChildCard($child)['status'])->toBe('ask');
+    });
+
+    it('refuses a wish while the card is not showing', function () {
+        chapSwitch();
+        [, $child] = chapFinishChapterOne();
+        chapAt('2027-01-02 10:00:00');
+
+        actingAsRole($child);
+        postJson('/api/child/pet/chapter-wish')->assertStatus(422)->assertJsonPath('reason', 'not_available');
+    });
+
+    it('the parent\'s »Ne zdaj« clears the wish for 30 days; the third one turns reminders off; on again resets', function () {
+        chapSwitch();
+        [$parent, $child, $pet] = chapFinishChapterOne();
+        $wishes = app(ChapterWishService::class);
+        $at = Carbon::parse(CHAP_WISH_DAY, 'UTC');
+
+        foreach ([1, 2, 3] as $round) {
+            chapAt($at->toDateTimeString());
+            expect($wishes->send($pet->fresh(), $child))->toBe('sent');
+            app('auth')->forgetGuards();
+            actingAsRole($parent);
+            $body = postJson("/api/parent/pets/{$pet->id}/chapters/wish/decline")->assertOk()->json();
+            expect($body['wish'])->toBeNull()
+                ->and($body['reminders_enabled'])->toBe($round < 3);
+            $at = $at->copy()->addDays(ChapterWishService::REPEAT_DAYS);
+        }
+
+        chapAt($at->addDays(60)->toDateTimeString());
+        expect(chapChildCard($child)['status'])->toBe('none');
+
+        app('auth')->forgetGuards();
+        actingAsRole($parent);
+        putJson("/api/parent/pets/{$pet->id}/chapters/reminders", ['enabled' => true])->assertOk()
+            ->assertJsonPath('reminders_enabled', true);
+        expect($pet->fresh()->chapter_reminder_declines)->toBe(0)
+            ->and(chapChildCard($child)['status'])->toBe('ask');
+
+        app('auth')->forgetGuards();
+        actingAsRole($parent);
+        putJson("/api/parent/pets/{$pet->id}/chapters/reminders", ['enabled' => false])->assertOk()
+            ->assertJsonPath('reminders_enabled', false);
+        expect(chapChildCard($child)['status'])->toBe('none');
+    });
+
+    it('suppresses the push at delivery when the parent already said »Ne zdaj«', function () {
+        chapSwitch();
+        [$parent, $child, $pet] = chapFinishChapterOne();
+        chapAt(CHAP_WISH_DAY);
+        app(ChapterWishService::class)->send($pet, $child);
+        $push = chapWishPushes($pet)->sole();
+        DevicePushToken::create(['user_id' => $parent->id, 'expo_push_token' => 'ExponentPushToken['.Str::random(22).']', 'platform' => 'ios', 'app_version' => '1.0.0', 'locale' => 'sl', 'last_seen_at' => now()]);
+        PushNotification::whereKey($push->id)->update(['status' => PushNotification::STATUS_QUEUED]);
+
+        app(ChapterWishService::class)->decline($pet->fresh());
+        app(NotificationService::class)->deliver($push->id, app(ExpoPushClient::class));
+
+        expect($push->fresh()->status)->toBe(PushNotification::STATUS_SUPPRESSED)
+            ->and($push->fresh()->suppressed_reason)->toBe('already_decided');
+    });
+
+    it('starting chapter 2 clears the wish; another family\'s parent gets 404', function () {
+        chapSwitch();
+        [$parent, $child, $pet] = chapFinishChapterOne();
+        chapAt(CHAP_WISH_DAY);
+        app(ChapterWishService::class)->send($pet, $child);
+        chapBuy($parent);
+
+        actingAsRole($parent);
+        postJson("/api/parent/pets/{$pet->id}/chapters/start", ['product_id' => 'petprep_chapter_2'], ['Idempotency-Key' => 'tx-ch2'])
+            ->assertOk()->assertJsonPath('chapter.wish', null);
+        expect($pet->fresh()->chapter_wish_at)->toBeNull()
+            ->and(chapChildCard($child))->toBe(['status' => 'none', 'chapter' => 3, 'weeks_total' => 6]);
+
+        app('auth')->forgetGuards();
+        actingAsRole(User::factory()->parent()->create());
+        postJson("/api/parent/pets/{$pet->id}/chapters/wish/decline")->assertNotFound();
+        putJson("/api/parent/pets/{$pet->id}/chapters/reminders", ['enabled' => false])->assertNotFound();
     });
 });

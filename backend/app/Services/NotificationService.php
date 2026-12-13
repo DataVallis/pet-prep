@@ -371,6 +371,16 @@ class NotificationService
     }
 
     /**
+     * M6-C03 (CHAPTERS_SPEC §2a): a child sent the wish for the next chapter — ONE push to the
+     * family's parents (held over quiet hours; the body never names the child or a price).
+     * Called once per wish by ChapterWishService::send under the pet's row lock.
+     */
+    public function chapterWish(Pet $pet): ?PushNotification
+    {
+        return $this->escalation($pet, PushType::ChapterWish);
+    }
+
+    /**
      * M6-T01 (TRIAL_SPEC T9): the parents' trial reminders — the day before the 7-day trial
      * ends (`trial_ending`) and 7 / 30 days after it ended (`trial_follow_up`, metric = the
      * day). Called once per step by TrialReminderService.
@@ -530,7 +540,8 @@ class NotificationService
         // The game moved on since the decision (PR #35 review, item 6).
         // M6-W01: wishing is not a care action — a hard stop / illness does not hold the parent's wish push.
         // School milestone (QA #1737 m1): nor the »learned a command« news — good news never vanishes.
-        if (! $type->isLockNews() && $type !== PushType::WishCreated && $type !== PushType::CommandLearned && $this->petLocked($pet)) {
+        // M6-C03: nor the chapter wish (a chapter can follow an illness; game over is checked below).
+        if (! $type->isLockNews() && $type !== PushType::WishCreated && $type !== PushType::CommandLearned && $type !== PushType::ChapterWish && $this->petLocked($pet)) {
             $this->markSuppressed($notification, 'pet_locked');
 
             return;
@@ -582,6 +593,14 @@ class NotificationService
         // M6-U02: the free pet was upgraded (or can no longer be) since the decision.
         if ($type === PushType::UpgradeReminder && ! $pet->isUpgradeableFreePet()) {
             $this->markSuppressed($notification, 'not_upgradeable');
+
+            return;
+        }
+        // M6-C03: the chapter was bought, the parent said »Ne zdaj«, switched reminders off, or the
+        // pet can no longer get the next chapter (game over …) since the decision.
+        if ($type === PushType::ChapterWish
+            && ($pet->chapter_wish_at === null || $pet->chapter_reminders_off || app(ChapterService::class)->offerStatus($pet) !== 'available')) {
+            $this->markSuppressed($notification, 'already_decided');
 
             return;
         }
@@ -813,6 +832,8 @@ class NotificationService
             PushType::CommandLearned => $parents(),
             // M6-T01 (TRIAL_SPEC T9): buying is the parent's business — never the children.
             PushType::TrialFollowUp => $parents(),
+            // M6-C03 (CHAPTERS_SPEC §2a): buying is the parent's business — never the children.
+            PushType::ChapterWish => $parents(),
         };
 
         return $list->unique('user_id')->values()->all();
@@ -854,7 +875,8 @@ class NotificationService
             return false;
         }
         // M6-U02: once per pet — UpgradeReminderService guards with `upgrade_reminder_sent_at`.
-        if ($type === PushType::UpgradeReminder) {
+        // M6-C03: once per wish — ChapterWishService::send guards with `chapter_wish_at`.
+        if ($type === PushType::UpgradeReminder || $type === PushType::ChapterWish) {
             return false;
         }
         // School milestone: once per pet + command ever (metric = the command) — learned_at is

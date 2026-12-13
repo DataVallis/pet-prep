@@ -6,19 +6,24 @@
  *  - »Še ne« → the chapter-2 »Najstnik« offer (what it is, store price, »Kupi poglavje 2«).
  * »Ne zdaj« hides the overview card on this phone; the child detail keeps the offer (`mode="detail"`).
  *
+ * M6-C03 (§2a): a child's open wish shows »Vaš otrok si želi naslednje poglavje.« and brings the
+ * overview card back even after an earlier »Ne zdaj« on this phone; the parent's »Ne zdaj« then
+ * answers the wish on the server (child's card hidden for 30 days). The detail card carries the
+ * switch »Opomniki za nova poglavja«.
+ *
  * Shown only while the server says `next.status === 'available'`. Purchase → start with the store
  * transaction as `Idempotency-Key` (409 → retries → »Poskusi znova«). Parent only, light theme;
  * the child never sees a price.
  */
 
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Switch, View } from 'react-native';
 import { BookOpen } from 'lucide-react-native';
 
 import { Text } from '@/components/ui/Text';
 import { Card, PARENT_COLORS as C } from '@/components/parent/ParentUi';
 import { t } from '@/i18n';
-import { useChapterProduct, useChapterPurchase, useChapterSummary } from '@/hooks/queries/useChapters';
+import { useChapterProduct, useChapterPurchase, useChapterReminders, useChapterSummary, useDeclineChapterWish } from '@/hooks/queries/useChapters';
 import { offerableNext, petsWithFinishedChapter } from '@/modules/chapters/chapters';
 import { answeredOffers, isAnswered, markOfferAnswered } from '@/modules/chapters/chapterOfferPrefs';
 import { purchaseOutcomeMessage } from '@/modules/purchases';
@@ -36,21 +41,36 @@ interface ChapterOfferCardProps {
   onRealPet?: () => void;
   /** Overview: the card was answered (hide it). */
   onAnswered?: () => void;
+  /** Overview: answered earlier on this phone — show only while a child's wish is open. */
+  answeredBefore?: boolean;
   testID?: string;
 }
 
-export default function ChapterOfferCard({ petId, petName, mode, onRealPet, onAnswered, testID = 'chapter-offer' }: ChapterOfferCardProps) {
+export default function ChapterOfferCard({
+  petId,
+  petName,
+  mode,
+  onRealPet,
+  onAnswered,
+  answeredBefore = false,
+  testID = 'chapter-offer',
+}: ChapterOfferCardProps) {
   const summary = useChapterSummary(petId);
   const next = offerableNext(summary.data);
+  const wish = summary.data?.wish ?? null;
+  const decline = useDeclineChapterWish();
+  const reminders = useChapterReminders();
+  const [remindersFailed, setRemindersFailed] = useState(false);
   const product = useChapterProduct(next?.product_id ?? null);
   const purchase = useChapterPurchase();
-  const [step, setStep] = useState<Step>(mode === 'overview' ? 'question' : 'offer');
+  const [step, setStep] = useState<Step>(mode === 'overview' && !answeredBefore ? 'question' : 'offer');
   const [result, setResult] = useState<Result>(null);
   const [pendingTx, setPendingTx] = useState<{ tx: string | null } | null>(null);
   const [started, setStarted] = useState(false);
 
   const answer = (realPet: boolean) => {
     void markOfferAnswered(petId, next?.chapter ?? 2);
+    if (wish !== null) decline.mutate(petId);
     if (realPet) {
       setStep('thanks');
       onRealPet?.();
@@ -61,6 +81,7 @@ export default function ChapterOfferCard({ petId, petName, mode, onRealPet, onAn
 
   // Started: the summary moves to chapter 2 (no offer any more) — keep the confirmation on screen.
   if (!started && step !== 'thanks' && next === null) return null;
+  if (mode === 'overview' && answeredBefore && wish === null && !started && step !== 'thanks') return null;
 
   const buy = (retry: boolean) => {
     if (next === null || next.product_id === null) return;
@@ -104,6 +125,12 @@ export default function ChapterOfferCard({ petId, petName, mode, onRealPet, onAn
           {step === 'question' ? t('certificate:chapters.title') : t('certificate:chapters.offerTitle')}
         </Text>
       </View>
+
+      {wish !== null && !started && step !== 'thanks' && (
+        <Text style={styles.wish} testID={`${testID}-wish`}>
+          {t('certificate:chapters.wish.note')}
+        </Text>
+      )}
 
       {step === 'question' && (
         <>
@@ -182,6 +209,32 @@ export default function ChapterOfferCard({ petId, petName, mode, onRealPet, onAn
         </>
       )}
 
+      {mode === 'detail' && summary.data !== undefined && !started && (
+        <View style={styles.reminders} testID={`${testID}-reminders`}>
+          <View style={styles.reminderRow}>
+            <Text style={[styles.reminderLabel, styles.flex]}>{t('certificate:chapters.reminders.label')}</Text>
+            <Switch
+              value={summary.data.reminders_enabled}
+              onValueChange={(enabled) => {
+                setRemindersFailed(false);
+                reminders.mutate({ petId, enabled }, { onError: () => setRemindersFailed(true) });
+              }}
+              disabled={reminders.isPending}
+              trackColor={{ false: C.track, true: palette.mintDeep }}
+              accessibilityLabel={t('certificate:chapters.reminders.label')}
+              accessibilityHint={t('certificate:chapters.reminders.hint')}
+              testID={`${testID}-reminders-switch`}
+            />
+          </View>
+          <Text style={styles.muted}>{t('certificate:chapters.reminders.hint')}</Text>
+          {remindersFailed && (
+            <Text style={[styles.muted, styles.error]} accessibilityRole="alert" testID={`${testID}-reminders-error`}>
+              {t('certificate:chapters.reminders.error')}
+            </Text>
+          )}
+        </View>
+      )}
+
       {result !== null && (
         <Text
           style={[styles.result, result.tone === 'error' && styles.error]}
@@ -226,7 +279,8 @@ export function ChapterOfferCards({
   }, []);
   const [hidden, setHidden] = useState<number[]>([]);
   if (answered === null) return null;
-  const petIds = petsWithFinishedChapter(kids).filter((id) => !hidden.includes(id) && !isAnswered(answered, id, 2));
+  // M6-C03: an answered pet still gets its card — it renders only while a child's wish is open.
+  const petIds = petsWithFinishedChapter(kids).filter((id) => !hidden.includes(id));
   return (
     <>
       {petIds.map((petId) => (
@@ -237,6 +291,7 @@ export function ChapterOfferCards({
           mode="overview"
           onRealPet={onRealPet}
           onAnswered={() => setHidden((h) => [...h, petId])}
+          answeredBefore={isAnswered(answered, petId, 2)}
         />
       ))}
     </>
@@ -255,6 +310,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: { fontFamily: fonts.displayBold, fontSize: 18, letterSpacing: tightTracking(18), color: C.text },
+  wish: { fontSize: 15, lineHeight: 21, fontWeight: '700', color: C.text, marginBottom: 8 },
+  reminders: { borderTopWidth: 1, borderTopColor: C.border, marginTop: 12, paddingTop: 10 },
+  reminderRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: MIN_TOUCH },
+  reminderLabel: { fontSize: 15, fontWeight: '600', color: C.text },
   weeks: { fontSize: 13, fontWeight: '700', color: C.muted, marginBottom: 6 },
   body: { fontSize: 15, lineHeight: 21, color: C.text, marginBottom: 10 },
   muted: { fontSize: 13, lineHeight: 18, color: C.muted, marginBottom: 10 },

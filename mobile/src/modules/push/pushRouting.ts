@@ -12,6 +12,8 @@
  *    »Želje« catalogue are refetched so »Na poti …« turns into »Že ima« and the new scene shows.
  *  - `upgrade_reminder` (M6-U02, parent): the dashboard opens the upgrade paywall for that pet
  *    (PR 1 flow) while the server still allows the upgrade, else the child's page.
+ *  - `chapter_wish` (M6-C03, parent): the child's page of that pet (its chapter card shows the
+ *    wish and the offer); the chapter summaries are refetched.
  */
 
 import type { QueryClient } from '@tanstack/react-query';
@@ -65,6 +67,7 @@ export function routePushTap(
     store.setPushTarget({ petId: push.petId, type: push.type });
     void queryClient.invalidateQueries({ queryKey: parentDashboardKey });
     if (push.type === 'wish_created') void queryClient.invalidateQueries({ queryKey: PARENT_WISHES_KEY });
+    if (push.type === 'chapter_wish') void queryClient.invalidateQueries({ queryKey: ['parent', 'chapters'] });
   }
   return push;
 }

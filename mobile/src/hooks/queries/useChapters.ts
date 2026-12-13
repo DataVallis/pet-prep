@@ -88,3 +88,27 @@ export function useChapterPurchase() {
     },
   });
 }
+
+/** M6-C03: the parent's »Ne zdaj« on the child's chapter wish. */
+export function useDeclineChapterWish() {
+  const client = useQueryClient();
+  return useMutation<ChapterSummary | null, unknown, number>({
+    mutationFn: async (petId) => readChapterSummary(await api.declineChapterWish(petId)),
+    retry: false,
+    onSuccess: (summary, petId) => {
+      if (summary !== null) client.setQueryData(chapterKey(petId), summary);
+    },
+  });
+}
+
+/** M6-C03: the switch »Opomniki za nova poglavja«. */
+export function useChapterReminders() {
+  const client = useQueryClient();
+  return useMutation<ChapterSummary | null, unknown, { petId: number; enabled: boolean }>({
+    mutationFn: async ({ petId, enabled }) => readChapterSummary(await api.setChapterReminders(petId, enabled)),
+    retry: false,
+    onSuccess: (summary, { petId }) => {
+      if (summary !== null) client.setQueryData(chapterKey(petId), summary);
+    },
+  });
+}

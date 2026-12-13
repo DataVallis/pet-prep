@@ -91,6 +91,7 @@ Run everything through Sail: `./vendor/bin/sail artisan …`, `./vendor/bin/sail
 ## Chapters (M6-C01, CHAPTERS_SPEC)
 - `Pet::challengeClockStart()` (= `chapter_started_at ?? challenge_started_at`) is the start of everything »challenge«: progress, Care Score board, certificate scan. Never read `challenge_started_at` directly for a challenge clock.
 - Age is frozen at `Pet::ageFreezeAt()` (chapter end + 2 h); in chapter ≥ 2 it grows from `age_resumed_from_months`. Anything new that depends on age goes through `LifeStageService::ageMonthsAt`.
+- **Child's wish for the next chapter (M6-C03):** only `ChapterWishService` writes `pets.chapter_wish_*` / `chapter_reminder_*` / `chapter_reminders_off` (pet row lock; the child card / send / dismiss, the parent decline / switch); the `chapter_wish` push is parents only, once per wish, held over quiet hours and never names the child. Tests in `ChaptersTest` »M6-C03«.
 - Child state / dashboard payloads stay byte-identical (`DogRegressionSnapshotTest`) — chapter info lives only in `GET /api/parent/pets/{pet}/chapters`; the one exception is the certificate row's `chapter` (child `certificate.chapter`, M6-C06 — which certificate it is; old builds ignore it).
 
 ## AI media (M4-02 / M4-03 / M4-05 / M4-07 / M4-08)

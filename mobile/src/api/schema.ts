@@ -803,6 +803,49 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/parent/pets/{pet}/chapters/wish/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * M6-C03: the parent's »Ne zdaj« on the child's wish for the next chapter — the wish is
+         *     cleared and the child's card stays hidden for 30 days; the third time the reminders turn
+         *     off (`reminders_enabled` false). Without an open wish nothing changes
+         * @description POST /api/parent/pets/{pet}/chapters/wish/decline
+         */
+        post: operations["chapter.declineWish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/parent/pets/{pet}/chapters/reminders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * M6-C03: the switch »Opomniki za nova poglavja« (default on). Off = no card for the
+         *     children and no push to the parents; on again = the »Ne zdaj« count starts over
+         * @description PUT /api/parent/pets/{pet}/chapters/reminders
+         */
+        put: operations["chapter.reminders"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/child/pin-login": {
         parameters: {
             query?: never;
@@ -872,6 +915,52 @@ export interface paths {
          *     POST /api/parent/children/{child}/device-session
          */
         post: operations["childAuth.deviceSession"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/child/pet/chapter-wish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The child's chapter card. `status`: `ask` = show the card (»Pošlji željo« / »Ne zdaj«),
+         *     `wished` = the wish is with the parents, `none` = show nothing. 404 `no_pet`
+         * @description GET /api/child/pet/chapter-wish
+         */
+        get: operations["childChapterWish.show"];
+        put?: never;
+        /**
+         * Send the wish to the parents (one push to them). A repeat answers `already_sent`.
+         *     422 `not_available` = the card is not showing
+         * @description POST /api/child/pet/chapter-wish
+         */
+        post: operations["childChapterWish.send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/child/pet/chapter-wish/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * »Ne zdaj«: the card hides for 30 days
+         * @description POST /api/child/pet/chapter-wish/dismiss
+         */
+        post: operations["childChapterWish.dismiss"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3199,6 +3288,14 @@ export interface components {
          * @enum {string}
          */
         ChallengePaidSource: "purchase" | "grandfathered" | "admin";
+        /**
+         * ChapterRemindersRequest
+         * @description PUT /api/parent/pets/{pet}/chapters/reminders (M6-C03, CHAPTERS_SPEC §2a): the parent's switch
+         *     »Opomniki za nova poglavja«. Parents only; the pet's family is checked in the controller (404).
+         */
+        ChapterRemindersRequest: {
+            enabled: boolean;
+        };
         /**
          * ChildDeviceSessionRequest
          * @description POST /api/parent/children/{child}/device-session (M2-11) — the parent opens
@@ -6119,6 +6216,10 @@ export interface operations {
                             product_id: string | null;
                             weeks_total: number;
                         } | null;
+                        wish: {
+                            wished_at: string;
+                        } | null;
+                        reminders_enabled: boolean;
                     };
                 };
             };
@@ -6175,8 +6276,124 @@ export interface operations {
                                 product_id: string | null;
                                 weeks_total: number;
                             } | null;
+                            wish: {
+                                wished_at: string;
+                            } | null;
+                            reminders_enabled: boolean;
                         };
                     } | string;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        message: "No such pet in your family.";
+                        /** @constant */
+                        reason: "pet_not_found";
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "chapter.declineWish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pet: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        chapter: number;
+                        weeks_total: number;
+                        started_at: string | null;
+                        ends_at: null;
+                        ended: boolean;
+                        age_frozen: boolean;
+                        next: {
+                            chapter: number;
+                            /** @enum {string} */
+                            status: "unavailable" | "last_chapter" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "not_finished" | "available";
+                            product_id: string | null;
+                            weeks_total: number;
+                        } | null;
+                        wish: {
+                            wished_at: string;
+                        } | null;
+                        reminders_enabled: boolean;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        message: "No such pet in your family.";
+                        /** @constant */
+                        reason: "pet_not_found";
+                    };
+                };
+            };
+        };
+    };
+    "chapter.reminders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pet: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChapterRemindersRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        chapter: number;
+                        weeks_total: number;
+                        started_at: string | null;
+                        ends_at: null;
+                        ended: boolean;
+                        age_frozen: boolean;
+                        next: {
+                            chapter: number;
+                            /** @enum {string} */
+                            status: "unavailable" | "last_chapter" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "not_finished" | "available";
+                            product_id: string | null;
+                            weeks_total: number;
+                        } | null;
+                        wish: {
+                            wished_at: string;
+                        } | null;
+                        reminders_enabled: boolean;
+                    };
                 };
             };
             401: components["responses"]["AuthenticationException"];
@@ -6319,6 +6536,89 @@ export interface operations {
                     };
                 };
             };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "childChapterWish.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        status: "ask" | "wished" | "none";
+                        chapter: number | null;
+                        weeks_total: number | null;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "childChapterWish.send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        result: "sent" | "already_sent";
+                        /** @enum {string} */
+                        status: "ask" | "wished" | "none";
+                        chapter: number | null;
+                        weeks_total: number | null;
+                    } | string;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "childChapterWish.dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        status: "ask" | "wished" | "none";
+                        chapter: number | null;
+                        weeks_total: number | null;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
             422: components["responses"]["ValidationException"];
         };
     };

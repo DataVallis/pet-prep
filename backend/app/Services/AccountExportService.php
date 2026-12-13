@@ -486,6 +486,12 @@ class AccountExportService
                 'chapter_started_at' => $this->iso($pet->chapter_started_at),
                 'chapter_revoked_at' => $this->iso($pet->chapter_revoked_at),
                 'age_frozen_at' => $this->iso($pet->ageFreezeAt()),
+                // M6-C03: the child's open wish for the next chapter + the parent's reminder settings.
+                'chapter_wish_at' => $this->iso($pet->chapter_wish_at),
+                'chapter_wish_child_id' => $pet->chapter_wish_child_id !== null ? (int) $pet->chapter_wish_child_id : null,
+                'chapter_reminder_next_at' => $this->iso($pet->chapter_reminder_next_at),
+                'chapter_reminder_declines' => (int) $pet->chapter_reminder_declines,
+                'chapter_reminders_off' => (bool) $pet->chapter_reminders_off,
                 'metrics' => $pet->displayMetrics(),
                 'daily_step_count' => (int) $pet->daily_step_count,
                 // M5-R06-05: the Maine Coon's matted coat (null = not matted).

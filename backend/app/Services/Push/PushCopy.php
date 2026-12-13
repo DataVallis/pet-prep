@@ -225,6 +225,8 @@ final class PushCopy
             PushType::ItemReady => $line('item_ready.'.(is_string($variant) && Lang::has("push.item_ready.{$variant}", $locale, false) ? $variant : 'other')),
             // M6-U02: parents only, formal; dog / cat text, no names, no price.
             PushType::UpgradeReminder => $line('upgrade_reminder'),
+            // M6-C03 (CHAPTERS_SPEC §2a): parents only, formal; never the child's name, no price.
+            PushType::ChapterWish => $line('chapter_wish'),
             // School milestone (David 2026-11-28): parents only; metric = the command → its name in
             // this language (the app's names), inside quotes; never the child's name.
             PushType::CommandLearned => in_array($metric, TrainingCommand::values(), true)

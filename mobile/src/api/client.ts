@@ -276,6 +276,9 @@ export type RedeemPetItemResponse = operations['wish.redeem']['responses'][200][
 /** M6-C06: `GET /api/parent/pets/{pet}/chapters` 200 — read through `readChapterSummary`. */
 export type ChapterSummaryResponse = operations['chapter.show']['responses'][200]['content']['application/json'];
 export type StartChapterResponse = operations['chapter.start']['responses'][200]['content']['application/json'];
+/** M6-C03: `GET /api/child/pet/chapter-wish` 200 — the child's card »new adventure« (never a price). */
+export type ChildChapterWishResponse = operations['childChapterWish.show']['responses'][200]['content']['application/json'];
+export type SendChapterWishResponse = operations['childChapterWish.send']['responses'][200]['content']['application/json'];
 
 /** M5-08 H6: what brought the parent to the dashboard (`POST /api/parent/dashboard-opened`). */
 export type DashboardOpenTrigger = NonNullable<components['schemas']['DashboardOpenedRequest']['trigger']>;
@@ -1780,6 +1783,16 @@ export const api = {
 
   /** GET /api/parent/pets/{pet}/chapters (M6-C06) — the pet's chapter and whether the next one can be bought. */
   getPetChapters: (petId: number) => apiRequest<ChapterSummaryResponse>(`/api/parent/pets/${petId}/chapters`),
+  /** M6-C03: the parent's »Ne zdaj« on the child's chapter wish (answers the chapter card). */
+  declineChapterWish: (petId: number) =>
+    apiRequest<ChapterSummaryResponse>(`/api/parent/pets/${petId}/chapters/wish/decline`, { method: 'POST' }),
+  /** M6-C03: the switch »Opomniki za nova poglavja« (answers the chapter card). */
+  setChapterReminders: (petId: number, enabled: boolean) =>
+    apiRequest<ChapterSummaryResponse>(`/api/parent/pets/${petId}/chapters/reminders`, { method: 'PUT', body: { enabled } }),
+  /** M6-C03: the child's card for the next chapter (`status` ask | wished | none). */
+  getChildChapterWish: () => apiRequest<ChildChapterWishResponse>('/api/child/pet/chapter-wish'),
+  sendChapterWish: () => apiRequest<SendChapterWishResponse>('/api/child/pet/chapter-wish', { method: 'POST' }),
+  dismissChapterWish: () => apiRequest<ChildChapterWishResponse>('/api/child/pet/chapter-wish/dismiss', { method: 'POST' }),
 
   /**
    * POST /api/parent/pets/{pet}/chapters/start (M6-C06) — start the next chapter with the family's

@@ -182,6 +182,8 @@ import ChildRealPetSheet from '@/modules/realPet/ChildRealPetSheet';
 import { useChildRealPets } from '@/hooks/queries/useRealPetQueries';
 import { useCareGuide } from '@/modules/careGuide/careGuideSeen';
 import BirthdayCard from '@/modules/birthday/BirthdayCard';
+import ChapterWishNote from '@/modules/chapters/ChapterWishNote';
+import { useChildChapterWish } from '@/hooks/queries/useChildChapterWish';
 import BirthdayHat from '@/modules/birthday/BirthdayHat';
 import { showBirthdayHat } from '@/modules/birthday/birthday';
 import { useBirthdayCard } from '@/modules/birthday/birthdaySeen';
@@ -477,6 +479,15 @@ export default function ChildHudScreen() {
   const heatNow = useHeatClock(view);
   // David 2026-11-27: the last puppy day's take-out ended the potty clock → »… je zrasel!« once (× per pet, device).
   const grewUp = usePuppyGrewUp(view, heatNow);
+  // M6-C03 (CHAPTERS_SPEC §2a): the calm »new adventure« card — the server decides when (dogs only).
+  const chapterWish = useChildChapterWish(view !== undefined && !cat && !view.lock.is_locked);
+  const [chapterWishSeen, setChapterWishSeen] = useState(false);
+  const [chapterWishClosed, setChapterWishClosed] = useState(false);
+  useEffect(() => {
+    if (chapterWish.data?.status === 'ask') setChapterWishSeen(true);
+  }, [chapterWish.data?.status]);
+  const chapterWishShown =
+    chapterWishSeen && !chapterWishClosed && (chapterWish.data?.status === 'ask' || chapterWish.data?.status === 'wished');
   const reduceMotion = useReduceMotion();
   const play = usePlay();
   // "Mogoče kasneje" lives in the session store (survives the HUD remounting).
@@ -995,6 +1006,17 @@ export default function ChildHudScreen() {
             short: puppyGrewUpShort(grewUp.card),
             icon: Sparkles,
             node: <PuppyGrewUpNote text={puppyGrewUpText(grewUp.card)} onDismiss={grewUp.dismiss} />,
+          },
+        ]
+      : []),
+    ...(chapterWishShown && !cat && !coveredByOverlay
+      ? [
+          {
+            key: 'chapter-wish',
+            priority: STACK_PRIORITY.fact,
+            short: t('certificate:chapters.child.short'),
+            icon: Sparkles,
+            node: <ChapterWishNote weeks={chapterWish.data?.weeks_total ?? 8} onClosed={() => setChapterWishClosed(true)} />,
           },
         ]
       : []),

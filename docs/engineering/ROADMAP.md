@@ -339,7 +339,7 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 
 - [x] M6-C01 *(6. 12. 2026, PR M6-C01, strežnik; QA plačila + migracija, en krog)* Jedro poglavij: `chapter_credits`, `pets.chapter*` / `age_frozen_at` / `age_resumed_from_months`, staranje se ustavi po poglavju (O1), zamrznitev že končanih ob uvedbi, `GET/POST /api/parent/pets/{pet}/chapters[/start]`, webhook (nakup / vračilo / prenos), potrdilo na poglavje (`milestone`), PDF »Najstnik«, stikalo »Poglavja« (privzeto izklopljeno), izvoz GDPR. Samo pes, ki je prišel kot mladiček.
 - [x] M6-C02 *(7. 12. 2026, PR M6-C02 — strežnik + aplikacija; številke trme potrdil David 8. 12.)* Najstniški ukazi »K nogi«, »Pusti«, »Počakaj« v šoli + posnetki (ob začetku poglavja 2); trma v puberteti (§3.1: × 2,14 obeti, doslednost 4 / 7 dni)
-- [ ] M6-C03 Otrokova želja za naslednje poglavje (§2a: kartica 7 dni po koncu, nato največ vsakih 30 dni, stikalo staršu, ustavi se po 3× »Ne zdaj«, brez push otroku)
+- [x] M6-C03 *(13. 12. 2026, strežnik + aplikacija; ni preverjeno na telefonu)* Otrokova želja za naslednje poglavje (§2a: kartica 7 dni po koncu, nato največ vsakih 30 dni, stikalo staršu, ustavi se po 3× »Ne zdaj«, brez push otroku)
 - [ ] M6-C04 Prvi dopust z varstvom (§3.3)
 - [ ] M6-C05 Obisk pri veterinarju (§3.4)
 - [x] M6-C06 *(13. 12. 2026, aplikacija + `chapter` v otrokovem certifikatu; nakup deluje, ko David doda izdelek `petprep_chapter_2` (HANDOFF §1b.33); ni preverjeno na telefonu)* Aplikacija: ponudba ob certifikatu (»Dobili smo …« / poglavje 2), nakup in začetek, »Teden N od 8«, certifikat poglavja 2; izdelek v trgovinah (David)

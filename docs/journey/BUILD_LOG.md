@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-13 — Otrok lahko staršem pove, da si želi naslednje poglavje
+
+**Kaj:** teden dni po koncu 12-tedenskega izziva otrok v aplikaciji vidi mirno kartico: »Tvoj kuža je pripravljen na novo dogodivščino: poglavje »Najstnik«. Želiš staršem povedati?« Z enim dotikom pošlje željo, starš dobi eno obvestilo in na kartici poglavja vidi, da si otrok to želi. »Ne zdaj« (otrokov ali staršev) kartico skrije za 30 dni; po trikrat »Ne zdaj« od starša se opomniki ustavijo sami, starš jih lahko kadarkoli izklopi ali spet vklopi.
+**Zakaj je pomembno:** nakup poglavja 2 se začne pri otroku, ki psa pozna — brez cene, brez pritiska in brez »kuža je žalosten«. Starš ima ves čas nadzor.
+**Za koga:** *starši* — »otrok vas lahko prosi, odločite vi; opomnike lahko izklopite«; *vlagatelji* — merljiv lijak želja → nakup za drugi nakup iste družine (delež poslanih želja, delež nakupov iz želje, delež izklopljenih opomnikov).
+
 ## 2026-12-13 — E-naslovi same od sebe v Klaviyo
 
 **Kaj:** strežnik vsako uro pošlje nove e-naslove za zgodnji dostop s spletne strani v Klaviyo, z jezikom, stranjo in pasmo, ki jo je starš izbral. Kdor se odjavi v Klaviyu, je odjavljen tudi pri nas; kdor zahteva izbris, izgine iz obeh. Odjave nikoli ne razveljavimo.

@@ -222,10 +222,14 @@ describe('first time only', function () {
     });
 
     it('counts a rules-v2 early end (round 1 only) that crosses the threshold', function () {
+        // Fixed schedule seed: with the default random draw round 1 (3 cues) can have no obeying
+        // trial at all, and then nothing crosses the threshold (CI 2026-12-13, PR #1839).
+        app()->when(TrainingService::class)->needs('$scheduleSeed')->give('clm-early-end');
         [, $child, $pet] = clmFamily();
         clmSkills($pet, ['potty' => 99.0]);
 
-        [, , $response] = clmSession($child, '2026-11-02 09:00:00', 'potty', ['rules' => 2], endedAfterRound: 1);
+        [, $taps, $response] = clmSession($child, '2026-11-02 09:00:00', 'potty', ['rules' => 2], endedAfterRound: 1);
+        expect($taps)->not->toBeEmpty('the pinned schedule must have an obeying cue in round 1');
 
         expect($response->json('result.counts_for_routine'))->toBeFalse()
             ->and($response->json('command_learned.command'))->toBe('potty')

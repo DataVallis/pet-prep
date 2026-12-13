@@ -101,6 +101,23 @@
       "started": "Chapter 2 has started. The new commands will be ready at school in a few minutes.",
       "pending": "Your purchase is recorded. The chapter starts once the store confirms it — tap “Try again” in a few minutes.",
       "refused": "The chapter can't be started right now. Refresh the overview and try again."
+    },
+    "wish": {
+      "note": "Your child would like the next chapter."
+    },
+    "reminders": {
+      "label": "Reminders for new chapters",
+      "hint": "Your child sees a card to send you a wish (at most once every 30 days).",
+      "error": "Couldn't save the setting. Try again."
+    },
+    "child": {
+      "ask": "Your dog is ready for a new adventure: the “Teenager” chapter ({{weeks}} weeks). Want to tell your parents?",
+      "short": "A new adventure",
+      "send": "Send a wish",
+      "notNow": "Not now",
+      "sent": "Your parents got your wish. They will decide.",
+      "close": "Close",
+      "error": "Couldn't send the wish. Try again later."
     }
   }
 }
