@@ -24,7 +24,9 @@ import { Card, PARENT_COLORS as C } from '@/components/parent/ParentUi';
 import CertificateFormSheet from '@/components/parent/CertificateFormSheet';
 import {
   CERTIFICATE_PARENT_STRINGS as S,
+  certificateCardTitle,
   certificateDate,
+  certificateReadyBody,
   parentCertificateCard,
   reportText,
   type ParentCertificate,
@@ -108,7 +110,7 @@ function FinishedChallengeCard({
         </View>
         <View style={styles.flex}>
           <Text style={styles.title} accessibilityRole="header">
-            {card.kind === 'ready' ? S.readyTitle : card.kind === 'generated' ? S.generatedTitle : S.reportTitle}
+            {certificateCardTitle(card.kind, c.chapter)}
           </Text>
           {card.kind === 'generated' && c.number !== null && (
             <Text style={styles.muted} testID={`${testID}-number`}>
@@ -123,7 +125,7 @@ function FinishedChallengeCard({
 
       {card.kind === 'ready' && (
         <>
-          <Text style={styles.body}>{S.readyBody(childName)}</Text>
+          <Text style={styles.body}>{certificateReadyBody(childName, c.chapter)}</Text>
           <ScoreBlock score={c.care_score} testID={`${testID}-score`} />
           <Pressable
             style={({ pressed }) => [styles.primary, pressed && styles.pressed]}

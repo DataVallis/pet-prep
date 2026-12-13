@@ -27,7 +27,8 @@ export const CERTIFICATE_LOCALES = ['sl', 'en'] as const;
 export type CertificateLocale = (typeof CERTIFICATE_LOCALES)[number];
 
 export type CertificateOutcome = 'certificate' | 'report';
-export type CertificateReason = 'low_score' | 'game_over';
+/** `milestone` (M6-C01/C06): chapter 2 with score ≥ 70 but not every teen command learned. */
+export type CertificateReason = 'low_score' | 'game_over' | 'milestone';
 
 /** One challenge end for the parent (`CertificatePayload`: list item, generate body, dashboard child). */
 export interface ParentCertificate {
@@ -54,6 +55,8 @@ export interface ParentCertificate {
   defaults: { child_name: string; pet_name: string; locale: CertificateLocale };
   /** Signed, expiring (60–90 min) absolute URL of the PDF; null until generated. */
   pdf_url: string | null;
+  /** M6-C06: 1 = the 12-week challenge, 2 = »Najstnik« (missing from an older server = 1). */
+  chapter: number;
 }
 
 /** The child's own challenge end (`ChildCertificatePayload`); a report carries nothing else. */
@@ -67,6 +70,8 @@ export interface ChildCertificate {
   completed_at: string | null;
   locale: CertificateLocale | null;
   pdf_url: string | null;
+  /** M6-C06: the chapter this certificate is for (missing = 1). */
+  chapter: number;
 }
 
 // ──────────────────────────────────────────────────────────────
@@ -91,7 +96,10 @@ function outcome(value: unknown): CertificateOutcome | null {
   return value === 'certificate' || value === 'report' ? value : null;
 }
 function reason(value: unknown): CertificateReason | null {
-  return value === 'low_score' || value === 'game_over' ? value : null;
+  return value === 'low_score' || value === 'game_over' || value === 'milestone' ? value : null;
+}
+function chapterOf(value: unknown): number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 1 ? value : 1;
 }
 
 /**
@@ -142,6 +150,7 @@ export function readCertificate(raw: unknown): ParentCertificate | null {
       locale: locale(d.locale) ?? 'sl',
     },
     pdf_url: kind === 'certificate' ? pdfUrl : null,
+    chapter: chapterOf(c.chapter),
   };
 }
 
@@ -163,6 +172,7 @@ export function readChildCertificate(raw: unknown): ChildCertificate | null {
       completed_at: str(c.completed_at),
       locale: null,
       pdf_url: null,
+      chapter: chapterOf(c.chapter),
     };
   }
   const generated = c.generated === true;
@@ -176,6 +186,7 @@ export function readChildCertificate(raw: unknown): ChildCertificate | null {
     completed_at: str(c.completed_at),
     locale: locale(c.locale),
     pdf_url: generated ? pdfUrlOrNull(c.pdf_url) : null,
+    chapter: chapterOf(c.chapter),
   };
 }
 
@@ -325,6 +336,24 @@ export const CERTIFICATE_PARENT_STRINGS = strings('certificate', 'parent', {
   openReportA11y: (name: string) => t('certificate:parent.openReportA11y', { name }),
 });
 
+type CardTitleKind = 'ready' | 'generated' | 'report';
+const TITLE_KEYS = { ready: 'readyTitle', generated: 'generatedTitle', report: 'reportTitle' } as const;
+
+/** M6-C06: the parent card's title per chapter (chapter 2 »Najstnik« has its own; others = the challenge's). */
+export function certificateCardTitle(kind: CardTitleKind, chapter: number): string {
+  return chapter === 2 ? t(`certificate:parent.chapter2.${TITLE_KEYS[kind]}`) : t(`certificate:parent.${TITLE_KEYS[kind]}`);
+}
+
+/** M6-C06: »… je uspešno končano« per chapter. */
+export function certificateReadyBody(name: string, chapter: number): string {
+  return chapter === 2 ? t('certificate:parent.chapter2.readyBody', { name }) : t('certificate:parent.readyBody', { name });
+}
+
+/** M6-C06: the child certificate's badge line per chapter. */
+export function childCertificateBadge(chapter: number): string {
+  return chapter === 2 ? t('certificate:child.chapter2.badge') : t('certificate:child.badge');
+}
+
 export const CERTIFICATE_FORM_STRINGS = strings('certificate', 'form', {
   counter: (count: number) => t('certificate:form.counter', { count, max: CERTIFICATE_NAME_MAX_LENGTH }),
 });
@@ -336,6 +365,11 @@ export const CERTIFICATE_CHILD_STRINGS = strings('certificate', 'child', {
 /** The report card's explanation (factual, kind; parent = vikanje). */
 export function reportText(certificate: Pick<ParentCertificate, 'reason' | 'care_score'>): string {
   if (certificate.reason === 'game_over') return t('certificate:parent.reportGameOver');
+  if (certificate.reason === 'milestone') {
+    return certificate.care_score === null
+      ? t('certificate:parent.chapter2.reportMilestoneNoScore')
+      : t('certificate:parent.chapter2.reportMilestone', { score: certificate.care_score });
+  }
   return certificate.care_score === null
     ? t('certificate:parent.reportLowScoreNoScore', { min: CERTIFICATE_MIN_SCORE })
     : t('certificate:parent.reportLowScore', { score: certificate.care_score, min: CERTIFICATE_MIN_SCORE });

@@ -26,6 +26,7 @@ import type { ChildPetView } from '@/modules/childPet/childPetView';
 import {
   CERTIFICATE_CHILD_STRINGS as S,
   certificateDate,
+  childCertificateBadge,
   childCertificateEntry,
   type ChildCertificate,
 } from '@/modules/certificate/certificate';
@@ -45,7 +46,7 @@ function PaperCertificate({ certificate, testID }: { certificate: ChildCertifica
   return (
     <View style={styles.paper} testID={`${testID}-paper`}>
       <BrandMark size={44} tone="light" testID={`${testID}-mark`} />
-      <Text style={styles.paperBadge}>{S.badge.toUpperCase()}</Text>
+      <Text style={styles.paperBadge}>{childCertificateBadge(certificate.chapter).toUpperCase()}</Text>
       <Text style={styles.paperTitle} accessibilityRole="header">
         {S.title}
       </Text>

@@ -1,0 +1,156 @@
+/** M6-C06: the overview question, the chapter-2 offer with the store price, buy → start, pending → retry, »Ne zdaj«. */
+import { act, fireEvent, screen } from '@testing-library/react-native';
+import Purchases from 'react-native-purchases';
+
+import { ApiError, api } from '@/api/client';
+import ChapterOfferCard, { ChapterOfferCards } from '@/components/parent/ChapterOfferCard';
+import { i18n } from '@/i18n';
+import { answeredOffers } from '@/modules/chapters/chapterOfferPrefs';
+import { START_RETRIES } from '@/modules/chapters/chapters';
+import { resetPurchasesForTests } from '@/modules/purchases/purchases';
+import { useAppStore } from '@/store/appStore';
+import { renderWithQuery } from '@/test-utils/renderWithQuery';
+
+jest.mock('@/api/client', () => {
+  const actual = jest.requireActual<typeof import('@/api/client')>('@/api/client');
+  return { ...actual, api: { ...actual.api, getPetChapters: jest.fn(), startChapter: jest.fn() } };
+});
+jest.mock('@/config/env', () => {
+  const actual = jest.requireActual<typeof import('@/config/env')>('@/config/env');
+  return { ...actual, ENV: { ...actual.ENV, REVENUECAT_IOS_KEY: 'appl_test', REVENUECAT_ANDROID_KEY: 'goog_test' } };
+});
+jest.mock('expo-constants', () => {
+  const actual = jest.requireActual<typeof import('expo-constants')>('expo-constants');
+  return { ...actual, __esModule: true, default: { ...actual.default, executionEnvironment: 'bare' } };
+});
+
+const getPetChapters = api.getPetChapters as jest.Mock;
+const startChapter = api.startChapter as jest.Mock;
+const getProducts = Purchases.getProducts as jest.Mock;
+const purchaseStoreProduct = Purchases.purchaseStoreProduct as jest.Mock;
+
+const AVAILABLE = {
+  chapter: 1,
+  weeks_total: 12,
+  started_at: '2026-09-01T10:00:00+02:00',
+  ends_at: null,
+  ended: true,
+  age_frozen: true,
+  next: { chapter: 2, status: 'available', product_id: 'petprep_chapter_2', weeks_total: 8 },
+};
+
+jest.setTimeout(20_000);
+
+async function flush(times = 6) {
+  for (let i = 0; i < times; i += 1) {
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+  }
+}
+
+beforeEach(async () => {
+  jest.clearAllMocks();
+  resetPurchasesForTests();
+  await i18n.changeLanguage('sl');
+  useAppStore.setState({ authToken: 'tok', bootStatus: 'ready', user: { id: 1, name: 'Starš', email: 'p@x.si', role: 'parent' } as never });
+  getProducts.mockResolvedValue([{ identifier: 'petprep_chapter_2', priceString: '19,99 €' }]);
+});
+
+describe('ChapterOfferCard', () => {
+  it('overview: question first; »Še ne« shows the offer with the store price; buying starts chapter 2 with the transaction id', async () => {
+    getPetChapters.mockResolvedValue(AVAILABLE);
+    purchaseStoreProduct.mockResolvedValue({ productIdentifier: 'petprep_chapter_2', customerInfo: {}, transaction: { transactionIdentifier: 'tx-2' } });
+    startChapter.mockResolvedValue({ status: 'started', chapter: { ...AVAILABLE, chapter: 2, next: null } });
+    renderWithQuery(<ChapterOfferCard petId={7} petName="Bafo" mode="overview" />);
+    await flush();
+    expect(screen.getByText('Bafo: 12-tedenski izziv je končan. Ste že dobili pravega psa?')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('chapter-offer-not-yet'));
+    await flush();
+    expect(screen.getByText('Isti ljubljenček, 8 novih tednov')).toBeTruthy();
+    fireEvent.press(screen.getByText('Kupi poglavje 2 · 19,99 €'));
+    await flush();
+    expect(startChapter).toHaveBeenCalledWith(7, 'petprep_chapter_2', 'tx-2', expect.anything());
+    expect(screen.getByTestId('chapter-offer-result')).toHaveTextContent('Poglavje 2 se je začelo. Novi ukazi bodo v šoli na voljo v nekaj minutah.');
+    expect(await answeredOffers()).toEqual(['7:2']);
+  });
+
+  it('nothing while the server does not offer the next chapter', async () => {
+    getPetChapters.mockResolvedValue({ ...AVAILABLE, next: { ...AVAILABLE.next, status: 'not_puppy' } });
+    renderWithQuery(<ChapterOfferCard petId={7} petName="Bafo" mode="detail" />);
+    await flush();
+    expect(screen.queryByTestId('chapter-offer-7')).toBeNull();
+  });
+
+  it('detail: the offer directly, no »Ne zdaj«; no store product → »Nakup … ni mogoč«', async () => {
+    getPetChapters.mockResolvedValue(AVAILABLE);
+    getProducts.mockResolvedValue([]);
+    renderWithQuery(<ChapterOfferCard petId={7} petName="Bafo" mode="detail" />);
+    await flush();
+    expect(screen.getByText('Poglavje 2 »Najstnik«')).toBeTruthy();
+    expect(screen.getByTestId('chapter-offer-not-in-store')).toBeTruthy();
+    expect(screen.queryByTestId('chapter-offer-not-now')).toBeNull();
+    expect(screen.queryByTestId('chapter-offer-buy')).toBeNull();
+  });
+
+  it('purchase not on the server yet → pending, »Poskusi znova« starts with the same transaction', async () => {
+    jest.useFakeTimers();
+    try {
+      getPetChapters.mockResolvedValue(AVAILABLE);
+      purchaseStoreProduct.mockResolvedValue({ productIdentifier: 'petprep_chapter_2', customerInfo: {}, transaction: { transactionIdentifier: 'tx-9' } });
+      startChapter.mockRejectedValue(new ApiError('no credit', 409, { reason: 'no_credit' }));
+      renderWithQuery(<ChapterOfferCard petId={7} petName="Bafo" mode="detail" />);
+      await act(async () => {
+        await jest.advanceTimersByTimeAsync(50);
+      });
+      fireEvent.press(screen.getByTestId('chapter-offer-buy'));
+      await act(async () => {
+        await jest.advanceTimersByTimeAsync(20_000);
+      });
+      expect(startChapter).toHaveBeenCalledTimes(START_RETRIES + 1);
+      expect(screen.getByTestId('chapter-offer-result')).toHaveTextContent(/Nakup je zabeležen/);
+      startChapter.mockResolvedValue({ status: 'started', chapter: AVAILABLE });
+      fireEvent.press(screen.getByTestId('chapter-offer-retry'));
+      await act(async () => {
+        await jest.advanceTimersByTimeAsync(50);
+      });
+      expect(startChapter).toHaveBeenLastCalledWith(7, 'petprep_chapter_2', 'tx-9', expect.anything());
+      expect(purchaseStoreProduct).toHaveBeenCalledTimes(1);
+      expect(screen.getByTestId('chapter-offer-result')).toHaveTextContent(/Poglavje 2 se je začelo/);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('overview list: only finished pets, »Ne zdaj« hides the card and is remembered', async () => {
+    getPetChapters.mockResolvedValue(AVAILABLE);
+    renderWithQuery(
+      <ChapterOfferCards
+        kids={[
+          { pet_id: 7, certificate: { pet_id: 7 } },
+          { pet_id: 8, certificate: null },
+        ]}
+        petName={() => 'Bafo'}
+      />,
+    );
+    await flush();
+    expect(getPetChapters).toHaveBeenCalledTimes(1);
+    expect(getPetChapters).toHaveBeenCalledWith(7);
+    fireEvent.press(screen.getByTestId('chapter-offer-not-yet'));
+    fireEvent.press(screen.getByTestId('chapter-offer-not-now'));
+    await flush();
+    expect(screen.queryByTestId('chapter-offer-7')).toBeNull();
+    expect(await answeredOffers()).toEqual(['7:2']);
+  });
+
+  it('»Dobili smo pravega psa« → thanks + the real-pet callback', async () => {
+    getPetChapters.mockResolvedValue(AVAILABLE);
+    const onRealPet = jest.fn();
+    renderWithQuery(<ChapterOfferCard petId={7} petName="Bafo" mode="overview" onRealPet={onRealPet} />);
+    await flush();
+    fireEvent.press(screen.getByTestId('chapter-offer-real-pet'));
+    await flush();
+    expect(onRealPet).toHaveBeenCalled();
+    expect(screen.getByTestId('chapter-offer-thanks')).toBeTruthy();
+  });
+});

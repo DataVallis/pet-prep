@@ -5,6 +5,7 @@
 import { ApiError, type ParentDashboardResponse } from '@/api/client';
 import { i18n } from '@/i18n';
 import {
+  childCertificateBadge,
   CERTIFICATE_MIN_SCORE,
   certificateDate,
   certificateErrorText,
@@ -116,7 +117,16 @@ describe('readChildCertificate', () => {
       completed_at: '2026-10-12T16:00:00+02:00',
       locale: 'sl',
       pdf_url: 'https://api.petprep.si/api/certificates/31/pdf?signature=s',
+      chapter: 1,
     });
+  });
+
+  it('M6-C06: the chapter (missing = 1) and the chapter-2 badge', () => {
+    expect(readChildCertificate({ outcome: 'certificate', generated: false, chapter: 2 })?.chapter).toBe(2);
+    expect(readChildCertificate({ outcome: 'report', chapter: 2 })?.chapter).toBe(2);
+    expect(readCertificate({ id: 1, outcome: 'report', reason: 'milestone', chapter: 2 })).toMatchObject({ reason: 'milestone', chapter: 2 });
+    expect(childCertificateBadge(2)).toBe('PetPrep poglavje 2: Najstnik');
+    expect(childCertificateBadge(1)).toBe('12-tedenski PetPrep izziv');
   });
 
   it('a report never exposes a score, number or PDF to the child', () => {
