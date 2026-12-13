@@ -209,7 +209,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
 ### 2026-12-13 (thread session, opus, `claude/project-thread-odpmhy`, M1-10 24-hour day test)
-- New `backend/tests/Feature/TwentyFourHourDayTest.php`: one dog, the real tick every 5 min for 24 h, an attentive child acting on what the child state offers (07–21, every 30 min), quiet hours 21–07; asserts no 5xx / refused offered action / illness / game over / critical push (mess push excepted), ≥ 2 meals, water, steps, no action at night. ~20 s, runs in every CI shard.
+- New `backend/tests/Feature/TwentyFourHourDayTest.php`: one dog, the real tick every 5 min for 24 h, an attentive child acting on what the child state offers (07–21, every 30 min), quiet hours 21–07; asserts no 5xx / refused offered action / illness / game over / critical push (mess push excepted), ≥ 2 meals, water, steps, no action at night. ~20 s, part of the normal Pest suite in CI.
 
 ### 2026-12-13 (thread session, opus, `claude/project-thread-odpmhy`, M0-06 .env.example)
 - `backend/.env.example` gains the `REVERB_*` keys (empty secrets) and every key `docs/PRODUCTION_ENV.md` names that `config/*` reads (payments / trial, admin 2FA + MCP, disk tile, fal model ids, clip technical thresholds, compression), commented with the config default. No code change.
