@@ -5,7 +5,7 @@
 > **Pravilo:** vse, kar ni neposredno podprto z virom, je označeno **NEPODPRTO — predlog** (v JSON: `UNSOURCED — proposal`) in se staršem/otrokom ne sme prikazati kot dejstvo.
 > **Opozorilo o citatih:** strani sem bral z orodjem, ki vrne zahtevane odlomke. Pred uvozom naj človek odpre URL in preveri citat (zlasti PDF-je S1, S12, S13, S24, S30).
 
-> **`professional_grooming` (M6-P01, 2026-12-13):** pri 37 pasmah poleg `suitability` — ali pasma po viru potrebuje frizerja (`kind`: clip / hand_strip / clip_or_strip / deshed / groom) in kako pogosto (`every` samo iz številke v citatu, sicer `null`). Uporablja ga razdelek »Nega dlake« na spletni strani (`docs/business/GROOMER_LISTINGS_SPEC.md` §13); igra (opomnik »Pasji frizer«, M5-R18) še naprej bere `proposed_game_parameters.<pasma>.professional_grooming`.
+> **`professional_grooming` (M6-G01, 2026-12-13):** pri 37 pasmah poleg `suitability` — ali pasma po viru potrebuje frizerja (`kind`: clip / hand_strip / clip_or_strip / deshed / groom) in kako pogosto (`every` samo iz številke v citatu, sicer `null`). Uporablja ga razdelek »Nega dlake« na spletni strani (`docs/business/GROOMER_LISTINGS_SPEC.md` §13); igra (opomnik »Pasji frizer«, M5-R18) še naprej bere `proposed_game_parameters.<pasma>.professional_grooming`.
 
 ## 1. Povzetek — kaj imamo in kako zanesljivo
 
