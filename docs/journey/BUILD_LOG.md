@@ -8,6 +8,16 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-13 — PetPrep govori nemško
+
+**Kaj:** Aplikacija ima tretji jezik — nemščino za Avstrijo. Prevedenih je vseh 25 sklopov besedil aplikacije (vsak zaslon za otroka in starša), obvestila, certifikat odgovornosti, izvoz podatkov, 592 imen barv pasem, 46 vprašanj pri veterinarju in 30 oblik predmetov. Otroka nagovarjamo s »du«, starše s »Sie«; v besedilih so avstrijske besede (»Sackerl« za vrečko, »Jän.« za januar). Dejstva o pasmah ostajajo zaenkrat v angleščini.
+**Zakaj je pomembno:** Avstrija je naš prvi tuji trg — od 1. 7. 2026 mora vsak, ki prvič vzame psa, prej opraviti tečaj. PetPrep je praktični spremljevalec otroka med tečajem in prihodom psa, zdaj v jeziku družine.
+**Kako povedati:**
+- 📣 »PetPrep spricht jetzt Deutsch 🇦🇹 — dein Hund wartet auf dich.«
+- 💼 Prvi tuji trg je odprt brez dodatnih stroškov: ista aplikacija, isti strežnik, tretji jezik v enem dnevu.
+- 🤝 Avstrijski ponudniki tečajev in zavetišča lahko družinam priporočijo aplikacijo v nemščini.
+- 👩 Starši v Avstriji lahko aplikacijo uporabljajo v nemščini (z naslednjo verzijo v trgovinah).
+
 ## 2026-12-13 — Starš pred preizkusom ve, kaj sledi; otrok vidi, da kuža spi
 
 **Kaj:** v aplikaciji (nove gradnje s preizkusom) starš ob izbiri ljubljenčka vidi okvir »7 dni brezplačno, brez kartice«: prvi teden je celoten izziv in šteje v 12 tednov, brez nakupa kuža zaspi in počaka, nadaljevanje je enkraten nakup po ceni iz trgovine, brez naročnine. Med preizkusom kartica pove »Brezplačni preizkus: še N dni«. Otrok, čigar ljubljenček čaka na nakup, ne vidi več »Igra počaka na starša«, ampak »Kuža spi in te čaka. Ko bo pripravljen, ga bo zbudil starš.«

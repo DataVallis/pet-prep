@@ -35,7 +35,8 @@
     "language": "Certificate language",
     "languages": {
       "en": "English",
-      "sl": "Slovenščina"
+      "sl": "Slovenščina",
+      "de": "Deutsch"
     },
     "childName": "Child's name on the certificate",
     "petName": "Pet's name",

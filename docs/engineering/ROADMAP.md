@@ -390,6 +390,11 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 - [ ] M6-P05 Naročnina v trgovinah (izdelki — David), dostop po plačilu, kaj ostane po izteku (odločitev David)
 - [ ] M6-P06 Prenos iz izziva: »Dobili smo …« ob certifikatu (z M6-C06) predizpolni vrsto, pasmo in naloge iz virtualnega ljubljenčka
 
+## M6-L — Jeziki aplikacije (David 13. 12. 2026: »Dodaj nemški prevod v aplikacijo«; Avstrija = prvi tuji trg)
+
+- [x] M6-L01 *(13. 12. 2026; pride z gradnjo 4.1.9, na telefonu še ni preverjeno)* Nemščina (`de-AT`) v aplikaciji in na strežniku: vsi zasloni, obvestila, certifikat, izvoz, beseda za brisanje, barve pasem, vprašanja pri veterinarju, oblike predmetov; izbira EN | SL | DE; besedila za trgovine pripravljena (David jih vnese)
+- [ ] M6-L02 Dejstva o pasmah v nemščini (stolpca `title_de` / `why_de` + prevod vseh dejstev; do takrat angleščina)
+
 ## Po MVP (backlog)
 - **Poglavja izziva + partnerski priročnik ob certifikatu** (David 5. 12. 2026; *načrt*, smer v `docs/business/BUSINESS_MODEL.md` §3a, odgovor na B8): poglavje 2 »Najstnik« (~19,99 €, nov certifikat), poglavje 3 »Starost« (zelo previdno, nadzor starša); priročnik s partnerji pred nakupom (zavetišča, vzreditelji, šole za mladičke, začetni paket). Osnutek specifikacije: `docs/product/CHAPTERS_SPEC.md` (5. 12. 2026). David je 5. 12. 2026 odgovoril na O1–O7 (staranje se po poglavju ustavi + želja za naslednje poglavje, brez kastracije). Pred gradnjo: viri, strokovni pregled poglavja 3.
 - **Pasji frizerji pri pasmah — plačljiv vpis** (David 10. 12. 2026; pilot zgrajen 13. 12. 2026 kot M6-G01, glej sklop M6-G; nadaljevanje z backendom ostaja tu; prvotni *načrt*, `docs/business/GROOMER_LISTINGS_SPEC.md`, ponudba `GROOMER_OFFER.md`): razdelek »Nega dlake« na straneh pasem petprep.si (nasveti; saloni samo kot gumbi krajev, kjer obstajajo — brez praznega polja), samo pasme s potrebo po frizerju (nov podatek `professional_grooming`), naključna rotacija med plačniki, brez sledenja; nikoli v otroški aplikaciji. Gradnja šele po Davidovih odgovorih (spec §10) in prvih ustanovnih partnerjih.

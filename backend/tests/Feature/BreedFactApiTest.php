@@ -151,7 +151,7 @@ describe('GET /api/breeds/{breed}/facts', function () {
 
         bfGet($child, '/api/breeds/border_collie/facts', ['Accept-Language' => 'sl-SI'])
             ->assertOk()->assertJsonPath('facts.0.title', 'Zanimivost 1 SL')->assertJsonPath('facts.0.why', 'Zakaj 1');
-        bfGet($child, '/api/breeds/border_collie/facts', ['Accept-Language' => 'de'])
+        bfGet($child, '/api/breeds/border_collie/facts', ['Accept-Language' => 'fr'])
             ->assertOk()->assertJsonPath('facts.0.title', 'Fact 1 EN');
     });
 

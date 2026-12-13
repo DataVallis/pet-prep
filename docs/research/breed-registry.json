@@ -61,7 +61,7 @@
     },
     "breed_colours": {
       "path": "backend/config/breed_colours.php",
-      "sha256": "6aa461b0f9a1dd37b5953eb27596340f8fc4f53bee211d5452c34586a5e0b637"
+      "sha256": "14ef5fb1eef686b531fbb0f1014d507d93f59e5c9d8aed1587cfd73cb7650b73"
     },
     "portraits": {
       "path": "docs/research/breed-portraits/manifest.json",

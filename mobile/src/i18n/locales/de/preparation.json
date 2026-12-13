@@ -1,0 +1,17 @@
+{
+  "titleNamed": "{{name}} wird vorbereitet",
+  "body": "Das kann ein paar Minuten dauern.",
+  "a11y": "Die App wird vorbereitet. Das kann ein paar Minuten dauern.",
+  "school": "Die Schule wird noch vorbereitet",
+  "readyNamed": "{{name}} ist bereit!",
+  "dog": {
+    "title": "Dein Hund wird vorbereitet",
+    "ready": "Dein Hund ist bereit!",
+    "parentTitle": "Der Hund wird vorbereitet"
+  },
+  "cat": {
+    "title": "Deine Katze wird vorbereitet",
+    "ready": "Deine Katze ist bereit!",
+    "parentTitle": "Die Katze wird vorbereitet"
+  }
+}

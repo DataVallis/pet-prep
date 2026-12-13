@@ -1222,7 +1222,7 @@ describe('POST /api/devices — install language (M1-18)', function () {
             ->assertUnprocessable()->assertJsonValidationErrors('locale');
         expect(DevicePushToken::count())->toBe(0);
     })->with([
-        'unsupported' => ['de'],
+        'unsupported' => ['fr'],
         'region tag' => ['sl-SI'],
         'upper case' => ['EN'],
         'array' => [['en']],
@@ -1330,7 +1330,7 @@ describe('PushCopy languages (M1-18)', function () {
                 ->not->toStartWith('push.')
                 ->not->toBe(PushCopy::body($type, $metric, $audience, 'sl'))
                 ->and(PushCopy::body($type, $metric, $audience, null))->toBe($en)
-                ->and(PushCopy::body($type, $metric, $audience, 'de'))->toBe($en);
+                ->and(PushCopy::body($type, $metric, $audience, 'fr'))->toBe($en);
         }
         expect(PushCopy::body(PushType::ParentAlarm, 'hunger', 'parent', 'en'))
             ->toBe('Your child hasn’t looked after the dog today. The dog has had no food for over an hour.');

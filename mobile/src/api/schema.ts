@@ -3570,10 +3570,10 @@ export interface components {
          */
         GenerateCertificateRequest: {
             /**
-             * @description Language of the certificate: en | sl.
+             * @description Language of the certificate: en | sl | de.
              * @enum {string}
              */
-            locale: "en" | "sl";
+            locale: "en" | "sl" | "de";
             /** @description Printed child name, 1–30 characters (default: the child's nickname). */
             child_name: string;
             /** @description Printed pet name, 1–30 characters (default: the pet's name or breed). */
@@ -4275,11 +4275,11 @@ export interface components {
             /** @description e.g. "1.4.0" or "1.4.0 (57)"; free text would invite PII. */
             app_version?: string | null;
             /**
-             * @description M1-18: the app's language for pushes (en | sl, config/locales.php).
+             * @description M1-18: the app's language for pushes (en | sl | de, config/locales.php).
              *     Never derived from Accept-Language: iOS adds that header on its own.
              * @enum {string|null}
              */
-            locale?: "en" | "sl" | null;
+            locale?: "en" | "sl" | "de" | null;
             /**
              * @description David 2026-11-16: does THIS phone use the 12 h clock (its own system setting)?
              *     What `users.time_format = auto` means for this install's pushes; not sent → kept.
@@ -4456,7 +4456,7 @@ export interface components {
              *     follow Accept-Language.
              * @enum {string|null}
              */
-            locale?: "en" | "sl" | null;
+            locale?: "en" | "sl" | "de" | null;
             device_name?: string | null;
             /**
              * @description »Kje ste izvedeli za PetPrep?« — optional; an unknown value is stored as null (never a 422).
@@ -6127,7 +6127,7 @@ export interface operations {
                             child_name: string | null;
                             pet_name: string | null;
                             /** @enum {string|null} */
-                            locale: "en" | "sl" | null;
+                            locale: "en" | "sl" | "de" | null;
                             defaults: {
                                 child_name: string;
                                 pet_name: string;

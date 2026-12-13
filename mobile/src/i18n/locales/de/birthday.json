@@ -1,0 +1,27 @@
+{
+  "hatA11y": "Partyhut. Geburtstagskarte öffnen",
+  "close": "Schließen",
+  "cakeLabel": "Geburtstagstorte",
+  "tipLabel": "Wusstest du?",
+  "source": "Quelle: {{source}}",
+  "dog": {
+    "title": "Alles Gute zum Geburtstag, kleiner Hund!",
+    "titleNamed": "Alles Gute zum Geburtstag, {{name}}!",
+    "age": "Dein Hund wird heute 1 Jahr alt.",
+    "ageNamed": "{{name}} wird heute 1 Jahr alt.",
+    "cake": "Die Torte ist ein hundefreundlicher Leckerbissen: keine Schokolade, keine Süßigkeiten.",
+    "tip": "Schokolade ist giftig für Hunde. Sie enthält Theobromin, und je dunkler die Schokolade, desto gefährlicher ist sie.",
+    "parentLine": "Der Hund wird heute 1 Jahr alt.",
+    "parentLineNamed": "{{name}} wird heute 1 Jahr alt."
+  },
+  "cat": {
+    "title": "Alles Gute zum Geburtstag, Kätzchen!",
+    "titleNamed": "Alles Gute zum Geburtstag, {{name}}!",
+    "age": "Deine Katze wird heute 1 Jahr alt.",
+    "ageNamed": "{{name}} wird heute 1 Jahr alt.",
+    "cake": "Die Torte ist ein katzenfreundlicher Leckerbissen: keine Schokolade, keine Milch.",
+    "tip": "Milch ist kein Leckerbissen für eine erwachsene Katze: Erwachsene Katzen vertragen sie schlecht, und sie kann den Bauch verstimmen. Auch Schokolade ist giftig für Katzen.",
+    "parentLine": "Die Katze wird heute 1 Jahr alt.",
+    "parentLineNamed": "{{name}} wird heute 1 Jahr alt."
+  }
+}

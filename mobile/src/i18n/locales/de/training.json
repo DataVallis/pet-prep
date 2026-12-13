@@ -1,0 +1,233 @@
+{
+  "child": {
+    "entry": "Hundeschule",
+    "entryA11yDone": "Hundeschule — das Training für heute ist erledigt",
+    "entryA11yOpen": "Hundeschule — das Training für heute wartet auf dich",
+    "title": "Hundeschule",
+    "close": "Schließen",
+    "intro": "Wähl ein Kommando. Wenn dein Hund gehorcht, lob ihn sofort!",
+    "howTo": "Dein Hund gehorcht nicht jedes Mal. Wenn nicht, warte einfach — Lob zählt nur, wenn er gehorcht.",
+    "learned": "gelernt",
+    "percent": "{{value}} %",
+    "todayDone": "Training für heute: erledigt ✓",
+    "todayOpen": "Das Training für heute wartet auf dich.",
+    "sessionsLeft_one": "Heute noch {{count}} Training.",
+    "sessionsLeft_other": "Heute noch {{count}} Trainings.",
+    "sessionLength": "Ein Training dauert {{seconds}} s.",
+    "sharedTimeSibling": "Du teilst die Hundeschulzeit mit deinem Bruder oder deiner Schwester.",
+    "sharedTimeSiblings": "Du teilst die Hundeschulzeit mit deinen Geschwistern.",
+    "start": "Training starten",
+    "startA11y": "Training starten: {{name}}",
+    "blocked": {
+      "preparing": "Wir richten die Schule noch ein. Das kann ein paar Minuten dauern.",
+      "sibling_training": "Jemand anderes trainiert gerade mit deinem Hund. Versuch es in einer Minute noch einmal.",
+      "own_session_closing": "Dein letztes Training wird noch abgeschlossen. Versuch es in einer Minute noch einmal.",
+      "budget_used": "Dein Hund hat für heute genug trainiert. Morgen geht's weiter!",
+      "share_used": "Deine Hundeschulzeit für heute ist aufgebraucht. Dein Bruder oder deine Schwester kann noch mit deinem Hund trainieren — du kannst morgen wieder spielen!",
+      "day_ending": "Der Tag ist fast vorbei — dein Hund geht schlafen. Morgen gibt es neues Training!",
+      "unavailable": "Gerade ist keine Trainingszeit.",
+      "sleeping": "Dein Hund schläft. Schule, wenn er aufwacht."
+    },
+    "starting": "Dein Hund macht sich bereit …",
+    "getReady": "Mach dich bereit …",
+    "listening": "Dein Hund hört zu …",
+    "praise": "Loben",
+    "praiseA11y": "Lob deinen Hund",
+    "secondsLeft": "Noch {{seconds}} s",
+    "trialOf": "Kommando {{n}} von {{total}}",
+    "finishing": "Dein Training wird gespeichert …",
+    "resumed": "Machen wir das Training fertig, das du vorhin begonnen hast.",
+    "feedback": {
+      "in_time": "Super, perfektes Timing!",
+      "too_early": "Zu früh — warte, bis dein Hund gehorcht.",
+      "too_late": "Ein bisschen spät — lob genau dann, wenn dein Hund gehorcht.",
+      "no_praise": "Dein Hund hat gehorcht — lob ihn nächstes Mal!",
+      "waited": "Gut gewartet — dein Hund hat diesmal nicht gehorcht.",
+      "praised_without_obeying": "Dein Hund hat noch nicht gehorcht — lob ihn, wenn er es tut."
+    },
+    "outcomeShort": {
+      "in_time": "rechtzeitig",
+      "too_early": "zu früh",
+      "too_late": "zu spät",
+      "no_praise": "kein Lob",
+      "waited": "gewartet",
+      "praised_without_obeying": "nicht gehorcht"
+    },
+    "result": {
+      "titleExcellent": "Ausgezeichnet!",
+      "titleGood": "Gut gemacht!",
+      "titlePractice": "Noch ein bisschen üben — morgen wird es besser",
+      "titleNone": "Diesmal hat es nicht geklappt — versuch es morgen wieder",
+      "noObey": "Dein Hund hat diesmal nicht gehorcht.",
+      "successes": "Rechtzeitig gelobt: {{successes}} von {{obeyed}}.",
+      "gain": "{{name}}: {{before}} % → {{after}} %",
+      "gainSmall": "{{name}}: {{after}} % — dein Hund ist ein bisschen näher dran.",
+      "noGain": "Diesmal kein Fortschritt — morgen klappt es besser. Lob genau dann, wenn dein Hund gehorcht.",
+      "learned": "Dein Hund kann „{{name}}“!",
+      "routineDone": "Das Training für heute ist erledigt.",
+      "titleStored": "Dieses Training ist schon gespeichert",
+      "stored": "So ist es gelaufen.",
+      "again": "Zurück zur Hundeschule",
+      "done": "Fertig"
+    },
+    "errors": {
+      "training_not_available": "Die Hundeschule ist für diesen Hund nicht verfügbar.",
+      "training_session_active": "Jemand trainiert schon mit deinem Hund. Versuch es in einer Minute noch einmal.",
+      "training_session_active_until": "Jemand trainiert schon mit deinem Hund. Versuch es um {{clock}} noch einmal.",
+      "training_daily_budget_used": "Dein Hund hat für heute genug trainiert. Morgen geht's weiter!",
+      "training_child_share_used": "Deine Hundeschulzeit für heute ist aufgebraucht. Dein Bruder oder deine Schwester kann noch mit deinem Hund trainieren — du kannst morgen wieder spielen!",
+      "training_session_invalid": "Dieses Training gibt es nicht mehr. Starte ein neues.",
+      "training_session_not_over": "Das Training ist noch nicht ganz vorbei. Versuch es noch einmal.",
+      "training_session_expired": "Das Training ist abgelaufen, bevor wir es speichern konnten, daher hat es diesmal nicht gezählt. Starte ein neues Training.",
+      "training_invalid_taps": "Beim Zählen ist etwas schiefgelaufen. Starte ein neues Training.",
+      "training_day_ending": "Der Tag ist fast vorbei — dein Hund geht schlafen. Morgen gibt es neues Training!",
+      "training_session_interrupted": "Das Training wurde unterbrochen, daher zählt es diesmal nicht. Deine Trainingszeit hast du noch — versuch es wieder, wenn dein Hund frei ist.",
+      "expiredWhileAway": "Das Training ist abgelaufen, weil die App geschlossen war, daher hat es diesmal nicht gezählt. Starte ein neues Training.",
+      "badResponse": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
+      "training_pet_sleeping": "Dein Hund schläft. Schule, wenn er aufwacht.",
+      "training_pet_sleeping_until": "Dein Hund schläft bis {{clock}}. Dann ist Schule!",
+      "training_round_two_started": "Runde 2 hat schon begonnen — machen wir sie fertig!"
+    },
+    "retry": "Nochmal versuchen",
+    "commands": {
+      "sit": {
+        "name": "Sitz",
+        "cue": "Sitz!",
+        "obeys": "Dein Hund setzt sich hin.",
+        "ignores": "Dein Hund schnüffelt herum …",
+        "lower": "Sitz"
+      },
+      "come": {
+        "name": "Komm",
+        "cue": "Komm!",
+        "obeys": "Dein Hund läuft zu dir.",
+        "ignores": "Dein Hund bleibt, wo er ist …",
+        "lower": "Komm"
+      },
+      "place": {
+        "name": "Platz",
+        "cue": "Platz!",
+        "obeys": "Dein Hund geht auf seinen Platz.",
+        "ignores": "Dein Hund würde lieber spielen …",
+        "lower": "Platz"
+      },
+      "potty": {
+        "name": "Pipi draußen",
+        "cue": "Mach Pipi!",
+        "obeys": "Dein Hund macht draußen Pipi.",
+        "ignores": "Dein Hund schaut einem Schmetterling zu …",
+        "lower": "Pipi draußen"
+      },
+      "heel": {
+        "name": "Fuß",
+        "cue": "Fuß!",
+        "obeys": "Dein Hund geht schön an deiner Seite.",
+        "ignores": "Dein Hund zieht nach vorne …",
+        "lower": "Fuß"
+      },
+      "leave": {
+        "name": "Lass es",
+        "cue": "Lass es!",
+        "obeys": "Dein Hund dreht sich vom Leckerli weg.",
+        "ignores": "Dein Hund schnüffelt am Leckerli …",
+        "lower": "Lass es"
+      },
+      "wait": {
+        "name": "Warte",
+        "cue": "Warte!",
+        "obeys": "Dein Hund wartet ruhig an der Tür.",
+        "ignores": "Dein Hund will hinausstürmen …",
+        "lower": "Warte"
+      }
+    },
+    "milestone": {
+      "title": "{{pet}} kann „{{name}}“!",
+      "titleNoName": "Dein Hund kann „{{name}}“!",
+      "sub": "Das viele Üben hat sich gelohnt!",
+      "badge": "Gelernt",
+      "badgeA11y": "Abzeichen: „{{name}}“ gelernt",
+      "details": "Trainingsdetails",
+      "detailsHide": "Details ausblenden"
+    },
+    "commandLearned": "{{name}} ✓",
+    "commandProgress": "{{name}} {{value}} %"
+  },
+  "parent": {
+    "title": "Training",
+    "todayDone": "Training für heute: erledigt ✓",
+    "todayOpen": "Training für heute: noch nicht",
+    "sessionActive": "Ihr Kind trainiert gerade mit dem Hund.",
+    "knows": "Der Hund kann: {{list}}",
+    "knowsLearned": "{{name}} ✓",
+    "knowsProgress": "{{name}} {{value}} %",
+    "learnedTimeline": "Der Hund kann „{{name}}“",
+    "learnedTimelinePlain": "Der Hund hat ein neues Kommando gelernt",
+    "learnedTimelineBy": "{{text}} · {{child}}"
+  },
+  "school": {
+    "rule": "Gehorcht → ♥ · Gehorcht nicht → warten",
+    "ruleTreat": "Gehorcht → Leckerli · Gehorcht nicht → warten",
+    "ruleA11y": "Regel: Wenn dein Hund gehorcht, lob ihn. Wenn er nicht gehorcht, warte.",
+    "now": "Jetzt!",
+    "hintA11y": "Dein Hund hat gehorcht — jetzt loben",
+    "ignores": "Gehorcht nicht — nicht loben, warten.",
+    "ignoring": {
+      "sit": "Dein Hund schnüffelt",
+      "come": "Dein Hund bleibt stehen",
+      "place": "Dein Hund würde lieber spielen",
+      "potty": "Dein Hund schaut einem Schmetterling zu",
+      "heel": "Dein Hund zieht nach vorne",
+      "leave": "Dein Hund schnüffelt am Leckerli",
+      "wait": "Dein Hund will hinausstürmen"
+    },
+    "wait": "Warten",
+    "waitA11yHint": "Dein Hund gehorcht nicht — warte.",
+    "continue": "Weiter",
+    "continueA11y": "Weiter mit Runde {{round}}",
+    "roundIn": "Runde {{round}} in {{n}} s …",
+    "keepGoing": "Runde 2 — weiter so!",
+    "fb": {
+      "inTime": "Super gemacht!",
+      "early": "Zu früh",
+      "late": "Ein bisschen spät",
+      "missed": "Verpasst",
+      "waited": "Gut gewartet!",
+      "notObeyed": "Er hat nicht gehorcht — warte"
+    },
+    "finishEarly": "Beenden",
+    "finishEarlyA11y": "Training nach Runde 1 beenden",
+    "treat": "Leckerli",
+    "treatA11y": "Ein Leckerli geben",
+    "praise": "Loben",
+    "praiseA11y": "Lob deinen Hund",
+    "listeningA11y": "Dein Hund hört zu.",
+    "result": {
+      "earlyEnd": "Du hast nach Runde 1 aufgehört — der Fortschritt zählt. Mach beide Runden für das Training von heute.",
+      "stars": "Sterne: {{stars}} von {{total}}",
+      "trialA11y": "Kommando {{n}}: {{outcome}}",
+      "roundTitle": "Runde {{n}}",
+      "titleSuccess": "Bravo!",
+      "titlePartial": "Guter Anfang!",
+      "titleNone": "Übung macht den Meister",
+      "noGain": "Diesmal kein Fortschritt.",
+      "tryAgainLeft_one": "Versuch es noch einmal — du hast heute noch {{count}} Training.",
+      "tryAgainLeft_other": "Versuch es noch einmal — du hast heute noch {{count}} Trainings.",
+      "noneLeft": "Dein nächstes Training wartet morgen.",
+      "outcome": {
+        "in_time": "rechtzeitig",
+        "too_early": "zu früh",
+        "too_late": "zu spät",
+        "no_praise": "verpasst",
+        "waited": "Gewartet — richtig",
+        "praised_without_obeying": "gelobt, nicht gehorcht"
+      },
+      "tip": {
+        "notObeyed": "Tipp: Wenn dein Hund nicht gehorcht, lob ihn nicht — warte einfach.",
+        "early": "Tipp: Warte, bis dein Hund gehorcht, und tippe dann.",
+        "missed": "Tipp: Tippe, sobald dein Hund gehorcht."
+      }
+    },
+    "round": "Runde {{n}} ✓",
+    "progressA11y": "Kommando {{n}} von {{total}}, Sterne: {{stars}}"
+  }
+}

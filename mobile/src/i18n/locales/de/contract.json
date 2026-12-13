@@ -1,0 +1,23 @@
+{
+  "screen": {
+    "title": "Verantwortungsvertrag",
+    "body": "Ich verspreche, mich jeden einzelnen Tag gut um meinen virtuellen Hund zu kümmern:\n\n• Ich füttere ihn, wenn er Hunger hat.\n• Ich gebe ihm jeden Tag frisches Wasser.\n• Ich gehe mit ihm spazieren, damit er fit und gesund bleibt.\n• Ich mache hinter ihm sauber und halte ihn sauber.\n• Ich reagiere auf Warnungen, bevor er krank wird oder ins virtuelle Tierheim muss.\n\nÜbernimmst du diese Verantwortung?",
+    "bodyWithBrushing": "Ich verspreche, mich jeden einzelnen Tag gut um meinen virtuellen Hund zu kümmern:\n\n• Ich füttere ihn, wenn er Hunger hat.\n• Ich gebe ihm jeden Tag frisches Wasser.\n• Ich gehe mit ihm spazieren, damit er fit und gesund bleibt.\n• Ich mache hinter ihm sauber und halte ihn sauber.\n• Ich bürste ihn regelmäßig, damit sein Fell nicht verfilzt.\n• Ich reagiere auf Warnungen, bevor er krank wird oder ins virtuelle Tierheim muss.\n\nÜbernimmst du diese Verantwortung?",
+    "padHint": "Unterschreib mit dem Finger im Feld unten",
+    "padLabel": "Unterschriftsfeld",
+    "clear": "Löschen",
+    "accept": "Ich übernehme diese Verantwortung",
+    "retry": "Nochmal versuchen",
+    "logout": "Abmelden",
+    "invalid": "Diese Unterschrift hat nicht geklappt. Versuch es bitte noch einmal.",
+    "network": "Wir konnten den Server nicht erreichen. Prüf dein Internet und versuch es noch einmal.",
+    "failed": "Das Unterschreiben hat nicht geklappt. Versuch es bitte später noch einmal.",
+    "locked": {
+      "hard_stopped": "Deine Eltern haben das Spiel pausiert. Du kannst den Vertrag unterschreiben, wenn sie es wieder einschalten.",
+      "inactive": "Dein Hund ist gerade nicht aktiv. Bitte deine Eltern, die Einstellungen zu prüfen.",
+      "game_over": "Das Spiel ist vorbei, daher kann der Vertrag nicht mehr unterschrieben werden.",
+      "ill": "Dein Hund ist beim Tierarzt. Versuch es bitte später noch einmal.",
+      "default": "Du kannst gerade nicht unterschreiben. Versuch es bitte später noch einmal."
+    }
+  }
+}

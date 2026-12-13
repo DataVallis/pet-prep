@@ -17,6 +17,7 @@ use App\Models\PetStatusPeriod;
 use App\Models\User;
 use App\Services\GameLoop\PetLoopGuard;
 use App\Services\Media\PetMediaService;
+use App\Support\RequestLocale;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Contracts\Filesystem\Filesystem;
@@ -533,12 +534,12 @@ class ChallengeCertificateService
 
     public function payload(ChallengeCertificate $certificate, string $timezone, ?string $requestLocale = null, ?CarbonImmutable $expires = null): CertificatePayload
     {
-        $locale = in_array($requestLocale ?? app()->getLocale(), ['en', 'sl'], true) ? ($requestLocale ?? app()->getLocale()) : 'en';
+        $locale = RequestLocale::isSupported($requestLocale ?? app()->getLocale()) ? ($requestLocale ?? app()->getLocale()) : 'en';
         $iso = fn (?CarbonInterface $at): ?string => $at?->copy()->setTimezone($timezone)->toIso8601String();
         $nickname = $certificate->relationLoaded('child') ? $certificate->child?->name : $certificate->child()->value('name');
         $petName = $certificate->relationLoaded('pet') ? $certificate->pet?->name : $certificate->pet()->value('name');
 
-        /** @var 'en'|'sl' $locale */
+        /** @var 'en'|'sl'|'de' $locale */
         // Printable or "" (the parent then types one): CertificateNames rules.
         $names = app(CertificateNames::class);
         $defaults = [
@@ -551,7 +552,7 @@ class ChallengeCertificateService
         $outcome = $certificate->outcome->value;
         /** @var 'low_score'|'game_over'|'milestone'|null $reason */
         $reason = $certificate->reason?->value;
-        /** @var 'en'|'sl'|null $savedLocale */
+        /** @var 'en'|'sl'|'de'|null $savedLocale */
         $savedLocale = $certificate->locale;
 
         return new CertificatePayload(
@@ -598,7 +599,7 @@ class ChallengeCertificateService
             return new ChildCertificatePayload('report', false, null, null, null, null, null, null, null, (int) $certificate->chapter);
         }
 
-        /** @var 'en'|'sl'|null $locale */
+        /** @var 'en'|'sl'|'de'|null $locale */
         $locale = $certificate->locale;
 
         return new ChildCertificatePayload(

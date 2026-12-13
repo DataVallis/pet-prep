@@ -116,7 +116,7 @@ class CertificatePdfRenderer
     {
         $d = CarbonImmutable::parse($localDate, 'UTC');
 
-        return $locale === 'sl' ? $d->format('j. n. Y') : $d->format('j M Y');
+        return in_array($locale, ['sl', 'de'], true) ? $d->format('j. n. Y') : $d->format('j M Y');
     }
 
     /** Text column of the child's name (px) and the pet card's inner width. */

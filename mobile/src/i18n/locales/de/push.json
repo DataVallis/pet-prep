@@ -1,0 +1,26 @@
+{
+  "push": {
+    "channels": {
+      "default": "Hunde-Erinnerungen",
+      "shared": "Haustier-Erinnerungen",
+      "alarm": "Dringende Hinweise"
+    },
+    "prePrompt": {
+      "child": {
+        "title": "Darf dein Hund dich rufen?",
+        "message": "Wenn dein Hund Hunger oder Durst hat, schmutzig ist oder Gassi gehen muss, schicken wir dir eine Benachrichtigung. Während der Schule und in der Nacht (Ruhezeiten) schicken wir nie etwas.",
+        "allow": "Benachrichtigungen erlauben",
+        "later": "Jetzt nicht"
+      },
+      "parent": {
+        "title": "Benachrichtigungen zur Tierpflege",
+        "message": "Wir sagen Ihnen Bescheid, wenn sich Ihr Kind länger als eine Stunde nicht um sein Haustier gekümmert hat oder wenn ein Haustier krank wird oder ins Tierheim kommt. Während der Ruhezeiten schicken wir nie etwas. Benachrichtigungen enthalten nie die Namen von Kindern.",
+        "allow": "Benachrichtigungen erlauben",
+        "later": "Jetzt nicht"
+      }
+    },
+    "mealReminder": {
+      "body": "Essenszeit hat begonnen (bis {{end}}). Schau nach, was dein Hund braucht."
+    }
+  }
+}

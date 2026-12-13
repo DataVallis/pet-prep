@@ -1,0 +1,138 @@
+{
+  "plan": {
+    "badge": {
+      "free": "Kostenlos",
+      "pausesToday": "Gratis-Test: letzter Tag",
+      "notBought": "Challenge noch nicht gekauft",
+      "paymentRequired": "Wartet auf den Kauf",
+      "paid": "Bezahlt",
+      "pausesInDays_one": "Gratis-Test: noch {{count}} Tag",
+      "pausesInDays_other": "Gratis-Test: noch {{count}} Tage"
+    },
+    "badgeA11y": "Tarif: {{label}}"
+  },
+  "banner": {
+    "paymentRequiredTitle": "Wartet auf den Kauf",
+    "paymentRequired": "Die 12-Wochen-Challenge ({{names}}) beginnt, wenn Sie sie kaufen. Bis dahin wartet der Hund sicher: Seine Bedürfnisse sinken nicht und nichts geht verloren.",
+    "pauseSoonTitle": "Die Gratiswoche endet",
+    "pauseSoon": "Die Gratiswoche ({{names}}) endet in weniger als 24 Stunden. Dann schläft das Haustier ein und wartet, bis Sie die Challenge kaufen. Es wird nichts automatisch abgebucht.",
+    "open": "Challenge freischalten",
+    "openSoon": "Challenge ansehen",
+    "paymentRequiredAfterTrial": "Die Gratiswoche ({{names}}) ist vorbei. Das Haustier schläft und wartet: Seine Bedürfnisse sinken nicht und nichts geht verloren. Wenn Sie die Challenge kaufen, geht es dort weiter, wo es aufgehört hat."
+  },
+  "entry": {
+    "buy": "12-Wochen-Challenge — kaufen",
+    "buyA11y": "Die 12-Wochen-Challenge für den Hund von {{name}} kaufen",
+    "buyHint": "Öffnet den Kauf der Challenge",
+    "rowTitle": "Käufe / Challenge",
+    "rowWaiting_one": "{{count}} Hund wartet auf einen Kauf",
+    "rowWaiting_other": "{{count}} Hunde warten auf einen Kauf",
+    "rowAllPaid": "Kein Hund wartet auf einen Kauf. Hier können Sie auch Käufe auf einem neuen Handy wiederherstellen."
+  },
+  "challenge": {
+    "title": "12-Wochen-Challenge",
+    "back": "Zurück",
+    "intro": "In 12 Wochen zeigt die Challenge, ob Ihr Kind für einen echten Hund bereit ist. Ein Kauf gilt für einen Hund.",
+    "includesTitle": "Was enthalten ist",
+    "includes": {
+      "program": "Das 12-Wochen-Programm mit wöchentlichem Fortschritt",
+      "breed": "Eine kostenpflichtige Rasse Ihrer Wahl",
+      "certificate": "Ein Zertifikat, wenn die Challenge abgeschlossen ist",
+      "history": "Der vollständige Verlauf (kostenloser Tarif: letzte 7 Tage)",
+      "media": "Ein personalisierter KI-Hund mit einem Video für jeden Zustand"
+    },
+    "honest": "Einmaliger Kauf um {{price}} für einen Hund. Kein Abo und keine automatische Abbuchung: Die Challenge beginnt, sobald Sie sie kaufen. Möchten Sie es zuerst ausprobieren? Der Mischling ist für immer kostenlos.",
+    "honestNoPrice": "Einmaliger Kauf für einen Hund. Kein Abo und keine automatische Abbuchung: Die Challenge beginnt, sobald Sie sie kaufen. Möchten Sie es zuerst ausprobieren? Der Mischling ist für immer kostenlos.",
+    "priceEstimate": "Der Store zeigt den endgültigen Preis, bevor Sie bezahlen.",
+    "petsTitle": "Hunde, die auf die Challenge warten",
+    "petLine": "{{breed}} · {{names}}",
+    "pausesAt": "Ohne Kauf pausiert das Spiel {{when}}.",
+    "notBought": "Die Challenge wurde noch nicht gekauft.",
+    "unborn": "Noch nicht geboren. Kaufen Sie die Challenge jetzt, und der Hund startet, sobald der Vertrag unterschrieben ist.",
+    "paused": "Das Spiel ist pausiert. Der Hund ist sicher und der Fortschritt bleibt erhalten.",
+    "buy": "Um {{price}} kaufen",
+    "buyNoPrice": "Challenge kaufen",
+    "priceLoading": "Preis wird aus dem Store geladen …",
+    "useCredit": "Eine gekaufte Challenge verwenden",
+    "credits_one": "Sie haben {{count}} gekaufte Challenge, die noch nicht verwendet wurde.",
+    "credits_other": "Sie haben {{count}} gekaufte Challenges, die noch nicht verwendet wurden.",
+    "restore": "Käufe wiederherstellen",
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutz",
+    "storeNote": "Die Zahlung wickelt der Store (App Store oder Google Play) über Ihr Store-Konto ab.",
+    "allPaid": "Kein Hund wartet auf einen Kauf. Alle Challenges sind freigeschaltet.",
+    "loading": "Ihre Käufe werden geladen …",
+    "loadError": "Ihre Käufe konnten nicht geladen werden.",
+    "offline": "Keine Verbindung. Prüfen Sie Ihr Internet und versuchen Sie es noch einmal.",
+    "retry": "Nochmal versuchen",
+    "offeringMissing": "Die Challenge kann gerade nicht aus dem Store geladen werden. Bitte versuchen Sie es später noch einmal.",
+    "retryStore": "Preis neu laden",
+    "busy": "Bitte warten …",
+    "honestTrial": "Einmaliger Kauf um {{price}} für einen Hund. Kein Abo und keine automatische Zahlung. Die Gratis-Testtage zählen zur Challenge.",
+    "honestTrialNoPrice": "Einmaliger Kauf für einen Hund. Kein Abo und keine automatische Zahlung. Die Gratis-Testtage zählen zur Challenge."
+  },
+  "result": {
+    "unlocked": "Vielen Dank! Die Challenge ist freigeschaltet und das Spiel geht weiter.",
+    "restoredUnlocked": "Ihre Käufe wurden wiederhergestellt und die Challenge ist freigeschaltet.",
+    "restoredNoCredit": "Ihre Käufe wurden wiederhergestellt, aber es gibt keine unbenutzte Challenge. Jede Challenge gilt für einen Hund.",
+    "noCredit": "Es gibt keine gekaufte Challenge, die verwendet werden kann.",
+    "refused": "Dieser Hund braucht keine Challenge (kostenloser Tarif oder bereits bezahlt).",
+    "activateFailed": "Die Challenge konnte nicht freigeschaltet werden. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal.",
+    "upgraded": "Vielen Dank! Die 12-Wochen-Challenge hat begonnen — Woche 1 von 12."
+  },
+  "history": {
+    "limited": "Kostenloser Tarif: Der Verlauf zeigt die letzten 7 Tage. Die 12-Wochen-Challenge behält den vollständigen Verlauf.",
+    "preChallenge": "vor der Challenge"
+  },
+  "upgrade": {
+    "button": "Die 12-Wochen-Challenge mit {{name}} starten",
+    "buttonS": "Die 12-Wochen-Challenge mit {{name}} starten",
+    "buttonNoName": "Die 12-Wochen-Challenge starten",
+    "buttonA11y": "Die 12-Wochen-Challenge mit dem Haustier von {{child}} starten",
+    "buttonHint": "Öffnet den Kauf der Challenge für dasselbe Haustier",
+    "legacyNote": "Dieses Haustier kann nicht auf die 12-Wochen-Challenge umgestellt werden: Es wurde in einer älteren App-Version erstellt, ohne das Profil (Alter und Herkunft), auf dem das Programm aufbaut. Sie können die Challenge mit einem neuen Haustier starten.",
+    "title": "Dasselbe Haustier, jetzt mit der 12-Wochen-Challenge",
+    "stays": "Was bleibt: {{name}} bleibt gleich — Name, Aussehen, Alter, gelernte Kommandos und die Dinge aus »Wünsche«.",
+    "staysNoName": "Was bleibt: Ihr Haustier bleibt gleich — Name, Aussehen, Alter, gelernte Kommandos und die Dinge aus »Wünsche«.",
+    "adds": "Was dazukommt: das 12-Wochen-Programm mit wöchentlichem Fortschritt, ein Zertifikat bei gutem Abschluss, der vollständige Verlauf und alle Videos.",
+    "starts": "Wann es beginnt: direkt beim Kauf. Die 12 Wochen laufen ab dem Kauf.",
+    "price": "Einmaliger Kauf {{price}}. Kein Abo und keine automatische Zahlung.",
+    "priceNoPrice": "Einmaliger Kauf. Kein Abo und keine automatische Zahlung.",
+    "petLine": "Kostenloser Tarif · die Challenge beginnt beim Kauf."
+  },
+  "scoreChoice": {
+    "title": "Was soll mit den bisherigen Pflegepunkten passieren?",
+    "current": "Bisherige Pflegepunkte: {{score}} von 100.",
+    "currentMany": "Bisherige Pflegepunkte (von 100): {{list}}. Die Wahl gilt für jedes Kind, das sich um dieses Haustier kümmert.",
+    "keepTitle": "Bisherige Punkte behalten",
+    "keepBody": "Die Punkte laufen von jetzt an weiter. Das Endergebnis und das Zertifikat zählen alles seit Beginn der Pflege: erledigte und verpasste Routinen und Krankheiten, auch vor der Challenge.",
+    "freshTitle": "Neu beginnen",
+    "freshBody": "Die Punkte beginnen beim Kauf neu. Das Endergebnis und das Zertifikat zählen nur die Pflege ab dem Kauf. Frühere Tage bleiben im Verlauf sichtbar, markiert mit »vor der Challenge«, zählen aber nicht.",
+    "warnKeepLow": "Achtung: Die bisherigen Punkte sind {{score}}, und für das Zertifikat braucht es ein Endergebnis von mindestens {{min}}. Wenn Sie sie behalten, muss Ihr Kind sie innerhalb der 12 Wochen steigern, und Krankheiten von vor der Challenge bleiben in den Punkten. Für einen sauberen Start wählen Sie »Neu beginnen«.",
+    "noteDropGood": "Die bisherigen Punkte, {{score}}, werden so nicht in die Challenge übernommen. Wenn die bisherige Pflege zählen soll, wählen Sie »Bisherige Punkte behalten«.",
+    "final": "Die 12 Wochen laufen in jedem Fall ab dem Kauf. Ein Endergebnis von {{min}} oder mehr bringt das Zertifikat. Die Wahl kann nach dem Kauf nicht mehr geändert werden."
+  },
+  "unusedPurchase": {
+    "title": "Sie haben einen unbenutzten Kauf — wählen Sie ein Haustier",
+    "body": "Eine bezahlte 12-Wochen-Challenge ist noch keinem Haustier zugeordnet. Wählen Sie, für welches Haustier sie ist.",
+    "action": "Haustier wählen",
+    "dismiss": "Ausblenden"
+  },
+  "upgradeReminder": {
+    "body": "{{child}} kümmert sich seit 7 Tagen um {{name}}. Zeit für den echten Test?",
+    "bodyNoName": "{{child}} kümmert sich seit 7 Tagen um den Hund. Zeit für den echten Test?",
+    "bodyNoChild": "Ihr Kind kümmert sich seit 7 Tagen um {{name}}. Zeit für den echten Test?",
+    "bodyNoChildNoName": "Ihr Kind kümmert sich seit 7 Tagen um den Hund. Zeit für den echten Test?",
+    "hint": "Sie können die 12-Wochen-Challenge mit demselben Hund starten: ein Programm Woche für Woche, ein Zertifikat und der vollständige Verlauf.",
+    "action": "Die 12-Wochen-Challenge ansehen",
+    "dismiss": "Ausblenden"
+  },
+  "trialEnd": {
+    "title": "Die erste Woche ist geschafft",
+    "body": "Der 7-Tage-Test ist vorbei. {{pet}} schläft und wartet, nichts wird schlechter. Der Bericht der ersten Woche steht unten. Kaufen Sie die Challenge, und das Spiel geht weiter; die erste Woche zählt zu den 12 Wochen.",
+    "previewLabel": "Beispielzertifikat",
+    "previewTitle": "Bereitschaftszertifikat",
+    "previewFor": "für die Pflege von {{pet}}",
+    "previewNote": "Beispiel. Ihr Kind bekommt das echte Zertifikat nach der 12-Wochen-Challenge."
+  }
+}

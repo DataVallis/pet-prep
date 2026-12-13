@@ -48,8 +48,8 @@ class GenerateCertificateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            // Language of the certificate: en | sl.
-            'locale' => ['required', 'string', 'in:en,sl'],
+            // Language of the certificate: en | sl | de.
+            'locale' => ['required', 'string', 'in:en,sl,de'],
             // Printed child name, 1–30 characters (default: the child's nickname).
             'child_name' => ['required', 'string'],
             // Printed pet name, 1–30 characters (default: the pet's name or breed).

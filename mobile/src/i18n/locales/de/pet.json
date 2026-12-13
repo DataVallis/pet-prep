@@ -1,0 +1,1340 @@
+{
+  "profile": {
+    "stages": {
+      "puppy": "Welpe",
+      "young": "Junghund",
+      "adult": "Erwachsen",
+      "senior": "Senior"
+    },
+    "stagesLower": {
+      "puppy": "ein Welpe",
+      "young": "ein Junghund",
+      "adult": "ein erwachsener Hund",
+      "senior": "ein Seniorhund"
+    },
+    "origins": {
+      "bought": "Vom Züchter gekauft",
+      "adopted": "Aus dem Tierheim adoptiert"
+    },
+    "nextStage": "Wird am {{date}} {{stage}}",
+    "nextStageChild": "Wird am {{date}} {{stage}}",
+    "mealsToday_one": "{{count}} Mahlzeit heute",
+    "mealsToday_other": "{{count}} Mahlzeiten heute",
+    "mealsTodayWithParent_one": "{{count}} Mahlzeit heute — ein Elternteil gibt {{byParent}} während der Ruhezeiten",
+    "mealsTodayWithParent_other": "{{count}} Mahlzeiten heute — ein Elternteil gibt {{byParent}} während der Ruhezeiten",
+    "months_one": "{{count}} Monat",
+    "months_other": "{{count}} Monate",
+    "years_one": "{{count}} Jahr",
+    "years_other": "{{count}} Jahre",
+    "yearsAndMonths": "{{years}} und {{months}}"
+  },
+  "date": {
+    "format": "{{day}}. {{month}} {{year}}",
+    "months": {
+      "1": "Jän.",
+      "2": "Feb.",
+      "3": "März",
+      "4": "Apr.",
+      "5": "Mai",
+      "6": "Juni",
+      "7": "Juli",
+      "8": "Aug.",
+      "9": "Sep.",
+      "10": "Okt.",
+      "11": "Nov.",
+      "12": "Dez."
+    }
+  },
+  "picker": {
+    "speciesTitle": "Wählen Sie ein Haustier für {{name}}",
+    "speciesIntro": "Die Tierart bestimmt die Pflege: Ein Hund geht spazieren, eine Katze spielt zu Hause und benutzt ein Katzenklo.",
+    "speciesHints": {
+      "dog": "Mahlzeiten, Wasser, Spaziergänge mit echten Schritten, sauber machen.",
+      "cat": "Mahlzeiten, Wasser, Spielen mit der Federangel, Katzenklo."
+    },
+    "changeSpecies": "Tierart ändern",
+    "loading": "Rassen werden geladen…",
+    "title": "Wählen Sie einen Hund für {{name}}",
+    "intro": "Ihre Wahl bestimmt, wie die Pflege des Hundes aussieht — genau wie bei einem echten Hund.",
+    "planTitle": "Tarif",
+    "plans": {
+      "free": {
+        "title": "Kostenloser Mischling",
+        "hint": "Für immer kostenlos. Alle Pflege- und Spielregeln, ohne das 12-Wochen-Programm und ohne Zertifikat; Verlauf der letzten 7 Tage. Der Hund ist immer ein Mischling."
+      },
+      "challenge": {
+        "title": "12-Wochen-Challenge — {{price}}",
+        "titleLoading": "12-Wochen-Challenge — …",
+        "titleNoPrice": "12-Wochen-Challenge",
+        "hint": "Das Programm, das zeigt, ob Ihr Kind für einen Hund bereit ist, mit einer kostenpflichtigen Rasse Ihrer Wahl, einem Zertifikat und dem vollständigen Verlauf. Die Challenge beginnt mit einem Kauf: Der Hund wartet, bis Sie sie für diesen Hund kaufen (auch vor der Unterschrift des Vertrags möglich). Einmalige Zahlung, kein Abo. Möchten Sie es zuerst ausprobieren? Wählen Sie den kostenlosen Mischling."
+      }
+    },
+    "freeTrial": {
+      "title": "Der kostenlose Mischling ist ein eingeschränkter Test",
+      "intro": "Er zeigt die Grundlagen der Hundepflege. Im Vergleich zu den Rassen der 12-Wochen-Challenge hat er kein(e):",
+      "items": {
+        "program": "12-Wochen-Programm und kein Zertifikat,",
+        "history": "vollständigen Verlauf — Sie sehen die letzten 7 Tage,",
+        "origin": "Wahl der Herkunft oder Fellfarbe — der Hund ist immer aus dem Tierheim adoptiert,",
+        "media": "vollständiges Video-Set — nur Ruhen und Schlafen, keine Clips zu Hunger, Müdigkeit, Krankheit, Spiel, Schule oder Übergängen,",
+        "care": "Bürsten und keine besondere Pflege, die viele Rassen brauchen (Zähne, Ohren, Hautfalten, Krallen)."
+      },
+      "cta": "Für das volle Erlebnis wählen Sie eine Rasse der 12-Wochen-Challenge."
+    },
+    "planMissing": "Wählen Sie einen Tarif.",
+    "breedFreeNote": "Im kostenlosen Tarif ist der Hund immer ein Mischling. Kostenpflichtige Rassen gehören zur 12-Wochen-Challenge.",
+    "breedChallengeNote": "Die 12-Wochen-Challenge gibt es mit einer kostenpflichtigen Rasse. Der Mischling ist der Hund des kostenlosen Tarifs — wählen Sie dafür „Kostenloser Mischling“.",
+    "breedTitle": "Rasse",
+    "searchLabel": "Rassen suchen",
+    "searchPlaceholder": "Nach Rassenname suchen",
+    "searchEmpty": "Keine Rasse passt zu „{{query}}“.",
+    "showAllBreeds": "Alle Rassen zeigen ({{count}})",
+    "showFewerBreeds": "Weniger Rassen zeigen",
+    "allBreedsTitle": "Alle Rassen",
+    "allBreedsClose": "Rassenliste schließen",
+    "originAdoptionOnly": "{{breed}} ist keine Rassehunderasse. Züchter ziehen nur Rassetiere auf, daher ist Adoption die einzige Möglichkeit.",
+    "badgeFree": "Kostenlos",
+    "badgeChallenge": "Challenge",
+    "breedHints": {
+      "mutt": "Der Hund des kostenlosen Tarifs. Nicht Teil der 12-Wochen-Challenge.",
+      "border_collie": "Teil der 12-Wochen-Challenge.",
+      "labrador_retriever": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "golden_retriever": "Teil der 12-Wochen-Challenge · 3× pro Woche bürsten",
+      "french_bulldog": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "german_shepherd": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "cavalier_king_charles_spaniel": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "beagle": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "standard_poodle": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "dachshund": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "australian_shepherd": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "havanese": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "west_highland_white_terrier": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "bernese_mountain_dog": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "siberian_husky": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "rottweiler": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "bulldog": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "german_shorthaired_pointer": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "yorkshire_terrier": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "cane_corso": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "pembroke_welsh_corgi": "Teil der 12-Wochen-Challenge · 3× pro Woche bürsten",
+      "dobermann": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "boxer": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "miniature_schnauzer": "Teil der 12-Wochen-Challenge · 3× pro Woche bürsten",
+      "shih_tzu": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "great_dane": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "pomeranian": "Teil der 12-Wochen-Challenge · 3× pro Woche bürsten",
+      "boston_terrier": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "miniature_american_shepherd": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "chihuahua": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "english_springer_spaniel": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "shetland_sheepdog": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "brittany": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "american_cocker_spaniel": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "belgian_malinois": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "basset_hound": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "hungarian_vizsla": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "english_cocker_spaniel": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "maltese": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "pug": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "rough_collie": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "mastiff": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "shiba_inu": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "rhodesian_ridgeback": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "papillon": "Teil der 12-Wochen-Challenge · 3× pro Woche bürsten",
+      "portuguese_water_dog": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "bichon_frise": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "newfoundland": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "dalmatian": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "australian_cattle_dog": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "whippet": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "wirehaired_pointing_griffon": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "chesapeake_bay_retriever": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "samoyed": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "scottish_terrier": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "weimaraner": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "italian_greyhound": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "giant_schnauzer": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "bloodhound": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "akita": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "cardigan_welsh_corgi": "Teil der 12-Wochen-Challenge · 3× pro Woche bürsten",
+      "german_wirehaired_pointer": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "saint_bernard": "Teil der 12-Wochen-Challenge · 3× pro Woche bürsten",
+      "staffordshire_bull_terrier": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "airedale_terrier": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "russell_terrier": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "bullmastiff": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "chinese_crested": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "nova_scotia_duck_tolling_retriever": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "cairn_terrier": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "bull_terrier": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "miniature_pinscher": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "pyrenean_mountain_dog": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "soft_coated_wheaten_terrier": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "irish_wolfhound": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "american_staffordshire_terrier": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "lagotto_romagnolo": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "alaskan_malamute": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "basenji": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "rat_terrier": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "greater_swiss_mountain_dog": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "shar_pei": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "brussels_griffon": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "irish_setter": "Teil der 12-Wochen-Challenge · 3× pro Woche bürsten",
+      "anatolian_shepherd_dog": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "pekingese": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "chow_chow": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "old_english_sheepdog": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "keeshond": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "standard_schnauzer": "Teil der 12-Wochen-Challenge · 3× pro Woche bürsten",
+      "coton_de_tulear": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "english_setter": "Teil der 12-Wochen-Challenge · 3× pro Woche bürsten",
+      "lhasa_apso": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "dogue_de_bordeaux": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "flat_coated_retriever": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "border_terrier": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "leonberger": "Teil der 12-Wochen-Challenge · 3× pro Woche bürsten",
+      "beauceron": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "bouvier_des_flandres": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "borzoi": "Teil der 12-Wochen-Challenge · 3× pro Woche bürsten",
+      "japanese_chin": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "norwich_terrier": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "miniature_bull_terrier": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "schipperke": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "belgian_tervuren": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "toy_fox_terrier": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "gordon_setter": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "afghan_hound": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "australian_silky_terrier": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "parson_russell_terrier": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "wire_fox_terrier": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "manchester_terrier": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "tibetan_terrier": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "greyhound": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "xoloitzcuintli": "Teil der 12-Wochen-Challenge.",
+      "spinone_italiano": "Teil der 12-Wochen-Challenge · 3× pro Woche bürsten",
+      "pointer": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "mudi": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "welsh_terrier": "Teil der 12-Wochen-Challenge · 3× pro Woche bürsten",
+      "norwegian_elkhound": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "american_hairless_terrier": "Teil der 12-Wochen-Challenge.",
+      "tibetan_spaniel": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "black_russian_terrier": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "neapolitan_mastiff": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "finnish_lapphund": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "norfolk_terrier": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "belgian_sheepdog": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "bracco_italiano": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "german_pinscher": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "bedlington_terrier": "Teil der 12-Wochen-Challenge · 3× pro Woche bürsten",
+      "kerry_blue_terrier": "Teil der 12-Wochen-Challenge · 4× pro Woche bürsten",
+      "irish_terrier": "Teil der 12-Wochen-Challenge · 3× pro Woche bürsten",
+      "bluetick_coonhound": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "welsh_springer_spaniel": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "smooth_fox_terrier": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "bearded_collie": "Teil der 12-Wochen-Challenge · jeden Tag bürsten",
+      "saluki": "Teil der 12-Wochen-Challenge · 2× pro Woche bürsten",
+      "barbet": "Teil der 12-Wochen-Challenge · 3× pro Woche bürsten",
+      "icelandic_sheepdog": "Teil der 12-Wochen-Challenge · 1× pro Woche bürsten",
+      "domestic_cat": "Kurzes Fell · kostenlos",
+      "maine_coon": "Langes Fell · 3× pro Woche bürsten",
+      "british_shorthair": "Kurzes, dichtes Fell · 1× pro Woche bürsten",
+      "ragdoll": "Halblanges, seidiges Fell · 2× pro Woche bürsten",
+      "siberian_cat": "Halblanges, dichtes Fell · 1× pro Woche bürsten",
+      "norwegian_forest_cat": "Halblanges, wasserabweisendes Fell · 1× pro Woche bürsten",
+      "bengal": "Kurzes, weiches, getupftes oder marmoriertes Fell · 1× pro Woche bürsten"
+    },
+    "breedLockedNote": "Diese Rasse kann gerade nicht gewählt werden. Wählen Sie einen Mischling oder versuchen Sie es später noch einmal.",
+    "colourTitle": "Farbe",
+    "colourHint": "Nur Farben, die der Rassestandard erlaubt.",
+    "colourOnly": "Diese Rasse gibt es in einer Farbe: {{colour}}",
+    "colourA11y": "Farbe: {{colour}}",
+    "colourPhotoCaption": "Farbvorschau · KI-generiertes Foto — Ihr Haustier wird ähnlich aussehen, nicht gleich.",
+    "colourPhotoA11y": "{{breed}} in {{colour}}, KI-generiertes Foto",
+    "lookTitle": "Aussehen",
+    "lookHint": "Wählen Sie, wie Ihr Haustier aussehen wird.",
+    "lookA11y": "Aussehen: {{look}}",
+    "lookPhotoCaption": "So wird Ihr Haustier aussehen (KI-Bild).",
+    "lookPhotoA11y": "{{breed}}, {{look}}, KI-Bild",
+    "lockedA11y": "{{breed}}, gesperrt — Teil der kostenpflichtigen Challenge",
+    "lockedFreeOnlyA11y": "{{breed}}, nicht verfügbar — nur im kostenlosen Tarif",
+    "freeBreedChallengeHint": "Starten Sie kostenlos — die Challenge können Sie jederzeit hinzufügen.",
+    "originTitle": "Woher er kommt",
+    "origins": {
+      "bought": "Gekauft (Züchter)",
+      "adopted": "Adoptiert (Tierheim)"
+    },
+    "originHints": {
+      "bought": "Von einem Züchter. Wie die Herkunft das Verhalten beeinflusst, kommt bald.",
+      "adopted": "Aus einem Tierheim. Wie die Herkunft das Verhalten beeinflusst (z. B. Schüchternheit in den ersten Wochen), kommt bald."
+    },
+    "ageTitle": "Alter bei der Ankunft",
+    "ages": {
+      "puppy": "Welpe",
+      "young": "Junghund",
+      "adult": "Erwachsen",
+      "senior": "Senior"
+    },
+    "ageHints": {
+      "mutt": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "border_collie": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "labrador_retriever": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 9.000 mit 9 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 6.800 Schritte am Tag."
+      },
+      "golden_retriever": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "french_bulldog": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "german_shepherd": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "cavalier_king_charles_spaniel": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "beagle": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "standard_poodle": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "dachshund": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "australian_shepherd": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "havanese": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 3.000 mit 3 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 2.300 Schritte am Tag."
+      },
+      "english_springer_spaniel": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "shetland_sheepdog": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "brittany": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "american_cocker_spaniel": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "belgian_malinois": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "basset_hound": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "hungarian_vizsla": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "english_cocker_spaniel": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "maltese": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 3.000 mit 3 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 2.300 Schritte am Tag."
+      },
+      "pug": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "rough_collie": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "mastiff": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "shiba_inu": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "papillon": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 3.000 mit 3 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 2.300 Schritte am Tag."
+      },
+      "bichon_frise": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 3.000 mit 3 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 2.300 Schritte am Tag."
+      },
+      "dalmatian": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "australian_cattle_dog": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "wirehaired_pointing_griffon": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "chesapeake_bay_retriever": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "samoyed": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "scottish_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "weimaraner": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "italian_greyhound": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "giant_schnauzer": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "bloodhound": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "akita": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "german_wirehaired_pointer": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "saint_bernard": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "staffordshire_bull_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "airedale_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "russell_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "bullmastiff": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "chinese_crested": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 3.000 mit 3 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 2.300 Schritte am Tag."
+      },
+      "cairn_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "miniature_pinscher": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 3.000 mit 3 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 2.300 Schritte am Tag."
+      },
+      "pyrenean_mountain_dog": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "american_staffordshire_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "lagotto_romagnolo": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "basenji": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "rat_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 3.000 mit 3 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 2.300 Schritte am Tag."
+      },
+      "greater_swiss_mountain_dog": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "shar_pei": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "brussels_griffon": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 3.000 mit 3 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 2.300 Schritte am Tag."
+      },
+      "irish_setter": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "anatolian_shepherd_dog": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "pekingese": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 3.000 mit 3 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 2.300 Schritte am Tag."
+      },
+      "chow_chow": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "old_english_sheepdog": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "keeshond": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "standard_schnauzer": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "coton_de_tulear": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 3.000 mit 3 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 2.300 Schritte am Tag."
+      },
+      "english_setter": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "lhasa_apso": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "dogue_de_bordeaux": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "flat_coated_retriever": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "border_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "leonberger": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "bouvier_des_flandres": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "borzoi": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "japanese_chin": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 3.000 mit 3 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 2.300 Schritte am Tag."
+      },
+      "norwich_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "miniature_bull_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "schipperke": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "belgian_tervuren": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "toy_fox_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "gordon_setter": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "australian_silky_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 3.000 mit 3 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 2.300 Schritte am Tag."
+      },
+      "parson_russell_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "wire_fox_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "manchester_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "tibetan_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "greyhound": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "xoloitzcuintli": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 2.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 2.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 1.500 Schritte am Tag."
+      },
+      "spinone_italiano": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "pointer": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "mudi": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "welsh_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "norwegian_elkhound": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "american_hairless_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 2.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 2.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 1.500 Schritte am Tag."
+      },
+      "tibetan_spaniel": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "black_russian_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "neapolitan_mastiff": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "finnish_lapphund": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "norfolk_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "belgian_sheepdog": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "bracco_italiano": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "german_pinscher": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "bedlington_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "kerry_blue_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "irish_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "bluetick_coonhound": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 4.000 mit 4 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 4.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 4.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 3.000 Schritte am Tag."
+      },
+      "welsh_springer_spaniel": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "smooth_fox_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "bearded_collie": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "barbet": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "icelandic_sheepdog": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 4.000 mit 4 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 4.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 4.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 3.000 Schritte am Tag."
+      },
+      "saluki": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "afghan_hound": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "beauceron": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "alaskan_malamute": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "irish_wolfhound": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "soft_coated_wheaten_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "bull_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "nova_scotia_duck_tolling_retriever": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "cardigan_welsh_corgi": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "whippet": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "newfoundland": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "portuguese_water_dog": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "rhodesian_ridgeback": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "west_highland_white_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "bernese_mountain_dog": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "siberian_husky": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "rottweiler": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "bulldog": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "german_shorthaired_pointer": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "yorkshire_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 3.000 mit 3 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 2.300 Schritte am Tag."
+      },
+      "cane_corso": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "pembroke_welsh_corgi": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "dobermann": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "boxer": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "miniature_schnauzer": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "shih_tzu": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "great_dane": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 9.000 Schritten am Tag, jede Woche mehr, bis 12.000 mit 12 Monaten.",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 12.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 9.000 Schritte am Tag."
+      },
+      "pomeranian": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 3.000 mit 3 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 2.300 Schritte am Tag."
+      },
+      "boston_terrier": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "miniature_american_shepherd": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 6.000 mit 6 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 6.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 4.500 Schritte am Tag."
+      },
+      "chihuahua": {
+        "puppy": "Kommt mit 2 Monaten an. 4 Mahlzeiten am Tag (dann 3 und ab 6 Monaten 2); Spaziergänge mit 2.000 Schritten am Tag, jede Woche mehr, bis 3.000 mit 3 Monaten.",
+        "young": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag (wie ein erwachsener Hund).",
+        "adult": "2 Mahlzeiten am Tag; Spaziergänge mit 3.000 Schritten am Tag.",
+        "senior": "2 Mahlzeiten am Tag; kürzere Spaziergänge — 2.300 Schritte am Tag."
+      },
+      "domestic_cat": {
+        "puppy": "Kommt als 2 Monate altes Kätzchen an.",
+        "young": "Kommt als junge Katze an, 1 Jahr alt.",
+        "adult": "Kommt als erwachsene Katze an, 7 Jahre alt.",
+        "senior": "Kommt als Seniorkatze an, 10 Jahre alt."
+      },
+      "maine_coon": {
+        "puppy": "Kommt als 3 Monate altes Kätzchen an (Rassekätzchen verlassen ihr Zuhause später).",
+        "young": "Kommt als junge Katze an, 1 Jahr alt — eine Maine Coon wächst bis 3–5 Jahre weiter.",
+        "adult": "Kommt als erwachsene Katze an, 7 Jahre alt.",
+        "senior": "Kommt als Seniorkatze an, 10 Jahre alt."
+      },
+      "british_shorthair": {
+        "puppy": "Kommt als 3 Monate altes Kätzchen an (Rassekätzchen verlassen ihr Zuhause später).",
+        "young": "Kommt als junge Katze an, 1 Jahr alt — eine Britisch Kurzhaar wächst bis 3–5 Jahre weiter.",
+        "adult": "Kommt als erwachsene Katze an, 7 Jahre alt.",
+        "senior": "Kommt als Seniorkatze an, 10 Jahre alt."
+      },
+      "ragdoll": {
+        "puppy": "Kommt als 3 Monate altes Kätzchen an (Rassekätzchen verlassen ihr Zuhause später).",
+        "young": "Kommt als junge Katze an, 1 Jahr alt — eine Ragdoll wächst bis etwa 4 Jahre weiter.",
+        "adult": "Kommt als erwachsene Katze an, 7 Jahre alt.",
+        "senior": "Kommt als Seniorkatze an, 10 Jahre alt."
+      },
+      "siberian_cat": {
+        "puppy": "Kommt als 3 Monate altes Kätzchen an (Rassekätzchen verlassen ihr Zuhause später).",
+        "young": "Kommt als junge Katze an, 1 Jahr alt — eine Sibirische Katze wächst bis 4–5 Jahre weiter.",
+        "adult": "Kommt als erwachsene Katze an, 7 Jahre alt.",
+        "senior": "Kommt als Seniorkatze an, 10 Jahre alt."
+      },
+      "norwegian_forest_cat": {
+        "puppy": "Kommt als 3 Monate altes Kätzchen an (Rassekätzchen verlassen ihr Zuhause später).",
+        "young": "Kommt als junge Katze an, 1 Jahr alt — eine Norwegische Waldkatze wächst bis 4–5 Jahre weiter.",
+        "adult": "Kommt als erwachsene Katze an, 7 Jahre alt.",
+        "senior": "Kommt als Seniorkatze an, 10 Jahre alt."
+      },
+      "bengal": {
+        "puppy": "Kommt als 3 Monate altes Kätzchen an (Rassekätzchen verlassen ihr Zuhause später).",
+        "young": "Kommt als junge Katze an, 1 Jahr alt — eine Bengalkatze kann bis 2 Jahre weiterwachsen.",
+        "adult": "Kommt als erwachsene Katze an, 7 Jahre alt.",
+        "senior": "Kommt als Seniorkatze an, 10 Jahre alt."
+      }
+    },
+    "quietHoursNote": "Eine Mahlzeit, die ganz in die Ruhezeiten fällt (Schule, Schlaf), gibt ein Elternteil.",
+    "missing": "Wählen Sie eine Herkunft und ein Alter.",
+    "breedMissing": "Wählen Sie eine Rasse.",
+    "noPaidBreed": "Gerade kann keine kostenpflichtige Rasse gewählt werden. Wählen Sie „Kostenloser Mischling“ oder versuchen Sie es später noch einmal.",
+    "confirm": "Code erstellen",
+    "back": "Zurück",
+    "buyFirst": "Die 12-Wochen-Challenge beginnt mit einem Kauf: Kaufen Sie sie unter „Käufe / Challenge“ — bevor oder nachdem {{name}} den Vertrag unterschreibt. Bis dahin wartet der Hund.",
+    "summaryTitle": "Zusammenfassung",
+    "summary": {
+      "species": "Tierart",
+      "breed": "Rasse",
+      "origin": "Herkunft",
+      "age": "Alter bei der Ankunft",
+      "colour": "Farbe",
+      "plan": "Tarif"
+    },
+    "planNames": {
+      "free": "Kostenlos",
+      "challenge": "12-Wochen-Challenge"
+    },
+    "cat": {
+      "title": "Wählen Sie eine Katze für {{name}}",
+      "intro": "Die Wahl bestimmt, wie die Pflege der Katze aussieht — genau wie bei einer echten Katze.",
+      "plans": {
+        "free": {
+          "title": "Kostenlose Hauskatze",
+          "hint": "Für immer kostenlos. Alle Pflege- und Spielregeln, ohne das 12-Wochen-Programm und ohne Zertifikat; Verlauf der letzten 7 Tage. Die Katze ist immer eine Hauskatze."
+        },
+        "challenge": {
+          "hint": "Das Programm, das zeigt, ob Ihr Kind für eine Katze bereit ist, mit einer kostenpflichtigen Rasse Ihrer Wahl, einem Zertifikat und dem vollständigen Verlauf. Die Challenge beginnt mit einem Kauf: Die Katze wartet, bis Sie die Challenge für sie kaufen. Einmalige Zahlung, kein Abo. Möchten Sie es zuerst ausprobieren? Wählen Sie die kostenlose Hauskatze."
+        }
+      },
+      "breedFreeNote": "Im kostenlosen Tarif ist die Katze immer eine Hauskatze. Kostenpflichtige Rassen gehören zur 12-Wochen-Challenge.",
+      "breedChallengeNote": "Die 12-Wochen-Challenge gibt es mit einer kostenpflichtigen Rasse. Die Hauskatze ist die Katze des kostenlosen Tarifs — wählen Sie dafür „Kostenlose Hauskatze“.",
+      "breedLockedNote": "Diese Rasse kann gerade nicht gewählt werden. Wählen Sie die Hauskatze oder versuchen Sie es später noch einmal.",
+      "noPaidBreed": "Gerade kann keine kostenpflichtige Rasse gewählt werden. Wählen Sie „Kostenlose Hauskatze“ oder versuchen Sie es später noch einmal.",
+      "origins": {
+        "bought": "Gekauft (Züchter)",
+        "adopted": "Adoptiert (Tierheim oder Bekannte)"
+      },
+      "originHints": {
+        "bought": "Von einem Züchter.",
+        "adopted": "Aus einem Tierheim oder von Bekannten geschenkt."
+      },
+      "ages": {
+        "puppy": "Kätzchen",
+        "young": "Junge Katze",
+        "adult": "Erwachsene Katze",
+        "senior": "Seniorkatze"
+      },
+      "buyFirst": "Die 12-Wochen-Challenge beginnt mit einem Kauf: Kaufen Sie sie unter „Käufe / Challenge“ — bevor oder nachdem {{name}} den Vertrag unterschreibt. Bis dahin wartet die Katze.",
+      "freeTrial": {
+        "title": "Die kostenlose Hauskatze ist ein eingeschränkter Test",
+        "intro": "Sie zeigt die Grundlagen der Katzenpflege. Im Vergleich zu den Rassen der 12-Wochen-Challenge hat sie kein(e):",
+        "items": {
+          "origin": "Wahl der Herkunft oder Fellfarbe — die Katze ist immer adoptiert,",
+          "media": "vollständiges Video-Set — nur Ruhen und Schlafen, keine Clips zu Hunger, Müdigkeit, Krankheit, Spiel, Federangel oder Übergängen."
+        }
+      },
+      "trialInfo": {
+        "sleep": "Wenn Sie die Challenge nach 7 Tagen nicht kaufen, schläft das Kätzchen ein und wartet: Seine Bedürfnisse sinken nicht und nichts geht verloren. Wenn Sie sie kaufen, wacht dasselbe Kätzchen auf.",
+        "week": "Die erste Woche ist die volle Challenge: jede Aktion, Spiele und Berichte. Die Testtage zählen zu den 12 Wochen. Wenn Ihre Familie ihren Test schon genutzt hat, wartet das Kätzchen ab der Geburt auf den Kauf."
+      }
+    },
+    "trialHint": "Das erste Haustier der Familie bekommt 7 Tage gratis, ohne Karte. Danach schläft es und wartet, bis Sie die Challenge kaufen — dann geht es weiter.",
+    "trialStarts": "Der 7-Tage-Test beginnt, wenn {{name}} den Vertrag unterschreibt. Danach schläft das Haustier, bis Sie die Challenge unter „Käufe / Challenge“ kaufen.",
+    "trialInfo": {
+      "title": "Erstes Haustier der Familie: 7 Tage gratis, ohne Karte",
+      "week": "Die erste Woche ist die volle Challenge: jede Aktion, Schule, Spiele und Berichte. Die Testtage zählen zu den 12 Wochen. Wenn Ihre Familie ihren Test schon genutzt hat, wartet das Haustier ab der Geburt auf den Kauf.",
+      "sleep": "Wenn Sie die Challenge nach 7 Tagen nicht kaufen, schläft der Welpe ein und wartet: Seine Bedürfnisse sinken nicht und nichts geht verloren. Wenn Sie sie kaufen, wacht derselbe Welpe auf.",
+      "price": "Weitermachen kostet {{price}}, einmalig, kein Abo. Es wird nichts automatisch abgebucht.",
+      "priceUnknown": "Weitermachen ist ein einmaliger Kauf, kein Abo. Es wird nichts automatisch abgebucht."
+    }
+  },
+  "breedSuitability": {
+    "suitsTitle": "Gut für:",
+    "considerTitle": "Bedenken Sie:",
+    "suits": {
+      "active_family": "eine aktive Familie",
+      "family_pet": "das Familienleben",
+      "children": "Familien mit Kindern",
+      "small_children": "Familien mit kleinen Kindern",
+      "first_time_owner": "Ersthalter",
+      "apartment": "das Leben in der Wohnung",
+      "large_home": "ein großes Haus mit Garten",
+      "other_pets": "Haushalte mit anderen Haustieren",
+      "older_owners": "ältere Halter",
+      "often_alone": "Familien, die ein paar Stunden außer Haus sind",
+      "low_shedding": "Haushalte, die weniger Haare bevorzugen"
+    },
+    "consider": {
+      "long_daily_exercise": "braucht jeden Tag viel Bewegung",
+      "needs_mental_stimulation": "braucht geistige Herausforderungen",
+      "may_herd_children": "„hütet“ beim Spielen vielleicht Kinder",
+      "chews_when_bored": "kaut aus Langeweile Dinge an",
+      "sheds": "haart",
+      "food_motivated_weight": "liebt Futter — auf das Gewicht achten",
+      "frequent_grooming": "muss mehrmals pro Woche gebürstet werden",
+      "brachycephalic_breathing": "flaches Gesicht — Atem- und Hitzeprobleme",
+      "hips_hind_legs": "Hüften und Hinterbeine — Gelenkgesundheit prüfen",
+      "heart_and_spine": "Herz und Wirbelsäule — Gesundheitstests prüfen",
+      "back_spine": "langer Rücken — Wirbelsäulenprobleme, Springen vermeiden",
+      "sensitive_skin": "empfindliche Haut — neigt zu Juckreiz und Entzündungen",
+      "shorter_lifespan": "kürzere Lebenserwartung",
+      "secure_fencing": "büxt leicht aus — braucht einen sicheren, hohen Zaun",
+      "experienced_owner": "kräftiger Hund — braucht einen erfahrenen Halter",
+      "fragile_older_children": "zarte Knochen — besser mit älteren Kindern",
+      "not_for_small_children": "großer Hund — nicht für Haushalte mit kleinen Kindern",
+      "drools": "sabbert — ein Tuch bereithalten",
+      "chases_small_pets": "starker Jagdtrieb — jagt vielleicht kleine Haustiere",
+      "needs_company": "liebt Gesellschaft — am besten, wenn fast den ganzen Tag jemand zu Hause ist",
+      "short_muzzle_breathing": "kürzere Schnauze — kann Atemprobleme haben",
+      "eyelid_problems": "Lider und Augen — Augentests prüfen",
+      "older_children": "kleiner Hund — besser mit älteren Kindern",
+      "sensitive_older_children": "sensibler Hund — besser mit älteren Kindern",
+      "heat_sensitive": "dickes Fell — leidet bei Hitze",
+      "cold_sensitive": "dünnes Fell — friert leicht",
+      "sun_protection": "nackte Haut — braucht Sonnenschutz",
+      "lively_older_children": "lebhafter Hund — besser mit älteren Kindern",
+      "independent_older_children": "eigenständiger Hund — besser mit älteren Kindern",
+      "defensive_older_children": "Abwehrreflexe — besser mit älteren Kindern",
+      "independent_experienced_owner": "eigenständig und stur — am besten mit einem erfahrenen Halter"
+    }
+  },
+  "media": {
+    "pending": "Dein Hund macht sich bereit…",
+    "pendingParent": "Der Hund wird vorbereitet…",
+    "a11y": "Dein Hund ({{breed}})"
+  },
+  "album": {
+    "title": "Mein Hund",
+    "parentTitle": "Fotos und Videos des Hundes",
+    "videoHint": "Video",
+    "photoHint": "Foto",
+    "retry": "Nochmal versuchen",
+    "open": "Album öffnen",
+    "close": "Album schließen",
+    "back": "Zurück zum Album",
+    "photo": "Foto",
+    "missing": "Noch kein Video",
+    "empty": "Dein Hund macht sich noch bereit. Seine Fotos und Videos sind bald hier.",
+    "unavailable": "Dieses Video kann gerade nicht abgespielt werden.",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "mute": "Ton aus",
+    "unmute": "Ton an",
+    "position": "{{index}} / {{total}}",
+    "items": {
+      "bed": "Auf seinem eigenen Bett",
+      "bowls": "Frisst aus seinem Napf",
+      "toy": "Spielt mit seinem Spielzeug",
+      "toy_1": "Spielt mit Spielzeug 1",
+      "toy_2": "Spielt mit Spielzeug 2",
+      "collar": "Trägt sein Halsband",
+      "treats": "Frisst ein Leckerli"
+    },
+    "states": {
+      "idle": "Ruht sich aus",
+      "sleeping": "Schläft",
+      "low_energy": "Müde",
+      "hungry": "Hungrig",
+      "sick": "Krank",
+      "playing": "Spielt"
+    }
+  },
+  "growth": {
+    "section": "Wie dein Hund gewachsen ist",
+    "current": "Jetzt",
+    "photo": "Foto",
+    "hint": "Foto öffnen"
+  },
+  "mood": {
+    "idle": "Zufrieden",
+    "playing": "Verspielt",
+    "sleeping": "Schläft",
+    "low_energy": "Müde — braucht einen Spaziergang",
+    "hungry": "Hungrig",
+    "thirsty": "Durstig",
+    "sick": "Krank",
+    "accident": "Pfütze am Boden — aufwischen",
+    "chewing": "Zerkauter Hausschuh — aufräumen",
+    "scratching": "Zerkratztes Sofa",
+    "hard_stopped": "Spiel pausiert",
+    "needs_cleaning": "Muss sauber gemacht werden"
+  }
+}

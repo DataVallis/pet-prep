@@ -169,7 +169,8 @@ describe('colour catalogue', function () {
             foreach ($colours as $c) {
                 expect($c['key'])->toMatch('/^[a-z]+(-[a-z]+)*$/')
                     ->and(trim($c['en']))->not->toBe('')
-                    ->and(trim($c['sl']))->not->toBe('');
+                    ->and(trim($c['sl']))->not->toBe('')
+                    ->and(trim($c['de'] ?? ''))->not->toBe('', "{$breed->value} {$c['key']}: German label missing");
             }
         }
     });
@@ -190,6 +191,9 @@ describe('colour catalogue', function () {
 
         $sl = collect(getJson('/api/breeds', ['Accept-Language' => 'sl'])->assertOk()->json('breeds'))->keyBy('breed')->map($withoutImage);
         expect($sl['french_bulldog']['colours'][1])->toBe(['key' => 'brindle', 'label' => 'Tigrast']);
+
+        $de = collect(getJson('/api/breeds', ['Accept-Language' => 'de-AT'])->assertOk()->json('breeds'))->keyBy('breed')->map($withoutImage);
+        expect($de['french_bulldog']['colours'][1])->toBe(['key' => 'brindle', 'label' => 'Gestromt']);
     });
 });
 

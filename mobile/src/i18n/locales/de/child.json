@@ -1,0 +1,330 @@
+{
+  "hud": {
+    "toastDismissHint": "Tippe, um die Nachricht zu schließen.",
+    "toastClose": "Nachricht schließen",
+    "topStack": {
+      "more": "+{{count}} weitere",
+      "moreA11y": "{{count}} weitere Nachrichten zeigen",
+      "less": "Weniger",
+      "lessA11y": "Die zusätzlichen Nachrichten ausblenden",
+      "collapseA11y": "Nachrichten ausblenden",
+      "expandA11y": "Nachrichten zeigen ({{count}})",
+      "expandEmptyA11y": "Nachrichten zeigen",
+      "short": {
+        "firstAid": "Deine Katze hat Hunger"
+      }
+    },
+    "feed": "Füttern",
+    "emergencyFeed": "Notmahlzeit",
+    "water": "Wasser",
+    "walk": "Gassi",
+    "clean": "Putzen",
+    "metrics": {
+      "hunger": "Futter",
+      "thirst": "Wasser",
+      "energy": "Energie",
+      "hygiene": "Sauber"
+    },
+    "metricA11y": "{{label}} {{value}} %",
+    "profileSheet": {
+      "title": "Über deinen Hund",
+      "close": "Schließen",
+      "openHint": "Zeigt alles über deinen Hund",
+      "labels": {
+        "breed": "Rasse",
+        "stage": "Lebensphase",
+        "age": "Alter",
+        "origin": "Woher er kommt",
+        "nextStage": "Nächste Lebensphase",
+        "meals": "Mahlzeiten pro Tag",
+        "challenge": "Challenge",
+        "commands": "Kommandos"
+      },
+      "challengeWeek": "Woche {{week}} von {{total}}"
+    },
+    "settingsSheet": {
+      "open": "Einstellungen",
+      "openUnread": "Einstellungen, neue Fakten über deine Rasse",
+      "title": "Einstellungen",
+      "close": "Schließen",
+      "language": "Sprache",
+      "display": {
+        "label": "Anzeige",
+        "video": "Video",
+        "picture": "Bild",
+        "hintVideo": "Das Video zeigt dein Haustier in Bewegung.",
+        "hintPicture": "Das Bild zeigt, was dein Haustier gerade macht — ohne Video, daher braucht es weniger mobile Daten.",
+        "error": "Das konnte nicht gespeichert werden. Versuch es noch einmal."
+      }
+    },
+    "loading": "Dein Hund wird geholt …",
+    "loadFailed": "Wir konnten deinen Hund nicht laden.",
+    "autoRetry": "Es wird automatisch noch einmal versucht …",
+    "retry": "Nochmal versuchen",
+    "logout": "Abmelden",
+    "stale": "Keine Verbindung — der letzte Stand wird angezeigt.",
+    "moods": {
+      "idle": "Fröhlich und verspielt",
+      "playing": "Verspielt",
+      "hungry": "Hungriger Hund",
+      "sleeping": "Ruht sich aus",
+      "low_energy": "Müde",
+      "sick": "Fühlt sich nicht gut"
+    },
+    "challengeWeek": "WOCHE {{week}} VON {{total}}",
+    "challengeStarted": "Die Challenge hat begonnen! Woche {{week}} von {{total}}"
+  },
+  "ws": {
+    "label": "Verbindung zum Server",
+    "live": "live",
+    "connecting": "verbindet …",
+    "polling": "automatische Aktualisierung",
+    "offline": "Keine Verbindung zum Server"
+  },
+  "time": {
+    "at": "um {{time}}",
+    "tomorrowAt": "morgen um {{time}}"
+  },
+  "actions": {
+    "success": {
+      "feed": "Mmh! Dein Hund ist satt.",
+      "water": "Frisches Wasser! Dein Hund hat keinen Durst mehr.",
+      "clean": "Super gemacht, alles sauber!"
+    },
+    "unchanged": {
+      "feed": "Dein Hund ist schon satt.",
+      "water": "Der Wassernapf ist schon voll.",
+      "clean": "Es war schon sauber."
+    },
+    "emergencyFeed": "Mmh! Dein Hund ist satt. Diese Mahlzeit kam zu spät, daher zählt sie nicht als pünktlich. Die nächste Mahlzeit ist {{when}}.",
+    "emergencyFeedNoTime": "Mmh! Dein Hund ist satt. Diese Mahlzeit kam zu spät, daher zählt sie nicht als pünktlich.",
+    "emergencyFeedCovers": "Mmh! Dein Hund ist satt. Die verpasste Mahlzeit zählt trotzdem als zu spät, aber diese zählt auch als {{window}}. Die nächste Mahlzeit ist {{when}}.",
+    "emergencyFeedCoversNoTime": "Mmh! Dein Hund ist satt. Die verpasste Mahlzeit zählt trotzdem als zu spät, aber diese zählt auch als {{window}}.",
+    "next": {
+      "feed": "Die nächste Mahlzeit ist {{when}}.",
+      "water": "Du kannst {{when}} frisches Wasser geben."
+    },
+    "refused": {
+      "outsideFeedWindow": "Die nächste Mahlzeit ist {{when}}.",
+      "outsideFeedWindowNoTime": "Gerade ist keine Essenszeit.",
+      "alreadyFed": "Dein Hund hat schon gefressen. Du kannst ihn {{when}} wieder füttern.",
+      "alreadyFedNoTime": "Dein Hund hat schon gefressen.",
+      "waterDailyLimit": "Im Napf ist genug Wasser bis morgen. Morgen kannst du nachfüllen!",
+      "waterTooSoon": "Der Napf ist noch voll. Du kannst {{when}} frisches Wasser geben.",
+      "waterTooSoonNoTime": "Der Napf ist noch voll.",
+      "needsCleaning": "Mach zuerst hinter deinem Hund sauber!",
+      "other": "Das geht gerade nicht. Versuch es etwas später noch einmal.",
+      "needsTidying": "Räum zuerst den Hausschuh weg und gib deinem Hund ein Spielzeug!"
+    },
+    "locked": {
+      "hard_stopped": "Deine Eltern haben das Spiel pausiert.",
+      "ill": "Dein Hund ist bis {{until}} beim Tierarzt.",
+      "illNoTime": "Dein Hund ist beim Tierarzt.",
+      "game_over": "Dein Hund ist ins Tierheim gekommen. Sprich mit deinen Eltern.",
+      "inactive": "Das Spiel ist gerade nicht eingeschaltet.",
+      "payment_required": "Dein Hund schläft. Deine Eltern wecken ihn auf."
+    },
+    "offline": "Keine Verbindung. Prüf das Internet und versuch es noch einmal.",
+    "tooFast": "Langsam! Versuch es gleich noch einmal.",
+    "failed": "Etwas ist schiefgelaufen. Versuch es noch einmal."
+  },
+  "hints": {
+    "cleanFirst": "Erst sauber machen",
+    "tomorrow": "morgen",
+    "clean": "Alles sauber",
+    "tidyFirst": "Erst aufräumen"
+  },
+  "meals": {
+    "title": "Mahlzeiten heute",
+    "byParent": "Eltern füttern",
+    "done": "gefüttert",
+    "now": "jetzt",
+    "past": "vorbei"
+  },
+  "locked": {
+    "hard_stop": {
+      "title": "Deine Eltern haben das Spiel pausiert",
+      "body": "Das Spiel ist im Moment pausiert. Sprich mit deinen Eltern."
+    },
+    "illness": {
+      "title": "Dein Hund ist beim Tierarzt",
+      "body": "Dein Hund ist bis {{until}} beim Tierarzt. Er braucht ein bisschen Ruhe.",
+      "bodyNoTime": "Dein Hund braucht ein bisschen Ruhe. Er ist bald wieder da."
+    },
+    "game_over": {
+      "title": "Dein Hund ist im Tierheim",
+      "body": "Dein Hund ist in ein Spiel-Tierheim gekommen. Sprich mit deinen Eltern darüber, neu anzufangen."
+    },
+    "inactive": {
+      "title": "Das Spiel ist nicht eingeschaltet",
+      "body": "Das Spiel ist gerade nicht eingeschaltet. Bitte deine Eltern, die Einstellungen zu prüfen."
+    },
+    "payment_required": {
+      "title": "Dein Hund schläft",
+      "body": "Dein Hund schläft und wartet auf dich. Wenn es so weit ist, wecken ihn deine Eltern auf."
+    }
+  },
+  "cleaning": {
+    "title": "Mach hinter deinem Hund sauber!",
+    "progress": "{{done}} / {{total}} Flecken",
+    "hint": "Tippe auf die Flecken, um sie wegzuschrubben.",
+    "close": "Später",
+    "spot": "Fleck",
+    "accident": {
+      "title": "Hoppla, eine Pfütze! Wisch sie auf.",
+      "hint": "Tippe auf die Pfützen, um sie aufzuwischen.",
+      "spot": "Pfütze"
+    }
+  },
+  "hudError": {
+    "title": "Hoppla, etwas hängt",
+    "body": "Deinem Hund geht es gut. Versuch es noch einmal.",
+    "retry": "Nochmal versuchen"
+  },
+  "walk": {
+    "title": "Spaziergang",
+    "steps": "{{steps}} / {{goal}} Schritte",
+    "energy": "Energie {{pct}} %",
+    "mine": "Deine Schritte heute: {{steps}}",
+    "goalReached": "Super gemacht! Der Spaziergang für heute ist erledigt.",
+    "allow": "Schrittzählen erlauben",
+    "allowHint": "Dein Handy zählt deine Schritte, damit dein Hund Energie bekommt.",
+    "denied": "Das Schrittzählen ist ausgeschaltet. Bitte deine Eltern, es in den Einstellungen des Handys einzuschalten.",
+    "unavailable": "Dieses Handy kann keine Schritte zählen.",
+    "refresh": "Schritte aktualisieren",
+    "syncing": "Wird gespeichert …",
+    "androidNote": "Schritte werden gezählt, solange die App offen ist.",
+    "close": "Schließen",
+    "health": {
+      "title": {
+        "ios": "Schritte mit Apple Health zählen",
+        "android": "Schritte mit Health Connect zählen"
+      },
+      "body": "Dann zählen deine Schritte auch, wenn PetPrep geschlossen ist. Nur die Zahl deiner Schritte von heute geht an deinen Hund — sonst nichts.",
+      "connect": "Verbinden",
+      "connected": {
+        "ios": "Schritte aus Apple Health",
+        "android": "Schritte aus Health Connect"
+      },
+      "iosHelp": "Fehlen Schritte? Deine Eltern können unter Einstellungen → Health → Datenzugriff & Geräte → PetPrep nachsehen.",
+      "denied": "Health Connect kann noch keine Schritte teilen. Bitte deine Eltern, in Health Connect \"Schritte\" für PetPrep zu erlauben.",
+      "openSettings": "Health Connect öffnen",
+      "needsUpdate": "Health Connect muss zuerst installiert oder aktualisiert werden. Bitte deine Eltern um Hilfe.",
+      "openStore": "Google Play öffnen"
+    },
+    "pushes": {
+      "steps": "{{steps}} / {{goal}} Anschübe",
+      "mine": "Deine Anschübe heute: {{steps}}",
+      "refresh": "Anschübe aktualisieren",
+      "unavailable": "Anschübe werden von Apple Health oder Health Connect gezählt. Dieses Handy hat keines davon.",
+      "unavailableAndroid": "Auf diesem Handy tragen deine Eltern deinen Spaziergang in PetPrep ein — die Minuten zählen für deinen Hund.",
+      "health": {
+        "title": {
+          "ios": "Anschübe mit Apple Health zählen",
+          "android": "Anschübe mit Health Connect zählen"
+        },
+        "body": "Deine Rollstuhl-Anschübe zählen für den Spaziergang, auch wenn PetPrep geschlossen ist. Nur die Zahl deiner Anschübe von heute geht an deinen Hund — sonst nichts.",
+        "connected": {
+          "ios": "Anschübe aus Apple Health",
+          "android": "Anschübe aus Health Connect"
+        },
+        "iosHelp": "Keine Anschübe? Unter Health → Übersicht → dein Bild → Gesundheitsdetails können deine Eltern Rollstuhl auf Ja stellen. Eine Apple Watch zählt die Anschübe; unter Einstellungen → Health → Datenzugriff & Geräte → PetPrep sieht man den Zugriff.",
+        "denied": "Health Connect kann noch keine Anschübe teilen. Bitte deine Eltern, in Health Connect \"Rollstuhl-Anschübe\" für PetPrep zu erlauben."
+      }
+    },
+    "digesting": {
+      "title": "Warte mit dem Spaziergang",
+      "body": "Dein Hund verdaut gerade. Warte ein bisschen vor dem Spaziergang.",
+      "until": "Du kannst um {{time}} spazieren gehen.",
+      "short": "Warte mit dem Spaziergang bis {{time}}"
+    }
+  },
+  "grooming": {
+    "title": "Bürste deinen Hund",
+    "intro": "Bürste sein Fell sanft mit dem Finger, Strich für Strich, vom Kopf bis zum Schwanz.",
+    "matted": "Sein Fell hat einen Knoten. Dieses Bürsten dauert etwas länger ({{seconds}} s) und löst den Knoten.",
+    "week": "Bürsten diese Woche: {{done}} von {{goal}}",
+    "weekDone": "Das ganze Bürsten dieser Woche ist erledigt ✓",
+    "start": "Mit dem Bürsten beginnen",
+    "stroke": "Einmal bürsten",
+    "strokeA11y": "Bürste deinen Hund einmal",
+    "stageA11y": "Dein Hund. Streich mit dem Finger über ihn, um sein Fell zu bürsten.",
+    "steps": {
+      "1": "Kopf und Hals",
+      "2": "Rücken",
+      "3": "Seiten und Schwanz"
+    },
+    "result": {
+      "successTitle": "Weich und glänzend!",
+      "success": "Das Fell deines Hundes ist gebürstet. Dieses Bürsten zählt für die Woche.",
+      "failTitle": "Dieses Bürsten hat nicht gezählt"
+    },
+    "starting": "Dein Hund macht sich bereit …",
+    "chip": "Bürsten",
+    "chipA11y": "Bürste deinen Hund. Diese Woche: {{done}} von {{goal}}.",
+    "chipMatted": "Sein Fell hat einen Knoten — bürste es.",
+    "errors": {
+      "grooming_not_available": "Dieser Hund muss nicht gebürstet werden.",
+      "grooming_done_today": "Dein Hund wurde heute schon gebürstet. Bürste ihn {{when}} wieder.",
+      "grooming_done_today_no_time": "Dein Hund wurde heute schon gebürstet. Bürste ihn morgen wieder.",
+      "grooming_quiet_hours": "Dein Hund schläft gerade. Bürste ihn {{when}}.",
+      "grooming_quiet_hours_no_time": "Dein Hund schläft gerade. Bürste ihn nach den Ruhezeiten.",
+      "grooming_session_active": "Jemand anderes bürstet gerade deinen Hund. Versuch es {{when}} noch einmal.",
+      "grooming_session_active_no_time": "Jemand anderes bürstet gerade deinen Hund. Versuch es in einer Minute noch einmal.",
+      "care_session_active": "Jemand anderes macht gerade etwas mit deinem Hund. Versuch es {{when}} noch einmal.",
+      "care_session_active_no_time": "Jemand anderes macht gerade etwas mit deinem Hund. Versuch es in einer Minute noch einmal."
+    },
+    "brush": {
+      "holdHint": "Halte deinen Finger auf deinen Hund oder halte den Knopf unten gedrückt.",
+      "swipeHint": "Wisch mit dem Finger über deinen Hund, vom Kopf bis zum Schwanz.",
+      "bar": "Gebürstet: {{percent}} %",
+      "clean": "Sein ganzes Fell ist gebürstet! Einen Moment …",
+      "action": "Bürsten",
+      "holdA11yHint": "Gedrückt halten, um weiterzubürsten."
+    }
+  },
+  "rules": {
+    "sleeping": "💤 Dein Hund schläft",
+    "sleepingUntil": "💤 Dein Hund schläft bis {{clock}}",
+    "contract": "Unterschreib zuerst den Vertrag",
+    "preparing": "Das Spiel wird noch vorbereitet",
+    "schoolPreparing": "Die Schule wird noch vorbereitet — das kann ein paar Minuten dauern"
+  },
+  "messGame": {
+    "close": "Schließen",
+    "poop": {
+      "line": "Zieh das Sackerl über das Häufchen.",
+      "holdLine": "Tippe auf das Häufchen oder den Knopf.",
+      "button": "Mit dem Sackerl aufheben",
+      "a11y": "Das Häufchen mit einem Sackerl aufheben"
+    },
+    "puddle": {
+      "line": "Wisch die Pfütze mit dem Tuch auf.",
+      "holdLine": "Halte den Knopf gedrückt zum Wischen.",
+      "button": "Wischen",
+      "a11y": "Die Pfütze mit dem Tuch aufwischen, gedrückt halten zum Wischen"
+    },
+    "slipper": {
+      "line": "Leg die Stücke in die Kiste.",
+      "holdLine": "Tippe auf ein Stück oder den Knopf.",
+      "toyLine": "Gib das Kauspielzeug!",
+      "button": "Ein Stück aufräumen",
+      "toyButton": "Spielzeug geben",
+      "a11y": "Ein Stück vom Hausschuh in die Kiste legen",
+      "toyA11y": "Das Kauspielzeug geben"
+    },
+    "fb": {
+      "bagged": "Alles aufgeräumt!",
+      "wiped": "Trocken!",
+      "boxed": "In der Kiste!",
+      "toy": "Gut gemacht!"
+    },
+    "tips": {
+      "poop": "Beim Spaziergang hebst du es immer mit einem Sackerl auf.",
+      "puddle": "Nicht schimpfen — geh öfter mit ihm raus."
+    },
+    "a11y": {
+      "progress": "{{done}} von {{total}} sauber gemacht"
+    }
+  }
+}

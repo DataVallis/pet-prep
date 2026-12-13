@@ -23,7 +23,7 @@ export const CERTIFICATE_MIN_SCORE = 70;
 /** Printed names: 1–30 characters (backend `ChallengeCertificateService::MAX_NAME_LENGTH`). */
 export const CERTIFICATE_NAME_MAX_LENGTH = 30;
 
-export const CERTIFICATE_LOCALES = ['sl', 'en'] as const;
+export const CERTIFICATE_LOCALES = ['sl', 'en', 'de'] as const;
 export type CertificateLocale = (typeof CERTIFICATE_LOCALES)[number];
 
 export type CertificateOutcome = 'certificate' | 'report';
@@ -90,7 +90,7 @@ function int(value: unknown): number | null {
   return typeof value === 'number' && Number.isFinite(value) ? Math.round(value) : null;
 }
 function locale(value: unknown): CertificateLocale | null {
-  return value === 'en' || value === 'sl' ? value : null;
+  return value === 'en' || value === 'sl' || value === 'de' ? value : null;
 }
 function outcome(value: unknown): CertificateOutcome | null {
   return value === 'certificate' || value === 'report' ? value : null;

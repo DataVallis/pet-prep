@@ -1,0 +1,102 @@
+{
+  "common": {
+    "title": "Gesund werden",
+    "chip": "Gesund werden",
+    "chipA11y": "Gesund werden nach dem Tierarzt: Lektion, Aufgabe vom Tierarzt und Medizin",
+    "intro": "Dein Haustier war krank und hat 10 Punkte verloren. Du kannst bis zu 9 zurückgewinnen: 3 für die Tierarzt-Lektion, 3 für die Aufgabe vom Tierarzt und 3 für die Medizin zur richtigen Zeit.",
+    "points": "Zurückgewonnene Punkte: {{points}} / {{max}}",
+    "lessonTitle": "Tierarzt-Lektion",
+    "lessonIntro": "5 Fragen dazu, warum dein Haustier krank geworden ist und wie du es pflegst. Beantworte alle richtig für 3 Punkte. Du hast 3 Versuche, mindestens eine Stunde auseinander.",
+    "lessonStart": "Lektion starten",
+    "lessonResume": "Lektion fortsetzen",
+    "lessonPassed": "Lektion bestanden — 3 Punkte zurück!",
+    "lessonClosed": "Die Lektion ist geschlossen.",
+    "attempts": "Verbrauchte Versuche: {{attempts}} / {{max}}",
+    "nextAttempt": "Nächster Versuch {{time}}",
+    "question": "Frage {{n}} von {{total}}",
+    "next": "Weiter",
+    "submit": "Antworten prüfen",
+    "score": "{{correct}} von {{total}} richtig",
+    "passedTitle": "Alles richtig!",
+    "passedBody": "Du weißt, was schiefgelaufen ist und wie du es verhinderst. 3 Punkte zurück.",
+    "failedTitle": "Fast",
+    "failedBody": "Lies nach, was jede Antwort bedeutet. In einer Stunde kannst du es noch einmal versuchen.",
+    "failedNoTries": "Für diese Krankheit sind keine Versuche mehr übrig — aber jetzt weißt du Bescheid.",
+    "learned": "Was ich gelernt habe",
+    "right": "Richtig",
+    "wrong": "Nicht ganz",
+    "taskTitle": "Die Aufgabe vom Tierarzt",
+    "medicineTitle": "Medizin",
+    "medicineCount": "Gegebene Dosen: {{given}} / {{total}}",
+    "doseNow": "Zeit für die Medizin",
+    "doseUntil": "Gib sie vor {{time}}",
+    "nextDose": "Als Nächstes: {{name}} {{time}}",
+    "giveDose": "Medizin geben",
+    "back": "Zurück",
+    "close": "Schließen",
+    "saving": "Wird gespeichert …",
+    "loading": "Der Tierarzt bereitet die Fragen vor …",
+    "gameNote": "Das ist ein Spiel. Ein echtes Haustier bekommt nur Medizin, die der Tierarzt verschrieben hat, und so, wie der Tierarzt es dir gezeigt hat."
+  },
+  "status": {
+    "pending": "Beginnt, wenn dein Haustier wieder zu Hause ist",
+    "active": "Läuft",
+    "passed": "Erledigt — 3 Punkte zurück",
+    "failed": "Diesmal verpasst"
+  },
+  "task": {
+    "clean_within_hour": "Räume 3 Tage lang jedes Malheur innerhalb einer Stunde auf.",
+    "walk_goal_daily": "Erreiche 3 Tage lang jeden Tag das Spaziergangsziel."
+  },
+  "forms": {
+    "tablet": {
+      "name": "Tablette",
+      "how": "Tabletten sind schwer zu geben — Haustiere spucken sie oft aus. Probier es direkt oder versteck sie in einem Leckerli.",
+      "action": "Tablette geben",
+      "treat": "Im Leckerli verstecken",
+      "spat": "Pfui! Die Tablette wurde ausgespuckt. Versuch es noch einmal — oder versteck sie in einem Leckerli.",
+      "done": "Geschluckt! Gut gemacht."
+    },
+    "liquid": {
+      "name": "flüssige Medizin",
+      "how": "Steck die Spitze der Spritze seitlich ins Maul, hinter die Zähne. Drück langsam — halte den Knopf mindestens 2 Sekunden gedrückt.",
+      "action": "Gedrückt halten zum langsamen Drücken",
+      "tooFast": "Zu schnell — ein Teil wurde ausgespuckt. Drück langsamer.",
+      "done": "Alles geschluckt. Gut gemacht!"
+    },
+    "spot_on": {
+      "name": "Flohtropfen",
+      "how": "Scheitle das Fell und drück die Pipette auf die Haut, wo dein Haustier sie nicht ablecken kann. Wohin?",
+      "head": "Auf den Kopf",
+      "shoulders": "Zwischen die Schulterblätter",
+      "tail": "In die Nähe des Schwanzes",
+      "wrong": "Dort könnte dein Haustier es ablecken. Probier die Stelle, die es nicht erreicht.",
+      "done": "Richtig — zwischen die Schulterblätter. Geschützt vor Flöhen und Zecken."
+    },
+    "ear_drops": {
+      "name": "Ohrentropfen",
+      "how": "Träufle die Tropfen ins Ohr und massiere dann sanft den Ohrgrund, damit sie sich verteilen.",
+      "drip": "Ins Ohr träufeln",
+      "massage": "Gedrückt halten zum Massieren",
+      "done": "Die Tropfen sind ganz hineingekommen. Gut gemacht!"
+    },
+    "eye_drops": {
+      "name": "Augentropfen",
+      "how": "Haustiere erschrecken, wenn eine Pipette auf ihr Auge zukommt. Wie gibst du die Tropfen?",
+      "front": "Direkt von vorne",
+      "above": "Von oben, die Hand hinter dem Kopf",
+      "wrong": "Es hat die Pipette gesehen und sich weggedreht. Komm von oben, von hinter dem Kopf.",
+      "done": "Sanft gemacht — es hat die Pipette nicht einmal gesehen."
+    }
+  },
+  "refusal": {
+    "lesson_not_available": "Die Lektion ist gerade nicht offen.",
+    "lesson_passed": "Du hast diese Lektion schon bestanden.",
+    "lesson_no_attempts": "Für diese Lektion sind keine Versuche mehr übrig.",
+    "lesson_too_soon": "Mach eine kleine Pause — der nächste Versuch öffnet bald.",
+    "lesson_not_started": "Starte die Lektion noch einmal.",
+    "medicine_not_due": "Jetzt ist keine Zeit für die Medizin.",
+    "medicine_wrong_form": "Das ist eine andere Medizin — am Bildschirm ist jetzt die richtige.",
+    "unknown": "Das hat diesmal nicht geklappt. Versuch es noch einmal."
+  }
+}

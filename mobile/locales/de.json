@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "NSHealthShareUsageDescription": "PetPrep liest aus der Health-App nur die heutige Schrittzahl (oder, wenn ein Elternteil den angepassten Modus einschaltet, die heutige Zahl der Rollstuhl-Anschübe), damit dein virtueller Hund seinen täglichen Spaziergang bekommt. Nichts anderes wird gelesen und nichts wird geschrieben.",
+    "NSMotionUsageDescription": "PetPrep zählt deine Schritte, damit dein virtueller Hund seinen täglichen Spaziergang bekommt.",
+    "NSHealthUpdateUsageDescription": "PetPrep schreibt nie in die Health-App. Es liest nur die heutige Schrittzahl, damit dein virtuelles Haustier seinen täglichen Spaziergang bekommt; diese Berechtigung wird nie angefragt."
+  }
+}

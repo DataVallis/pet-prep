@@ -54,6 +54,31 @@ import sl_careTasks from './locales/sl/careTasks.json';
 import sl_recovery from './locales/sl/recovery.json';
 import sl_wishes from './locales/sl/wishes.json';
 import sl_realPet from './locales/sl/realPet.json';
+import de_common from './locales/de/common.json';
+import de_auth from './locales/de/auth.json';
+import de_child from './locales/de/child.json';
+import de_behaviour from './locales/de/behaviour.json';
+import de_training from './locales/de/training.json';
+import de_contract from './locales/de/contract.json';
+import de_parent from './locales/de/parent.json';
+import de_family from './locales/de/family.json';
+import de_account from './locales/de/account.json';
+import de_pet from './locales/de/pet.json';
+import de_push from './locales/de/push.json';
+import de_paywall from './locales/de/paywall.json';
+import de_purchases from './locales/de/purchases.json';
+import de_play from './locales/de/play.json';
+import de_cat from './locales/de/cat.json';
+import de_certificate from './locales/de/certificate.json';
+import de_socialisation from './locales/de/socialisation.json';
+import de_facts from './locales/de/facts.json';
+import de_careGuide from './locales/de/careGuide.json';
+import de_preparation from './locales/de/preparation.json';
+import de_birthday from './locales/de/birthday.json';
+import de_careTasks from './locales/de/careTasks.json';
+import de_wishes from './locales/de/wishes.json';
+import de_recovery from './locales/de/recovery.json';
+import de_realPet from './locales/de/realPet.json';
 
 export const NAMESPACES = ['common', 'auth', 'child', 'behaviour', 'training', 'contract', 'parent', 'family', 'account', 'pet', 'push', 'paywall', 'purchases', 'play', 'cat', 'certificate', 'socialisation', 'facts', 'careGuide', 'preparation', 'birthday', 'careTasks', 'wishes', 'recovery', 'realPet'] as const;
 export type Namespace = (typeof NAMESPACES)[number];
@@ -115,5 +140,34 @@ const sl = {
   realPet: sl_realPet,
 };
 
-export const resources = { en, sl } as const;
+/** German (Austria, 2026-12-13): plural suffixes _one/_other like English. */
+const de = {
+  common: de_common,
+  auth: de_auth,
+  child: de_child,
+  behaviour: de_behaviour,
+  training: de_training,
+  contract: de_contract,
+  parent: de_parent,
+  family: de_family,
+  account: de_account,
+  pet: de_pet,
+  push: de_push,
+  paywall: de_paywall,
+  purchases: de_purchases,
+  play: de_play,
+  cat: de_cat,
+  certificate: de_certificate,
+  socialisation: de_socialisation,
+  facts: de_facts,
+  careGuide: de_careGuide,
+  preparation: de_preparation,
+  birthday: de_birthday,
+  careTasks: de_careTasks,
+  wishes: de_wishes,
+  recovery: de_recovery,
+  realPet: de_realPet,
+};
+
+export const resources = { en, sl, de } as const;
 export type Resources = typeof en;

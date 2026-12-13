@@ -312,7 +312,7 @@ describe('parent push', function () {
             ->and(PushCopy::body(PushType::CommandLearned, 'potty', PushNotification::AUDIENCE_PARENT, 'sl'))->toBe('Kuža zna nov ukaz: »Lulat zunaj«!')
             ->and(PushCopy::body(PushType::CommandLearned, 'nonsense', PushNotification::AUDIENCE_PARENT, 'sl'))->toBe('Kuža zna nov ukaz!')
             // A language without its own texts → the default (English).
-            ->and(PushCopy::body(PushType::CommandLearned, 'place', PushNotification::AUDIENCE_PARENT, 'de'))->toBe('Your pup learned a new command: “Place”!');
+            ->and(PushCopy::body(PushType::CommandLearned, 'place', PushNotification::AUDIENCE_PARENT, 'fr'))->toBe('Your pup learned a new command: “Place”!');
 
         [$parent, $child, $pet] = clmFamily();
         Pet::whereKey($pet->id)->update(['name' => 'Pika']);

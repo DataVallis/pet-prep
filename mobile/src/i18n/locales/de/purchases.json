@@ -1,0 +1,18 @@
+{
+  "result": {
+    "success": "Vielen Dank! Ihr Kauf ist abgeschlossen.",
+    "successPending": "Vielen Dank! Ihr Kauf ist abgeschlossen. Das Freischalten kann eine Minute dauern; aktualisieren Sie, falls es nicht erscheint.",
+    "cancelled": "Kauf abgebrochen. Es wurde nichts abgebucht.",
+    "pending": "Ihr Kauf wartet auf Genehmigung. Er wird freigeschaltet, sobald er genehmigt ist.",
+    "alreadyOwned": "Sie besitzen das bereits. Tippen Sie auf „Käufe wiederherstellen“, um es für dieses Konto freizuschalten.",
+    "network": "Keine Verbindung zum Store. Prüfen Sie Ihre Internetverbindung und versuchen Sie es noch einmal.",
+    "storeProblem": "Der Store konnte den Kauf nicht abschließen. Bitte versuchen Sie es später noch einmal.",
+    "notAllowed": "Käufe sind auf diesem Gerät nicht erlaubt. Prüfen Sie die Kaufeinstellungen des Geräts.",
+    "unavailable": "Käufe sind in dieser App-Version nicht verfügbar.",
+    "intentFailed": "Der Kauf konnte nicht vorbereitet werden, daher wurde der Store nicht geöffnet und nichts abgebucht. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal."
+  },
+  "restore": {
+    "restored": "Ihre Käufe wurden wiederhergestellt.",
+    "nothing": "Für dieses Store-Konto wurden keine früheren Käufe gefunden."
+  }
+}

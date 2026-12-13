@@ -7,7 +7,7 @@ namespace App\Support;
  * website's `src/i18n/config.ts` `locales`. Accepted as `locale` by the website
  * endpoints (POST/DELETE /api/web/parent-session, POST /api/gift/redeem).
  *
- * The server itself only speaks en / sl (config/locales.php stays ['en', 'sl']):
+ * The server itself speaks only config/locales.php `supported` (en / sl / de):
  * `message` texts use messageLocale() — never App::setLocale('fi') etc. The
  * website maps the `error` codes to its own texts.
  */
@@ -15,10 +15,10 @@ final class WebsiteLocale
 {
     public const ALL = ['en', 'sl', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'cs', 'hr', 'sv', 'da', 'fi', 'nb'];
 
-    /** The server language of the `message` text: sl / en as asked, anything else → en. */
+    /** The server language of the `message` text: a server language as asked, anything else → en. */
     public static function messageLocale(mixed $locale): string
     {
-        return in_array($locale, ['sl', 'en'], true) ? $locale : 'en';
+        return is_string($locale) && RequestLocale::isSupported($locale) ? $locale : 'en';
     }
 
     public static function apply(mixed $locale): void

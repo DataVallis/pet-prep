@@ -16,7 +16,7 @@ class SwitchAdminLocaleController
 {
     public function __invoke(string $locale): RedirectResponse
     {
-        abort_unless(in_array($locale, (array) config('locales.supported'), true), 404);
+        abort_unless(in_array($locale, (array) config('locales.admin'), true), 404);
 
         $admin = url('/admin');
         $back = URL::previous($admin);
