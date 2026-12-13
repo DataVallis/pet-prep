@@ -146,6 +146,6 @@ Much of the old trial path still exists (M3-13 kept it expand-only): `pets.trial
 |---|---|---|
 | M6-T01 | Strežnik: preizkus 7 dni, en na družino, poln nabor v preizkusu, mešanček plačljiv za nove aplikacije, stikalo, opomniki | plačila, en krog |
 | M6-T02 | Strežnik + aplikacija: videzi mešančka v izbirniku (8) | — |
-| M6-T03 | Aplikacija: zaslon pred preizkusom, kartica »še N dni«, otrok »kuža spi«, poročilo 7. dan + predogled certifikata; Apple izdelek »7-day Trial« | plačila, en krog |
+| M6-T03 | Aplikacija: zaslon pred preizkusom, kartica »še N dni«, otrok »kuža spi«, poročilo 7. dan + predogled certifikata; Apple izdelek »7-day Trial« *(13. 12. 2026: vse razen Apple izdelka, ki ga ustvari David)* | plačila, en krog |
 | M6-T04 | Izbris neaktivnih računov + politika zasebnosti (15 jezikov) | izbris podatkov, en krog |
 | M6-T05 | Spletna stran (15 jezikov), opisi v trgovinah, FEATURES, audiences, deck | — |

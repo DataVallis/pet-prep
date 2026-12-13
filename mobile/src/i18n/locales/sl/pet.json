@@ -1218,10 +1218,20 @@
           "origin": "izbire izvora in barve — muca je vedno posvojena,",
           "media": "vseh videov — samo mirovanje in spanje, brez posnetkov lakote, utrujenosti, bolezni, igre s palico in prehodov."
         }
+      },
+      "trialInfo": {
+        "sleep": "Če po 7 dneh izziva ne kupite, muca zaspi in počaka: potrebe ne padajo in nič se ne izgubi. Ob nakupu se zbudi ista muca."
       }
     },
     "trialHint": "Prvi ljubljenček v družini ima 7 dni brezplačno, brez kartice. Potem zaspi in počaka, da kupite izziv, nato pa se igra nadaljuje.",
-    "trialStarts": "Preizkus 7 dni se začne, ko {{name}} podpiše pogodbo. Potem ljubljenček zaspi in počaka, dokler v »Nakupi / izziv« ne kupite izziva."
+    "trialStarts": "Preizkus 7 dni se začne, ko {{name}} podpiše pogodbo. Potem ljubljenček zaspi in počaka, dokler v »Nakupi / izziv« ne kupite izziva.",
+    "trialInfo": {
+      "title": "7 dni brezplačno, brez kartice",
+      "week": "Prvi teden je celoten izziv: vse akcije, šola, igre in poročila. Dnevi preizkusa štejejo v 12 tednov.",
+      "sleep": "Če po 7 dneh izziva ne kupite, kuža zaspi in počaka: potrebe ne padajo in nič se ne izgubi. Ob nakupu se zbudi isti kuža.",
+      "price": "Nadaljevanje stane {{price}}, enkratno, brez naročnine. Nič se ne zaračuna samodejno.",
+      "priceUnknown": "Nadaljevanje je enkraten nakup, brez naročnine. Nič se ne zaračuna samodejno."
+    }
   },
   "breedSuitability": {
     "suitsTitle": "Primerno za:",

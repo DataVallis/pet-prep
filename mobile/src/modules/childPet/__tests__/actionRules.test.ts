@@ -105,7 +105,7 @@ describe('actionRule — every HUD action', () => {
       training: makeEnabledTraining({ can_start: false }),
     });
     for (const a of ['feed', 'water', 'clean', 'walk', 'play', 'training'] as const) {
-      expect(actionRule(v, a)).toMatchObject({ enabled: false, reason: 'locked', lock: 'payment_required', text: 'Igra počaka na starša' });
+      expect(actionRule(v, a)).toMatchObject({ enabled: false, reason: 'locked', lock: 'payment_required', text: 'Kuža spi' });
     }
     const ill = view({ lock: { is_locked: true, reason: 'ill', until: '2026-10-04T18:30:00+02:00' } });
     expect(actionRule(ill, 'feed')).toMatchObject({ reason: 'locked', lock: 'ill', until: '2026-10-04T18:30:00+02:00' });

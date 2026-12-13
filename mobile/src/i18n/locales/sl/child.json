@@ -160,8 +160,8 @@
       "body": "Igra trenutno ni aktivna. Prosi starša, da preveri nastavitve."
     },
     "payment_required": {
-      "title": "Igra počaka na starša",
-      "body": "Igra počaka, da jo starš odklene. Kuža je na varnem."
+      "title": "Kuža spi",
+      "body": "Kuža spi in te čaka. Ko bo pripravljen, ga bo zbudil starš."
     }
   },
   "cleaning": {

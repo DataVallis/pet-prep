@@ -1210,10 +1210,20 @@
           "origin": "choice of origin or coat colour — the cat is always adopted,",
           "media": "full video set — only idle and sleeping, no hungry, tired, sick, play, wand or transition clips."
         }
+      },
+      "trialInfo": {
+        "sleep": "If you don’t buy the challenge after 7 days, the kitten falls asleep and waits: its needs don’t drop and nothing is lost. When you buy it, the same kitten wakes up."
       }
     },
     "trialHint": "The first pet in the family gets 7 days free, no card needed. After that it sleeps and waits until you buy the challenge — then it carries on.",
-    "trialStarts": "The 7-day trial starts when {{name}} signs the contract. After that the pet sleeps until you buy the challenge under “Purchases / challenge”."
+    "trialStarts": "The 7-day trial starts when {{name}} signs the contract. After that the pet sleeps until you buy the challenge under “Purchases / challenge”.",
+    "trialInfo": {
+      "title": "7 days free, no card needed",
+      "week": "The first week is the full challenge: every action, school, games and reports. The trial days count towards the 12 weeks.",
+      "sleep": "If you don’t buy the challenge after 7 days, the puppy falls asleep and waits: its needs don’t drop and nothing is lost. When you buy it, the same puppy wakes up.",
+      "price": "Continuing costs {{price}}, one-off, no subscription. Nothing is charged automatically.",
+      "priceUnknown": "Continuing is a one-off purchase, no subscription. Nothing is charged automatically."
+    }
   },
   "breedSuitability": {
     "suitsTitle": "Good for:",

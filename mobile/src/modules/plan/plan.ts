@@ -160,9 +160,9 @@ export interface PlanBadge {
 }
 
 /**
- * "Brezplačno" · "Čaka na nakup" · "Plačano" — and, only for a dog that still runs a
- * pre-M3-13 trial, "Brez nakupa: ustavi se čez N dni" / "… v 24 urah" (no "trial" wording
- * since M3-13, David 2026-10-08). A mutt the family never bought a challenge for
+ * "Brezplačno" · "Čaka na nakup" · "Plačano" — and for a pet in its trial (the 7-day trial,
+ * M6-T03 / TRIAL_SPEC §3: the parent sees "Brezplačni preizkus: še N dni" / "… zadnji dan";
+ * the child never sees the word "trial"). A mutt the family never bought a challenge for
  * (grandfathered) is "Brezplačno" (M5-F02). An end that has passed but the server hasn't
  * flipped yet reads as the last day; `trial` without a known end (kill switch) → "Še ni kupljeno".
  */

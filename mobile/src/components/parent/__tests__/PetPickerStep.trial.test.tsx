@@ -45,7 +45,11 @@ describe('PetPickerStep — 7-day trial build (M6-T03)', () => {
 
     expect(screen.queryByTestId('plan-option-free')).toBeNull();
     expect(screen.getByTestId('plan-option-challenge')).toBeTruthy();
-    expect(screen.getByText(/7 dni brezplačno|7 days free/)).toBeTruthy();
+    expect(screen.getAllByText(/7 dni brezplačno|7 days free/).length).toBeGreaterThan(0);
+    // TRIAL_SPEC §3: how long, what happens after, what continuing costs — before the pet is made.
+    expect(screen.getByTestId('trial-info')).toBeTruthy();
+    expect(screen.getByText(/kuža zaspi in počaka: potrebe|puppy falls asleep and waits/)).toBeTruthy();
+    expect(screen.getByText(/brez naročnine|no subscription/)).toBeTruthy();
     expect(screen.getByTestId('age-option-puppy')).toBeTruthy();
     expect(screen.queryByTestId('age-option-young')).toBeNull();
     expect(screen.queryByTestId('age-option-adult')).toBeNull();

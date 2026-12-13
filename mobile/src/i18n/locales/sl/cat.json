@@ -420,7 +420,8 @@
           "body": "Muca je odšla v virtualno zavetišče. Pogovori se s starši o novem začetku."
         },
         "payment_required": {
-          "body": "Igra počaka, da jo starš odklene. Muca je na varnem."
+          "title": "Muca spi",
+          "body": "Muca spi in te čaka. Ko bo pripravljena, jo bo zbudil starš."
         }
       },
       "cleaning": {

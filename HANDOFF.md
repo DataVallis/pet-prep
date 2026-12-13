@@ -208,6 +208,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-13 (thread session, opus, `claude/project-thread-odpmhy`, M6-T03 app texts before / during / after the trial)
+- Mobile only: trial-build picker shows a »7 dni brezplačno, brez kartice« box under the challenge (`trial-info`: the week counts towards 12, the pet sleeps after 7 days without a purchase, continuing = the store price, one-off, no subscription; `trialInfoText()`); parent badge for a pet in its trial »Brezplačni preizkus: še N dni« / »… zadnji dan«, banner »Brezplačni teden se končuje« (supersedes the M3-13 »no trial word« rule for parents — TRIAL_SPEC §3); child payment lock »Kuža spi — Kuža spi in te čaka. Ko bo pripravljen, ga bo zbudil starš.« (cat »Muca spi …«; also the mood line). Server push texts unchanged. Still open in T03: Apple 0 € product »7-day Trial« (David, store). Reaches phones only with the next store build / OTA.
+
 ### 2026-12-13 (thread session, opus, `claude/project-thread-odpmhy`, M1-10 24-hour day test)
 - New `backend/tests/Feature/TwentyFourHourDayTest.php`: one dog, the real tick every 5 min for 24 h, an attentive child acting on what the child state offers (07–21, every 30 min), quiet hours 21–07; asserts no 5xx / refused offered action / illness / game over / critical push (mess push excepted), ≥ 2 meals, water, steps, no action at night. ~20 s, part of the normal Pest suite in CI.
 

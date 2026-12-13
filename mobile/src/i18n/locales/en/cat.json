@@ -418,7 +418,8 @@
           "body": "Your kitty has gone to a pretend shelter. Talk to your parents about starting again."
         },
         "payment_required": {
-          "body": "The game waits until a parent unlocks it. Your kitty is safe."
+          "title": "Your kitty is asleep",
+          "body": "Your kitty is asleep and waiting for you. When it’s time, a parent will wake it up."
         }
       },
       "cleaning": {
