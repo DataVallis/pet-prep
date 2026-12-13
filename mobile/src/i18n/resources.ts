@@ -28,6 +28,7 @@ import en_birthday from './locales/en/birthday.json';
 import en_careTasks from './locales/en/careTasks.json';
 import en_recovery from './locales/en/recovery.json';
 import en_wishes from './locales/en/wishes.json';
+import en_realPet from './locales/en/realPet.json';
 import sl_common from './locales/sl/common.json';
 import sl_auth from './locales/sl/auth.json';
 import sl_child from './locales/sl/child.json';
@@ -52,8 +53,9 @@ import sl_birthday from './locales/sl/birthday.json';
 import sl_careTasks from './locales/sl/careTasks.json';
 import sl_recovery from './locales/sl/recovery.json';
 import sl_wishes from './locales/sl/wishes.json';
+import sl_realPet from './locales/sl/realPet.json';
 
-export const NAMESPACES = ['common', 'auth', 'child', 'behaviour', 'training', 'contract', 'parent', 'family', 'account', 'pet', 'push', 'paywall', 'purchases', 'play', 'cat', 'certificate', 'socialisation', 'facts', 'careGuide', 'preparation', 'birthday', 'careTasks', 'wishes', 'recovery'] as const;
+export const NAMESPACES = ['common', 'auth', 'child', 'behaviour', 'training', 'contract', 'parent', 'family', 'account', 'pet', 'push', 'paywall', 'purchases', 'play', 'cat', 'certificate', 'socialisation', 'facts', 'careGuide', 'preparation', 'birthday', 'careTasks', 'wishes', 'recovery', 'realPet'] as const;
 export type Namespace = (typeof NAMESPACES)[number];
 
 export const en = {
@@ -81,6 +83,7 @@ export const en = {
   careTasks: en_careTasks,
   recovery: en_recovery,
   wishes: en_wishes,
+  realPet: en_realPet,
 } as const;
 
 /** Plural suffixes differ per language (sl: _one/_two/_few/_other), so key parity is a test, not a type. */
@@ -109,6 +112,7 @@ const sl = {
   careTasks: sl_careTasks,
   recovery: sl_recovery,
   wishes: sl_wishes,
+  realPet: sl_realPet,
 };
 
 export const resources = { en, sl } as const;

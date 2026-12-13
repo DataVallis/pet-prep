@@ -68,6 +68,27 @@ export interface UserResponse extends SessionUser {
    * the acquisition card, the fake door and send the H6 signal? Missing (older server) = off.
    */
   validation_signals?: AuthUserBody['validation_signals'];
+  /** M6-P03: admin switch »Moj pravi ljubljenček« on for the user's family. Missing (older server) = off. */
+  real_pet?: boolean;
+}
+
+/** M6-P03 bodies of »Moj pravi ljubljenček« writes (PHASE2_SPEC §6). */
+export interface RealPetCreateBody {
+  species: 'dog' | 'cat';
+  name: string;
+  breed_name?: string | null;
+  birth_date?: string | null;
+}
+export interface RealPetReminderBody {
+  kind: string;
+  title?: string | null;
+  next_due_on?: string | null;
+  repeat_days?: number | null;
+}
+export interface RealPetEntryBody {
+  type: 'weight' | 'walk' | 'health';
+  weight_grams?: number;
+  minutes?: number;
 }
 
 /** `POST /api/login` response. */
@@ -1554,6 +1575,38 @@ export const api = {
    */
   submitPhase2Interest: (body: Phase2InterestRequest) =>
     apiRequest<Phase2InterestResponse>('/api/parent/phase2-interest', { method: 'POST', body: { ...body } }),
+
+  // ── M6-P03 »Moj pravi ljubljenček« (PHASE2_SPEC §6). Payloads are loosely typed on the server
+  //    (`array<string, mixed>`): read them only through `modules/realPet/realPet.ts`. ──
+
+  /** GET /api/parent/real-pets — `{enabled, access, limits, pets}` (switch off → `enabled: false`). */
+  getRealPets: () => apiRequest<unknown>('/api/parent/real-pets'),
+  /** GET /api/parent/real-pets/{id} — `{pet}`. */
+  getRealPet: (id: number) => apiRequest<unknown>(`/api/parent/real-pets/${id}`),
+  /** POST /api/parent/real-pets → 201 `{pet}`. */
+  createRealPet: (body: RealPetCreateBody) => apiRequest<unknown>('/api/parent/real-pets', { method: 'POST', body: { ...body } }),
+  /** DELETE /api/parent/real-pets/{id} — everything recorded goes with it. */
+  deleteRealPet: (id: number) => apiRequest<unknown>(`/api/parent/real-pets/${id}`, { method: 'DELETE' }),
+  addRealPetTask: (id: number, body: { kind: string; title?: string | null }) =>
+    apiRequest<unknown>(`/api/parent/real-pets/${id}/tasks`, { method: 'POST', body: { ...body } }),
+  deleteRealPetTask: (id: number, taskId: number) => apiRequest<unknown>(`/api/parent/real-pets/${id}/tasks/${taskId}`, { method: 'DELETE' }),
+  /** Tick (`done` true) or untick today's task — the parent's own route; answers `{pet}`. */
+  setRealPetTask: (id: number, taskId: number, done: boolean) =>
+    apiRequest<unknown>(`/api/parent/real-pets/${id}/tasks/${taskId}/check`, { method: done ? 'POST' : 'DELETE' }),
+  addRealPetReminder: (id: number, body: RealPetReminderBody) =>
+    apiRequest<unknown>(`/api/parent/real-pets/${id}/reminders`, { method: 'POST', body: { ...body } }),
+  deleteRealPetReminder: (id: number, reminderId: number) =>
+    apiRequest<unknown>(`/api/parent/real-pets/${id}/reminders/${reminderId}`, { method: 'DELETE' }),
+  completeRealPetReminder: (id: number, reminderId: number) =>
+    apiRequest<unknown>(`/api/parent/real-pets/${id}/reminders/${reminderId}/done`, { method: 'POST', body: {} }),
+  addRealPetEntry: (id: number, body: RealPetEntryBody) =>
+    apiRequest<unknown>(`/api/parent/real-pets/${id}/entries`, { method: 'POST', body: { ...body } }),
+  deleteRealPetEntry: (id: number, entryId: number) => apiRequest<unknown>(`/api/parent/real-pets/${id}/entries/${entryId}`, { method: 'DELETE' }),
+  /** GET /api/child/real-pets — the child's view (today's tasks only). */
+  getChildRealPets: () => apiRequest<unknown>('/api/child/real-pets'),
+  /** The child ticks / unticks today's task (403 `not_your_check` for someone else's tick); answers the child view. */
+  setChildRealPetTask: (id: number, taskId: number, done: boolean) =>
+    apiRequest<unknown>(`/api/child/real-pets/${id}/tasks/${taskId}/check`, { method: done ? 'POST' : 'DELETE' }),
 
   /**
    * PATCH /api/parent/settings {acquisition_source, acquisition_detail?} (M5-08) — the late answer of

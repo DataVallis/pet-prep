@@ -27,7 +27,7 @@
 import { useCallback, useContext, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
-import { BookOpen, ChevronRight, CircleQuestionMark, Gift, Images, LogOut, X } from 'lucide-react-native';
+import { BookOpen, ChevronRight, CircleQuestionMark, Gift, Home, Images, LogOut, X } from 'lucide-react-native';
 
 import LanguageSwitch from '@/components/LanguageSwitch';
 import MediaDisplaySwitch from '@/components/MediaDisplaySwitch';
@@ -58,6 +58,8 @@ interface ChildSettingsSheetProps {
   facts?: { label: string; accessibilityLabel: string; hint: string; unread: boolean; onOpen: () => void };
   /** »Želje« row (M6-W04) — omitted on an older server without the `wishes` block. Opens a Modal. */
   wishes?: { label: string; hint: string; onOpen: () => void };
+  /** »Moj pravi ljubljenček« row (M6-P03) — only while the family's real-pet area is on and has a pet. Opens a Modal. */
+  realPet?: { label: string; hint: string; onOpen: () => void };
   /** The exit row at the bottom (»Odjava« / »Nazaj k staršu«). */
   exit?: { label: string; onPress: () => void };
   /** The family's IANA zone (`view.timezone`) for the update time in the version line. */
@@ -78,6 +80,7 @@ export default function ChildSettingsSheet({
   careGuide,
   facts,
   wishes,
+  realPet,
   exit,
   timeZone = null,
   wsStatus,
@@ -170,7 +173,7 @@ export default function ChildSettingsSheet({
             </Text>
           )}
 
-          {(album || careGuide || facts || wishes) && (
+          {(album || careGuide || facts || wishes || realPet) && (
             <View style={styles.rows}>
               {album && (
                 <SettingsRow
@@ -213,6 +216,15 @@ export default function ChildSettingsSheet({
                   hint={wishes.hint}
                   onPress={() => closeThen(wishes.onOpen)}
                   testID="hud-wishes-open"
+                />
+              )}
+              {realPet && (
+                <SettingsRow
+                  icon={<Home color={palette.mint} size={18} />}
+                  label={realPet.label}
+                  hint={realPet.hint}
+                  onPress={() => closeThen(realPet.onOpen)}
+                  testID="hud-real-pet-open"
                 />
               )}
             </View>

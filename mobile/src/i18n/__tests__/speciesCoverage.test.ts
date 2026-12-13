@@ -31,6 +31,9 @@ const CHECKED = NAMESPACES.filter((ns) => ns !== 'cat');
  * entry equal to it or below it (`training:child` covers `training:child.title`).
  */
 const DOG_ONLY: Readonly<Record<string, string>> = {
+  'realPet:row.subtitleEmpty': 'M6-P03 names both species (»psa ali muco« / »dog or cat«)',
+  'realPet:intro.title': 'M6-P03 names both species (»psa ali muco« / »dog or cat«)',
+  'realPet:add.dog': 'M6-P03 species choice label — `realPet:add.cat` is its pair',
   // ── Dog-only features: a cat never sees them ──
   'wishes:items.dog_bed': 'M6-W04 item names are per variant — a cat gets `wishes:items.cat_basket`',
   // David 2026-11-27: »what you get« texts are per variant too — a cat reads its own `cat_*` key.
