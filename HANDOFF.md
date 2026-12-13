@@ -36,7 +36,7 @@
 
 | Milestone | ROADMAP checkboxes 2026-11-21 (done / partial / open, incl. sub-items) | Realistic |
 |---|---|---|
-| M0 Repo hygiene | 12 / 1 (M0-06) / 2 (M0-11 PHP version, M0-12 EAS key rotation) | ~80 % |
+| M0 Repo hygiene | 13 / 0 / 2 (M0-11 PHP version, M0-12 EAS key rotation) | ~80 % |
 | M1 Core loop | 20 / 4 (M1-10, M1-11, M1-17, M1-19) / 0 | ~90 % |
 | M2 Parent + auth | 23 / 6 / 9 (M2-01b, M2-08a/b, Facebook, (D) rules) | ~75 % |
 | M3 Notifications, sensors, payments | 9 / 5 (M3-01, M3-04 … M3-07 device checks; M3-03 built 2026-12-06, not on a phone) / 0 | ~80 % |
