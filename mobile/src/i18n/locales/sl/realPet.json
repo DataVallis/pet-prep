@@ -1,0 +1,134 @@
+{
+  "row": {
+    "title": "Moj pravi ljubljenček",
+    "subtitleEmpty": "Dobili ste pravega psa ali muco? Vpišite ga tukaj.",
+    "subtitlePets": "Danes opravljeno {{done}} od {{total}}",
+    "badge": "Predogled"
+  },
+  "title": "Moj pravi ljubljenček",
+  "back": "Nazaj",
+  "intro": {
+    "title": "Za pravega psa ali muco",
+    "body": "Dnevne naloge, ki jih odkljukajo otroci, opomniki za cepljenja in veterinarja, teža in sprehodi — na enem mestu za vso družino.",
+    "preview": "To je predogled. Med preizkusom je brezplačen.",
+    "cta": "Dobili smo …"
+  },
+  "add": {
+    "title": "Kdo je prišel k vam?",
+    "species": "Vrsta",
+    "dog": "Pes",
+    "cat": "Muca",
+    "name": "Ime",
+    "namePlaceholder": "npr. Max",
+    "breed": "Pasma (neobvezno)",
+    "breedPlaceholder": "npr. labradorec ali mešanček",
+    "birth": "Datum rojstva (neobvezno)",
+    "datePlaceholder": "npr. 15. 3. 2026",
+    "save": "Shrani",
+    "cancel": "Prekliči",
+    "another": "Dodaj še enega"
+  },
+  "today": {
+    "title": "Danes",
+    "streak_one": "{{count}} dan zapored vse opravljeno",
+    "streak_two": "{{count}} dneva zapored vse opravljeno",
+    "streak_few": "{{count}} dnevi zapored vse opravljeno",
+    "streak_other": "{{count}} dni zapored vse opravljeno",
+    "streakNone": "Ko bo vse odkljukano, se začne niz dni.",
+    "doneBy": "Opravil/a: {{name}}",
+    "empty": "Ni nalog. Dodajte jih spodaj.",
+    "edit": "Uredi naloge",
+    "addTask": "Dodaj nalogo",
+    "taskPlaceholder": "npr. Krtačenje zob",
+    "remove": "Odstrani {{task}}"
+  },
+  "tasks": {
+    "walk_morning": "Jutranji sprehod",
+    "walk_evening": "Večerni sprehod",
+    "feed_morning": "Zajtrk",
+    "feed_evening": "Večerja",
+    "water": "Sveža voda",
+    "litter": "Počisti pesek",
+    "play": "Igra",
+    "brush": "Krtačenje",
+    "custom": "Naloga"
+  },
+  "health": {
+    "title": "Zdravje",
+    "empty": "Ni opomnikov. Dodajte cepljenje, zaščito pred zajedavci ali pregled.",
+    "add": "Dodaj opomnik",
+    "kind": "Vrsta",
+    "titleField": "Naslov (neobvezno)",
+    "titleRequired": "Naslov",
+    "due": "Naslednjič",
+    "repeat": "Ponavljanje",
+    "repeatOnce": "Enkrat",
+    "repeatDays": "vsakih {{count}} dni",
+    "repeat30": "Mesečno",
+    "repeat90": "Na 3 mesece",
+    "repeat365": "Letno",
+    "done": "Opravljeno",
+    "noDate": "Brez datuma",
+    "log": "Zadnje opravljeno",
+    "kinds": {
+      "vaccination": "Cepljenje",
+      "parasites": "Zajedavci",
+      "vet_check": "Pregled pri veterinarju",
+      "medication": "Zdravilo",
+      "grooming": "Nega",
+      "other": "Drugo"
+    },
+    "status": {
+      "overdue": "Zamujeno",
+      "due_today": "Danes",
+      "due_soon": "Kmalu",
+      "later": "Kasneje"
+    },
+    "note": "To so zapiski družine, ne nasvet veterinarja."
+  },
+  "weight": {
+    "title": "Teža",
+    "empty": "Še ni meritev.",
+    "placeholder": "kg, npr. 12,5",
+    "add": "Vpiši",
+    "latest": "{{kg}} kg ({{date}})",
+    "change": "{{sign}}{{kg}} kg od prejšnje"
+  },
+  "walks": {
+    "title": "Sprehodi",
+    "week": "Ta teden {{minutes}} min · prejšnji {{last}} min",
+    "placeholder": "minut",
+    "add": "Vpiši sprehod"
+  },
+  "delete": {
+    "button": "Izbriši {{name}}",
+    "confirm": "Res izbrišem {{name}} in vse zapisano? Tega ni mogoče razveljaviti.",
+    "yes": "Izbriši",
+    "no": "Ne"
+  },
+  "errors": {
+    "offline": "Ni povezave. Poskusite znova.",
+    "failed": "Ni uspelo. Poskusite znova.",
+    "unavailable": "Ta del za vašo družino ni vključen.",
+    "name": "Vpišite ime.",
+    "date": "Datum vpišite kot dan. mesec. leto, najkasneje danes.",
+    "number": "Vpišite število.",
+    "too_many_pets": "Dodate lahko do 5 ljubljenčkov.",
+    "too_many_tasks": "Največ 12 nalog.",
+    "too_many_reminders": "Največ 30 opomnikov.",
+    "too_many_entries": "Za danes je vpisov dovolj.",
+    "title_required": "Vpišite naslov."
+  },
+  "child": {
+    "entry": "Moj pravi ljubljenček",
+    "entryHint": "Naloge za pravega ljubljenčka",
+    "title": "Naloge za danes",
+    "hint": "Odkljukaj, kar si naredil/a. Starši vidijo, kdo je kaj opravil.",
+    "close": "Zapri",
+    "notYours": "To je odkljukal nekdo drug.",
+    "streak_one": "{{count}} dan zapored vse opravljeno",
+    "streak_two": "{{count}} dneva zapored vse opravljeno",
+    "streak_few": "{{count}} dnevi zapored vse opravljeno",
+    "streak_other": "{{count}} dni zapored vse opravljeno"
+  }
+}
