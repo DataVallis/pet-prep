@@ -9,7 +9,7 @@
   "inputs": {
     "dog_data": {
       "path": "docs/research/dog-data/data.json",
-      "sha256": "b5464083b23811e567e0d6ba2100807dda872d97e4fb5880512eb6684746712b"
+      "sha256": "ec1c93cbcb7591883d83022d93b0823024557943f4694e5530da77266f9492f1"
     },
     "dog_sources": {
       "path": "docs/research/dog-data/sources.md",
@@ -5824,6 +5824,20 @@
           "confidence": "high"
         },
         {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip",
+            "every": null
+          },
+          "source_ids": [
+            "S122"
+          ],
+          "ref": "standard_poodle.professional_grooming",
+          "confidence": "high"
+        },
+        {
           "group": "training",
           "field": "coren_rank",
           "kind": "statement",
@@ -8160,6 +8174,24 @@
           ],
           "ref": "west_highland_white_terrier.suitability.rkc_shedding",
           "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip",
+            "every": {
+              "unit": "weeks",
+              "min": 6,
+              "max": 6
+            }
+          },
+          "source_ids": [
+            "S147"
+          ],
+          "ref": "west_highland_white_terrier.professional_grooming",
+          "confidence": "medium"
         },
         {
           "group": "training",
@@ -14782,6 +14814,20 @@
           "confidence": "high"
         },
         {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip_or_strip",
+            "every": null
+          },
+          "source_ids": [
+            "S226"
+          ],
+          "ref": "miniature_schnauzer.professional_grooming",
+          "confidence": "high"
+        },
+        {
           "group": "training",
           "field": "coren_rank",
           "kind": "statement",
@@ -15331,6 +15377,24 @@
             "S231"
           ],
           "ref": "shih_tzu.suitability.rkc_grooming",
+          "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip",
+            "every": {
+              "unit": "weeks",
+              "min": 6,
+              "max": 8
+            }
+          },
+          "source_ids": [
+            "S233"
+          ],
+          "ref": "shih_tzu.professional_grooming",
           "confidence": "high"
         },
         {
@@ -16560,6 +16624,24 @@
           ],
           "ref": "pomeranian.suitability.rkc_shedding",
           "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "groom",
+            "every": {
+              "unit": "weeks",
+              "min": 4,
+              "max": 6
+            }
+          },
+          "source_ids": [
+            "S251"
+          ],
+          "ref": "pomeranian.professional_grooming",
+          "confidence": "medium"
         },
         {
           "group": "training",
@@ -18960,6 +19042,24 @@
           "confidence": "high"
         },
         {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip",
+            "every": {
+              "unit": "months",
+              "min": 3,
+              "max": 3
+            }
+          },
+          "source_ids": [
+            "S285"
+          ],
+          "ref": "english_springer_spaniel.professional_grooming",
+          "confidence": "medium"
+        },
+        {
           "group": "training",
           "field": "coren_rank",
           "kind": "statement",
@@ -20871,6 +20971,24 @@
           ],
           "ref": "american_cocker_spaniel.suitability.rkc_shedding",
           "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip",
+            "every": {
+              "unit": "months",
+              "min": 1,
+              "max": 1
+            }
+          },
+          "source_ids": [
+            "S310"
+          ],
+          "ref": "american_cocker_spaniel.professional_grooming",
+          "confidence": "medium"
         },
         {
           "group": "feeding",
@@ -23510,6 +23628,24 @@
           ],
           "ref": "english_cocker_spaniel.suitability.rkc_shedding",
           "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip",
+            "every": {
+              "unit": "months",
+              "min": 3,
+              "max": 3
+            }
+          },
+          "source_ids": [
+            "S339"
+          ],
+          "ref": "english_cocker_spaniel.professional_grooming",
+          "confidence": "medium"
         },
         {
           "group": "feeding",
@@ -28697,6 +28833,20 @@
           "confidence": "high"
         },
         {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip",
+            "every": null
+          },
+          "source_ids": [
+            "S405"
+          ],
+          "ref": "portuguese_water_dog.professional_grooming",
+          "confidence": "high"
+        },
+        {
           "group": "training",
           "field": "fci_standard",
           "kind": "statement",
@@ -29367,6 +29517,24 @@
           ],
           "ref": "bichon_frise.suitability.rkc_shedding",
           "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip",
+            "every": {
+              "unit": "months",
+              "min": 2,
+              "max": 2
+            }
+          },
+          "source_ids": [
+            "S413"
+          ],
+          "ref": "bichon_frise.professional_grooming",
+          "confidence": "medium"
         },
         {
           "group": "training",
@@ -33646,6 +33814,24 @@
           "confidence": "high"
         },
         {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "groom",
+            "every": {
+              "unit": "weeks",
+              "min": 6,
+              "max": 8
+            }
+          },
+          "source_ids": [
+            "S468"
+          ],
+          "ref": "samoyed.professional_grooming",
+          "confidence": "medium"
+        },
+        {
           "group": "training",
           "field": "coren_rank",
           "kind": "statement",
@@ -34280,6 +34466,24 @@
             "S474"
           ],
           "ref": "proposed_game_parameters.scottish_terrier.exercise_minutes_adult",
+          "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip_or_strip",
+            "every": {
+              "unit": "months",
+              "min": 2,
+              "max": 3
+            }
+          },
+          "source_ids": [
+            "S474"
+          ],
+          "ref": "scottish_terrier.professional_grooming",
           "confidence": "high"
         },
         {
@@ -36126,6 +36330,20 @@
           "confidence": "high"
         },
         {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "hand_strip",
+            "every": null
+          },
+          "source_ids": [
+            "S497"
+          ],
+          "ref": "giant_schnauzer.professional_grooming",
+          "confidence": "medium"
+        },
+        {
           "group": "training",
           "field": "coren_rank",
           "kind": "statement",
@@ -37468,6 +37686,24 @@
           "confidence": "high"
         },
         {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "groom",
+            "every": {
+              "unit": "months",
+              "min": 3,
+              "max": 3
+            }
+          },
+          "source_ids": [
+            "S508"
+          ],
+          "ref": "akita.professional_grooming",
+          "confidence": "medium"
+        },
+        {
           "group": "training",
           "field": "coren_rank",
           "kind": "statement",
@@ -38648,6 +38884,24 @@
           ],
           "ref": "german_wirehaired_pointer.suitability.rkc_shedding",
           "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "hand_strip",
+            "every": {
+              "unit": "months",
+              "min": 6,
+              "max": 6
+            }
+          },
+          "source_ids": [
+            "S524"
+          ],
+          "ref": "german_wirehaired_pointer.professional_grooming",
+          "confidence": "medium"
         },
         {
           "group": "training",
@@ -40625,6 +40879,24 @@
           ],
           "ref": "airedale_terrier.suitability.rkc_shedding",
           "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip_or_strip",
+            "every": {
+              "unit": "months",
+              "min": 3,
+              "max": 4
+            }
+          },
+          "source_ids": [
+            "S549"
+          ],
+          "ref": "airedale_terrier.professional_grooming",
+          "confidence": "medium"
         },
         {
           "group": "training",
@@ -43703,6 +43975,24 @@
           "confidence": "high"
         },
         {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "hand_strip",
+            "every": {
+              "unit": "months",
+              "min": 6,
+              "max": 6
+            }
+          },
+          "source_ids": [
+            "S585"
+          ],
+          "ref": "cairn_terrier.professional_grooming",
+          "confidence": "high"
+        },
+        {
           "group": "training",
           "field": "coren_rank",
           "kind": "statement",
@@ -46158,6 +46448,24 @@
           "confidence": "high"
         },
         {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "groom",
+            "every": {
+              "unit": "weeks",
+              "min": 4,
+              "max": 6
+            }
+          },
+          "source_ids": [
+            "S613"
+          ],
+          "ref": "soft_coated_wheaten_terrier.professional_grooming",
+          "confidence": "medium"
+        },
+        {
           "group": "training",
           "field": "coren_rank",
           "kind": "statement",
@@ -46775,6 +47083,24 @@
           ],
           "ref": "irish_wolfhound.suitability.rkc_shedding",
           "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "hand_strip",
+            "every": {
+              "unit": "months",
+              "min": 6,
+              "max": 6
+            }
+          },
+          "source_ids": [
+            "S620"
+          ],
+          "ref": "irish_wolfhound.professional_grooming",
+          "confidence": "medium"
         },
         {
           "group": "training",
@@ -47965,6 +48291,24 @@
           "confidence": "high"
         },
         {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "groom",
+            "every": {
+              "unit": "weeks",
+              "min": 6,
+              "max": 8
+            }
+          },
+          "source_ids": [
+            "S636"
+          ],
+          "ref": "lagotto_romagnolo.professional_grooming",
+          "confidence": "medium"
+        },
+        {
           "group": "training",
           "field": "fci_standard",
           "kind": "statement",
@@ -48609,6 +48953,24 @@
           ],
           "ref": "alaskan_malamute.suitability.pdsa_shedding",
           "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "groom",
+            "every": {
+              "unit": "months",
+              "min": 6,
+              "max": 6
+            }
+          },
+          "source_ids": [
+            "S639"
+          ],
+          "ref": "alaskan_malamute.professional_grooming",
+          "confidence": "medium"
         },
         {
           "group": "training",
@@ -51868,6 +52230,24 @@
           "confidence": "high"
         },
         {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "groom",
+            "every": {
+              "unit": "weeks",
+              "min": 4,
+              "max": 8
+            }
+          },
+          "source_ids": [
+            "S672"
+          ],
+          "ref": "brussels_griffon.professional_grooming",
+          "confidence": "medium"
+        },
+        {
           "group": "training",
           "field": "coren_rank",
           "kind": "statement",
@@ -53805,6 +54185,24 @@
           "confidence": "high"
         },
         {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "groom",
+            "every": {
+              "unit": "weeks",
+              "min": 6,
+              "max": 8
+            }
+          },
+          "source_ids": [
+            "S694"
+          ],
+          "ref": "pekingese.professional_grooming",
+          "confidence": "medium"
+        },
+        {
           "group": "training",
           "field": "coren_rank",
           "kind": "statement",
@@ -55170,6 +55568,24 @@
           "confidence": "high"
         },
         {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip",
+            "every": {
+              "unit": "weeks",
+              "min": 6,
+              "max": 6
+            }
+          },
+          "source_ids": [
+            "S705"
+          ],
+          "ref": "old_english_sheepdog.professional_grooming",
+          "confidence": "medium"
+        },
+        {
           "group": "training",
           "field": "coren_rank",
           "kind": "statement",
@@ -56311,6 +56727,24 @@
           ],
           "ref": "standard_schnauzer.suitability.rkc_grooming",
           "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip_or_strip",
+            "every": {
+              "unit": "months",
+              "min": 3,
+              "max": 3
+            }
+          },
+          "source_ids": [
+            "S717"
+          ],
+          "ref": "standard_schnauzer.professional_grooming",
+          "confidence": "medium"
         },
         {
           "group": "training",
@@ -57524,6 +57958,24 @@
           ],
           "ref": "english_setter.suitability.rkc_shedding",
           "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip",
+            "every": {
+              "unit": "months",
+              "min": 1,
+              "max": 1
+            }
+          },
+          "source_ids": [
+            "S734"
+          ],
+          "ref": "english_setter.professional_grooming",
+          "confidence": "medium"
         },
         {
           "group": "training",
@@ -60247,6 +60699,24 @@
           ],
           "ref": "border_terrier.suitability.rkc_shedding",
           "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "hand_strip",
+            "every": {
+              "unit": "months",
+              "min": 6,
+              "max": 6
+            }
+          },
+          "source_ids": [
+            "S774"
+          ],
+          "ref": "border_terrier.professional_grooming",
+          "confidence": "medium"
         },
         {
           "group": "training",
@@ -69646,6 +70116,24 @@
           "confidence": "high"
         },
         {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "hand_strip",
+            "every": {
+              "unit": "months",
+              "min": 3,
+              "max": 4
+            }
+          },
+          "source_ids": [
+            "S874"
+          ],
+          "ref": "wire_fox_terrier.professional_grooming",
+          "confidence": "medium"
+        },
+        {
           "group": "training",
           "field": "coren_rank",
           "kind": "statement",
@@ -72509,6 +72997,20 @@
           "confidence": "high"
         },
         {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "groom",
+            "every": null
+          },
+          "source_ids": [
+            "S938"
+          ],
+          "ref": "spinone_italiano.professional_grooming",
+          "confidence": "medium"
+        },
+        {
           "group": "training",
           "field": "fci_standard",
           "kind": "statement",
@@ -74282,6 +74784,24 @@
           "confidence": "high"
         },
         {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "groom",
+            "every": {
+              "unit": "months",
+              "min": 2,
+              "max": 3
+            }
+          },
+          "source_ids": [
+            "S958"
+          ],
+          "ref": "welsh_terrier.professional_grooming",
+          "confidence": "medium"
+        },
+        {
           "group": "training",
           "field": "fci_standard",
           "kind": "statement",
@@ -74946,6 +75466,24 @@
           ],
           "ref": "norwegian_elkhound.suitability.petmd_shedding",
           "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "deshed",
+            "every": {
+              "unit": "months",
+              "min": 6,
+              "max": 6
+            }
+          },
+          "source_ids": [
+            "S963"
+          ],
+          "ref": "norwegian_elkhound.professional_grooming",
+          "confidence": "medium"
         },
         {
           "group": "training",
@@ -76767,6 +77305,24 @@
           ],
           "ref": "black_russian_terrier.suitability.rkc_shedding",
           "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip",
+            "every": {
+              "unit": "weeks",
+              "min": 6,
+              "max": 8
+            }
+          },
+          "source_ids": [
+            "S990"
+          ],
+          "ref": "black_russian_terrier.professional_grooming",
+          "confidence": "medium"
         },
         {
           "group": "training",
@@ -78755,6 +79311,24 @@
           ],
           "ref": "norfolk_terrier.suitability.rkc_shedding",
           "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "hand_strip",
+            "every": {
+              "unit": "months",
+              "min": 3,
+              "max": 4
+            }
+          },
+          "source_ids": [
+            "S1012"
+          ],
+          "ref": "norfolk_terrier.professional_grooming",
+          "confidence": "medium"
         },
         {
           "group": "training",
@@ -81248,6 +81822,24 @@
           "confidence": "high"
         },
         {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip",
+            "every": {
+              "unit": "weeks",
+              "min": 6,
+              "max": 6
+            }
+          },
+          "source_ids": [
+            "S1037"
+          ],
+          "ref": "bedlington_terrier.professional_grooming",
+          "confidence": "medium"
+        },
+        {
           "group": "training",
           "field": "coren_rank",
           "kind": "statement",
@@ -81855,6 +82447,24 @@
             "S1046"
           ],
           "ref": "kerry_blue_terrier.exercise.adult",
+          "confidence": "medium"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip",
+            "every": {
+              "unit": "weeks",
+              "min": 6,
+              "max": 6
+            }
+          },
+          "source_ids": [
+            "S1046"
+          ],
+          "ref": "kerry_blue_terrier.professional_grooming",
           "confidence": "medium"
         },
         {
@@ -82507,6 +83117,24 @@
           ],
           "ref": "irish_terrier.suitability.rkc_shedding",
           "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "clip",
+            "every": {
+              "unit": "months",
+              "min": 2,
+              "max": 2
+            }
+          },
+          "source_ids": [
+            "S1056"
+          ],
+          "ref": "irish_terrier.professional_grooming",
+          "confidence": "medium"
         },
         {
           "group": "training",
@@ -85990,6 +86618,20 @@
           ],
           "ref": "barbet.suitability.petmd_shedding",
           "confidence": "high"
+        },
+        {
+          "group": "grooming",
+          "field": "professional_grooming",
+          "kind": "statement",
+          "value": {
+            "kind": "groom",
+            "every": null
+          },
+          "source_ids": [
+            "S1095"
+          ],
+          "ref": "barbet.professional_grooming",
+          "confidence": "medium"
         },
         {
           "group": "training",
