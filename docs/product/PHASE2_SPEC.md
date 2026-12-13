@@ -1,11 +1,11 @@
-# PetPrep Faza 2 — Real-World AI asistent (po posvojitvi)
+# PetPrep Faza 2 »Moj pravi ljubljenček« — pravi ljubljenček po izzivu
 
-> **Status:** *načrt* — David, 4. 10. 2026. Ni v MVP (CLAUDE.md Scope guard: LLM/vision veterinar, GPS). Ta dokument je vir za roadmap Faze 2, investitorske materiale in partnerske pogovore.
+> **Status:** *načrt* — David, 4. 10. 2026. **Jedro za gradnjo (§6) je od 13. 12. 2026 zgrajeno za stikalom v /admin (privzeto izključeno, M6-P02)** — ni še na voljo uporabnikom. Ni v MVP (CLAUDE.md Scope guard: LLM/vision veterinar, GPS). Ta dokument je vir za roadmap Faze 2, investitorske materiale in partnerske pogovore.
 > **Poslovni cilj:** LTV uporabnika iz začetnih 3 mesecev (izziv) na 10–15 let (življenjska doba psa).
 
 ## 1. Tranzicija: iz igre v resnično življenje
 > **Posodobljena smer (David 5. 12. 2026, *načrt*):** Faza 2 ne zamenja igre, ampak je **ločen del aplikacije »Moj pravi ljubljenček«** ob »Virtualnem ljubljenčku« (poglavja). Ob certifikatu »Dobili smo pravega psa« odpre Fazo 2, virtualni ljubljenček ostane kot spomin (ali igra naprej za mlajšega otroka — dva zavihka); »Še ne« ponudi poglavje 2. **Fazo 2 se da kupiti tudi samostojno, kadarkoli, brez izziva** (družine, ki psa že imajo). Podrobno: [`BUSINESS_MODEL.md`](../business/BUSINESS_MODEL.md) §3a. Spodnji opis preklopa UI velja samo za pravi pes, ne izbriše virtualnega.
-- Starš na nadzorni plošči klikne **"Kupili smo pravo žival"** → UI se spremeni: izginejo virtualni "health bari" in časovni pospešek, aplikacija preide v realni čas.
+- Starš na nadzorni plošči klikne **»Dobili smo …«** (David 5. 12. 2026: ne »Kupili«) → UI se spremeni: izginejo virtualni "health bari" in časovni pospešek, aplikacija preide v realni čas.
 - **Prenos zgodovine:** asistent pozna družinske navade iz izziva (ritem šole/službe, običajni koraki). Primer pozdrava: *"Čestitke za prihod pravega Maxa! Glede na vaše treninge vem, da ste zjutraj zelo aktivni. Naj vam pomagam pri vzgoji pravega psa."*
 
 ## 2. Ključne funkcije
@@ -73,3 +73,27 @@ Funkcije, ki jih uporabniki pri aplikaciji za pravo žival pričakujejo (osnova 
 - **Veterinarji:** AI ni nadomestek veterinarja — jasno označeno; nujni primeri gredo mimo AI direktno k veterinarju; deljenje povzetka samo s soglasjem; preveriti pravila veterinarske zbornice glede telemedicine in plačil za napotitve (provizije za napotitev so lahko omejene).
 - **Partnerji (affiliate, zavarovalnice):** razkritje provizij uporabniku; brez deljenja podatkov brez soglasja.
 - **Najprej validacija:** pred gradnjo meriti, koliko družin po izzivu res kupi psa (ključna metrika za investitorje in za upravičenost Faze 2).
+
+## 6. Jedro za gradnjo — prva različica (osnutek Claude 13. 12. 2026, David lahko spremeni)
+
+> **Zakaj ta razdelek:** David 13. 12. 2026: »naredi vse kar mamo v planu, brez podvprašanj«. Faza 2 do zdaj ni imela specifikacije za gradnjo, zato je tu **najmanjša uporabna prva različica** iz §2c (funkcije brez LLM, IoT in tretjih ponudnikov — te ostanejo izven MVP, CLAUDE.md Scope guard). Vse je **za stikalom v /admin** (privzeto izključeno); nič ni vidno uporabnikom, dokler ga David ne vklopi. Privzete izbire spodaj so Claudove; David jih lahko spremeni.
+
+**P1 Vstop.** Starš v aplikaciji vidi vrstico »Moj pravi ljubljenček«, ko je stikalo za njegovo družino vključeno. Gumb »Dobili smo …« odpre obrazec za pravega ljubljenčka. Ob certifikatu (M6-C06, ločen del) vodi isti gumb sem. Lažna vrata (validacijski signali) ostanejo za družine brez stikala.
+
+**P2 Profil.** Vrsta (pes / muca), ime (≤ 40), pasma (iz kataloga ali prosto besedilo), datum rojstva, spol (neobvezno), datum prihoda (privzeto danes), povezava na virtualnega ljubljenčka, s katerim je družina vadila (neobvezno). **Do 5 pravih ljubljenčkov na družino.** Starš ga lahko izbriše z vsem zapisanim (ni mogoče razveljaviti).
+
+**P3 Dnevne naloge.** Nov ljubljenček dobi privzete naloge po vrsti — pes: jutranji sprehod, zajtrk, sveža voda, večerni sprehod, večerja; muca: zajtrk, voda, pesek, igra, večerja. Starš doda svojo nalogo (≤ 60 znakov) ali odstrani obstoječo; **največ 12**. **Otrok in starš nalogo odkljukata za današnji dan** (dan družine, polnoč v časovnem pasu družine); enkrat na dan. Otrok lahko vzame nazaj samo svojo kljukico, starš katerokoli. Starš vidi, kdo je nalogo opravil — tako vidi, ali otrok res skrbi (naša prednost iz §2c).
+
+**P4 Niz dni.** Število zaporednih dni, ko so bile opravljene **vse** naloge; današnji dan šteje, ko je dokončan. Samo spodbuda — nikoli kazen, nobenih točk, nobenega »game overa«.
+
+**P5 Zdravje.** Opomniki: cepljenje, zajedavci, pregled pri veterinarju, zdravilo, nega, drugo (z naslovom). Datum naslednjič, ponavljanje (1–730 dni ali enkratno), opomba. **»Opravljeno«** zapiše vnos v zdravstveni dnevnik in premakne naslednji datum za ponavljanje od dneva opravljanja (enkratni opomnik se zaključi). Stanje: zamujeno / danes / v 7 dneh / kasneje. **Do 30 opomnikov.** Brez diagnoz in nasvetov — samo zapiski družine.
+
+**P6 Teža in sprehodi.** Teža v kg (shrani se v gramih), datum, opomba; zadnjih 30 meritev. Sprehod z minutami (1–600) in opombo; vsota tega in prejšnjega tedna (pon–ned). Datumi od 1. 1. 2000 do danes. Opozorilo ob odstopanju teže **ni** v prvi različici (rabi norme po pasmi in starosti — kasneje).
+
+**P7 Dostop in plačilo.** Stikalo `real_pet` v /admin → Funkcije: izključeno / testne družine / vsi. Dokler naročnina ni v trgovinah, je del **brezplačen predogled** (`access: preview`). Naročnina (lažna vrata so merila 2,99 / 5,99 € na mesec, D3) — izdelke v trgovinah naredi David; kaj se zgodi s podatki, ko naročnina poteče (predlog: ostanejo, samo za branje), odloči David pred prodajo.
+
+**P8 Zasebnost.** Podatki pripadajo družini: v izvozu podatkov (`real_pets`) in se izbrišejo z družino. Brez tretjih ponudnikov, brez fotografij v prvi različici (otrokov obraz), otrok v svojem delu vidi samo naloge (brez zdravja, teže in imen drugih).
+
+**P9 Ni v prvi različici (naslednji koraki):** push opomniki staršem za zdravje (M6-P04 — `push_notifications` je danes vezan na virtualnega ljubljenčka), nežen opomnik pred prekinitvijo niza, tedenski cilji in značke, kartice za deljenje, prenos navad iz izziva (§1), AI asistent, ovratnice, veterinarski triage, genetika, partnerji (zavarovanja, hrana).
+
+Tehnično: `docs/engineering/ARCHITECTURE.md` §2 (*»Moj pravi ljubljenček« — real pets*) in §3 (`/api/parent/real-pets…`, `/api/child/real-pets…`).

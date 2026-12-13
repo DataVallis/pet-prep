@@ -24,11 +24,13 @@ use App\Models\PetContract;
 use App\Models\Phase2Interest;
 use App\Models\QuietHours;
 use App\Models\QuietHoursChange;
+use App\Models\RealPet;
 use App\Models\User;
 use App\Models\UserSocialAccount;
 use App\Services\Auth\SocialIdentity;
 use App\Services\Auth\SocialTokenVerifier;
 use App\Services\Push\PushDeviceService;
+use App\Services\RealPet\RealPetService;
 use App\Services\Validation\Phase2InterestService;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
@@ -541,6 +543,8 @@ class AccountDeletionService
         // David 2026-11-24: the change log goes with the family (the FK cascades too; explicit, like quiet_hours).
         QuietHoursChange::where('family_id', $familyId)->delete();
         ChildLoginPin::where('family_id', $familyId)->delete();
+        // M6-P02 »Moj pravi ljubljenček«: the real pets with everything logged (the FKs cascade too).
+        RealPet::where('family_id', $familyId)->get()->each(fn (RealPet $pet) => app(RealPetService::class)->delete($pet));
         FamilyInvite::where('family_id', $familyId)->delete();
         FamilyMember::where('family_id', $familyId)->delete();
         $this->deleteUsers($userIds);
