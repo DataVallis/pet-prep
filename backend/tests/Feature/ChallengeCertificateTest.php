@@ -627,7 +627,7 @@ describe('child and dashboard', function () {
         getJson('/api/child/pet')->assertOk()->assertJsonPath('certificate', [
             'outcome' => 'certificate', 'generated' => false, 'child_name' => null, 'pet_name' => null,
             'care_score' => 86, 'number' => 'PP-2026-000001', 'completed_at' => '2026-12-28T09:00:00+01:00',
-            'locale' => null, 'pdf_url' => null,
+            'locale' => null, 'pdf_url' => null, 'chapter' => 1,
         ]);
 
         certGenerate($parent, certRow($pet, $child))->assertOk();
@@ -643,7 +643,7 @@ describe('child and dashboard', function () {
         actingAsRole($child);
         getJson('/api/child/pet')->assertOk()->assertJsonPath('certificate', [
             'outcome' => 'report', 'generated' => false, 'child_name' => null, 'pet_name' => null,
-            'care_score' => null, 'number' => null, 'completed_at' => null, 'locale' => null, 'pdf_url' => null,
+            'care_score' => null, 'number' => null, 'completed_at' => null, 'locale' => null, 'pdf_url' => null, 'chapter' => 1,
         ]);
     });
 
