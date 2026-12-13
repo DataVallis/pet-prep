@@ -376,6 +376,15 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 - [x] M6-V02 *(8. 12. 2026, aplikacija — na telefonu še ni preverjeno)* Lekcija na zaslonu »pri veterinarju« (`VetLessonEntry`), oznaka »Okrevanje« + `RecoveryOverlay` (kviz, naloga, zdravila z gibi: tableta izpljune / priboljšek, brizga, ampula, kapljice), starš: vrnjene točke pri bolezni
 - [~] ~~M6-V03 Strokovni pregled vprašanj lekcije (veterinar)~~ — odpade (David 8. 12. 2026: »ne bo tega gledal veterinar«); vprašanja ostanejo z viri
 
+## M6-P — »Moj pravi ljubljenček« (Faza 2) (David 5. 12. 2026 smer + ime; jedro za gradnjo `docs/product/PHASE2_SPEC.md` §6, osnutek Claude 13. 12. 2026)
+
+- [x] M6-P01 *(13. 12. 2026)* Jedro za gradnjo — PHASE2_SPEC §6 (P1–P9), privzete izbire Claude, David lahko spremeni
+- [x] M6-P02 *(13. 12. 2026, strežnik, za stikalom `real_pet` — privzeto izključeno)* Pravi ljubljenček: profil, dnevne naloge (otrok odkljuka, starš vidi kdo), niz dni, opomniki za zdravje z »Opravljeno«, teža, sprehodi, zdravstveni dnevnik; izvoz + izbris; `/api/user` `real_pet`
+- [ ] M6-P03 Aplikacija: del »Moj pravi ljubljenček« za starša (profil, naloge, zdravje, teža, sprehodi) in otroka (današnje naloge), za stikalom
+- [ ] M6-P04 Push opomniki staršem za zdravje (zjutraj na dan roka, čas družine) in nežen opomnik pred prekinitvijo niza
+- [ ] M6-P05 Naročnina v trgovinah (izdelki — David), dostop po plačilu, kaj ostane po izteku (odločitev David)
+- [ ] M6-P06 Prenos iz izziva: »Dobili smo …« ob certifikatu (z M6-C06) predizpolni vrsto, pasmo in naloge iz virtualnega ljubljenčka
+
 ## Po MVP (backlog)
 - **Poglavja izziva + partnerski priročnik ob certifikatu** (David 5. 12. 2026; *načrt*, smer v `docs/business/BUSINESS_MODEL.md` §3a, odgovor na B8): poglavje 2 »Najstnik« (~19,99 €, nov certifikat), poglavje 3 »Starost« (zelo previdno, nadzor starša); priročnik s partnerji pred nakupom (zavetišča, vzreditelji, šole za mladičke, začetni paket). Osnutek specifikacije: `docs/product/CHAPTERS_SPEC.md` (5. 12. 2026). David je 5. 12. 2026 odgovoril na O1–O7 (staranje se po poglavju ustavi + želja za naslednje poglavje, brez kastracije). Pred gradnjo: viri, strokovni pregled poglavja 3.
 - **Pasji frizerji pri pasmah — plačljiv vpis** (David 10. 12. 2026; *načrt*, `docs/business/GROOMER_LISTINGS_SPEC.md`, ponudba `GROOMER_OFFER.md`): razdelek »Nega dlake« na straneh pasem petprep.si (nasveti; saloni samo kot gumbi krajev, kjer obstajajo — brez praznega polja), samo pasme s potrebo po frizerju (nov podatek `professional_grooming`), naključna rotacija med plačniki, brez sledenja; nikoli v otroški aplikaciji. Gradnja šele po Davidovih odgovorih (spec §10) in prvih ustanovnih partnerjih.
@@ -397,5 +406,5 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 - Faza 2 — **genetika** (David 11. 10. 2026; spec `docs/product/PHASE2_SPEC.md` §Genetika): nakup genskega testa v starševskem delu (najprej affiliate + prek veterinarjev), nalaganje izida in AI izpis z viri (pasme v %, značilnosti, nagnjenosti; neposredne genske najdbe ločeno; brez obljub o alergijah), kartica za veterinarja (PDF / QR) — psi in mačke; dolgoročno **lasten PetPrep test** s partnerskim laboratorijem (samo načrt). Pilot z veterinarjem (priporočilna koda, pregled vsebin).
 - Igra: **»DNK razkritje« za brezplačnega mešančka** (David 11. 10. 2026; načrt, čaka specifikacijo): dogodek, ob katerem otrok odkrije sestavo pasem svojega mešančka in zakaj je pomembna.
 - **Pasemski nagoni (Breed Drives)** (David 11. 10. 2026; **po beti**; spec `docs/product/BREED_DRIVES_SPEC.md`): vsaka pasma ima nagon, ki ga otrok zadovolji s pasemsko mini-igro; nezadovoljen nagon → pasemska pregreha z rokom 2 h, nato lestvica nereda (kot copat, M5-R02). Najprej jack russell (kopanje), border collie (pašnja), beagle (voh). Pred gradnjo: odprta vprašanja v spec §6, viri za nagone; runbook dobi korak »nagon pasme«; register na spletu rubriko »Nagon in kako ga zadovoljiš«.
-- Faza 2: Real-World AI asistent (LLM + RAG, pgvector), IoT ovratnice — spec `docs/product/PHASE2_SPEC.md`; predpogoj: metrika "% družin, ki po izzivu kupijo psa"
+- Faza 2 (po jedru M6-P): Real-World AI asistent (LLM + RAG, pgvector), IoT ovratnice — spec `docs/product/PHASE2_SPEC.md`; predpogoj: metrika "% družin, ki po izzivu kupijo psa"
 - Mačka

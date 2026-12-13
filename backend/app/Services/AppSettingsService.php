@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\CatsAvailability;
 use App\Enums\ChaptersMode;
 use App\Enums\FamilyRole;
+use App\Enums\RealPetMode;
 use App\Enums\UserRole;
 use App\Enums\ValidationSignalsMode;
 use App\Jobs\ResumeStateMedia;
@@ -87,6 +88,9 @@ class AppSettingsService
 
     /** Chapter 2 »Najstnik« purchase / start (CHAPTERS_SPEC, David 2026-12-05) — off | test_families | everyone. */
     public const CHAPTERS_KEY = 'chapters';
+
+    /** »Moj pravi ljubljenček« (M6-P, PHASE2_SPEC §6) — off | test_families | everyone. No row → off. */
+    public const REAL_PET_KEY = 'real_pet';
 
     public const AI_BUDGET_KEY = 'ai_budget';
 
@@ -362,6 +366,55 @@ class AppSettingsService
         }
 
         $this->store($actor, self::CHAPTERS_KEY, ['mode' => $mode->value, 'test_parent_ids' => $ids]);
+    }
+
+    /**
+     * The »Moj pravi ljubljenček« switch (M6-P, PHASE2_SPEC §6), same shape as the chapters; default off.
+     *
+     * @return array{mode: RealPetMode, test_parent_ids: list<int>}
+     */
+    public function storedRealPet(bool $fresh = false): array
+    {
+        $read = fn (): array => AppSetting::find(self::REAL_PET_KEY)?->value ?? [];
+        /** @var array{mode?: string, test_parent_ids?: list<int|string>} $value */
+        $value = $fresh ? $read() : Cache::remember(self::cacheKey(self::REAL_PET_KEY), self::CACHE_TTL_SECONDS, $read);
+
+        return [
+            'mode' => RealPetMode::tryFrom((string) ($value['mode'] ?? '')) ?? RealPetMode::Off,
+            'test_parent_ids' => array_values(array_map('intval', $value['test_parent_ids'] ?? [])),
+        ];
+    }
+
+    /** »Moj pravi ljubljenček« is on for this family (a test family = any of its parents is listed)? */
+    public function realPetEnabledForFamily(?Family $family): bool
+    {
+        $stored = $this->storedRealPet();
+
+        return match ($stored['mode']) {
+            RealPetMode::Everyone => true,
+            RealPetMode::Off => false,
+            RealPetMode::TestFamilies => $family !== null && $this->familyHasParentIn($family, $stored['test_parent_ids']),
+        };
+    }
+
+    /**
+     * Save the »Moj pravi ljubljenček« switch (superadmin), audit it and bust the cache.
+     *
+     * @param  list<int|string>  $testParentIds  parent users; anything else is refused
+     *
+     * @throws InvalidArgumentException a listed id is not a parent account
+     */
+    public function updateRealPet(User $actor, RealPetMode $mode, array $testParentIds): void
+    {
+        $ids = array_values(array_unique(array_map('intval', $testParentIds)));
+        sort($ids);
+
+        $parents = User::whereIn('id', $ids)->where('role', UserRole::Parent->value)->count();
+        if ($parents !== count($ids)) {
+            throw new InvalidArgumentException('Test families can only be picked by parent accounts.');
+        }
+
+        $this->store($actor, self::REAL_PET_KEY, ['mode' => $mode->value, 'test_parent_ids' => $ids]);
     }
 
     /**

@@ -2843,3 +2843,27 @@ sequenceDiagram
     API->>DB: order → voucher → family → credit → pet: refunded / disabled, credit revoked · pending e-mails cancelled
   end
 ```
+
+## »Moj pravi ljubljenček« — real pet data and access (M6-P02, 2026-12-13)
+
+```mermaid
+erDiagram
+  families ||--o{ real_pets : "up to 5"
+  pets |o--o{ real_pets : "from_pet_id (certificate)"
+  real_pets ||--o{ real_pet_tasks : "up to 12 (presets by species)"
+  real_pet_tasks ||--o{ real_pet_task_checks : "one per family day"
+  users |o--o{ real_pet_task_checks : "who ticked (child or parent)"
+  real_pets ||--o{ real_pet_reminders : "up to 30"
+  real_pets ||--o{ real_pet_entries : "weight / walk / health"
+  real_pet_reminders |o--o{ real_pet_entries : "done → health entry, next date += repeat_days"
+```
+
+```mermaid
+flowchart LR
+  A[app: GET /api/user] -->|real_pet true?| B{admin switch real_pet<br/>off · test families · everyone}
+  B -- off --> C[area hidden · writes 403 real_pet_unavailable]
+  B -- on --> D[parent: /api/parent/real-pets… full CRUD]
+  B -- on --> E[child: /api/child/real-pets · tick / untick own]
+  D & E --> F[(real_pets* — family zone days)]
+  F --> G[export real_pets · deleted with the family — never gated]
+```

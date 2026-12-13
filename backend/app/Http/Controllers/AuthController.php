@@ -19,6 +19,7 @@ use App\Services\Auth\SocialSignInService;
 use App\Services\Auth\SocialTokenVerifier;
 use App\Services\ChildProfileService;
 use App\Services\ParentRegistrationService;
+use App\Services\RealPet\RealPetService;
 use App\Services\Validation\ValidationSignals;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -320,6 +321,10 @@ class AuthController extends Controller
             // and show »Dobili smo pravo žival«. Always false for a child.
             /** @var bool */
             'validation_signals' => app(ValidationSignals::class)->enabledFor($user),
+            // M6-P02 (PHASE2_SPEC §6): the admin switch »Moj pravi ljubljenček« is on for the
+            // user's family (parent and child) — only then may the app show the real-pet area.
+            /** @var bool */
+            'real_pet' => app(RealPetService::class)->enabledFor($user),
         ], 200);
     }
 
