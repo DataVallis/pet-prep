@@ -4275,7 +4275,7 @@ export interface components {
             /** @description e.g. "1.4.0" or "1.4.0 (57)"; free text would invite PII. */
             app_version?: string | null;
             /**
-             * @description M1-18: the app's language for pushes (en | sl, config/locales.php).
+             * @description M1-18: the app's language for pushes (en | sl | de, config/locales.php).
              *     Never derived from Accept-Language: iOS adds that header on its own.
              * @enum {string|null}
              */
