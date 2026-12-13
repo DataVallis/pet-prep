@@ -14,6 +14,7 @@ import { setPhoneZoneForTests } from '@/modules/familyZone/familyZone';
 import { applyTimeFormat, setDeviceHour12ForTests } from '@/modules/time/clock';
 import { resetAcquisitionPrefsForTests, setAcquisitionPrefsStoreForTests } from '@/modules/validation/acquisitionPrefs';
 import { setPuppyGrewUpStoreForTests } from '@/modules/behaviour/puppyGrewUp';
+import { setChapterOfferStoreForTests } from '@/modules/chapters/chapterOfferPrefs';
 
 beforeEach(() => {
   childPetFetchGate.reset();
@@ -46,6 +47,14 @@ beforeEach(() => {
     getItemAsync: async (key) => grewUp.get(key) ?? null,
     setItemAsync: async (key, value) => {
       grewUp.set(key, value);
+    },
+  });
+  // M6-C06: the overview's chapter card answers are a device store — a fresh, empty one per test.
+  const chapterOffers = new Map<string, string>();
+  setChapterOfferStoreForTests({
+    getItemAsync: async (key) => chapterOffers.get(key) ?? null,
+    setItemAsync: async (key, value) => {
+      chapterOffers.set(key, value);
     },
   });
 });

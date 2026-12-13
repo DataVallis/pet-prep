@@ -19,7 +19,15 @@
     "reportGameOver": "The challenge ended early because the pet went to the shelter. No certificate was issued.",
     "reportHint": "The full 12-week overview is in the child's report.",
     "openReport": "Open the 12-week overview",
-    "openReportA11y": "Open the 12-week overview for {{name}}"
+    "openReportA11y": "Open the 12-week overview for {{name}}",
+    "chapter2": {
+      "readyTitle": "Chapter 2 “Teenager” is complete",
+      "readyBody": "{{name}}: chapter 2 “Teenager” is complete. You can now create the “Teenager” certificate.",
+      "generatedTitle": "“Teenager” certificate",
+      "reportTitle": "Chapter 2 report",
+      "reportMilestone": "The final Care Score is {{score}}, but the dog did not learn all three teenage commands (Heel, Leave it, Wait), so no certificate was issued.",
+      "reportMilestoneNoScore": "The dog did not learn all three teenage commands (Heel, Leave it, Wait), so no certificate was issued."
+    }
   },
   "form": {
     "title": "Responsibility Certificate",
@@ -68,7 +76,31 @@
     "finishedTitle": "Challenge complete",
     "finishedBody": "Challenge complete. Thank you for all the care you gave your pet!",
     "lockedFinished": "Your 12-week challenge has ended. Thank you for all the care you gave your pet.",
-    "close": "Close"
+    "close": "Close",
+    "chapter2": {
+      "badge": "PetPrep chapter 2: Teenager"
+    }
   },
-  "date": "{{day}} {{month}} {{year}}"
+  "date": "{{day}} {{month}} {{year}}",
+  "chapters": {
+    "title": "What now that the challenge is over?",
+    "question": "{{pet}}: the 12-week challenge is over. Have you got a real dog yet?",
+    "realPet": "We got a real dog",
+    "notYet": "Not yet",
+    "realPetThanks": "Congratulations! The virtual pet stays as a keepsake. If you want to continue, chapter 2 is in the child's details.",
+    "offerTitle": "Chapter 2 “Teenager”",
+    "offerWeeks": "The same pet, {{weeks}} new weeks",
+    "offerBody": "The puppy becomes a teenager: sometimes it ignores a command it already knows. Your child practises patience and consistency and teaches three new commands (Heel, Leave it, Wait). Daily care stays the same.",
+    "offerCertificate": "At the end: the “Teenager” certificate (Care Score of at least 70 and all three new commands).",
+    "buy": "Buy chapter 2 · {{price}}",
+    "buyLoading": "Loading the price …",
+    "notInStore": "Chapter 2 can't be bought right now. Please try again later.",
+    "notNow": "Not now",
+    "retry": "Try again",
+    "result": {
+      "started": "Chapter 2 has started. The new commands will be ready at school in a few minutes.",
+      "pending": "Your purchase is recorded. The chapter starts once the store confirms it — tap “Try again” in a few minutes.",
+      "refused": "The chapter can't be started right now. Refresh the overview and try again."
+    }
+  }
 }

@@ -13,6 +13,11 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 **Kaj:** zgrajeno jedro Faze 2 na strežniku: družina, ki dobi pravega psa ali muco, ga vpiše (ime, pasma, rojstvo, prihod), dobi dnevne naloge (pes: jutranji in večerni sprehod, zajtrk, večerja, voda; muca: hrana, voda, pesek, igra), ki jih **otroci odkljukajo** — starš vidi, kdo je kaj opravil in koliko dni zapored je bilo vse narejeno. Zraven opomniki za cepljenja, zajedavce in veterinarja (»Opravljeno« sam nastavi naslednji datum), teža, sprehodi s tedensko vsoto in zdravstveni dnevnik. Za zdaj skrito za stikalom v administraciji; aplikacija sledi.
 **Zakaj je pomembno:** to je del, ki ostane po izzivu — naročnina skozi življenje živali namesto enkratnega nakupa. In otrok ostane vključen tudi pri pravem psu: naloge iz igre se prenesejo v resnično življenje.
 **Za koga:** 💼 vlagatelji — začetek ponavljajočega se prihodka (*načrt*: naročnina, ko bo v trgovinah). 👩 starši — »vidim, ali otrok res sprehaja psa, kot je obljubil«. 🧒 otroci — kljukica in niz dni tudi za pravega kužka. 🛠 tehnična publika — ločen model od igre (brez razpada, medijev, točk), dan družine v njenem časovnem pasu, izvoz in izbris po GDPR od prvega dne.
+## 2026-12-13 — Kaj zdaj, ko je izziv končan?
+
+**Kaj:** ko otrok konča 12-tedenski izziv, starš v aplikaciji dobi eno samo vprašanje: »Ste že dobili pravega psa?«. Če ja, virtualni kuža ostane kot spomin. Če še ne, aplikacija ponudi poglavje 2 »Najstnik«: isti kuža, 8 novih tednov, trmasta puberteta in trije novi ukazi (K nogi, Pusti, Počakaj), na koncu certifikat »Najstnik«. Nakup je enkraten (cena iz trgovine), poglavje se začne samo.
+**Zakaj je pomembno:** družina, ki še ni pripravljena na pravega psa, ne izgubi ljubljenčka, ki ga otrok pozna — in PetPrep dobi drugi nakup od iste družine brez pritiska (ena kartica, »Ne zdaj« jo skrije).
+**Za koga:** *starši* — »če še niste pripravljeni, otrok vadi naprej z istim kužem«; *vlagatelji* — drugi enkratni nakup po izzivu (poglavja, BUSINESS_MODEL §3a), izdelek v trgovinah je zadnji korak.
 
 ## 2026-12-13 — Spletna stran govori o brezplačnem tednu
 

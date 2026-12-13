@@ -342,7 +342,7 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 - [ ] M6-C03 Otrokova želja za naslednje poglavje (§2a: kartica 7 dni po koncu, nato največ vsakih 30 dni, stikalo staršu, ustavi se po 3× »Ne zdaj«, brez push otroku)
 - [ ] M6-C04 Prvi dopust z varstvom (§3.3)
 - [ ] M6-C05 Obisk pri veterinarju (§3.4)
-- [ ] M6-C06 Aplikacija: ponudba ob certifikatu (»Dobili smo …« / poglavje 2), nakup in začetek, »Teden N od 8«, certifikat poglavja 2; izdelek v trgovinah (David)
+- [x] M6-C06 *(13. 12. 2026, aplikacija + `chapter` v otrokovem certifikatu; nakup deluje, ko David doda izdelek `petprep_chapter_2` (HANDOFF §1b.33); ni preverjeno na telefonu)* Aplikacija: ponudba ob certifikatu (»Dobili smo …« / poglavje 2), nakup in začetek, »Teden N od 8«, certifikat poglavja 2; izdelek v trgovinah (David)
 - [ ] M6-C07 Poglavje 3 »Starost« (šele po strokovnem pregledu §7) in paket 29,99 €
 
 ## M6-S — Prodaja prek spletne strani (David, 11. 11. 2026; spec `docs/business/WEBSITE_SALES_SPEC.md`)

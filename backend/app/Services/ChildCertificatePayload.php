@@ -27,10 +27,11 @@ final class ChildCertificatePayload
         public readonly ?string $completedAt,
         public readonly ?string $locale,
         public readonly ?string $pdfUrl,
+        public readonly int $chapter = 1,
     ) {}
 
     /**
-     * @return array{outcome: 'certificate'|'report', generated: bool, child_name: string|null, pet_name: string|null, care_score: int|null, number: string|null, completed_at: string|null, locale: 'en'|'sl'|null, pdf_url: string|null}
+     * @return array{outcome: 'certificate'|'report', generated: bool, child_name: string|null, pet_name: string|null, care_score: int|null, number: string|null, completed_at: string|null, locale: 'en'|'sl'|null, pdf_url: string|null, chapter: int}
      */
     public function toArray(): array
     {
@@ -47,6 +48,8 @@ final class ChildCertificatePayload
             /** @var 'en'|'sl'|null */
             'locale' => $this->locale,
             'pdf_url' => $this->pdfUrl,
+            // Chapters (CHAPTERS_SPEC, M6-C06): 1 = the 12-week challenge, 2 = »Najstnik« (8 weeks).
+            'chapter' => $this->chapter,
         ];
     }
 }
