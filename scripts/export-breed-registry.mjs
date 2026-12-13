@@ -361,7 +361,18 @@ function reader(data, file, prefix) {
     const basis = [...new Set([...ids, ...(Array.isArray(e.derived_from) ? e.derived_from : [])])].sort(bySourceId);
     return { value, meta: { ref: `${prefix}${ref}`, basis_source_ids: basis, decision } };
   };
-  return { entry, sourced, fact, game };
+  return { entry, sourced, fact, game, data };
+}
+
+const GROOMING_KINDS = ['clip', 'hand_strip', 'clip_or_strip', 'deshed', 'groom'];
+/** {kind, every: {unit: 'weeks'|'months', min, max} | null} — checked, never guessed. */
+function professionalGrooming(v, ref) {
+  if (!GROOMING_KINDS.includes(v?.kind)) throw new Error(`${ref}: kind must be one of ${GROOMING_KINDS.join(', ')}`);
+  const e = v.every ?? null;
+  if (e !== null && (!['weeks', 'months'].includes(e.unit) || !Number.isInteger(e.min) || !Number.isInteger(e.max) || e.min < 1 || e.max < e.min)) {
+    throw new Error(`${ref}: every must be null or {unit: weeks|months, min, max} with 1 ≤ min ≤ max`);
+  }
+  return { kind: v.kind, every: e === null ? null : { unit: e.unit, min: e.min, max: e.max } };
 }
 
 /** {male:[a,b], female:[c,d]} / [a,b] / {male:53, female:"slightly less"} → quantity value. */
@@ -4967,6 +4978,11 @@ function dogBreedFacts(R, id) {
   }
   for (const [rel, field] of spec.grooming) facts.push(R.fact(p(rel), { group: 'grooming', field, kind: 'category' }, code));
   for (const rel of spec.shedding) facts.push(R.fact(p(rel), { group: 'grooming', field: 'shedding', kind: 'category' }, code));
+  // Professional grooming (groomer listings spec §3, 2026-12-13): only breeds whose sources name a groomer,
+  // clipping or stripping carry <breed>.professional_grooming; the website shows it in its "Coat care" section.
+  if (Object.hasOwn(R.data[id] ?? {}, 'professional_grooming')) {
+    facts.push(R.fact(p('professional_grooming'), { group: 'grooming', field: 'professional_grooming', kind: 'statement' }, professionalGrooming));
+  }
   if (spec.food_motivation) facts.push(R.fact(p(spec.food_motivation), { group: 'feeding', field: 'food_motivated', kind: 'statement' }, () => true));
   // A breed Coren did not rank opts out explicitly (`coren_rank: false` — Havanese, M5-R10-10, S35):
   // no rank fact, never a 0 or a guess. Every other breed still fails loudly on a missing rank.

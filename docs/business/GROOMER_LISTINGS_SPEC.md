@@ -1,5 +1,6 @@
 # Pasji frizerji pri pasmah — plačljiv vpis za partnerje (specifikacija)
 
+> **Stanje 13. 12. 2026:** pilot razdelka **zgrajen** (M6-P01, pet-prep-website #807): »Nega dlake« na straneh 37 pasem s podatkom `professional_grooming` (vseh 15 jezikov), seznam salonov `src/content/groomers.ts` v repozitoriju spletne strani je **prazen**, dokler ni podpisan prvi ustanovni partner. Gradnjo je sprožil David 13. 12. 2026 (»naredi vse kar mamo v planu«). Kako je zgrajeno: §13.
 > **Stanje 10. 12. 2026:** *načrt*, nič ni zgrajeno. Ideja: David 10. 12. 2026 (»Pasji frizerji pod pasme, reklama … da nam plačajo«). Smer specifikacije in ponudbe potrdil David isti dan (kartica »Napiši spec + ponudbo«); zasnovo razdelka »Nega dlake« s kraji brez polja za vnos je potrdil z »ok« (10. 12. 2026), s tem pa privzel tudi priporočene odgovore v §12. Cene in številke spodaj so **predlogi in predpostavke**, ne izmerjeni podatki — vsako točko, označeno z **[D]**, potrdi David pred gradnjo.
 > Ponudba za frizerje: [`GROOMER_OFFER.md`](GROOMER_OFFER.md). Širši okvir: [`BUSINESS_MODEL.md`](BUSINESS_MODEL.md) §3a, [`REVENUE_MODELS.md`](REVENUE_MODELS.md) §4, [`../audiences/PARTNERS.md`](../audiences/PARTNERS.md).
 
@@ -128,3 +129,12 @@ Ko ima kraj več salonov, velja (vsa pravila so javna v ponudbi, da so saloni en
 6. Še odprto: ali se salon iz manjšega kraja pridruži bližnjemu večjemu kraju (< 20 km) in največ 12 plačnikov na kraj (§6, §7) — predlog ostane, dokler ga David ne spremeni.
 
 **Gradnja se ne začne brez Davidove izrecne zahteve.**
+
+## 13. Kako je pilot zgrajen (13. 12. 2026, M6-P01)
+
+- **Podatek pri pasmi:** `professional_grooming` v `docs/research/dog-data/data.json` (vir, citat, zaupanje), izvožen v register pasem kot izjava (`group: grooming`). Vrednost `{ kind, every }`: `kind` = `clip` (striženje), `hand_strip` (trimanje), `clip_or_strip`, `deshed` (izčesavanje podlanke), `groom` (vir pravi samo »profesionalna nega«); `every` = razpon v tednih ali mesecih ali `null`, ko vir ne da številke (»every few months« → `null`, nič ugibanja). Vrednosti `none` ni: pasma brez podatka frizerja ne potrebuje. Za zdaj 37 pasem; nove pasme ga dobijo, ko vir to pove (ADD_BREED_RUNBOOK).
+- **Razdelek »Nega dlake«** (spletna stran, pod oznakami »primeren za / premislite«): levo »Pri frizerju« (kaj in kako pogosto, z viri), desno »Doma« (obstoječi podatek o česanju). Podatek o frizerju je samo tu, ne še enkrat v kartici »Nega«; je tudi v samodejnih vprašanjih o negi. Cene obiska ni (§5 — ni treh cenikov).
+- **Saloni:** ročni seznam `src/content/groomers.ts` (največ 10, test to preveri): ime, kraj na gumbu, storitve (`clip`, `hand_strip`, `bath`, `deshed`), paket `listing` / `featured`, telefon, spletna stran, izjeme pasem, od–do. Salon se pokaže pri pasmi, katere `kind` ustreza njegovim storitvam (`groom` = katerakoli). Gumbi samo za kraje s saloni (največ salonov najprej), do 3 hkrati, 1. mesto naključno med prvima dvema izpostavljenima v kraju (po datumu začetka), 2.–3. mesto naključno med ostalimi, »Vsi v kraju (N)« po abecedi, »Drug kraj«; izbrani kraj ostane v `localStorage` naprave. Vsak vpis ima oznako »Partner · oglasno sporočilo«, povezava na stran salona `rel="sponsored"`. Brez polja za naslov, brez lokacije, brez štetja (štetje pride z backendom).
+- **Jeziki:** besedila v vseh 15 jezikih; gumbi salonov samo na slovenski in angleški strani (vsi pilotni saloni so v Sloveniji), drugi jeziki kažejo nasvet in »Ste pasji frizer? Pridružite se.« (→ stran za partnerje).
+- **Dodajanje salona:** David pošlje podatke podpisanega salona (ime, naslov, storitve, paket, telefon, splet, od kdaj); Claude doda vrstico v `groomers.ts` v PR na spletni strani. Na strani se pokaže z naslednjim dnevnim deployem.
+

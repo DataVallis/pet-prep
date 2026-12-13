@@ -4598,6 +4598,17 @@
         "confidence": "medium",
         "notes": "Key-facts 'Minimum exercise (per day)' left blank on the page (as returned)."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip",
+        "every": null
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S122",
+      "quote": "will often also require clipping and shaping by a professional groomer periodically throughout the year.",
+      "confidence": "high",
+      "notes": "PDSA (S122), quoted in standard_poodle.suitability.pdsa_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "dachshund": {
@@ -6546,6 +6557,21 @@
         "confidence": "medium",
         "notes": "Not a first-time-owner suitability statement → no tag."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip",
+        "every": {
+          "unit": "weeks",
+          "min": 6,
+          "max": 6
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S147",
+      "quote": "Your Westie will likely need to see a professional groomer as often as every six weeks for a trim.",
+      "confidence": "medium",
+      "notes": "PDSA (S147), quoted in west_highland_white_terrier.suitability.pdsa_grooming; 'as often as' = at most this often. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "bernese_mountain_dog": {
@@ -12464,6 +12490,17 @@
         "confidence": "high",
         "notes": "PDSA (S226): 'they'll normally also require clipping or stripping by a professional groomer periodically.' Professional clipping is not modelled (Poodle / Westie precedent)."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip_or_strip",
+        "every": null
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S226",
+      "quote": "they'll normally also require clipping or stripping by a professional groomer periodically.",
+      "confidence": "high",
+      "notes": "PDSA (S226), quoted in miniature_schnauzer.suitability.pdsa_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "shih_tzu": {
@@ -13004,6 +13041,21 @@
         "confidence": "high",
         "notes": "PDSA (S233): 'This will need doing every 6-8 weeks, usually by a professional groomer.' Professional clipping is not modelled (Poodle / Westie / Miniature Schnauzer precedent)."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip",
+        "every": {
+          "unit": "weeks",
+          "min": 6,
+          "max": 8
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S233",
+      "quote": "This will need doing every 6-8 weeks, usually by a professional groomer.",
+      "confidence": "high",
+      "notes": "PDSA (S233), quoted in shih_tzu.suitability.pdsa_grooming (most owners keep the fur clipped). Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "great_dane": {
@@ -14127,6 +14179,21 @@
         "confidence": "medium",
         "notes": "AKC (S251): 'taking the dog to a professional groomer every four to six weeks is highly recommended.' No weekly number → PDSA decides the brushing routine. The professional groomer visit is a sourced need without a game mechanic → proposed_game_parameters.pomeranian.professional_grooming → new ROADMAP M5-R18 (needs-david)."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "groom",
+        "every": {
+          "unit": "weeks",
+          "min": 4,
+          "max": 6
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S251",
+      "quote": "taking the dog to a professional groomer every four to six weeks is highly recommended.",
+      "confidence": "medium",
+      "notes": "AKC (S251) = proposed_game_parameters.pomeranian.professional_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "boston_terrier": {
@@ -16344,6 +16411,21 @@
         "confidence": "medium",
         "notes": "Basis of active_family (with the exercise fields)."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip",
+        "every": {
+          "unit": "months",
+          "min": 3,
+          "max": 3
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S285",
+      "quote": "They need grooming once or twice a week, plus clipping every 3 months.",
+      "confidence": "medium",
+      "notes": "PDSA (S285) = proposed_game_parameters.english_springer_spaniel.professional_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "shetland_sheepdog": {
@@ -18130,6 +18212,21 @@
         "confidence": "medium",
         "notes": "PetMD (S309). Supports other_pets."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip",
+        "every": {
+          "unit": "months",
+          "min": 1,
+          "max": 1
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S310",
+      "quote": "Professional grooming and clipping is required once a month.",
+      "confidence": "medium",
+      "notes": "VCA (S310) = proposed_game_parameters.american_cocker_spaniel.professional_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "belgian_malinois": {
@@ -20817,6 +20914,21 @@
         "confidence": "medium",
         "notes": "PetMD (S340), no frequency. → ROADMAP M5-R20."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip",
+        "every": {
+          "unit": "months",
+          "min": 3,
+          "max": 3
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S339",
+      "quote": "You may need to take them to a professional groomer every three months to get them clipped",
+      "confidence": "medium",
+      "notes": "PDSA (S339) = proposed_game_parameters.english_cocker_spaniel.professional_grooming; working types less often. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "maltese": {
@@ -25925,6 +26037,17 @@
         "confidence": "medium",
         "notes": "PDSA (S405); PetMD (S407) 'a visit to the groomer every 4-6 weeks' (fragment); VCA (S406) trimmed from time to time. Groomer = sourced need without a mechanic → ROADMAP M5-R18 (needs-david)."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip",
+        "every": null
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S405",
+      "quote": "Grooming is a daily requirement along with clipping and shaping by a professional groomer periodically throughout the year.",
+      "confidence": "high",
+      "notes": "PDSA (S405) = proposed_game_parameters.portuguese_water_dog.professional_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "bichon_frise": {
@@ -26572,6 +26695,21 @@
         "confidence": "medium",
         "notes": "VCA (S414); PetMD (S416): 'These white dogs may also develop normal tear staining, which can be cleaned with dog-safe stain removers and eye wipes.' No frequency. Face care = sourced need without a mechanic → ROADMAP M5-R14 (Maltese precedent; needs-david)."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip",
+        "every": {
+          "unit": "months",
+          "min": 2,
+          "max": 2
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S413",
+      "quote": "They need daily grooming and coat trimming is required every couple of months",
+      "confidence": "medium",
+      "notes": "PDSA (S413) = proposed_game_parameters.bichon_frise.professional_grooming ('often by a professional groomer'). Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "newfoundland": {
@@ -30229,6 +30367,21 @@
         "confidence": "medium",
         "notes": "Woodgreen at-a-glance 'Sociable with pets' (S468) — no other_pets tag."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "groom",
+        "every": {
+          "unit": "weeks",
+          "min": 6,
+          "max": 8
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S468",
+      "quote": "Professional grooming every six to eight weeks is recommended.",
+      "confidence": "medium",
+      "notes": "S468 = proposed_game_parameters.samoyed.professional_grooming; never shave the coat. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "scottish_terrier": {
@@ -30749,6 +30902,21 @@
         "confidence": "medium",
         "notes": "PetMD (S475, fragment). Basis of needs_company."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip_or_strip",
+        "every": {
+          "unit": "months",
+          "min": 2,
+          "max": 3
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S474",
+      "quote": "Scotties need daily grooming and will require stripping and clipping by a professional groomer every two-three months.",
+      "confidence": "high",
+      "notes": "PDSA (S474) = proposed_game_parameters.scottish_terrier.professional_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "weimaraner": {
@@ -32369,6 +32537,17 @@
         "confidence": "high",
         "notes": "PetMD (S497): 'Weekly brushing is required to help prevent the Giant Schnauzer's coat from matting.'; 'professional grooming every two to four months' (fragment); 'Shaving or clipping the coat can damage the texture, leading to more matting.'; 'Their ears should be checked weekly for discharge, redness, or odors' (fragment). → professional_grooming (ROADMAP M5-R18) and ear_checks (ROADMAP M5-R20); no nail / teeth advice."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "hand_strip",
+        "every": null
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S497",
+      "quote": "Every few months, your dog will need to be professionally groomed, where the coat will be stripped out.",
+      "confidence": "medium",
+      "notes": "S497 = proposed_game_parameters.giant_schnauzer.professional_grooming ('every few months' has no number here). Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "bloodhound": {
@@ -33390,6 +33569,21 @@
         "confidence": "medium",
         "notes": "PetMD (S510); 'Talk to your vet about how and how often you should clean your dog's ears.' No frequency → no task (runbook §3 'Breed care tasks')."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "groom",
+        "every": {
+          "unit": "months",
+          "min": 3,
+          "max": 3
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S508",
+      "quote": "You might like to get your Akita professionally groomed every three months or so.",
+      "confidence": "medium",
+      "notes": "S508 = proposed_game_parameters.akita.professional_grooming (optional, 'you might like to'). Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "cardigan_welsh_corgi": {
@@ -34445,6 +34639,21 @@
         "confidence": "low",
         "notes": "The RKC breed page shows no 'Good with children' field (as returned 2026-10-25)."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "hand_strip",
+        "every": {
+          "unit": "months",
+          "min": 6,
+          "max": 6
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S524",
+      "quote": "Their fur needs to be stripped (hairs are removed at the root by hand instead of clipped) twice a year.",
+      "confidence": "medium",
+      "notes": "PetMD (S524) = german_wirehaired_pointer.suitability.petmd_grooming; twice a year = every 6 months. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "saint_bernard": {
@@ -36095,6 +36304,21 @@
         "confidence": "high",
         "notes": "PetMD (S549) → ear cleaning once a week (M5-R20). VCA (S550): 'Routine ear cleaning, nail trimming, and dental care are necessary.' (no frequency → no nail / tooth task)."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip_or_strip",
+        "every": {
+          "unit": "months",
+          "min": 3,
+          "max": 4
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S549",
+      "quote": "Airedale Terriers should go to a professional groomer three or four times a year, according to the breed club.",
+      "confidence": "medium",
+      "notes": "PetMD (S549) = proposed_game_parameters.airedale_terrier.professional_grooming; three or four times a year = every 3–4 months. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "russell_terrier": {
@@ -38781,6 +39005,21 @@
         "confidence": "high",
         "notes": "PetMD (S587); caveat kept here."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "hand_strip",
+        "every": {
+          "unit": "months",
+          "min": 6,
+          "max": 6
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S585",
+      "quote": "Twice a year the coat should be hand-stripped to remove dead hair, otherwise grooming 1-2 times per week is needed.",
+      "confidence": "high",
+      "notes": "PDSA (S585) = cairn_terrier.suitability.pdsa_grooming; twice a year = every 6 months. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "bull_terrier": {
@@ -41001,6 +41240,21 @@
         "confidence": "high",
         "notes": "PetMD (S613). Basis of needs_company."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "groom",
+        "every": {
+          "unit": "weeks",
+          "min": 4,
+          "max": 6
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S613",
+      "quote": "But whether the coat is kept long or short, this dog needs professional grooming every four to six weeks.",
+      "confidence": "medium",
+      "notes": "PetMD (S613) = proposed_game_parameters.soft_coated_wheaten_terrier.professional_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "irish_wolfhound": {
@@ -41537,6 +41791,21 @@
         "confidence": "medium",
         "notes": "PetMD (S620, fragment; by hand-plucking or with a stripping rake — paraphrase). VCA (S621): 'Dead hairs should be stripped from the coat twice a year.' Every 6 months is longer than every care period of DOG_CARE_TASKS (longest 3 months) → no reminder (German Wirehaired Pointer precedent: hand-stripping 'twice a year' → no reminder); fact in the breed text."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "hand_strip",
+        "every": {
+          "unit": "months",
+          "min": 6,
+          "max": 6
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S620",
+      "quote": "Every six months, the Irish Wolfhound should be hand-stripped,",
+      "confidence": "medium",
+      "notes": "S620 = proposed_game_parameters.irish_wolfhound.professional_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "american_staffordshire_terrier": {
@@ -42615,6 +42884,21 @@
         "confidence": "high",
         "notes": "Woodgreen (S636). Basis of needs_company."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "groom",
+        "every": {
+          "unit": "weeks",
+          "min": 6,
+          "max": 8
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S636",
+      "quote": "professional grooming every six to eight weeks is essential to keep the coat in good condition.",
+      "confidence": "medium",
+      "notes": "S636 = proposed_game_parameters.lagotto_romagnolo.professional_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "alaskan_malamute": {
@@ -43171,6 +43455,21 @@
         "confidence": "medium",
         "notes": "VCA (S641) rating (paraphrase) — background only, never a chip or a number in the app."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "groom",
+        "every": {
+          "unit": "months",
+          "min": 6,
+          "max": 6
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S639",
+      "quote": "You might like to get your Malamute professionally groomed around once every six months",
+      "confidence": "medium",
+      "notes": "S639 = proposed_game_parameters.alaskan_malamute.professional_grooming (optional). Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "basenji": {
@@ -45942,6 +46241,21 @@
         "confidence": "medium",
         "notes": "PetMD (S672); ears 'Perform regular ear cleanings, especially after bath time.' — no frequency → no nail or ear task (runbook »Breed care tasks«)."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "groom",
+        "every": {
+          "unit": "weeks",
+          "min": 4,
+          "max": 8
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S672",
+      "quote": "requiring professional grooming every four to eight weeks in addition to occasional baths and weekly brushing.",
+      "confidence": "medium",
+      "notes": "S672 = proposed_game_parameters.brussels_griffon.professional_grooming (rough coat). Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "irish_setter": {
@@ -47794,6 +48108,21 @@
         "confidence": "high",
         "notes": "PetMD (S694). Basis of the groomer reminder every 6 program weeks (M5-R18, lower bound of 6–8 weeks). 'Bathing your Pekingese more than twice a month, however, may strip their skin of healthy oils' (fragment) is an upper limit, not a frequency → no bath reminder."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "groom",
+        "every": {
+          "unit": "weeks",
+          "min": 6,
+          "max": 8
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S694",
+      "quote": "Most Pekingese with a long coat require professional grooming every six to eight weeks.",
+      "confidence": "medium",
+      "notes": "S694 = proposed_game_parameters.pekingese.professional_grooming (long coat). Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "chow_chow": {
@@ -48714,6 +49043,21 @@
         "confidence": "high",
         "notes": "PetMD (S706) fragment as returned; 'All that fluff requires a weekly commitment to regular brushing and care'. No bath / tooth / ear / nail frequency → no such task (runbook »Breed care tasks«)."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip",
+        "every": {
+          "unit": "weeks",
+          "min": 6,
+          "max": 6
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S705",
+      "quote": "you will need to take your dog to a professional groomer for a regular trim every six weeks or so.",
+      "confidence": "medium",
+      "notes": "S705 = proposed_game_parameters.old_english_sheepdog.professional_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "keeshond": {
@@ -49778,6 +50122,21 @@
         "confidence": "high",
         "notes": "VCA (S716). Conflicts with RKC 'Sheds: Yes' (S714) → no shedding chip."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip_or_strip",
+        "every": {
+          "unit": "months",
+          "min": 3,
+          "max": 3
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S717",
+      "quote": "quarterly professional appointments with an experienced Schnauzer groomer.",
+      "confidence": "medium",
+      "notes": "S717 = proposed_game_parameters.standard_schnauzer.professional_grooming (trim or hand-stripping). Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "coton_de_tulear": {
@@ -50898,6 +51257,21 @@
         "confidence": "high",
         "notes": "VCA (S734): 'The coat needs brushing and combing two to three times a week to prevent mats.', 'It needs monthly bathing.', 'Some clipping and trimming is needed every month to maintain optimal looks.'. The clipping sentence is the basis of the parent's groomer reminder every 4 program weeks (M5-R18); PDSA (S732) 'occasional clipping and trimming' gives no number."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip",
+        "every": {
+          "unit": "months",
+          "min": 1,
+          "max": 1
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S734",
+      "quote": "Some clipping and trimming is needed every month to maintain optimal looks.",
+      "confidence": "medium",
+      "notes": "S734 = proposed_game_parameters.english_setter.professional_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "lhasa_apso": {
@@ -53156,6 +53530,21 @@
         "confidence": "medium",
         "notes": "Woodgreen (S773) — alternative; RKC decides."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "hand_strip",
+        "every": {
+          "unit": "months",
+          "min": 6,
+          "max": 6
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S774",
+      "quote": "Border Terriers need to be handstripped twice a year",
+      "confidence": "medium",
+      "notes": "PetMD (S774) = border_terrier.suitability.petmd_stripping; twice a year = every 6 months. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "leonberger": {
@@ -61140,6 +61529,21 @@
         "confidence": "high",
         "notes": "PetMD (S874) — conflicts with RKC 'Sheds: Yes' (S872) → no shedding chip either way."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "hand_strip",
+        "every": {
+          "unit": "months",
+          "min": 3,
+          "max": 4
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S874",
+      "quote": "hand-stripping— wherein the dead hairs are plucked from the coat to avoid a bushy appearance—is recommended three to four times a year.",
+      "confidence": "medium",
+      "notes": "PetMD (S874) = proposed_game_parameters.wire_fox_terrier.professional_grooming; three to four times a year = every 3–4 months. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "manchester_terrier": {
@@ -63691,6 +64095,17 @@
         "confidence": "medium",
         "notes": "WebMD (S938); 'Watch your garden — they're known to be diggers.' No RKC 'Size of home' → no apartment / large_home chip."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "groom",
+        "every": null
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S938",
+      "quote": "The thick wiry coat requires weekly brushing and occasional trips to the groomer.",
+      "confidence": "medium",
+      "notes": "WebMD (S938) = spinone_italiano.suitability.webmd_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "pointer": {
@@ -65279,6 +65694,21 @@
         "confidence": "medium",
         "notes": "PetMD (S958) — after baths / water, no frequency → no ear task."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "groom",
+        "every": {
+          "unit": "months",
+          "min": 2,
+          "max": 3
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S958",
+      "quote": "A professional grooming appointment is needed every two to three months to keep their coat short and tidy.",
+      "confidence": "medium",
+      "notes": "S958 = proposed_game_parameters.welsh_terrier.professional_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "norwegian_elkhound": {
@@ -65784,6 +66214,21 @@
         "confidence": "medium",
         "notes": "PetMD (S963) — no cleaning frequency → no ear task."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "deshed",
+        "every": {
+          "unit": "months",
+          "min": 6,
+          "max": 6
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S963",
+      "quote": "Schedule a professional deshedding session with a local groomer during spring and fall",
+      "confidence": "medium",
+      "notes": "PetMD (S963) = norwegian_elkhound.suitability.petmd_professional_grooming; spring and autumn = every 6 months. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "american_hairless_terrier": {
@@ -67433,6 +67878,21 @@
         "confidence": "high",
         "notes": "PetMD (S989) → ear care once a week (M5-R14; Papillon precedent 'Check your dog's ears every week'). VCA (S990): 'ear cleanings – which can help ward off infections in those drop ears' (no number)."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip",
+        "every": {
+          "unit": "weeks",
+          "min": 6,
+          "max": 8
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S990",
+      "quote": "trimming by a professional groomer should occur every six to eight weeks.",
+      "confidence": "medium",
+      "notes": "S990 = proposed_game_parameters.black_russian_terrier.professional_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "neapolitan_mastiff": {
@@ -69213,6 +69673,21 @@
         "confidence": "high",
         "notes": "WebMD (S1015) → tooth brushing every day (proposed_game_parameters.norfolk_terrier.tooth_brushing). Nails: 'keep your dog's nails short' (fragment) — no frequency → no nail task."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "hand_strip",
+        "every": {
+          "unit": "months",
+          "min": 3,
+          "max": 4
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S1012",
+      "quote": "Their wiry coats need combing a couple of times per week, and will also need stripping three to four times per year.",
+      "confidence": "medium",
+      "notes": "S1012 = proposed_game_parameters.norfolk_terrier.professional_grooming; three to four times a year = every 3–4 months. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "belgian_sheepdog": {
@@ -71299,6 +71774,21 @@
         "confidence": "high",
         "notes": "WebMD (S1041) — conditional, no frequency → no nail task (runbook »Breed care tasks«)."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip",
+        "every": {
+          "unit": "weeks",
+          "min": 6,
+          "max": 6
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S1037",
+      "quote": "professionally groomed every six weeks.",
+      "confidence": "medium",
+      "notes": "S1037 = proposed_game_parameters.bedlington_terrier.professional_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "kerry_blue_terrier": {
@@ -71797,6 +72287,21 @@
         "confidence": "medium",
         "notes": "WebMD (S1047)."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip",
+        "every": {
+          "unit": "weeks",
+          "min": 6,
+          "max": 6
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S1046",
+      "quote": "Professional grooming is recommended about every six weeks to trim the coat and shape the Kerry Blue's beard.",
+      "confidence": "medium",
+      "notes": "S1046 = proposed_game_parameters.kerry_blue_terrier.professional_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "irish_terrier": {
@@ -72444,6 +72949,21 @@
         "confidence": "high",
         "notes": "PDSA key fact 'Average lifespan' (S1055)."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "clip",
+        "every": {
+          "unit": "months",
+          "min": 2,
+          "max": 2
+        }
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S1056",
+      "quote": "Many owners choose to have the coat clipped every couple of months by a professional groomer to keep it manageable.",
+      "confidence": "medium",
+      "notes": "S1056 = proposed_game_parameters.irish_terrier.professional_grooming. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "bluetick_coonhound": {
@@ -75765,6 +76285,17 @@
         "confidence": "medium",
         "notes": "AKC (S1097). Not the RKC key fact → no apartment chip (runbook)."
       }
+    },
+    "professional_grooming": {
+      "value": {
+        "kind": "groom",
+        "every": null
+      },
+      "unit": "professional grooming (sourced need)",
+      "source_id": "S1095",
+      "quote": "Brushing is required at least twice a week, and your Barbet will need occasional professional grooming as well.",
+      "confidence": "medium",
+      "notes": "PetMD (S1095) = barbet.suitability.petmd_grooming_min. Coat care section on the website breed page (groomer listings spec docs/business/GROOMER_LISTINGS_SPEC.md §3, 2026-12-13). kind: clip = clipping / trimming, hand_strip = hand-stripping, clip_or_strip = clipping or stripping, deshed = removing the shed undercoat, groom = professional grooming (no method named). every = how often, as the source says (null = no number in the source). Not a game value."
     }
   },
   "icelandic_sheepdog": {

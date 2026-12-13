@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-13 — Nega dlake pri pasmah in prostor za pasje frizerje
+
+**Kaj:** pri 37 pasmah, ki po virih potrebujejo frizerja (koder, shih tzu, šnavcerji, terierji, samojed …), ima stran pasme na petprep.si nov razdelek »Nega dlake«: kaj naredi frizer (striženje, trimanje, izčesavanje podlanke), kako pogosto (npr. »približno na 6–8 tednov«) in koliko česanja je doma — vse z viri, v 15 jezikih. Pod nasvetom so pripravljena mesta za salone partnerje: gumbi samo za kraje, kjer salon je, do trije saloni naključno, jasna oznaka »Partner · oglasno sporočilo«.
+**Zakaj je pomembno:** družina pred nakupom vidi, da nekatere pasme pomenijo tudi redne obiske pri frizerju. To je hkrati prvi plačljiv partnerski izdelek brez vpliva na otroško aplikacijo.
+**Za koga:** *starši* — »preden izberete kodra, vedite, da gre k frizerju vsakih 6–8 tednov«; *partnerji* — »vaš salon tam, kjer družine izbirajo pasmo«; *vlagatelji* — prvi ponavljajoči se prihodek od lokalnih partnerjev (pilot, prvi salon še ni podpisan).
+
 ## 2026-12-13 — Spletna stran govori o brezplačnem tednu
 
 **Kaj:** petprep.si v vseh 15 jezikih namesto »mešanček brezplačen za vedno« obljublja tisto, kar aplikacija od 7. 12. res daje: prvih 7 dni celotnega izziva brezplačno, s katerokoli pasmo, brez kartice. Nova kartica »Brezplačni prvi teden« na ceniku, novo vprašanje »Kaj se zgodi po 7 dneh?« in posodobljeni pogoji.
