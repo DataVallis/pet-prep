@@ -2499,7 +2499,6 @@ export interface FreeTrialText {
   cta: string;
 }
 
-/** The free-trial notice of a species (cat texts override title, intro, origin and media). */
 /**
  * M6-T03 (TRIAL_SPEC §3 »Začetek«): what a trial build's parent reads before the pet is made —
  * how long the trial lasts, what happens after it and what continuing costs (the STORE's
@@ -2509,13 +2508,14 @@ export function trialInfoText(species: PetSpecies, price: string | null): { titl
   return {
     title: t('pet:picker.trialInfo.title'),
     items: [
-      t('pet:picker.trialInfo.week'),
+      t(species === 'cat' ? 'pet:picker.cat.trialInfo.week' : 'pet:picker.trialInfo.week'),
       t(species === 'cat' ? 'pet:picker.cat.trialInfo.sleep' : 'pet:picker.trialInfo.sleep'),
       price !== null ? t('pet:picker.trialInfo.price', { price }) : t('pet:picker.trialInfo.priceUnknown'),
     ],
   };
 }
 
+/** The free-trial notice of a species (cat texts override title, intro, origin and media). */
 export function freeTrialText(species: PetSpecies): FreeTrialText {
   const F = PICKER_STRINGS.freeTrial;
   const C = PICKER_STRINGS.cat.freeTrial;

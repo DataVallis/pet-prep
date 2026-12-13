@@ -1,6 +1,6 @@
 /**
- * Plan badge of a dog in the parent app (M3-09; M3-13 — no trial wording): "Brezplačno" ·
- * "Čaka na nakup" · "Plačano" (and for a pre-M3-13 trial "Ni kupljeno: ustavi se čez N dni").
+ * Plan badge of a dog in the parent app (M3-09): "Brezplačno" · "Čaka na nakup" · "Plačano"
+ * (and for a pet in its trial "Brezplačni preizkus: še N dni" — M6-T03, parents only).
  * Status tokens only, never prices.
  */
 

@@ -122,7 +122,7 @@
       "illNoTime": "Your pup is at the vet.",
       "game_over": "Your pup has gone to the shelter. Talk to your parents.",
       "inactive": "The game isn't on right now.",
-      "payment_required": "The game waits until a parent unlocks it."
+      "payment_required": "Your pup is asleep. A parent will wake it up."
     },
     "offline": "No connection. Check the internet and try again.",
     "tooFast": "Slow down! Try again in a moment.",

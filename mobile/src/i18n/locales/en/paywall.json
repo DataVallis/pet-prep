@@ -17,7 +17,8 @@
     "pauseSoonTitle": "The free week is ending",
     "pauseSoon": "The free week ({{names}}) ends in less than 24 hours. Then the pet falls asleep and waits until you buy the challenge. Nothing is charged automatically.",
     "open": "Unlock the challenge",
-    "openSoon": "See the challenge"
+    "openSoon": "See the challenge",
+    "paymentRequiredAfterTrial": "The free week ({{names}}) is over. The pet is asleep and waiting: its needs don’t drop and nothing is lost. When you buy the challenge, it carries on where it left off."
   },
   "entry": {
     "buy": "12-week challenge — buy",
@@ -66,7 +67,9 @@
     "retry": "Try again",
     "offeringMissing": "The challenge can't be loaded from the store right now. Please try again later.",
     "retryStore": "Reload the price",
-    "busy": "Please wait …"
+    "busy": "Please wait …",
+    "honestTrial": "One-time purchase of {{price}} for one dog. No subscription and no automatic payment. The free trial days count towards the challenge.",
+    "honestTrialNoPrice": "One-time purchase for one dog. No subscription and no automatic payment. The free trial days count towards the challenge."
   },
   "result": {
     "unlocked": "Thank you! The challenge is unlocked and the game continues.",

@@ -1220,14 +1220,15 @@
         }
       },
       "trialInfo": {
-        "sleep": "Če po 7 dneh izziva ne kupite, muca zaspi in počaka: potrebe ne padajo in nič se ne izgubi. Ob nakupu se zbudi ista muca."
+        "sleep": "Če po 7 dneh izziva ne kupite, muca zaspi in počaka: potrebe ne padajo in nič se ne izgubi. Ob nakupu se zbudi ista muca.",
+        "week": "Prvi teden je celoten izziv: vse akcije, igre in poročila. Dnevi preizkusa štejejo v 12 tednov. Če je družina preizkus že porabila, muca od rojstva čaka na nakup."
       }
     },
     "trialHint": "Prvi ljubljenček v družini ima 7 dni brezplačno, brez kartice. Potem zaspi in počaka, da kupite izziv, nato pa se igra nadaljuje.",
     "trialStarts": "Preizkus 7 dni se začne, ko {{name}} podpiše pogodbo. Potem ljubljenček zaspi in počaka, dokler v »Nakupi / izziv« ne kupite izziva.",
     "trialInfo": {
-      "title": "7 dni brezplačno, brez kartice",
-      "week": "Prvi teden je celoten izziv: vse akcije, šola, igre in poročila. Dnevi preizkusa štejejo v 12 tednov.",
+      "title": "Prvi ljubljenček v družini: 7 dni brezplačno, brez kartice",
+      "week": "Prvi teden je celoten izziv: vse akcije, šola, igre in poročila. Dnevi preizkusa štejejo v 12 tednov. Če je družina preizkus že porabila, ljubljenček od rojstva čaka na nakup.",
       "sleep": "Če po 7 dneh izziva ne kupite, kuža zaspi in počaka: potrebe ne padajo in nič se ne izgubi. Ob nakupu se zbudi isti kuža.",
       "price": "Nadaljevanje stane {{price}}, enkratno, brez naročnine. Nič se ne zaračuna samodejno.",
       "priceUnknown": "Nadaljevanje je enkraten nakup, brez naročnine. Nič se ne zaračuna samodejno."

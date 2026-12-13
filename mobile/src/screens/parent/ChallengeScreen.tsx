@@ -32,7 +32,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, Check } from 'lucide-react-native';
 
-import { ApiError, api } from '@/api/client';
+import { ApiError, TRIAL_BUILD, api } from '@/api/client';
 import { Text } from '@/components/ui/Text';
 import { Card, PARENT_COLORS as C } from '@/components/parent/ParentUi';
 import { currentLanguageTag, t, tPets, tSpecies, type PetGroup } from '@/i18n';
@@ -265,7 +265,16 @@ export default function ChallengeScreen({ family, onBack, focusPetId }: Challeng
                 <Text style={styles.body}>{key === 'media' ? tPets('paywall:challenge.includes.media', group) : S.includes[key]}</Text>
               </View>
             ))}
-            <Text style={styles.honest}>{price ? tPets('paywall:challenge.honest', group, { price }) : tPets('paywall:challenge.honestNoPrice', group)}</Text>
+            <Text style={styles.honest}>
+              {/* M6-T03: a trial build has no free mutt / house cat; the trial days count (TRIAL_SPEC T1). */}
+              {TRIAL_BUILD
+                ? price
+                  ? tPets('paywall:challenge.honestTrial', group, { price })
+                  : tPets('paywall:challenge.honestTrialNoPrice', group)
+                : price
+                  ? tPets('paywall:challenge.honest', group, { price })
+                  : tPets('paywall:challenge.honestNoPrice', group)}
+            </Text>
             <Text style={styles.muted}>{S.priceEstimate}</Text>
           </Card>
         )}

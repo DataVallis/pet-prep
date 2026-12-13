@@ -152,7 +152,6 @@ describe('plan helpers', () => {
       for (const text of [i18n.t('paywall:banner.paymentRequiredTitle'), i18n.t('paywall:banner.paymentRequired', { names: 'Luka' })]) {
         expect(text).not.toMatch(/preizkus|trial/i);
       }
-      expect(i18n.t('paywall:challenge.honest', { price: '49,99 €' })).not.toMatch(/preizkus|trial|7/i);
       expect(i18n.t('pet:picker.plans.challenge.title', { price: '49,99 €' })).not.toMatch(/preizkus|trial|7 d/i);
       expect(i18n.t('pet:picker.plans.challenge.hint')).not.toMatch(/preizkus|trial|7 d/i);
     }
