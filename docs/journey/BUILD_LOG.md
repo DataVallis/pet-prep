@@ -14,6 +14,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 **Zakaj je pomembno:** družina pred nakupom vidi, da nekatere pasme pomenijo tudi redne obiske pri frizerju. To je hkrati prvi plačljiv partnerski izdelek brez vpliva na otroško aplikacijo.
 **Za koga:** *starši* — »preden izberete kodra, vedite, da gre k frizerju vsakih 6–8 tednov«; *partnerji* — »vaš salon tam, kjer družine izbirajo pasmo«; *vlagatelji* — prvi ponavljajoči se prihodek od lokalnih partnerjev (pilot, prvi salon še ni podpisan).
 
+## 2026-12-13 — Kaj zdaj, ko je izziv končan?
+
+**Kaj:** ko otrok konča 12-tedenski izziv, starš v aplikaciji dobi eno samo vprašanje: »Ste že dobili pravega psa?«. Če ja, virtualni kuža ostane kot spomin. Če še ne, aplikacija ponudi poglavje 2 »Najstnik«: isti kuža, 8 novih tednov, trmasta puberteta in trije novi ukazi (K nogi, Pusti, Počakaj), na koncu certifikat »Najstnik«. Nakup je enkraten (cena iz trgovine), poglavje se začne samo.
+**Zakaj je pomembno:** družina, ki še ni pripravljena na pravega psa, ne izgubi ljubljenčka, ki ga otrok pozna — in PetPrep dobi drugi nakup od iste družine brez pritiska (ena kartica, »Ne zdaj« jo skrije).
+**Za koga:** *starši* — »če še niste pripravljeni, otrok vadi naprej z istim kužem«; *vlagatelji* — drugi enkratni nakup po izzivu (poglavja, BUSINESS_MODEL §3a), izdelek v trgovinah je zadnji korak.
+
 ## 2026-12-13 — Spletna stran govori o brezplačnem tednu
 
 **Kaj:** petprep.si v vseh 15 jezikih namesto »mešanček brezplačen za vedno« obljublja tisto, kar aplikacija od 7. 12. res daje: prvih 7 dni celotnega izziva brezplačno, s katerokoli pasmo, brez kartice. Nova kartica »Brezplačni prvi teden« na ceniku, novo vprašanje »Kaj se zgodi po 7 dneh?« in posodobljeni pogoji.
