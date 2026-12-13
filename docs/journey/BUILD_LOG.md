@@ -14,6 +14,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 **Zakaj je pomembno:** to je del, ki ostane po izzivu — naročnina skozi življenje živali namesto enkratnega nakupa. In otrok ostane vključen tudi pri pravem psu: naloge iz igre se prenesejo v resnično življenje.
 **Za koga:** 💼 vlagatelji — začetek ponavljajočega se prihodka (*načrt*: naročnina, ko bo v trgovinah). 👩 starši — »vidim, ali otrok res sprehaja psa, kot je obljubil«. 🧒 otroci — kljukica in niz dni tudi za pravega kužka. 🛠 tehnična publika — ločen model od igre (brez razpada, medijev, točk), dan družine v njenem časovnem pasu, izvoz in izbris po GDPR od prvega dne.
 
+## 2026-12-13 — Spletna stran govori o brezplačnem tednu
+
+**Kaj:** petprep.si v vseh 15 jezikih namesto »mešanček brezplačen za vedno« obljublja tisto, kar aplikacija od 7. 12. res daje: prvih 7 dni celotnega izziva brezplačno, s katerokoli pasmo, brez kartice. Nova kartica »Brezplačni prvi teden« na ceniku, novo vprašanje »Kaj se zgodi po 7 dneh?« in posodobljeni pogoji.
+**Zakaj je pomembno:** stran in aplikacija zdaj obljubljata isto; starš ve, da ga po tednu ne čaka samodejno plačilo, ampak spi ljubljenček, ki se ob nakupu zbudi.
+**Za koga:** *starši* — »preizkusite pravo stvar 7 dni, brez kartice«; *vlagatelji* — en jasen brezplačni vstop namesto brezplačnega psa za vedno.
+
 ## 2026-12-11 — Brez nočnega alarma zaradi poznega kakca
 
 **Kaj:** avtomatski 12-tedenski preizkus je našel nepravičen primer: če je kuža naredil kakec tik pred spanjem, je staršu ponoči zasvetil alarm »Nujno«, čeprav otrok v tihih urah ne more nič narediti. David je izbral pravilo: ura alarma teče samo izven tihih ur, enako kot pri bolezni. Kakec ob 20:50 zdaj sproži alarm šele ob 7:50, če ga zjutraj nihče ne počisti.
