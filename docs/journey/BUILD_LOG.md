@@ -8,6 +8,16 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-17 — Google nam pošilja lastnike psov, zdaj jih tudi nagovorimo
+
+**Kaj:** Analiza Google Search Console: v dveh mesecih in pol 1.854 klikov in 588 tisoč prikazov, v prvi polovici decembra več kot v celem novembru. 80 % klikov pride na strani »Ali pes/mačka sme jesti …« (785 strani v 15 jezikih), ki so v Googlu na 5. do 9. mestu, a klikne le 0,6 % ljudi, ker je Google že pokazal cel odgovor. Opisi zdaj povedo sodbo in kaj je na strani (koliko je varno, znaki, kaj storiti), pojavno okno pa lastnike vpraša »Imate otroke? Naj vadijo skrb za ljubljenčka.«
+**Zakaj je pomembno:** Spletna stran že prinaša promet iz 15 držav brez oglasov; zdaj ga obračamo v prijave za aplikacijo.
+**Kako povedati:**
+- 📣 »Ali pes sme jesti datlje? 3.736 ljudi je to vprašalo Google in dobilo PetPrep.«
+- 💼 Organski promet raste iz meseca v mesec (november 856 klikov, prva polovica decembra 987) brez stroškov oglaševanja.
+- 🤝 Veterinarji in trgovine dobijo vir, ki ga starši že najdejo sami.
+- 👩 Odgovori na vprašanja o hrani za pse in mačke so v vašem jeziku in z viri.
+
 ## 2026-12-13 — PetPrep govori nemško
 
 **Kaj:** Aplikacija ima tretji jezik — nemščino za Avstrijo. Prevedenih je vseh 25 sklopov besedil aplikacije (vsak zaslon za otroka in starša), obvestila, certifikat odgovornosti, izvoz podatkov, 592 imen barv pasem, 46 vprašanj pri veterinarju in 30 oblik predmetov. Otroka nagovarjamo s »du«, starše s »Sie«; v besedilih so avstrijske besede (»Sackerl« za vrečko, »Jän.« za januar). Dejstva o pasmah ostajajo zaenkrat v angleščini.
