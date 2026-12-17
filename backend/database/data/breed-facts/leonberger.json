@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Leonberger needs more than 2 hours of exercise every day.",
-        "sl": "Leonberger potrebuje vsak dan več kot 2 uri gibanja."
+        "sl": "Leonberger potrebuje vsak dan več kot 2 uri gibanja.",
+        "de": "Hunde der Rasse Leonberger brauchen jeden Tag mehr als 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S780",
       "source_name": "The Royal Kennel Club (UK)",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The Leonberger's coat needs grooming once a week.",
-        "sl": "Leonberger potrebuje nego dlake enkrat na teden."
+        "sl": "Leonberger potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Leonberger braucht einmal pro Woche Pflege."
       },
       "why": null,
       "source_id": "S780",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "The Leonberger is a large dog breed.",
-        "sl": "Leonberger je velika pasma psov."
+        "sl": "Leonberger je velika pasma psov.",
+        "de": "Die Rasse Leonberger zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S780",
@@ -67,7 +71,8 @@
       "audience": "child",
       "title": {
         "en": "The Leonberger has a medium-length coat.",
-        "sl": "Leonberger ima srednje dolgo dlako."
+        "sl": "Leonberger ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Leonberger haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S780",
@@ -86,7 +91,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Leonberger reaches its adult weight at about 18–24 months.",
-        "sl": "Pes takšne velikosti, kot je leonberger, doseže odraslo težo pri približno 18–24 mesecih."
+        "sl": "Pes takšne velikosti, kot je leonberger, doseže odraslo težo pri približno 18–24 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Leonberger ist mit etwa 18–24 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

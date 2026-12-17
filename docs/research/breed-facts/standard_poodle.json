@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Poodle (Standard) needs up to 1 hour of exercise every day.",
-        "sl": "Veliki koder potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Veliki koder potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Pudel (Großpudel) brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S120",
       "source_name": "The Royal Kennel Club (UK)",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Poodle (Standard)'s coat needs grooming every day.",
-        "sl": "Veliki koder potrebuje nego dlake vsak dan."
+        "sl": "Veliki koder potrebuje nego dlake vsak dan.",
+        "de": "Das Fell der Rasse Pudel (Großpudel) braucht jeden Tag Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 7 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 7-mal pro Woche."
       },
       "source_id": "S120",
       "source_name": "The Royal Kennel Club (UK)",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Poodle (Standard) is a medium-sized dog breed.",
-        "sl": "Veliki koder je srednje velika pasma psov."
+        "sl": "Veliki koder je srednje velika pasma psov.",
+        "de": "Die Rasse Pudel (Großpudel) zählt zu den mittelgroßen Hunderassen."
       },
       "why": null,
       "source_id": "S120",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Poodle (Standard) has a medium-length coat.",
-        "sl": "Veliki koder ima srednje dolgo dlako."
+        "sl": "Veliki koder ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Pudel (Großpudel) haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S120",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "In the Poodle (Standard), males weigh 30–35 kg and females 21–32 kg.",
-        "sl": "Samci pasme veliki koder tehtajo 30–35 kg, samice 21–32 kg."
+        "sl": "Samci pasme veliki koder tehtajo 30–35 kg, samice 21–32 kg.",
+        "de": "Bei der Rasse Pudel (Großpudel) wiegen Rüden 30–35 kg und Hündinnen 21–32 kg."
       },
       "why": null,
       "source_id": "S122",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Poodle (Standard) usually lives more than 12 years.",
-        "sl": "Veliki koder običajno živi več kot 12 let."
+        "sl": "Veliki koder običajno živi več kot 12 let.",
+        "de": "Hunde der Rasse Pudel (Großpudel) leben meist mehr als 12 Jahre."
       },
       "why": null,
       "source_id": "S120",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Poodle (Standard) reaches its adult weight at about 15–18 months.",
-        "sl": "Pes takšne velikosti, kot je veliki koder, doseže odraslo težo pri približno 15–18 mesecih."
+        "sl": "Pes takšne velikosti, kot je veliki koder, doseže odraslo težo pri približno 15–18 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Pudel (Großpudel) ist mit etwa 15–18 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

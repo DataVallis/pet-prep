@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Siberian cat's coat needs grooming at least once a week.",
-        "sl": "Sibirska mačka potrebuje nego dlake vsaj enkrat na teden."
+        "sl": "Sibirska mačka potrebuje nego dlake vsaj enkrat na teden.",
+        "de": "Das Fell der Rasse Sibirische Katze braucht mindestens einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your cat once a week in the app.",
-        "sl": "Zato v aplikaciji svojo muco češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojo muco češeš enkrat na teden.",
+        "de": "Darum bürstest du deine Katze in der App einmal pro Woche."
       },
       "source_id": "C35",
       "source_name": "PetMD — Kristen Seymour; reviewed by Barri J. Morrison, DVM; updated 2023-05-01",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The Siberian cat usually lives 12 to 15 years.",
-        "sl": "Sibirska mačka običajno živi od 12 do 15 let."
+        "sl": "Sibirska mačka običajno živi od 12 do 15 let.",
+        "de": "Katzen der Rasse Sibirische Katze leben meist 12 bis 15 Jahre."
       },
       "why": null,
       "source_id": "C34",

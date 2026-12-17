@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Smooth Fox Terrier needs 1 hour of exercise every day.",
-        "sl": "Gladkodlaki foksterier potrebuje vsak dan 1 uro gibanja."
+        "sl": "Gladkodlaki foksterier potrebuje vsak dan 1 uro gibanja.",
+        "de": "Hunde der Rasse Foxterrier (Glatthaar) brauchen jeden Tag 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S873",
       "source_name": "PDSA",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Smooth Fox Terrier's coat needs grooming once a week.",
-        "sl": "Gladkodlaki foksterier potrebuje nego dlake enkrat na teden."
+        "sl": "Gladkodlaki foksterier potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Foxterrier (Glatthaar) braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S1071",
       "source_name": "PetMD — Sarah Kloepple, reviewed by Barri J. Morrison, DVM (updated Sep. 11, 2024)",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Smooth Fox Terrier is a small dog breed.",
-        "sl": "Gladkodlaki foksterier je majhna pasma psov."
+        "sl": "Gladkodlaki foksterier je majhna pasma psov.",
+        "de": "Die Rasse Foxterrier (Glatthaar) zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S1075",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Smooth Fox Terrier has a short coat.",
-        "sl": "Gladkodlaki foksterier ima kratko dlako."
+        "sl": "Gladkodlaki foksterier ima kratko dlako.",
+        "de": "Hunde der Rasse Foxterrier (Glatthaar) haben kurzes Fell."
       },
       "why": null,
       "source_id": "S1075",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "In the Smooth Fox Terrier, males weigh 7.5–8 kg.",
-        "sl": "Samec pasme gladkodlaki foksterier tehta 7,5–8 kg."
+        "sl": "Samec pasme gladkodlaki foksterier tehta 7,5–8 kg.",
+        "de": "Bei der Rasse Foxterrier (Glatthaar) wiegen Rüden 7,5–8 kg."
       },
       "why": null,
       "source_id": "S1070",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Smooth Fox Terrier reaches its adult weight at about 9–12 months.",
-        "sl": "Pes takšne velikosti, kot je gladkodlaki foksterier, doseže odraslo težo pri približno 9–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je gladkodlaki foksterier, doseže odraslo težo pri približno 9–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Foxterrier (Glatthaar) ist mit etwa 9–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

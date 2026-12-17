@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Hungarian Vizsla needs more than 2 hours of exercise every day.",
-        "sl": "Madžarski kratkodlaki ptičar potrebuje vsak dan več kot 2 uri gibanja."
+        "sl": "Madžarski kratkodlaki ptičar potrebuje vsak dan več kot 2 uri gibanja.",
+        "de": "Hunde der Rasse Magyar Vizsla brauchen jeden Tag mehr als 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S328",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Hungarian Vizsla's coat needs grooming once a week.",
-        "sl": "Madžarski kratkodlaki ptičar potrebuje nego dlake enkrat na teden."
+        "sl": "Madžarski kratkodlaki ptičar potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Magyar Vizsla braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S328",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Hungarian Vizsla is a large dog breed.",
-        "sl": "Madžarski kratkodlaki ptičar je velika pasma psov."
+        "sl": "Madžarski kratkodlaki ptičar je velika pasma psov.",
+        "de": "Die Rasse Magyar Vizsla zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S328",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Hungarian Vizsla has a short coat.",
-        "sl": "Madžarski kratkodlaki ptičar ima kratko dlako."
+        "sl": "Madžarski kratkodlaki ptičar ima kratko dlako.",
+        "de": "Hunde der Rasse Magyar Vizsla haben kurzes Fell."
       },
       "why": null,
       "source_id": "S328",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "In the Hungarian Vizsla, males are 58–64 cm tall at the withers.",
-        "sl": "Samec pasme madžarski kratkodlaki ptičar je v vihru visok 58–64 cm."
+        "sl": "Samec pasme madžarski kratkodlaki ptičar je v vihru visok 58–64 cm.",
+        "de": "Bei der Rasse Magyar Vizsla haben Rüden eine Schulterhöhe von 58–64 cm."
       },
       "why": null,
       "source_id": "S327",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Hungarian Vizsla weighs 20–30 kg.",
-        "sl": "Madžarski kratkodlaki ptičar tehta 20–30 kg."
+        "sl": "Madžarski kratkodlaki ptičar tehta 20–30 kg.",
+        "de": "Hunde der Rasse Magyar Vizsla wiegen 20–30 kg."
       },
       "why": null,
       "source_id": "S329",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "The Hungarian Vizsla usually lives more than 12 years.",
-        "sl": "Madžarski kratkodlaki ptičar običajno živi več kot 12 let."
+        "sl": "Madžarski kratkodlaki ptičar običajno živi več kot 12 let.",
+        "de": "Hunde der Rasse Magyar Vizsla leben meist mehr als 12 Jahre."
       },
       "why": null,
       "source_id": "S328",
@@ -146,7 +155,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Hungarian Vizsla reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je madžarski kratkodlaki ptičar, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je madžarski kratkodlaki ptičar, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Magyar Vizsla ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

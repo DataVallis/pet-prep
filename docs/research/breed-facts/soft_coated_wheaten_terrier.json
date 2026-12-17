@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Soft Coated Wheaten Terrier needs up to 1 hour of exercise every day.",
-        "sl": "Irski mehkodlaki pšenični terier potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Irski mehkodlaki pšenični terier potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Irish Soft Coated Wheaten Terrier brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S610",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Soft Coated Wheaten Terrier's coat needs grooming every day.",
-        "sl": "Irski mehkodlaki pšenični terier potrebuje nego dlake vsak dan."
+        "sl": "Irski mehkodlaki pšenični terier potrebuje nego dlake vsak dan.",
+        "de": "Das Fell der Rasse Irish Soft Coated Wheaten Terrier braucht jeden Tag Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 7 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 7-mal pro Woche."
       },
       "source_id": "S610",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Soft Coated Wheaten Terrier is a medium-sized dog breed.",
-        "sl": "Irski mehkodlaki pšenični terier je srednje velika pasma psov."
+        "sl": "Irski mehkodlaki pšenični terier je srednje velika pasma psov.",
+        "de": "Die Rasse Irish Soft Coated Wheaten Terrier zählt zu den mittelgroßen Hunderassen."
       },
       "why": null,
       "source_id": "S610",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Soft Coated Wheaten Terrier has a medium-length coat.",
-        "sl": "Irski mehkodlaki pšenični terier ima srednje dolgo dlako."
+        "sl": "Irski mehkodlaki pšenični terier ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Irish Soft Coated Wheaten Terrier haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S610",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Soft Coated Wheaten Terrier reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je irski mehkodlaki pšenični terier, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je irski mehkodlaki pšenični terier, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Irish Soft Coated Wheaten Terrier ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

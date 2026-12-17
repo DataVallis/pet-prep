@@ -7,7 +7,8 @@
       "audience": "child",
       "title": {
         "en": "The Akita is a large dog breed.",
-        "sl": "Ameriška akita je velika pasma psov."
+        "sl": "Ameriška akita je velika pasma psov.",
+        "de": "Die Rasse Akita zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S508",
@@ -26,7 +27,8 @@
       "audience": "child",
       "title": {
         "en": "The Akita has a short coat.",
-        "sl": "Ameriška akita ima kratko dlako."
+        "sl": "Ameriška akita ima kratko dlako.",
+        "de": "Hunde der Rasse Akita haben kurzes Fell."
       },
       "why": null,
       "source_id": "S508",
@@ -45,7 +47,8 @@
       "audience": "child",
       "title": {
         "en": "In the Akita, males are 66–71 cm tall at the withers.",
-        "sl": "Samec pasme ameriška akita je v vihru visok 66–71 cm."
+        "sl": "Samec pasme ameriška akita je v vihru visok 66–71 cm.",
+        "de": "Bei der Rasse Akita haben Rüden eine Schulterhöhe von 66–71 cm."
       },
       "why": null,
       "source_id": "S507",
@@ -64,7 +67,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Akita reaches its adult weight at about 15–18 months.",
-        "sl": "Pes takšne velikosti, kot je ameriška akita, doseže odraslo težo pri približno 15–18 mesecih."
+        "sl": "Pes takšne velikosti, kot je ameriška akita, doseže odraslo težo pri približno 15–18 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Akita ist mit etwa 15–18 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

@@ -27,6 +27,8 @@ use Illuminate\Support\Carbon;
  * @property string $title_sl
  * @property string|null $why_en
  * @property string|null $why_sl
+ * @property string|null $title_de German translation (M6-L02) — not content, outside the hash
+ * @property string|null $why_de
  * @property string $source_id
  * @property string $source_name
  * @property string $source_url
@@ -58,7 +60,7 @@ class BreedFact extends Model
      * @var list<string>
      */
     protected $fillable = [
-        'key', 'breed', 'category', 'audience', 'title_en', 'title_sl', 'why_en', 'why_sl',
+        'key', 'breed', 'category', 'audience', 'title_en', 'title_sl', 'why_en', 'why_sl', 'title_de', 'why_de',
         'source_id', 'source_name', 'source_url', 'quote', 'game_rule_key', 'sort',
         'status', 'verified_by', 'approved_by', 'approved_at', 'content_hash',
     ];
@@ -120,15 +122,24 @@ class BreedFact extends Model
         return filled($this->source_id) && filled($this->source_name) && filled($this->source_url) && filled($this->quote);
     }
 
-    /** The title in a supported language (en default). */
+    /** The title in a supported language (en default; German falls back to English until translated). */
     public function titleIn(string $locale): string
     {
-        return $locale === 'sl' ? $this->title_sl : $this->title_en;
+        return match ($locale) {
+            'sl' => $this->title_sl,
+            'de' => $this->title_de ?? $this->title_en,
+            default => $this->title_en,
+        };
     }
 
+    /** `why` in the same language as titleIn() — a German title never comes with an English why. */
     public function whyIn(string $locale): ?string
     {
-        return $locale === 'sl' ? $this->why_sl : $this->why_en;
+        return match ($locale) {
+            'sl' => $this->why_sl,
+            'de' => $this->title_de !== null && $this->why_de !== null ? $this->why_de : $this->why_en,
+            default => $this->why_en,
+        };
     }
 
     /**

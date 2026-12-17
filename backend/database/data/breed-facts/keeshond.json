@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Keeshond needs up to 1 hour of exercise every day.",
-        "sl": "Keeshond potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Keeshond potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Wolfsspitz (Keeshond) brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S709",
       "source_name": "PDSA",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Keeshond's coat needs grooming every day.",
-        "sl": "Keeshond potrebuje nego dlake vsak dan."
+        "sl": "Keeshond potrebuje nego dlake vsak dan.",
+        "de": "Das Fell der Rasse Wolfsspitz (Keeshond) braucht jeden Tag Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 7 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 7-mal pro Woche."
       },
       "source_id": "S709",
       "source_name": "PDSA",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Keeshond is a medium-sized dog breed.",
-        "sl": "Keeshond je srednje velika pasma psov."
+        "sl": "Keeshond je srednje velika pasma psov.",
+        "de": "Die Rasse Wolfsspitz (Keeshond) zählt zu den mittelgroßen Hunderassen."
       },
       "why": null,
       "source_id": "S709",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Keeshond has a medium-length coat.",
-        "sl": "Keeshond ima srednje dolgo dlako."
+        "sl": "Keeshond ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Wolfsspitz (Keeshond) haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S709",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Keeshond weighs 16–20 kg.",
-        "sl": "Keeshond tehta 16–20 kg."
+        "sl": "Keeshond tehta 16–20 kg.",
+        "de": "Hunde der Rasse Wolfsspitz (Keeshond) wiegen 16–20 kg."
       },
       "why": null,
       "source_id": "S709",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Keeshond usually lives more than 10 years.",
-        "sl": "Keeshond običajno živi več kot 10 let."
+        "sl": "Keeshond običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Wolfsspitz (Keeshond) leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S709",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Keeshond reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je keeshond, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je keeshond, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Wolfsspitz (Keeshond) ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

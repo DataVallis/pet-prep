@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Pekingese needs 30 minutes of exercise every day.",
-        "sl": "Pekinezer potrebuje vsak dan 30 minut gibanja."
+        "sl": "Pekinezer potrebuje vsak dan 30 minut gibanja.",
+        "de": "Hunde der Rasse Pekinese brauchen jeden Tag 30 Minuten Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 3,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 3.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 3.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 3.000 Schritte."
       },
       "source_id": "S693",
       "source_name": "PDSA",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Pekingese's coat needs grooming every day.",
-        "sl": "Pekinezer potrebuje nego dlake vsak dan."
+        "sl": "Pekinezer potrebuje nego dlake vsak dan.",
+        "de": "Das Fell der Rasse Pekinese braucht jeden Tag Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 7 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 7-mal pro Woche."
       },
       "source_id": "S693",
       "source_name": "PDSA",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Pekingese is a small dog breed.",
-        "sl": "Pekinezer je majhna pasma psov."
+        "sl": "Pekinezer je majhna pasma psov.",
+        "de": "Die Rasse Pekinese zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S693",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Pekingese has a long coat.",
-        "sl": "Pekinezer ima dolgo dlako."
+        "sl": "Pekinezer ima dolgo dlako.",
+        "de": "Hunde der Rasse Pekinese haben langes Fell."
       },
       "why": null,
       "source_id": "S693",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Pekingese is 15–22 cm tall at the withers.",
-        "sl": "Psi pasme pekinezer so v vihru visoki 15–22 cm."
+        "sl": "Psi pasme pekinezer so v vihru visoki 15–22 cm.",
+        "de": "Hunde der Rasse Pekinese haben eine Schulterhöhe von 15–22 cm."
       },
       "why": null,
       "source_id": "S693",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Pekingese usually lives more than 12 years.",
-        "sl": "Pekinezer običajno živi več kot 12 let."
+        "sl": "Pekinezer običajno živi več kot 12 let.",
+        "de": "Hunde der Rasse Pekinese leben meist mehr als 12 Jahre."
       },
       "why": null,
       "source_id": "S693",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Pekingese reaches its adult weight at about 8–12 months.",
-        "sl": "Pes takšne velikosti, kot je pekinezer, doseže odraslo težo pri približno 8–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je pekinezer, doseže odraslo težo pri približno 8–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Pekinese ist mit etwa 8–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

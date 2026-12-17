@@ -220,6 +220,31 @@ describe('import', function () {
         expect(BreedFact::where('key', 'border_collie-003')->sole())->status->toBe(BreedFactStatus::Draft)->verified_by->toBeNull();
     });
 
+    it('writes a German translation without touching the review (German is not content, M6-L02)', function () {
+        bfiImport(bfiDir())->assertSuccessful();
+        $admin = User::factory()->create(['role' => 'parent', 'is_superadmin' => true]);
+        $fact = BreedFact::where('key', 'border_collie-001')->sole();
+        app(BreedFactReviewService::class)->approve($fact, $admin);
+        $hash = $fact->fresh()->content_hash;
+
+        $german = function (array $d) {
+            $d['facts'][0]['title']['de'] = 'Ein Border Collie braucht jeden Tag mehr als zwei Stunden Bewegung.';
+            $d['facts'][0]['why']['de'] = 'Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte.';
+
+            return $d;
+        };
+        bfiImport(bfiDir($german))->expectsOutputToContain('1 German translation(s) written (status unchanged)')->assertSuccessful();
+        expect($fact->fresh())->status->toBe(BreedFactStatus::Approved)->approved_by->toBe($admin->id)
+            ->content_hash->toBe($hash)
+            ->title_de->toBe('Ein Border Collie braucht jeden Tag mehr als zwei Stunden Bewegung.')
+            ->why_de->toBe('Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte.');
+
+        // Idempotent; a file without `de` keeps the stored translation.
+        bfiImport(bfiDir($german))->expectsOutputToContain('3 unchanged')->assertSuccessful();
+        bfiImport(bfiDir())->expectsOutputToContain('3 unchanged')->assertSuccessful();
+        expect($fact->fresh()->title_de)->not->toBeNull();
+    });
+
     it('changes the order without re-opening the review (sort is not content)', function () {
         bfiImport(bfiDir())->assertSuccessful();
         $admin = User::factory()->create(['role' => 'parent', 'is_superadmin' => true]);
@@ -402,10 +427,30 @@ describe('import', function () {
             return $d;
         }, 'border_collie-001: unknown key(s): verifed_by'],
         'unknown language' => [function ($d) {
-            $d['facts'][0]['title']['de'] = 'Hund';
+            $d['facts'][0]['title']['fr'] = 'Chien';
 
             return $d;
-        }, 'title: unknown language key(s): de'],
+        }, 'title: unknown language key(s): fr'],
+        'German title too long' => [function ($d) {
+            $d['facts'][1]['title']['de'] = str_repeat('a', 121);
+
+            return $d;
+        }, 'title.de is longer than 120 characters'],
+        'empty German title' => [function ($d) {
+            $d['facts'][1]['title']['de'] = ' ';
+
+            return $d;
+        }, 'title.de must be a non-empty string when given'],
+        'German title without German why' => [function ($d) {
+            $d['facts'][0]['title']['de'] = 'Ein Border Collie braucht viel Bewegung.';
+
+            return $d;
+        }, 'why.de is required when title.de and why are given'],
+        'German why without German title' => [function ($d) {
+            $d['facts'][0]['why']['de'] = 'Darum gehst du viel spazieren.';
+
+            return $d;
+        }, 'why.de needs title.de'],
         'bad verified_hash' => [function ($d) {
             $d['facts'][0]['verified_hash'] = 'ABC';
 

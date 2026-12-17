@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The French Bulldog needs up to 1 hour of exercise every day.",
-        "sl": "Francoski buldog potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Francoski buldog potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Französische Bulldogge brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S78",
       "source_name": "The Royal Kennel Club (UK)",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The French Bulldog's coat needs grooming once a week.",
-        "sl": "Francoski buldog potrebuje nego dlake enkrat na teden."
+        "sl": "Francoski buldog potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Französische Bulldogge braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S78",
       "source_name": "The Royal Kennel Club (UK)",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The French Bulldog is a small dog breed.",
-        "sl": "Francoski buldog je majhna pasma psov."
+        "sl": "Francoski buldog je majhna pasma psov.",
+        "de": "Die Rasse Französische Bulldogge zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S78",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The French Bulldog comes from France.",
-        "sl": "Francoski buldog izvira iz Francije."
+        "sl": "Francoski buldog izvira iz Francije.",
+        "de": "Die Rasse Französische Bulldogge stammt aus Frankreich."
       },
       "why": null,
       "source_id": "S77",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The French Bulldog has a short coat.",
-        "sl": "Francoski buldog ima kratko dlako."
+        "sl": "Francoski buldog ima kratko dlako.",
+        "de": "Hunde der Rasse Französische Bulldogge haben kurzes Fell."
       },
       "why": null,
       "source_id": "S78",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "In the French Bulldog, males are 27–35 cm tall at the withers and females 24–32 cm.",
-        "sl": "Samci pasme francoski buldog so v vihru visoki 27–35 cm, samice 24–32 cm."
+        "sl": "Samci pasme francoski buldog so v vihru visoki 27–35 cm, samice 24–32 cm.",
+        "de": "Bei der Rasse Französische Bulldogge haben Rüden eine Schulterhöhe von 27–35 cm, Hündinnen von 24–32 cm."
       },
       "why": null,
       "source_id": "S76",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "In the French Bulldog, males weigh 9–14 kg and females 8–13 kg.",
-        "sl": "Samci pasme francoski buldog tehtajo 9–14 kg, samice 8–13 kg."
+        "sl": "Samci pasme francoski buldog tehtajo 9–14 kg, samice 8–13 kg.",
+        "de": "Bei der Rasse Französische Bulldogge wiegen Rüden 9–14 kg und Hündinnen 8–13 kg."
       },
       "why": null,
       "source_id": "S76",

@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Pyrenean Mountain Dog needs up to 1 hour of exercise every day.",
-        "sl": "Pirenejski gorski pes potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Pirenejski gorski pes potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Pyrenäen-Berghund brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S600",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Pyrenean Mountain Dog's coat needs grooming more than once a week.",
-        "sl": "Pirenejski gorski pes potrebuje nego dlake več kot enkrat na teden."
+        "sl": "Pirenejski gorski pes potrebuje nego dlake več kot enkrat na teden.",
+        "de": "Das Fell der Rasse Pyrenäen-Berghund braucht mehr als einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog twice a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš dvakrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš dvakrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App zweimal pro Woche."
       },
       "source_id": "S600",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Pyrenean Mountain Dog is a large dog breed.",
-        "sl": "Pirenejski gorski pes je velika pasma psov."
+        "sl": "Pirenejski gorski pes je velika pasma psov.",
+        "de": "Die Rasse Pyrenäen-Berghund zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S600",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Pyrenean Mountain Dog has a medium-length coat.",
-        "sl": "Pirenejski gorski pes ima srednje dolgo dlako."
+        "sl": "Pirenejski gorski pes ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Pyrenäen-Berghund haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S600",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Pyrenean Mountain Dog reaches its adult weight at about 18–24 months.",
-        "sl": "Pes takšne velikosti, kot je pirenejski gorski pes, doseže odraslo težo pri približno 18–24 mesecih."
+        "sl": "Pes takšne velikosti, kot je pirenejski gorski pes, doseže odraslo težo pri približno 18–24 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Pyrenäen-Berghund ist mit etwa 18–24 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

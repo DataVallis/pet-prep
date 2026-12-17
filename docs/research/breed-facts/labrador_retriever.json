@@ -7,7 +7,8 @@
       "audience": "child",
       "title": {
         "en": "The Labrador Retriever needs more than 2 hours of exercise every day.",
-        "sl": "Labradorec potrebuje vsak dan več kot 2 uri gibanja."
+        "sl": "Labradorec potrebuje vsak dan več kot 2 uri gibanja.",
+        "de": "Hunde der Rasse Labrador Retriever brauchen jeden Tag mehr als 2 Stunden Bewegung."
       },
       "why": null,
       "source_id": "S50",
@@ -26,11 +27,13 @@
       "audience": "child",
       "title": {
         "en": "The Labrador Retriever's coat needs grooming once a week.",
-        "sl": "Labradorec potrebuje nego dlake enkrat na teden."
+        "sl": "Labradorec potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Labrador Retriever braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S50",
       "source_name": "The Royal Kennel Club (UK)",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "The Labrador Retriever is a large dog breed.",
-        "sl": "Labradorec je velika pasma psov."
+        "sl": "Labradorec je velika pasma psov.",
+        "de": "Die Rasse Labrador Retriever zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S50",
@@ -67,7 +71,8 @@
       "audience": "child",
       "title": {
         "en": "The Labrador Retriever has a short coat.",
-        "sl": "Labradorec ima kratko dlako."
+        "sl": "Labradorec ima kratko dlako.",
+        "de": "Hunde der Rasse Labrador Retriever haben kurzes Fell."
       },
       "why": null,
       "source_id": "S50",
@@ -86,7 +91,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Labrador Retriever reaches its adult weight at about 15–18 months.",
-        "sl": "Pes takšne velikosti, kot je labradorec, doseže odraslo težo pri približno 15–18 mesecih."
+        "sl": "Pes takšne velikosti, kot je labradorec, doseže odraslo težo pri približno 15–18 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Labrador Retriever ist mit etwa 15–18 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

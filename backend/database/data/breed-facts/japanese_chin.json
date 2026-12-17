@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Japanese Chin needs up to 30 minutes of exercise every day.",
-        "sl": "Japonski čin potrebuje vsak dan do 30 minut gibanja."
+        "sl": "Japonski čin potrebuje vsak dan do 30 minut gibanja.",
+        "de": "Hunde der Rasse Japan Chin brauchen jeden Tag bis zu 30 Minuten Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 3,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 3.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 3.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 3.000 Schritte."
       },
       "source_id": "S805",
       "source_name": "The Royal Kennel Club (UK)",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Japanese Chin's coat needs grooming more than once a week.",
-        "sl": "Japonski čin potrebuje nego dlake več kot enkrat na teden."
+        "sl": "Japonski čin potrebuje nego dlake več kot enkrat na teden.",
+        "de": "Das Fell der Rasse Japan Chin braucht mehr als einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog twice a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš dvakrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš dvakrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App zweimal pro Woche."
       },
       "source_id": "S805",
       "source_name": "The Royal Kennel Club (UK)",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Japanese Chin has a medium-length coat.",
-        "sl": "Japonski čin ima srednje dolgo dlako."
+        "sl": "Japonski čin ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Japan Chin haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S805",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Japanese Chin reaches its adult weight at about 8–12 months.",
-        "sl": "Pes takšne velikosti, kot je japonski čin, doseže odraslo težo pri približno 8–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je japonski čin, doseže odraslo težo pri približno 8–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Japan Chin ist mit etwa 8–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

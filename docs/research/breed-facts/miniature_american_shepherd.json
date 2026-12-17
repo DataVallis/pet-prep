@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Miniature American Shepherd needs at least 1 hour of exercise every day.",
-        "sl": "Mali ameriški ovčar potrebuje vsak dan vsaj 1 uro gibanja."
+        "sl": "Mali ameriški ovčar potrebuje vsak dan vsaj 1 uro gibanja.",
+        "de": "Hunde der Rasse Miniature American Shepherd brauchen jeden Tag mindestens 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S269",
       "source_name": "PetMD — Michelle Diener, DVM; reviewed by Sarah Wooten, DVM (updated 2026-09-29)",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The Miniature American Shepherd is a small dog breed.",
-        "sl": "Mali ameriški ovčar je majhna pasma psov."
+        "sl": "Mali ameriški ovčar je majhna pasma psov.",
+        "de": "Die Rasse Miniature American Shepherd zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S265",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "The Miniature American Shepherd usually lives 12 to 13 years.",
-        "sl": "Mali ameriški ovčar običajno živi od 12 do 13 let."
+        "sl": "Mali ameriški ovčar običajno živi od 12 do 13 let.",
+        "de": "Hunde der Rasse Miniature American Shepherd leben meist 12 bis 13 Jahre."
       },
       "why": null,
       "source_id": "S269",
@@ -67,7 +71,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Miniature American Shepherd reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je mali ameriški ovčar, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je mali ameriški ovčar, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Miniature American Shepherd ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

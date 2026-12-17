@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Staffordshire Bull Terrier needs up to 1 hour of exercise every day.",
-        "sl": "Stafordširski bulterier potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Stafordširski bulterier potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Staffordshire Bull Terrier brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S538",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Staffordshire Bull Terrier's coat needs grooming once a week.",
-        "sl": "Stafordširski bulterier potrebuje nego dlake enkrat na teden."
+        "sl": "Stafordširski bulterier potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Staffordshire Bull Terrier braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S538",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Staffordshire Bull Terrier is a small dog breed.",
-        "sl": "Stafordširski bulterier je majhna pasma psov."
+        "sl": "Stafordširski bulterier je majhna pasma psov.",
+        "de": "Die Rasse Staffordshire Bull Terrier zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S538",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Staffordshire Bull Terrier has a short coat.",
-        "sl": "Stafordširski bulterier ima kratko dlako."
+        "sl": "Stafordširski bulterier ima kratko dlako.",
+        "de": "Hunde der Rasse Staffordshire Bull Terrier haben kurzes Fell."
       },
       "why": null,
       "source_id": "S538",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Staffordshire Bull Terrier is 35.5–40.5 cm tall at the withers.",
-        "sl": "Psi pasme stafordširski bulterier so v vihru visoki 35,5–40,5 cm."
+        "sl": "Psi pasme stafordširski bulterier so v vihru visoki 35,5–40,5 cm.",
+        "de": "Hunde der Rasse Staffordshire Bull Terrier haben eine Schulterhöhe von 35,5–40,5 cm."
       },
       "why": null,
       "source_id": "S537",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "In the Staffordshire Bull Terrier, males weigh 12.7–17 kg.",
-        "sl": "Samec pasme stafordširski bulterier tehta 12,7–17 kg."
+        "sl": "Samec pasme stafordširski bulterier tehta 12,7–17 kg.",
+        "de": "Bei der Rasse Staffordshire Bull Terrier wiegen Rüden 12,7–17 kg."
       },
       "why": null,
       "source_id": "S537",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "The Staffordshire Bull Terrier usually lives more than 12 years.",
-        "sl": "Stafordširski bulterier običajno živi več kot 12 let."
+        "sl": "Stafordširski bulterier običajno živi več kot 12 let.",
+        "de": "Hunde der Rasse Staffordshire Bull Terrier leben meist mehr als 12 Jahre."
       },
       "why": null,
       "source_id": "S538",
@@ -146,7 +155,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Staffordshire Bull Terrier reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je stafordširski bulterier, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je stafordširski bulterier, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Staffordshire Bull Terrier ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

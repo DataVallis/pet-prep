@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Nova Scotia Duck Tolling Retriever needs up to 1 hour of exercise every day.",
-        "sl": "Novoškotski prinašalec potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Novoškotski prinašalec potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Nova Scotia Duck Tolling Retriever brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S578",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Nova Scotia Duck Tolling Retriever's coat needs grooming more than once a week.",
-        "sl": "Novoškotski prinašalec potrebuje nego dlake več kot enkrat na teden."
+        "sl": "Novoškotski prinašalec potrebuje nego dlake več kot enkrat na teden.",
+        "de": "Das Fell der Rasse Nova Scotia Duck Tolling Retriever braucht mehr als einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog twice a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš dvakrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš dvakrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App zweimal pro Woche."
       },
       "source_id": "S578",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Nova Scotia Duck Tolling Retriever is a medium-sized dog breed.",
-        "sl": "Novoškotski prinašalec je srednje velika pasma psov."
+        "sl": "Novoškotski prinašalec je srednje velika pasma psov.",
+        "de": "Die Rasse Nova Scotia Duck Tolling Retriever zählt zu den mittelgroßen Hunderassen."
       },
       "why": null,
       "source_id": "S578",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Nova Scotia Duck Tolling Retriever has a medium-length coat.",
-        "sl": "Novoškotski prinašalec ima srednje dolgo dlako."
+        "sl": "Novoškotski prinašalec ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Nova Scotia Duck Tolling Retriever haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S578",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "In the Nova Scotia Duck Tolling Retriever, males weigh 20–23 kg and females 17–20 kg.",
-        "sl": "Samci pasme novoškotski prinašalec tehtajo 20–23 kg, samice 17–20 kg."
+        "sl": "Samci pasme novoškotski prinašalec tehtajo 20–23 kg, samice 17–20 kg.",
+        "de": "Bei der Rasse Nova Scotia Duck Tolling Retriever wiegen Rüden 20–23 kg und Hündinnen 17–20 kg."
       },
       "why": null,
       "source_id": "S577",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Nova Scotia Duck Tolling Retriever reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je novoškotski prinašalec, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je novoškotski prinašalec, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Nova Scotia Duck Tolling Retriever ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

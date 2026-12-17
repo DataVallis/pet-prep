@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Manchester Terrier needs up to 1 hour of exercise every day.",
-        "sl": "Manchesterski terier potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Manchesterski terier potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Manchester Terrier brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S889",
       "source_name": "PDSA",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Manchester Terrier's coat needs grooming once a week.",
-        "sl": "Manchesterski terier potrebuje nego dlake enkrat na teden."
+        "sl": "Manchesterski terier potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Manchester Terrier braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S889",
       "source_name": "PDSA",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Manchester Terrier is a medium-sized dog breed.",
-        "sl": "Manchesterski terier je srednje velika pasma psov."
+        "sl": "Manchesterski terier je srednje velika pasma psov.",
+        "de": "Die Rasse Manchester Terrier zählt zu den mittelgroßen Hunderassen."
       },
       "why": null,
       "source_id": "S889",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Manchester Terrier has a short coat.",
-        "sl": "Manchesterski terier ima kratko dlako."
+        "sl": "Manchesterski terier ima kratko dlako.",
+        "de": "Hunde der Rasse Manchester Terrier haben kurzes Fell."
       },
       "why": null,
       "source_id": "S889",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Manchester Terrier weighs 5.5–10 kg.",
-        "sl": "Manchesterski terier tehta 5,5–10 kg."
+        "sl": "Manchesterski terier tehta 5,5–10 kg.",
+        "de": "Hunde der Rasse Manchester Terrier wiegen 5,5–10 kg."
       },
       "why": null,
       "source_id": "S892",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Manchester Terrier usually lives more than 12 years.",
-        "sl": "Manchesterski terier običajno živi več kot 12 let."
+        "sl": "Manchesterski terier običajno živi več kot 12 let.",
+        "de": "Hunde der Rasse Manchester Terrier leben meist mehr als 12 Jahre."
       },
       "why": null,
       "source_id": "S889",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Manchester Terrier reaches its adult weight at about 9–12 months.",
-        "sl": "Pes takšne velikosti, kot je manchesterski terier, doseže odraslo težo pri približno 9–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je manchesterski terier, doseže odraslo težo pri približno 9–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Manchester Terrier ist mit etwa 9–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Samoyed needs at least 2 hours of exercise every day.",
-        "sl": "Samojed potrebuje vsak dan vsaj 2 uri gibanja."
+        "sl": "Samojed potrebuje vsak dan vsaj 2 uri gibanja.",
+        "de": "Hunde der Rasse Samojede brauchen jeden Tag mindestens 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S467",
       "source_name": "PDSA",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The Samoyed is a medium-sized dog breed.",
-        "sl": "Samojed je srednje velika pasma psov."
+        "sl": "Samojed je srednje velika pasma psov.",
+        "de": "Die Rasse Samojede zählt zu den mittelgroßen Hunderassen."
       },
       "why": null,
       "source_id": "S467",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "The Samoyed comes from Russia.",
-        "sl": "Samojed izvira iz Rusije."
+        "sl": "Samojed izvira iz Rusije.",
+        "de": "Die Rasse Samojede stammt aus Russland."
       },
       "why": null,
       "source_id": "S463",
@@ -67,7 +71,8 @@
       "audience": "child",
       "title": {
         "en": "The Samoyed weighs 16–29 kg.",
-        "sl": "Samojed tehta 16–29 kg."
+        "sl": "Samojed tehta 16–29 kg.",
+        "de": "Hunde der Rasse Samojede wiegen 16–29 kg."
       },
       "why": null,
       "source_id": "S467",
@@ -86,7 +91,8 @@
       "audience": "child",
       "title": {
         "en": "The Samoyed usually lives more than 10 years.",
-        "sl": "Samojed običajno živi več kot 10 let."
+        "sl": "Samojed običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Samojede leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S467",
@@ -105,7 +111,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Samoyed reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je samojed, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je samojed, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Samojede ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

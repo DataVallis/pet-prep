@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Airedale Terrier needs up to 1 hour of exercise every day.",
-        "sl": "Airedalski terier potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Airedalski terier potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Airedale Terrier brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S547",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Airedale Terrier's coat needs grooming every day.",
-        "sl": "Airedalski terier potrebuje nego dlake vsak dan."
+        "sl": "Airedalski terier potrebuje nego dlake vsak dan.",
+        "de": "Das Fell der Rasse Airedale Terrier braucht jeden Tag Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 7 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 7-mal pro Woche."
       },
       "source_id": "S547",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Airedale Terrier is a large dog breed.",
-        "sl": "Airedalski terier je velika pasma psov."
+        "sl": "Airedalski terier je velika pasma psov.",
+        "de": "Die Rasse Airedale Terrier zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S547",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Airedale Terrier has a medium-length coat.",
-        "sl": "Airedalski terier ima srednje dolgo dlako."
+        "sl": "Airedalski terier ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Airedale Terrier haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S547",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Airedale Terrier usually lives more than 10 years.",
-        "sl": "Airedalski terier običajno živi več kot 10 let."
+        "sl": "Airedalski terier običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Airedale Terrier leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S547",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Airedale Terrier reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je airedalski terier, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je airedalski terier, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Airedale Terrier ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

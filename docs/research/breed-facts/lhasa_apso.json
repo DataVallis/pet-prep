@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Lhasa Apso needs up to 1 hour of exercise every day.",
-        "sl": "Lhasa apso potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Lhasa apso potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Lhasa Apso brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S740",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Lhasa Apso's coat needs grooming every day.",
-        "sl": "Lhasa apso potrebuje nego dlake vsak dan."
+        "sl": "Lhasa apso potrebuje nego dlake vsak dan.",
+        "de": "Das Fell der Rasse Lhasa Apso braucht jeden Tag Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 7 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 7-mal pro Woche."
       },
       "source_id": "S740",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Lhasa Apso is a small dog breed.",
-        "sl": "Lhasa apso je majhna pasma psov."
+        "sl": "Lhasa apso je majhna pasma psov.",
+        "de": "Die Rasse Lhasa Apso zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S740",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Lhasa Apso has a long coat.",
-        "sl": "Lhasa apso ima dolgo dlako."
+        "sl": "Lhasa apso ima dolgo dlako.",
+        "de": "Hunde der Rasse Lhasa Apso haben langes Fell."
       },
       "why": null,
       "source_id": "S740",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Lhasa Apso usually lives more than 12 years.",
-        "sl": "Lhasa apso običajno živi več kot 12 let."
+        "sl": "Lhasa apso običajno živi več kot 12 let.",
+        "de": "Hunde der Rasse Lhasa Apso leben meist mehr als 12 Jahre."
       },
       "why": null,
       "source_id": "S740",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Lhasa Apso reaches its adult weight at about 9–12 months.",
-        "sl": "Pes takšne velikosti, kot je lhasa apso, doseže odraslo težo pri približno 9–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je lhasa apso, doseže odraslo težo pri približno 9–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Lhasa Apso ist mit etwa 9–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

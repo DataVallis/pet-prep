@@ -7,7 +7,8 @@
       "audience": "child",
       "title": {
         "en": "The Mastiff is a large dog breed.",
-        "sl": "Angleški mastif je velika pasma psov."
+        "sl": "Angleški mastif je velika pasma psov.",
+        "de": "Die Rasse Mastiff zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S370",
@@ -26,7 +27,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Mastiff reaches its adult weight at about 18–24 months.",
-        "sl": "Pes takšne velikosti, kot je angleški mastif, doseže odraslo težo pri približno 18–24 mesecih."
+        "sl": "Pes takšne velikosti, kot je angleški mastif, doseže odraslo težo pri približno 18–24 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Mastiff ist mit etwa 18–24 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

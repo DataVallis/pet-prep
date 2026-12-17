@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The American Hairless Terrier needs 20 minutes of exercise every day.",
-        "sl": "Ameriški goli terier potrebuje vsak dan 20 minut gibanja."
+        "sl": "Ameriški goli terier potrebuje vsak dan 20 minut gibanja.",
+        "de": "Hunde der Rasse American Hairless Terrier brauchen jeden Tag 20 Minuten Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 2,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 2.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 2.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 2.000 Schritte."
       },
       "source_id": "S973",
       "source_name": "Dogs NSW",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The American Hairless Terrier is a small dog breed.",
-        "sl": "Ameriški goli terier je majhna pasma psov."
+        "sl": "Ameriški goli terier je majhna pasma psov.",
+        "de": "Die Rasse American Hairless Terrier zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S973",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "The American Hairless Terrier usually lives 14 to 16 years.",
-        "sl": "Ameriški goli terier običajno živi od 14 do 16 let."
+        "sl": "Ameriški goli terier običajno živi od 14 do 16 let.",
+        "de": "Hunde der Rasse American Hairless Terrier leben meist 14 bis 16 Jahre."
       },
       "why": null,
       "source_id": "S971",
@@ -67,7 +71,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the American Hairless Terrier reaches its adult weight at about 9–12 months.",
-        "sl": "Pes takšne velikosti, kot je ameriški goli terier, doseže odraslo težo pri približno 9–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je ameriški goli terier, doseže odraslo težo pri približno 9–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse American Hairless Terrier ist mit etwa 9–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

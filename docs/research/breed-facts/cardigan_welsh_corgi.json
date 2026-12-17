@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Cardigan Welsh Corgi needs up to 1 hour of exercise every day.",
-        "sl": "Welsh corgi cardigan potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Welsh corgi cardigan potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Welsh Corgi Cardigan brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S515",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Cardigan Welsh Corgi's coat needs grooming more than once a week.",
-        "sl": "Welsh corgi cardigan potrebuje nego dlake več kot enkrat na teden."
+        "sl": "Welsh corgi cardigan potrebuje nego dlake več kot enkrat na teden.",
+        "de": "Das Fell der Rasse Welsh Corgi Cardigan braucht mehr als einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 3 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 3-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 3-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 3-mal pro Woche."
       },
       "source_id": "S515",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Cardigan Welsh Corgi is a small dog breed.",
-        "sl": "Welsh corgi cardigan je majhna pasma psov."
+        "sl": "Welsh corgi cardigan je majhna pasma psov.",
+        "de": "Die Rasse Welsh Corgi Cardigan zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S515",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Cardigan Welsh Corgi comes from Great Britain.",
-        "sl": "Welsh corgi cardigan izvira iz Velike Britanije."
+        "sl": "Welsh corgi cardigan izvira iz Velike Britanije.",
+        "de": "Die Rasse Welsh Corgi Cardigan stammt aus Großbritannien."
       },
       "why": null,
       "source_id": "S513",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Cardigan Welsh Corgi has a short coat.",
-        "sl": "Welsh corgi cardigan ima kratko dlako."
+        "sl": "Welsh corgi cardigan ima kratko dlako.",
+        "de": "Hunde der Rasse Welsh Corgi Cardigan haben kurzes Fell."
       },
       "why": null,
       "source_id": "S515",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Cardigan Welsh Corgi usually lives more than 12 years.",
-        "sl": "Welsh corgi cardigan običajno živi več kot 12 let."
+        "sl": "Welsh corgi cardigan običajno živi več kot 12 let.",
+        "de": "Hunde der Rasse Welsh Corgi Cardigan leben meist mehr als 12 Jahre."
       },
       "why": null,
       "source_id": "S515",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Cardigan Welsh Corgi reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je welsh corgi cardigan, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je welsh corgi cardigan, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Welsh Corgi Cardigan ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

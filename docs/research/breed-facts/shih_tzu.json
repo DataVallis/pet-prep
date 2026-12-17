@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Shih Tzu needs up to 1 hour of exercise every day.",
-        "sl": "Shih tzu potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Shih tzu potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Shih Tzu brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S231",
       "source_name": "The Royal Kennel Club (UK)",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Shih Tzu's coat needs grooming every day.",
-        "sl": "Shih tzu potrebuje nego dlake vsak dan."
+        "sl": "Shih tzu potrebuje nego dlake vsak dan.",
+        "de": "Das Fell der Rasse Shih Tzu braucht jeden Tag Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 7 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 7-mal pro Woche."
       },
       "source_id": "S231",
       "source_name": "The Royal Kennel Club (UK)",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Shih Tzu is a small dog breed.",
-        "sl": "Shih tzu je majhna pasma psov."
+        "sl": "Shih tzu je majhna pasma psov.",
+        "de": "Die Rasse Shih Tzu zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S231",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Shih Tzu has a long coat.",
-        "sl": "Shih tzu ima dolgo dlako."
+        "sl": "Shih tzu ima dolgo dlako.",
+        "de": "Hunde der Rasse Shih Tzu haben langes Fell."
       },
       "why": null,
       "source_id": "S231",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Shih Tzu reaches its adult weight at about 9–12 months.",
-        "sl": "Pes takšne velikosti, kot je shih tzu, doseže odraslo težo pri približno 9–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je shih tzu, doseže odraslo težo pri približno 9–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Shih Tzu ist mit etwa 9–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

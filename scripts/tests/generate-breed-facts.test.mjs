@@ -43,8 +43,24 @@ test('every number of a sentence stands in its verbatim quote, in both languages
       const en = numbersIn(f.title.en);
       assert.ok(en.every((n) => inQuote.includes(n)), `${name} ${f.key}: "${f.title.en}" has a number the quote lacks: ${f.quote}`);
       assert.deepEqual(numbersIn(f.title.sl).sort(), [...en].sort(), `${f.key}: EN and SL numbers differ`);
+      if (f.title.de !== undefined) assert.deepEqual(numbersIn(f.title.de).sort(), [...en].sort(), `${f.key}: EN and DE numbers differ`);
     }
   }
+});
+
+test('German (M6-L02): every generated fact has it, within the limits, outside the content hash', () => {
+  for (const [, file] of all) {
+    for (const f of file.facts) {
+      assert.ok(typeof f.title.de === 'string' && f.title.de.length > 0 && f.title.de.length <= TITLE_MAX, `${f.key} title.de`);
+      assert.doesNotMatch(f.title.de, / {2}|undefined|null|NaN/, f.key);
+      if (f.why) assert.ok(typeof f.why.de === 'string' && f.why.de.length <= WHY_MAX, `${f.key} why.de`);
+      const noDe = { ...f, title: { en: f.title.en, sl: f.title.sl }, why: f.why && { en: f.why.en, sl: f.why.sl } };
+      assert.equal(contentHash(file.breed, noDe), f.verified_hash, `${f.key}: German changed the hash`);
+    }
+  }
+  // A breed without a German name gets no German (never a half-German sentence).
+  const [f] = run({ field: 'coat', value: ['short'] }, { quote: 'Coat: short and smooth' });
+  assert.equal(f.title.de, undefined);
 });
 
 test('every fact is a valid, verified import row', () => {

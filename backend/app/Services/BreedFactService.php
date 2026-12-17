@@ -233,7 +233,7 @@ class BreedFactService
      */
     public function row(BreedFact $fact, User $user, ?CarbonImmutable $readAt, array $readByChildren = []): array
     {
-        $locale = App::getLocale() === 'sl' ? 'sl' : 'en';
+        $locale = in_array(App::getLocale(), ['sl', 'de'], true) ? App::getLocale() : 'en';
         $parent = ! $user->isChild();
 
         return [

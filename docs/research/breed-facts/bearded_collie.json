@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Bearded Collie needs up to 1 hour of exercise every day.",
-        "sl": "Bradati koli potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Bradati koli potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Bearded Collie brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S1078",
       "source_name": "Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Bearded Collie's coat needs grooming every day.",
-        "sl": "Bradati koli potrebuje nego dlake vsak dan."
+        "sl": "Bradati koli potrebuje nego dlake vsak dan.",
+        "de": "Das Fell der Rasse Bearded Collie braucht jeden Tag Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 7 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 7-mal pro Woche."
       },
       "source_id": "S1078",
       "source_name": "Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Bearded Collie is a medium-sized dog breed.",
-        "sl": "Bradati koli je srednje velika pasma psov."
+        "sl": "Bradati koli je srednje velika pasma psov.",
+        "de": "Die Rasse Bearded Collie zählt zu den mittelgroßen Hunderassen."
       },
       "why": null,
       "source_id": "S1078",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Bearded Collie has a long coat.",
-        "sl": "Bradati koli ima dolgo dlako."
+        "sl": "Bradati koli ima dolgo dlako.",
+        "de": "Hunde der Rasse Bearded Collie haben langes Fell."
       },
       "why": null,
       "source_id": "S1078",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "In the Bearded Collie, males are 53–56 cm tall at the withers.",
-        "sl": "Samec pasme bradati koli je v vihru visok 53–56 cm."
+        "sl": "Samec pasme bradati koli je v vihru visok 53–56 cm.",
+        "de": "Bei der Rasse Bearded Collie haben Rüden eine Schulterhöhe von 53–56 cm."
       },
       "why": null,
       "source_id": "S1076",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Bearded Collie weighs 20–25 kg.",
-        "sl": "Bradati koli tehta 20–25 kg."
+        "sl": "Bradati koli tehta 20–25 kg.",
+        "de": "Hunde der Rasse Bearded Collie wiegen 20–25 kg."
       },
       "why": null,
       "source_id": "S1079",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Bearded Collie reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je bradati koli, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je bradati koli, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Bearded Collie ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

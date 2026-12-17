@@ -7,7 +7,8 @@
       "audience": "child",
       "title": {
         "en": "The Whippet is a medium-sized dog breed.",
-        "sl": "Mali angleški hrt je srednje velika pasma psov."
+        "sl": "Mali angleški hrt je srednje velika pasma psov.",
+        "de": "Die Rasse Whippet zählt zu den mittelgroßen Hunderassen."
       },
       "why": null,
       "source_id": "S444",
@@ -26,7 +27,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Whippet reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je mali angleški hrt, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je mali angleški hrt, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Whippet ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

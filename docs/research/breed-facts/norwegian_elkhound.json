@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Norwegian Elkhound needs 1 hour of exercise every day.",
-        "sl": "Norveški losovec potrebuje vsak dan 1 uro gibanja."
+        "sl": "Norveški losovec potrebuje vsak dan 1 uro gibanja.",
+        "de": "Hunde der Rasse Norwegischer Elchhund brauchen jeden Tag 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S963",
       "source_name": "PetMD — Jamie Frevele, reviewed by Barri J. Morrison, DVM (updated Jun. 24, 2023)",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Norwegian Elkhound's coat needs grooming every day.",
-        "sl": "Norveški losovec potrebuje nego dlake vsak dan."
+        "sl": "Norveški losovec potrebuje nego dlake vsak dan.",
+        "de": "Das Fell der Rasse Norwegischer Elchhund braucht jeden Tag Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 7 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 7-mal pro Woche."
       },
       "source_id": "S964",
       "source_name": "WebMD Pets — Alyssa Anderson, medically reviewed by Vanesa Farmer, DVM (May 30, 2024)",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Norwegian Elkhound is a medium-sized dog breed.",
-        "sl": "Norveški losovec je srednje velika pasma psov."
+        "sl": "Norveški losovec je srednje velika pasma psov.",
+        "de": "Die Rasse Norwegischer Elchhund zählt zu den mittelgroßen Hunderassen."
       },
       "why": null,
       "source_id": "S963",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Norwegian Elkhound has a medium-length coat.",
-        "sl": "Norveški losovec ima srednje dolgo dlako."
+        "sl": "Norveški losovec ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Norwegischer Elchhund haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S960",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Norwegian Elkhound usually lives 12 to 15 years.",
-        "sl": "Norveški losovec običajno živi od 12 do 15 let."
+        "sl": "Norveški losovec običajno živi od 12 do 15 let.",
+        "de": "Hunde der Rasse Norwegischer Elchhund leben meist 12 bis 15 Jahre."
       },
       "why": null,
       "source_id": "S963",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Norwegian Elkhound reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je norveški losovec, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je norveški losovec, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Norwegischer Elchhund ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

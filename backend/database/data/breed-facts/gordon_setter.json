@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Gordon Setter needs more than 2 hours of exercise every day.",
-        "sl": "Gordonski seter potrebuje vsak dan več kot 2 uri gibanja."
+        "sl": "Gordonski seter potrebuje vsak dan več kot 2 uri gibanja.",
+        "de": "Hunde der Rasse Gordon Setter brauchen jeden Tag mehr als 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S842",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Gordon Setter's coat needs grooming more than once a week.",
-        "sl": "Gordonski seter potrebuje nego dlake več kot enkrat na teden."
+        "sl": "Gordonski seter potrebuje nego dlake več kot enkrat na teden.",
+        "de": "Das Fell der Rasse Gordon Setter braucht mehr als einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 7 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 7-mal pro Woche."
       },
       "source_id": "S842",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Gordon Setter is a large dog breed.",
-        "sl": "Gordonski seter je velika pasma psov."
+        "sl": "Gordonski seter je velika pasma psov.",
+        "de": "Die Rasse Gordon Setter zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S842",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Gordon Setter has a medium-length coat.",
-        "sl": "Gordonski seter ima srednje dolgo dlako."
+        "sl": "Gordonski seter ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Gordon Setter haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S842",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Gordon Setter usually lives more than 10 years.",
-        "sl": "Gordonski seter običajno živi več kot 10 let."
+        "sl": "Gordonski seter običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Gordon Setter leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S842",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Gordon Setter reaches its adult weight at about 15–18 months.",
-        "sl": "Pes takšne velikosti, kot je gordonski seter, doseže odraslo težo pri približno 15–18 mesecih."
+        "sl": "Pes takšne velikosti, kot je gordonski seter, doseže odraslo težo pri približno 15–18 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Gordon Setter ist mit etwa 15–18 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

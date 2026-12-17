@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Old English Sheepdog needs 2 hours of exercise every day.",
-        "sl": "Staroangleški ovčar potrebuje vsak dan 2 uri gibanja."
+        "sl": "Staroangleški ovčar potrebuje vsak dan 2 uri gibanja.",
+        "de": "Hunde der Rasse Bobtail (Old English Sheepdog) brauchen jeden Tag 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S705",
       "source_name": "PDSA",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Old English Sheepdog's coat needs grooming every day.",
-        "sl": "Staroangleški ovčar potrebuje nego dlake vsak dan."
+        "sl": "Staroangleški ovčar potrebuje nego dlake vsak dan.",
+        "de": "Das Fell der Rasse Bobtail (Old English Sheepdog) braucht jeden Tag Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 7 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 7-mal pro Woche."
       },
       "source_id": "S705",
       "source_name": "PDSA",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Old English Sheepdog is a large dog breed.",
-        "sl": "Staroangleški ovčar je velika pasma psov."
+        "sl": "Staroangleški ovčar je velika pasma psov.",
+        "de": "Die Rasse Bobtail (Old English Sheepdog) zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S705",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Old English Sheepdog has a long coat.",
-        "sl": "Staroangleški ovčar ima dolgo dlako."
+        "sl": "Staroangleški ovčar ima dolgo dlako.",
+        "de": "Hunde der Rasse Bobtail (Old English Sheepdog) haben langes Fell."
       },
       "why": null,
       "source_id": "S705",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Old English Sheepdog is 56–61 cm tall at the withers.",
-        "sl": "Psi pasme staroangleški ovčar so v vihru visoki 56–61 cm."
+        "sl": "Psi pasme staroangleški ovčar so v vihru visoki 56–61 cm.",
+        "de": "Hunde der Rasse Bobtail (Old English Sheepdog) haben eine Schulterhöhe von 56–61 cm."
       },
       "why": null,
       "source_id": "S705",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Old English Sheepdog weighs 27–30 kg.",
-        "sl": "Staroangleški ovčar tehta 27–30 kg."
+        "sl": "Staroangleški ovčar tehta 27–30 kg.",
+        "de": "Hunde der Rasse Bobtail (Old English Sheepdog) wiegen 27–30 kg."
       },
       "why": null,
       "source_id": "S705",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "The Old English Sheepdog usually lives more than 10 years.",
-        "sl": "Staroangleški ovčar običajno živi več kot 10 let."
+        "sl": "Staroangleški ovčar običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Bobtail (Old English Sheepdog) leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S705",
@@ -146,7 +155,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Old English Sheepdog reaches its adult weight at about 15–18 months.",
-        "sl": "Pes takšne velikosti, kot je staroangleški ovčar, doseže odraslo težo pri približno 15–18 mesecih."
+        "sl": "Pes takšne velikosti, kot je staroangleški ovčar, doseže odraslo težo pri približno 15–18 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Bobtail (Old English Sheepdog) ist mit etwa 15–18 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Tibetan Terrier needs about 1 hour of exercise every day.",
-        "sl": "Tibetanski terier potrebuje vsak dan približno 1 uro gibanja."
+        "sl": "Tibetanski terier potrebuje vsak dan približno 1 uro gibanja.",
+        "de": "Hunde der Rasse Tibet Terrier brauchen jeden Tag etwa 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S905",
       "source_name": "PDSA",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Tibetan Terrier's coat needs grooming every day.",
-        "sl": "Tibetanski terier potrebuje nego dlake vsak dan."
+        "sl": "Tibetanski terier potrebuje nego dlake vsak dan.",
+        "de": "Das Fell der Rasse Tibet Terrier braucht jeden Tag Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 7 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 7-mal pro Woche."
       },
       "source_id": "S905",
       "source_name": "PDSA",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Tibetan Terrier is a medium-sized dog breed.",
-        "sl": "Tibetanski terier je srednje velika pasma psov."
+        "sl": "Tibetanski terier je srednje velika pasma psov.",
+        "de": "Die Rasse Tibet Terrier zählt zu den mittelgroßen Hunderassen."
       },
       "why": null,
       "source_id": "S905",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Tibetan Terrier has a long coat.",
-        "sl": "Tibetanski terier ima dolgo dlako."
+        "sl": "Tibetanski terier ima dolgo dlako.",
+        "de": "Hunde der Rasse Tibet Terrier haben langes Fell."
       },
       "why": null,
       "source_id": "S905",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Tibetan Terrier is 36–41 cm tall at the withers.",
-        "sl": "Psi pasme tibetanski terier so v vihru visoki 36–41 cm."
+        "sl": "Psi pasme tibetanski terier so v vihru visoki 36–41 cm.",
+        "de": "Hunde der Rasse Tibet Terrier haben eine Schulterhöhe von 36–41 cm."
       },
       "why": null,
       "source_id": "S905",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Tibetan Terrier weighs 8.25–13.5 kg.",
-        "sl": "Tibetanski terier tehta 8,25–13,5 kg."
+        "sl": "Tibetanski terier tehta 8,25–13,5 kg.",
+        "de": "Hunde der Rasse Tibet Terrier wiegen 8,25–13,5 kg."
       },
       "why": null,
       "source_id": "S909",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "The Tibetan Terrier usually lives more than 12 years.",
-        "sl": "Tibetanski terier običajno živi več kot 12 let."
+        "sl": "Tibetanski terier običajno živi več kot 12 let.",
+        "de": "Hunde der Rasse Tibet Terrier leben meist mehr als 12 Jahre."
       },
       "why": null,
       "source_id": "S905",
@@ -146,7 +155,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Tibetan Terrier reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je tibetanski terier, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je tibetanski terier, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Tibet Terrier ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Mudi needs up to 1 hour of exercise every day.",
-        "sl": "Mudi potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Mudi potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Mudi brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S950",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Mudi's coat needs grooming once a week.",
-        "sl": "Mudi potrebuje nego dlake enkrat na teden."
+        "sl": "Mudi potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Mudi braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S950",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Mudi is a medium-sized dog breed.",
-        "sl": "Mudi je srednje velika pasma psov."
+        "sl": "Mudi je srednje velika pasma psov.",
+        "de": "Die Rasse Mudi zählt zu den mittelgroßen Hunderassen."
       },
       "why": null,
       "source_id": "S950",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Mudi comes from Hungary.",
-        "sl": "Mudi izvira iz Madžarske."
+        "sl": "Mudi izvira iz Madžarske.",
+        "de": "Die Rasse Mudi stammt aus Ungarn."
       },
       "why": null,
       "source_id": "S948",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Mudi has a medium-length coat.",
-        "sl": "Mudi ima srednje dolgo dlako."
+        "sl": "Mudi ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Mudi haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S950",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Mudi usually lives more than 10 years.",
-        "sl": "Mudi običajno živi več kot 10 let."
+        "sl": "Mudi običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Mudi leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S950",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Mudi reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je mudi, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je mudi, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Mudi ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

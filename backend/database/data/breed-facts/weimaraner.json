@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Weimaraner needs more than 2 hours of exercise every day.",
-        "sl": "Weimarski ptičar potrebuje vsak dan več kot 2 uri gibanja."
+        "sl": "Weimarski ptičar potrebuje vsak dan več kot 2 uri gibanja.",
+        "de": "Hunde der Rasse Weimaraner brauchen jeden Tag mehr als 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S479",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Weimaraner's coat needs grooming once a week.",
-        "sl": "Weimarski ptičar potrebuje nego dlake enkrat na teden."
+        "sl": "Weimarski ptičar potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Weimaraner braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S479",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Weimaraner is a large dog breed.",
-        "sl": "Weimarski ptičar je velika pasma psov."
+        "sl": "Weimarski ptičar je velika pasma psov.",
+        "de": "Die Rasse Weimaraner zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S479",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Weimaraner usually lives more than 10 years.",
-        "sl": "Weimarski ptičar običajno živi več kot 10 let."
+        "sl": "Weimarski ptičar običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Weimaraner leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S479",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Weimaraner reaches its adult weight at about 15–18 months.",
-        "sl": "Pes takšne velikosti, kot je weimarski ptičar, doseže odraslo težo pri približno 15–18 mesecih."
+        "sl": "Pes takšne velikosti, kot je weimarski ptičar, doseže odraslo težo pri približno 15–18 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Weimaraner ist mit etwa 15–18 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

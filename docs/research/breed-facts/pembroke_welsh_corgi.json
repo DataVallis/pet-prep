@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Pembroke Welsh Corgi needs up to 1 hour of exercise every day.",
-        "sl": "Welsh corgi pembroke potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Welsh corgi pembroke potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Welsh Corgi Pembroke brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S204",
       "source_name": "The Royal Kennel Club (UK)",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Pembroke Welsh Corgi's coat needs grooming more than once a week.",
-        "sl": "Welsh corgi pembroke potrebuje nego dlake več kot enkrat na teden."
+        "sl": "Welsh corgi pembroke potrebuje nego dlake več kot enkrat na teden.",
+        "de": "Das Fell der Rasse Welsh Corgi Pembroke braucht mehr als einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 3 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 3-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 3-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 3-mal pro Woche."
       },
       "source_id": "S204",
       "source_name": "The Royal Kennel Club (UK)",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Pembroke Welsh Corgi is a small dog breed.",
-        "sl": "Welsh corgi pembroke je majhna pasma psov."
+        "sl": "Welsh corgi pembroke je majhna pasma psov.",
+        "de": "Die Rasse Welsh Corgi Pembroke zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S204",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Pembroke Welsh Corgi comes from Great Britain.",
-        "sl": "Welsh corgi pembroke izvira iz Velike Britanije."
+        "sl": "Welsh corgi pembroke izvira iz Velike Britanije.",
+        "de": "Die Rasse Welsh Corgi Pembroke stammt aus Großbritannien."
       },
       "why": null,
       "source_id": "S203",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Pembroke Welsh Corgi has a short coat.",
-        "sl": "Welsh corgi pembroke ima kratko dlako."
+        "sl": "Welsh corgi pembroke ima kratko dlako.",
+        "de": "Hunde der Rasse Welsh Corgi Pembroke haben kurzes Fell."
       },
       "why": null,
       "source_id": "S204",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Pembroke Welsh Corgi usually lives more than 12 years.",
-        "sl": "Welsh corgi pembroke običajno živi več kot 12 let."
+        "sl": "Welsh corgi pembroke običajno živi več kot 12 let.",
+        "de": "Hunde der Rasse Welsh Corgi Pembroke leben meist mehr als 12 Jahre."
       },
       "why": null,
       "source_id": "S204",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Pembroke Welsh Corgi reaches its adult weight at about 9–12 months.",
-        "sl": "Pes takšne velikosti, kot je welsh corgi pembroke, doseže odraslo težo pri približno 9–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je welsh corgi pembroke, doseže odraslo težo pri približno 9–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Welsh Corgi Pembroke ist mit etwa 9–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

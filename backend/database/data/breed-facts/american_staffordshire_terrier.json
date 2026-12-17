@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The American Staffordshire Terrier needs at least 60 minutes of exercise every day.",
-        "sl": "Ameriški staffordshirski terier potrebuje vsak dan vsaj 60 minut gibanja."
+        "sl": "Ameriški staffordshirski terier potrebuje vsak dan vsaj 60 minut gibanja.",
+        "de": "Hunde der Rasse American Staffordshire Terrier brauchen jeden Tag mindestens 60 Minuten Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S628",
       "source_name": "PetMD — Georgina Ushi, DVM (published Feb. 1, 2023)",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the American Staffordshire Terrier reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je ameriški staffordshirski terier, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je ameriški staffordshirski terier, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse American Staffordshire Terrier ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

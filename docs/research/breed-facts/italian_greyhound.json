@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Italian Greyhound needs up to 1 hour of exercise every day.",
-        "sl": "Mali italijanski hrt potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Mali italijanski hrt potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Italienisches Windspiel brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S486",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Italian Greyhound's coat needs grooming once a week.",
-        "sl": "Mali italijanski hrt potrebuje nego dlake enkrat na teden."
+        "sl": "Mali italijanski hrt potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Italienisches Windspiel braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S486",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Italian Greyhound is a small dog breed.",
-        "sl": "Mali italijanski hrt je majhna pasma psov."
+        "sl": "Mali italijanski hrt je majhna pasma psov.",
+        "de": "Die Rasse Italienisches Windspiel zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S486",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Italian Greyhound has a short coat.",
-        "sl": "Mali italijanski hrt ima kratko dlako."
+        "sl": "Mali italijanski hrt ima kratko dlako.",
+        "de": "Hunde der Rasse Italienisches Windspiel haben kurzes Fell."
       },
       "why": null,
       "source_id": "S486",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Italian Greyhound weighs 3.6–4.5 kg.",
-        "sl": "Mali italijanski hrt tehta 3,6–4,5 kg."
+        "sl": "Mali italijanski hrt tehta 3,6–4,5 kg.",
+        "de": "Hunde der Rasse Italienisches Windspiel wiegen 3,6–4,5 kg."
       },
       "why": null,
       "source_id": "S485",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Italian Greyhound usually lives more than 12 years.",
-        "sl": "Mali italijanski hrt običajno živi več kot 12 let."
+        "sl": "Mali italijanski hrt običajno živi več kot 12 let.",
+        "de": "Hunde der Rasse Italienisches Windspiel leben meist mehr als 12 Jahre."
       },
       "why": null,
       "source_id": "S486",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Italian Greyhound reaches its adult weight at about 8–12 months.",
-        "sl": "Pes takšne velikosti, kot je mali italijanski hrt, doseže odraslo težo pri približno 8–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je mali italijanski hrt, doseže odraslo težo pri približno 8–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Italienisches Windspiel ist mit etwa 8–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

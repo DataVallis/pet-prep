@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Maltese needs up to 30 minutes of exercise every day.",
-        "sl": "Maltežan potrebuje vsak dan do 30 minut gibanja."
+        "sl": "Maltežan potrebuje vsak dan do 30 minut gibanja.",
+        "de": "Hunde der Rasse Malteser brauchen jeden Tag bis zu 30 Minuten Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 3,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 3.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 3.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 3.000 Schritte."
       },
       "source_id": "S347",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Maltese's coat needs grooming every day.",
-        "sl": "Maltežan potrebuje nego dlake vsak dan."
+        "sl": "Maltežan potrebuje nego dlake vsak dan.",
+        "de": "Das Fell der Rasse Malteser braucht jeden Tag Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 7 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 7-mal pro Woche."
       },
       "source_id": "S347",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Maltese is a small dog breed.",
-        "sl": "Maltežan je majhna pasma psov."
+        "sl": "Maltežan je majhna pasma psov.",
+        "de": "Die Rasse Malteser zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S347",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Maltese has a long coat.",
-        "sl": "Maltežan ima dolgo dlako."
+        "sl": "Maltežan ima dolgo dlako.",
+        "de": "Hunde der Rasse Malteser haben langes Fell."
       },
       "why": null,
       "source_id": "S347",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "In the Maltese, males are 21–25 cm tall at the withers.",
-        "sl": "Samec pasme maltežan je v vihru visok 21–25 cm."
+        "sl": "Samec pasme maltežan je v vihru visok 21–25 cm.",
+        "de": "Bei der Rasse Malteser haben Rüden eine Schulterhöhe von 21–25 cm."
       },
       "why": null,
       "source_id": "S346",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Maltese weighs 3–4 kg.",
-        "sl": "Maltežan tehta 3–4 kg."
+        "sl": "Maltežan tehta 3–4 kg.",
+        "de": "Hunde der Rasse Malteser wiegen 3–4 kg."
       },
       "why": null,
       "source_id": "S346",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "The Maltese usually lives more than 12 years.",
-        "sl": "Maltežan običajno živi več kot 12 let."
+        "sl": "Maltežan običajno živi več kot 12 let.",
+        "de": "Hunde der Rasse Malteser leben meist mehr als 12 Jahre."
       },
       "why": null,
       "source_id": "S347",
@@ -146,7 +155,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Maltese reaches its adult weight at about 8–12 months.",
-        "sl": "Pes takšne velikosti, kot je maltežan, doseže odraslo težo pri približno 8–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je maltežan, doseže odraslo težo pri približno 8–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Malteser ist mit etwa 8–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

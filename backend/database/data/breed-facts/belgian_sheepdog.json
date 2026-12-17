@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Belgian Sheepdog needs more than 2 hours of exercise every day.",
-        "sl": "Belgijski ovčar groenendael potrebuje vsak dan več kot 2 uri gibanja."
+        "sl": "Belgijski ovčar groenendael potrebuje vsak dan več kot 2 uri gibanja.",
+        "de": "Hunde der Rasse Groenendael (Belgischer Schäferhund) brauchen jeden Tag mehr als 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S1019",
       "source_name": "The Royal Kennel Club",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The Belgian Sheepdog's coat needs grooming more than once a week.",
-        "sl": "Belgijski ovčar groenendael potrebuje nego dlake več kot enkrat na teden."
+        "sl": "Belgijski ovčar groenendael potrebuje nego dlake več kot enkrat na teden.",
+        "de": "Das Fell der Rasse Groenendael (Belgischer Schäferhund) braucht mehr als einmal pro Woche Pflege."
       },
       "why": null,
       "source_id": "S1019",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "The Belgian Sheepdog is a medium to large dog breed.",
-        "sl": "Belgijski ovčar groenendael je srednje velika do velika pasma psov."
+        "sl": "Belgijski ovčar groenendael je srednje velika do velika pasma psov.",
+        "de": "Die Rasse Groenendael (Belgischer Schäferhund) zählt zu den mittelgroßen bis großen Hunderassen."
       },
       "why": null,
       "source_id": "S1019",
@@ -67,7 +71,8 @@
       "audience": "child",
       "title": {
         "en": "The Belgian Sheepdog has a medium-length coat.",
-        "sl": "Belgijski ovčar groenendael ima srednje dolgo dlako."
+        "sl": "Belgijski ovčar groenendael ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Groenendael (Belgischer Schäferhund) haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S1019",
@@ -86,7 +91,8 @@
       "audience": "child",
       "title": {
         "en": "The Belgian Sheepdog usually lives more than 10 years.",
-        "sl": "Belgijski ovčar groenendael običajno živi več kot 10 let."
+        "sl": "Belgijski ovčar groenendael običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Groenendael (Belgischer Schäferhund) leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S1019",
@@ -105,7 +111,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Belgian Sheepdog reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je belgijski ovčar groenendael, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je belgijski ovčar groenendael, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Groenendael (Belgischer Schäferhund) ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",
