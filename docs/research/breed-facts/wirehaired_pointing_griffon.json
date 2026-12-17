@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Wirehaired Pointing Griffon needs more than 2 hours of exercise every day.",
-        "sl": "Francoski ostrodlaki ptičar potrebuje vsak dan več kot 2 uri gibanja."
+        "sl": "Francoski ostrodlaki ptičar potrebuje vsak dan več kot 2 uri gibanja.",
+        "de": "Hunde der Rasse Griffon Korthals brauchen jeden Tag mehr als 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S450",
       "source_name": "The Royal Kennel Club",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The Wirehaired Pointing Griffon's coat needs grooming more than once a week.",
-        "sl": "Francoski ostrodlaki ptičar potrebuje nego dlake več kot enkrat na teden."
+        "sl": "Francoski ostrodlaki ptičar potrebuje nego dlake več kot enkrat na teden.",
+        "de": "Das Fell der Rasse Griffon Korthals braucht mehr als einmal pro Woche Pflege."
       },
       "why": null,
       "source_id": "S450",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "The Wirehaired Pointing Griffon is a large dog breed.",
-        "sl": "Francoski ostrodlaki ptičar je velika pasma psov."
+        "sl": "Francoski ostrodlaki ptičar je velika pasma psov.",
+        "de": "Die Rasse Griffon Korthals zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S450",
@@ -67,7 +71,8 @@
       "audience": "child",
       "title": {
         "en": "The Wirehaired Pointing Griffon has a medium-length coat.",
-        "sl": "Francoski ostrodlaki ptičar ima srednje dolgo dlako."
+        "sl": "Francoski ostrodlaki ptičar ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Griffon Korthals haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S450",
@@ -86,7 +91,8 @@
       "audience": "child",
       "title": {
         "en": "The Wirehaired Pointing Griffon usually lives more than 10 years.",
-        "sl": "Francoski ostrodlaki ptičar običajno živi več kot 10 let."
+        "sl": "Francoski ostrodlaki ptičar običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Griffon Korthals leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S450",
@@ -105,7 +111,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Wirehaired Pointing Griffon reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je francoski ostrodlaki ptičar, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je francoski ostrodlaki ptičar, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Griffon Korthals ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

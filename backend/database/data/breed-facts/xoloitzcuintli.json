@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Xoloitzcuintli needs about 20 minutes of exercise every day.",
-        "sl": "Mehiški goli pes potrebuje vsak dan približno 20 minut gibanja."
+        "sl": "Mehiški goli pes potrebuje vsak dan približno 20 minut gibanja.",
+        "de": "Hunde der Rasse Xoloitzcuintle brauchen jeden Tag etwa 20 Minuten Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 2,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 2.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 2.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 2.000 Schritte."
       },
       "source_id": "S926",
       "source_name": "PetMD (updated Nov. 11, 2026)",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The Xoloitzcuintli usually lives 13 to 18 years.",
-        "sl": "Mehiški goli pes običajno živi od 13 do 18 let."
+        "sl": "Mehiški goli pes običajno živi od 13 do 18 let.",
+        "de": "Hunde der Rasse Xoloitzcuintle leben meist 13 bis 18 Jahre."
       },
       "why": null,
       "source_id": "S926",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Xoloitzcuintli reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je mehiški goli pes, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je mehiški goli pes, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Xoloitzcuintle ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

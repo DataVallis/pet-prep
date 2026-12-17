@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Saluki needs 2 hours of exercise every day.",
-        "sl": "Saluki potrebuje vsak dan 2 uri gibanja."
+        "sl": "Saluki potrebuje vsak dan 2 uri gibanja.",
+        "de": "Hunde der Rasse Saluki brauchen jeden Tag 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S1086",
       "source_name": "PDSA",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The Saluki is a large dog breed.",
-        "sl": "Saluki je velika pasma psov."
+        "sl": "Saluki je velika pasma psov.",
+        "de": "Die Rasse Saluki zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S1086",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "The Saluki has a short coat.",
-        "sl": "Saluki ima kratko dlako."
+        "sl": "Saluki ima kratko dlako.",
+        "de": "Hunde der Rasse Saluki haben kurzes Fell."
       },
       "why": null,
       "source_id": "S1086",
@@ -67,7 +71,8 @@
       "audience": "child",
       "title": {
         "en": "The Saluki weighs 16–29.5 kg.",
-        "sl": "Saluki tehta 16–29,5 kg."
+        "sl": "Saluki tehta 16–29,5 kg.",
+        "de": "Hunde der Rasse Saluki wiegen 16–29,5 kg."
       },
       "why": null,
       "source_id": "S1086",
@@ -86,7 +91,8 @@
       "audience": "child",
       "title": {
         "en": "The Saluki usually lives more than 10 years.",
-        "sl": "Saluki običajno živi več kot 10 let."
+        "sl": "Saluki običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Saluki leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S1086",
@@ -105,7 +111,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Saluki reaches its adult weight at about 15–18 months.",
-        "sl": "Pes takšne velikosti, kot je saluki, doseže odraslo težo pri približno 15–18 mesecih."
+        "sl": "Pes takšne velikosti, kot je saluki, doseže odraslo težo pri približno 15–18 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Saluki ist mit etwa 15–18 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

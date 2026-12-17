@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Cavalier King Charles Spaniel needs up to 1 hour of exercise every day.",
-        "sl": "Kavalir King Charles španjel potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Kavalir King Charles španjel potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Cavalier King Charles Spaniel brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S105",
       "source_name": "The Royal Kennel Club (UK)",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Cavalier King Charles Spaniel's coat needs grooming more than once a week.",
-        "sl": "Kavalir King Charles španjel potrebuje nego dlake več kot enkrat na teden."
+        "sl": "Kavalir King Charles španjel potrebuje nego dlake več kot enkrat na teden.",
+        "de": "Das Fell der Rasse Cavalier King Charles Spaniel braucht mehr als einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 4 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 4-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 4-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 4-mal pro Woche."
       },
       "source_id": "S105",
       "source_name": "The Royal Kennel Club (UK)",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Cavalier King Charles Spaniel is a small dog breed.",
-        "sl": "Kavalir King Charles španjel je majhna pasma psov."
+        "sl": "Kavalir King Charles španjel je majhna pasma psov.",
+        "de": "Die Rasse Cavalier King Charles Spaniel zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S105",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Cavalier King Charles Spaniel has a medium-length coat.",
-        "sl": "Kavalir King Charles španjel ima srednje dolgo dlako."
+        "sl": "Kavalir King Charles španjel ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Cavalier King Charles Spaniel haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S105",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Cavalier King Charles Spaniel weighs 5.4–8 kg.",
-        "sl": "Kavalir King Charles španjel tehta 5,4–8 kg."
+        "sl": "Kavalir King Charles španjel tehta 5,4–8 kg.",
+        "de": "Hunde der Rasse Cavalier King Charles Spaniel wiegen 5,4–8 kg."
       },
       "why": null,
       "source_id": "S103",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Cavalier King Charles Spaniel reaches its adult weight at about 9–12 months.",
-        "sl": "Pes takšne velikosti, kot je Kavalir King Charles španjel, doseže odraslo težo pri približno 9–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je Kavalir King Charles španjel, doseže odraslo težo pri približno 9–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Cavalier King Charles Spaniel ist mit etwa 9–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

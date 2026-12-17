@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Chinese Crested needs up to 30 minutes of exercise every day.",
-        "sl": "Kitajski goli pes potrebuje vsak dan do 30 minut gibanja."
+        "sl": "Kitajski goli pes potrebuje vsak dan do 30 minut gibanja.",
+        "de": "Hunde der Rasse Chinesischer Schopfhund brauchen jeden Tag bis zu 30 Minuten Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 3,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 3.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 3.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 3.000 Schritte."
       },
       "source_id": "S572",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Chinese Crested's coat needs grooming once a week.",
-        "sl": "Kitajski goli pes potrebuje nego dlake enkrat na teden."
+        "sl": "Kitajski goli pes potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Chinesischer Schopfhund braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S572",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Chinese Crested is a small dog breed.",
-        "sl": "Kitajski goli pes je majhna pasma psov."
+        "sl": "Kitajski goli pes je majhna pasma psov.",
+        "de": "Die Rasse Chinesischer Schopfhund zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S572",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Chinese Crested has a short coat.",
-        "sl": "Kitajski goli pes ima kratko dlako."
+        "sl": "Kitajski goli pes ima kratko dlako.",
+        "de": "Hunde der Rasse Chinesischer Schopfhund haben kurzes Fell."
       },
       "why": null,
       "source_id": "S572",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Chinese Crested reaches its adult weight at about 8–12 months.",
-        "sl": "Pes takšne velikosti, kot je kitajski goli pes, doseže odraslo težo pri približno 8–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je kitajski goli pes, doseže odraslo težo pri približno 8–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Chinesischer Schopfhund ist mit etwa 8–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

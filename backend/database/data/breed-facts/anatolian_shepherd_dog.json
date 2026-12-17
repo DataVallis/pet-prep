@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Anatolian Shepherd Dog needs more than 2 hours of exercise every day.",
-        "sl": "Anatolski ovčar potrebuje vsak dan več kot 2 uri gibanja."
+        "sl": "Anatolski ovčar potrebuje vsak dan več kot 2 uri gibanja.",
+        "de": "Hunde der Rasse Anatolischer Hirtenhund brauchen jeden Tag mehr als 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S685",
       "source_name": "The Royal Kennel Club",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The Anatolian Shepherd Dog's coat needs grooming more than once a week.",
-        "sl": "Anatolski ovčar potrebuje nego dlake več kot enkrat na teden."
+        "sl": "Anatolski ovčar potrebuje nego dlake več kot enkrat na teden.",
+        "de": "Das Fell der Rasse Anatolischer Hirtenhund braucht mehr als einmal pro Woche Pflege."
       },
       "why": null,
       "source_id": "S685",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "The Anatolian Shepherd Dog is a large dog breed.",
-        "sl": "Anatolski ovčar je velika pasma psov."
+        "sl": "Anatolski ovčar je velika pasma psov.",
+        "de": "Die Rasse Anatolischer Hirtenhund zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S685",
@@ -67,7 +71,8 @@
       "audience": "child",
       "title": {
         "en": "The Anatolian Shepherd Dog has a short coat.",
-        "sl": "Anatolski ovčar ima kratko dlako."
+        "sl": "Anatolski ovčar ima kratko dlako.",
+        "de": "Hunde der Rasse Anatolischer Hirtenhund haben kurzes Fell."
       },
       "why": null,
       "source_id": "S685",
@@ -86,7 +91,8 @@
       "audience": "child",
       "title": {
         "en": "In the Anatolian Shepherd Dog, males are 72–78 cm tall at the withers.",
-        "sl": "Samec pasme anatolski ovčar je v vihru visok 72–78 cm."
+        "sl": "Samec pasme anatolski ovčar je v vihru visok 72–78 cm.",
+        "de": "Bei der Rasse Anatolischer Hirtenhund haben Rüden eine Schulterhöhe von 72–78 cm."
       },
       "why": null,
       "source_id": "S682",
@@ -105,7 +111,8 @@
       "audience": "child",
       "title": {
         "en": "The Anatolian Shepherd Dog usually lives more than 10 years.",
-        "sl": "Anatolski ovčar običajno živi več kot 10 let."
+        "sl": "Anatolski ovčar običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Anatolischer Hirtenhund leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S685",
@@ -124,7 +131,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Anatolian Shepherd Dog reaches its adult weight at about 18–24 months.",
-        "sl": "Pes takšne velikosti, kot je anatolski ovčar, doseže odraslo težo pri približno 18–24 mesecih."
+        "sl": "Pes takšne velikosti, kot je anatolski ovčar, doseže odraslo težo pri približno 18–24 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Anatolischer Hirtenhund ist mit etwa 18–24 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

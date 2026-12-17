@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Bedlington Terrier needs at least 1 hour of exercise every day.",
-        "sl": "Bedlington terier potrebuje vsak dan vsaj 1 uro gibanja."
+        "sl": "Bedlington terier potrebuje vsak dan vsaj 1 uro gibanja.",
+        "de": "Hunde der Rasse Bedlington Terrier brauchen jeden Tag mindestens 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S1037",
       "source_name": "PDSA",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The Bedlington Terrier is a small dog breed.",
-        "sl": "Bedlington terier je majhna pasma psov."
+        "sl": "Bedlington terier je majhna pasma psov.",
+        "de": "Die Rasse Bedlington Terrier zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S1037",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "The Bedlington Terrier has a medium-length coat.",
-        "sl": "Bedlington terier ima srednje dolgo dlako."
+        "sl": "Bedlington terier ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Bedlington Terrier haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S1037",
@@ -67,7 +71,8 @@
       "audience": "child",
       "title": {
         "en": "The Bedlington Terrier weighs 8.2–10.4 kg.",
-        "sl": "Bedlington terier tehta 8,2–10,4 kg."
+        "sl": "Bedlington terier tehta 8,2–10,4 kg.",
+        "de": "Hunde der Rasse Bedlington Terrier wiegen 8,2–10,4 kg."
       },
       "why": null,
       "source_id": "S1035",
@@ -86,7 +91,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Bedlington Terrier reaches its adult weight at about 9–12 months.",
-        "sl": "Pes takšne velikosti, kot je bedlington terier, doseže odraslo težo pri približno 9–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je bedlington terier, doseže odraslo težo pri približno 9–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Bedlington Terrier ist mit etwa 9–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

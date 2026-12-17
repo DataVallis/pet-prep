@@ -155,6 +155,16 @@ describe('GET /api/breeds/{breed}/facts', function () {
             ->assertOk()->assertJsonPath('facts.0.title', 'Fact 1 EN');
     });
 
+    it('answers in German, and in English for a fact without a German translation (M6-L02)', function () {
+        [, $child] = bfFamily();
+        bfFact('border_collie', 1, ['title_de' => 'Fakt 1 DE', 'why_de' => 'Warum 1']);
+        bfFact('border_collie', 2);
+
+        $r = bfGet($child, '/api/breeds/border_collie/facts', ['Accept-Language' => 'de-AT'])->assertOk();
+        expect(collect($r->json('facts'))->map(fn (array $f) => [$f['title'], $f['why']])->all())
+            ->toBe([['Fakt 1 DE', 'Warum 1'], ['Fact 2 EN', 'Why 2']]);
+    });
+
     it('gives a child only the breed of a pet they actively care for', function () {
         [, $child, $pet] = bfFamily();
         bfFact('maine_coon', 1);

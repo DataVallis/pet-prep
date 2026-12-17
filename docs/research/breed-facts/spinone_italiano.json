@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Spinone Italiano needs more than 2 hours of exercise every day.",
-        "sl": "Italijanski ostrodlaki ptičar potrebuje vsak dan več kot 2 uri gibanja."
+        "sl": "Italijanski ostrodlaki ptičar potrebuje vsak dan več kot 2 uri gibanja.",
+        "de": "Hunde der Rasse Spinone Italiano brauchen jeden Tag mehr als 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S936",
       "source_name": "PDSA",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The Spinone Italiano is a large dog breed.",
-        "sl": "Italijanski ostrodlaki ptičar je velika pasma psov."
+        "sl": "Italijanski ostrodlaki ptičar je velika pasma psov.",
+        "de": "Die Rasse Spinone Italiano zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S936",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "The Spinone Italiano has a medium-length coat.",
-        "sl": "Italijanski ostrodlaki ptičar ima srednje dolgo dlako."
+        "sl": "Italijanski ostrodlaki ptičar ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Spinone Italiano haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S936",
@@ -67,7 +71,8 @@
       "audience": "child",
       "title": {
         "en": "In the Spinone Italiano, males are 60–70 cm tall at the withers.",
-        "sl": "Samec pasme italijanski ostrodlaki ptičar je v vihru visok 60–70 cm."
+        "sl": "Samec pasme italijanski ostrodlaki ptičar je v vihru visok 60–70 cm.",
+        "de": "Bei der Rasse Spinone Italiano haben Rüden eine Schulterhöhe von 60–70 cm."
       },
       "why": null,
       "source_id": "S935",
@@ -86,7 +91,8 @@
       "audience": "child",
       "title": {
         "en": "In the Spinone Italiano, males weigh 32–37 kg.",
-        "sl": "Samec pasme italijanski ostrodlaki ptičar tehta 32–37 kg."
+        "sl": "Samec pasme italijanski ostrodlaki ptičar tehta 32–37 kg.",
+        "de": "Bei der Rasse Spinone Italiano wiegen Rüden 32–37 kg."
       },
       "why": null,
       "source_id": "S935",
@@ -105,7 +111,8 @@
       "audience": "child",
       "title": {
         "en": "The Spinone Italiano usually lives more than 10 years.",
-        "sl": "Italijanski ostrodlaki ptičar običajno živi več kot 10 let."
+        "sl": "Italijanski ostrodlaki ptičar običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Spinone Italiano leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S936",
@@ -124,7 +131,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Spinone Italiano reaches its adult weight at about 15–18 months.",
-        "sl": "Pes takšne velikosti, kot je italijanski ostrodlaki ptičar, doseže odraslo težo pri približno 15–18 mesecih."
+        "sl": "Pes takšne velikosti, kot je italijanski ostrodlaki ptičar, doseže odraslo težo pri približno 15–18 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Spinone Italiano ist mit etwa 15–18 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Ragdoll's coat needs grooming at least once or twice a week.",
-        "sl": "Ragdoll potrebuje nego dlake vsaj enkrat ali dvakrat na teden."
+        "sl": "Ragdoll potrebuje nego dlake vsaj enkrat ali dvakrat na teden.",
+        "de": "Das Fell der Ragdoll braucht mindestens ein- bis zweimal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your cat twice a week in the app.",
-        "sl": "Zato v aplikaciji svojo muco češeš dvakrat na teden."
+        "sl": "Zato v aplikaciji svojo muco češeš dvakrat na teden.",
+        "de": "Darum bürstest du deine Katze in der App zweimal pro Woche."
       },
       "source_id": "C32",
       "source_name": "PetMD — Kristen Seymour; reviewed by Veronica Higgs, DVM; updated 2023-04-10",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "Ragdolls often run to greet their people at the door and follow them from room to room.",
-        "sl": "Ragdoll pogosto priteče k vratom pozdravit svoje ljudi in jim sledi iz sobe v sobo."
+        "sl": "Ragdoll pogosto priteče k vratom pozdravit svoje ljudi in jim sledi iz sobe v sobo.",
+        "de": "Ragdolls laufen ihren Menschen oft zur Tür entgegen und folgen ihnen von Zimmer zu Zimmer."
       },
       "why": null,
       "source_id": "C30",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "Ragdolls are gentle cats and usually play without putting out their claws.",
-        "sl": "Ragdolli so nežne mačke in se običajno igrajo, ne da bi iztegnili kremplje."
+        "sl": "Ragdolli so nežne mačke in se običajno igrajo, ne da bi iztegnili kremplje.",
+        "de": "Ragdolls sind sanfte Katzen und spielen meist, ohne die Krallen auszufahren."
       },
       "why": null,
       "source_id": "C30",
@@ -67,7 +71,8 @@
       "audience": "child",
       "title": {
         "en": "Ragdolls grow up slowly: full coat colour at two years, full size and weight at four.",
-        "sl": "Ragdoll odrašča počasi: polno barvo dlake dobi pri dveh letih, polno velikost in težo pri štirih."
+        "sl": "Ragdoll odrašča počasi: polno barvo dlake dobi pri dveh letih, polno velikost in težo pri štirih.",
+        "de": "Ragdolls entwickeln sich langsam: volle Fellfarbe mit zwei Jahren, volle Größe und Gewicht mit vier."
       },
       "why": null,
       "source_id": "C30",
@@ -86,7 +91,8 @@
       "audience": "child",
       "title": {
         "en": "The Ragdoll is a large, firm cat with a muscular body.",
-        "sl": "Ragdoll je velika, čvrsta mačka z mišičastim telesom."
+        "sl": "Ragdoll je velika, čvrsta mačka z mišičastim telesom.",
+        "de": "Die Ragdoll ist eine große, kräftige Katze mit muskulösem Körper."
       },
       "why": null,
       "source_id": "C29",
@@ -105,7 +111,8 @@
       "audience": "child",
       "title": {
         "en": "The breed standard asks for blue eyes in a Ragdoll — the deeper the blue, the better.",
-        "sl": "Standard pasme za ragdolla zahteva modre oči — čim bolj intenzivno modre, tem bolje."
+        "sl": "Standard pasme za ragdolla zahteva modre oči — čim bolj intenzivno modre, tem bolje.",
+        "de": "Der Rassestandard verlangt bei einer Ragdoll blaue Augen – je tiefer das Blau, desto besser."
       },
       "why": null,
       "source_id": "C29",
@@ -124,7 +131,8 @@
       "audience": "parent",
       "title": {
         "en": "Ragdolls are a great choice for all kinds of families, including those with children.",
-        "sl": "Ragdolli so odlična izbira za vse vrste družin, tudi za tiste z otroki."
+        "sl": "Ragdolli so odlična izbira za vse vrste družin, tudi za tiste z otroki.",
+        "de": "Ragdolls passen gut zu allen möglichen Familien, auch zu Familien mit Kindern."
       },
       "why": null,
       "source_id": "C32",
@@ -143,7 +151,8 @@
       "audience": "parent",
       "title": {
         "en": "Ragdoll owners need to look after dental care, flea treatment, nail care and weight control.",
-        "sl": "Lastniki ragdolla morajo skrbeti za nego zob, zaščito pred bolhami, nego krempljev in primerno težo."
+        "sl": "Lastniki ragdolla morajo skrbeti za nego zob, zaščito pred bolhami, nego krempljev in primerno težo.",
+        "de": "Ragdoll-Halter müssen sich um Zahnpflege, Flohschutz, Krallenpflege und Gewichtskontrolle kümmern."
       },
       "why": null,
       "source_id": "C31",

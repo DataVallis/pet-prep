@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Icelandic Sheepdog needs 40 minutes of exercise every day.",
-        "sl": "Islandski ovčar potrebuje vsak dan 40 minut gibanja."
+        "sl": "Islandski ovčar potrebuje vsak dan 40 minut gibanja.",
+        "de": "Hunde der Rasse Islandhund brauchen jeden Tag 40 Minuten Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 4,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 4.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 4.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 4.000 Schritte."
       },
       "source_id": "S1104",
       "source_name": "Dogs NSW (ANKC member)",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The Icelandic Sheepdog usually lives 12 to 14 years.",
-        "sl": "Islandski ovčar običajno živi od 12 do 14 let."
+        "sl": "Islandski ovčar običajno živi od 12 do 14 let.",
+        "de": "Hunde der Rasse Islandhund leben meist 12 bis 14 Jahre."
       },
       "why": null,
       "source_id": "S1102",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Icelandic Sheepdog reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je islandski ovčar, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je islandski ovčar, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Islandhund ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

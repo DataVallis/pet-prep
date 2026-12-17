@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "A Border Collie needs at least two hours of exercise every day.",
-        "sl": "Border collie potrebuje vsak dan vsaj dve uri gibanja."
+        "sl": "Border collie potrebuje vsak dan vsaj dve uri gibanja.",
+        "de": "Ein Border Collie braucht jeden Tag mindestens zwei Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S7",
       "source_name": "PDSA",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "In Stanley Coren's survey, 190 of 199 judges ranked the Border Collie in their top 10.",
-        "sl": "V raziskavi Stanleyja Corena je 190 od 199 sodnikov border collieja uvrstilo med prvih 10."
+        "sl": "V raziskavi Stanleyja Corena je 190 od 199 sodnikov border collieja uvrstilo med prvih 10.",
+        "de": "In Stanley Corens Umfrage zählten 190 von 199 Richtern den Border Collie zu ihren Top 10."
       },
       "why": {
         "en": "That's why in the game your Border Collie learns commands twice as fast as a mixed breed.",
-        "sl": "Zato se tvoj border collie v igri uči ukazov dvakrat hitreje kot mešanček."
+        "sl": "Zato se tvoj border collie v igri uči ukazov dvakrat hitreje kot mešanček.",
+        "de": "Darum lernt dein Border Collie im Spiel Kommandos doppelt so schnell wie ein Mischling."
       },
       "source_id": "S34",
       "source_name": "Stanley Coren, Psychology Today",
@@ -51,11 +55,13 @@
       "audience": "child",
       "title": {
         "en": "Dog training sessions should be short: just five to 10 minutes, ending on a positive note.",
-        "sl": "Vaja šolanja naj bo kratka: samo pet do 10 minut in naj se konča z nečim lepim."
+        "sl": "Vaja šolanja naj bo kratka: samo pet do 10 minut in naj se konča z nečim lepim.",
+        "de": "Hundetraining sollte kurz sein: nur fünf bis 10 Minuten und mit einem Erfolg am Ende."
       },
       "why": {
         "en": "That's why your dog trains for up to 5 minutes a day in the app.",
-        "sl": "Zato tvoj kuža v aplikaciji vadi največ 5 minut na dan."
+        "sl": "Zato tvoj kuža v aplikaciji vadi največ 5 minut na dan.",
+        "de": "Darum trainiert dein Hund in der App bis zu 5 Minuten am Tag."
       },
       "source_id": "S36",
       "source_name": "American Kennel Club",
@@ -73,11 +79,13 @@
       "audience": "child",
       "title": {
         "en": "A reward encourages a dog to do the behaviour you want.",
-        "sl": "Nagrada psa spodbudi k vedenju, ki si ga želiš."
+        "sl": "Nagrada psa spodbudi k vedenju, ki si ga želiš.",
+        "de": "Eine Belohnung ermutigt einen Hund, das gewünschte Verhalten zu zeigen."
       },
       "why": {
         "en": "That's why you tap Praise right when your dog obeys.",
-        "sl": "Zato pritisneš »Pohvali« takoj, ko kuža uboga."
+        "sl": "Zato pritisneš »Pohvali« takoj, ko kuža uboga.",
+        "de": "Darum tippst du auf Loben, sobald dein Hund folgt."
       },
       "source_id": "S36",
       "source_name": "American Kennel Club",
@@ -95,11 +103,13 @@
       "audience": "child",
       "title": {
         "en": "Puppies can start very simple training as soon as they come home, usually at around 8 weeks old.",
-        "sl": "Mladiček se lahko čisto preprostih stvari začne učiti takoj, ko pride domov, običajno pri približno 8 tednih."
+        "sl": "Mladiček se lahko čisto preprostih stvari začne učiti takoj, ko pride domov, običajno pri približno 8 tednih.",
+        "de": "Welpen können mit ganz einfachem Training beginnen, sobald sie einziehen, meist mit etwa 8 Wochen."
       },
       "why": {
         "en": "Your puppy arrives at 8 weeks, so it starts every command from zero.",
-        "sl": "Tvoj mladiček pride star 8 tednov, zato se vseh ukazov uči od začetka."
+        "sl": "Tvoj mladiček pride star 8 tednov, zato se vseh ukazov uči od začetka.",
+        "de": "Dein Welpe kommt mit 8 Wochen, darum beginnt er jedes Kommando bei null."
       },
       "source_id": "S36",
       "source_name": "American Kennel Club",
@@ -117,11 +127,13 @@
       "audience": "child",
       "title": {
         "en": "Border Collies also need chances to solve problems and use their brains.",
-        "sl": "Border collie potrebuje tudi priložnosti, da rešuje uganke in uporablja možgane."
+        "sl": "Border collie potrebuje tudi priložnosti, da rešuje uganke in uporablja možgane.",
+        "de": "Border Collies brauchen auch Gelegenheiten, Probleme zu lösen und ihren Kopf zu benutzen."
       },
       "why": {
         "en": "Training games in the app are brain work for your dog.",
-        "sl": "Vaje šolanja v aplikaciji so za tvojega kužka delo za možgane."
+        "sl": "Vaje šolanja v aplikaciji so za tvojega kužka delo za možgane.",
+        "de": "Die Trainingsspiele in der App sind Kopfarbeit für deinen Hund."
       },
       "source_id": "S237",
       "source_name": "Battersea",
@@ -139,11 +151,13 @@
       "audience": "child",
       "title": {
         "en": "Puppies aged eight to 12 weeks need four meals a day.",
-        "sl": "Mladički, stari od osem do 12 tednov, potrebujejo štiri obroke na dan."
+        "sl": "Mladički, stari od osem do 12 tednov, potrebujejo štiri obroke na dan.",
+        "de": "Welpen von acht bis 12 Wochen brauchen vier Mahlzeiten am Tag."
       },
       "why": {
         "en": "That's why your very young puppy has four meal times a day.",
-        "sl": "Zato ima tvoj čisto majhen mladiček štiri obroke na dan."
+        "sl": "Zato ima tvoj čisto majhen mladiček štiri obroke na dan.",
+        "de": "Darum hat dein ganz junger Welpe vier Essenszeiten am Tag."
       },
       "source_id": "S18",
       "source_name": "ASPCA",
@@ -161,11 +175,13 @@
       "audience": "child",
       "title": {
         "en": "Puppies aged three to six months need three meals a day.",
-        "sl": "Mladički, stari od tri do šest mesecev, potrebujejo tri obroke na dan."
+        "sl": "Mladički, stari od tri do šest mesecev, potrebujejo tri obroke na dan.",
+        "de": "Welpen von drei bis sechs Monaten brauchen drei Mahlzeiten am Tag."
       },
       "why": {
         "en": "That's why your puppy gets three meal times a day from 3 months.",
-        "sl": "Zato ima tvoj mladiček od 3. meseca tri obroke na dan."
+        "sl": "Zato ima tvoj mladiček od 3. meseca tri obroke na dan.",
+        "de": "Darum bekommt dein Welpe ab 3 Monaten drei Essenszeiten am Tag."
       },
       "source_id": "S18",
       "source_name": "ASPCA",
@@ -183,11 +199,13 @@
       "audience": "child",
       "title": {
         "en": "A dog is a puppy until its fast growth stops, at around 6–9 months.",
-        "sl": "Pes je mladiček, dokler ne neha hitro rasti — pri približno 6–9 mesecih."
+        "sl": "Pes je mladiček, dokler ne neha hitro rasti — pri približno 6–9 mesecih.",
+        "de": "Ein Hund ist ein Welpe, bis sein schnelles Wachstum aufhört, mit etwa 6–9 Monaten."
       },
       "why": {
         "en": "In the game, your puppy becomes a young dog at 9 months.",
-        "sl": "V igri tvoj mladiček pri 9 mesecih postane mlad pes."
+        "sl": "V igri tvoj mladiček pri 9 mesecih postane mlad pes.",
+        "de": "Im Spiel wird dein Welpe mit 9 Monaten zum Junghund."
       },
       "source_id": "S11",
       "source_name": "AAHA",
@@ -205,11 +223,13 @@
       "audience": "child",
       "title": {
         "en": "A Border Collie needs to meet different people, places and sounds, step by step.",
-        "sl": "Border collie mora postopoma spoznati različne ljudi, kraje in zvoke."
+        "sl": "Border collie mora postopoma spoznati različne ljudi, kraje in zvoke.",
+        "de": "Ein Border Collie muss Schritt für Schritt verschiedene Menschen, Orte und Geräusche kennenlernen."
       },
       "why": {
         "en": "That's your weekly \"New experience\" task while your dog is a puppy.",
-        "sl": "Zato imaš vsak teden nalogo »Nova izkušnja«, dokler je kuža mladiček."
+        "sl": "Zato imaš vsak teden nalogo »Nova izkušnja«, dokler je kuža mladiček.",
+        "de": "Das ist deine wöchentliche Aufgabe »Neues Erlebnis«, solange dein Hund ein Welpe ist."
       },
       "source_id": "S237",
       "source_name": "Battersea",
@@ -227,11 +247,13 @@
       "audience": "child",
       "title": {
         "en": "A Border Collie without enough exercise may show it is unhappy by chewing things.",
-        "sl": "Border collie, ki nima dovolj gibanja, lahko pokaže, da je nesrečen, tako da grize stvari."
+        "sl": "Border collie, ki nima dovolj gibanja, lahko pokaže, da je nesrečen, tako da grize stvari.",
+        "de": "Ein Border Collie ohne genug Bewegung zeigt manchmal durch Zerkauen von Dingen, dass er unglücklich ist."
       },
       "why": {
         "en": "That's why a missed walk can mean a chewed slipper the next day.",
-        "sl": "Zato lahko zamujen sprehod naslednji dan pomeni pregrizen copat."
+        "sl": "Zato lahko zamujen sprehod naslednji dan pomeni pregrizen copat.",
+        "de": "Darum kann ein verpasster Spaziergang am nächsten Tag einen zerkauten Hausschuh bedeuten."
       },
       "source_id": "S7",
       "source_name": "PDSA",
@@ -249,11 +271,13 @@
       "audience": "child",
       "title": {
         "en": "When the work is done, Border Collies like to settle down for cuddle time.",
-        "sl": "Ko je delo opravljeno, se border collie rad umiri in crklja."
+        "sl": "Ko je delo opravljeno, se border collie rad umiri in crklja.",
+        "de": "Wenn die Arbeit getan ist, kommen Border Collies gern zur Ruhe und kuscheln."
       },
       "why": {
         "en": "When the care is done, a cuddle in the app makes your dog happy.",
-        "sl": "Ko je skrb opravljena, kužka razveseli crkljanje v aplikaciji."
+        "sl": "Ko je skrb opravljena, kužka razveseli crkljanje v aplikaciji.",
+        "de": "Wenn die Pflege erledigt ist, macht eine Kuscheleinheit in der App deinen Hund glücklich."
       },
       "source_id": "S238",
       "source_name": "American Kennel Club",
@@ -271,7 +295,8 @@
       "audience": "child",
       "title": {
         "en": "The Border Collie's name comes from the border area between England and Scotland.",
-        "sl": "Ime border collie izvira iz obmejnih krajev med Anglijo in Škotsko."
+        "sl": "Ime border collie izvira iz obmejnih krajev med Anglijo in Škotsko.",
+        "de": "Der Name Border Collie kommt vom Grenzgebiet (»Border«) zwischen England und Schottland."
       },
       "why": null,
       "source_id": "S7",
@@ -290,7 +315,8 @@
       "audience": "child",
       "title": {
         "en": "The Border Collie is a sheepdog from Great Britain.",
-        "sl": "Border collie je ovčarski pes iz Velike Britanije."
+        "sl": "Border collie je ovčarski pes iz Velike Britanije.",
+        "de": "Der Border Collie ist ein Hütehund aus Großbritannien."
       },
       "why": null,
       "source_id": "S1",
@@ -309,7 +335,8 @@
       "audience": "child",
       "title": {
         "en": "Border Collies were developed to make their own decisions while managing livestock over large areas.",
-        "sl": "Border collieje so vzrejali, da se sami odločajo, ko vodijo živino na velikih površinah."
+        "sl": "Border collieje so vzrejali, da se sami odločajo, ko vodijo živino na velikih površinah.",
+        "de": "Border Collies wurden gezüchtet, um beim Hüten von Vieh auf großen Flächen selbst zu entscheiden."
       },
       "why": null,
       "source_id": "S4",
@@ -328,7 +355,8 @@
       "audience": "child",
       "title": {
         "en": "Herding is deep in a Border Collie's nature.",
-        "sl": "Vodenje črede je border collieju v krvi."
+        "sl": "Vodenje črede je border collieju v krvi.",
+        "de": "Das Hüten liegt einem Border Collie tief im Blut."
       },
       "why": null,
       "source_id": "S7",
@@ -347,7 +375,8 @@
       "audience": "child",
       "title": {
         "en": "A Border Collie controls livestock with an intense stare called the \"eye\" and a stalking way of moving.",
-        "sl": "Border collie obvladuje živino z ostrim pogledom, ki mu pravijo »oko«, in s plazečim se gibanjem."
+        "sl": "Border collie obvladuje živino z ostrim pogledom, ki mu pravijo »oko«, in s plazečim se gibanjem.",
+        "de": "Ein Border Collie lenkt Vieh mit einem starren Blick, dem »Eye«, und einer schleichenden Bewegung."
       },
       "why": null,
       "source_id": "S3",
@@ -366,7 +395,8 @@
       "audience": "child",
       "title": {
         "en": "A Border Collie can suddenly change speed and direction and still keep its balance.",
-        "sl": "Border collie lahko nenadoma spremeni hitrost in smer, pa vseeno ohrani ravnotežje."
+        "sl": "Border collie lahko nenadoma spremeni hitrost in smer, pa vseeno ohrani ravnotežje.",
+        "de": "Ein Border Collie kann plötzlich Tempo und Richtung wechseln und trotzdem das Gleichgewicht halten."
       },
       "why": null,
       "source_id": "S3",
@@ -385,7 +415,8 @@
       "audience": "child",
       "title": {
         "en": "Endurance is the Border Collie's trademark.",
-        "sl": "Vzdržljivost je zaščitni znak border collieja."
+        "sl": "Vzdržljivost je zaščitni znak border collieja.",
+        "de": "Ausdauer ist das Markenzeichen des Border Collies."
       },
       "why": null,
       "source_id": "S3",
@@ -404,7 +435,8 @@
       "audience": "child",
       "title": {
         "en": "The ideal height of a male Border Collie is 53 cm at the shoulders; females are slightly smaller.",
-        "sl": "Idealna višina samca border collieja je 53 cm do vihra; samice so nekoliko nižje."
+        "sl": "Idealna višina samca border collieja je 53 cm do vihra; samice so nekoliko nižje.",
+        "de": "Die ideale Schulterhöhe eines Border-Collie-Rüden ist 53 cm; Hündinnen sind etwas kleiner."
       },
       "why": null,
       "source_id": "S1",
@@ -423,7 +455,8 @@
       "audience": "child",
       "title": {
         "en": "Border Collies have one of two coat types: moderately long or smooth.",
-        "sl": "Border collie ima eno od dveh vrst dlake: srednje dolgo ali gladko."
+        "sl": "Border collie ima eno od dveh vrst dlake: srednje dolgo ali gladko.",
+        "de": "Border Collies haben eine von zwei Fellarten: mäßig lang oder glatt."
       },
       "why": null,
       "source_id": "S1",
@@ -442,7 +475,8 @@
       "audience": "child",
       "title": {
         "en": "A Border Collie's dense top coat and soft, thick undercoat protect it well from the weather.",
-        "sl": "Gosta krovna dlaka in mehka, gosta podlanka border collieja ga dobro varujeta pred vremenom."
+        "sl": "Gosta krovna dlaka in mehka, gosta podlanka border collieja ga dobro varujeta pred vremenom.",
+        "de": "Das dichte Deckhaar und die weiche, dichte Unterwolle schützen einen Border Collie gut vor dem Wetter."
       },
       "why": null,
       "source_id": "S1",
@@ -461,7 +495,8 @@
       "audience": "child",
       "title": {
         "en": "A Border Collie carries its ears upright or half upright.",
-        "sl": "Border collie nosi ušesa pokončno ali napol pokončno."
+        "sl": "Border collie nosi ušesa pokončno ali napol pokončno.",
+        "de": "Ein Border Collie trägt die Ohren aufrecht oder halb aufrecht."
       },
       "why": null,
       "source_id": "S1",
@@ -480,7 +515,8 @@
       "audience": "child",
       "title": {
         "en": "A Border Collie's tail is set low and has an upward swirl at the end.",
-        "sl": "Rep border collieja je nizko nasajen in se na koncu zavihne navzgor."
+        "sl": "Rep border collieja je nizko nasajen in se na koncu zavihne navzgor.",
+        "de": "Die Rute eines Border Collies ist tief angesetzt und am Ende nach oben geschwungen."
       },
       "why": null,
       "source_id": "S1",
@@ -499,7 +535,8 @@
       "audience": "child",
       "title": {
         "en": "Puzzle feeders are great for Border Collies.",
-        "sl": "Igrače z ugankami za hrano so za border collieja odlične."
+        "sl": "Igrače z ugankami za hrano so za border collieja odlične.",
+        "de": "Futterspielzeuge zum Knobeln sind toll für Border Collies."
       },
       "why": null,
       "source_id": "S7",
@@ -518,7 +555,8 @@
       "audience": "child",
       "title": {
         "en": "Border Collies are very loving with their families.",
-        "sl": "Border collie je do svoje družine zelo ljubeč."
+        "sl": "Border collie je do svoje družine zelo ljubeč.",
+        "de": "Border Collies sind sehr liebevoll zu ihrer Familie."
       },
       "why": null,
       "source_id": "S4",
@@ -537,7 +575,8 @@
       "audience": "child",
       "title": {
         "en": "Brushing a Border Collie a couple of times a week helps remove dead hairs.",
-        "sl": "Če border collieja krtačiš nekajkrat na teden, odstraniš odmrle dlake."
+        "sl": "Če border collieja krtačiš nekajkrat na teden, odstraniš odmrle dlake.",
+        "de": "Wenn man einen Border Collie ein paarmal pro Woche bürstet, gehen abgestorbene Haare raus."
       },
       "why": null,
       "source_id": "S7",
@@ -556,11 +595,13 @@
       "audience": "parent",
       "title": {
         "en": "In a Dogs Trust study, Border Collies had a median life expectancy of 13.1 years.",
-        "sl": "V raziskavi Dogs Trust je bila mediana pričakovane življenjske dobe border collieja 13,1 leta."
+        "sl": "V raziskavi Dogs Trust je bila mediana pričakovane življenjske dobe border collieja 13,1 leta.",
+        "de": "In einer Studie von Dogs Trust lag die mittlere Lebenserwartung von Border Collies bei 13,1 Jahren."
       },
       "why": {
         "en": "Game rule: PetPrep applies the last-25% rule to this figure, so your dog becomes a senior at 118 months.",
-        "sl": "Pravilo igre: PetPrep na to številko uporabi pravilo zadnjih 25 %, zato vaš pes postane starejši pri 118 mesecih."
+        "sl": "Pravilo igre: PetPrep na to številko uporabi pravilo zadnjih 25 %, zato vaš pes postane starejši pri 118 mesecih.",
+        "de": "Spielregel: PetPrep wendet die Regel »letzte 25 %« an, darum wird dein Hund mit 118 Monaten zum Senior."
       },
       "source_id": "S15",
       "source_name": "Dogs Trust",
@@ -578,11 +619,13 @@
       "audience": "parent",
       "title": {
         "en": "AAHA guidelines define a dog's senior stage as the last 25% of its estimated lifespan.",
-        "sl": "Smernice AAHA obdobje starejšega psa opredelijo kot zadnjih 25 % njegove pričakovane življenjske dobe."
+        "sl": "Smernice AAHA obdobje starejšega psa opredelijo kot zadnjih 25 % njegove pričakovane življenjske dobe.",
+        "de": "Laut AAHA-Leitlinien sind die letzten 25 % der geschätzten Lebensdauer die Seniorenzeit eines Hundes."
       },
       "why": {
         "en": "That's how the game sets the senior stage for each breed.",
-        "sl": "Tako igra določi začetek starosti pri vsaki pasmi."
+        "sl": "Tako igra določi začetek starosti pri vsaki pasmi.",
+        "de": "So legt das Spiel für jede Rasse die Seniorenzeit fest."
       },
       "source_id": "S11",
       "source_name": "AAHA",
@@ -600,7 +643,8 @@
       "audience": "parent",
       "title": {
         "en": "According to PDSA, Border Collies might not be the best dogs for first-time owners.",
-        "sl": "Po navedbah PDSA border collie morda ni najprimernejši pes za tiste, ki imajo psa prvič."
+        "sl": "Po navedbah PDSA border collie morda ni najprimernejši pes za tiste, ki imajo psa prvič.",
+        "de": "Laut PDSA sind Border Collies vielleicht nicht die besten Hunde für Ersthalter."
       },
       "why": null,
       "source_id": "S7",
@@ -619,7 +663,8 @@
       "audience": "parent",
       "title": {
         "en": "PDSA does not recommend a Border Collie for families with smaller children.",
-        "sl": "PDSA border collieja ne priporoča družinam z manjšimi otroki."
+        "sl": "PDSA border collieja ne priporoča družinam z manjšimi otroki.",
+        "de": "PDSA empfiehlt einen Border Collie nicht für Familien mit kleineren Kindern."
       },
       "why": null,
       "source_id": "S7",
@@ -638,7 +683,8 @@
       "audience": "parent",
       "title": {
         "en": "According to Battersea, Border Collies can be a great fit for families with older children.",
-        "sl": "Po navedbah Battersea se border collie lahko odlično znajde v družini s starejšimi otroki."
+        "sl": "Po navedbah Battersea se border collie lahko odlično znajde v družini s starejšimi otroki.",
+        "de": "Laut Battersea passen Border Collies oft sehr gut zu Familien mit älteren Kindern."
       },
       "why": null,
       "source_id": "S237",
@@ -657,7 +703,8 @@
       "audience": "parent",
       "title": {
         "en": "Like many dogs, Border Collies do not cope well on their own.",
-        "sl": "Kot mnogi psi border collie slabo prenaša samoto."
+        "sl": "Kot mnogi psi border collie slabo prenaša samoto.",
+        "de": "Wie viele Hunde kommen Border Collies allein nicht gut zurecht."
       },
       "why": null,
       "source_id": "S7",
@@ -676,7 +723,8 @@
       "audience": "parent",
       "title": {
         "en": "A Border Collie may try to herd other pets, so it is important to supervise them together.",
-        "sl": "Border collie lahko poskuša voditi druge živali v hiši kot čredo, zato jih je dobro nadzorovati."
+        "sl": "Border collie lahko poskuša voditi druge živali v hiši kot čredo, zato jih je dobro nadzorovati.",
+        "de": "Ein Border Collie versucht vielleicht, andere Haustiere zu hüten, darum sollte man sie zusammen beaufsichtigen."
       },
       "why": null,
       "source_id": "S7",
@@ -695,7 +743,8 @@
       "audience": "parent",
       "title": {
         "en": "Border Collies may try to herd or chase cars, other dogs, cyclists, joggers or children.",
-        "sl": "Border collie lahko poskuša voditi ali loviti avtomobile, druge pse, kolesarje, tekače ali otroke."
+        "sl": "Border collie lahko poskuša voditi ali loviti avtomobile, druge pse, kolesarje, tekače ali otroke.",
+        "de": "Border Collies versuchen manchmal, Autos, andere Hunde, Radfahrer, Jogger oder Kinder zu hüten oder zu jagen."
       },
       "why": null,
       "source_id": "S237",
@@ -714,11 +763,13 @@
       "audience": "parent",
       "title": {
         "en": "Without enough physical and mental activity, Border Collies can get frustrated and start chasing or herding.",
-        "sl": "Brez dovolj telesne in miselne dejavnosti je border collie lahko frustriran in začne loviti ali voditi."
+        "sl": "Brez dovolj telesne in miselne dejavnosti je border collie lahko frustriran in začne loviti ali voditi.",
+        "de": "Ohne genug körperliche und geistige Beschäftigung werden Border Collies frustriert und jagen oder hüten."
       },
       "why": {
         "en": "This is why the daily step goal matters for this breed.",
-        "sl": "Zato je pri tej pasmi dnevni cilj korakov tako pomemben."
+        "sl": "Zato je pri tej pasmi dnevni cilj korakov tako pomemben.",
+        "de": "Darum ist das tägliche Schrittziel für diese Rasse wichtig."
       },
       "source_id": "S237",
       "source_name": "Battersea",
@@ -736,7 +787,8 @@
       "audience": "parent",
       "title": {
         "en": "During shedding season, the AKC advises brushing a Border Collie daily.",
-        "sl": "V času menjave dlake AKC svetuje, da border collieja krtačite vsak dan."
+        "sl": "V času menjave dlake AKC svetuje, da border collieja krtačite vsak dan.",
+        "de": "Im Fellwechsel rät der AKC, einen Border Collie täglich zu bürsten."
       },
       "why": null,
       "source_id": "S4",
@@ -755,11 +807,13 @@
       "audience": "parent",
       "title": {
         "en": "A genetics study found that breed explains just 9% of behaviour differences between individual dogs.",
-        "sl": "Genetska raziskava je pokazala, da pasma pojasni le 9 % razlik v vedenju med posameznimi psi."
+        "sl": "Genetska raziskava je pokazala, da pasma pojasni le 9 % razlik v vedenju med posameznimi psi.",
+        "de": "Eine Genetikstudie ergab: Die Rasse erklärt nur 9 % der Verhaltensunterschiede zwischen einzelnen Hunden."
       },
       "why": {
         "en": "Every dog is an individual: the breed is only part of the story.",
-        "sl": "Vsak pes je svoja osebnost: pasma pove le del zgodbe."
+        "sl": "Vsak pes je svoja osebnost: pasma pove le del zgodbe.",
+        "de": "Jeder Hund ist ein Individuum: Die Rasse ist nur ein Teil der Geschichte."
       },
       "source_id": "S42",
       "source_name": "Science (Morrill et al. 2022)",
@@ -777,7 +831,8 @@
       "audience": "parent",
       "title": {
         "en": "PDSA advises starting positive, reward-based training with a Border Collie from an early age.",
-        "sl": "PDSA svetuje, da z border colliejem že zgodaj začnete s pozitivnim šolanjem z nagradami."
+        "sl": "PDSA svetuje, da z border colliejem že zgodaj začnete s pozitivnim šolanjem z nagradami.",
+        "de": "PDSA rät, mit einem Border Collie früh mit positivem Training mit Belohnungen zu beginnen."
       },
       "why": null,
       "source_id": "S7",
@@ -796,7 +851,8 @@
       "audience": "parent",
       "title": {
         "en": "Collie eye anomaly is an inherited eye condition; its effect ranges from mild vision changes to sight loss.",
-        "sl": "Anomalija očesa pri collijih je dedna bolezen oči; učinek sega od blagih sprememb vida do izgube vida."
+        "sl": "Anomalija očesa pri collijih je dedna bolezen oči; učinek sega od blagih sprememb vida do izgube vida.",
+        "de": "Die Collie-Augen-Anomalie ist eine erbliche Augenkrankheit: von leichten Sehstörungen bis zur Erblindung."
       },
       "why": null,
       "source_id": "S237",
@@ -815,7 +871,8 @@
       "audience": "parent",
       "title": {
         "en": "Epilepsy is seen more commonly in Border Collies.",
-        "sl": "Epilepsija se pri border collieju pojavlja pogosteje."
+        "sl": "Epilepsija se pri border collieju pojavlja pogosteje.",
+        "de": "Epilepsie kommt bei Border Collies häufiger vor."
       },
       "why": null,
       "source_id": "S237",
@@ -834,7 +891,8 @@
       "audience": "parent",
       "title": {
         "en": "Border Collies can develop hip dysplasia, which can affect how comfortably they move.",
-        "sl": "Pri border collieju se lahko razvije displazija kolkov, ki lahko vpliva na gibanje."
+        "sl": "Pri border collieju se lahko razvije displazija kolkov, ki lahko vpliva na gibanje.",
+        "de": "Border Collies können Hüftdysplasie bekommen, die ihre Beweglichkeit beeinträchtigen kann."
       },
       "why": null,
       "source_id": "S237",

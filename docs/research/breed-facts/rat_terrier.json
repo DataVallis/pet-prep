@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Rat Terrier needs at least 30 minutes of exercise every day.",
-        "sl": "Rat terier potrebuje vsak dan vsaj 30 minut gibanja."
+        "sl": "Rat terier potrebuje vsak dan vsaj 30 minut gibanja.",
+        "de": "Hunde der Rasse Rat Terrier brauchen jeden Tag mindestens 30 Minuten Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 3,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 3.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 3.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 3.000 Schritte."
       },
       "source_id": "S650",
       "source_name": "Rat Terrier Club of America (AKC judges' education, hosted by AKC)",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Rat Terrier's coat needs grooming once a week.",
-        "sl": "Rat terier potrebuje nego dlake enkrat na teden."
+        "sl": "Rat terier potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Rat Terrier braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S647",
       "source_name": "VCA Animal Hospitals (LifeLearn; no author / date shown)",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Rat Terrier is a small dog breed.",
-        "sl": "Rat terier je majhna pasma psov."
+        "sl": "Rat terier je majhna pasma psov.",
+        "de": "Die Rasse Rat Terrier zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S648",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Rat Terrier has a short coat.",
-        "sl": "Rat terier ima kratko dlako."
+        "sl": "Rat terier ima kratko dlako.",
+        "de": "Hunde der Rasse Rat Terrier haben kurzes Fell."
       },
       "why": null,
       "source_id": "S650",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Rat Terrier usually lives 12 to 16 years.",
-        "sl": "Rat terier običajno živi od 12 do 16 let."
+        "sl": "Rat terier običajno živi od 12 do 16 let.",
+        "de": "Hunde der Rasse Rat Terrier leben meist 12 bis 16 Jahre."
       },
       "why": null,
       "source_id": "S647",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Rat Terrier reaches its adult weight at about 9–12 months.",
-        "sl": "Pes takšne velikosti, kot je rat terier, doseže odraslo težo pri približno 9–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je rat terier, doseže odraslo težo pri približno 9–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Rat Terrier ist mit etwa 9–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

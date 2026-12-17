@@ -395,7 +395,7 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 ## M6-L — Jeziki aplikacije (David 13. 12. 2026: »Dodaj nemški prevod v aplikacijo«; Avstrija = prvi tuji trg)
 
 - [x] M6-L01 *(13. 12. 2026; pride z gradnjo 4.1.9, na telefonu še ni preverjeno)* Nemščina (`de-AT`) v aplikaciji in na strežniku: vsi zasloni, obvestila, certifikat, izvoz, beseda za brisanje, barve pasem, vprašanja pri veterinarju, oblike predmetov; izbira EN | SL | DE; besedila za trgovine pripravljena (David jih vnese)
-- [ ] M6-L02 Dejstva o pasmah v nemščini (stolpca `title_de` / `why_de` + prevod vseh dejstev; do takrat angleščina)
+- [x] M6-L02 *(17. 12. 2026; strežnik z dnevnim deployem, uvoz ob deployu)* Dejstva o pasmah v nemščini: stolpca `title_de` / `why_de` (zunaj vsebinskega hasha — odobritve ostanejo), nemške predloge v generatorju (829 dejstev), ročni prevod 93 dejstev (border collie, maine coon, ragdoll); brez nemščine → angleščina
 
 ## Po MVP (backlog)
 - **Poglavja izziva + partnerski priročnik ob certifikatu** (David 5. 12. 2026; *načrt*, smer v `docs/business/BUSINESS_MODEL.md` §3a, odgovor na B8): poglavje 2 »Najstnik« (~19,99 €, nov certifikat), poglavje 3 »Starost« (zelo previdno, nadzor starša); priročnik s partnerji pred nakupom (zavetišča, vzreditelji, šole za mladičke, začetni paket). Osnutek specifikacije: `docs/product/CHAPTERS_SPEC.md` (5. 12. 2026). David je 5. 12. 2026 odgovoril na O1–O7 (staranje se po poglavju ustavi + želja za naslednje poglavje, brez kastracije). Pred gradnjo: viri, strokovni pregled poglavja 3.

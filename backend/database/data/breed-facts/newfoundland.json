@@ -7,7 +7,8 @@
       "audience": "child",
       "title": {
         "en": "The Newfoundland is a large dog breed.",
-        "sl": "Novofundlandec je velika pasma psov."
+        "sl": "Novofundlandec je velika pasma psov.",
+        "de": "Die Rasse Neufundländer zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S423",
@@ -26,7 +27,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Newfoundland reaches its adult weight at about 18–24 months.",
-        "sl": "Pes takšne velikosti, kot je novofundlandec, doseže odraslo težo pri približno 18–24 mesecih."
+        "sl": "Pes takšne velikosti, kot je novofundlandec, doseže odraslo težo pri približno 18–24 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Neufundländer ist mit etwa 18–24 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

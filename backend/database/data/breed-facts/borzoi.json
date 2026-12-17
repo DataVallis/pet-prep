@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Borzoi needs at least 1 hour of exercise every day.",
-        "sl": "Ruski hrt potrebuje vsak dan vsaj 1 uro gibanja."
+        "sl": "Ruski hrt potrebuje vsak dan vsaj 1 uro gibanja.",
+        "de": "Hunde der Rasse Barsoi brauchen jeden Tag mindestens 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S800",
       "source_name": "PDSA",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The Borzoi is a large dog breed.",
-        "sl": "Ruski hrt je velika pasma psov."
+        "sl": "Ruski hrt je velika pasma psov.",
+        "de": "Die Rasse Barsoi zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S800",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "The Borzoi usually lives more than 10 years.",
-        "sl": "Ruski hrt običajno živi več kot 10 let."
+        "sl": "Ruski hrt običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Barsoi leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S800",
@@ -67,7 +71,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Borzoi reaches its adult weight at about 15–18 months.",
-        "sl": "Pes takšne velikosti, kot je ruski hrt, doseže odraslo težo pri približno 15–18 mesecih."
+        "sl": "Pes takšne velikosti, kot je ruski hrt, doseže odraslo težo pri približno 15–18 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Barsoi ist mit etwa 15–18 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

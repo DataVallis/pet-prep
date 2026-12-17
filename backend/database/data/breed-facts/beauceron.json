@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Beauceron needs more than 2 hours of exercise every day.",
-        "sl": "Beauceron potrebuje vsak dan več kot 2 uri gibanja."
+        "sl": "Beauceron potrebuje vsak dan več kot 2 uri gibanja.",
+        "de": "Hunde der Rasse Beauceron brauchen jeden Tag mehr als 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S787",
       "source_name": "The Royal Kennel Club (UK)",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The Beauceron's coat needs grooming more than once a week.",
-        "sl": "Beauceron potrebuje nego dlake več kot enkrat na teden."
+        "sl": "Beauceron potrebuje nego dlake več kot enkrat na teden.",
+        "de": "Das Fell der Rasse Beauceron braucht mehr als einmal pro Woche Pflege."
       },
       "why": null,
       "source_id": "S787",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "The Beauceron is a large dog breed.",
-        "sl": "Beauceron je velika pasma psov."
+        "sl": "Beauceron je velika pasma psov.",
+        "de": "Die Rasse Beauceron zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S787",
@@ -67,7 +71,8 @@
       "audience": "child",
       "title": {
         "en": "The Beauceron has a medium-length coat.",
-        "sl": "Beauceron ima srednje dolgo dlako."
+        "sl": "Beauceron ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Beauceron haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S787",
@@ -86,7 +91,8 @@
       "audience": "child",
       "title": {
         "en": "The Beauceron usually lives more than 10 years.",
-        "sl": "Beauceron običajno živi več kot 10 let."
+        "sl": "Beauceron običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Beauceron leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S787",
@@ -105,7 +111,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Beauceron reaches its adult weight at about 15–18 months.",
-        "sl": "Pes takšne velikosti, kot je beauceron, doseže odraslo težo pri približno 15–18 mesecih."
+        "sl": "Pes takšne velikosti, kot je beauceron, doseže odraslo težo pri približno 15–18 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Beauceron ist mit etwa 15–18 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

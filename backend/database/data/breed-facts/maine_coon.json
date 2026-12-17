@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "Breeders recommend combing a Maine Coon two or three times a week.",
-        "sl": "Vzrejevalci svetujejo, da Maine Coon počešeš dva- do trikrat na teden."
+        "sl": "Vzrejevalci svetujejo, da Maine Coon počešeš dva- do trikrat na teden.",
+        "de": "Züchter empfehlen, eine Maine Coon zwei- bis dreimal pro Woche zu kämmen."
       },
       "why": {
         "en": "That's why you comb your cat 3 times a week in the game.",
-        "sl": "Zato v igri svojo muco počešeš 3-krat na teden."
+        "sl": "Zato v igri svojo muco počešeš 3-krat na teden.",
+        "de": "Darum kämmst du deine Katze im Spiel 3-mal pro Woche."
       },
       "source_id": "C51",
       "source_name": "The Cat Fanciers' Association (CFA)",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "Regular grooming keeps a Maine Coon's coat in good condition and prevents knots.",
-        "sl": "Redno česanje ohranja dlako Maine Coona lepo in preprečuje vozle."
+        "sl": "Redno česanje ohranja dlako Maine Coona lepo in preprečuje vozle.",
+        "de": "Regelmäßige Fellpflege hält das Fell einer Maine Coon in gutem Zustand und verhindert Knoten."
       },
       "why": {
         "en": "If you miss combing too often, your cat gets a knot in its fur.",
-        "sl": "Če česanje prepogosto zamudiš, ima tvoja muca vozel v dlaki."
+        "sl": "Če česanje prepogosto zamudiš, ima tvoja muca vozel v dlaki.",
+        "de": "Wenn du das Kämmen zu oft auslässt, bekommt deine Katze einen Knoten im Fell."
       },
       "source_id": "C52",
       "source_name": "GCCF",
@@ -51,11 +55,13 @@
       "audience": "child",
       "title": {
         "en": "Cats need two or three play sessions of 10 to 15 minutes a day.",
-        "sl": "Muca potrebuje na dan dve ali tri igre, vsaka traja od 10 do 15 minut."
+        "sl": "Muca potrebuje na dan dve ali tri igre, vsaka traja od 10 do 15 minut.",
+        "de": "Katzen brauchen zwei bis drei Spielrunden von 10 bis 15 Minuten am Tag."
       },
       "why": {
         "en": "That's why your grown-up cat gets two feather-wand games a day.",
-        "sl": "Zato ima tvoja odrasla muca na dan dve igri s palico s peresom."
+        "sl": "Zato ima tvoja odrasla muca na dan dve igri s palico s peresom.",
+        "de": "Darum bekommt deine erwachsene Katze zwei Spiele mit der Federangel am Tag."
       },
       "source_id": "C10",
       "source_name": "PetMD",
@@ -73,11 +79,13 @@
       "audience": "child",
       "title": {
         "en": "Kittens have lots of energy and need more frequent play than adult cats.",
-        "sl": "Mucki imajo ogromno energije in se morajo igrati pogosteje kot odrasle mačke."
+        "sl": "Mucki imajo ogromno energije in se morajo igrati pogosteje kot odrasle mačke.",
+        "de": "Kätzchen haben viel Energie und brauchen öfter Spiel als erwachsene Katzen."
       },
       "why": {
         "en": "That's why a kitten needs 3 wand games a day.",
-        "sl": "Zato mucek potrebuje 3 igre s palico na dan."
+        "sl": "Zato mucek potrebuje 3 igre s palico na dan.",
+        "de": "Darum braucht ein Kätzchen 3 Spiele mit der Angel am Tag."
       },
       "source_id": "C10",
       "source_name": "PetMD",
@@ -95,11 +103,13 @@
       "audience": "child",
       "title": {
         "en": "Cats prefer a wand toy that moves away from them, the way prey would move.",
-        "sl": "Muca ima najraje igračo na palici, ki se umika od nje, tako kot plen."
+        "sl": "Muca ima najraje igračo na palici, ki se umika od nje, tako kot plen.",
+        "de": "Katzen mögen eine Spielangel, die sich von ihnen wegbewegt, so wie eine Beute."
       },
       "why": {
         "en": "That's why you pull the feather away from your cat in the game.",
-        "sl": "Zato v igri pero vlečeš stran od muce."
+        "sl": "Zato v igri pero vlečeš stran od muce.",
+        "de": "Darum ziehst du die Feder im Spiel von deiner Katze weg."
       },
       "source_id": "C11",
       "source_name": "Cats Protection",
@@ -117,11 +127,13 @@
       "audience": "child",
       "title": {
         "en": "Cats are far-sighted: they can't see well closer than 25 centimetres.",
-        "sl": "Mačke so daljnovidne: bližje od 25 centimetrov ne vidijo dobro."
+        "sl": "Mačke so daljnovidne: bližje od 25 centimetrov ne vidijo dobro.",
+        "de": "Katzen sind weitsichtig: Näher als 25 Zentimeter sehen sie nicht gut."
       },
       "why": {
         "en": "So don't wave the feather right in front of your cat's face.",
-        "sl": "Zato pera ne mahaj muci tik pred obrazom."
+        "sl": "Zato pera ne mahaj muci tik pred obrazom.",
+        "de": "Wedle die Feder also nicht direkt vor dem Gesicht deiner Katze."
       },
       "source_id": "C11",
       "source_name": "Cats Protection",
@@ -139,11 +151,13 @@
       "audience": "child",
       "title": {
         "en": "An indoor cat needs pretend hunting, play and high places to climb.",
-        "sl": "Muca, ki živi v stanovanju, potrebuje lov za igračo, igro in visoka mesta za plezanje."
+        "sl": "Muca, ki živi v stanovanju, potrebuje lov za igračo, igro in visoka mesta za plezanje.",
+        "de": "Eine Wohnungskatze braucht Jagdspiele, Spielen und hohe Plätze zum Klettern."
       },
       "why": {
         "en": "Your game cat lives indoors, so your wand game is its hunt.",
-        "sl": "Tvoja muca v igri živi v stanovanju, zato je igra s palico njen lov."
+        "sl": "Tvoja muca v igri živi v stanovanju, zato je igra s palico njen lov.",
+        "de": "Deine Spielkatze lebt in der Wohnung, darum ist dein Angelspiel ihre Jagd."
       },
       "source_id": "C22",
       "source_name": "AAFP",
@@ -161,11 +175,13 @@
       "audience": "child",
       "title": {
         "en": "A healthy adult cat poos once or twice a day and pees two to four times a day.",
-        "sl": "Zdrava odrasla mačka kaka enkrat ali dvakrat na dan in lula dva- do štirikrat na dan."
+        "sl": "Zdrava odrasla mačka kaka enkrat ali dvakrat na dan in lula dva- do štirikrat na dan.",
+        "de": "Eine gesunde erwachsene Katze macht ein- bis zweimal am Tag Kot und pinkelt zwei- bis viermal am Tag."
       },
       "why": {
         "en": "That's why your cat uses the litter tray in the game every day.",
-        "sl": "Zato tvoja muca v igri vsak dan uporabi pesek."
+        "sl": "Zato tvoja muca v igri vsak dan uporabi pesek.",
+        "de": "Darum geht deine Katze im Spiel jeden Tag aufs Katzenklo."
       },
       "source_id": "C6",
       "source_name": "Cats Protection",
@@ -183,11 +199,13 @@
       "audience": "child",
       "title": {
         "en": "Poo and pee should be removed from the litter tray at least twice a day.",
-        "sl": "Iz peska je treba vsaj dvakrat na dan odstraniti kakce in lulo."
+        "sl": "Iz peska je treba vsaj dvakrat na dan odstraniti kakce in lulo.",
+        "de": "Kot und Urin sollten mindestens zweimal am Tag aus dem Katzenklo entfernt werden."
       },
       "why": {
         "en": "That's why you scoop the litter soon after your cat uses it.",
-        "sl": "Zato pesek počistiš kmalu po tem, ko ga muca uporabi."
+        "sl": "Zato pesek počistiš kmalu po tem, ko ga muca uporabi.",
+        "de": "Darum schaufelst du das Klo bald nach dem Benutzen aus."
       },
       "source_id": "C6",
       "source_name": "Cats Protection",
@@ -205,11 +223,13 @@
       "audience": "child",
       "title": {
         "en": "The litter tray should be cleaned out completely at least once a week.",
-        "sl": "Pesek je treba vsaj enkrat na teden v celoti zamenjati in pladenj očistiti."
+        "sl": "Pesek je treba vsaj enkrat na teden v celoti zamenjati in pladenj očistiti.",
+        "de": "Das Katzenklo sollte mindestens einmal pro Woche ganz gereinigt werden."
       },
       "why": {
         "en": "That's why you change all the litter once a week.",
-        "sl": "Zato ves pesek zamenjaš enkrat na teden."
+        "sl": "Zato ves pesek zamenjaš enkrat na teden.",
+        "de": "Darum wechselst du einmal pro Woche die ganze Streu."
       },
       "source_id": "C6",
       "source_name": "Cats Protection",
@@ -227,11 +247,13 @@
       "audience": "child",
       "title": {
         "en": "Until they are six months old, kittens usually do best with three meals a day.",
-        "sl": "Do šestega meseca je za mucke običajno najbolje, da dobijo tri obroke na dan."
+        "sl": "Do šestega meseca je za mucke običajno najbolje, da dobijo tri obroke na dan.",
+        "de": "Bis sie sechs Monate alt sind, geht es Kätzchen meist mit drei Mahlzeiten am Tag am besten."
       },
       "why": {
         "en": "That's why your kitten has three meal times a day until 6 months.",
-        "sl": "Zato ima tvoj mucek do 6. meseca tri obroke na dan."
+        "sl": "Zato ima tvoj mucek do 6. meseca tri obroke na dan.",
+        "de": "Darum hat dein Kätzchen bis 6 Monate drei Essenszeiten am Tag."
       },
       "source_id": "C2",
       "source_name": "Cornell Feline Health Center",
@@ -249,11 +271,13 @@
       "audience": "child",
       "title": {
         "en": "Vet guidelines call a cat a kitten from birth up to 1 year old.",
-        "sl": "Veterinarske smernice mački pravijo mucek od rojstva do 1. leta starosti."
+        "sl": "Veterinarske smernice mački pravijo mucek od rojstva do 1. leta starosti.",
+        "de": "Laut tierärztlichen Leitlinien ist eine Katze von der Geburt bis zum Alter von 1 Jahr ein Kätzchen."
       },
       "why": {
         "en": "In the game, your kitten becomes a young cat at 12 months.",
-        "sl": "V igri tvoj mucek pri 12 mesecih postane mlada mačka."
+        "sl": "V igri tvoj mucek pri 12 mesecih postane mlada mačka.",
+        "de": "Im Spiel wird dein Kätzchen mit 12 Monaten zur jungen Katze."
       },
       "source_id": "C1",
       "source_name": "AAHA/AAFP (via AVMA)",
@@ -271,11 +295,13 @@
       "audience": "child",
       "title": {
         "en": "The Maine Coon matures slowly: it can take up to three years to reach full size.",
-        "sl": "Maine Coon dozoreva počasi: do polne velikosti lahko potrebuje do tri leta."
+        "sl": "Maine Coon dozoreva počasi: do polne velikosti lahko potrebuje do tri leta.",
+        "de": "Die Maine Coon reift langsam: Bis sie ausgewachsen ist, kann es bis zu drei Jahre dauern."
       },
       "why": {
         "en": "That's why your young Maine Coon still looks like it is growing.",
-        "sl": "Zato je tvoja mlada muca Maine Coon še vedno videti, kot da raste."
+        "sl": "Zato je tvoja mlada muca Maine Coon še vedno videti, kot da raste.",
+        "de": "Darum sieht deine junge Maine Coon aus, als würde sie noch wachsen."
       },
       "source_id": "C51",
       "source_name": "The Cat Fanciers' Association (CFA)",
@@ -293,11 +319,13 @@
       "audience": "child",
       "title": {
         "en": "A cat needs a sturdy, tall scratching post.",
-        "sl": "Muca potrebuje trden in visok praskalnik."
+        "sl": "Muca potrebuje trden in visok praskalnik.",
+        "de": "Eine Katze braucht einen stabilen, hohen Kratzbaum."
       },
       "why": {
         "en": "That's where you take your cat when it scratches the couch.",
-        "sl": "Tja odneseš muco, ko opraska kavč."
+        "sl": "Tja odneseš muco, ko opraska kavč.",
+        "de": "Dorthin bringst du deine Katze, wenn sie am Sofa kratzt."
       },
       "source_id": "C5",
       "source_name": "ASPCA",
@@ -315,11 +343,13 @@
       "audience": "child",
       "title": {
         "en": "Maine Coons are affectionate and always up for a cuddle.",
-        "sl": "Muca Maine Coon je ljubeča in vedno pripravljena na crkljanje."
+        "sl": "Muca Maine Coon je ljubeča in vedno pripravljena na crkljanje.",
+        "de": "Maine Coons sind anhänglich und immer zum Kuscheln bereit."
       },
       "why": {
         "en": "When the care is done, a cuddle in the app makes your cat happy.",
-        "sl": "Ko je skrb opravljena, muco razveseli crkljanje v aplikaciji."
+        "sl": "Ko je skrb opravljena, muco razveseli crkljanje v aplikaciji.",
+        "de": "Wenn die Pflege erledigt ist, macht eine Kuscheleinheit in der App deine Katze glücklich."
       },
       "source_id": "C52",
       "source_name": "GCCF",
@@ -337,7 +367,8 @@
       "audience": "child",
       "title": {
         "en": "The Maine Coon is the official cat of the US state of Maine, where the breed comes from.",
-        "sl": "Maine Coon je uradna mačka ameriške zvezne države Maine, od koder pasma izvira."
+        "sl": "Maine Coon je uradna mačka ameriške zvezne države Maine, od koder pasma izvira.",
+        "de": "Die Maine Coon ist die offizielle Katze des US-Bundesstaats Maine, aus dem die Rasse stammt."
       },
       "why": null,
       "source_id": "C52",
@@ -356,7 +387,8 @@
       "audience": "child",
       "title": {
         "en": "The Maine Coon comes from working cats that lived on farms in north-east America.",
-        "sl": "Maine Coon izvira iz delovnih mačk, ki so živele na kmetijah na severovzhodu Amerike."
+        "sl": "Maine Coon izvira iz delovnih mačk, ki so živele na kmetijah na severovzhodu Amerike.",
+        "de": "Die Maine Coon stammt von Arbeitskatzen ab, die auf Bauernhöfen im Nordosten Amerikas lebten."
       },
       "why": null,
       "source_id": "C16",
@@ -375,7 +407,8 @@
       "audience": "child",
       "title": {
         "en": "The Cat Fanciers' Association calls the Maine Coon the largest of all pedigree cats.",
-        "sl": "Ameriško združenje CFA Maine Coon imenuje največjo od vseh rodovniških mačk."
+        "sl": "Ameriško združenje CFA Maine Coon imenuje največjo od vseh rodovniških mačk.",
+        "de": "Die Cat Fanciers' Association nennt die Maine Coon die größte aller Rassekatzen."
       },
       "why": null,
       "source_id": "C51",
@@ -394,7 +427,8 @@
       "audience": "child",
       "title": {
         "en": "In the breed standard, lynx-like tufts of hair on the ears are desirable.",
-        "sl": "Po standardu pasme so risji čopki dlake na ušesih zaželeni."
+        "sl": "Po standardu pasme so risji čopki dlake na ušesih zaželeni.",
+        "de": "Laut Rassestandard sind luchsartige Haarbüschel an den Ohren erwünscht."
       },
       "why": null,
       "source_id": "C16",
@@ -413,7 +447,8 @@
       "audience": "child",
       "title": {
         "en": "A Maine Coon has large, round paws with tufts of fur between the toes.",
-        "sl": "Muca Maine Coon ima velike, okrogle tace s šopki dlake med prsti."
+        "sl": "Muca Maine Coon ima velike, okrogle tace s šopki dlake med prsti.",
+        "de": "Eine Maine Coon hat große, runde Pfoten mit Fellbüscheln zwischen den Zehen."
       },
       "why": null,
       "source_id": "C16",
@@ -432,7 +467,8 @@
       "audience": "child",
       "title": {
         "en": "A Maine Coon's tail is at least as long as its body.",
-        "sl": "Rep muce Maine Coon je vsaj tako dolg kot njeno telo."
+        "sl": "Rep muce Maine Coon je vsaj tako dolg kot njeno telo.",
+        "de": "Der Schwanz einer Maine Coon ist mindestens so lang wie ihr Körper."
       },
       "why": null,
       "source_id": "C16",
@@ -451,7 +487,8 @@
       "audience": "child",
       "title": {
         "en": "A Maine Coon's fur is short on the head and shoulders and gets longer down the back and sides.",
-        "sl": "Dlaka Maine Coona je na glavi in ramenih kratka, po hrbtu in bokih pa vedno daljša."
+        "sl": "Dlaka Maine Coona je na glavi in ramenih kratka, po hrbtu in bokih pa vedno daljša.",
+        "de": "Das Fell einer Maine Coon ist an Kopf und Schultern kurz und wird an Rücken und Seiten länger."
       },
       "why": null,
       "source_id": "C16",
@@ -470,7 +507,8 @@
       "audience": "child",
       "title": {
         "en": "A Maine Coon's heavy coat is built-in protection from the cold.",
-        "sl": "Težek kožuh Maine Coona je vgrajena zaščita pred mrazom."
+        "sl": "Težek kožuh Maine Coona je vgrajena zaščita pred mrazom.",
+        "de": "Das dichte Fell einer Maine Coon ist ein eingebauter Kälteschutz."
       },
       "why": null,
       "source_id": "C51",
@@ -489,7 +527,8 @@
       "audience": "child",
       "title": {
         "en": "A Maine Coon \"talks\" with chirps, trills and purrs, and only meows now and then.",
-        "sl": "Maine Coon se »pogovarja« s čivkanjem, žvrgolenjem in predenjem, mijavka pa le včasih."
+        "sl": "Maine Coon se »pogovarja« s čivkanjem, žvrgolenjem in predenjem, mijavka pa le včasih.",
+        "de": "Eine Maine Coon »spricht« mit Zirpen, Trillern und Schnurren und miaut nur ab und zu."
       },
       "why": null,
       "source_id": "C51",
@@ -508,7 +547,8 @@
       "audience": "child",
       "title": {
         "en": "Many Maine Coons are fond of water and will watch a dripping tap with fascination.",
-        "sl": "Veliko muc Maine Coon ima rado vodo in navdušeno opazuje kapljajočo pipo."
+        "sl": "Veliko muc Maine Coon ima rado vodo in navdušeno opazuje kapljajočo pipo.",
+        "de": "Viele Maine Coons mögen Wasser und beobachten fasziniert einen tropfenden Wasserhahn."
       },
       "why": null,
       "source_id": "C51",
@@ -527,7 +567,8 @@
       "audience": "child",
       "title": {
         "en": "Maine Coons can be taught to fetch, walk on a lead and open doors.",
-        "sl": "Maine Coon se lahko nauči prinašati, hoditi na povodcu in odpirati vrata."
+        "sl": "Maine Coon se lahko nauči prinašati, hoditi na povodcu in odpirati vrata.",
+        "de": "Maine Coons können lernen, Dinge zu apportieren, an der Leine zu gehen und Türen zu öffnen."
       },
       "why": null,
       "source_id": "C52",
@@ -546,7 +587,8 @@
       "audience": "child",
       "title": {
         "en": "A Maine Coon stays playful all its life.",
-        "sl": "Muca Maine Coon ostane igriva vse življenje."
+        "sl": "Muca Maine Coon ostane igriva vse življenje.",
+        "de": "Eine Maine Coon bleibt ihr ganzes Leben verspielt."
       },
       "why": null,
       "source_id": "C52",
@@ -565,11 +607,13 @@
       "audience": "parent",
       "title": {
         "en": "Pedigree kittens usually go to their new home when they are over 12–13 weeks old.",
-        "sl": "Rodovniški mucki gredo v nov dom običajno, ko so stari več kot 12–13 tednov."
+        "sl": "Rodovniški mucki gredo v nov dom običajno, ko so stari več kot 12–13 tednov.",
+        "de": "Rassekätzchen ziehen meist mit über 12–13 Wochen in ihr neues Zuhause."
       },
       "why": {
         "en": "That is why a Maine Coon kitten arrives in PetPrep at 3 months.",
-        "sl": "Zato mucek Maine Coon v PetPrep pride star 3 mesece."
+        "sl": "Zato mucek Maine Coon v PetPrep pride star 3 mesece.",
+        "de": "Darum kommt ein Maine-Coon-Kätzchen in PetPrep mit 3 Monaten an."
       },
       "source_id": "C13",
       "source_name": "PDSA",
@@ -587,11 +631,13 @@
       "audience": "parent",
       "title": {
         "en": "Once a cat is adult, at about one year, feeding once or twice a day is appropriate in most cases.",
-        "sl": "Ko je mačka odrasla, pri približno enem letu, sta v večini primerov primerna en ali dva obroka na dan."
+        "sl": "Ko je mačka odrasla, pri približno enem letu, sta v večini primerov primerna en ali dva obroka na dan.",
+        "de": "Ist eine Katze mit etwa einem Jahr erwachsen, reicht meist Füttern ein- oder zweimal am Tag."
       },
       "why": {
         "en": "PetPrep uses two meal times a day for adult cats.",
-        "sl": "PetPrep pri odraslih mačkah uporablja dve okni za obrok na dan."
+        "sl": "PetPrep pri odraslih mačkah uporablja dve okni za obrok na dan.",
+        "de": "PetPrep gibt erwachsenen Katzen zwei Essenszeiten am Tag."
       },
       "source_id": "C2",
       "source_name": "Cornell Feline Health Center",
@@ -609,11 +655,13 @@
       "audience": "parent",
       "title": {
         "en": "ASPCA advises keeping cats indoors: outdoor cats do not live as long as indoor cats.",
-        "sl": "ASPCA svetuje, da mačka živi v stanovanju: zunanje mačke ne živijo tako dolgo kot notranje."
+        "sl": "ASPCA svetuje, da mačka živi v stanovanju: zunanje mačke ne živijo tako dolgo kot notranje.",
+        "de": "Die ASPCA rät, Katzen drinnen zu halten: Freigänger leben nicht so lange wie Wohnungskatzen."
       },
       "why": {
         "en": "The cat in PetPrep is an indoor cat.",
-        "sl": "Muca v PetPrep je notranja mačka."
+        "sl": "Muca v PetPrep je notranja mačka.",
+        "de": "Die Katze in PetPrep ist eine Wohnungskatze."
       },
       "source_id": "C5",
       "source_name": "ASPCA",
@@ -631,11 +679,13 @@
       "audience": "parent",
       "title": {
         "en": "PDSA advises daily coat care for a Maine Coon to reduce the chance of knots and tangles.",
-        "sl": "PDSA svetuje vsakodnevno nego dlake Maine Coona, da je manj vozlov in zapletov."
+        "sl": "PDSA svetuje vsakodnevno nego dlake Maine Coona, da je manj vozlov in zapletov.",
+        "de": "PDSA rät zu täglicher Fellpflege bei einer Maine Coon, damit sich weniger Knoten und Filz bilden."
       },
       "why": {
         "en": "Game rule: PetPrep uses 3 combing sessions a week.",
-        "sl": "Pravilo igre: PetPrep uporablja 3 česanja na teden."
+        "sl": "Pravilo igre: PetPrep uporablja 3 česanja na teden.",
+        "de": "Spielregel: PetPrep verwendet 3 Kämmrunden pro Woche."
       },
       "source_id": "C53",
       "source_name": "PDSA",
@@ -653,7 +703,8 @@
       "audience": "parent",
       "title": {
         "en": "Maine Coons can shed quite heavily in spring, when old, dead coat needs extra care to remove.",
-        "sl": "Maine Coon se spomladi lahko precej močno lini, takrat je treba odmrlo dlako skrbneje odstranjevati."
+        "sl": "Maine Coon se spomladi lahko precej močno lini, takrat je treba odmrlo dlako skrbneje odstranjevati.",
+        "de": "Maine Coons haaren im Frühling oft stark, dann braucht das alte, tote Fell extra Pflege."
       },
       "why": null,
       "source_id": "C52",
@@ -672,7 +723,8 @@
       "audience": "parent",
       "title": {
         "en": "According to the CFA, Maine Coons get along well with children and other animals.",
-        "sl": "Po navedbah CFA se Maine Coon dobro razume z otroki in drugimi živalmi."
+        "sl": "Po navedbah CFA se Maine Coon dobro razume z otroki in drugimi živalmi.",
+        "de": "Laut CFA verstehen sich Maine Coons gut mit Kindern und anderen Tieren."
       },
       "why": null,
       "source_id": "C51",
@@ -691,7 +743,8 @@
       "audience": "parent",
       "title": {
         "en": "Fairly independent, Maine Coons need a moderate amount of human interaction.",
-        "sl": "Muca Maine Coon je precej samostojna in potrebuje zmerno mero druženja z ljudmi."
+        "sl": "Muca Maine Coon je precej samostojna in potrebuje zmerno mero druženja z ljudmi.",
+        "de": "Maine Coons sind recht selbstständig und brauchen eine mittlere Menge an Kontakt mit Menschen."
       },
       "why": null,
       "source_id": "C51",
@@ -710,7 +763,8 @@
       "audience": "parent",
       "title": {
         "en": "Maine Coons are high-energy and, because of their size, need plenty of room to play.",
-        "sl": "Muca Maine Coon ima veliko energije in zaradi svoje velikosti potrebuje dovolj prostora za igro."
+        "sl": "Muca Maine Coon ima veliko energije in zaradi svoje velikosti potrebuje dovolj prostora za igro.",
+        "de": "Maine Coons sind sehr energiegeladen und brauchen wegen ihrer Größe viel Platz zum Spielen."
       },
       "why": null,
       "source_id": "C52",
@@ -729,7 +783,8 @@
       "audience": "parent",
       "title": {
         "en": "PDSA gives an average weight of 7 kg for a Maine Coon.",
-        "sl": "PDSA navaja povprečno težo Maine Coona 7 kg."
+        "sl": "PDSA navaja povprečno težo Maine Coona 7 kg.",
+        "de": "PDSA gibt für eine Maine Coon ein Durchschnittsgewicht von 7 kg an."
       },
       "why": null,
       "source_id": "C53",
@@ -748,7 +803,8 @@
       "audience": "parent",
       "title": {
         "en": "In the breeding statistics of FIFe, the international cat federation, the Maine Coon is number 1.",
-        "sl": "V statistiki vzreje mednarodne mačje zveze FIFe je Maine Coon na 1. mestu."
+        "sl": "V statistiki vzreje mednarodne mačje zveze FIFe je Maine Coon na 1. mestu.",
+        "de": "In der Zuchtstatistik der FIFe, des internationalen Katzenverbands, ist die Maine Coon die Nummer 1."
       },
       "why": null,
       "source_id": "C19",
@@ -767,11 +823,13 @@
       "audience": "parent",
       "title": {
         "en": "In 1959, the CFA declared the Maine Coon extinct.",
-        "sl": "Leta 1959 je ameriško združenje CFA Maine Coon razglasilo za izumrlo pasmo."
+        "sl": "Leta 1959 je ameriško združenje CFA Maine Coon razglasilo za izumrlo pasmo.",
+        "de": "1959 erklärte die CFA die Maine Coon für ausgestorben."
       },
       "why": {
         "en": "The breed survived: it is one of the world's most popular breeds.",
-        "sl": "Pasma je preživela: je ena najbolj priljubljenih pasem na svetu."
+        "sl": "Pasma je preživela: je ena najbolj priljubljenih pasem na svetu.",
+        "de": "Die Rasse hat überlebt: Sie ist eine der beliebtesten Rassen der Welt."
       },
       "source_id": "C52",
       "source_name": "GCCF",
@@ -789,7 +847,8 @@
       "audience": "parent",
       "title": {
         "en": "PDSA gives the Maine Coon an average lifespan of 12–15 years.",
-        "sl": "PDSA navaja povprečno življenjsko dobo Maine Coona 12–15 let."
+        "sl": "PDSA navaja povprečno življenjsko dobo Maine Coona 12–15 let.",
+        "de": "PDSA gibt für die Maine Coon eine durchschnittliche Lebensdauer von 12–15 Jahren an."
       },
       "why": null,
       "source_id": "C53",
@@ -808,7 +867,8 @@
       "audience": "parent",
       "title": {
         "en": "There is a DNA test for HCM, a heart condition, in Maine Coons.",
-        "sl": "Za HCM, bolezen srca, obstaja pri Maine Coonu test DNK."
+        "sl": "Za HCM, bolezen srca, obstaja pri Maine Coonu test DNK.",
+        "de": "Für HCM, eine Herzkrankheit, gibt es bei Maine Coons einen DNA-Test."
       },
       "why": null,
       "source_id": "C52",
@@ -827,7 +887,8 @@
       "audience": "parent",
       "title": {
         "en": "From 1 January 2024, the GCCF requires DNA tests for MC HCM, SMA and PKdef for its Active Register.",
-        "sl": "GCCF od 1. 1. 2024 za vpis v register Active Register zahteva teste DNK za MC HCM, SMA in PKdef."
+        "sl": "GCCF od 1. 1. 2024 za vpis v register Active Register zahteva teste DNK za MC HCM, SMA in PKdef.",
+        "de": "Seit 1. Jänner 2024 verlangt der GCCF für sein Active Register DNA-Tests auf MC HCM, SMA und PKdef."
       },
       "why": null,
       "source_id": "K18",
@@ -846,7 +907,8 @@
       "audience": "parent",
       "title": {
         "en": "Hip dysplasia has no simple gene test, but breeding cats can be X-rayed to check their hips.",
-        "sl": "Za displazijo kolkov ni preprostega genskega testa, lahko pa se plemenskim mačkam kolke slika z rentgenom."
+        "sl": "Za displazijo kolkov ni preprostega genskega testa, lahko pa se plemenskim mačkam kolke slika z rentgenom.",
+        "de": "Für Hüftdysplasie gibt es keinen einfachen Gentest, aber die Hüften von Zuchtkatzen lassen sich röntgen."
       },
       "why": null,
       "source_id": "C52",
@@ -865,7 +927,8 @@
       "audience": "parent",
       "title": {
         "en": "PDSA recommends discussing the medical history of a kitten's parents and grandparents.",
-        "sl": "PDSA priporoča, da se pozanimate o zdravstveni zgodovini staršev in starih staršev mucka."
+        "sl": "PDSA priporoča, da se pozanimate o zdravstveni zgodovini staršev in starih staršev mucka.",
+        "de": "PDSA empfiehlt, über die Krankengeschichte der Eltern und Großeltern eines Kätzchens zu sprechen."
       },
       "why": null,
       "source_id": "C53",

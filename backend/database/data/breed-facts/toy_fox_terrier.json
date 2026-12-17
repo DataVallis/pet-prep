@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Toy Fox Terrier needs at least 1 hour of exercise every day.",
-        "sl": "Toy fox terier potrebuje vsak dan vsaj 1 uro gibanja."
+        "sl": "Toy fox terier potrebuje vsak dan vsaj 1 uro gibanja.",
+        "de": "Hunde der Rasse Toy Fox Terrier brauchen jeden Tag mindestens 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S833",
       "source_name": "PetMD — Erica Vasquez, reviewed by Barri J. Morrison, DVM (updated 2024-02-26)",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The Toy Fox Terrier's coat needs grooming once a week.",
-        "sl": "Toy fox terier potrebuje nego dlake enkrat na teden."
+        "sl": "Toy fox terier potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Toy Fox Terrier braucht einmal pro Woche Pflege."
       },
       "why": null,
       "source_id": "S834",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "The Toy Fox Terrier has a short coat.",
-        "sl": "Toy fox terier ima kratko dlako."
+        "sl": "Toy fox terier ima kratko dlako.",
+        "de": "Hunde der Rasse Toy Fox Terrier haben kurzes Fell."
       },
       "why": null,
       "source_id": "S838",
@@ -67,7 +71,8 @@
       "audience": "child",
       "title": {
         "en": "The Toy Fox Terrier usually lives 13 to 15 years.",
-        "sl": "Toy fox terier običajno živi od 13 do 15 let."
+        "sl": "Toy fox terier običajno živi od 13 do 15 let.",
+        "de": "Hunde der Rasse Toy Fox Terrier leben meist 13 bis 15 Jahre."
       },
       "why": null,
       "source_id": "S833",
@@ -86,7 +91,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Toy Fox Terrier reaches its adult weight at about 8–12 months.",
-        "sl": "Pes takšne velikosti, kot je toy fox terier, doseže odraslo težo pri približno 8–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je toy fox terier, doseže odraslo težo pri približno 8–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Toy Fox Terrier ist mit etwa 8–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

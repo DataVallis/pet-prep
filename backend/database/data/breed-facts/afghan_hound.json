@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Afghan Hound needs more than 2 hours of exercise every day.",
-        "sl": "Afganski hrt potrebuje vsak dan več kot 2 uri gibanja."
+        "sl": "Afganski hrt potrebuje vsak dan več kot 2 uri gibanja.",
+        "de": "Hunde der Rasse Afghanischer Windhund brauchen jeden Tag mehr als 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S850",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Afghan Hound's coat needs grooming every day.",
-        "sl": "Afganski hrt potrebuje nego dlake vsak dan."
+        "sl": "Afganski hrt potrebuje nego dlake vsak dan.",
+        "de": "Das Fell der Rasse Afghanischer Windhund braucht jeden Tag Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 7 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 7-mal pro Woche."
       },
       "source_id": "S850",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Afghan Hound is a large dog breed.",
-        "sl": "Afganski hrt je velika pasma psov."
+        "sl": "Afganski hrt je velika pasma psov.",
+        "de": "Die Rasse Afghanischer Windhund zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S850",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Afghan Hound has a long coat.",
-        "sl": "Afganski hrt ima dolgo dlako."
+        "sl": "Afganski hrt ima dolgo dlako.",
+        "de": "Hunde der Rasse Afghanischer Windhund haben langes Fell."
       },
       "why": null,
       "source_id": "S850",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "In the Afghan Hound, males are 68–74 cm tall at the withers.",
-        "sl": "Samec pasme afganski hrt je v vihru visok 68–74 cm."
+        "sl": "Samec pasme afganski hrt je v vihru visok 68–74 cm.",
+        "de": "Bei der Rasse Afghanischer Windhund haben Rüden eine Schulterhöhe von 68–74 cm."
       },
       "why": null,
       "source_id": "S849",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Afghan Hound usually lives more than 10 years.",
-        "sl": "Afganski hrt običajno živi več kot 10 let."
+        "sl": "Afganski hrt običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Afghanischer Windhund leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S850",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Afghan Hound reaches its adult weight at about 15–18 months.",
-        "sl": "Pes takšne velikosti, kot je afganski hrt, doseže odraslo težo pri približno 15–18 mesecih."
+        "sl": "Pes takšne velikosti, kot je afganski hrt, doseže odraslo težo pri približno 15–18 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Afghanischer Windhund ist mit etwa 15–18 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

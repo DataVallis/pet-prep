@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Basset Hound needs up to 1 hour of exercise every day.",
-        "sl": "Baset potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Baset potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Basset Hound brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S321",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Basset Hound's coat needs grooming once a week.",
-        "sl": "Baset potrebuje nego dlake enkrat na teden."
+        "sl": "Baset potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Basset Hound braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S321",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Basset Hound is a medium to large dog breed.",
-        "sl": "Baset je srednje velika do velika pasma psov."
+        "sl": "Baset je srednje velika do velika pasma psov.",
+        "de": "Die Rasse Basset Hound zählt zu den mittelgroßen bis großen Hunderassen."
       },
       "why": null,
       "source_id": "S321",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Basset Hound has a short coat.",
-        "sl": "Baset ima kratko dlako."
+        "sl": "Baset ima kratko dlako.",
+        "de": "Hunde der Rasse Basset Hound haben kurzes Fell."
       },
       "why": null,
       "source_id": "S321",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Basset Hound is 33–38 cm tall at the withers.",
-        "sl": "Psi pasme baset so v vihru visoki 33–38 cm."
+        "sl": "Psi pasme baset so v vihru visoki 33–38 cm.",
+        "de": "Hunde der Rasse Basset Hound haben eine Schulterhöhe von 33–38 cm."
       },
       "why": null,
       "source_id": "S320",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Basset Hound weighs 18–27 kg.",
-        "sl": "Baset tehta 18–27 kg."
+        "sl": "Baset tehta 18–27 kg.",
+        "de": "Hunde der Rasse Basset Hound wiegen 18–27 kg."
       },
       "why": null,
       "source_id": "S323",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "The Basset Hound usually lives more than 10 years.",
-        "sl": "Baset običajno živi več kot 10 let."
+        "sl": "Baset običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Basset Hound leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S321",
@@ -146,7 +155,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Basset Hound reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je baset, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je baset, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Basset Hound ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

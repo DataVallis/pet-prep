@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The German Shepherd Dog needs more than 2 hours of exercise every day.",
-        "sl": "Nemški ovčar potrebuje vsak dan več kot 2 uri gibanja."
+        "sl": "Nemški ovčar potrebuje vsak dan več kot 2 uri gibanja.",
+        "de": "Hunde der Rasse Deutscher Schäferhund brauchen jeden Tag mehr als 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S97",
       "source_name": "The Royal Kennel Club (UK)",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The German Shepherd Dog's coat needs grooming more than once a week.",
-        "sl": "Nemški ovčar potrebuje nego dlake več kot enkrat na teden."
+        "sl": "Nemški ovčar potrebuje nego dlake več kot enkrat na teden.",
+        "de": "Das Fell der Rasse Deutscher Schäferhund braucht mehr als einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog twice a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš dvakrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš dvakrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App zweimal pro Woche."
       },
       "source_id": "S97",
       "source_name": "The Royal Kennel Club (UK)",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The German Shepherd Dog is a large dog breed.",
-        "sl": "Nemški ovčar je velika pasma psov."
+        "sl": "Nemški ovčar je velika pasma psov.",
+        "de": "Die Rasse Deutscher Schäferhund zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S97",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The German Shepherd Dog comes from Germany.",
-        "sl": "Nemški ovčar izvira iz Nemčije."
+        "sl": "Nemški ovčar izvira iz Nemčije.",
+        "de": "Die Rasse Deutscher Schäferhund stammt aus Deutschland."
       },
       "why": null,
       "source_id": "S96",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "In the German Shepherd Dog, males are 60–65 cm tall at the withers and females 55–60 cm.",
-        "sl": "Samci pasme nemški ovčar so v vihru visoki 60–65 cm, samice 55–60 cm."
+        "sl": "Samci pasme nemški ovčar so v vihru visoki 60–65 cm, samice 55–60 cm.",
+        "de": "Bei der Rasse Deutscher Schäferhund haben Rüden eine Schulterhöhe von 60–65 cm, Hündinnen von 55–60 cm."
       },
       "why": null,
       "source_id": "S95",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "In the German Shepherd Dog, males weigh 30–40 kg and females 22–32 kg.",
-        "sl": "Samci pasme nemški ovčar tehtajo 30–40 kg, samice 22–32 kg."
+        "sl": "Samci pasme nemški ovčar tehtajo 30–40 kg, samice 22–32 kg.",
+        "de": "Bei der Rasse Deutscher Schäferhund wiegen Rüden 30–40 kg und Hündinnen 22–32 kg."
       },
       "why": null,
       "source_id": "S95",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the German Shepherd Dog reaches its adult weight at about 15–18 months.",
-        "sl": "Pes takšne velikosti, kot je nemški ovčar, doseže odraslo težo pri približno 15–18 mesecih."
+        "sl": "Pes takšne velikosti, kot je nemški ovčar, doseže odraslo težo pri približno 15–18 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Deutscher Schäferhund ist mit etwa 15–18 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

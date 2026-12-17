@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The British Shorthair's coat needs grooming at least once a week.",
-        "sl": "Britanska kratkodlaka mačka potrebuje nego dlake vsaj enkrat na teden."
+        "sl": "Britanska kratkodlaka mačka potrebuje nego dlake vsaj enkrat na teden.",
+        "de": "Das Fell der Rasse Britisch Kurzhaar braucht mindestens einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your cat once a week in the app.",
-        "sl": "Zato v aplikaciji svojo muco češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojo muco češeš enkrat na teden.",
+        "de": "Darum bürstest du deine Katze in der App einmal pro Woche."
       },
       "source_id": "C28",
       "source_name": "VCA Animal Hospitals (\"the Veterinarians of VCA Animal Hospitals\"), undated",

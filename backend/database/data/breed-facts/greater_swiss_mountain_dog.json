@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Greater Swiss Mountain Dog needs up to 1 hour of exercise every day.",
-        "sl": "Veliki švicarski planšarski pes potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Veliki švicarski planšarski pes potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Großer Schweizer Sennenhund brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S654",
       "source_name": "The Royal Kennel Club (UK)",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Greater Swiss Mountain Dog's coat needs grooming once a week.",
-        "sl": "Veliki švicarski planšarski pes potrebuje nego dlake enkrat na teden."
+        "sl": "Veliki švicarski planšarski pes potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Großer Schweizer Sennenhund braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S654",
       "source_name": "The Royal Kennel Club (UK)",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Greater Swiss Mountain Dog is a large dog breed.",
-        "sl": "Veliki švicarski planšarski pes je velika pasma psov."
+        "sl": "Veliki švicarski planšarski pes je velika pasma psov.",
+        "de": "Die Rasse Großer Schweizer Sennenhund zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S654",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Greater Swiss Mountain Dog has a short coat.",
-        "sl": "Veliki švicarski planšarski pes ima kratko dlako."
+        "sl": "Veliki švicarski planšarski pes ima kratko dlako.",
+        "de": "Hunde der Rasse Großer Schweizer Sennenhund haben kurzes Fell."
       },
       "why": null,
       "source_id": "S654",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "In the Greater Swiss Mountain Dog, males are 65–72 cm tall at the withers.",
-        "sl": "Samec pasme veliki švicarski planšarski pes je v vihru visok 65–72 cm."
+        "sl": "Samec pasme veliki švicarski planšarski pes je v vihru visok 65–72 cm.",
+        "de": "Bei der Rasse Großer Schweizer Sennenhund haben Rüden eine Schulterhöhe von 65–72 cm."
       },
       "why": null,
       "source_id": "S653",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Greater Swiss Mountain Dog usually lives more than 10 years.",
-        "sl": "Veliki švicarski planšarski pes običajno živi več kot 10 let."
+        "sl": "Veliki švicarski planšarski pes običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Großer Schweizer Sennenhund leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S654",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Greater Swiss Mountain Dog reaches its adult weight at about 18–24 months.",
-        "sl": "Pes takšne velikosti, kot je veliki švicarski planšarski pes, doseže odraslo težo pri približno 18–24 mesecih."
+        "sl": "Pes takšne velikosti, kot je veliki švicarski planšarski pes, doseže odraslo težo pri približno 18–24 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Großer Schweizer Sennenhund ist mit etwa 18–24 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

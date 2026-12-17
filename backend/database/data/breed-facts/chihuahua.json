@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Chihuahua needs up to 30 minutes of exercise every day.",
-        "sl": "Čivava potrebuje vsak dan do 30 minut gibanja."
+        "sl": "Čivava potrebuje vsak dan do 30 minut gibanja.",
+        "de": "Hunde der Rasse Chihuahua brauchen jeden Tag bis zu 30 Minuten Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 3,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 3.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 3.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 3.000 Schritte."
       },
       "source_id": "S275",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Chihuahua's coat needs grooming once a week.",
-        "sl": "Čivava potrebuje nego dlake enkrat na teden."
+        "sl": "Čivava potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Chihuahua braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S275",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Chihuahua is a small dog breed.",
-        "sl": "Čivava je majhna pasma psov."
+        "sl": "Čivava je majhna pasma psov.",
+        "de": "Die Rasse Chihuahua zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S275",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Chihuahua has a short coat.",
-        "sl": "Čivava ima kratko dlako."
+        "sl": "Čivava ima kratko dlako.",
+        "de": "Hunde der Rasse Chihuahua haben kurzes Fell."
       },
       "why": null,
       "source_id": "S275",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Chihuahua usually lives more than 12 years.",
-        "sl": "Čivava običajno živi več kot 12 let."
+        "sl": "Čivava običajno živi več kot 12 let.",
+        "de": "Hunde der Rasse Chihuahua leben meist mehr als 12 Jahre."
       },
       "why": null,
       "source_id": "S275",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Chihuahua reaches its adult weight at about 8–12 months.",
-        "sl": "Pes takšne velikosti, kot je čivava, doseže odraslo težo pri približno 8–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je čivava, doseže odraslo težo pri približno 8–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Chihuahua ist mit etwa 8–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

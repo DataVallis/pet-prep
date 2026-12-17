@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Bengal's coat needs grooming once a week.",
-        "sl": "Bengalska mačka potrebuje nego dlake enkrat na teden."
+        "sl": "Bengalska mačka potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Bengalkatze braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your cat once a week in the app.",
-        "sl": "Zato v aplikaciji svojo muco češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojo muco češeš enkrat na teden.",
+        "de": "Darum bürstest du deine Katze in der App einmal pro Woche."
       },
       "source_id": "C44",
       "source_name": "PDSA (UK veterinary charity)",

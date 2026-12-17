@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Chesapeake Bay Retriever needs more than 2 hours of exercise every day.",
-        "sl": "Chesapeake Bay retriver potrebuje vsak dan več kot 2 uri gibanja."
+        "sl": "Chesapeake Bay retriver potrebuje vsak dan več kot 2 uri gibanja.",
+        "de": "Hunde der Rasse Chesapeake Bay Retriever brauchen jeden Tag mehr als 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S459",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Chesapeake Bay Retriever's coat needs grooming once a week.",
-        "sl": "Chesapeake Bay retriver potrebuje nego dlake enkrat na teden."
+        "sl": "Chesapeake Bay retriver potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Chesapeake Bay Retriever braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S459",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Chesapeake Bay Retriever is a large dog breed.",
-        "sl": "Chesapeake Bay retriver je velika pasma psov."
+        "sl": "Chesapeake Bay retriver je velika pasma psov.",
+        "de": "Die Rasse Chesapeake Bay Retriever zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S459",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Chesapeake Bay Retriever has a short coat.",
-        "sl": "Chesapeake Bay retriver ima kratko dlako."
+        "sl": "Chesapeake Bay retriver ima kratko dlako.",
+        "de": "Hunde der Rasse Chesapeake Bay Retriever haben kurzes Fell."
       },
       "why": null,
       "source_id": "S459",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "In the Chesapeake Bay Retriever, males are 58–66 cm tall at the withers.",
-        "sl": "Samec pasme Chesapeake Bay retriver je v vihru visok 58–66 cm."
+        "sl": "Samec pasme Chesapeake Bay retriver je v vihru visok 58–66 cm.",
+        "de": "Bei der Rasse Chesapeake Bay Retriever haben Rüden eine Schulterhöhe von 58–66 cm."
       },
       "why": null,
       "source_id": "S458",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "In the Chesapeake Bay Retriever, males weigh 29.5–36.5 kg.",
-        "sl": "Samec pasme Chesapeake Bay retriver tehta 29,5–36,5 kg."
+        "sl": "Samec pasme Chesapeake Bay retriver tehta 29,5–36,5 kg.",
+        "de": "Bei der Rasse Chesapeake Bay Retriever wiegen Rüden 29,5–36,5 kg."
       },
       "why": null,
       "source_id": "S458",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "The Chesapeake Bay Retriever usually lives more than 10 years.",
-        "sl": "Chesapeake Bay retriver običajno živi več kot 10 let."
+        "sl": "Chesapeake Bay retriver običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Chesapeake Bay Retriever leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S459",
@@ -146,7 +155,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Chesapeake Bay Retriever reaches its adult weight at about 15–18 months.",
-        "sl": "Pes takšne velikosti, kot je Chesapeake Bay retriver, doseže odraslo težo pri približno 15–18 mesecih."
+        "sl": "Pes takšne velikosti, kot je Chesapeake Bay retriver, doseže odraslo težo pri približno 15–18 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Chesapeake Bay Retriever ist mit etwa 15–18 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

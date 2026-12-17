@@ -43,6 +43,7 @@ One file per breed: `<breed>.json`, where `<breed>` is the `BreedType` value
 | `audience` | `child` or `parent`. **`family` and `health` are parent-only** (`audience` must be `parent`) |
 | `title.en`, `title.sl` | required, ≤ 120 characters |
 | `why` | `null`, or both `en` and `sl`, each ≤ 140 characters (»zakaj je to pomembno zate«) |
+| `title.de`, `why.de` | **optional German translation** (M6-L02, 2026-12-17): `title.de` ≤ 120; when the fact has a `why`, `why.de` (≤ 140) is required with `title.de` and allowed only with it. **Not content:** outside the content hash, so adding or changing German never re-opens a review; a file without `de` keeps the stored German. Generated facts get it from the generator's German templates (breed name = `mobile/src/i18n/locales/de/family.json`); hand-written facts are translated by hand. The API answers `Accept-Language: de` with it, else English. |
 | `source_id` | id from the breed's `sources.md` (e.g. `S5`, `C3`), required |
 | `source_name` | institution name shown in the app (child too), required |
 | `source_url` | `http(s)://…`, required (shown to parents only) |

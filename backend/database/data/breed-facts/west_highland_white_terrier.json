@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The West Highland White Terrier needs up to 1 hour of exercise every day.",
-        "sl": "Zahodnoškotski beli terier potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Zahodnoškotski beli terier potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse West Highland White Terrier brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S144",
       "source_name": "The Royal Kennel Club (UK)",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The West Highland White Terrier's coat needs grooming more than once a week.",
-        "sl": "Zahodnoškotski beli terier potrebuje nego dlake več kot enkrat na teden."
+        "sl": "Zahodnoškotski beli terier potrebuje nego dlake več kot enkrat na teden.",
+        "de": "Das Fell der Rasse West Highland White Terrier braucht mehr als einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog twice a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš dvakrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš dvakrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App zweimal pro Woche."
       },
       "source_id": "S144",
       "source_name": "The Royal Kennel Club (UK)",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The West Highland White Terrier is a small dog breed.",
-        "sl": "Zahodnoškotski beli terier je majhna pasma psov."
+        "sl": "Zahodnoškotski beli terier je majhna pasma psov.",
+        "de": "Die Rasse West Highland White Terrier zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S144",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The West Highland White Terrier comes from Great Britain.",
-        "sl": "Zahodnoškotski beli terier izvira iz Velike Britanije."
+        "sl": "Zahodnoškotski beli terier izvira iz Velike Britanije.",
+        "de": "Die Rasse West Highland White Terrier stammt aus Großbritannien."
       },
       "why": null,
       "source_id": "S143",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The West Highland White Terrier has a medium-length coat.",
-        "sl": "Zahodnoškotski beli terier ima srednje dolgo dlako."
+        "sl": "Zahodnoškotski beli terier ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse West Highland White Terrier haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S144",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The West Highland White Terrier weighs 6–9 kg.",
-        "sl": "Zahodnoškotski beli terier tehta 6–9 kg."
+        "sl": "Zahodnoškotski beli terier tehta 6–9 kg.",
+        "de": "Hunde der Rasse West Highland White Terrier wiegen 6–9 kg."
       },
       "why": null,
       "source_id": "S147",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the West Highland White Terrier reaches its adult weight at about 9–12 months.",
-        "sl": "Pes takšne velikosti, kot je zahodnoškotski beli terier, doseže odraslo težo pri približno 9–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je zahodnoškotski beli terier, doseže odraslo težo pri približno 9–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse West Highland White Terrier ist mit etwa 9–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

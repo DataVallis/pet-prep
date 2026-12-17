@@ -33,6 +33,10 @@ use JsonException;
  *    non-empty, game_rule_key null or snake_case, integer sort, status draft
  *    | verified (`approved` is refused — only David approves, in the admin),
  *    verified needs verified_by;
+ *  - optional German (M6-L02): title.de ≤ 120, why.de ≤ 140 (only with a why);
+ *    a translation, NOT content — outside the content hash, so it never
+ *    changes a fact's status; with the same text a changed translation is
+ *    just written (`translated`); a missing `de` leaves the stored one;
  *  - a key that already belongs to another breed is refused.
  *  - unknown keys (top level or per fact) are errors;
  *  - `verified` counts only with proof for the exact text: `verified_hash`
@@ -110,13 +114,13 @@ class BreedFactImportService
     /**
      * Validate and (unless $dryRun) apply one file.
      *
-     * @return array{file: string, breed: string|null, ok: bool, errors: list<string>, created: list<string>, updated: list<string>, reopened: list<string>, promoted: list<string>, auto_approved: list<string>, reordered: list<string>, unchanged: list<string>, unproven: list<string>, missing: list<string>}
+     * @return array{file: string, breed: string|null, ok: bool, errors: list<string>, created: list<string>, updated: list<string>, reopened: list<string>, promoted: list<string>, auto_approved: list<string>, reordered: list<string>, translated: list<string>, unchanged: list<string>, unproven: list<string>, missing: list<string>}
      */
     public function importFile(string $path, bool $dryRun = false): array
     {
         $result = [
             'file' => basename($path), 'breed' => null, 'ok' => false, 'errors' => [],
-            'created' => [], 'updated' => [], 'reopened' => [], 'promoted' => [], 'auto_approved' => [], 'reordered' => [], 'unchanged' => [], 'unproven' => [], 'missing' => [],
+            'created' => [], 'updated' => [], 'reopened' => [], 'promoted' => [], 'auto_approved' => [], 'reordered' => [], 'translated' => [], 'unchanged' => [], 'unproven' => [], 'missing' => [],
         ];
 
         [$breed, $rows, $errors] = $this->parse($path);
@@ -162,7 +166,7 @@ class BreedFactImportService
                 if ($auto) {
                     $result['auto_approved'][] = $key;
                 }
-                $writes[] = ['create', $key, $row['content'] + ['key' => $key, 'sort' => $row['sort'], 'content_hash' => $hash] + $review];
+                $writes[] = ['create', $key, $row['content'] + $row['translation'] + ['key' => $key, 'sort' => $row['sort'], 'content_hash' => $hash] + $review];
 
                 continue;
             }
@@ -174,7 +178,7 @@ class BreedFactImportService
                 if ($auto) {
                     $result['auto_approved'][] = $key;
                 }
-                $writes[] = ['update', $key, $row['content'] + ['sort' => $row['sort'], 'content_hash' => $hash]
+                $writes[] = ['update', $key, $row['content'] + $row['translation'] + ['sort' => $row['sort'], 'content_hash' => $hash]
                     + $review + ['approved_by' => null, 'approved_at' => null]];
 
                 continue;
@@ -185,6 +189,9 @@ class BreedFactImportService
             if ($fact->sort !== $row['sort']) {
                 $attributes['sort'] = $row['sort'];
             }
+            // German translation (not content): written as is, the status never moves for it.
+            $translated = array_filter($row['translation'], fn (?string $v, string $col): bool => $fact->getAttribute($col) !== $v, ARRAY_FILTER_USE_BOTH);
+            $attributes += $translated;
             if ($fact->status === BreedFactStatus::Draft && $proven && ! $auto) {
                 $attributes += $review;
                 $result['promoted'][] = $key;
@@ -193,6 +200,8 @@ class BreedFactImportService
                 // fact that is a DRAFT with the same text was sent back by an admin — it stays.
                 $attributes += $review;
                 $result['auto_approved'][] = $key;
+            } elseif ($translated !== []) {
+                $result['translated'][] = $key;
             } elseif ($attributes !== []) {
                 $result['reordered'][] = $key;
             } else {
@@ -233,7 +242,7 @@ class BreedFactImportService
     /**
      * Read + validate a file.
      *
-     * @return array{0: BreedType|null, 1: array<string, array{content: array<string, mixed>, sort: int, status: BreedFactStatus, verified_by: string|null, verified_hash: string|null}>, 2: list<string>}
+     * @return array{0: BreedType|null, 1: array<string, array{content: array<string, mixed>, translation: array<string, string|null>, sort: int, status: BreedFactStatus, verified_by: string|null, verified_hash: string|null}>, 2: list<string>}
      */
     public function parse(string $path): array
     {
@@ -308,6 +317,11 @@ class BreedFactImportService
                     'quote' => $fact['quote'],
                     'game_rule_key' => $fact['game_rule_key'] ?? null,
                 ],
+                // Only a file that carries German sets it (a file without `de` keeps the stored one).
+                'translation' => isset($fact['title']['de']) ? [
+                    'title_de' => $fact['title']['de'],
+                    'why_de' => $fact['why']['de'] ?? null,
+                ] : [],
                 'sort' => $fact['sort'],
                 'status' => BreedFactStatus::from($fact['status']),
                 'verified_by' => $fact['verified_by'] ?? null,
@@ -330,7 +344,7 @@ class BreedFactImportService
             $errors[] = 'unknown key(s): '.implode(', ', $unknown);
         }
         foreach (['title', 'why'] as $field) {
-            if (is_array($fact[$field] ?? null) && ($extra = array_diff(array_keys($fact[$field]), ['en', 'sl'])) !== []) {
+            if (is_array($fact[$field] ?? null) && ($extra = array_diff(array_keys($fact[$field]), ['en', 'sl', 'de'])) !== []) {
                 $errors[] = "{$field}: unknown language key(s): ".implode(', ', $extra);
             }
         }
@@ -364,6 +378,29 @@ class BreedFactImportService
             } elseif ($len($value) > BreedFact::TITLE_MAX) {
                 $errors[] = "title.{$lang} is longer than ".BreedFact::TITLE_MAX.' characters';
             }
+        }
+
+        // German (optional, M6-L02): non-empty and within the limits when given; why.de only with title.de.
+        $titleDe = is_array($title) ? ($title['de'] ?? null) : null;
+        if (is_array($title) && array_key_exists('de', $title)) {
+            if (! $text($titleDe)) {
+                $errors[] = 'title.de must be a non-empty string when given';
+            } elseif ($len($titleDe) > BreedFact::TITLE_MAX) {
+                $errors[] = 'title.de is longer than '.BreedFact::TITLE_MAX.' characters';
+            }
+        }
+        $whyDe = is_array($fact['why'] ?? null) ? ($fact['why']['de'] ?? null) : null;
+        if (is_array($fact['why'] ?? null) && array_key_exists('de', $fact['why'])) {
+            if (! $text($whyDe)) {
+                $errors[] = 'why.de must be a non-empty string when given';
+            } elseif ($len($whyDe) > BreedFact::WHY_MAX) {
+                $errors[] = 'why.de is longer than '.BreedFact::WHY_MAX.' characters';
+            } elseif ($titleDe === null) {
+                $errors[] = 'why.de needs title.de';
+            }
+        }
+        if ($titleDe !== null && is_array($fact['why'] ?? null) && ! array_key_exists('de', $fact['why'])) {
+            $errors[] = 'why.de is required when title.de and why are given';
         }
 
         $why = $fact['why'] ?? null;

@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Bluetick Coonhound needs 40 minutes of exercise every day.",
-        "sl": "Bluetick coonhound potrebuje vsak dan 40 minut gibanja."
+        "sl": "Bluetick coonhound potrebuje vsak dan 40 minut gibanja.",
+        "de": "Hunde der Rasse Bluetick Coonhound brauchen jeden Tag 40 Minuten Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 4,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 4.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 4.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 4.000 Schritte."
       },
       "source_id": "S1061",
       "source_name": "Dogs NSW (Australia)",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Bluetick Coonhound's coat needs grooming once a week.",
-        "sl": "Bluetick coonhound potrebuje nego dlake enkrat na teden."
+        "sl": "Bluetick coonhound potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Bluetick Coonhound braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S1060",
       "source_name": "PetMD — Sarah Mouton Dowdy, MA, reviewed by Barri J. Morrison, DVM (updated Nov. 1, 2023)",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Bluetick Coonhound is a medium-sized dog breed.",
-        "sl": "Bluetick coonhound je srednje velika pasma psov."
+        "sl": "Bluetick coonhound je srednje velika pasma psov.",
+        "de": "Die Rasse Bluetick Coonhound zählt zu den mittelgroßen Hunderassen."
       },
       "why": null,
       "source_id": "S1061",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Bluetick Coonhound usually lives 11 to 12 years.",
-        "sl": "Bluetick coonhound običajno živi od 11 do 12 let."
+        "sl": "Bluetick coonhound običajno živi od 11 do 12 let.",
+        "de": "Hunde der Rasse Bluetick Coonhound leben meist 11 bis 12 Jahre."
       },
       "why": null,
       "source_id": "S1060",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Bluetick Coonhound reaches its adult weight at about 15–18 months.",
-        "sl": "Pes takšne velikosti, kot je bluetick coonhound, doseže odraslo težo pri približno 15–18 mesecih."
+        "sl": "Pes takšne velikosti, kot je bluetick coonhound, doseže odraslo težo pri približno 15–18 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Bluetick Coonhound ist mit etwa 15–18 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

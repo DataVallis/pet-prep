@@ -8,6 +8,15 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-17 — »Wusstest du?« tudi v nemščini
+
+**Kaj:** Vseh 922 dejstev o pasmah (»Ali si vedel?«) je zdaj tudi v nemščini: 829 jih nastane iz nemških predlog generatorja, 93 ročno napisanih (border collie, maine coon, ragdoll) je prevedenih na roko. Prevod ni »nova vsebina«: že odobrena dejstva ostanejo odobrena.
+**Zakaj je pomembno:** avstrijski otrok, ki ima aplikacijo v nemščini, dobi tudi zanimivosti o svoji pasmi v svojem jeziku — z istimi viri kot v slovenščini in angleščini.
+**Kako povedati:**
+- 📣 »Wusstest du? Jetzt auch auf Deutsch — 922 Fakten zu 144 Rassen, jede mit Quelle.«
+- 💼 Prevod vsebine z viri v nov jezik v enem dnevu, brez ponovnega pregleda.
+- 👩 Starši v Avstriji vidijo zanimivosti o pasmi v nemščini (z verzijo 4.1.9).
+
 ## 2026-12-17 — Google nam pošilja lastnike psov, zdaj jih tudi nagovorimo
 
 **Kaj:** Analiza Google Search Console: v dveh mesecih in pol 1.854 klikov in 588 tisoč prikazov, v prvi polovici decembra več kot v celem novembru. 80 % klikov pride na strani »Ali pes/mačka sme jesti …« (785 strani v 15 jezikih), ki so v Googlu na 5. do 9. mestu, a klikne le 0,6 % ljudi, ker je Google že pokazal cel odgovor. Opisi zdaj povedo sodbo in kaj je na strani (koliko je varno, znaki, kaj storiti), pojavno okno pa lastnike vpraša »Imate otroke? Naj vadijo skrb za ljubljenčka.«

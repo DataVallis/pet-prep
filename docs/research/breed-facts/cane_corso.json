@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Cane Corso needs about 2 hours of exercise every day.",
-        "sl": "Cane corso potrebuje vsak dan približno 2 uri gibanja."
+        "sl": "Cane corso potrebuje vsak dan približno 2 uri gibanja.",
+        "de": "Hunde der Rasse Cane Corso brauchen jeden Tag etwa 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S199",
       "source_name": "PDSA",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Cane Corso's coat needs grooming once a week.",
-        "sl": "Cane corso potrebuje nego dlake enkrat na teden."
+        "sl": "Cane corso potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Cane Corso braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S199",
       "source_name": "PDSA",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Cane Corso is a large dog breed.",
-        "sl": "Cane corso je velika pasma psov."
+        "sl": "Cane corso je velika pasma psov.",
+        "de": "Die Rasse Cane Corso zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S199",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Cane Corso comes from Italy.",
-        "sl": "Cane corso izvira iz Italije."
+        "sl": "Cane corso izvira iz Italije.",
+        "de": "Die Rasse Cane Corso stammt aus Italien."
       },
       "why": null,
       "source_id": "S198",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Cane Corso has a short coat.",
-        "sl": "Cane corso ima kratko dlako."
+        "sl": "Cane corso ima kratko dlako.",
+        "de": "Hunde der Rasse Cane Corso haben kurzes Fell."
       },
       "why": null,
       "source_id": "S199",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "In the Cane Corso, males are 64–68 cm tall at the withers.",
-        "sl": "Samec pasme cane corso je v vihru visok 64–68 cm."
+        "sl": "Samec pasme cane corso je v vihru visok 64–68 cm.",
+        "de": "Bei der Rasse Cane Corso haben Rüden eine Schulterhöhe von 64–68 cm."
       },
       "why": null,
       "source_id": "S197",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "In the Cane Corso, males weigh 45–50 kg.",
-        "sl": "Samec pasme cane corso tehta 45–50 kg."
+        "sl": "Samec pasme cane corso tehta 45–50 kg.",
+        "de": "Bei der Rasse Cane Corso wiegen Rüden 45–50 kg."
       },
       "why": null,
       "source_id": "S197",
@@ -146,7 +155,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Cane Corso reaches its adult weight at about 18–24 months.",
-        "sl": "Pes takšne velikosti, kot je cane corso, doseže odraslo težo pri približno 18–24 mesecih."
+        "sl": "Pes takšne velikosti, kot je cane corso, doseže odraslo težo pri približno 18–24 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Cane Corso ist mit etwa 18–24 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

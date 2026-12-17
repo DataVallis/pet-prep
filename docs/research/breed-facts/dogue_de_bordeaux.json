@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Dogue de Bordeaux needs up to 1 hour of exercise every day.",
-        "sl": "Bordojska doga potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Bordojska doga potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Bordeauxdogge brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S756",
       "source_name": "The Royal Kennel Club (UK)",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Dogue de Bordeaux's coat needs grooming once a week.",
-        "sl": "Bordojska doga potrebuje nego dlake enkrat na teden."
+        "sl": "Bordojska doga potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Bordeauxdogge braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S756",
       "source_name": "The Royal Kennel Club (UK)",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Dogue de Bordeaux is a large dog breed.",
-        "sl": "Bordojska doga je velika pasma psov."
+        "sl": "Bordojska doga je velika pasma psov.",
+        "de": "Die Rasse Bordeauxdogge zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S756",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Dogue de Bordeaux has a short coat.",
-        "sl": "Bordojska doga ima kratko dlako."
+        "sl": "Bordojska doga ima kratko dlako.",
+        "de": "Hunde der Rasse Bordeauxdogge haben kurzes Fell."
       },
       "why": null,
       "source_id": "S756",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "In the Dogue de Bordeaux, males are 60–68 cm tall at the withers.",
-        "sl": "Samec pasme bordojska doga je v vihru visok 60–68 cm."
+        "sl": "Samec pasme bordojska doga je v vihru visok 60–68 cm.",
+        "de": "Bei der Rasse Bordeauxdogge haben Rüden eine Schulterhöhe von 60–68 cm."
       },
       "why": null,
       "source_id": "S755",
@@ -108,7 +115,8 @@
       "audience": "parent",
       "title": {
         "en": "The Dogue de Bordeaux usually lives 5 to 8 years.",
-        "sl": "Bordojska doga običajno živi od 5 do 8 let."
+        "sl": "Bordojska doga običajno živi od 5 do 8 let.",
+        "de": "Hunde der Rasse Bordeauxdogge leben meist 5 bis 8 Jahre."
       },
       "why": null,
       "source_id": "S759",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Dogue de Bordeaux reaches its adult weight at about 18–24 months.",
-        "sl": "Pes takšne velikosti, kot je bordojska doga, doseže odraslo težo pri približno 18–24 mesecih."
+        "sl": "Pes takšne velikosti, kot je bordojska doga, doseže odraslo težo pri približno 18–24 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Bordeauxdogge ist mit etwa 18–24 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

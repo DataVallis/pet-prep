@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Schipperke needs up to 1 hour of exercise every day.",
-        "sl": "Schipperke potrebuje vsak dan do 1 ure gibanja."
+        "sl": "Schipperke potrebuje vsak dan do 1 ure gibanja.",
+        "de": "Hunde der Rasse Schipperke brauchen jeden Tag bis zu 1 Stunde Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 6,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 6.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 6.000 Schritte."
       },
       "source_id": "S826",
       "source_name": "The Royal Kennel Club (UK)",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Schipperke's coat needs grooming more than once a week.",
-        "sl": "Schipperke potrebuje nego dlake več kot enkrat na teden."
+        "sl": "Schipperke potrebuje nego dlake več kot enkrat na teden.",
+        "de": "Das Fell der Rasse Schipperke braucht mehr als einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog twice a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš dvakrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš dvakrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App zweimal pro Woche."
       },
       "source_id": "S826",
       "source_name": "The Royal Kennel Club (UK)",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Schipperke is a small dog breed.",
-        "sl": "Schipperke je majhna pasma psov."
+        "sl": "Schipperke je majhna pasma psov.",
+        "de": "Die Rasse Schipperke zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S826",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Schipperke has a medium-length coat.",
-        "sl": "Schipperke ima srednje dolgo dlako."
+        "sl": "Schipperke ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Schipperke haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S826",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Schipperke reaches its adult weight at about 9–12 months.",
-        "sl": "Pes takšne velikosti, kot je schipperke, doseže odraslo težo pri približno 9–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je schipperke, doseže odraslo težo pri približno 9–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Schipperke ist mit etwa 9–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

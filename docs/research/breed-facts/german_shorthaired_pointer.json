@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The German Shorthaired Pointer needs more than 2 hours of exercise every day.",
-        "sl": "Nemški kratkodlaki ptičar potrebuje vsak dan več kot 2 uri gibanja."
+        "sl": "Nemški kratkodlaki ptičar potrebuje vsak dan več kot 2 uri gibanja.",
+        "de": "Hunde der Rasse Deutsch Kurzhaar brauchen jeden Tag mehr als 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S187",
       "source_name": "The Royal Kennel Club (UK)",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The German Shorthaired Pointer's coat needs grooming once a week.",
-        "sl": "Nemški kratkodlaki ptičar potrebuje nego dlake enkrat na teden."
+        "sl": "Nemški kratkodlaki ptičar potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Deutsch Kurzhaar braucht einmal pro Woche Pflege."
       },
       "why": null,
       "source_id": "S187",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "The German Shorthaired Pointer is a large dog breed.",
-        "sl": "Nemški kratkodlaki ptičar je velika pasma psov."
+        "sl": "Nemški kratkodlaki ptičar je velika pasma psov.",
+        "de": "Die Rasse Deutsch Kurzhaar zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S188",
@@ -67,7 +71,8 @@
       "audience": "child",
       "title": {
         "en": "The German Shorthaired Pointer comes from Germany.",
-        "sl": "Nemški kratkodlaki ptičar izvira iz Nemčije."
+        "sl": "Nemški kratkodlaki ptičar izvira iz Nemčije.",
+        "de": "Die Rasse Deutsch Kurzhaar stammt aus Deutschland."
       },
       "why": null,
       "source_id": "S185",
@@ -86,7 +91,8 @@
       "audience": "child",
       "title": {
         "en": "The German Shorthaired Pointer has a short coat.",
-        "sl": "Nemški kratkodlaki ptičar ima kratko dlako."
+        "sl": "Nemški kratkodlaki ptičar ima kratko dlako.",
+        "de": "Hunde der Rasse Deutsch Kurzhaar haben kurzes Fell."
       },
       "why": null,
       "source_id": "S187",
@@ -105,7 +111,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the German Shorthaired Pointer reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je nemški kratkodlaki ptičar, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je nemški kratkodlaki ptičar, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Deutsch Kurzhaar ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

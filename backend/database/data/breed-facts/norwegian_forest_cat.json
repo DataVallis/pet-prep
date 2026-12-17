@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Norwegian Forest Cat's coat needs grooming at least once a week.",
-        "sl": "Norveška gozdna mačka potrebuje nego dlake vsaj enkrat na teden."
+        "sl": "Norveška gozdna mačka potrebuje nego dlake vsaj enkrat na teden.",
+        "de": "Das Fell der Rasse Norwegische Waldkatze braucht mindestens einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your cat once a week in the app.",
-        "sl": "Zato v aplikaciji svojo muco češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojo muco češeš enkrat na teden.",
+        "de": "Darum bürstest du deine Katze in der App einmal pro Woche."
       },
       "source_id": "C38",
       "source_name": "PetMD — Kristen Seymour; reviewed by Barri J. Morrison, DVM; updated 2023-04-19",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The Norwegian Forest Cat usually lives 14 to 16 years.",
-        "sl": "Norveška gozdna mačka običajno živi od 14 do 16 let."
+        "sl": "Norveška gozdna mačka običajno živi od 14 do 16 let.",
+        "de": "Katzen der Rasse Norwegische Waldkatze leben meist 14 bis 16 Jahre."
       },
       "why": null,
       "source_id": "C37",

@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Rottweiler needs more than 2 hours of exercise every day.",
-        "sl": "Rotvajler potrebuje vsak dan več kot 2 uri gibanja."
+        "sl": "Rotvajler potrebuje vsak dan več kot 2 uri gibanja.",
+        "de": "Hunde der Rasse Rottweiler brauchen jeden Tag mehr als 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S168",
       "source_name": "Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Rottweiler's coat needs grooming once a week.",
-        "sl": "Rotvajler potrebuje nego dlake enkrat na teden."
+        "sl": "Rotvajler potrebuje nego dlake enkrat na teden.",
+        "de": "Das Fell der Rasse Rottweiler braucht einmal pro Woche Pflege."
       },
       "why": {
         "en": "That's why you brush your dog once a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš enkrat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App einmal pro Woche."
       },
       "source_id": "S168",
       "source_name": "Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Rottweiler is a large dog breed.",
-        "sl": "Rotvajler je velika pasma psov."
+        "sl": "Rotvajler je velika pasma psov.",
+        "de": "Die Rasse Rottweiler zählt zu den großen Hunderassen."
       },
       "why": null,
       "source_id": "S168",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Rottweiler comes from Germany.",
-        "sl": "Rotvajler izvira iz Nemčije."
+        "sl": "Rotvajler izvira iz Nemčije.",
+        "de": "Die Rasse Rottweiler stammt aus Deutschland."
       },
       "why": null,
       "source_id": "S167",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Rottweiler has a short coat.",
-        "sl": "Rotvajler ima kratko dlako."
+        "sl": "Rotvajler ima kratko dlako.",
+        "de": "Hunde der Rasse Rottweiler haben kurzes Fell."
       },
       "why": null,
       "source_id": "S168",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "In the Rottweiler, males are 61–68 cm tall at the withers.",
-        "sl": "Samec pasme rotvajler je v vihru visok 61–68 cm."
+        "sl": "Samec pasme rotvajler je v vihru visok 61–68 cm.",
+        "de": "Bei der Rasse Rottweiler haben Rüden eine Schulterhöhe von 61–68 cm."
       },
       "why": null,
       "source_id": "S166",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Rottweiler reaches its adult weight at about 18–24 months.",
-        "sl": "Pes takšne velikosti, kot je rotvajler, doseže odraslo težo pri približno 18–24 mesecih."
+        "sl": "Pes takšne velikosti, kot je rotvajler, doseže odraslo težo pri približno 18–24 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Rottweiler ist mit etwa 18–24 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

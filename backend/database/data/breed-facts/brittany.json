@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Brittany needs more than 2 hours of exercise every day.",
-        "sl": "Bretonski ptičar potrebuje vsak dan več kot 2 uri gibanja."
+        "sl": "Bretonski ptičar potrebuje vsak dan več kot 2 uri gibanja.",
+        "de": "Hunde der Rasse Épagneul Breton brauchen jeden Tag mehr als 2 Stunden Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 12,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 12.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 12.000 Schritte."
       },
       "source_id": "S298",
       "source_name": "The Royal Kennel Club",
@@ -29,7 +31,8 @@
       "audience": "child",
       "title": {
         "en": "The Brittany's coat needs grooming more than once a week.",
-        "sl": "Bretonski ptičar potrebuje nego dlake več kot enkrat na teden."
+        "sl": "Bretonski ptičar potrebuje nego dlake več kot enkrat na teden.",
+        "de": "Das Fell der Rasse Épagneul Breton braucht mehr als einmal pro Woche Pflege."
       },
       "why": null,
       "source_id": "S298",
@@ -48,7 +51,8 @@
       "audience": "child",
       "title": {
         "en": "The Brittany is a medium-sized dog breed.",
-        "sl": "Bretonski ptičar je srednje velika pasma psov."
+        "sl": "Bretonski ptičar je srednje velika pasma psov.",
+        "de": "Die Rasse Épagneul Breton zählt zu den mittelgroßen Hunderassen."
       },
       "why": null,
       "source_id": "S298",
@@ -67,7 +71,8 @@
       "audience": "child",
       "title": {
         "en": "The Brittany has a medium-length coat.",
-        "sl": "Bretonski ptičar ima srednje dolgo dlako."
+        "sl": "Bretonski ptičar ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Épagneul Breton haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S298",
@@ -86,7 +91,8 @@
       "audience": "child",
       "title": {
         "en": "The Brittany usually lives more than 10 years.",
-        "sl": "Bretonski ptičar običajno živi več kot 10 let."
+        "sl": "Bretonski ptičar običajno živi več kot 10 let.",
+        "de": "Hunde der Rasse Épagneul Breton leben meist mehr als 10 Jahre."
       },
       "why": null,
       "source_id": "S298",
@@ -105,7 +111,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Brittany reaches its adult weight at about 12–15 months.",
-        "sl": "Pes takšne velikosti, kot je bretonski ptičar, doseže odraslo težo pri približno 12–15 mesecih."
+        "sl": "Pes takšne velikosti, kot je bretonski ptičar, doseže odraslo težo pri približno 12–15 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Épagneul Breton ist mit etwa 12–15 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

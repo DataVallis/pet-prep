@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Coton de Tulear needs up to 30 minutes of exercise every day.",
-        "sl": "Coton de Tulear potrebuje vsak dan do 30 minut gibanja."
+        "sl": "Coton de Tulear potrebuje vsak dan do 30 minut gibanja.",
+        "de": "Hunde der Rasse Coton de Tuléar brauchen jeden Tag bis zu 30 Minuten Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 3,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 3.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 3.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 3.000 Schritte."
       },
       "source_id": "S724",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Coton de Tulear's coat needs grooming every day.",
-        "sl": "Coton de Tulear potrebuje nego dlake vsak dan."
+        "sl": "Coton de Tulear potrebuje nego dlake vsak dan.",
+        "de": "Das Fell der Rasse Coton de Tuléar braucht jeden Tag Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 7 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 7-mal pro Woche."
       },
       "source_id": "S724",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Coton de Tulear is a small dog breed.",
-        "sl": "Coton de Tulear je majhna pasma psov."
+        "sl": "Coton de Tulear je majhna pasma psov.",
+        "de": "Die Rasse Coton de Tuléar zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S724",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Coton de Tulear has a long coat.",
-        "sl": "Coton de Tulear ima dolgo dlako."
+        "sl": "Coton de Tulear ima dolgo dlako.",
+        "de": "Hunde der Rasse Coton de Tuléar haben langes Fell."
       },
       "why": null,
       "source_id": "S724",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "In the Coton de Tulear, males are 26–28 cm tall at the withers and females 23–25 cm.",
-        "sl": "Samci pasme Coton de Tulear so v vihru visoki 26–28 cm, samice 23–25 cm."
+        "sl": "Samci pasme Coton de Tulear so v vihru visoki 26–28 cm, samice 23–25 cm.",
+        "de": "Bei der Rasse Coton de Tuléar haben Rüden eine Schulterhöhe von 26–28 cm, Hündinnen von 23–25 cm."
       },
       "why": null,
       "source_id": "S722",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Coton de Tulear usually lives more than 12 years.",
-        "sl": "Coton de Tulear običajno živi več kot 12 let."
+        "sl": "Coton de Tulear običajno živi več kot 12 let.",
+        "de": "Hunde der Rasse Coton de Tuléar leben meist mehr als 12 Jahre."
       },
       "why": null,
       "source_id": "S724",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Coton de Tulear reaches its adult weight at about 8–12 months.",
-        "sl": "Pes takšne velikosti, kot je Coton de Tulear, doseže odraslo težo pri približno 8–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je Coton de Tulear, doseže odraslo težo pri približno 8–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Coton de Tuléar ist mit etwa 8–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",

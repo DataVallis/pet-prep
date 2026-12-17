@@ -7,11 +7,13 @@
       "audience": "child",
       "title": {
         "en": "The Bichon Frise needs up to 30 minutes of exercise every day.",
-        "sl": "Kodrasti bišon potrebuje vsak dan do 30 minut gibanja."
+        "sl": "Kodrasti bišon potrebuje vsak dan do 30 minut gibanja.",
+        "de": "Hunde der Rasse Bichon Frisé brauchen jeden Tag bis zu 30 Minuten Bewegung."
       },
       "why": {
         "en": "That's why your adult dog's daily goal is 3,000 steps.",
-        "sl": "Zato je dnevni cilj tvojega odraslega psa 3.000 korakov."
+        "sl": "Zato je dnevni cilj tvojega odraslega psa 3.000 korakov.",
+        "de": "Darum ist das Tagesziel deines erwachsenen Hundes 3.000 Schritte."
       },
       "source_id": "S411",
       "source_name": "The Royal Kennel Club",
@@ -29,11 +31,13 @@
       "audience": "child",
       "title": {
         "en": "The Bichon Frise's coat needs grooming every day.",
-        "sl": "Kodrasti bišon potrebuje nego dlake vsak dan."
+        "sl": "Kodrasti bišon potrebuje nego dlake vsak dan.",
+        "de": "Das Fell der Rasse Bichon Frisé braucht jeden Tag Pflege."
       },
       "why": {
         "en": "That's why you brush your dog 7 times a week in the app.",
-        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden."
+        "sl": "Zato v aplikaciji svojega psa češeš 7-krat na teden.",
+        "de": "Darum bürstest du deinen Hund in der App 7-mal pro Woche."
       },
       "source_id": "S411",
       "source_name": "The Royal Kennel Club",
@@ -51,7 +55,8 @@
       "audience": "child",
       "title": {
         "en": "The Bichon Frise is a small dog breed.",
-        "sl": "Kodrasti bišon je majhna pasma psov."
+        "sl": "Kodrasti bišon je majhna pasma psov.",
+        "de": "Die Rasse Bichon Frisé zählt zu den kleinen Hunderassen."
       },
       "why": null,
       "source_id": "S411",
@@ -70,7 +75,8 @@
       "audience": "child",
       "title": {
         "en": "The Bichon Frise has a medium-length coat.",
-        "sl": "Kodrasti bišon ima srednje dolgo dlako."
+        "sl": "Kodrasti bišon ima srednje dolgo dlako.",
+        "de": "Hunde der Rasse Bichon Frisé haben mittellanges Fell."
       },
       "why": null,
       "source_id": "S411",
@@ -89,7 +95,8 @@
       "audience": "child",
       "title": {
         "en": "The Bichon Frise weighs 4–7 kg.",
-        "sl": "Kodrasti bišon tehta 4–7 kg."
+        "sl": "Kodrasti bišon tehta 4–7 kg.",
+        "de": "Hunde der Rasse Bichon Frisé wiegen 4–7 kg."
       },
       "why": null,
       "source_id": "S413",
@@ -108,7 +115,8 @@
       "audience": "child",
       "title": {
         "en": "The Bichon Frise usually lives more than 12 years.",
-        "sl": "Kodrasti bišon običajno živi več kot 12 let."
+        "sl": "Kodrasti bišon običajno živi več kot 12 let.",
+        "de": "Hunde der Rasse Bichon Frisé leben meist mehr als 12 Jahre."
       },
       "why": null,
       "source_id": "S411",
@@ -127,7 +135,8 @@
       "audience": "child",
       "title": {
         "en": "A dog the size of the Bichon Frise reaches its adult weight at about 8–12 months.",
-        "sl": "Pes takšne velikosti, kot je kodrasti bišon, doseže odraslo težo pri približno 8–12 mesecih."
+        "sl": "Pes takšne velikosti, kot je kodrasti bišon, doseže odraslo težo pri približno 8–12 mesecih.",
+        "de": "Ein Hund so groß wie die Rasse Bichon Frisé ist mit etwa 8–12 Monaten ausgewachsen."
       },
       "why": null,
       "source_id": "S10",
