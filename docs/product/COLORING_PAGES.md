@@ -12,9 +12,9 @@ Starši natisnejo pobarvanke, otroci jih pobarvajo ali prerišejo. Starši risbo
 |---|---|
 | C1 | **Najprej samo brezplačne** pobarvanke na spletu (anketa). Plačljiva knjižica pride kasneje, skupaj z merchem. |
 | C2 | **Ponudnik plačil še ni izbran** (David 31. 10. 2026): fizični izdelki verjetno Stripe; ali bomo prodajali digitalne izdelke (in prek koga), odločimo kasneje. Na strani plačil ne omenjamo. |
-| C3 | **Izjema v CGP:** pobarvanke so črtne risbe (sicer so živali na vizualih fotorealistične). Risbe nastanejo iz PetPrepovih AI portretov pasem in iz Curia (Higgsfield, Nano Banana 2.1, 2k, pokončno 3:4, ~2 kredita na stran). Ilustracije ostanejo izjema samo za pobarvanke. |
+| C3 | **Izjema v CGP:** pobarvanke so črtne risbe (sicer so živali na vizualih fotorealistične). Risbe nastanejo iz PetPrepovih AI portretov pasem in iz Curia (Higgsfield, Nano Banana 2.1 — `nano_banana_2_1`, 2k, pokončno 3:4, ~2 kredita na stran; kot referenca za slog obstoječa stran `border-collie-frisbee.png`, v pozivu »No collar, no harness, no leash«). Ilustracije ostanejo izjema samo za pobarvanke. |
 | C4 | **Deljenje:** risbo delijo **starši**, samo risbo — brez obraza in imena otroka (otroci pod 13 let na Instagramu nimajo računa; zasebnost otrok). Poziv: »tag @petprep.si with #walkyourpet«. |
-| C5 | **Pasme v pobarvankah:** samo tiste, ki jih smemo kazati v marketingu (border collie, labradorec, zlati prinašalec, mešanček) + mačke (splošni mucek, brez pasme) + Curio. |
+| C5 | **Pasme v pobarvankah:** samo tiste, ki jih smemo kazati v marketingu (border collie, labradorec, zlati prinašalec, mešanček; od 17. 12. 2026 še corgi pembroke, bigl, sibirski haski, jazbečar, avstralski ovčar, bernski planšarski pes — vsi »v marketingu da« v FEATURES; francoski buldog in čivava ne) + mačke (splošni mucek, brez pasme) + Curio. |
 | C6 | **Curio ni skrbnik** (`brand/MASCOT.md`): na pobarvanki psa ne vodi na povodcu, ga ne hrani. Na strani »Curio v parku« psa samo gleda izza drevesa. |
 | C7 | **Vsaka stran ima eno zanimivost z virom** in povezavo: živilo iz baze znanja (`care-knowledge.json`, preverjen jezik) ali točka »napake lastnikov« pasme (register). Nikoli novih trditev. |
 | C8 | **Licenca:** brezplačno za osebno, družinsko in šolsko uporabo; prosimo, ne prodajajte in ne objavljajte drugje. |
@@ -23,9 +23,10 @@ Starši natisnejo pobarvanke, otroci jih pobarvajo ali prerišejo. Starši risbo
 
 ## 3. Kaj je na spletu
 
-- `/coloring-pages` · `/sl/pobarvanke`: mreža 12 pobarvank, knjižica PDF (A4 in US Letter), »Kako«, »Delite risbo«.
+- `/coloring-pages` · `/sl/pobarvanke`: mreža 20 pobarvank, knjižica PDF (A4 in US Letter), »Kako«, »Delite risbo«.
 - `/coloring-pages/<stran>` · `/sl/pobarvanke/<stran>`: velika slika, gumbi Natisni (natisne samo list), PDF A4, PDF US Letter, PNG; okvir »Ali veš?« z virom in povezavo; »Še več pobarvank«.
-- 12 strani: Curio pozdravlja; zlati prinašalec z žogo, na postelji; labradorec ob jezeru, mladiček s skledama; border collie s frizbijem, z igračo-uganko; speči mladiček mešanček; mešanček pije vodo; mucek s klopčičem; muca v škatli; Curio v parku.
+- 20 strani: Curio pozdravlja; zlati prinašalec z žogo, na postelji; labradorec ob jezeru, mladiček s skledama; border collie s frizbijem, z igračo-uganko; speči mladiček mešanček; mešanček pije vodo; mucek s klopčičem; muca v škatli; od 17. 12. 2026 (M6-S13) še corgi na vrtu, bigl na gozdni poti, haski in snežak, jazbečar na preprogi, avstralski ovčar na agilityju, bernski planšarski pes na travniku, muca na oknu, mucek spi v košari; Curio v parku.
+- **Štetje (David 17. 12. 2026):** gumbi PDF A4, PDF US Letter, PNG in knjižica pošljejo v Google Analytics dogodek `coloring_download` (`coloring_page` = id ali `book`, `file_format`, `language`), »Natisni« pa `coloring_print`. GA4 → Poročila → Angažiranost → Dogodki. Šteje po pravilih soglasja (Consent Mode), zato je številka nižja od dejanske.
 - Zemljevid strani, `llms.txt`, JSON-LD (ImageObject, ItemList, BreadcrumbList). Slika za deljenje (WhatsApp, Facebook …) pokaže samo pobarvanko na beli kartici na metini ploskvi (David 31. 10. 2026). Noga: »Izdelek → Pobarvanke«.
 
 ## 4. Kako dodati pobarvanko
