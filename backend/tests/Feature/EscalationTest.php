@@ -16,6 +16,10 @@ use Illuminate\Support\Facades\Event;
 |--------------------------------------------------------------------------
 */
 
+// Midday in Ljubljana: phase 3 counts only non-quiet seconds, so tests that set a metric
+// to 0 % "90 minutes ago" on the real clock failed in the morning (default night window).
+beforeEach(fn () => Carbon::setTestNow('2026-10-07 10:00:00'));
+
 describe('EscalationService - 3-tier escalation matrix', function () {
     it('triggers Phase 1 soft warning when a metric drops to 30%', function () {
         $user = User::factory()->child()->create();
