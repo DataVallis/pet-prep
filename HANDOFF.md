@@ -210,6 +210,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-18 (thread session, opus, `claude/project-thread-5r1xv6`, fix: age on the birthday)
+- David's phone (Bafo, 06:58): birthday card »Bafo ima danes 1 leto.« but the header »MLAD PES · 11 MESECEV«. Cause: the birthday is shown the whole local day from 00:00, the header age (`age_months`) turned only at the birth's wall-clock hour (Bafo: 14:29). Fix: `LifeStageService::displayAgeMonthsAt()` (age by the end of the local day) feeds every shown `age_months` (`PetProfilePayload::for` / `brief`); care rules (`ageMonthsOn`), growth photos and chapters unchanged. Test in `PetBirthdayTest`. No app build needed (server field).
+- Not verified: on a phone after the next production deploy. Pre-existing, unrelated: `ParentDashboardTest` »red traffic light while…« fails locally on `main` too (time-of-day dependent).
+
 ### 2026-12-17 (thread session, opus, `claude/project-thread-qqpijr`, M6-S13 colouring pages)
 - 8 new colouring pages (corgi, beagle, husky, dachshund, Australian shepherd, Bernese, cat at the window, kitten in a basket), 15 languages, books regenerated; line art Higgsfield `nano_banana_2_1` (≈16 credits), breed portraits + `border-collie-frisbee.png` as references. GA events `coloring_download` / `coloring_print` (`src/lib/analytics.ts`). Website PR #810 (M6-S13).
 - Not verified: events in GA4 reports after the production deploy.
