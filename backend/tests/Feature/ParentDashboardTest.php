@@ -8,6 +8,7 @@ use App\Models\ActivityLog;
 use App\Models\Pet;
 use App\Models\PetStatusPeriod;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Event;
 
 use function Pest\Laravel\actingAs;
@@ -107,6 +108,9 @@ describe('GET /api/parent/dashboard', function () {
     });
 
     it('returns red traffic light while the phase-3 alarm is active (0 % for more than 1 h)', function () {
+        // Midday in Ljubljana: the alarm counts only non-quiet seconds, so on the real clock
+        // this failed in the morning (90 min back reached into the default night window).
+        Carbon::setTestNow(Carbon::parse('2026-10-07 10:00:00', 'UTC'));
         [$parent, $child, $pet] = createParentWithChildAndPet();
         $pet->update(['escalation_level' => 3, 'hunger_level' => 0, 'hunger_zero_since' => now()->subMinutes(90)]);
 

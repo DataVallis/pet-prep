@@ -84,7 +84,7 @@ final class PetProfilePayload
             legacy: $pet->isLegacyProfile(),
             origin: self::originOf($pet),
             arrivalAgeMonths: $pet->arrival_age_months !== null ? (int) $pet->arrival_age_months : null,
-            ageMonths: $lifeStages->ageMonthsAt($pet, $now),
+            ageMonths: $lifeStages->displayAgeMonthsAt($pet, $now),
             lifeStage: $rules->lifeStage?->value,
             nextStage: $next !== null ? ['life_stage' => $next['stage']->value, 'from_date' => $next['date']] : null,
             dataVerified: $rules->verified(),
@@ -186,7 +186,7 @@ final class PetProfilePayload
 
         return [
             'origin' => self::originOf($pet),
-            'age_months' => $lifeStages->ageMonthsAt($pet, now()),
+            'age_months' => $lifeStages->displayAgeMonthsAt($pet, now()),
             'life_stage' => $config !== null ? $lifeStages->rulesAt($pet, now(), $config)->lifeStage?->value : null,
         ];
     }

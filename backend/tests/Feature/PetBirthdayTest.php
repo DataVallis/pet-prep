@@ -302,6 +302,30 @@ describe('API', function () {
         expect(PetUpdated::payloadFor($pet->fresh(), 'pet_birthday')['birthday'])->toBe(['date' => '2026-12-16', 'is_today' => true, 'celebrated' => true]);
     });
 
+    it('shows 1 year in the header age the whole birthday, also before the birth hour (Bafo 2026-12-18)', function () {
+        // Born at 12:00 local → 1 year at 12:00 on 12-16; the card is shown from 00:00.
+        [$parent, $child, $pet] = pbFamily(2);
+
+        pbAt('2026-12-15 22:30:00'); // 23:30 local on the 15th — still 11 months
+        $this->actingAs($child, 'sanctum')->getJson('/api/child/pet')->assertOk()
+            ->assertJsonPath('pet.age_months', 11)
+            ->assertJsonPath('pet.birthday.is_today', false);
+
+        pbAt('2026-12-16 05:58:00'); // 06:58 local, before the birth hour
+        app('auth')->forgetGuards();
+        $this->actingAs($child, 'sanctum')->getJson('/api/child/pet')->assertOk()
+            ->assertJsonPath('pet.age_months', 12)
+            ->assertJsonPath('pet.profile.age_months', 12)
+            ->assertJsonPath('pet.birthday.is_today', true);
+
+        app('auth')->forgetGuards();
+        $dash = $this->actingAs($parent, 'sanctum')->getJson('/api/parent/dashboard')->assertOk()->json();
+        expect($dash['family']['pets'][0]['profile']['age_months'])->toBe(12)
+            ->and(PetUpdated::payloadFor($pet->fresh())['age_months'])->toBe(12)
+            // The care rules still use the age at local midnight (stage change the next day).
+            ->and(app(LifeStageService::class)->ageMonthsOn($pet->fresh(), '2026-12-16'))->toBe(11);
+    });
+
     it('is null for a pet without a first birthday in the simulation', function () {
         [, $child] = pbFamily(36);
         $this->actingAs($child, 'sanctum')->getJson('/api/child/pet')->assertOk()->assertJsonPath('pet.birthday', null);

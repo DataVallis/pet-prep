@@ -171,6 +171,24 @@ class LifeStageService
     }
 
     /**
+     * The age the apps SHOW at $at (`age_months` of the profile / state / PetUpdated):
+     * the age the dog reaches by the end of its local day, so a weekly "birthday"
+     * counts from 00:00 of that date — the same whole-day rule as the first birthday
+     * (PetBirthdayService, `birthday.is_today`). Without it the header said
+     * "11 months" until the birth's wall-clock hour while the birthday card already
+     * said "1 year" (Bafo, 2026-12-18). Payment locks / age freeze are applied by
+     * ageMonthsAt() as usual (an open lock stops the clock at its start). The care
+     * rules keep ageMonthsOn() (the age at local midnight). Null for a legacy pet.
+     */
+    public function displayAgeMonthsAt(Pet $pet, CarbonInterface $at): ?int
+    {
+        $tz = $pet->effectiveTimezone();
+        $endOfDay = CarbonImmutable::instance($at)->setTimezone($tz)->endOfDay();
+
+        return $this->ageMonthsAt($pet, $endOfDay);
+    }
+
+    /**
      * Dog age at the start (local midnight) of a family-local date — the age
      * the rules of that day use (null for a legacy-profile pet).
      */
