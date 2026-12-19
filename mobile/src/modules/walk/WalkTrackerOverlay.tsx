@@ -22,6 +22,7 @@ export const WALK_STRINGS = strings('child', 'walk', {
   steps: (steps: string, goal: string) => t('child:walk.steps', { steps, goal }),
   energy: (pct: number) => t('child:walk.energy', { pct }),
   mine: (steps: string) => t('child:walk.mine', { steps }),
+  fromFetch: (steps: string) => t('child:walk.fromFetch', { steps }),
   pushes: {
     steps: (steps: string, goal: string) => t('child:walk.pushes.steps', { steps, goal }),
     mine: (steps: string) => t('child:walk.pushes.mine', { steps }),
@@ -134,6 +135,9 @@ export default function WalkTrackerOverlay({ view, stepSync, onClose }: WalkTrac
   const { steps_today: steps, goal, energy_level: energy, my_steps_today: mine } = view.steps;
   const progressPct = goal > 0 ? Math.min(100, Math.round((steps / goal) * 100)) : 0;
   const shared = view.pet.caretakers_count > 1;
+  // M5-R12: part of today's count can come from ball rounds (learned fetch) — say so, so a
+  // count without a walk is never a mystery (David 2026-12-19).
+  const fetchSteps = view.play?.fetch?.learned ? view.play.fetch.steps_today : 0;
   const { permission, health } = stepSync;
   // M5-T12: adapted mode counts wheelchair pushes from the health store only (no motion sensor).
   const adapted = stepSync.adaptedMode;
@@ -176,6 +180,11 @@ export default function WalkTrackerOverlay({ view, stepSync, onClose }: WalkTrac
           </Text>
           <Text style={styles.energy}>{WALK_STRINGS.energy(energy)}</Text>
           {shared && <Text style={styles.mine}>{words.mine(formatSteps(mine))}</Text>}
+          {fetchSteps > 0 && (
+            <Text style={styles.mine} testID="walk-from-fetch">
+              {WALK_STRINGS.fromFetch(formatSteps(fetchSteps))}
+            </Text>
+          )}
         </View>
 
         <View style={styles.progressTrack} testID="walk-progress">

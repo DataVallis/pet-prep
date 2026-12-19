@@ -186,6 +186,7 @@
     "steps": "{{steps}} / {{goal}} steps",
     "energy": "Energy {{pct}}%",
     "mine": "Your steps today: {{steps}}",
+    "fromFetch": "Of these, from playing ball: {{steps}}",
     "goalReached": "Great job! Today's walk is done.",
     "allow": "Allow step counting",
     "allowHint": "Your phone will count your steps so your pup gets energy.",

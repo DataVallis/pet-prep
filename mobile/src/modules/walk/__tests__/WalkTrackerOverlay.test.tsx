@@ -8,7 +8,7 @@ import { StyleSheet, type ViewStyle } from 'react-native';
 import { normalizeChildState } from '@/modules/childPet/childPetView';
 import type { HealthStatus, StepHealth, StepPermission, StepSync } from '@/modules/steps/useStepSync';
 import WalkTrackerOverlay, { WALK_STRINGS } from '@/modules/walk/WalkTrackerOverlay';
-import { makeLiveChildState } from '@/test-utils/fixtures';
+import { makeLiveChildState, makePlayState } from '@/test-utils/fixtures';
 
 function makeHealth(
   status: HealthStatus = 'unavailable',
@@ -39,11 +39,12 @@ function makeStepSync(permission: StepPermission, overrides: Partial<StepSync> =
   };
 }
 
-function renderOverlay(permission: StepPermission, opts: { steps?: number; caretakers?: number; sync?: Partial<StepSync> } = {}) {
+function renderOverlay(permission: StepPermission, opts: { steps?: number; caretakers?: number; sync?: Partial<StepSync>; play?: ReturnType<typeof makePlayState> } = {}) {
   const view = normalizeChildState(
     makeLiveChildState({
       steps: { steps_today: opts.steps ?? 1250, my_steps_today: 800, goal: 4000, energy_level: 30 },
       pet: { caretakers_count: opts.caretakers ?? 1 },
+      ...(opts.play ? { play: opts.play } : {}),
     }),
   );
   const stepSync = makeStepSync(permission, opts.sync);
@@ -268,5 +269,26 @@ describe('WalkTrackerOverlay — M5-T12 adapted mode (wheelchair pushes)', () =>
     } finally {
       Object.defineProperty(Platform, 'OS', { value: original, configurable: true });
     }
+  });
+
+  describe('steps from the ball game (M5-R12, David 2026-12-19)', () => {
+    const learned = (steps_today: number) =>
+      makePlayState({ fetch: { progress: 100, learned: true, learn_rounds_left: 0, steps_today, steps_max: 2400, next_steps_at: null } });
+
+    it('says how many of today\'s steps came from playing ball', () => {
+      renderOverlay('granted', { steps: 600, play: learned(600) });
+      expect(screen.getByTestId('walk-from-fetch')).toHaveTextContent(WALK_STRINGS.fromFetch('600'));
+    });
+
+    it('shows nothing without fetch steps today or before the dog has learned to fetch', () => {
+      renderOverlay('granted', { play: learned(0) });
+      expect(screen.queryByTestId('walk-from-fetch')).toBeNull();
+      renderOverlay('granted', {
+        play: makePlayState({ fetch: { progress: 40, learned: false, learn_rounds_left: 2, steps_today: 0, steps_max: 0, next_steps_at: null } }),
+      });
+      expect(screen.queryByTestId('walk-from-fetch')).toBeNull();
+      renderOverlay('granted');
+      expect(screen.queryByTestId('walk-from-fetch')).toBeNull();
+    });
   });
 });
