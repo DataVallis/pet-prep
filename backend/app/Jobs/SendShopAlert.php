@@ -28,6 +28,9 @@ class SendShopAlert implements ShouldQueue
 
     public const REASON_EMAIL_FAILED = 'email_failed';
 
+    /** An account e-mail (M2-10b sign-up verification / password reset code) — no buyer, no order. */
+    public const REASON_ACCOUNT_EMAIL_FAILED = 'account_email_failed';
+
     public const REASON_REJECTED_PAYMENT = 'rejected_payment';
 
     public const REASON_SMTP_DOWN = 'smtp_down';
