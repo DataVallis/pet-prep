@@ -4,6 +4,7 @@ use App\Enums\HygieneEventKind;
 use App\Enums\HygieneEventStatus;
 use App\Enums\RecoveryPartStatus;
 use App\Models\Pet;
+use App\Models\PetDailyWalk;
 use App\Models\PetHygieneEvent;
 use App\Models\PetRecovery;
 use App\Models\PetRecoveryLesson;
@@ -194,6 +195,40 @@ it('passes the hygiene task when every mess is cleaned within an hour, fails it 
     $mess('2026-12-16 10:00', null);
     vrAt('2026-12-16 11:01');
     app(VetRecoveryService::class)->processDue();
+    expect($second->refresh()->task_status)->toBe(RecoveryPartStatus::Failed);
+});
+
+it('passes the walk task when the goal is reached on all 3 days, fails it on a missed day (journey 2026-12-19)', function () {
+    [, , $pet] = vrFamily();
+    $svc = app(VetRecoveryService::class);
+    $walk = fn (Pet $pet, string $date, bool $achieved) => PetDailyWalk::create([
+        'pet_id' => $pet->id, 'local_date' => $date, 'steps' => $achieved ? 2300 : 400, 'goal' => 2000, 'achieved' => $achieved, 'birth_day' => false,
+    ]);
+
+    // Ill from a missed walk on 9 Dec at 07:00; back 19:00, recovery days 10–12 Dec.
+    vrAt('2026-12-09 07:00');
+    $recovery = $svc->start($pet, now(), 'missed_walk');
+    vrAt('2026-12-09 19:01');
+    $svc->processDue();
+    expect($recovery->refresh()->days_from->format('Y-m-d'))->toBe('2026-12-10')
+        ->and($recovery->task_status)->toBe(RecoveryPartStatus::Active);
+
+    foreach (['2026-12-10', '2026-12-11', '2026-12-12'] as $date) {
+        $walk($pet, $date, true);
+    }
+    vrAt('2026-12-13 00:01');
+    $svc->processDue();
+    expect($recovery->refresh()->task_status)->toBe(RecoveryPartStatus::Passed);
+
+    // A second walk illness whose middle day misses the goal fails the task.
+    vrAt('2026-12-14 07:00');
+    $second = $svc->start($pet, now(), 'missed_walk');
+    vrAt('2026-12-14 19:01');
+    $svc->processDue();
+    $walk($pet, '2026-12-15', true);
+    $walk($pet, '2026-12-16', false);
+    vrAt('2026-12-17 00:01');
+    $svc->processDue();
     expect($second->refresh()->task_status)->toBe(RecoveryPartStatus::Failed);
 });
 
