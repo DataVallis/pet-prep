@@ -166,8 +166,10 @@ class RevenueCatWebhookService
         if (in_array($type, self::GRANTING, true)) {
             // AUDIT-2026-11-25 §2: the same store transaction resent under a new event id →
             // no second credit (as for wishes; unique index challenge_credits_one_per_transaction).
+            // Security review 2026-12-19: a REFUNDED (revoked) credit blocks it too — a resend after
+            // the refund must not give the refunded purchase back.
             $transactionId = self::stringOrNull($event['transaction_id'] ?? null);
-            if ($transactionId !== null && ChallengeCredit::where('transaction_id', $transactionId)->whereNull('revoked_at')->exists()) {
+            if ($transactionId !== null && ChallengeCredit::where('transaction_id', $transactionId)->exists()) {
                 Log::warning('RevenueCatWebhook: challenge purchase already credited', ['event_id' => $eventId]);
 
                 return [PurchaseEventOutcome::Recorded, $family->id];
@@ -209,7 +211,7 @@ class RevenueCatWebhookService
         if (in_array($type, self::GRANTING, true)) {
             // QA #417 m3: the same store transaction resent under a new event id → no second credit.
             $transactionId = self::stringOrNull($event['transaction_id'] ?? null);
-            if ($transactionId !== null && WishCredit::where('transaction_id', $transactionId)->whereNull('revoked_at')->exists()) {
+            if ($transactionId !== null && WishCredit::where('transaction_id', $transactionId)->exists()) {
                 Log::warning('RevenueCatWebhook: wish purchase already credited', ['event_id' => $eventId]);
 
                 return PurchaseEventOutcome::Recorded;
@@ -250,7 +252,7 @@ class RevenueCatWebhookService
     {
         if (in_array($type, self::GRANTING, true)) {
             $transactionId = self::stringOrNull($event['transaction_id'] ?? null);
-            if ($transactionId !== null && ChapterCredit::where('transaction_id', $transactionId)->whereNull('revoked_at')->exists()) {
+            if ($transactionId !== null && ChapterCredit::where('transaction_id', $transactionId)->exists()) {
                 Log::warning('RevenueCatWebhook: chapter purchase already credited', ['event_id' => $eventId]);
 
                 return PurchaseEventOutcome::Recorded;

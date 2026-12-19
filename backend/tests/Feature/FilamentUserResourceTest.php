@@ -112,3 +112,23 @@ it('security fix 2026-12-05: sets a new password for an adult account, empty kee
 it('security fix 2026-12-05: the admin panel has a profile page to change the own password', function () {
     $this->get('/admin/profile')->assertOk();
 });
+
+it('security review 2026-12-19: a new password set by the admin signs the account out of every app', function () {
+    $parent = User::factory()->create(['role' => 'parent', 'email' => 'signout@example.com', 'password' => 'old-password-123']);
+    $parent->createToken('phone', ['parent']);
+    $parent->createToken('tablet', ['parent']);
+
+    Livewire::test(EditUser::class, ['record' => $parent->getRouteKey()])
+        ->fillForm(['email' => 'signout@example.com'])
+        ->call('save')
+        ->assertHasNoFormErrors();
+    expect($parent->tokens()->count())->toBe(2);
+
+    Livewire::test(EditUser::class, ['record' => $parent->getRouteKey()])
+        ->fillForm(['password' => 'a-new-long-password', 'password_confirmation' => 'a-new-long-password'])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($parent->tokens()->count())->toBe(0)
+        ->and(Hash::check('a-new-long-password', $parent->fresh()->password))->toBeTrue();
+});

@@ -150,7 +150,7 @@ New top-level field `"wishes_open_count": 2` (all children, all pets of the fami
 
 ## 5. RevenueCat webhook (W02)
 
-- `INITIAL_PURCHASE` / `NON_RENEWING_PURCHASE` of a `wish_products` id → one `wish_credits` row for the family (same ledger `purchase_events`, new outcome stays `granted`). No auto-assignment by the webhook (the app redeems with the wish). The same store `transaction_id` resent under a new event id → no second credit (`recorded`; partial unique index on unrevoked `transaction_id`).
+- `INITIAL_PURCHASE` / `NON_RENEWING_PURCHASE` of a `wish_products` id → one `wish_credits` row for the family (same ledger `purchase_events`, new outcome stays `granted`). No auto-assignment by the webhook (the app redeems with the wish). The same store `transaction_id` resent under a new event id → no second credit (`recorded`; partial unique index on unrevoked `transaction_id`; the webhook also refuses it when the earlier credit was refunded — security review 2026-12-19). Same for chapter credits.
 - A product mapped to an item key that has no `shop_items` row (config typo) counts as unknown → `unknown_product` + error log (never a 500, so RevenueCat does not retry forever); redeem → 422 `unknown_product`.
 - `CANCELLATION` (no expiration) / `REFUND` → the credit is revoked; if assigned, the pet's item (or the pack's unused treats) is removed; an open wish is not re-opened.
 - `TRANSFER` → unassigned wish credits move like challenge credits.
