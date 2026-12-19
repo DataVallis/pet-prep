@@ -271,8 +271,10 @@ it('runs the 7-day trial for new families and leaves the old free mutt alone', f
                 }
                 if (($wasLocked[$who] ?? false) && ! $locked) {
                     $wasLocked[$who] = false;
-                    if (isset($sleep[$who]) && [(int) $p['hunger_level'], (int) $p['thirst_level'], (int) $p['hygiene_level']] !== array_slice($sleep[$who], 0, 3)) {
-                        $find($who, 'woke with other needs than it fell asleep with: '.json_encode(array_slice($sleep[$who], 0, 3)).' → '.json_encode([(int) $p['hunger_level'], (int) $p['thirst_level'], (int) $p['hygiene_level']]));
+                    // The first look after the purchase comes a few minutes later: allow that much normal decay.
+                    $woke = [(int) $p['hunger_level'], (int) $p['thirst_level'], (int) $p['hygiene_level']];
+                    if (isset($sleep[$who]) && max(array_map(fn ($a, $b) => abs($a - $b), $woke, array_slice($sleep[$who], 0, 3))) > 3) {
+                        $find($who, 'woke with other needs than it fell asleep with: '.json_encode(array_slice($sleep[$who], 0, 3)).' → '.json_encode($woke));
                     }
                 }
                 $next = twjNextAction($child, $s, 'dog', $steps[$who]);
