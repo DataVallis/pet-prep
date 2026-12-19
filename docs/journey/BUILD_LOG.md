@@ -8,6 +8,14 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-19 — Izdelki tam, kamor ljudje res pridejo
+
+**Kaj:** darilni bon (49,99 €) in komplet za tisk »Obljuba o ljubljenčku« (6,90 €) sta zdaj tudi na straneh o hrani za pse in mačke, na straneh pasem in na pobarvankah, z naslovom »Za otroka, ki si želi ljubljenčka« v vseh 15 jezikih. Vsak klik na nakup zdaj šteje, s katere vrste strani je prišel.
+**Zakaj:** petprep.si ima od novembra okoli 620 tisoč prikazov v Googlu in skoraj 2.000 klikov, 96 % na teh straneh, a tam ni bilo nobenega izdelka, samo prijava na zgodnji dostop. Prodaja je bila nič.
+**Kako povedati:** 💼 »Promet že imamo; zdaj merimo, koliko ga postane prodaje.« · 👩 »Na vsaki strani o tem, kaj pes sme jesti, je zdaj tudi darilo za otroka, ki si želi psa.«
+
+---
+
 ## 2026-12-19 — Simulirani otrok najde napako, preden jo najde pravi
 
 **Kaj:** Pred izidom verzije 4.2.0 smo aplikacijo znova »preigrali« z avtomatskimi otroki: 12 tednov s psom in muco, 7-dnevni brezplačni preizkus štirih novih družin (tudi nemške) do nakupa in certifikata ter okrevanje po bolezni v nemščini. Simulacija je našla napako: po bolezni zaradi pozabljenega sprehoda se naloga veterinarja (3 dni dosežen cilj korakov) nikoli ni zaključila, zato otrok ni dobil nazaj 3 točk, ki si jih je zaslužil. Popravljeno istega dne, s testom.
