@@ -557,6 +557,13 @@ describe('GET /api/media/{media}', function () {
         $this->actingAs($parent, 'sanctum')->get($url)->assertOk();
     });
 
+    it('answers 404 (not a 500 from the bigint cast) for a non-numeric id on every pet media route', function () {
+        // Prod 2026-12-18: a crawler requested `media/{$old-` scraped from a test file.
+        foreach (['/api/media/%7B$old-', '/api/media/abc/derived/loop', '/api/media/history/abc', '/api/media/quality-sheets/abc', '/api/media/candidates/abc', '/api/media/abc/frugal-preview/x'] as $path) {
+            $this->get($path)->assertNotFound();
+        }
+    });
+
     it('answers range requests (iOS AVPlayer)', function () {
         [, , $pet] = pmFamilyPet();
         $video = pmStored($pet, 'video', 'idle');

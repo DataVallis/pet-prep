@@ -2,6 +2,8 @@
 
 namespace App\Enums;
 
+use App\Services\VetRecoveryService;
+
 /**
  * Escalation pushes (M3-02, PRODUCT_SPEC §6/§7). The values equal the
  * PetUpdated event types of the same escalation step (except walk_reminder,
@@ -268,6 +270,8 @@ enum PushType: string
             self::CommandLearned => 12 * 3600,
             // M6-C03: the wish waits on the dashboard anyway.
             self::ChapterWish => 12 * 3600,
+            // M6-V01: the dose window is this long; dropped at delivery once it closed anyway.
+            self::MedicineDue => VetRecoveryService::DOSE_WINDOW_MINUTES * 60,
         };
     }
 }

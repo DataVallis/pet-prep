@@ -195,12 +195,17 @@ Route::post('webhooks/stripe', [StripeWebhookController::class, 'handle'])
 | Players (expo-video / expo-image) fetch these without headers. The signature
 | is relative (survives the reverse proxy); a request with a Sanctum token is
 | additionally checked against PetPolicy::listen in the controller.
+| Ids are numeric (whereNumber): anything else is a 404 before the model
+| lookup, never a 500 from PostgreSQL's bigint cast (prod error 2026-12-18:
+| a crawler requested `media/{$old-` scraped from a test file).
 */
 Route::get('media/{media}', [PetMediaController::class, 'show'])
+    ->whereNumber('media')
     ->middleware(['signed:relative', 'throttle:media'])
     ->name('media.show');
 // School smooth playback (David 2026-10-28): ffmpeg-derived school clips (loops, release) of a phase slot.
 Route::get('media/{media}/derived/{key}', [PetMediaController::class, 'showDerived'])
+    ->whereNumber('media')
     ->where('key', '[a-z_]{1,64}')
     ->middleware(['signed:relative', 'throttle:media'])
     ->name('media.derived');
@@ -222,18 +227,22 @@ Route::get('media/item-quality-sheets/{check}', [PetMediaController::class, 'sho
     ->name('media.item-quality-sheet');
 // M5-R04 growth album: archived reference images of earlier life stages.
 Route::get('media/history/{history}', [PetMediaController::class, 'showHistory'])
+    ->whereNumber('history')
     ->middleware(['signed:relative', 'throttle:media'])
     ->name('media.history.show');
 // Quality check (David 2026-10-23): a clip's contact sheet for the vision model (via fal) and /admin.
 Route::get('media/quality-sheets/{check}', [PetMediaController::class, 'showQualitySheet'])
+    ->whereNumber('check')
     ->middleware(['signed:relative', 'throttle:media'])
     ->name('media.quality-sheet');
 // QA #363 M3: a slot's quality-check candidate clip, for the superadmin's »Approve anyway«.
 Route::get('media/candidates/{media}', [PetMediaController::class, 'showCandidate'])
+    ->whereNumber('media')
     ->middleware(['signed:relative', 'throttle:media'])
     ->name('media.candidate');
 // Frugal clips (David 2026-10-30): zero-cost previews from `media:frugal-preview` — URLs issued only to a superadmin.
 Route::get('media/{media}/frugal-preview/{key}', [PetMediaController::class, 'showFrugalPreview'])
+    ->whereNumber('media')
     ->where('key', '[a-z_]{1,64}')
     ->middleware(['signed:relative', 'throttle:media'])
     ->name('media.frugal-preview');
