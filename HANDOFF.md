@@ -210,6 +210,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-19 (thread session, opus, `claude/project-thread-65dzp4`, 4.2.0 review as child + parent)
+- Automated review of 4.2.0 (David via coordinator): re-ran the 12-week journey on `main`, added two journeys — `tests/Journey/TrialJourneyTest.php` (7-day trial end to end: 4 new families + an old free mutt, 120 days) and `RecoveryJourneyTest.php` (missed walk → vet → lesson / doses / walk task, German). Helpers moved to `tests/Journey/JourneySupport.php`; `journey.yml` runs the three as a matrix.
+- **Bug fixed:** the vet's walk task (`VetRecoveryService::walkTaskVerdict`) never decided — `pet_daily_walks.local_date` (date cast) was keyed as »Y-m-d 00:00:00«, so every walk illness kept the task `active` forever (child lost 3 points, recovery card stayed open). Existing stuck recoveries are judged by the next tick after the deploy. Test `VetRecoveryTest` »walk task«.
+- Not verified on a phone. Next: nothing.
+
 ### 2026-12-19 (thread session, opus, `claude/project-thread-autarw`, manual prod deploy + daily-deploy fix)
 - On David's request ran Actions → CI & Deploy → production (run 50526660898, `09f309f`): deploy green; OTA skipped on purpose — David's `v4.2.0` commit changed the runtime, the new version goes through the stores.
 - The daily deploy of 12-19 had failed because the `main` head was a YouTube reels `[skip ci]` commit. `scripts/daily-deploy.sh` `ci_target()` now also walks past commits touching only `brand/marketing/youtube-uploads.json` (DEPLOYMENT.md D38). Tests: `scripts/tests/daily-deploy.test.sh` (77 → 80 checks). Next: nothing.

@@ -1,7 +1,11 @@
 name: 12-week journey (child review)
 
-# The long simulation of an attentive child caring for a dog and a cat for 85 days
-# (backend/tests/Journey/TwelveWeekJourneyTest.php, child review 2026-12-06). Too long for
+# The long simulations of an attentive child (backend/tests/Journey, child reviews):
+#  - TwelveWeekJourneyTest — a dog and a cat for 85 days (2026-12-06);
+#  - TrialJourneyTest — the 7-day trial of new families, the sleep, the parent reminders,
+#    the purchase and the old free mutt, 120 days (4.2.0 review 2026-12-19);
+#  - RecoveryJourneyTest — one missed walk, the vet, lesson / medicine / task in German, 9 days.
+# Too long for
 # the sharded PR suite (20-min shards), so it lives outside the phpunit suites (tests/Journey,
 # PETPREP_JOURNEY) and runs here:
 # on a PR that changes the test or this workflow, and on demand (Actions → Run workflow).
@@ -9,14 +13,17 @@ on:
   workflow_dispatch:
     inputs:
       days:
-        description: Simulated days (85 = the whole challenge + certificate)
+        description: Simulated days of the 12-week journey (85 = the whole challenge + certificate)
         default: '85'
+      trial_days:
+        description: Simulated days of the trial journey (120 = trial, sleep, purchase, certificate)
+        default: '120'
       profile_days:
         description: Comma-separated days on which one tick and one state read are profiled (SQL)
         default: '1,28,56,84'
   pull_request:
     paths:
-      - backend/tests/Journey/TwelveWeekJourneyTest.php
+      - backend/tests/Journey/**
       - .github/workflows/journey.yml
 
 permissions:
@@ -28,7 +35,17 @@ concurrency:
 
 jobs:
   journey:
-    name: 12-week journey (dog + cat)
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: 12-week journey (dog + cat)
+            file: TwelveWeekJourneyTest.php
+          - name: 7-day trial journey
+            file: TrialJourneyTest.php
+          - name: Vet recovery journey (German)
+            file: RecoveryJourneyTest.php
     runs-on: ubuntu-latest
     timeout-minutes: 240
     services:
@@ -53,7 +70,7 @@ jobs:
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
       PETPREP_JOURNEY: '1'
-      PETPREP_JOURNEY_DAYS: ${{ inputs.days || '85' }}
+      PETPREP_JOURNEY_DAYS: ${{ matrix.file == 'TrialJourneyTest.php' && (inputs.trial_days || '120') || (inputs.days || '85') }}
       PETPREP_JOURNEY_PROFILE_DAYS: ${{ inputs.profile_days || '1,28,56,84' }}
     steps:
       - name: Checkout Code
@@ -85,6 +102,6 @@ jobs:
           composer install --prefer-dist --no-progress --no-interaction
           php artisan key:generate
 
-      - name: Run the 12-week journey
+      - name: Run ${{ matrix.name }}
         working-directory: backend
-        run: php artisan test tests/Journey/TwelveWeekJourneyTest.php
+        run: php artisan test tests/Journey/${{ matrix.file }}

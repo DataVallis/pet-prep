@@ -307,8 +307,10 @@ class VetRecoveryService
         for ($d = 0; $d < self::RECOVERY_DAYS; $d++) {
             $dates[] = CarbonImmutable::parse($recovery->days_from->format('Y-m-d'))->addDays($d)->toDateString();
         }
+        // `local_date` is cast to a date (Carbon): key by its Y-m-d, never `(string)` — that is
+        // »Y-m-d 00:00:00« and matched no date, so a walk task was never decided (journey 2026-12-19).
         $rows = PetDailyWalk::where('pet_id', $pet->id)->whereIn('local_date', $dates)->get(['local_date', 'achieved'])
-            ->keyBy(fn ($r) => (string) $r->local_date);
+            ->keyBy(fn (PetDailyWalk $r): string => CarbonImmutable::parse($r->local_date)->toDateString());
         foreach ($rows as $row) {
             if (! $row->achieved) {
                 return false;

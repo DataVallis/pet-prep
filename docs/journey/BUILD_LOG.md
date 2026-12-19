@@ -8,6 +8,15 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-19 — Simulirani otrok najde napako, preden jo najde pravi
+
+**Kaj:** Pred izidom verzije 4.2.0 smo aplikacijo znova »preigrali« z avtomatskimi otroki: 12 tednov s psom in muco, 7-dnevni brezplačni preizkus štirih novih družin (tudi nemške) do nakupa in certifikata ter okrevanje po bolezni v nemščini. Simulacija je našla napako: po bolezni zaradi pozabljenega sprehoda se naloga veterinarja (3 dni dosežen cilj korakov) nikoli ni zaključila, zato otrok ni dobil nazaj 3 točk, ki si jih je zaslužil. Popravljeno istega dne, s testom.
+**Zakaj je pomembno:** napako v pravilih igre najdemo v simulaciji, ne pri otroku — in tisti, ki so jo že srečali, dobijo točke nazaj samodejno.
+**Kako povedati:**
+- 🛠 »Vsako verzijo pred izidom odigra simuliran otrok: 120 dni, 5 družin, vsak push v 15 jezikih.«
+- 👩 Okrevanje po bolezni zdaj res vrne vseh 9 točk, če otrok skrbi kot je treba.
+- 💼 Avtomatski pregledi igre pred vsako izdajo — kakovost brez QA ekipe.
+
 ## 2026-12-17 — »Wusstest du?« tudi v nemščini
 
 **Kaj:** Vseh 922 dejstev o pasmah (»Ali si vedel?«) je zdaj tudi v nemščini: 829 jih nastane iz nemških predlog generatorja, 93 ročno napisanih (border collie, maine coon, ragdoll) je prevedenih na roko. Prevod ni »nova vsebina«: že odobrena dejstva ostanejo odobrena.
