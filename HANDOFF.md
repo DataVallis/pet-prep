@@ -210,6 +210,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-19 (thread session, opus, `claude/project-thread-m8btg5`, walk screen: steps from the ball game)
+- David's wife saw 600 steps on Zigi (French Bulldog) with no walk and 14 in Apple Health: no bug — one learned-fetch ball round = 10 % of the 6,000 goal (M5-R12), no phone sync that day. The walk overlay now shows »Od tega iz igre z žogo: 600« when `play.fetch.steps_today > 0` (app only, SL/EN/DE, OTA). Tests: `WalkTrackerOverlay.test.tsx`.
+- Not verified on a phone. Next: nothing.
+
 ### 2026-12-19 (thread session, opus, `claude/project-thread-ihl7yg`, fix: two prod server errors)
 - Error 11066: `PushType::ttlSeconds()` had no `MedicineDue` case (M6-V01, PR #1823) → `UnhandledMatchError` in `SendPushNotification` every morning since 2026-12-15 (25×), the »Čas je za zdravilo« push never went out. Fix: TTL = dose window (`VetRecoveryService::DOSE_WINDOW_MINUTES`, 2 h); new `PushTypeTest` runs every per-type method over all `PushType::cases()`.
 - Error 11082: 10× 500 on `GET /api/media/{media}` 2026-12-18 — a crawler requested `media/{$old-` scraped from a URL in a public test file (not the app). Fix: `whereNumber` on every pet media route → 404 before the model lookup.

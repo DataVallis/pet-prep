@@ -290,6 +290,8 @@ Pravila (verjetnost, napredek, učinki potty / place) se med ukazi ne razlikujej
 
 **Stanje za aplikacijo:** `play.fetch` = `{progress, learned, learn_rounds_left, steps_today, steps_max, next_steps_at}` (null pri muci); odgovor `POST /api/child/pet/play` ima `play.fetch` = `{learned_round, progress, learned, steps}` (null pri crkljanju).
 
+**Zaslon sprehoda (David 19. 12. 2026):** ko ima ljubljenček danes korake iz igre (`play.fetch.learned` in `steps_today > 0`), sprehod pod številom korakov pokaže `child:walk.fromFetch` »Od tega iz igre z žogo: 600« / »Of these, from playing ball: 600« / »Davon aus dem Ballspiel: 600« — zato je jasno, od kod koraki, ko telefon ni štel ničesar. Samo aplikacija; strežnik to število že pošilja.
+
 **Besedila (zaslon rezultata žoge, pod »Bravo!«):**
 | Ključ | SL | EN |
 |---|---|---|

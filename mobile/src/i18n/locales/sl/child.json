@@ -186,6 +186,7 @@
     "steps": "{{steps}} / {{goal}} korakov",
     "energy": "Energija {{pct}} %",
     "mine": "Tvoji koraki danes: {{steps}}",
+    "fromFetch": "Od tega iz igre z žogo: {{steps}}",
     "goalReached": "Bravo! Današnji sprehod je opravljen.",
     "allow": "Dovoli štetje korakov",
     "allowHint": "Telefon bo štel tvoje korake, da kuža dobi energijo.",
