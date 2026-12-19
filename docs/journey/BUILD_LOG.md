@@ -8,6 +8,14 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-19 — Izdelki tam, kamor ljudje res pridejo
+
+**Kaj:** darilni bon (49,99 €) in komplet za tisk »Obljuba o ljubljenčku« (6,90 €) sta zdaj tudi na straneh o hrani za pse in mačke, na straneh pasem in na pobarvankah, z naslovom »Za otroka, ki si želi ljubljenčka« v vseh 15 jezikih. Vsak klik na nakup zdaj šteje, s katere vrste strani je prišel.
+**Zakaj:** petprep.si ima od novembra okoli 620 tisoč prikazov v Googlu in skoraj 2.000 klikov, 96 % na teh straneh, a tam ni bilo nobenega izdelka, samo prijava na zgodnji dostop. Prodaja je bila nič.
+**Kako povedati:** 💼 »Promet že imamo; zdaj merimo, koliko ga postane prodaje.« · 👩 »Na vsaki strani o tem, kaj pes sme jesti, je zdaj tudi darilo za otroka, ki si želi psa.«
+
+---
+
 ## 2026-12-17 — »Wusstest du?« tudi v nemščini
 
 **Kaj:** Vseh 922 dejstev o pasmah (»Ali si vedel?«) je zdaj tudi v nemščini: 829 jih nastane iz nemških predlog generatorja, 93 ročno napisanih (border collie, maine coon, ragdoll) je prevedenih na roko. Prevod ni »nova vsebina«: že odobrena dejstva ostanejo odobrena.

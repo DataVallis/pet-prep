@@ -218,6 +218,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 - David's wife saw 600 steps on Zigi (French Bulldog) with no walk and 14 in Apple Health: no bug — one learned-fetch ball round = 10 % of the 6,000 goal (M5-R12), no phone sync that day. The walk overlay now shows »Od tega iz igre z žogo: 600« when `play.fetch.steps_today > 0` (app only, SL/EN/DE, OTA). Tests: `WalkTrackerOverlay.test.tsx`.
 - Not verified on a phone. Next: nothing.
 
+### 2026-12-19 (thread session, opus, `claude/project-thread-dprf4u`, M6-S14 products where the traffic is)
+- David: »denar rabimo … promet imamo, prodaje pa nič«. 96 % of Google clicks land on care/food, breed and colouring pages, which showed only the early-access form (app not public yet, `site.launchState = "prelaunch"`). Website PR: the existing `ShopStrip` (gift voucher 49,99 € + Promise Kit 6,90 €, both live on Stripe) now also on food pages, food lists, breed pages and single colouring pages, heading `strip.familyTitle` (15 languages), kit first on colouring pages; `BuyButton` sends GA4 `begin_checkout` {item_id, placement, language}. No price or product change.
+- Not verified: sales effect (check GA4 `begin_checkout` by placement + Stripe in 3–4 weeks). Open for David (asked in the thread): store URLs → `launchState = "live"` once 4.2.0 is public; affiliate / ads / groomer outreach need his accounts or decisions.
+
 ### 2026-12-19 (thread session, opus, `claude/project-thread-ihl7yg`, fix: two prod server errors)
 - Error 11066: `PushType::ttlSeconds()` had no `MedicineDue` case (M6-V01, PR #1823) → `UnhandledMatchError` in `SendPushNotification` every morning since 2026-12-15 (25×), the »Čas je za zdravilo« push never went out. Fix: TTL = dose window (`VetRecoveryService::DOSE_WINDOW_MINUTES`, 2 h); new `PushTypeTest` runs every per-type method over all `PushType::cases()`.
 - Error 11082: 10× 500 on `GET /api/media/{media}` 2026-12-18 — a crawler requested `media/{$old-` scraped from a URL in a public test file (not the app). Fix: `whereNumber` on every pet media route → 404 before the model lookup.
