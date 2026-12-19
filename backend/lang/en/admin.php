@@ -790,7 +790,11 @@ return [
             ],
             'email_failed' => [
                 'title' => 'E-mail could not be sent',
-                'body' => 'An e-mail to a buyer failed after every retry (probably a wrong address). Open /admin → E-mails, correct the address on the order and send it again.',
+                'body' => 'An e-mail to a buyer was refused by the recipient\'s mail server or failed after every retry (probably a wrong address). Open /admin → E-mails, correct the address on the order and send it again.',
+            ],
+            'account_email_failed' => [
+                'title' => 'Account e-mail could not be sent',
+                'body' => 'A sign-up verification or password-reset code e-mail to a parent was refused by the recipient\'s mail server or failed after every retry (usually a mistyped or non-existent address). This is not a shop order and nothing is blocked: the app works without verification. Send again does not help (the code is gone); if the address is clearly mistyped, correct it in /admin → Users and the parent can ask for a new code in the app.',
             ],
             'rejected_payment' => [
                 'title' => 'Paid shop order was NOT delivered',

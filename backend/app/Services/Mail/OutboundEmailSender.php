@@ -31,7 +31,8 @@ use Throwable;
  *    so a wrong password never burns the attempts of every e-mail;
  *  - anything else → `pending` again after config('shop.email.retry_minutes')[attempts − 1];
  *    after the last one → `failed`.
- * Every `failed` row gets ONE admin alert (Discord, ids only). A row stuck in `sending`
+ * Every `failed` row gets ONE admin alert (Discord, ids + e-mail kind only; account e-mails get
+ * their own `account_email_failed` text). A row stuck in `sending`
  * (crashed run) counts as a failed attempt. The voucher code is never stored in the row:
  * ShopEmailComposer::CODE_TOKEN is replaced right before sending. A row of an order that no
  * longer delivers (refunded) is cancelled instead of sent. No send happens inside a DB transaction.
@@ -220,7 +221,11 @@ class OutboundEmailSender
             ])->save();
             Log::warning('Email failed for good', ['email_id' => $email->id, 'attempt' => $attempt, 'permanent' => $permanent]);
             if ($alert || $attempt > count($delays)) {
-                SendShopAlert::dispatch(SendShopAlert::REASON_EMAIL_FAILED, $email->shop_order_id, $email->id);
+                // Account e-mails (M2-10b) have no buyer or order: their own text, so the alert does not send the admin to a shop order.
+                $reason = AuthCodePurpose::ofEmailKind($email->kind) !== null
+                    ? SendShopAlert::REASON_ACCOUNT_EMAIL_FAILED
+                    : SendShopAlert::REASON_EMAIL_FAILED;
+                SendShopAlert::dispatch($reason, $email->shop_order_id, $email->id, $email->kind);
             }
 
             return 'failed';

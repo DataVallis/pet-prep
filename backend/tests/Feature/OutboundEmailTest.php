@@ -100,6 +100,7 @@ it('E3: a permanent 5xx refusal (no such mailbox) fails at once; »Send again« 
     $email = OutboundEmail::sole();
     expect($email->status)->toBe('failed')->and($email->attempts)->toBe(1);
     Queue::assertPushed(SendShopAlert::class, 1);
+    Queue::assertPushed(SendShopAlert::class, fn (SendShopAlert $j) => $j->reason === 'email_failed' && $j->orderId !== null);
 
     $sender->requeue($email);
     expect($email->fresh()->status)->toBe('pending')->and($email->fresh()->attempts)->toBe(0);

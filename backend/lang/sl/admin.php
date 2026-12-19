@@ -789,7 +789,11 @@ return [
             ],
             'email_failed' => [
                 'title' => 'E-pošte ni bilo mogoče poslati',
-                'body' => 'E-pošta kupcu po vseh ponovnih poskusih ni bila poslana (verjetno napačen naslov). Odprite /admin → E-pošta, popravite naslov na naročilu in jo pošljite znova.',
+                'body' => 'E-pošto kupcu je prejemnikov poštni strežnik zavrnil ali po vseh ponovnih poskusih ni bila poslana (verjetno napačen naslov). Odprite /admin → E-pošta, popravite naslov na naročilu in jo pošljite znova.',
+            ],
+            'account_email_failed' => [
+                'title' => 'E-pošte za račun ni bilo mogoče poslati',
+                'body' => 'E-pošto s kodo za potrditev registracije ali ponastavitev gesla staršu je prejemnikov poštni strežnik zavrnil ali po vseh ponovnih poskusih ni bila poslana (navadno zatipkan ali neobstoječ naslov). To ni naročilo v trgovini in nič ni blokirano: aplikacija deluje tudi brez potrditve. »Pošlji znova« ne pomaga (koda ni več shranjena); če je naslov očitno zatipkan, ga popravite v /admin → Uporabniki, starš pa lahko v aplikaciji zahteva novo kodo.',
             ],
             'rejected_payment' => [
                 'title' => 'Plačano naročilo NI bilo dostavljeno',

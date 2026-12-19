@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\UserRole;
+use App\Jobs\SendShopAlert;
 use App\Models\AuthCode;
 use App\Models\OutboundEmail;
 use App\Models\User;
@@ -12,8 +13,11 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Testing\TestResponse;
+use Symfony\Component\Mailer\Exception\TransportException;
 
 use function Pest\Laravel\postJson;
 
@@ -173,6 +177,21 @@ it('an e-mail whose code was replaced or expired is cancelled instead of sent', 
     expect($rows[0]->status)->toBe('cancelled')->and($rows[0]->secret)->toBeNull()
         ->and($rows[1]->status)->toBe('sent')
         ->and(aeSent())->toHaveCount(1);
+});
+
+it('a refused sign-up code e-mail alerts as an account e-mail, not as a buyer\'s order e-mail', function () {
+    // Production 2026-12-19: a new parent's address was refused (550); the alert said »e-mail to a buyer … correct the address on the order«.
+    aeRegister('nova@example.com')->assertCreated();
+    Queue::fake([SendShopAlert::class]);
+    Mail::shouldReceive('html')->once()->andThrow(new TransportException('Expected response code "250" but got code "550", with message "550 5.1.1 User unknown".'));
+
+    expect(app(OutboundEmailSender::class)->run())->toBe(['sent' => 0, 'retry' => 0, 'failed' => 1]);
+    $email = OutboundEmail::sole();
+    expect($email->status)->toBe('failed')->and($email->secret)->toBeNull();
+    Queue::assertPushed(SendShopAlert::class, fn (SendShopAlert $j) => $j->reason === SendShopAlert::REASON_ACCOUNT_EMAIL_FAILED
+        && $j->orderId === null && $j->emailId === $email->id && $j->ref === 'email_verification');
+    expect(__('admin.shop.discord.account_email_failed.body'))->not->toContain('buyer')
+        ->and(trans('admin.shop.discord.account_email_failed.title', [], 'sl'))->toBe('E-pošte za račun ni bilo mogoče poslati');
 });
 
 it('an already confirmed account (and Google / Apple accounts) need nothing', function () {
