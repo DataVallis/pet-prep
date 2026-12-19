@@ -138,11 +138,13 @@ push_ci() {
           | "\(.id) \(.status) \(.conclusion // "none") \(.html_url)"' 2>/dev/null
 }
 
-# ci_target SHA: the commit whose push CI decides (fix 2026-10-28). The OTA workflow
-# (mobile-ota.yml) pushes "… [skip ci]" bot commits that only touch docs/ (app-release.json,
-# breed-registry.json) — they never get a push run. Walk back over such commits along the
-# first parent (at most 20) to the newest commit that has its own CI; any other commit stops
-# the walk. Returns 1 on API error.
+# ci_target SHA: the commit whose push CI decides (fix 2026-10-28). Bot workflows push
+# "… [skip ci]" commits that never get a push run: mobile-ota.yml touches only docs/
+# (app-release.json, breed-registry.json), youtube-reels.yml only
+# brand/marketing/youtube-uploads.json (added 2026-12-19 — such a head made the daily deploy of
+# 12-19 fail with »no push run«). Walk back over such commits along the first parent (at most
+# 20) to the newest commit that has its own CI; any other commit stops the walk. Returns 1 on
+# API error.
 ci_target() {
   local sha="$1" verdict
   for _ in $(seq 1 20); do
@@ -150,7 +152,7 @@ ci_target() {
           --jq 'if ((.commit.message | split("\n")[0] | test("\\[skip ci\\]"))
                    and ((.files // []) | length > 0)
                    and ((.parents // []) | length == 1)
-                   and all(.files[]; .filename | startswith("docs/")))
+                   and all(.files[]; .filename | startswith("docs/") or . == "brand/marketing/youtube-uploads.json"))
                 then "skip \(.parents[0].sha)" else "keep" end' 2>/dev/null)" || return 1
     case "$verdict" in
       "skip "*) sha="${verdict#skip }" ;;
@@ -170,10 +172,10 @@ while :; do
   fi
   target="$(ci_target "$head")" || api_fail "the commit ${head:0:7}"
   if [ "$target" = "$deployed" ]; then
-    done_ok "nothing new — after production ${deployed:0:7} main has only [skip ci] docs commits (head ${head:0:7})."
+    done_ok "nothing new — after production ${deployed:0:7} main has only [skip ci] docs / bot commits (head ${head:0:7})."
   fi
   log "main head ${head:0:7}, production runs ${deployed:-unknown (no deploy among the last 50 Run workflow runs)}"
-  [ "$target" = "$head" ] || log "main head ${head:0:7} is a [skip ci] docs commit — its CI is the one of ${target:0:7}"
+  [ "$target" = "$head" ] || log "main head ${head:0:7} is a [skip ci] docs / bot commit — its CI is the one of ${target:0:7}"
 
   ci="$(push_ci "$target")" || api_fail "the push CI runs of ${target:0:7}"
   read -r _ ci_status ci_conclusion ci_url <<< "${ci:-}"

@@ -210,6 +210,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-19 (thread session, opus, `claude/project-thread-autarw`, manual prod deploy + daily-deploy fix)
+- On David's request ran Actions → CI & Deploy → production (run 50526660898, `09f309f`): deploy green; OTA skipped on purpose — David's `v4.2.0` commit changed the runtime, the new version goes through the stores.
+- The daily deploy of 12-19 had failed because the `main` head was a YouTube reels `[skip ci]` commit. `scripts/daily-deploy.sh` `ci_target()` now also walks past commits touching only `brand/marketing/youtube-uploads.json` (DEPLOYMENT.md D38). Tests: `scripts/tests/daily-deploy.test.sh` (77 → 80 checks). Next: nothing.
+
 ### 2026-12-19 (thread session, opus, `claude/project-thread-m8btg5`, walk screen: steps from the ball game)
 - David's wife saw 600 steps on Zigi (French Bulldog) with no walk and 14 in Apple Health: no bug — one learned-fetch ball round = 10 % of the 6,000 goal (M5-R12), no phone sync that day. The walk overlay now shows »Od tega iz igre z žogo: 600« when `play.fetch.steps_today > 0` (app only, SL/EN/DE, OTA). Tests: `WalkTrackerOverlay.test.tsx`.
 - Not verified on a phone. Next: nothing.
