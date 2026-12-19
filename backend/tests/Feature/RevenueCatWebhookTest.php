@@ -245,6 +245,20 @@ describe('ledger + idempotency', function () {
             'transaction_id' => 'tx-dup', 'purchased_at' => now(),
         ])))->toThrow(UniqueConstraintViolationException::class);
     });
+
+    it('security review 2026-12-19: a refunded store transaction resent under a new event id is not credited again', function () {
+        [$parent] = rcParentWithPet();
+        rcSend(rcEvent(['app_user_id' => (string) $parent->id, 'transaction_id' => 'tx-refund']))
+            ->assertOk()->assertJsonPath('outcome', 'granted');
+        rcSend(rcEvent(['type' => 'REFUND', 'app_user_id' => (string) $parent->id, 'transaction_id' => 'tx-refund']))
+            ->assertOk()->assertJsonPath('outcome', 'revoked');
+
+        rcSend(rcEvent(['app_user_id' => (string) $parent->id, 'transaction_id' => 'tx-refund']))
+            ->assertOk()->assertJsonPath('outcome', 'recorded');
+
+        expect(ChallengeCredit::count())->toBe(1)
+            ->and(ChallengeCredit::whereNull('revoked_at')->count())->toBe(0);
+    });
 });
 
 // ─────────────────────────────────────────────────────────────────────────
