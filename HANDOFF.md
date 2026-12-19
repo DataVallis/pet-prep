@@ -210,6 +210,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-19 (thread session, opus, `claude/project-thread-ihl7yg`, fix: two prod server errors)
+- Error 11066: `PushType::ttlSeconds()` had no `MedicineDue` case (M6-V01, PR #1823) → `UnhandledMatchError` in `SendPushNotification` every morning since 2026-12-15 (25×), the »Čas je za zdravilo« push never went out. Fix: TTL = dose window (`VetRecoveryService::DOSE_WINDOW_MINUTES`, 2 h); new `PushTypeTest` runs every per-type method over all `PushType::cases()`.
+- Error 11082: 10× 500 on `GET /api/media/{media}` 2026-12-18 — a crawler requested `media/{$old-` scraped from a URL in a public test file (not the app). Fix: `whereNumber` on every pet media route → 404 before the model lookup.
+- Not verified: the next morning's medicine push in prod (after the next deploy); errors 11066 / 11082 to be marked resolved in /admin after the deploy.
+
 ### 2026-12-18 (thread session, opus, `claude/project-thread-5r1xv6`, fix: age on the birthday)
 - David's phone (Bafo, 06:58): birthday card »Bafo ima danes 1 leto.« but the header »MLAD PES · 11 MESECEV«. Cause: the birthday is shown the whole local day from 00:00, the header age (`age_months`) turned only at the birth's wall-clock hour (Bafo: 14:29). Fix: `LifeStageService::displayAgeMonthsAt()` (age by the end of the local day) feeds every shown `age_months` (`PetProfilePayload::for` / `brief`); care rules (`ageMonthsOn`), growth photos and chapters unchanged. Test in `PetBirthdayTest`. No app build needed (server field).
 - Not verified: on a phone after the next production deploy. Pre-existing, unrelated: `ParentDashboardTest` »red traffic light while…« fails locally on `main` too (time-of-day dependent).
