@@ -225,7 +225,7 @@ BOT="chore(release): record OTA 2222222 (ios,android) in app-release.json [skip 
 new_case "$NEWER" "$NEW"; commit "$NEWER" "$NEW" "$BOT" docs/research/app-release.json docs/research/breed-registry.json
 run workflow_dispatch
 check "skip-ci docs head over production: exit 0, nothing dispatched" "0 " "$o_rc $o_dispatch"
-contains "skip-ci docs head: says why" "$FIX/out" "only [skip ci] docs commits"
+contains "skip-ci docs head: says why" "$FIX/out" "only [skip ci] docs / bot commits"
 # New code + the bot commit on top → the code's push CI decides, main is deployed.
 new_case "$NEWER" "$OLD"; commit "$NEWER" "$NEW" "$BOT" docs/research/app-release.json; push_run "$NEW" 1 completed success
 run workflow_dispatch
@@ -233,6 +233,18 @@ check "skip-ci head over new code: CI of the parent decides, dispatched" "0 $DIS
 new_case "$NEWER" "$OLD"; commit "$NEWER" "$NEW" "$BOT" docs/research/app-release.json; push_run "$NEW" 1 completed failure
 run workflow_dispatch
 check "skip-ci head over red code: refused" "1 " "$o_rc $o_dispatch"
+# 2026-12-19: the YouTube reels workflow's [skip ci] commit on top of new code (daily deploy of 12-19 failed).
+YT="chore(youtube): record reel new-experience → ecJCE3uXEvc in youtube-uploads.json [skip ci]"
+new_case "$NEWER" "$OLD"; commit "$NEWER" "$NEW" "$YT" brand/marketing/youtube-uploads.json; push_run "$NEW" 1 completed success
+run workflow_dispatch
+check "youtube skip-ci head over new code: CI of the parent decides, dispatched" "0 $DISPATCH" "$o_rc $o_dispatch"
+new_case "$NEWER" "$NEW"; commit "$NEWER" "$NEW" "$YT" brand/marketing/youtube-uploads.json
+run workflow_dispatch
+check "youtube skip-ci head over production: exit 0, nothing dispatched" "0 " "$o_rc $o_dispatch"
+# Other brand/ files are not bot output — a [skip ci] commit there still needs its own CI.
+new_case "$NEWER" "$NEW"; commit "$NEWER" "$NEW" "chore: logo [skip ci]" brand/marketing/youtube-uploads.json brand/logo.svg
+run workflow_dispatch
+check "skip-ci commit with other brand files: refused (no CI)" "1 " "$o_rc $o_dispatch"
 # A [skip ci] commit that touches code is not skipped — it needs its own CI.
 new_case "$NEWER" "$NEW"; commit "$NEWER" "$NEW" "fix: hotfix [skip ci]" backend/app/x.php docs/a.md
 run workflow_dispatch
