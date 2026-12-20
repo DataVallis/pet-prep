@@ -27,6 +27,12 @@
       "reportTitle": "Poročilo o poglavju 2",
       "reportMilestone": "Končni Care Score je {{score}}, vendar se kuža ni naučil vseh treh najstniških ukazov (K nogi, Pusti, Počakaj), zato certifikat ni bil izdan.",
       "reportMilestoneNoScore": "Kuža se ni naučil vseh treh najstniških ukazov (K nogi, Pusti, Počakaj), zato certifikat ni bil izdan."
+    },
+    "chapter3": {
+      "readyTitle": "Poglavje 3 »Starost« je končano",
+      "readyBody": "{{name}}: poglavje 3 »Starost« je uspešno končano. Zdaj lahko ustvarite certifikat »Skrb za starejšega ljubljenčka«.",
+      "generatedTitle": "Certifikat »Skrb za starejšega ljubljenčka«",
+      "reportTitle": "Poročilo o poglavju 3"
     }
   },
   "form": {
@@ -80,6 +86,9 @@
     "close": "Zapri",
     "chapter2": {
       "badge": "PetPrep poglavje 2: Najstnik"
+    },
+    "chapter3": {
+      "badge": "PetPrep poglavje 3: Starost"
     }
   },
   "date": "{{day}}. {{month}} {{year}}",
@@ -118,7 +127,33 @@
       "notNow": "Ne zdaj",
       "sent": "Starši so dobili tvojo željo. Odločili se bodo sami.",
       "close": "Zapri",
-      "error": "Želje ni bilo mogoče poslati. Poskusi kasneje."
+      "error": "Želje ni bilo mogoče poslati. Poskusi kasneje.",
+      "ask3": "Tvoj kuža je pripravljen na novo poglavje: »Starost« ({{weeks}} tednov). Želiš staršem povedati?"
+    },
+    "chapter3": {
+      "offerTitle": "Poglavje 3 »Starost«",
+      "offerBody": "Minilo je nekaj let: isti kuža je zdaj starejši. Potrebuje krajše in pogostejše sprehode, mehkejšo posteljo, več miru in nežnosti. Otrok se nauči, kako se skrb prilagodi, ko ljubljenček postane star.",
+      "offerCertificate": "Na koncu: certifikat »Skrb za starejšega ljubljenčka« (Care Score vsaj 70).",
+      "buy": "Kupi poglavje 3 · {{price}}",
+      "notInStore": "Nakup poglavja 3 trenutno ni mogoč. Poskusite znova pozneje.",
+      "result": {
+        "started": "Poglavje 3 se je začelo. Kuža je zdaj starejši — njegova nova podoba bo pripravljena v nekaj minutah."
+      }
+    },
+    "ending": {
+      "title": "Kako se konča poglavje 3",
+      "intro": "Izberete lahko, kako se zgodba konča. Otrok o tem ne odloča; izbiro lahko spremenite.",
+      "calm": {
+        "title": "Mirna starost (priporočeno)",
+        "body": "Kuža ostane star in pomirjen. Poglavje se konča s certifikatom, kuža živi naprej."
+      },
+      "goodbye": {
+        "title": "Slovo",
+        "body": "V zadnjem tednu se družina od kužka nežno poslovi. Otrok je tri dni prej obveščen, nihče ni kriv. Priporočeno za otroke od 8 let."
+      },
+      "until": "»Slovo« lahko izberete do konca 5. tedna poglavja 3, »Mirno starost« kadar koli do konca.",
+      "tooLate": "»Slova« ni več mogoče izbrati. »Mirno starost« lahko izberete do konca poglavja.",
+      "error": "Izbire ni bilo mogoče shraniti. Poskusite znova."
     }
   }
 }

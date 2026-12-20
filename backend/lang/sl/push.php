@@ -267,6 +267,7 @@ return [
     // M6-C03 (CHAPTERS_SPEC §2a, David 5. 12. 2026): otrok je poslal željo za naslednje poglavje. Samo starši (»vi«);
     // naslov je ime ljubljenčka (če ga ima), besedilo nikoli ne omenja otrokovega imena ne cene.
     'chapter_wish' => 'Vaš otrok si želi naslednje poglavje »Najstnik«. Več o njem najdete v aplikaciji.',
+    'chapter_wish_3' => 'Vaš otrok si želi naslednje poglavje »Starost«. Več o njem najdete v aplikaciji.',
 
     // Šola, mejnik (David 28. 11. 2026): kuža se je prvič naučil ukaza. Samo starši; naslov je ime
     // ljubljenčka (če ga ima), besedilo nikoli ne omenja otroka. Imena ukazov = aplikacija (training.json).

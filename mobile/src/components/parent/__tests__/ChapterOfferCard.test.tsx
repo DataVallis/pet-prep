@@ -3,6 +3,7 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 import Purchases from 'react-native-purchases';
 
 import { ApiError, api } from '@/api/client';
+import ChapterEndingCard from '@/components/parent/ChapterEndingCard';
 import ChapterOfferCard, { ChapterOfferCards } from '@/components/parent/ChapterOfferCard';
 import { i18n } from '@/i18n';
 import { answeredOffers, markOfferAnswered } from '@/modules/chapters/chapterOfferPrefs';
@@ -13,7 +14,7 @@ import { renderWithQuery } from '@/test-utils/renderWithQuery';
 
 jest.mock('@/api/client', () => {
   const actual = jest.requireActual<typeof import('@/api/client')>('@/api/client');
-  return { ...actual, api: { ...actual.api, getPetChapters: jest.fn(), startChapter: jest.fn(), declineChapterWish: jest.fn(), setChapterReminders: jest.fn() } };
+  return { ...actual, api: { ...actual.api, getPetChapters: jest.fn(), setChapterEnding: jest.fn(), startChapter: jest.fn(), declineChapterWish: jest.fn(), setChapterReminders: jest.fn() } };
 });
 jest.mock('@/config/env', () => {
   const actual = jest.requireActual<typeof import('@/config/env')>('@/config/env');
@@ -190,5 +191,47 @@ describe('ChapterOfferCard', () => {
     await flush();
     expect(setChapterReminders).toHaveBeenCalledWith(7, false);
     expect(screen.getByTestId('chapter-offer-reminders-switch').props.value).toBe(false);
+  });
+});
+
+describe('M6-C07 chapter 3 »Starost«', () => {
+  const AFTER_TWO = {
+    ...AVAILABLE,
+    chapter: 2,
+    weeks_total: 8,
+    next: { chapter: 3, status: 'available', product_id: 'petprep_chapter_3', weeks_total: 6 },
+    ending: { choice: 'calm', goodbye_available: false, goodbye_until: null, changeable: true },
+  };
+
+  it('offers chapter 3 without the »real pet?« question, with its own texts, even after chapter 2 was answered', async () => {
+    getPetChapters.mockResolvedValue(AFTER_TWO);
+    getProducts.mockResolvedValue([{ identifier: 'petprep_chapter_3', priceString: '14,99 €' }]);
+    await markOfferAnswered(7, 2);
+    renderWithQuery(<ChapterOfferCards kids={[{ pet_id: 7, certificate: { pet_id: 7 } }]} petName={() => 'Bafo'} />);
+    await flush();
+    expect(screen.getByText('Poglavje 3 »Starost«')).toBeTruthy();
+    expect(screen.queryByTestId('chapter-offer-not-yet')).toBeNull();
+    expect(screen.getByText('Kupi poglavje 3 · 14,99 €')).toBeTruthy();
+  });
+
+  it('the ending card stays hidden until »Slovo« is open; then the parent can pick it', async () => {
+    const setChapterEnding = api.setChapterEnding as jest.Mock;
+    getPetChapters.mockResolvedValue(AFTER_TWO);
+    const { unmount } = renderWithQuery(<ChapterEndingCard petId={7} />);
+    await flush();
+    expect(screen.queryByTestId('chapter-ending-7')).toBeNull();
+    unmount();
+
+    const open = { ...AFTER_TWO, ending: { ...AFTER_TWO.ending, goodbye_available: true } };
+    getPetChapters.mockResolvedValue(open);
+    setChapterEnding.mockResolvedValue({ ...open, ending: { ...open.ending, choice: 'goodbye' } });
+    renderWithQuery(<ChapterEndingCard petId={7} />);
+    await flush();
+    expect(screen.getByText('Kako se konča poglavje 3')).toBeTruthy();
+    expect(screen.getByTestId('chapter-ending-calm')).toHaveProp('accessibilityState', expect.objectContaining({ checked: true }));
+    fireEvent.press(screen.getByTestId('chapter-ending-goodbye'));
+    await flush();
+    expect(setChapterEnding).toHaveBeenCalledWith(7, 'goodbye');
+    expect(screen.getByTestId('chapter-ending-goodbye')).toHaveProp('accessibilityState', expect.objectContaining({ checked: true }));
   });
 });

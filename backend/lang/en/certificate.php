@@ -36,4 +36,13 @@ return [
         'weeks' => '8 weeks',
         'days_of_care' => '56 days of care',
     ],
+    // Chapter 3 »Old age« (CHAPTERS_SPEC §4.5, M6-C07) — only these keys differ from chapter 1.
+    'chapter3' => [
+        'document_title' => 'Certificate — PetPrep chapter 3: Caring for an older pet',
+        'eyebrow' => 'PETPREP CHAPTER 3 · OLD AGE',
+        'title' => 'Certificate — Caring for an older pet',
+        'sentence' => 'for 6 weeks of gentle care for their older dog. Shorter walks, a softer bed, more patience and attention — care that adapts when a pet needs more.',
+        'weeks' => '6 weeks',
+        'days_of_care' => '42 days of care',
+    ],
 ];

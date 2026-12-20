@@ -221,6 +221,7 @@ return [
     'upgrade_reminder' => 'Ihr Kind kümmert sich seit 7 Tagen um den Hund. Zeit für den echten Test? In der App können Sie die 12-Wochen-Challenge mit demselben Hund starten.',
 
     'chapter_wish' => 'Ihr Kind wünscht sich das nächste Kapitel, „Teenager“. Mehr dazu lesen Sie in der App.',
+    'chapter_wish_3' => 'Ihr Kind wünscht sich das nächste Kapitel, „Alter“. Mehr dazu lesen Sie in der App.',
 
     'command_learned' => [
         'body' => 'Der Hund hat ein neues Kommando gelernt: „:command“!',

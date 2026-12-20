@@ -34,4 +34,13 @@ return [
         'weeks' => '8 Wochen',
         'days_of_care' => '56 Tage Pflege',
     ],
+    // Chapter 3 »Old age« (CHAPTERS_SPEC §4.5, M6-C07) — only these keys differ from chapter 1.
+    'chapter3' => [
+        'document_title' => 'Zertifikat – PetPrep Kapitel 3: Pflege eines älteren Haustiers',
+        'eyebrow' => 'PETPREP KAPITEL 3 · ALTER',
+        'title' => 'Zertifikat – Pflege eines älteren Haustiers',
+        'sentence' => 'für 6 Wochen liebevolle Pflege des älteren Hundes. Kürzere Spaziergänge, ein weicheres Bett, mehr Geduld und Aufmerksamkeit – Pflege, die sich anpasst, wenn ein Tier mehr braucht.',
+        'weeks' => '6 Wochen',
+        'days_of_care' => '42 Tage Pflege',
+    ],
 ];

@@ -8,6 +8,11 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-20 — Poglavje 3 »Starost« je pripravljeno (za stikalom)
+
+**Kaj:** po poglavju 2 lahko družina z istim kužkom nadaljuje v poglavje 3: »minilo je nekaj let« in kuža je starejši. Šest tednov skrbi, prilagojene starejšemu psu, na koncu certifikat »Skrb za starejšega ljubljenčka«. Starš sam izbere, kako se zgodba konča — privzeto »Mirna starost«, kjer kuža živi naprej. Vse je za stikalom in izklopljeno.
+**Zakaj je pomembno:** tretji nakup iste družine z ljubljenčkom, ki ga otrok že pozna. Občutljivi del (bolezen, slovo) se ne pokaže nikomur, dokler ga ne pregledata veterinar in otroški psiholog.
+**Za koga:** *starši* — »vi odločite, kako se konča; brez presenečenj« (šele po pregledu); *vlagatelji* — tretje poglavje za 14,99 € (*načrt*, ko bo izdelek v trgovinah); *partnerji* — veterinarje in otroške psihologe vabimo k pregledu vsebine.
 ## 2026-12-20 — Pravi pes dobi opomnike na telefon
 
 **Kaj:** »Moj pravi ljubljenček« (del za družino, ki je po izzivu dobila pravega psa ali muco) zdaj staršem sam pošlje opomnik: zjutraj na dan, ko je na vrsti cepljenje, zaščita pred zajedavci ali pregled pri veterinarju, in zvečer, če bi se niz dni z opravljenimi nalogami prekinil. Ko družina ob koncu izziva klikne »Dobili smo pravega psa«, je obrazec že izpolnjen z vrsto in pasmo psa, s katerim je otrok vadil. Vse je še za stikalom, družine tega še ne vidijo.

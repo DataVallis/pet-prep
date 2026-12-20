@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\BreedType;
 use App\Enums\ChallengePaidSource;
 use App\Enums\ChallengeStatus;
+use App\Enums\ChapterEnding;
 use App\Enums\HygieneEventKind;
 use App\Enums\HygieneEventStatus;
 use App\Enums\LifeStage;
@@ -329,6 +330,12 @@ class Pet extends Model
         'chapter_reminder_next_at',
         'chapter_reminder_declines',
         'chapter_reminders_off',
+        // M6-C07 (CHAPTERS_SPEC §4.4): the parent's choice of how chapter 3 ends.
+        'chapter_ending',
+        'chapter_ending_set_at',
+        'age_before_skip_months',
+        'previous_chapter_started_at',
+        'previous_age_resumed_from_months',
     ];
 
     /**
@@ -403,6 +410,11 @@ class Pet extends Model
             'chapter_reminder_next_at' => 'datetime',
             'chapter_reminder_declines' => 'integer',
             'chapter_reminders_off' => 'boolean',
+            'chapter_ending' => ChapterEnding::class,
+            'chapter_ending_set_at' => 'datetime',
+            'age_before_skip_months' => 'integer',
+            'previous_chapter_started_at' => 'datetime',
+            'previous_age_resumed_from_months' => 'integer',
             'happy_until' => 'datetime',
             'fetch_progress' => 'integer',
             'coat_matted_at' => 'datetime',
