@@ -8,6 +8,16 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-20 — Pravi pes dobi opomnike na telefon
+
+**Kaj:** »Moj pravi ljubljenček« (del za družino, ki je po izzivu dobila pravega psa ali muco) zdaj staršem sam pošlje opomnik: zjutraj na dan, ko je na vrsti cepljenje, zaščita pred zajedavci ali pregled pri veterinarju, in zvečer, če bi se niz dni z opravljenimi nalogami prekinil. Ko družina ob koncu izziva klikne »Dobili smo pravega psa«, je obrazec že izpolnjen z vrsto in pasmo psa, s katerim je otrok vadil. Vse je še za stikalom, družine tega še ne vidijo.
+**Zakaj je pomembno:** naročnina za pravega psa ima smisel le, če aplikacija pomaga vsak dan; opomnik na dan cepljenja je prva stvar, ki jo lastniki psov pričakujejo. Prenos iz izziva pa poveže 12 tednov vaje z življenjem s pravim psom.
+**Kako povedati:**
+- 👩 »Ko pride pravi pes, vas PetPrep spomni na cepljenje in zajedavce, otrok pa še naprej odkljukava sprehode.«
+- 💼 »Faza 2 dobiva dnevno uporabo: opomniki so osnova za mesečno naročnino skozi življenje psa.«
+
+---
+
 ## 2026-12-19 — Izdelki tam, kamor ljudje res pridejo
 
 **Kaj:** darilni bon (49,99 €) in komplet za tisk »Obljuba o ljubljenčku« (6,90 €) sta zdaj tudi na straneh o hrani za pse in mačke, na straneh pasem in na pobarvankah, z naslovom »Za otroka, ki si želi ljubljenčka« v vseh 15 jezikih. Vsak klik na nakup zdaj šteje, s katere vrste strani je prišel.

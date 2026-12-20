@@ -2866,4 +2866,6 @@ flowchart LR
   B -- on --> E[child: /api/child/real-pets · tick / untick own]
   D & E --> F[(real_pets* — family zone days)]
   F --> G[export real_pets · deleted with the family — never gated]
+  F --> H[real-pets:remind every 15 min<br/>health 08–20 · streak 19–21, family zone]
+  H -->|claim health_push_on / streak_push_on| I[SendRealPetPush → parents' devices only<br/>data type real_pet_reminder, real_pet_id]
 ```

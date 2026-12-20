@@ -241,6 +241,29 @@ final class PushCopy
      *
      * @param  array<string, string>  $replace
      */
+    /**
+     * M6-P04 »Moj pravi ljubljenček« (parents only): `health` — the health reminders due today
+     * (`$count`; one reminder names its kind, never the parent's own title), `streak` — the
+     * streak of `$count` days whose tasks for today are still open. Never names a child.
+     */
+    public static function realPet(string $kind, ?string $locale, int $count, ?string $reminderKind = null): string
+    {
+        $locale = self::locale($locale);
+        if ($kind === 'streak') {
+            return self::line('real_pet.streak', $locale, ['days' => $count]);
+        }
+        if ($count === 1) {
+            $what = self::line('real_pet.kinds.'.($reminderKind ?? 'other'), $locale);
+            if ($what === '' || str_starts_with($what, 'push.')) {
+                $what = self::line('real_pet.kinds.other', $locale);
+            }
+
+            return self::line('real_pet.health_one', $locale, ['what' => $what]);
+        }
+
+        return self::line('real_pet.health_many', $locale, ['count' => $count]);
+    }
+
     private static function line(string $key, string $locale, array $replace = [], Species $species = Species::Dog): string
     {
         $catOnly = in_array(explode('.', $key)[0], self::CAT_ONLY_GROUPS, true);

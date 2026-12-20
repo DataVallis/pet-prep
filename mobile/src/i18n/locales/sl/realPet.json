@@ -26,7 +26,8 @@
     "datePlaceholder": "npr. 15. 3. 2026",
     "save": "Shrani",
     "cancel": "Prekliči",
-    "another": "Dodaj še enega"
+    "another": "Dodaj še enega",
+    "fromChallenge": "Izpolnili smo vrsto in pasmo ljubljenčka, s katerim ste vadili. Spremenite jih, če je pravi drugačen."
   },
   "today": {
     "title": "Danes",
@@ -130,5 +131,11 @@
     "streak_two": "{{count}} dneva zapored vse opravljeno",
     "streak_few": "{{count}} dnevi zapored vse opravljeno",
     "streak_other": "{{count}} dni zapored vse opravljeno"
+  },
+  "push": {
+    "title": "Opomniki na telefon",
+    "body": "Staršem pošljemo opomnik zjutraj na dan, ko je na vrsti opomnik za zdravje, in zvečer, preden bi se niz prekinil.",
+    "on": "Pošiljaj opomnike",
+    "off": "Opomniki so izklopljeni"
   }
 }

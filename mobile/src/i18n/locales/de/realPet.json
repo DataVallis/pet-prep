@@ -26,7 +26,8 @@
     "datePlaceholder": "z. B. 15. 3. 2026",
     "save": "Speichern",
     "cancel": "Abbrechen",
-    "another": "Weiteres hinzufügen"
+    "another": "Weiteres hinzufügen",
+    "fromChallenge": "Wir haben Tierart und Rasse des Haustiers eingetragen, mit dem Sie geübt haben. Ändern Sie sie, wenn Ihres anders ist."
   },
   "today": {
     "title": "Heute",
@@ -126,5 +127,11 @@
     "notYours": "Das hat jemand anderes abgehakt.",
     "streak_one": "{{count}} Tag in Folge alles erledigt",
     "streak_other": "{{count}} Tage in Folge alles erledigt"
+  },
+  "push": {
+    "title": "Erinnerungen aufs Handy",
+    "body": "Wir erinnern die Eltern morgens an dem Tag, an dem eine Gesundheitserinnerung fällig ist, und abends, bevor die Serie reißen würde.",
+    "on": "Erinnerungen senden",
+    "off": "Erinnerungen sind aus"
   }
 }

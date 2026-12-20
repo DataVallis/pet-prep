@@ -14,6 +14,7 @@
  *    (PR 1 flow) while the server still allows the upgrade, else the child's page.
  *  - `chapter_wish` (M6-C03, parent): the child's page of that pet (its chapter card shows the
  *    wish and the offer); the chapter summaries are refetched.
+ *  - `real_pet_reminder` (M6-P04, parent): »Moj pravi ljubljenček« opens; the real pets are refetched.
  */
 
 import type { QueryClient } from '@tanstack/react-query';
@@ -24,6 +25,7 @@ import { parentDashboardKey } from '@/modules/family/live';
 import { isUrgentPush, parsePushData, type PushData } from '@/modules/push/pushData';
 import { useAppStore, type AppUser } from '@/store/appStore';
 import { CHILD_WISHES_KEY, PARENT_WISHES_KEY } from '@/modules/wishes/keys';
+import { realPetsKey } from '@/hooks/queries/useRealPetQueries';
 
 let handlerConfigured = false;
 
@@ -68,6 +70,8 @@ export function routePushTap(
     void queryClient.invalidateQueries({ queryKey: parentDashboardKey });
     if (push.type === 'wish_created') void queryClient.invalidateQueries({ queryKey: PARENT_WISHES_KEY });
     if (push.type === 'chapter_wish') void queryClient.invalidateQueries({ queryKey: ['parent', 'chapters'] });
+    if (push.type === 'real_pet_reminder') void queryClient.invalidateQueries({ queryKey: ['parent', 'realPet'] });
+    if (push.type === 'real_pet_reminder') void queryClient.invalidateQueries({ queryKey: realPetsKey });
   }
   return push;
 }

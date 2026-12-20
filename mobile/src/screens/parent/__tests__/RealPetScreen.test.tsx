@@ -18,6 +18,7 @@ jest.mock('@/api/client', () => {
       setRealPetTask: jest.fn(),
       completeRealPetReminder: jest.fn(),
       addRealPetEntry: jest.fn(),
+      updateRealPet: jest.fn(),
       getChildRealPets: jest.fn(),
       setChildRealPetTask: jest.fn(),
     },
@@ -121,6 +122,40 @@ describe('RealPetScreen', () => {
     fireEvent.press(screen.getByTestId('real-pet-walk-input-add'));
     await flush();
     expect(m.addRealPetEntry).toHaveBeenLastCalledWith(7, { type: 'walk', minutes: 30 });
+  });
+
+  it('M6-P04: switches the phone reminders for the pet off', async () => {
+    m.getRealPets.mockResolvedValue({ enabled: true, pets: [{ id: 7, name: 'Max', species: 'dog' }] });
+    m.getRealPet.mockResolvedValue(detail());
+    m.updateRealPet.mockResolvedValue(detail({ reminders_enabled: false }));
+    renderWithQuery(<RealPetScreen onBack={jest.fn()} />);
+    await flush();
+
+    expect(screen.getByTestId('real-pet-push-switch').props.value).toBe(true);
+    fireEvent(screen.getByTestId('real-pet-push-switch'), 'valueChange', false);
+    await flush();
+    expect(m.updateRealPet).toHaveBeenCalledWith(7, { reminders_enabled: false });
+    expect(screen.getByTestId('real-pet-push-switch').props.value).toBe(false);
+    expect(screen.getByText('Opomniki so izklopljeni')).toBeTruthy();
+  });
+
+  it('M6-P06: »Dobili smo …« at the certificate opens the form pre-filled from the virtual pet, once', async () => {
+    m.getRealPets
+      .mockResolvedValueOnce({ enabled: true, pets: [{ id: 3, name: 'Luna', species: 'dog' }] })
+      .mockResolvedValue({ enabled: true, pets: [{ id: 3, name: 'Luna', species: 'dog' }, { id: 7, name: 'Max', species: 'cat', from_pet_id: 41 }] });
+    m.createRealPet.mockResolvedValue(detail());
+    m.getRealPet.mockResolvedValue(detail());
+    renderWithQuery(<RealPetScreen onBack={jest.fn()} prefill={{ fromPetId: 41, species: 'cat', breedName: 'Maine Coon' }} />);
+    await flush();
+
+    expect(screen.queryByTestId('real-pet-intro')).toBeNull();
+    expect(screen.getByTestId('real-pet-prefill')).toBeTruthy();
+    expect(screen.getByTestId('real-pet-breed').props.value).toBe('Maine Coon');
+    fireEvent.changeText(screen.getByTestId('real-pet-name'), 'Max');
+    fireEvent.press(screen.getByTestId('real-pet-save'));
+    await flush();
+    expect(m.createRealPet).toHaveBeenCalledWith({ species: 'cat', name: 'Max', breed_name: 'Maine Coon', birth_date: null, from_pet_id: 41 });
+    expect(screen.queryByTestId('real-pet-add')).toBeNull();
   });
 
   it('shows the server refusal', async () => {

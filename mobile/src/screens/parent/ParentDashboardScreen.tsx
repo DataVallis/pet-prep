@@ -24,7 +24,8 @@ import { LayoutDashboard, LogOut, Settings } from 'lucide-react-native';
 
 import { ApiError, api } from '@/api/client';
 import { isNoChildPaired, useParentDashboard } from '@/hooks/queries/useParentDashboard';
-import { familyFromDashboard, petOfChild, type FamilyChild } from '@/modules/family/family';
+import { breedLabel, familyFromDashboard, petOfChild, type FamilyChild, type FamilyOverview } from '@/modules/family/family';
+import type { RealPetPrefill } from '@/modules/realPet/realPet';
 import { logout } from '@/modules/session/logout';
 import { useAppStore } from '@/store/appStore';
 import { usePushPromptOnFirstView } from '@/modules/push/usePushPromptOnFirstView';
@@ -99,7 +100,7 @@ type Overlay =
   /** M5-08 H7 fake door »Dobili smo pravo žival« (v pripravi). */
   | { kind: 'phase2' }
   /** M6-P03 »Moj pravi ljubljenček« (admin switch on for the family). */
-  | { kind: 'realPet' }
+  | { kind: 'realPet'; prefill?: RealPetPrefill }
   /** M5-R09d »Vodnik po pasmi« (dashboard card or »O pasmi« in a child's detail → back there). */
   | { kind: 'breedGuide'; petId: number; backToChildId?: number };
 
@@ -220,6 +221,13 @@ export default function ParentDashboardScreen() {
       setPushTarget(null);
       return;
     }
+    // M6-P04: a real pet's reminder opens »Moj pravi ljubljenček« (not a game pet's page).
+    if (pushTarget.type === 'real_pet_reminder') {
+      setActiveTab('dashboard');
+      setOverlay({ kind: 'realPet' });
+      setPushTarget(null);
+      return;
+    }
     if (dashboard.data === undefined || pushTarget.petId === null) return;
     // M6-U02: the day-7 reminder opens the upgrade for that pet (only while the server allows it).
     if (pushTarget.type === 'upgrade_reminder') {
@@ -297,7 +305,7 @@ export default function ParentDashboardScreen() {
     }
 
     if (overlay.kind === 'realPet') {
-      return <RealPetScreen onBack={closeOverlay} />;
+      return <RealPetScreen onBack={closeOverlay} prefill={overlay.prefill ?? null} />;
     }
 
     if (overlay.kind === 'phase2') {
@@ -387,7 +395,7 @@ export default function ParentDashboardScreen() {
             <ChapterOfferCards
               kids={children}
               petName={(petId) => family.pets.find((p) => p.id === petId)?.name ?? ''}
-              onRealPet={realPetOn ? () => setOverlay({ kind: 'realPet' }) : phase2 !== null && phase2Mode !== 'hidden' ? openPhase2 : undefined}
+              onRealPet={realPetOn ? (petId) => setOverlay({ kind: 'realPet', prefill: realPetPrefill(family, petId) }) : phase2 !== null && phase2Mode !== 'hidden' ? openPhase2 : undefined}
             />
           )}
           {/* David 2026-11-09: per pet — only the pets cared for on this phone are suggested. */}
@@ -491,3 +499,12 @@ const styles = StyleSheet.create({
   navLabelActive: { color: C.accent },
   pressed: { opacity: 0.7 },
 });
+
+/** M6-P06: »Dobili smo …« at the certificate pre-fills the real pet from the virtual one (a mutt → no breed). */
+export function realPetPrefill(family: FamilyOverview, petId: number): RealPetPrefill | undefined {
+  const pet = family.pets.find((p) => p.id === petId);
+  if (!pet) return undefined;
+  const species = pet.species === 'cat' ? 'cat' : 'dog';
+  const breed = pet.breed_type && pet.breed_type !== 'mutt' && pet.breed_type !== 'domestic_cat' ? breedLabel(pet.breed_type, species) : null;
+  return { fromPetId: pet.id, species, breedName: breed };
+}
