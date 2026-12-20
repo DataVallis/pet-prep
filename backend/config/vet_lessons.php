@@ -61,7 +61,7 @@ return [
             'https://www.rspca.org.uk/adviceandwelfare/pets/dogs/training/toilettraining'),
         'dog_hy_06' => $q('dog', 'hygiene',
             ['sl' => 'Kako kužek pokaže, da mora ven?', 'en' => 'How does a dog show it needs to go out?', 'de' => 'Wie zeigt ein Hund, dass er raus muss?'],
-            [['sl' => 'Voha po tleh, se vrti v krogu ali gre k vratom', 'en' => 'Sniffs the floor, circles or goes to the door', 'de' => 'Er schnüffelt am Boden, dreht sich im Kreis oder geht zur Tür'], ['sl' => 'Zehá', 'en' => 'It yawns', 'de' => 'Er gähnt'], ['sl' => 'Prinese igračo', 'en' => 'It brings a toy', 'de' => 'Er bringt ein Spielzeug']],
+            [['sl' => 'Voha po tleh, se vrti v krogu ali gre k vratom', 'en' => 'Sniffs the floor, circles or goes to the door', 'de' => 'Er schnüffelt am Boden, dreht sich im Kreis oder geht zur Tür'], ['sl' => 'Zeha', 'en' => 'It yawns', 'de' => 'Er gähnt'], ['sl' => 'Prinese igračo', 'en' => 'It brings a toy', 'de' => 'Er bringt ein Spielzeug']],
             0,
             ['sl' => 'Vohanje, vrtenje in čakanje pri vratih so znaki, da kuža mora ven.', 'en' => 'Sniffing, circling and waiting at the door are signs the dog needs to go out.', 'de' => 'Schnüffeln, Im-Kreis-Drehen und Warten an der Tür zeigen, dass der Hund raus muss.'],
             'https://www.akc.org/expert-advice/training/'),

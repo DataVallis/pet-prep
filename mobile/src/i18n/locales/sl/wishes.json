@@ -64,10 +64,10 @@
       "child": "Daš ji jih z gumbom »Priboljšek« — največ dva na dan."
     },
     "dog_bundle": {
-      "parent": "Kužka vidite v novi postelji, ko spi, pri novih skledah, ko jé ali pije, in z vrvjo, ko je razigran. Igra in ocena skrbi ostaneta enaki."
+      "parent": "Kužka vidite v novi postelji, ko spi, pri novih skledah, ko je ali pije, in z vrvjo, ko je razigran. Igra in ocena skrbi ostaneta enaki."
     },
     "cat_bundle": {
-      "parent": "Muco vidite v novi košari, ko spi, pri novih skledah, ko jé ali pije, in z miško, ko je razigrana. Igra in ocena skrbi ostaneta enaki."
+      "parent": "Muco vidite v novi košari, ko spi, pri novih skledah, ko je ali pije, in z miško, ko je razigrana. Igra in ocena skrbi ostaneta enaki."
     }
   },
   "child": {
