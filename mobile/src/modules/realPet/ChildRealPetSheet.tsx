@@ -26,7 +26,16 @@ export default function ChildRealPetSheet({ visible, onClose }: { visible: boole
   const toggle = (petId: number, taskId: number, done: boolean) => {
     if (tick.isPending) return;
     setError(null);
-    tick.mutate({ petId, taskId, done }, { onError: (err) => setError(errorText(mapRealPetError(err))) });
+    tick.mutate(
+      { petId, taskId, done },
+      {
+        onError: (err) => {
+          // M6-P05: never talk about buying to a child — just that ticking is paused.
+          const code = mapRealPetError(err);
+          setError(code === 'subscription_required' ? t('realPet:child.paused') : errorText(code));
+        },
+      },
+    );
   };
 
   return (
@@ -43,6 +52,11 @@ export default function ChildRealPetSheet({ visible, onClose }: { visible: boole
             </Pressable>
           </View>
           <Text style={styles.hint}>{t('realPet:child.hint')}</Text>
+          {query.data?.canTick === false && (
+            <Text style={styles.hint} testID="child-real-pet-paused">
+              {t('realPet:child.paused')}
+            </Text>
+          )}
           <ScrollView style={styles.list} contentContainerStyle={styles.listContent}>
             {pets.map((pet) => (
               <View key={pet.id} style={styles.pet}>
@@ -55,6 +69,7 @@ export default function ChildRealPetSheet({ visible, onClose }: { visible: boole
                       key={task.id}
                       style={styles.row}
                       onPress={() => (someoneElse ? setError(t('realPet:child.notYours')) : toggle(pet.id, task.id, !task.done))}
+                      disabled={query.data?.canTick === false}
                       accessibilityRole="checkbox"
                       accessibilityState={{ checked: task.done }}
                       accessibilityLabel={taskLabel(task)}

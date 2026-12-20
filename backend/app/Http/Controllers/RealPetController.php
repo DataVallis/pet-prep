@@ -15,6 +15,7 @@ use App\Models\RealPetEntry;
 use App\Models\RealPetReminder;
 use App\Models\RealPetTask;
 use App\Models\User;
+use App\Services\RealPet\RealPetAccess;
 use App\Services\RealPet\RealPetService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -25,12 +26,17 @@ use Illuminate\Http\Request;
  *
  * Behind the admin switch `real_pet` (default off): off for the family → 403
  * `real_pet_unavailable` (GET /api/parent/real-pets answers `enabled: false` instead). Another
- * family's pet, task, reminder or entry → 404 `not_found`. While the subscription is not sold the
- * area is a free preview (`access: preview`).
+ * family's pet, task, reminder or entry → 404 `not_found`. M6-P05 `access` (RealPetAccess):
+ * `preview` (the admin's subscription gate is off — default), `subscribed`, `lapsed` or
+ * `subscription_required`; in the last two every write except deleting a real pet answers 403
+ * `real_pet_subscription_required` (reads stay — the data is kept, read-only).
  */
 class RealPetController extends Controller
 {
-    public function __construct(private readonly RealPetService $realPets) {}
+    public function __construct(
+        private readonly RealPetService $realPets,
+        private readonly RealPetAccess $access,
+    ) {}
 
     /**
      * The family's real pets. `enabled: false` = not offered to this family (admin switch).
@@ -45,8 +51,11 @@ class RealPetController extends Controller
 
         return response()->json([
             'enabled' => $family !== null,
-            /** @var 'preview' */
-            'access' => 'preview',
+            /** @var 'preview'|'subscribed'|'lapsed'|'subscription_required' */
+            'access' => $family !== null ? $this->access->state($family) : RealPetAccess::PREVIEW,
+            // M6-P05: the family's store subscription (null = none) and the products the app may sell.
+            'subscription' => $family !== null ? $this->access->subscriptionPayload($family) : null,
+            'products' => RealPetAccess::products(),
             'limits' => ['pets' => RealPetService::MAX_PETS, 'tasks' => RealPetService::MAX_TASKS, 'reminders' => RealPetService::MAX_REMINDERS],
             'pets' => $family !== null ? $this->realPets->listPayload($family) : [],
         ]);
@@ -248,6 +257,11 @@ class RealPetController extends Controller
         if ($family === null) {
             return response()->json(['message' => '»My real pet« is not available for your family yet.', 'reason' => 'real_pet_unavailable'], 403);
         }
+        // M6-P05: without a running subscription (when the gate is on) the data is read-only;
+        // deleting a real pet is never gated.
+        if (! $request->isMethod('GET') && $request->route()?->getActionMethod() !== 'destroy' && ! $this->access->canWrite($family)) {
+            return self::subscriptionRequired($this->access->state($family));
+        }
         try {
             return $action($family);
         } catch (RealPetException $e) {
@@ -289,6 +303,15 @@ class RealPetController extends Controller
 
             return $row === null ? self::notFound() : $action($pet, $row);
         });
+    }
+
+    public static function subscriptionRequired(string $access): JsonResponse
+    {
+        return response()->json([
+            'message' => 'A »My real pet« subscription is needed to change this.',
+            'reason' => 'real_pet_subscription_required',
+            'access' => $access,
+        ], 403);
     }
 
     private static function notFound(): JsonResponse

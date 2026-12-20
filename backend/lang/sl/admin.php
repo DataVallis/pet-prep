@@ -362,6 +362,8 @@ return [
         'saved_body_chapter_three' => 'Poglavje 3: :mode',
         'real_pet_section' => 'Moj pravi ljubljenček (Faza 2)',
         'real_pet_description' => 'Kdo v aplikaciji vidi del »Moj pravi ljubljenček« za pravega psa ali muco: profil, dnevne naloge, ki jih odkljukajo otroci, opomniki za zdravje, teža in sprehodi. Izklopljeno: aplikacija dela ne pokaže, strežnik ga zavrne; shranjeni podatki ostanejo (izvoz in izbris jih vedno zajameta).',
+        'real_pet_subscription_required' => 'Zahtevaj naročnino',
+        'real_pet_subscription_help' => 'Vključeno: podatke lahko dodajajo in spreminjajo samo družine z aktivno naročnino »Moj pravi ljubljenček«; po izteku naročnine ostanejo podatki samo za branje. Izključeno (privzeto): brezplačen predogled. Vključite šele, ko so izdelki naročnine v App Store in Google Play.',
         'real_pet_mode' => 'Moj pravi ljubljenček',
         'real_pet_help' => '<strong>»Vsi« šele, ko naročnina obstaja v trgovinah</strong> — do takrat je del brezplačen predogled za testne družine. Sprememba velja v približno minuti.',
         'saved_body_real_pet' => 'Moj pravi ljubljenček: :mode',

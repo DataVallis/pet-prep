@@ -9,6 +9,8 @@ use App\Models\Family;
 use App\Models\PurchaseEvent;
 use App\Models\User;
 use App\Models\WishCredit;
+use App\Services\RealPet\RealPetAccess;
+use App\Services\RealPet\RealPetSubscriptionService;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
@@ -44,6 +46,8 @@ use Illuminate\Support\Facades\Log;
  *    payment_required (unless its 12 weeks are over);
  *  - TRANSFER → the senders' unassigned credits move to the receiver;
  *    assigned credits stay with their pets (recorded);
+ *  - (M6-P05) a »Moj pravi ljubljenček« subscription product (`services.revenuecat.real_pet_products`)
+ *    → every event type to RealPet\RealPetSubscriptionService (renewals, expiry, refunds);
  *  - BILLING_ISSUE, PRODUCT_CHANGE, SUBSCRIBER_ALIAS, TEST → recorded; any
  *    other type (RENEWAL, EXPIRATION, …) → ignored.
  *
@@ -66,6 +70,7 @@ class RevenueCatWebhookService
         private readonly FamilyService $families,
         private readonly WishCreditService $wishCredits,
         private readonly ChapterService $chapters,
+        private readonly RealPetSubscriptionService $realPetSubscriptions,
     ) {}
 
     /**
@@ -126,6 +131,23 @@ class RevenueCatWebhookService
         }
 
         $family = $this->familyFor($this->candidateIds($event));
+
+        // M6-P05: a »Moj pravi ljubljenček« SUBSCRIPTION product — its own lifecycle (renewals,
+        // expiry, cancellation), every event type goes to RealPetSubscriptionService.
+        $subscriptionProduct = self::stringOrNull($event['product_id'] ?? null);
+        if (RealPetAccess::isProduct($subscriptionProduct)) {
+            if ($family === null) {
+                Log::warning('RevenueCatWebhook: no parent for event', ['event_id' => $eventId, 'type' => $type]);
+
+                return [PurchaseEventOutcome::UnknownUser, null];
+            }
+            if (! $this->environmentAccepted($event)) {
+                return [PurchaseEventOutcome::SandboxIgnored, $family->id];
+            }
+            DB::table('families')->where('id', $family->id)->lockForUpdate()->first(['id']);
+
+            return [$this->realPetSubscriptions->apply($family, $event, $type, (string) $subscriptionProduct, self::environment($event)), $family->id];
+        }
 
         if (in_array($type, self::RECORD_ONLY, true)) {
             return [PurchaseEventOutcome::Recorded, $family?->id];
@@ -328,6 +350,8 @@ class RevenueCatWebhookService
             $moved += $this->wishCredits->transferUnassigned($family, $to, now());
             // Chapters: unused chapter credits move the same way.
             $moved += $this->chapters->transferUnassigned($family, $to, now());
+            // M6-P05: the real-pet subscription follows the store account.
+            $moved += $this->realPetSubscriptions->transfer($family, $to);
         }
 
         return [$moved > 0 ? PurchaseEventOutcome::Transferred : PurchaseEventOutcome::Recorded, $to->id];

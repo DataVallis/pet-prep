@@ -363,6 +363,8 @@ return [
         'saved_body_chapter_three' => 'Chapter 3: :mode',
         'real_pet_section' => 'My real pet (Phase 2)',
         'real_pet_description' => 'Who sees the »My real pet« area for a real dog or cat in the app: profile, daily tasks the children tick, health reminders, weight and walks. Off: the app hides the area and the server refuses it; stored data stays (export and deletion always include it).',
+        'real_pet_subscription_required' => 'Subscription required',
+        'real_pet_subscription_help' => 'On: only families with an active »My real pet« subscription can add and change data; a lapsed subscription keeps the data read-only. Off (default): free preview. Turn on only once the subscription products exist in the App Store and Google Play.',
         'real_pet_mode' => 'My real pet',
         'real_pet_help' => '<strong>»Everyone« only once the subscription exists in the stores</strong> — until then the area is a free preview for test families. A change applies within about a minute.',
         'saved_body_real_pet' => 'My real pet: :mode',

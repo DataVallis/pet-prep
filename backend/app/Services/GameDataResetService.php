@@ -118,6 +118,8 @@ class GameDataResetService
         'challenge_credits',
         // M6-P01 »Moj pravi ljubljenček« (checks / entries → tasks / reminders → real_pets →
         // families, users, pets)
+        // M6-P05: the family's store subscription state (→ families).
+        'real_pet_subscriptions',
         'real_pet_task_checks',
         'real_pet_entries',
         'real_pet_tasks',

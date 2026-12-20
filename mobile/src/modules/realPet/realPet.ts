@@ -86,9 +86,38 @@ export interface RealPetDetail {
   healthLog: RealPetEntry[];
 }
 
+/** M6-P05: who may write (server `access`). `lapsed` / `subscription_required` = read-only. */
+export type RealPetAccess = 'preview' | 'subscribed' | 'lapsed' | 'subscription_required';
+
+export interface RealPetSubscription {
+  productId: string;
+  expiresAt: string | null;
+  willRenew: boolean;
+  active: boolean;
+}
+
 export interface RealPetList {
   enabled: boolean;
   pets: RealPetSummary[];
+  /** M6-P05; an older server (no field) → `preview`. */
+  access: RealPetAccess;
+  subscription: RealPetSubscription | null;
+  /** The store subscription products the server accepts (monthly, yearly). */
+  products: string[];
+}
+
+const ACCESS: readonly RealPetAccess[] = ['preview', 'subscribed', 'lapsed', 'subscription_required'];
+
+/** M6-P05: the family may add and change data (else read-only, the subscription card shows). */
+export function canWriteRealPet(list: Pick<RealPetList, 'access'> | undefined): boolean {
+  return list === undefined || list.access === 'preview' || list.access === 'subscribed';
+}
+
+function subscription(v: unknown): RealPetSubscription | null {
+  const o = obj(v);
+  const productId = str(o?.product_id);
+  if (!o || productId === null) return null;
+  return { productId, expiresAt: str(o.expires_at), willRenew: o.will_renew === true, active: o.active === true };
 }
 
 export interface ChildRealPet {
@@ -161,9 +190,12 @@ const compact = <T>(items: (T | null)[]): T[] => items.filter((x): x is T => x !
 /** `GET /api/parent/real-pets`. Anything unreadable (older server) → disabled. */
 export function readRealPetList(data: unknown): RealPetList {
   const o = obj(data);
-  if (!o || o.enabled !== true) return { enabled: false, pets: [] };
+  if (!o || o.enabled !== true) return { enabled: false, pets: [], access: 'preview', subscription: null, products: [] };
   return {
     enabled: true,
+    access: ACCESS.includes(o.access as RealPetAccess) ? (o.access as RealPetAccess) : 'preview',
+    subscription: subscription(o.subscription),
+    products: Array.isArray(o.products) ? o.products.filter((p): p is string => typeof p === 'string' && p !== '') : [],
     pets: list(o.pets)
       .filter((p) => typeof p.id === 'number')
       .map((p) => ({
@@ -208,11 +240,13 @@ export function readRealPetDetail(data: unknown): RealPetDetail | null {
 }
 
 /** `GET /api/child/real-pets` (and every child tick answer). */
-export function readChildRealPets(data: unknown): { enabled: boolean; pets: ChildRealPet[] } {
+export function readChildRealPets(data: unknown): { enabled: boolean; canTick: boolean; pets: ChildRealPet[] } {
   const o = obj(data);
-  if (!o || o.enabled !== true) return { enabled: false, pets: [] };
+  if (!o || o.enabled !== true) return { enabled: false, canTick: false, pets: [] };
   return {
     enabled: true,
+    // M6-P05: false = the family's subscription is not running (an older server → true).
+    canTick: o.can_tick !== false,
     pets: list(o.pets)
       .filter((p) => typeof p.id === 'number')
       .map((p) => ({
@@ -245,6 +279,14 @@ export function rowSubtitle(pets: RealPetSummary[]): string {
   const done = pets.reduce((s, p) => s + p.tasksDoneToday, 0);
   const total = pets.reduce((s, p) => s + p.tasksTotal, 0);
   return t('realPet:row.subtitlePets', { done, total });
+}
+
+/** An ISO instant (`2027-01-14T09:00:00+00:00`) → its calendar day in the app's date style. */
+export function formatInstantDay(iso: string | null): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return `${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()}`;
 }
 
 /** `2026-03-15` → `15. 3. 2026` (the app's date style in both languages). */
@@ -313,7 +355,8 @@ export type RealPetError =
   | 'too_many_reminders'
   | 'too_many_entries'
   | 'title_required'
-  | 'not_your_check';
+  | 'not_your_check'
+  | 'subscription_required';
 
 const REASONS: readonly RealPetError[] = ['invalid_date', 'too_many_pets', 'too_many_tasks', 'too_many_reminders', 'too_many_entries', 'title_required', 'not_your_check'];
 
@@ -322,6 +365,7 @@ export function mapRealPetError(err: unknown): RealPetError {
   if (!(err instanceof ApiError)) return 'offline';
   const reason = obj(err.data)?.reason;
   if (reason === 'real_pet_unavailable') return 'unavailable';
+  if (reason === 'real_pet_subscription_required') return 'subscription_required';
   if (typeof reason === 'string' && (REASONS as readonly string[]).includes(reason)) return reason as RealPetError;
   return 'failed';
 }

@@ -77,6 +77,9 @@ return [
             ->filter(fn (array $p): bool => count($p) === 2 && $p[0] !== '' && ctype_digit($p[1]))
             ->mapWithKeys(fn (array $p): array => [$p[0] => (int) $p[1]])
             ->all(),
+        // M6-P05 »Moj pravi ljubljenček« (PHASE2_SPEC §6 P7): the store SUBSCRIPTION products,
+        // comma-separated (monthly, yearly). Placeholders until David creates them in the stores.
+        'real_pet_products' => array_values(array_filter(array_map('trim', explode(',', (string) env('REVENUECAT_REAL_PET_PRODUCTS', 'petprep_real_pet_monthly,petprep_real_pet_yearly'))))),
         // M6-W02 »Želje« store products: `product_id:item_key` pairs, comma-separated.
         // A purchase of one of them = one wish credit (WishCreditService). Item keys:
         // bed, bowls, toy_1, toy_2, collar, treats, welcome_bundle (shop_items).

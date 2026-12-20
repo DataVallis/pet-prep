@@ -118,7 +118,8 @@
     "too_many_tasks": "Največ 12 nalog.",
     "too_many_reminders": "Največ 30 opomnikov.",
     "too_many_entries": "Za danes je vpisov dovolj.",
-    "title_required": "Vpišite naslov."
+    "title_required": "Vpišite naslov.",
+    "subscription_required": "Za to potrebujete naročnino »Moj pravi ljubljenček«."
   },
   "child": {
     "entry": "Moj pravi ljubljenček",
@@ -130,12 +131,27 @@
     "streak_one": "{{count}} dan zapored vse opravljeno",
     "streak_two": "{{count}} dneva zapored vse opravljeno",
     "streak_few": "{{count}} dnevi zapored vse opravljeno",
-    "streak_other": "{{count}} dni zapored vse opravljeno"
+    "streak_other": "{{count}} dni zapored vse opravljeno",
+    "paused": "Odkljukavanje je trenutno ustavljeno. Vprašaj starša."
   },
   "push": {
     "title": "Opomniki na telefon",
     "body": "Staršem pošljemo opomnik zjutraj na dan, ko je na vrsti opomnik za zdravje, in zvečer, preden bi se niz prekinil.",
     "on": "Pošiljaj opomnike",
     "off": "Opomniki so izklopljeni"
+  },
+  "subscription": {
+    "title": "Naročnina »Moj pravi ljubljenček«",
+    "required": "Za dodajanje in urejanje podatkov o pravem ljubljenčku potrebujete naročnino.",
+    "lapsed": "Naročnina je potekla. Vsi podatki ostanejo shranjeni in jih lahko pregledujete, za spreminjanje jo obnovite.",
+    "until": "Naročnina velja do {{date}}.",
+    "endsOn": "Naročnina se ne bo podaljšala in velja do {{date}}.",
+    "buy": "Naroči: {{title}} ({{price}})",
+    "restore": "Obnovi nakupe",
+    "unavailable": "Nakup trenutno ni mogoč. Poskusite kasneje.",
+    "waiting": "Nakup je uspel. Naročnino potrjujemo, to lahko traja nekaj trenutkov.",
+    "terms": "Naročnina se samodejno podaljša za isto obdobje po isti ceni, dokler je ne prekličete najmanj 24 ur pred koncem obdobja. Prekličete jo v nastavitvah naročnin v App Store ali Google Play.",
+    "termsLink": "Pogoji uporabe",
+    "privacyLink": "Zasebnost"
   }
 }

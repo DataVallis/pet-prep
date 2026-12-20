@@ -116,7 +116,8 @@
     "too_many_tasks": "Bis zu 12 Aufgaben.",
     "too_many_reminders": "Bis zu 30 Erinnerungen.",
     "too_many_entries": "Für heute sind das genug Einträge.",
-    "title_required": "Geben Sie einen Titel ein."
+    "title_required": "Geben Sie einen Titel ein.",
+    "subscription_required": "Dafür brauchen Sie ein Abo »Mein echtes Haustier«."
   },
   "child": {
     "entry": "Mein echtes Haustier",
@@ -126,12 +127,27 @@
     "close": "Schließen",
     "notYours": "Das hat jemand anderes abgehakt.",
     "streak_one": "{{count}} Tag in Folge alles erledigt",
-    "streak_other": "{{count}} Tage in Folge alles erledigt"
+    "streak_other": "{{count}} Tage in Folge alles erledigt",
+    "paused": "Abhaken ist gerade pausiert. Frag deine Eltern."
   },
   "push": {
     "title": "Erinnerungen aufs Handy",
     "body": "Wir erinnern die Eltern morgens an dem Tag, an dem eine Gesundheitserinnerung fällig ist, und abends, bevor die Serie reißen würde.",
     "on": "Erinnerungen senden",
     "off": "Erinnerungen sind aus"
+  },
+  "subscription": {
+    "title": "Abo »Mein echtes Haustier«",
+    "required": "Zum Hinzufügen und Ändern von Daten über Ihr echtes Haustier brauchen Sie ein Abo.",
+    "lapsed": "Ihr Abo ist abgelaufen. Alle Daten bleiben gespeichert und Sie können sie ansehen; verlängern Sie es, um etwas zu ändern.",
+    "until": "Abo gültig bis {{date}}.",
+    "endsOn": "Ihr Abo verlängert sich nicht und gilt bis {{date}}.",
+    "buy": "Abonnieren: {{title}} ({{price}})",
+    "restore": "Käufe wiederherstellen",
+    "unavailable": "Ein Kauf ist gerade nicht möglich. Bitte später erneut versuchen.",
+    "waiting": "Kauf abgeschlossen. Wir bestätigen Ihr Abo, das kann einen Moment dauern.",
+    "terms": "Das Abo verlängert sich automatisch um denselben Zeitraum zum selben Preis, bis Sie es mindestens 24 Stunden vor Ende des Zeitraums kündigen. Kündigen Sie es in den Abo-Einstellungen von App Store oder Google Play.",
+    "termsLink": "Nutzungsbedingungen",
+    "privacyLink": "Datenschutz"
   }
 }
