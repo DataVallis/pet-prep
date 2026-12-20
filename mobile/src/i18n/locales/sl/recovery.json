@@ -6,7 +6,7 @@
     "intro": "Tvoj ljubljenček je zbolel in izgubil 10 točk. Nazaj jih lahko dobiš do 9: 3 za lekcijo pri veterinarju, 3 za veterinarjevo nalogo in 3 za zdravila ob pravem času.",
     "points": "Točke nazaj: {{points}} / {{max}}",
     "lessonTitle": "Lekcija pri veterinarju",
-    "lessonIntro": "5 vprašanj o tem, zakaj je ljubljenček zbolel in kako zanj skrbeti. Če so vsi odgovori pravilni, dobiš 3 točke. Imaš 3 poskuse, med njimi vsaj uro.",
+    "lessonIntro": "5 vprašanj o tem, zakaj je ljubljenček zbolel in kako zanj skrbeti. Če so vsi odgovori pravilni, dobiš 3 točke. Imaš 3 poskuse. Za ponovni poskus moraš počakati vsaj eno uro.",
     "lessonStart": "Začni lekcijo",
     "lessonResume": "Nadaljuj lekcijo",
     "lessonPassed": "Lekcija opravljena — 3 točke nazaj!",
