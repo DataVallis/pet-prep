@@ -32785,6 +32785,8 @@ export interface operations {
                 content: {
                     "application/json": {
                         enabled: boolean;
+                        /** @description M6-P05: false = the family's subscription is not running (gate on) — ticking is refused. */
+                        can_tick: boolean;
                         pets: {
                             id: number;
                             name: string;
@@ -32861,6 +32863,13 @@ export interface operations {
                 content: {
                     "application/json": {
                         /** @constant */
+                        message: "A »My real pet« subscription is needed to change this.";
+                        /** @constant */
+                        reason: "real_pet_subscription_required";
+                        /** @enum {string} */
+                        access: "subscription_required" | "subscribed" | "lapsed" | "preview";
+                    } | {
+                        /** @constant */
                         message: "»My real pet« is not available for your family yet.";
                         /** @constant */
                         reason: "real_pet_unavailable";
@@ -32931,6 +32940,13 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        /** @constant */
+                        message: "A »My real pet« subscription is needed to change this.";
+                        /** @constant */
+                        reason: "real_pet_subscription_required";
+                        /** @enum {string} */
+                        access: "subscription_required" | "subscribed" | "lapsed" | "preview";
+                    } | {
                         /** @constant */
                         message: "»My real pet« is not available for your family yet.";
                         /** @constant */
@@ -39296,8 +39312,17 @@ export interface operations {
                 content: {
                     "application/json": {
                         enabled: boolean;
-                        /** @constant */
-                        access: "preview";
+                        /** @enum {string} */
+                        access: "preview" | "subscribed" | "lapsed" | "subscription_required";
+                        /** @description M6-P05: the family's store subscription (null = none) and the products the app may sell. */
+                        subscription: {
+                            product_id: string;
+                            store: string | null;
+                            expires_at: string | null;
+                            will_renew: boolean;
+                            active: boolean;
+                        } | null;
+                        products: unknown[];
                         limits: {
                             /** @constant */
                             pets: 5;

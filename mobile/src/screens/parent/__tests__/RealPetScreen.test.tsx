@@ -25,7 +25,20 @@ jest.mock('@/api/client', () => {
   };
 });
 
+jest.mock('@/modules/purchases', () => {
+  const actual = jest.requireActual<typeof import('@/modules/purchases')>('@/modules/purchases');
+  return {
+    ...actual,
+    usePurchasesStatus: () => 'ready',
+    fetchStoreProducts: jest.fn(),
+    purchaseStoreProduct: jest.fn(),
+    restorePurchases: jest.fn(),
+  };
+});
+
 const m = api as unknown as Record<string, jest.Mock>;
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const purchases = require('@/modules/purchases') as Record<string, jest.Mock>;
 jest.setTimeout(20_000);
 
 async function flush() {
@@ -156,6 +169,26 @@ describe('RealPetScreen', () => {
     await flush();
     expect(m.createRealPet).toHaveBeenCalledWith({ species: 'cat', name: 'Max', breed_name: 'Maine Coon', birth_date: null, from_pet_id: 41 });
     expect(screen.queryByTestId('real-pet-add')).toBeNull();
+  });
+
+  it('M6-P05: read-only without a subscription; buying waits for the server, then the data opens', async () => {
+    const locked = { enabled: true, access: 'subscription_required', subscription: null, products: ['petprep_real_pet_monthly'], pets: [] };
+    m.getRealPets
+      .mockResolvedValueOnce(locked)
+      .mockResolvedValue({ ...locked, access: 'subscribed', subscription: { product_id: 'petprep_real_pet_monthly', expires_at: '2027-01-14T09:00:00+00:00', will_renew: true, active: true } });
+    purchases.fetchStoreProducts.mockResolvedValue([{ identifier: 'petprep_real_pet_monthly', title: 'Mesečno', priceString: '2,99 €' }]);
+    purchases.purchaseStoreProduct.mockResolvedValue({ status: 'success', transactionId: 'tx', productId: 'petprep_real_pet_monthly' });
+    renderWithQuery(<RealPetScreen onBack={jest.fn()} />);
+    await flush();
+
+    expect(screen.getByTestId('real-pet-subscription')).toBeTruthy();
+    expect(screen.queryByTestId('real-pet-intro')).toBeNull();
+    fireEvent.press(screen.getByTestId('real-pet-subscribe-petprep_real_pet_monthly'));
+    await flush();
+    expect(purchases.purchaseStoreProduct).toHaveBeenCalled();
+    expect(screen.queryByTestId('real-pet-subscription')).toBeNull();
+    expect(screen.getByTestId('real-pet-subscription-until').props.children).toBe('Naročnina velja do 14. 1. 2027.');
+    expect(screen.getByTestId('real-pet-intro')).toBeTruthy();
   });
 
   it('shows the server refusal', async () => {

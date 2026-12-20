@@ -19,6 +19,7 @@ use App\Models\User;
 use App\Models\UserSocialAccount;
 use App\Services\Media\PetGrowthService;
 use App\Services\Media\PetMediaService;
+use App\Services\RealPet\RealPetAccess;
 use App\Services\RealPet\RealPetService;
 use App\Services\Validation\Phase2InterestService;
 use Carbon\CarbonImmutable;
@@ -105,6 +106,7 @@ class AccountExportService
                 'invites' => [],
                 'pets' => [],
                 'real_pets' => [],
+                'real_pet_subscription' => null,
                 'wish_purchases' => [],
                 'breed_facts' => $this->breedFacts([$parent->id], []),
                 'scores' => ['children' => [], 'pets' => []],
@@ -165,6 +167,8 @@ class AccountExportService
             'pets' => $this->pets($petIds),
             // M6-P02 »Moj pravi ljubljenček«: the family's real pets with tasks, ticks, reminders and log.
             'real_pets' => app(RealPetService::class)->exportFor($family),
+            // M6-P05: the family's »Moj pravi ljubljenček« subscription state (null = none).
+            'real_pet_subscription' => app(RealPetAccess::class)->subscriptionPayload($family),
             // M6-W02 »Želje«: the family's item purchases (store product, when, which pet).
             'wish_purchases' => DB::table('wish_credits')->where('family_id', $family->id)->orderBy('purchased_at')->orderBy('id')
                 ->get(['product_id', 'item_key', 'store', 'purchased_at', 'pet_id', 'assigned_at', 'revoked_at'])

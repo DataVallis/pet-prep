@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Exceptions\RealPetException;
 use App\Models\RealPetTask;
 use App\Models\User;
+use App\Services\RealPet\RealPetAccess;
 use App\Services\RealPet\RealPetService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -16,7 +17,10 @@ use Illuminate\Http\Request;
  */
 class ChildRealPetController extends Controller
 {
-    public function __construct(private readonly RealPetService $realPets) {}
+    public function __construct(
+        private readonly RealPetService $realPets,
+        private readonly RealPetAccess $access,
+    ) {}
 
     /** GET /api/child/real-pets */
     public function index(Request $request): JsonResponse
@@ -27,6 +31,8 @@ class ChildRealPetController extends Controller
 
         return response()->json([
             'enabled' => $family !== null,
+            // M6-P05: false = the family's subscription is not running (gate on) — ticking is refused.
+            'can_tick' => $family !== null && $this->access->canWrite($family),
             'pets' => $family !== null ? $this->realPets->childPayload($family, $child) : [],
         ]);
     }
@@ -53,6 +59,10 @@ class ChildRealPetController extends Controller
         $family = $child->isChild() ? $this->realPets->familyWithAccess($child) : null;
         if ($family === null) {
             return response()->json(['message' => '»My real pet« is not available for your family yet.', 'reason' => 'real_pet_unavailable'], 403);
+        }
+        // M6-P05: no running subscription (gate on) → read-only for the children too.
+        if (! $this->access->canWrite($family)) {
+            return RealPetController::subscriptionRequired($this->access->state($family));
         }
         $pet = $this->realPets->findPet($family, $realPet);
         $row = $pet !== null && ctype_digit($task) ? RealPetTask::where('real_pet_id', $pet->id)->whereKey((int) $task)->first() : null;

@@ -116,7 +116,8 @@
     "too_many_tasks": "Up to 12 tasks.",
     "too_many_reminders": "Up to 30 reminders.",
     "too_many_entries": "That's enough entries for today.",
-    "title_required": "Enter a title."
+    "title_required": "Enter a title.",
+    "subscription_required": "This needs a »My real pet« subscription."
   },
   "child": {
     "entry": "My real pet",
@@ -126,12 +127,24 @@
     "close": "Close",
     "notYours": "Someone else ticked this.",
     "streak_one": "{{count}} day in a row, everything done",
-    "streak_other": "{{count}} days in a row, everything done"
+    "streak_other": "{{count}} days in a row, everything done",
+    "paused": "Ticking is paused for now. Ask a parent."
   },
   "push": {
     "title": "Phone reminders",
     "body": "We remind the parents in the morning on the day a health reminder is due, and in the evening before the streak would break.",
     "on": "Send reminders",
     "off": "Reminders are off"
+  },
+  "subscription": {
+    "title": "»My real pet« subscription",
+    "required": "You need a subscription to add and change data about your real pet.",
+    "lapsed": "Your subscription has ended. All data stays saved and you can still view it; renew to make changes.",
+    "until": "Subscription valid until {{date}}.",
+    "endsOn": "Your subscription will not renew and is valid until {{date}}.",
+    "buy": "Subscribe: {{title}} ({{price}})",
+    "restore": "Restore purchases",
+    "unavailable": "Purchasing is not possible right now. Please try again later.",
+    "waiting": "Purchase complete. We are confirming your subscription, this can take a moment."
   }
 }

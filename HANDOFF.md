@@ -145,6 +145,8 @@
 
 - **Prenos iOS aplikacije na s.p. (7. 12., runbook `docs/engineering/IOS_APP_TRANSFER.md`):** A4 je na produkciji od deploya 8. 12. (07:57 UTC); Team ID računa s.p. = **`48KD9937DT`** (David 8. 12.). 1. ~~Team ID~~ ✅. 2. `ssh -i ~/.ssh/petprep_deploy_key deploy@138.199.172.97` → `docker compose -f /opt/petprep/repo/backend/compose.production.yaml exec app php artisan apple:transfer-prepare --target-team=48KD9937DT --dry-run` → isto brez `--dry-run`; počakaj na »All Apple identities are ready for the transfer.« (ali »No parent uses Sign in with Apple«). 3. Ostali koraki A (TestFlight izpraznjen, pogodbe, posnetki), nato B1 *Transfer App* → B2 sprejem v računu s.p. 4. Takoj po prenosu C1–C3; v C3 nov ključ za Prijavo z Apple na strežnik in `apple:transfer-complete` (v 60 dneh). 5. Gradnja 4.1.9 šele po prenosu, z novo ekipo (C4–C6).
 
+- **»Moj pravi ljubljenček« — naročnina (M6-P05, 20. 12. 2026), ko boš hotel prodajati:** (1) App Store Connect → PetPrep → Subscriptions: nova skupina »Moj pravi ljubljenček«, izdelka `petprep_real_pet_monthly` in `petprep_real_pet_yearly` s ceno; (2) Google Play Console → Monetize → Subscriptions: ista ID-ja; (3) RevenueCat → Products: dodaj oba (ista ID-ja); (4) odloči, kaj se zgodi s podatki po izteku (zdaj: ostanejo, samo za branje); (5) /admin → Funkcije → »Moj pravi ljubljenček«: vključi »Zahtevaj naročnino«, šele ko so izdelki v trgovinah. Druga imena izdelkov → na strežniku env `REVENUECAT_REAL_PET_PRODUCTS` (vejica med njimi).
+
 ## 2. Decisions
 
 All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on top). Standing rules to know before any work:
@@ -209,6 +211,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 ## 6. Session log
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
+
+### 2026-12-20 (thread session, opus, `claude/project-thread-qml4fc`, M6-P05 »Moj pravi ljubljenček« subscription)
+- Built behind a SECOND admin toggle »Zahtevaj naročnino« (`app_settings.real_pet.subscription_required`, default OFF = free preview as before). `real_pet_subscriptions` (one row per family) from the RevenueCat webhook (`REVENUECAT_REAL_PET_PRODUCTS`, placeholders `petprep_real_pet_monthly,petprep_real_pet_yearly`); `RealPetAccess` preview / subscribed / lapsed / subscription_required; lapsed + never subscribed = read-only (Claude's default), delete always allowed, reminders stop, child sees »paused«. App: `SubscriptionCard` (store products, buy → poll server, restore). Tests: `RealPetSubscriptionTest`, Jest RealPetScreen / realPet. One QA round (payments). Waits for David — see §1b.
+- Debt: no Discord / admin view of real-pet subscriptions yet; RevenueCat must send the subscription products' events to the same webhook (it does by default).
 
 ### 2026-12-20 (thread session, opus, `claude/project-thread-qml4fc`, M6-P04 + M6-P06 »Moj pravi ljubljenček«)
 - David (»razvijaj naprej, bom kasnej uredil kar moram«): Phase 2 continued behind the switch `real_pet` (still OFF). **M6-P04:** `real-pets:remind` (every 15 min) → `RealPetPushService` → `SendRealPetPush`, parents only: health reminder due today (08–20 family time, one per pet and day), streak ≥ 2 days with today's tasks open (19–21); `real_pets.reminders_enabled` / `health_push_on` / `streak_push_on` (migration `2027_06_10_120000`); app switch »Opomniki na telefon«, push type `real_pet_reminder` opens the overlay. **M6-P06:** »Dobili smo pravega psa« on the chapter offer card pre-fills species + breed and links `from_pet_id`. Windows / texts are Claude's defaults (PHASE2_SPEC P4a). Tests: `RealPetPushTest`, RealPetScreen / pushRouting Jest. Not verified on a phone. Next: M6-P05 subscription (built behind a second switch, waits for David's store products + price + lapse rule).

@@ -1,5 +1,6 @@
 import { ApiError } from '@/api/client';
 import {
+  canWriteRealPet,
   formatDay,
   formatKg,
   mapRealPetError,
@@ -16,8 +17,8 @@ import {
 
 describe('realPet readers', () => {
   it('reads the list and treats anything unreadable as off', () => {
-    expect(readRealPetList(undefined)).toEqual({ enabled: false, pets: [] });
-    expect(readRealPetList({ enabled: false, pets: [{ id: 1 }] })).toEqual({ enabled: false, pets: [] });
+    expect(readRealPetList(undefined)).toEqual({ enabled: false, pets: [], access: 'preview', subscription: null, products: [] });
+    expect(readRealPetList({ enabled: false, pets: [{ id: 1 }] })).toEqual({ enabled: false, pets: [], access: 'preview', subscription: null, products: [] });
     const list = readRealPetList({ enabled: true, pets: [{ id: 3, species: 'cat', name: 'Mici', tasks_total: 5, tasks_done_today: 2, streak_days: 4, reminders_due: 1 }, { nope: true }] });
     expect(list.pets).toEqual([{ id: 3, species: 'cat', name: 'Mici', breedName: null, fromPetId: null, tasksTotal: 5, tasksDoneToday: 2, streakDays: 4, remindersDue: 1 }]);
   });
@@ -94,3 +95,21 @@ describe('realPet helpers', () => {
     expect(mapRealPetError(new ApiError('x', 500, {}))).toBe('failed');
   });
 });
+
+describe('M6-P05 subscription', () => {
+  it('reads access, subscription and products; an older server is a preview', () => {
+    expect(readRealPetList({ enabled: true, pets: [] })).toMatchObject({ access: 'preview', subscription: null, products: [] });
+    const l = readRealPetList({
+      enabled: true,
+      access: 'lapsed',
+      subscription: { product_id: 'm', expires_at: '2027-01-14T09:00:00+00:00', will_renew: false, active: false },
+      products: ['m', 7, ''],
+      pets: [],
+    });
+    expect(l).toMatchObject({ access: 'lapsed', subscription: { productId: 'm', willRenew: false, active: false }, products: ['m'] });
+    expect(canWriteRealPet(l)).toBe(false);
+    expect(canWriteRealPet({ access: 'subscribed' })).toBe(true);
+    expect(mapRealPetError(new ApiError('x', 403, { reason: 'real_pet_subscription_required' }))).toBe('subscription_required');
+  });
+});
+

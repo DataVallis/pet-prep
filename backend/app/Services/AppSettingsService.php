@@ -371,17 +371,21 @@ class AppSettingsService
     /**
      * The »Moj pravi ljubljenček« switch (M6-P, PHASE2_SPEC §6), same shape as the chapters; default off.
      *
-     * @return array{mode: RealPetMode, test_parent_ids: list<int>}
+     * M6-P05: `subscription_required` (default false) — while false every family with the switch
+     * on has the free preview; true = only families with an active store subscription may write.
+     *
+     * @return array{mode: RealPetMode, test_parent_ids: list<int>, subscription_required: bool}
      */
     public function storedRealPet(bool $fresh = false): array
     {
         $read = fn (): array => AppSetting::find(self::REAL_PET_KEY)?->value ?? [];
-        /** @var array{mode?: string, test_parent_ids?: list<int|string>} $value */
+        /** @var array{mode?: string, test_parent_ids?: list<int|string>, subscription_required?: bool} $value */
         $value = $fresh ? $read() : Cache::remember(self::cacheKey(self::REAL_PET_KEY), self::CACHE_TTL_SECONDS, $read);
 
         return [
             'mode' => RealPetMode::tryFrom((string) ($value['mode'] ?? '')) ?? RealPetMode::Off,
             'test_parent_ids' => array_values(array_map('intval', $value['test_parent_ids'] ?? [])),
+            'subscription_required' => ($value['subscription_required'] ?? false) === true,
         ];
     }
 
@@ -401,10 +405,11 @@ class AppSettingsService
      * Save the »Moj pravi ljubljenček« switch (superadmin), audit it and bust the cache.
      *
      * @param  list<int|string>  $testParentIds  parent users; anything else is refused
+     * @param  bool|null  $subscriptionRequired  M6-P05; null keeps the stored value
      *
      * @throws InvalidArgumentException a listed id is not a parent account
      */
-    public function updateRealPet(User $actor, RealPetMode $mode, array $testParentIds): void
+    public function updateRealPet(User $actor, RealPetMode $mode, array $testParentIds, ?bool $subscriptionRequired = null): void
     {
         $ids = array_values(array_unique(array_map('intval', $testParentIds)));
         sort($ids);
@@ -414,7 +419,11 @@ class AppSettingsService
             throw new InvalidArgumentException('Test families can only be picked by parent accounts.');
         }
 
-        $this->store($actor, self::REAL_PET_KEY, ['mode' => $mode->value, 'test_parent_ids' => $ids]);
+        $this->store($actor, self::REAL_PET_KEY, [
+            'mode' => $mode->value,
+            'test_parent_ids' => $ids,
+            'subscription_required' => $subscriptionRequired ?? $this->storedRealPet(fresh: true)['subscription_required'],
+        ]);
     }
 
     /**

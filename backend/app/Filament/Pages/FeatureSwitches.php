@@ -103,6 +103,7 @@ class FeatureSwitches extends Page implements HasForms
             'chapters_test_parent_ids' => array_map('strval', $settings->storedChapters(fresh: true)['test_parent_ids']),
             'real_pet_mode' => $settings->storedRealPet(fresh: true)['mode']->value,
             'real_pet_test_parent_ids' => array_map('strval', $settings->storedRealPet(fresh: true)['test_parent_ids']),
+            'real_pet_subscription_required' => $settings->storedRealPet(fresh: true)['subscription_required'],
         ]);
     }
 
@@ -201,6 +202,10 @@ class FeatureSwitches extends Page implements HasForms
                             ->getOptionLabelsUsing(fn (array $values): array => self::parentLabels($values))
                             ->required(fn (Get $get): bool => $get('real_pet_mode') === RealPetMode::TestFamilies->value)
                             ->helperText(__('admin.features.test_parents_help')),
+                        // M6-P05: the subscription gate — off = free preview for everyone who sees the area.
+                        Toggle::make('real_pet_subscription_required')
+                            ->label(__('admin.features.real_pet_subscription_required'))
+                            ->helperText(__('admin.features.real_pet_subscription_help')),
                         Placeholder::make('real_pet_help')
                             ->hiddenLabel()
                             ->content(new HtmlString(__('admin.features.real_pet_help'))),
@@ -375,6 +380,7 @@ class FeatureSwitches extends Page implements HasForms
         $newRealPetIds = array_values(array_unique(array_map('intval', $realPetIds)));
         sort($newRealPetIds);
         $storedRealPet = $settings->storedRealPet(fresh: true);
+        $realPetPaywall = (bool) ($data['real_pet_subscription_required'] ?? false);
 
         try {
             // Each switch is written only when its own fields changed, so saving
@@ -420,8 +426,9 @@ class FeatureSwitches extends Page implements HasForms
             if ($chaptersMode !== $storedChapters['mode'] || $newChaptersIds !== $storedChapters['test_parent_ids']) {
                 $settings->updateChapters($this->admin(), $chaptersMode, $chaptersIds);
             }
-            if ($realPetMode !== $storedRealPet['mode'] || $newRealPetIds !== $storedRealPet['test_parent_ids']) {
-                $settings->updateRealPet($this->admin(), $realPetMode, $realPetIds);
+            if ($realPetMode !== $storedRealPet['mode'] || $newRealPetIds !== $storedRealPet['test_parent_ids']
+                || $realPetPaywall !== $storedRealPet['subscription_required']) {
+                $settings->updateRealPet($this->admin(), $realPetMode, $realPetIds, $realPetPaywall);
             }
         } catch (InvalidArgumentException $e) {
             Notification::make()->title(__('admin.features.not_saved'))->body($e->getMessage())->danger()->send();

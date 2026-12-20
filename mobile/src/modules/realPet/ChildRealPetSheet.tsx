@@ -26,7 +26,16 @@ export default function ChildRealPetSheet({ visible, onClose }: { visible: boole
   const toggle = (petId: number, taskId: number, done: boolean) => {
     if (tick.isPending) return;
     setError(null);
-    tick.mutate({ petId, taskId, done }, { onError: (err) => setError(errorText(mapRealPetError(err))) });
+    tick.mutate(
+      { petId, taskId, done },
+      {
+        onError: (err) => {
+          // M6-P05: never talk about buying to a child — just that ticking is paused.
+          const code = mapRealPetError(err);
+          setError(code === 'subscription_required' ? t('realPet:child.paused') : errorText(code));
+        },
+      },
+    );
   };
 
   return (

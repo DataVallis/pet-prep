@@ -7,6 +7,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { api } from '@/api/client';
+import { fetchStoreProducts, purchaseStoreProduct, usePurchasesStatus, type PurchaseFailure } from '@/modules/purchases';
 import { readChildRealPets, readRealPetDetail, readRealPetList, type RealPetDetail } from '@/modules/realPet/realPet';
 
 export const realPetsKey = ['parent', 'realPets'] as const;
@@ -59,5 +60,49 @@ export function useChildRealPetTick() {
   return useMutation<ReturnType<typeof readChildRealPets>, Error, { petId: number; taskId: number; done: boolean }>({
     mutationFn: async ({ petId, taskId, done }) => readChildRealPets(await api.setChildRealPetTask(petId, taskId, done)),
     onSuccess: (data) => queryClient.setQueryData(childRealPetsKey, data),
+  });
+}
+
+/**
+ * M6-P05: the store products of the »Moj pravi ljubljenček« subscription (localized prices).
+ * A product missing from the store answer is not offered (»Nakup trenutno ni mogoč« when none).
+ */
+export function useRealPetSubscriptionProducts(productIds: readonly string[]) {
+  const status = usePurchasesStatus();
+  return useQuery({
+    queryKey: ['parent', 'realPetProducts', ...productIds],
+    queryFn: async () => {
+      const products = await fetchStoreProducts(productIds);
+      return productIds.map((id) => products.find((p) => p.identifier === id)).filter((p): p is NonNullable<typeof p> => p !== undefined);
+    },
+    enabled: status !== 'disabled' && productIds.length > 0,
+    staleTime: 5 * 60_000,
+    retry: 1,
+  });
+}
+
+export type RealPetSubscribeResult = { status: 'subscribed' } | { status: 'waiting' } | { status: PurchaseFailure };
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * M6-P05: buy the subscription in the store, then wait (up to ~10 s) for the server to report it
+ * — RevenueCat's webhook is the truth, the phone never unlocks anything by itself.
+ */
+export function useRealPetSubscribe(pollMs = 2_000, polls = 5) {
+  const queryClient = useQueryClient();
+  return useMutation<RealPetSubscribeResult, unknown, Parameters<typeof purchaseStoreProduct>[0]>({
+    mutationFn: async (product) => {
+      const bought = await purchaseStoreProduct(product);
+      if (bought.status !== 'success') return { status: bought.status };
+      for (let i = 0; i < polls; i += 1) {
+        const list = readRealPetList(await api.getRealPets());
+        queryClient.setQueryData(realPetsKey, list);
+        if (list.access === 'subscribed' || list.access === 'preview') return { status: 'subscribed' };
+        await sleep(pollMs);
+      }
+      return { status: 'waiting' };
+    },
+    onSettled: () => void queryClient.invalidateQueries({ queryKey: realPetsKey }),
   });
 }

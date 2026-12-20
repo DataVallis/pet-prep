@@ -16,10 +16,21 @@ import { Text, TextInput } from '@/components/ui/Text';
 import { PARENT_COLORS as C } from '@/components/parent/ParentUi';
 import { animateDisclosure, ExpandRow } from '@/components/parent/Disclosure';
 import { useReduceMotion } from '@/hooks/useReduceMotion';
-import { useRealPet, useRealPets, useRealPetWrite } from '@/hooks/queries/useRealPetQueries';
 import {
+  useRealPet,
+  useRealPets,
+  useRealPetSubscribe,
+  useRealPetSubscriptionProducts,
+  useRealPetWrite,
+  type RealPetSubscribeResult,
+} from '@/hooks/queries/useRealPetQueries';
+import { purchaseOutcomeMessage, restoreOutcomeMessage, restorePurchases, type RestoreOutcome } from '@/modules/purchases';
+import { useQueryClient } from '@tanstack/react-query';
+import {
+  canWriteRealPet,
   errorText,
   formatDay,
+  formatInstantDay,
   formatKg,
   mapRealPetError,
   parseDay,
@@ -32,6 +43,7 @@ import {
   weightChange,
   type RealPetDetail,
   type RealPetError,
+  type RealPetList,
   type RealPetPrefill,
   type RealPetSpecies,
   type ReminderKind,
@@ -67,6 +79,7 @@ export default function RealPetScreen({ onBack, prefill = null }: { onBack: () =
   let body: React.ReactNode;
   if (pets.isLoading) body = <ActivityIndicator color={C.accent} style={styles.loading} />;
   else if (!pets.data?.enabled) body = <Text style={styles.muted} testID="real-pet-unavailable">{t('realPet:errors.unavailable')}</Text>;
+  else if (!canWriteRealPet(pets.data) && list.length === 0) body = null; // M6-P05: only the subscription card
   else if (adding || list.length === 0 || prefillOpen)
     body = (
       <AddRealPetForm
@@ -123,6 +136,7 @@ export default function RealPetScreen({ onBack, prefill = null }: { onBack: () =
       </View>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.flex}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+          {pets.data?.enabled && <SubscriptionCard list={pets.data} />}
           {body}
         </ScrollView>
       </KeyboardAvoidingView>
@@ -517,6 +531,86 @@ function WalksSection({ pet }: { pet: RealPetDetail }) {
 }
 
 /** M6-P04: the parents' push reminders for this pet (health due today, streak) — on by default. */
+/**
+ * M6-P05: the »Moj pravi ljubljenček« subscription — shown only when the server's gate is on
+ * (`access` ≠ preview): the store products to subscribe (read-only until then / after a lapse,
+ * data kept) or, while subscribed, until when it runs. The server (webhook) is the truth.
+ */
+function SubscriptionCard({ list }: { list: RealPetList }) {
+  const queryClient = useQueryClient();
+  const locked = !canWriteRealPet(list);
+  const products = useRealPetSubscriptionProducts(locked ? list.products : []);
+  const subscribe = useRealPetSubscribe();
+  const [result, setResult] = useState<RealPetSubscribeResult | null>(null);
+  const [restored, setRestored] = useState<RestoreOutcome | null>(null);
+  const [restoring, setRestoring] = useState(false);
+
+  if (list.access === 'preview') return null;
+  if (!locked) {
+    const sub = list.subscription;
+    if (!sub?.expiresAt) return null;
+    return (
+      <Text style={styles.small} testID="real-pet-subscription-until">
+        {t(sub.willRenew ? 'realPet:subscription.until' : 'realPet:subscription.endsOn', { date: formatInstantDay(sub.expiresAt) })}
+      </Text>
+    );
+  }
+
+  const buy = async (product: NonNullable<typeof products.data>[number]) => {
+    if (subscribe.isPending) return;
+    setResult(null);
+    try {
+      setResult(await subscribe.mutateAsync(product));
+    } catch {
+      setResult({ status: 'network' });
+    }
+  };
+  const restore = async () => {
+    if (restoring) return;
+    setRestoring(true);
+    try {
+      setRestored(await restorePurchases());
+    } finally {
+      setRestoring(false);
+      void queryClient.invalidateQueries({ queryKey: ['parent', 'realPets'] });
+    }
+  };
+  const available = products.data ?? [];
+  const resultText =
+    result === null || result.status === 'subscribed'
+      ? null
+      : result.status === 'waiting'
+        ? t('realPet:subscription.waiting')
+        : purchaseOutcomeMessage({ status: result.status });
+
+  return (
+    <View style={styles.card} testID="real-pet-subscription">
+      <Text style={styles.sectionTitle}>{t('realPet:subscription.title')}</Text>
+      <Text style={styles.body}>{t(list.access === 'lapsed' ? 'realPet:subscription.lapsed' : 'realPet:subscription.required')}</Text>
+      {products.isLoading ? (
+        <ActivityIndicator color={C.accent} />
+      ) : available.length === 0 ? (
+        <Text style={styles.muted} testID="real-pet-subscription-unavailable">
+          {t('realPet:subscription.unavailable')}
+        </Text>
+      ) : (
+        available.map((p) => (
+          <PrimaryButton
+            key={p.identifier}
+            label={t('realPet:subscription.buy', { title: p.title, price: p.priceString })}
+            onPress={() => void buy(p)}
+            busy={subscribe.isPending}
+            testID={`real-pet-subscribe-${p.identifier}`}
+          />
+        ))
+      )}
+      <SecondaryButton label={t('realPet:subscription.restore')} onPress={() => void restore()} testID="real-pet-subscription-restore" />
+      {resultText && <Text style={styles.muted}>{resultText}</Text>}
+      {restored && <Text style={styles.muted}>{restoreOutcomeMessage(restored)}</Text>}
+    </View>
+  );
+}
+
 function PushSection({ pet }: { pet: RealPetDetail }) {
   const update = useRealPetWrite((on: boolean) => api.updateRealPet(pet.id, { reminders_enabled: on }));
   const [error, setError] = useState<FormError | null>(null);

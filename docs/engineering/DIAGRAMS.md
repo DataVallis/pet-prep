@@ -2868,4 +2868,9 @@ flowchart LR
   F --> G[export real_pets · deleted with the family — never gated]
   F --> H[real-pets:remind every 15 min<br/>health 08–20 · streak 19–21, family zone]
   H -->|claim health_push_on / streak_push_on| I[SendRealPetPush → parents' devices only<br/>data type real_pet_reminder, real_pet_id]
+  RC[RevenueCat webhook<br/>real_pet_products] --> S[(real_pet_subscriptions<br/>one row per family)]
+  S --> AC{RealPetAccess<br/>gate subscription_required?}
+  AC -- off --> P1[preview: read + write]
+  AC -- on, expires_at > now --> P2[subscribed: read + write]
+  AC -- on, none / lapsed --> P3[read-only · delete allowed · no reminders]
 ```
