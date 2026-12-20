@@ -68,7 +68,7 @@
       "playing": "Igriv",
       "hungry": "Lačen kužek",
       "sleeping": "Počiva",
-      "low_energy": "Utrujen",
+      "low_energy": "Dolgčas mu je",
       "sick": "Bolan"
     },
     "challengeWeek": "TEDEN {{week}} OD {{total}}",

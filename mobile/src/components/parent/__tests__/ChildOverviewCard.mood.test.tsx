@@ -21,14 +21,14 @@ function renderCard(overrides: Partial<FamilyPetFixture>) {
 describe('ChildOverviewCard — mood label', () => {
   it('a dog that needs a walk', () => {
     const id = renderCard({ pet_state: 'low_energy' });
-    expect(screen.getByTestId(`child-pet-mood-${id}-text`)).toHaveTextContent('Utrujen — rabi sprehod');
-    expect(screen.getByTestId(`child-pet-mood-${id}`).props.accessibilityLabel).toBe('Utrujen — rabi sprehod');
+    expect(screen.getByTestId(`child-pet-mood-${id}-text`)).toHaveTextContent('Dolgčas mu je — rabi sprehod');
+    expect(screen.getByTestId(`child-pet-mood-${id}`).props.accessibilityLabel).toBe('Dolgčas mu je — rabi sprehod');
     expect(screen.queryByTestId(`child-pet-status-${id}`)).toBeNull();
   });
 
   it('a cat with low play energy, a thirsty dog', () => {
     const cat = renderCard({ pet_state: 'low_energy', species: 'cat', breed_type: 'domestic_cat' });
-    expect(screen.getByTestId(`child-pet-mood-${cat}-text`)).toHaveTextContent('Utrujena — rabi igro');
+    expect(screen.getByTestId(`child-pet-mood-${cat}-text`)).toHaveTextContent('Dolgčas ji je — rabi igro');
     screen.unmount();
     const dog = renderCard({ pet_state: 'hungry', metrics: { hunger: 90, thirst: 15, energy: 50, hygiene: 100 } });
     expect(screen.getByTestId(`child-pet-mood-${dog}-text`)).toHaveTextContent('Žejen');

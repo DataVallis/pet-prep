@@ -58,11 +58,11 @@ describe('buildAlbumItems', () => {
   });
 
   it('all six labels exist for a premium breed', () => {
-    expect(Object.values(ALBUM_STRINGS.states)).toEqual(['Miruje', 'Spi', 'Utrujen', 'Lačen', 'Bolan', 'Se igra']);
+    expect(Object.values(ALBUM_STRINGS.states)).toEqual(['Miruje', 'Spi', 'Dolgčas mu je', 'Lačen', 'Bolan', 'Se igra']);
     const items = buildAlbumItems(
       normalizePetMedia(makeMedia({ status: 'pending', states: ['idle', 'sleeping', 'low_energy', 'hungry', 'sick', 'playing'] })),
     );
-    expect(items.map((i) => i.label)).toEqual(['Miruje', 'Spi', 'Utrujen', 'Lačen', 'Bolan', 'Se igra']);
+    expect(items.map((i) => i.label)).toEqual(['Miruje', 'Spi', 'Dolgčas mu je', 'Lačen', 'Bolan', 'Se igra']);
     expect(items.every((i) => i.kind === 'missing')).toBe(true);
   });
 

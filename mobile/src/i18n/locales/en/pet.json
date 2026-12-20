@@ -76,7 +76,7 @@
         "program": "12-week program or certificate,",
         "history": "full history — you see the last 7 days,",
         "origin": "choice of origin or coat colour — the dog is always adopted from a shelter,",
-        "media": "full video set — only idle and sleeping, no hungry, tired, sick, play, school or transition clips,",
+        "media": "full video set — only idle and sleeping, no hungry, bored, sick, play, school or transition clips,",
         "care": "brushing or the special care many breeds need (teeth, ears, skin folds, nails)."
       },
       "cta": "For the full experience, choose a breed in the 12-week challenge."
@@ -1208,7 +1208,7 @@
         "intro": "It shows the basics of caring for a cat. Compared with the breeds of the 12-week challenge, it has no:",
         "items": {
           "origin": "choice of origin or coat colour — the cat is always adopted,",
-          "media": "full video set — only idle and sleeping, no hungry, tired, sick, play, wand or transition clips."
+          "media": "full video set — only idle and sleeping, no hungry, bored, sick, play, wand or transition clips."
         }
       },
       "trialInfo": {
@@ -1311,7 +1311,7 @@
     "states": {
       "idle": "Resting",
       "sleeping": "Sleeping",
-      "low_energy": "Tired",
+      "low_energy": "Bored",
       "hungry": "Hungry",
       "sick": "Sick",
       "playing": "Playing"
@@ -1327,7 +1327,7 @@
     "idle": "Content",
     "playing": "Playful",
     "sleeping": "Asleep",
-    "low_energy": "Tired — needs a walk",
+    "low_energy": "Bored — needs a walk",
     "hungry": "Hungry",
     "thirsty": "Thirsty",
     "sick": "Sick",
