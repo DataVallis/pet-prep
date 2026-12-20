@@ -68,7 +68,7 @@
       "playing": "Verspielt",
       "hungry": "Hungriger Hund",
       "sleeping": "Ruht sich aus",
-      "low_energy": "Müde",
+      "low_energy": "Gelangweilt",
       "sick": "Fühlt sich nicht gut"
     },
     "challengeWeek": "WOCHE {{week}} VON {{total}}",

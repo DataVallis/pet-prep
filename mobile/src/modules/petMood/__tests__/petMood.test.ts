@@ -73,7 +73,7 @@ describe('moodText', () => {
 
   it('Slovenian — dog', () => {
     expect(ALL.map((k) => text(k, 'dog'))).toEqual([
-      'Zadovoljen', 'Igriv', 'Spi', 'Utrujen — rabi sprehod', 'Lačen', 'Žejen', 'Bolan',
+      'Zadovoljen', 'Igriv', 'Spi', 'Dolgčas mu je — rabi sprehod', 'Lačen', 'Žejen', 'Bolan',
       'Luža na tleh — počisti', 'Pregrizen copat — pospravi', 'Opraskan kavč', 'Igra ustavljena', 'Treba počistiti',
       'Kuža je pri veterinarju', 'Kuža spi', 'Kuža je v zavetišču', 'Igra ni aktivna', 'Kuža čaka na podpis pogodbe',
     ]);
@@ -82,7 +82,7 @@ describe('moodText', () => {
   it('Slovenian — cat (feminine; the energy meter is play)', () => {
     expect(text('idle', 'cat')).toBe('Zadovoljna');
     expect(text('playing', 'cat')).toBe('Igriva');
-    expect(text('low_energy', 'cat')).toBe('Utrujena — rabi igro');
+    expect(text('low_energy', 'cat')).toBe('Dolgčas ji je — rabi igro');
     expect(text('hungry', 'cat')).toBe('Lačna');
     expect(text('thirsty', 'cat')).toBe('Žejna');
     expect(text('sick', 'cat')).toBe('Bolna');
@@ -98,8 +98,8 @@ describe('moodText', () => {
       expect(text(kind, 'dog').length).toBeGreaterThan(0);
       expect(text(kind, 'dog')).not.toContain('pet:mood');
     }
-    expect(text('low_energy', 'dog')).toBe('Tired — needs a walk');
-    expect(text('low_energy', 'cat')).toBe('Tired — needs play');
+    expect(text('low_energy', 'dog')).toBe('Bored — needs a walk');
+    expect(text('low_energy', 'cat')).toBe('Bored — needs play');
     expect(text('hungry', 'dog')).toBe('Hungry');
     expect(text('thirsty', 'dog')).toBe('Thirsty');
     expect(text('hard_stopped', 'dog')).toBe('Game paused');

@@ -210,6 +210,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-20 (thread session, opus, `claude/project-thread-mnpq7l`, copy: »Utrujen — rabi sprehod« → »Dolgčas mu je — rabi sprehod«)
+- David: a dog without enough steps must not be called »tired« (walks and nose games tire a dog). App copy only (sl/en/de `pet`, `cat`, `child` locales + tests + FEATURES / PRODUCT_SPEC / KIDS / PARENTS / CAT_TEXTS_REVIEW): dog »Dolgčas mu je — rabi sprehod« / »Bored — needs a walk« / »Langweilt sich — braucht einen Spaziergang«, cat »Dolgčas ji je — rabi igro«. No push or server text said »tired«; `pet_state` and rules unchanged. Open for David: the child HUD meter »Energija« (0 % = no walk yet) has the same confusion — the parent side already calls it »Gibanje«; options proposed in the thread. Ships with the next OTA.
+
 ### 2026-12-20 (thread session, opus, `claude/project-thread-qq2j8m`, copy: »Zehá« in the vet quiz)
 - David: the vet-lesson quiz answer »Zehá« must be plain »Zeha«. Fixed in `config/vet_lessons.php`; searched all SL texts (backend config / lang / seeders / data, app `locales/sl`) for accent marks Slovenian doesn't use and also fixed »ko jé ali pije« → »ko je ali pije« in `wishes.json` (two parent hints). Rule: Slovenian copy uses no stress/accent marks. Server text with the next deploy, app text with the next OTA. Next: none.
 

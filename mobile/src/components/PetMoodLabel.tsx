@@ -1,5 +1,5 @@
 /**
- * Mood label (David 2026-11-05, option A): icon + one short line (»Lačen«, »Utrujen — rabi
+ * Mood label (David 2026-11-05, option A): icon + one short line (»Lačen«, »Dolgčas mu je — rabi
  * sprehod«). What to show is decided only in `modules/petMood/petMood.ts`; this draws it —
  * `theme="dark"` in the child HUD header (glass), `theme="light"` on the parent cards.
  * One line, truncates at the tail; the whole label is one accessible text.

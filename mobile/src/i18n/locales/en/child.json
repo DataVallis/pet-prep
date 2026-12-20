@@ -68,7 +68,7 @@
       "playing": "Playful",
       "hungry": "Hungry pup",
       "sleeping": "Resting",
-      "low_energy": "Tired",
+      "low_energy": "Bored",
       "sick": "Not feeling well"
     },
     "challengeWeek": "WEEK {{week}} OF {{total}}",

@@ -76,7 +76,7 @@
         "program": "12-Wochen-Programm und kein Zertifikat,",
         "history": "vollständigen Verlauf — Sie sehen die letzten 7 Tage,",
         "origin": "Wahl der Herkunft oder Fellfarbe — der Hund ist immer aus dem Tierheim adoptiert,",
-        "media": "vollständiges Video-Set — nur Ruhen und Schlafen, keine Clips zu Hunger, Müdigkeit, Krankheit, Spiel, Schule oder Übergängen,",
+        "media": "vollständiges Video-Set — nur Ruhen und Schlafen, keine Clips zu Hunger, Langeweile, Krankheit, Spiel, Schule oder Übergängen,",
         "care": "Bürsten und keine besondere Pflege, die viele Rassen brauchen (Zähne, Ohren, Hautfalten, Krallen)."
       },
       "cta": "Für das volle Erlebnis wählen Sie eine Rasse der 12-Wochen-Challenge."
@@ -1208,7 +1208,7 @@
         "intro": "Sie zeigt die Grundlagen der Katzenpflege. Im Vergleich zu den Rassen der 12-Wochen-Challenge hat sie kein(e):",
         "items": {
           "origin": "Wahl der Herkunft oder Fellfarbe — die Katze ist immer adoptiert,",
-          "media": "vollständiges Video-Set — nur Ruhen und Schlafen, keine Clips zu Hunger, Müdigkeit, Krankheit, Spiel, Federangel oder Übergängen."
+          "media": "vollständiges Video-Set — nur Ruhen und Schlafen, keine Clips zu Hunger, Langeweile, Krankheit, Spiel, Federangel oder Übergängen."
         }
       },
       "trialInfo": {
@@ -1311,7 +1311,7 @@
     "states": {
       "idle": "Ruht sich aus",
       "sleeping": "Schläft",
-      "low_energy": "Müde",
+      "low_energy": "Gelangweilt",
       "hungry": "Hungrig",
       "sick": "Krank",
       "playing": "Spielt"
@@ -1327,7 +1327,7 @@
     "idle": "Zufrieden",
     "playing": "Verspielt",
     "sleeping": "Schläft",
-    "low_energy": "Müde — braucht einen Spaziergang",
+    "low_energy": "Langweilt sich — braucht einen Spaziergang",
     "hungry": "Hungrig",
     "thirsty": "Durstig",
     "sick": "Krank",

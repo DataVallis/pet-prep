@@ -196,8 +196,8 @@ describe('ChildHudScreen "getting ready" notice (M5-F06)', () => {
 describe('ChildHudScreen header mood label (David 2026-11-05, option A)', () => {
   it('the third line is the mood from the server state — never the purchase line', async () => {
     await renderHud(makeLiveChildState({ pet: { profile: makePetProfile(), pet_state: 'low_energy' } }));
-    expect(screen.getByTestId('hud-mood-text')).toHaveTextContent('Utrujen — rabi sprehod');
-    expect(screen.getByTestId('hud-mood').props.accessibilityLabel).toBe('Utrujen — rabi sprehod');
+    expect(screen.getByTestId('hud-mood-text')).toHaveTextContent('Dolgčas mu je — rabi sprehod');
+    expect(screen.getByTestId('hud-mood').props.accessibilityLabel).toBe('Dolgčas mu je — rabi sprehod');
     expect(within(screen.getByTestId('hud-header')).queryByText(/Kupljen pri vzreditelju/)).toBeNull();
   });
 

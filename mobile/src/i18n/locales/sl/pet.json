@@ -84,7 +84,7 @@
         "program": "12-tedenskega programa in certifikata,",
         "history": "celotne zgodovine — vidite zadnjih 7 dni,",
         "origin": "izbire izvora in barve — pes je vedno posvojen iz zavetišča,",
-        "media": "vseh videov — samo mirovanje in spanje, brez posnetkov lakote, utrujenosti, bolezni, igre, šole in prehodov,",
+        "media": "vseh videov — samo mirovanje in spanje, brez posnetkov lakote, dolgčasa, bolezni, igre, šole in prehodov,",
         "care": "česanja in posebnih neg, ki jih imajo številne pasme (zobje, ušesa, kožne gube, kremplji)."
       },
       "cta": "Za poln doživljaj izberite pasmo v 12-tedenskem izzivu."
@@ -1216,7 +1216,7 @@
         "intro": "Z njo spoznate osnovno skrb za muco. V primerjavi s pasmami v 12-tedenskem izzivu nima:",
         "items": {
           "origin": "izbire izvora in barve — muca je vedno posvojena,",
-          "media": "vseh videov — samo mirovanje in spanje, brez posnetkov lakote, utrujenosti, bolezni, igre s palico in prehodov."
+          "media": "vseh videov — samo mirovanje in spanje, brez posnetkov lakote, dolgčasa, bolezni, igre s palico in prehodov."
         }
       },
       "trialInfo": {
@@ -1319,7 +1319,7 @@
     "states": {
       "idle": "Miruje",
       "sleeping": "Spi",
-      "low_energy": "Utrujen",
+      "low_energy": "Dolgčas mu je",
       "hungry": "Lačen",
       "sick": "Bolan",
       "playing": "Se igra"
@@ -1335,7 +1335,7 @@
     "idle": "Zadovoljen",
     "playing": "Igriv",
     "sleeping": "Spi",
-    "low_energy": "Utrujen — rabi sprehod",
+    "low_energy": "Dolgčas mu je — rabi sprehod",
     "hungry": "Lačen",
     "thirsty": "Žejen",
     "sick": "Bolan",

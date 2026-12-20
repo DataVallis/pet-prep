@@ -495,7 +495,7 @@
       "mood": {
         "idle": "Content",
         "playing": "Playful",
-        "low_energy": "Tired — needs play",
+        "low_energy": "Bored — needs play",
         "hungry": "Hungry",
         "thirsty": "Thirsty",
         "sick": "Sick"

@@ -497,7 +497,7 @@
       "mood": {
         "idle": "Zadovoljna",
         "playing": "Igriva",
-        "low_energy": "Utrujena — rabi igro",
+        "low_energy": "Dolgčas ji je — rabi igro",
         "hungry": "Lačna",
         "thirsty": "Žejna",
         "sick": "Bolna"
