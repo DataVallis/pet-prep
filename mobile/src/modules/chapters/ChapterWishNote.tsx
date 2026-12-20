@@ -16,11 +16,13 @@ import { alpha, palette } from '@/theme';
 
 export interface ChapterWishNoteProps {
   weeks: number;
+  /** M6-C07: the wished chapter (3 → »Starost« text; anything else = »Najstnik«). */
+  chapter?: number | null;
   /** The thank-you line was closed (the HUD drops the card). */
   onClosed: () => void;
 }
 
-export default function ChapterWishNote({ weeks, onClosed }: ChapterWishNoteProps) {
+export default function ChapterWishNote({ weeks, chapter = null, onClosed }: ChapterWishNoteProps) {
   const answer = useChildChapterWishAnswer();
   const [sent, setSent] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -62,7 +64,7 @@ export default function ChapterWishNote({ weeks, onClosed }: ChapterWishNoteProp
     <View style={[styles.box, styles.column]} testID="hud-chapter-wish">
       <View style={styles.row}>
         <Sparkles color={palette.mint} size={14} />
-        <Text style={styles.text}>{t('certificate:chapters.child.ask', { weeks })}</Text>
+        <Text style={styles.text}>{t(chapter === 3 ? 'certificate:chapters.child.ask3' : 'certificate:chapters.child.ask', { weeks })}</Text>
       </View>
       <View style={styles.buttons}>
         <Pressable

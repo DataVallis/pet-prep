@@ -339,19 +339,27 @@ export const CERTIFICATE_PARENT_STRINGS = strings('certificate', 'parent', {
 type CardTitleKind = 'ready' | 'generated' | 'report';
 const TITLE_KEYS = { ready: 'readyTitle', generated: 'generatedTitle', report: 'reportTitle' } as const;
 
-/** M6-C06: the parent card's title per chapter (chapter 2 »Najstnik« has its own; others = the challenge's). */
+/** Chapters with their own certificate texts (2 »Najstnik«, 3 »Starost« — M6-C07); others use the challenge's. */
+function ownChapter(chapter: number): 'chapter2' | 'chapter3' | null {
+  return chapter === 2 ? 'chapter2' : chapter === 3 ? 'chapter3' : null;
+}
+
+/** M6-C06: the parent card's title per chapter (chapters 2 and 3 have their own; others = the challenge's). */
 export function certificateCardTitle(kind: CardTitleKind, chapter: number): string {
-  return chapter === 2 ? t(`certificate:parent.chapter2.${TITLE_KEYS[kind]}`) : t(`certificate:parent.${TITLE_KEYS[kind]}`);
+  const own = ownChapter(chapter);
+  return own !== null ? t(`certificate:parent.${own}.${TITLE_KEYS[kind]}`) : t(`certificate:parent.${TITLE_KEYS[kind]}`);
 }
 
 /** M6-C06: »… je uspešno končano« per chapter. */
 export function certificateReadyBody(name: string, chapter: number): string {
-  return chapter === 2 ? t('certificate:parent.chapter2.readyBody', { name }) : t('certificate:parent.readyBody', { name });
+  const own = ownChapter(chapter);
+  return own !== null ? t(`certificate:parent.${own}.readyBody`, { name }) : t('certificate:parent.readyBody', { name });
 }
 
 /** M6-C06: the child certificate's badge line per chapter. */
 export function childCertificateBadge(chapter: number): string {
-  return chapter === 2 ? t('certificate:child.chapter2.badge') : t('certificate:child.badge');
+  const own = ownChapter(chapter);
+  return own !== null ? t(`certificate:child.${own}.badge`) : t('certificate:child.badge');
 }
 
 export const CERTIFICATE_FORM_STRINGS = strings('certificate', 'form', {

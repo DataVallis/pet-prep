@@ -264,6 +264,7 @@ return [
     // M6-C03 (CHAPTERS_SPEC §2a): a child sent the wish for the next chapter. Parents only;
     // the title is the pet's name (when set), the body never names the child or a price.
     'chapter_wish' => 'Your child would like the next chapter, “Teenager”. You can read about it in the app.',
+    'chapter_wish_3' => 'Your child would like the next chapter, “Old age”. You can read about it in the app.',
 
     // School milestone (David 2026-11-28): the dog learned a command for the first time. Parents only;
     // title = the pet's name (when set), the body never names the child. Command names = the app (training.json).

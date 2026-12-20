@@ -11,6 +11,9 @@
  * answers the wish on the server (child's card hidden for 30 days). The detail card carries the
  * switch »Opomniki za nova poglavja«.
  *
+ * M6-C07: after chapter 2 the same card offers chapter 3 »Starost« (own texts, no »Ste že dobili
+ * pravega psa?« question — that one belongs to the end of the challenge).
+ *
  * Shown only while the server says `next.status === 'available'`. Purchase → start with the store
  * transaction as `Idempotency-Key` (409 → retries → »Poskusi znova«). Parent only, light theme;
  * the child never sees a price.
@@ -30,6 +33,8 @@ import { purchaseOutcomeMessage } from '@/modules/purchases';
 import { MIN_TOUCH, fonts, palette, radius, tightTracking } from '@/theme';
 
 type Step = 'question' | 'offer' | 'thanks';
+/** Offer texts chapter 3 has its own copy of (`certificate:chapters.chapter3.*`, M6-C07). */
+type OfferKey = 'offerTitle' | 'offerBody' | 'offerCertificate' | 'buy' | 'notInStore' | 'result.started';
 type Result = { kind: 'message'; text: string; tone: 'ok' | 'info' | 'error' } | null;
 
 interface ChapterOfferCardProps {
@@ -41,8 +46,8 @@ interface ChapterOfferCardProps {
   onRealPet?: () => void;
   /** Overview: the card was answered (hide it). */
   onAnswered?: () => void;
-  /** Overview: answered earlier on this phone — show only while a child's wish is open. */
-  answeredBefore?: boolean;
+  /** Overview: answered earlier on this phone (per chapter) — show only while a child's wish is open. */
+  answeredFor?: (chapter: number) => boolean;
   testID?: string;
 }
 
@@ -52,7 +57,7 @@ export default function ChapterOfferCard({
   mode,
   onRealPet,
   onAnswered,
-  answeredBefore = false,
+  answeredFor = () => false,
   testID = 'chapter-offer',
 }: ChapterOfferCardProps) {
   const summary = useChapterSummary(petId);
@@ -63,7 +68,13 @@ export default function ChapterOfferCard({
   const [remindersFailed, setRemindersFailed] = useState(false);
   const product = useChapterProduct(next?.product_id ?? null);
   const purchase = useChapterPurchase();
-  const [step, setStep] = useState<Step>(mode === 'overview' && !answeredBefore ? 'question' : 'offer');
+  const answeredBefore = answeredFor(next?.chapter ?? 2);
+  const [stepState, setStep] = useState<Step>(mode === 'overview' && !answeredFor(2) ? 'question' : 'offer');
+  // M6-C07: the »real pet?« question is asked only after the challenge, never before chapter 3.
+  const step: Step = stepState === 'question' && next !== null && next.chapter >= 3 ? 'offer' : stepState;
+  const three = next !== null && next.chapter >= 3;
+  const ct = (key: OfferKey, options?: { price: string }): string =>
+    three ? t(`certificate:chapters.chapter3.${key}`, options ?? {}) : t(`certificate:chapters.${key}`, options ?? {});
   const [result, setResult] = useState<Result>(null);
   const [pendingTx, setPendingTx] = useState<{ tx: string | null } | null>(null);
   const [started, setStarted] = useState(false);
@@ -99,7 +110,7 @@ export default function ChapterOfferCard({
             setStarted(true);
             setPendingTx(null);
             void markOfferAnswered(petId, next.chapter);
-            setResult({ kind: 'message', text: t('certificate:chapters.result.started'), tone: 'ok' });
+            setResult({ kind: 'message', text: ct('result.started'), tone: 'ok' });
           } else if (r.outcome.status === 'pending') {
             setPendingTx({ tx: r.transactionId });
             setResult({ kind: 'message', text: t('certificate:chapters.result.pending'), tone: 'info' });
@@ -122,7 +133,7 @@ export default function ChapterOfferCard({
           <BookOpen color={C.text} size={20} />
         </View>
         <Text style={[styles.title, styles.flex]} accessibilityRole="header">
-          {step === 'question' ? t('certificate:chapters.title') : t('certificate:chapters.offerTitle')}
+          {step === 'question' ? t('certificate:chapters.title') : ct('offerTitle')}
         </Text>
       </View>
 
@@ -163,8 +174,8 @@ export default function ChapterOfferCard({
       {step === 'offer' && !started && next !== null && (
         <>
           <Text style={styles.weeks}>{t('certificate:chapters.offerWeeks', { weeks: next.weeks_total })}</Text>
-          <Text style={styles.body}>{t('certificate:chapters.offerBody')}</Text>
-          <Text style={styles.muted}>{t('certificate:chapters.offerCertificate')}</Text>
+          <Text style={styles.body}>{ct('offerBody')}</Text>
+          <Text style={styles.muted}>{ct('offerCertificate')}</Text>
           {pendingTx !== null ? (
             <Pressable
               style={({ pressed }) => [styles.primary, busy && styles.disabled, pressed && styles.pressed]}
@@ -182,7 +193,7 @@ export default function ChapterOfferCard({
             </Text>
           ) : price === null ? (
             <Text style={styles.muted} testID={`${testID}-not-in-store`}>
-              {t('certificate:chapters.notInStore')}
+              {ct('notInStore')}
             </Text>
           ) : (
             <Pressable
@@ -193,7 +204,7 @@ export default function ChapterOfferCard({
               accessibilityState={{ disabled: busy, busy }}
               testID={`${testID}-buy`}
             >
-              {busy ? <ActivityIndicator color={palette.white} /> : <Text style={styles.primaryText}>{t('certificate:chapters.buy', { price })}</Text>}
+              {busy ? <ActivityIndicator color={palette.white} /> : <Text style={styles.primaryText}>{ct('buy', { price })}</Text>}
             </Pressable>
           )}
           {mode === 'overview' && !busy && pendingTx === null && (
@@ -291,7 +302,7 @@ export function ChapterOfferCards({
           mode="overview"
           onRealPet={onRealPet}
           onAnswered={() => setHidden((h) => [...h, petId])}
-          answeredBefore={isAnswered(answered, petId, 2)}
+          answeredFor={(chapter) => isAnswered(answered, petId, chapter)}
         />
       ))}
     </>

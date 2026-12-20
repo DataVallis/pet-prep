@@ -9,7 +9,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/api/client';
 import { parentDashboardKey } from '@/modules/family/live';
 import { fetchStoreProducts, purchaseStoreProduct, usePurchasesStatus, type PurchaseFailure } from '@/modules/purchases';
-import { readChapterSummary, startChapterWithRetry, type ChapterSummary, type StartOutcome } from '@/modules/chapters/chapters';
+import { readChapterSummary, startChapterWithRetry, type ChapterEnding, type ChapterSummary, type StartOutcome } from '@/modules/chapters/chapters';
 import { useAppStore } from '@/store/appStore';
 
 export const chapterKey = (petId: number) => ['parent', 'chapters', petId] as const;
@@ -96,6 +96,18 @@ export function useDeclineChapterWish() {
     mutationFn: async (petId) => readChapterSummary(await api.declineChapterWish(petId)),
     retry: false,
     onSuccess: (summary, petId) => {
+      if (summary !== null) client.setQueryData(chapterKey(petId), summary);
+    },
+  });
+}
+
+/** M6-C07: the parent's choice of how chapter 3 ends. */
+export function useChapterEnding() {
+  const client = useQueryClient();
+  return useMutation<ChapterSummary | null, unknown, { petId: number; ending: ChapterEnding }>({
+    mutationFn: async ({ petId, ending }) => readChapterSummary(await api.setChapterEnding(petId, ending)),
+    retry: false,
+    onSuccess: (summary, { petId }) => {
       if (summary !== null) client.setQueryData(chapterKey(petId), summary);
     },
   });

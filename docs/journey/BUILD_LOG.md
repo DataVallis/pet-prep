@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-20 — Poglavje 3 »Starost« je pripravljeno (za stikalom)
+
+**Kaj:** po poglavju 2 lahko družina z istim kužkom nadaljuje v poglavje 3: »minilo je nekaj let« in kuža je starejši. Šest tednov skrbi, prilagojene starejšemu psu, na koncu certifikat »Skrb za starejšega ljubljenčka«. Starš sam izbere, kako se zgodba konča — privzeto »Mirna starost«, kjer kuža živi naprej. Vse je za stikalom in izklopljeno.
+**Zakaj je pomembno:** tretji nakup iste družine z ljubljenčkom, ki ga otrok že pozna. Občutljivi del (bolezen, slovo) se ne pokaže nikomur, dokler ga ne pregledata veterinar in otroški psiholog.
+**Za koga:** *starši* — »vi odločite, kako se konča; brez presenečenj« (šele po pregledu); *vlagatelji* — tretje poglavje za 14,99 € (*načrt*, ko bo izdelek v trgovinah); *partnerji* — veterinarje in otroške psihologe vabimo k pregledu vsebine.
+
 ## 2026-12-19 — Izdelki tam, kamor ljudje res pridejo
 
 **Kaj:** darilni bon (49,99 €) in komplet za tisk »Obljuba o ljubljenčku« (6,90 €) sta zdaj tudi na straneh o hrani za pse in mačke, na straneh pasem in na pobarvankah, z naslovom »Za otroka, ki si želi ljubljenčka« v vseh 15 jezikih. Vsak klik na nakup zdaj šteje, s katere vrste strani je prišel.

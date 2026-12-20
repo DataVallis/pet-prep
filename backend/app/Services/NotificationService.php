@@ -377,7 +377,8 @@ class NotificationService
      */
     public function chapterWish(Pet $pet): ?PushNotification
     {
-        return $this->escalation($pet, PushType::ChapterWish);
+        // M6-C07: metric = the wished chapter, so the text names it (»Najstnik« / »Starost«).
+        return $this->escalation($pet, PushType::ChapterWish, (string) ($pet->chapterNumber() + 1));
     }
 
     /**
