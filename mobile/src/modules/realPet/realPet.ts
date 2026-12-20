@@ -60,6 +60,8 @@ export interface RealPetSummary {
   species: RealPetSpecies;
   name: string;
   breedName: string | null;
+  /** The virtual pet whose challenge led here (M6-P06), if any. */
+  fromPetId: number | null;
   tasksTotal: number;
   tasksDoneToday: number;
   streakDays: number;
@@ -73,6 +75,8 @@ export interface RealPetDetail {
   breedName: string | null;
   birthDate: string | null;
   arrivedOn: string | null;
+  /** M6-P04: the parents get push reminders for this pet (health due today, streak). */
+  remindersEnabled: boolean;
   today: string;
   tasks: RealPetTask[];
   streakDays: number;
@@ -167,6 +171,7 @@ export function readRealPetList(data: unknown): RealPetList {
         species: species(p.species),
         name: str(p.name) ?? '',
         breedName: str(p.breed_name),
+        fromPetId: numOrNull(p.from_pet_id),
         tasksTotal: num(p.tasks_total),
         tasksDoneToday: num(p.tasks_done_today),
         streakDays: num(p.streak_days),
@@ -187,6 +192,7 @@ export function readRealPetDetail(data: unknown): RealPetDetail | null {
     breedName: str(p.breed_name),
     birthDate: str(p.birth_date),
     arrivedOn: str(p.arrived_on),
+    remindersEnabled: p.reminders_enabled !== false,
     today: str(p.today) ?? '',
     tasks: compact(list(p.tasks).map(task)),
     streakDays: num(p.streak_days),
@@ -325,4 +331,14 @@ export function errorText(error: RealPetError): string {
   if (error === 'invalid_date') return t('realPet:errors.date');
   if (error === 'not_your_check') return t('realPet:child.notYours');
   return t(`realPet:errors.${error}`);
+}
+
+/**
+ * M6-P06: what »Dobili smo …« at the certificate pre-fills from the virtual pet the family practised
+ * with — its species and breed (a mixed breed / unknown breed leaves the breed empty).
+ */
+export interface RealPetPrefill {
+  fromPetId: number;
+  species: RealPetSpecies;
+  breedName: string | null;
 }

@@ -286,4 +286,20 @@ return [
         'cat_treats' => 'Die Leckerlis sind da. Komm schauen!',
         'other' => 'Etwas Neues ist da. Komm schauen!',
     ],
+
+    // M6-P04 »Moj pravi ljubljenček« (PHASE2_SPEC §6 P9): the parents' reminders for the family's
+    // REAL pet. Parents only; title = the real pet's name; the body never names a child.
+    'real_pet' => [
+        'health_one' => 'Heute fällig: :what.',
+        'health_many' => 'Heute sind :count Gesundheitserinnerungen fällig. Markieren Sie sie in der App, wenn sie erledigt sind.',
+        'streak' => ':days Tage in Folge: Einige Aufgaben von heute sind noch offen. Haken Sie sie in der App ab, wenn sie erledigt sind.',
+        'kinds' => [
+            'vaccination' => 'Impfung',
+            'parasites' => 'Parasitenschutz',
+            'vet_check' => 'Tierarztbesuch',
+            'medication' => 'Medikament',
+            'grooming' => 'Fellpflege',
+            'other' => 'eine Gesundheitserinnerung',
+        ],
+    ],
 ];

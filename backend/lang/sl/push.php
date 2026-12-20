@@ -348,4 +348,20 @@ return [
         'cat_treats' => 'Priboljški so tu. Pridi pogledat!',
         'other' => 'Nekaj novega je tu. Pridi pogledat!',
     ],
+
+    // M6-P04 »Moj pravi ljubljenček« (PHASE2_SPEC §6 P9): the parents' reminders for the family's
+    // REAL pet. Parents only; title = the real pet's name; the body never names a child.
+    'real_pet' => [
+        'health_one' => 'Danes je na vrsti: :what.',
+        'health_many' => 'Danes je na vrsti več opomnikov za zdravje (:count). Ko jih opravite, jih označite v aplikaciji.',
+        'streak' => 'Niz :days dni zapored: nekaj današnjih nalog je še odprtih. Ko jih opravite, jih odkljukajte v aplikaciji.',
+        'kinds' => [
+            'vaccination' => 'cepljenje',
+            'parasites' => 'zaščita pred zajedavci',
+            'vet_check' => 'pregled pri veterinarju',
+            'medication' => 'zdravilo',
+            'grooming' => 'nega',
+            'other' => 'opomnik za zdravje',
+        ],
+    ],
 ];

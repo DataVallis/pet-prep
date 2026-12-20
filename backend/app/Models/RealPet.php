@@ -21,13 +21,19 @@ use Illuminate\Support\Carbon;
  * @property string|null $sex male|female
  * @property Carbon|null $arrived_on
  * @property int|null $from_pet_id
+ * @property bool $reminders_enabled M6-P04: the parents' push reminders for this pet (default on)
+ * @property Carbon|null $health_push_on M6-P04: the family day the health push was decided for
+ * @property Carbon|null $streak_push_on M6-P04: the family day the streak push was decided for
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
 class RealPet extends Model
 {
+    /** @var array<string, mixed> the DB default, so a fresh model says the same before a refresh */
+    protected $attributes = ['reminders_enabled' => true];
+
     /** @var list<string> */
-    protected $fillable = ['family_id', 'species', 'name', 'breed_slug', 'breed_name', 'birth_date', 'sex', 'arrived_on', 'from_pet_id'];
+    protected $fillable = ['family_id', 'species', 'name', 'breed_slug', 'breed_name', 'birth_date', 'sex', 'arrived_on', 'from_pet_id', 'reminders_enabled'];
 
     /** @return array<string, string> */
     protected function casts(): array
@@ -35,6 +41,9 @@ class RealPet extends Model
         return [
             'birth_date' => 'date:Y-m-d',
             'arrived_on' => 'date:Y-m-d',
+            'reminders_enabled' => 'boolean',
+            'health_push_on' => 'date:Y-m-d',
+            'streak_push_on' => 'date:Y-m-d',
         ];
     }
 

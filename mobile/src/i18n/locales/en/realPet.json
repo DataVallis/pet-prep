@@ -26,7 +26,8 @@
     "datePlaceholder": "e.g. 15. 3. 2026",
     "save": "Save",
     "cancel": "Cancel",
-    "another": "Add another"
+    "another": "Add another",
+    "fromChallenge": "We filled in the species and breed of the pet you practised with. Change them if your real one is different."
   },
   "today": {
     "title": "Today",
@@ -126,5 +127,11 @@
     "notYours": "Someone else ticked this.",
     "streak_one": "{{count}} day in a row, everything done",
     "streak_other": "{{count}} days in a row, everything done"
+  },
+  "push": {
+    "title": "Phone reminders",
+    "body": "We remind the parents in the morning on the day a health reminder is due, and in the evening before the streak would break.",
+    "on": "Send reminders",
+    "off": "Reminders are off"
   }
 }

@@ -78,6 +78,8 @@ export interface RealPetCreateBody {
   name: string;
   breed_name?: string | null;
   birth_date?: string | null;
+  /** M6-P06: the virtual pet whose challenge led here (same family). */
+  from_pet_id?: number;
 }
 export interface RealPetReminderBody {
   kind: string;
@@ -1585,6 +1587,9 @@ export const api = {
   getRealPet: (id: number) => apiRequest<unknown>(`/api/parent/real-pets/${id}`),
   /** POST /api/parent/real-pets → 201 `{pet}`. */
   createRealPet: (body: RealPetCreateBody) => apiRequest<unknown>('/api/parent/real-pets', { method: 'POST', body: { ...body } }),
+  /** PATCH /api/parent/real-pets/{id} — only the sent fields change (M6-P04: `reminders_enabled`); answers `{pet}`. */
+  updateRealPet: (id: number, body: { reminders_enabled?: boolean }) =>
+    apiRequest<unknown>(`/api/parent/real-pets/${id}`, { method: 'PATCH', body: { ...body } }),
   /** DELETE /api/parent/real-pets/{id} — everything recorded goes with it. */
   deleteRealPet: (id: number) => apiRequest<unknown>(`/api/parent/real-pets/${id}`, { method: 'DELETE' }),
   addRealPetTask: (id: number, body: { kind: string; title?: string | null }) =>

@@ -4907,7 +4907,8 @@ export interface components {
         /**
          * UpdateRealPetRequest
          * @description PATCH /api/parent/real-pets/{realPet} (M6-P02): change the profile; only the sent fields
-         *     change, `null` clears an optional one. The species cannot change.
+         *     change, `null` clears an optional one. The species cannot change. `reminders_enabled`
+         *     (M6-P04) switches the parents' push reminders for this pet.
          */
         UpdateRealPetRequest: {
             name?: string;
@@ -4919,6 +4920,8 @@ export interface components {
             sex?: "male" | "female" | null;
             /** Format: date */
             arrived_on?: string | null;
+            /** @description M6-P04: the parents' push reminders for this pet (health due today, streak). */
+            reminders_enabled?: boolean;
         };
         /**
          * UpdateTimeFormatRequest

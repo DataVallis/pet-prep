@@ -86,6 +86,8 @@ Funkcije, ki jih uporabniki pri aplikaciji za pravo žival pričakujejo (osnova 
 
 **P4 Niz dni.** Število zaporednih dni, ko so bile opravljene **vse** naloge; današnji dan šteje, ko je dokončan. Samo spodbuda — nikoli kazen, nobenih točk, nobenega »game overa«.
 
+**P4a Opomniki na telefon (M6-P04, privzete izbire Claude 20. 12. 2026 — David lahko spremeni).** Samo **staršem** (nikoli otroku), čas družine: **zdravje** — od 08.00 do 20.00 na dan, ko je opomnik na vrsti (`naslednjič` = danes), **eno sporočilo na ljubljenčka na dan** (en opomnik pove vrsto, nikoli starševega naslova; več opomnikov → število); **niz** — od 19.00 do 21.00, ko niz traja vsaj 2 dni in današnje naloge še niso vse odkljukane, en nežen opomnik na dan (nikoli kazen). Zamujeno okno se ne nadoknadi. Stikalo »Opomniki na telefon« pri vsakem ljubljenčku (privzeto vključeno). Tap odpre »Moj pravi ljubljenček«.
+
 **P5 Zdravje.** Opomniki: cepljenje, zajedavci, pregled pri veterinarju, zdravilo, nega, drugo (z naslovom). Datum naslednjič, ponavljanje (1–730 dni ali enkratno), opomba. **»Opravljeno«** zapiše vnos v zdravstveni dnevnik in premakne naslednji datum za ponavljanje od dneva opravljanja (enkratni opomnik se zaključi). Stanje: zamujeno / danes / v 7 dneh / kasneje. **Do 30 opomnikov.** Brez diagnoz in nasvetov — samo zapiski družine.
 
 **P6 Teža in sprehodi.** Teža v kg (shrani se v gramih), datum, opomba; zadnjih 30 meritev. Sprehod z minutami (1–600) in opombo; vsota tega in prejšnjega tedna (pon–ned). Datumi od 1. 1. 2000 do danes. Opozorilo ob odstopanju teže **ni** v prvi različici (rabi norme po pasmi in starosti — kasneje).
@@ -94,6 +96,6 @@ Funkcije, ki jih uporabniki pri aplikaciji za pravo žival pričakujejo (osnova 
 
 **P8 Zasebnost.** Podatki pripadajo družini: v izvozu podatkov (`real_pets`) in se izbrišejo z družino. Brez tretjih ponudnikov, brez fotografij v prvi različici (otrokov obraz), otrok v svojem delu vidi samo naloge (brez zdravja, teže in imen drugih).
 
-**P9 Ni v prvi različici (naslednji koraki):** push opomniki staršem za zdravje (M6-P04 — `push_notifications` je danes vezan na virtualnega ljubljenčka), nežen opomnik pred prekinitvijo niza, tedenski cilji in značke, kartice za deljenje, prenos navad iz izziva (§1), AI asistent, ovratnice, veterinarski triage, genetika, partnerji (zavarovanja, hrana).
+**P9 Ni v prvi različici (naslednji koraki):** ~~push opomniki staršem za zdravje in nežen opomnik pred prekinitvijo niza~~ (zgrajeno 20. 12. 2026, M6-P04 → P4a), tedenski cilji in značke, kartice za deljenje, prenos navad iz izziva (§1; vrsta in pasma ob »Dobili smo …« se že prenesejo — M6-P06, 20. 12. 2026), AI asistent, ovratnice, veterinarski triage, genetika, partnerji (zavarovanja, hrana).
 
 Tehnično: `docs/engineering/ARCHITECTURE.md` §2 (*»Moj pravi ljubljenček« — real pets*) in §3 (`/api/parent/real-pets…`, `/api/child/real-pets…`).

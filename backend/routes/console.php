@@ -218,6 +218,17 @@ Schedule::command('pets:care-tasks')
     ->name('pets-care-tasks')
     ->description('Switch care tasks on for existing dogs and push parent care reminders');
 
+// Every 15 min (M6-P04 »Moj pravi ljubljenček«): the parents' push reminders for real pets — a health
+// reminder due today (08–20 family time) and the gentle streak reminder (19–21), each once per pet
+// and family day (claimed on `real_pets`). Nothing while push or the admin switch is off. Off the
+// quarter hour; a few queries per real pet, the lock covers a slow run.
+Schedule::command('real-pets:remind')
+    ->cron('4,19,34,49 * * * *')
+    ->withoutOverlapping(15)
+    ->runInBackground()
+    ->name('real-pets-remind')
+    ->description('Push parents the health / streak reminders of their real pets (M6-P04)');
+
 // Every minute (M3-02, PR #35 review): queue held pushes that are due (illness /
 // game over after quiet hours, the daily walk reminder at its earliest time).
 Schedule::command('push:dispatch-scheduled')

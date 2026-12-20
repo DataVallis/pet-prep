@@ -7,7 +7,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import { Check, ChevronLeft, Plus, X } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -32,6 +32,7 @@ import {
   weightChange,
   type RealPetDetail,
   type RealPetError,
+  type RealPetPrefill,
   type RealPetSpecies,
   type ReminderKind,
 } from '@/modules/realPet/realPet';
@@ -41,7 +42,8 @@ import { fonts, light, MIN_TOUCH, palette, radius, tightTracking } from '@/theme
 type FormError = RealPetError | 'name' | 'date' | 'number';
 const message = (e: FormError) => (e === 'name' || e === 'date' || e === 'number' ? t(`realPet:errors.${e}`) : errorText(e));
 
-export default function RealPetScreen({ onBack }: { onBack: () => void }) {
+/** `prefill` (M6-P06): opened from »Dobili smo …« at the certificate — the form starts from that virtual pet. */
+export default function RealPetScreen({ onBack, prefill = null }: { onBack: () => void; prefill?: RealPetPrefill | null }) {
   const backRef = useRef(onBack);
   backRef.current = onBack;
   useEffect(() => {
@@ -55,19 +57,32 @@ export default function RealPetScreen({ onBack }: { onBack: () => void }) {
   const pets = useRealPets();
   const [selected, setSelected] = useState<number | null>(null);
   const [adding, setAdding] = useState(false);
+  const [dismissedPrefill, setDismissedPrefill] = useState(false);
   const list = pets.data?.pets ?? [];
+  // M6-P06: a real pet already added from this virtual pet → its page, not a second form.
+  const prefillDone = prefill !== null && list.some((p) => p.fromPetId === prefill.fromPetId);
+  const prefillOpen = prefill !== null && !prefillDone && !dismissedPrefill;
   const current = list.find((p) => p.id === selected) ?? list[0] ?? null;
 
   let body: React.ReactNode;
   if (pets.isLoading) body = <ActivityIndicator color={C.accent} style={styles.loading} />;
   else if (!pets.data?.enabled) body = <Text style={styles.muted} testID="real-pet-unavailable">{t('realPet:errors.unavailable')}</Text>;
-  else if (adding || list.length === 0)
+  else if (adding || list.length === 0 || prefillOpen)
     body = (
       <AddRealPetForm
-        intro={list.length === 0 && !adding}
-        onCancel={list.length > 0 ? () => setAdding(false) : undefined}
+        intro={list.length === 0 && !adding && !prefillOpen}
+        prefill={prefillOpen ? prefill : null}
+        onCancel={
+          list.length > 0
+            ? () => {
+                setAdding(false);
+                setDismissedPrefill(true);
+              }
+            : undefined
+        }
         onCreated={(id) => {
           setAdding(false);
+          setDismissedPrefill(true);
           setSelected(id);
         }}
       />
@@ -115,11 +130,21 @@ export default function RealPetScreen({ onBack }: { onBack: () => void }) {
   );
 }
 
-function AddRealPetForm({ intro, onCancel, onCreated }: { intro: boolean; onCancel?: () => void; onCreated: (id: number) => void }) {
+function AddRealPetForm({
+  intro,
+  prefill = null,
+  onCancel,
+  onCreated,
+}: {
+  intro: boolean;
+  prefill?: RealPetPrefill | null;
+  onCancel?: () => void;
+  onCreated: (id: number) => void;
+}) {
   const [open, setOpen] = useState(!intro);
-  const [species, setSpecies] = useState<RealPetSpecies>('dog');
+  const [species, setSpecies] = useState<RealPetSpecies>(prefill?.species ?? 'dog');
   const [name, setName] = useState('');
-  const [breed, setBreed] = useState('');
+  const [breed, setBreed] = useState(prefill?.breedName ?? '');
   const [birth, setBirth] = useState('');
   const [error, setError] = useState<FormError | null>(null);
   const create = useRealPetWrite(api.createRealPet);
@@ -144,7 +169,13 @@ function AddRealPetForm({ intro, onCancel, onCreated }: { intro: boolean; onCanc
     if (birthDate === null) return setError('date');
     setError(null);
     try {
-      const detail = await create.mutateAsync({ species, name: name.trim(), breed_name: breed.trim() || null, birth_date: birthDate ?? null });
+      const detail = await create.mutateAsync({
+        species,
+        name: name.trim(),
+        breed_name: breed.trim() || null,
+        birth_date: birthDate ?? null,
+        ...(prefill ? { from_pet_id: prefill.fromPetId } : {}),
+      });
       if (detail) onCreated(detail.id);
     } catch (err) {
       setError(mapRealPetError(err));
@@ -156,6 +187,11 @@ function AddRealPetForm({ intro, onCancel, onCreated }: { intro: boolean; onCanc
       <Text style={styles.title} accessibilityRole="header">
         {t('realPet:add.title')}
       </Text>
+      {prefill && (
+        <Text style={styles.muted} testID="real-pet-prefill">
+          {t('realPet:add.fromChallenge')}
+        </Text>
+      )}
       <Text style={styles.label}>{t('realPet:add.species')}</Text>
       <View style={styles.chips} accessibilityRole="radiogroup">
         {(['dog', 'cat'] as const).map((s) => (
@@ -192,6 +228,7 @@ function RealPetDetailView({ id, onDeleted }: { id: number; onDeleted: () => voi
       <HealthSection pet={pet} />
       <WeightSection pet={pet} />
       <WalksSection pet={pet} />
+      <PushSection pet={pet} />
       <DeleteSection pet={pet} onDeleted={onDeleted} />
     </View>
   );
@@ -474,6 +511,37 @@ function WalksSection({ pet }: { pet: RealPetDetail }) {
         }}
         testID="real-pet-walk-input"
       />
+      {error && <ErrorText text={message(error)} />}
+    </View>
+  );
+}
+
+/** M6-P04: the parents' push reminders for this pet (health due today, streak) — on by default. */
+function PushSection({ pet }: { pet: RealPetDetail }) {
+  const update = useRealPetWrite((on: boolean) => api.updateRealPet(pet.id, { reminders_enabled: on }));
+  const [error, setError] = useState<FormError | null>(null);
+  const toggle = async (on: boolean) => {
+    setError(null);
+    try {
+      await update.mutateAsync(on);
+    } catch (err) {
+      setError(mapRealPetError(err));
+    }
+  };
+  return (
+    <View style={styles.card} testID="real-pet-push">
+      <View style={styles.taskRow}>
+        <Text style={[styles.sectionTitle, styles.flex]}>{t('realPet:push.title')}</Text>
+        <Switch
+          value={pet.remindersEnabled}
+          onValueChange={(on) => void toggle(on)}
+          disabled={update.isPending}
+          trackColor={{ false: C.track, true: palette.mintDeep }}
+          accessibilityLabel={t('realPet:push.on')}
+          testID="real-pet-push-switch"
+        />
+      </View>
+      <Text style={styles.muted}>{pet.remindersEnabled ? t('realPet:push.body') : t('realPet:push.off')}</Text>
       {error && <ErrorText text={message(error)} />}
     </View>
   );
