@@ -89,6 +89,14 @@ class AppSettingsService
     /** Chapter 2 »Najstnik« purchase / start (CHAPTERS_SPEC, David 2026-12-05) — off | test_families | everyone. */
     public const CHAPTERS_KEY = 'chapters';
 
+    /**
+     * Chapter 3 »Starost« purchase / start (M6-C07, CHAPTERS_SPEC §4) — {mode: off|test_families|everyone,
+     * test_parent_ids: list<int>, goodbye: bool}. No row → off. Its own switch because chapter 3 goes
+     * public only after the expert review (§7); `goodbye` = the parent may pick the ending »Slovo«
+     * (§4.4 B) — off until the vet + child psychologist reviewed it.
+     */
+    public const CHAPTER_THREE_KEY = 'chapter_3';
+
     /** »Moj pravi ljubljenček« (M6-P, PHASE2_SPEC §6) — off | test_families | everyone. No row → off. */
     public const REAL_PET_KEY = 'real_pet';
 
@@ -366,6 +374,62 @@ class AppSettingsService
         }
 
         $this->store($actor, self::CHAPTERS_KEY, ['mode' => $mode->value, 'test_parent_ids' => $ids]);
+    }
+
+    /**
+     * The chapter 3 »Starost« switch (M6-C07), same shape as the chapters + `goodbye`; default off.
+     *
+     * @return array{mode: ChaptersMode, test_parent_ids: list<int>, goodbye: bool}
+     */
+    public function storedChapterThree(bool $fresh = false): array
+    {
+        $read = fn (): array => AppSetting::find(self::CHAPTER_THREE_KEY)?->value ?? [];
+        /** @var array{mode?: string, test_parent_ids?: list<int|string>, goodbye?: bool} $value */
+        $value = $fresh ? $read() : Cache::remember(self::cacheKey(self::CHAPTER_THREE_KEY), self::CACHE_TTL_SECONDS, $read);
+
+        return [
+            'mode' => ChaptersMode::tryFrom((string) ($value['mode'] ?? '')) ?? ChaptersMode::Off,
+            'test_parent_ids' => array_values(array_map('intval', $value['test_parent_ids'] ?? [])),
+            'goodbye' => (bool) ($value['goodbye'] ?? false),
+        ];
+    }
+
+    /** Chapter 3 can be bought / started by this family (a test family = any of its parents is listed)? */
+    public function chapterThreeEnabledForFamily(?Family $family): bool
+    {
+        $stored = $this->storedChapterThree();
+
+        return match ($stored['mode']) {
+            ChaptersMode::Everyone => true,
+            ChaptersMode::Off => false,
+            ChaptersMode::TestFamilies => $family !== null && $this->familyHasParentIn($family, $stored['test_parent_ids']),
+        };
+    }
+
+    /** The ending »Slovo« (CHAPTERS_SPEC §4.4 B) may be picked — only after the expert review (§7). */
+    public function chapterThreeGoodbyeEnabled(): bool
+    {
+        return $this->storedChapterThree()['goodbye'];
+    }
+
+    /**
+     * Save the chapter 3 switch (superadmin), audit it and bust the cache.
+     *
+     * @param  list<int|string>  $testParentIds  parent users; anything else is refused
+     *
+     * @throws InvalidArgumentException a listed id is not a parent account
+     */
+    public function updateChapterThree(User $actor, ChaptersMode $mode, array $testParentIds, bool $goodbye): void
+    {
+        $ids = array_values(array_unique(array_map('intval', $testParentIds)));
+        sort($ids);
+
+        $parents = User::whereIn('id', $ids)->where('role', UserRole::Parent->value)->count();
+        if ($parents !== count($ids)) {
+            throw new InvalidArgumentException('Test families can only be picked by parent accounts.');
+        }
+
+        $this->store($actor, self::CHAPTER_THREE_KEY, ['mode' => $mode->value, 'test_parent_ids' => $ids, 'goodbye' => $goodbye]);
     }
 
     /**

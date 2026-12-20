@@ -35,4 +35,13 @@ return [
         'weeks' => '8 tednov',
         'days_of_care' => '56 dni skrbi',
     ],
+    // Poglavje 3 »Starost« (CHAPTERS_SPEC §4.5, M6-C07) — samo ti ključi se razlikujejo od poglavja 1.
+    'chapter3' => [
+        'document_title' => 'Certifikat — PetPrep poglavje 3: Skrb za starejšega ljubljenčka',
+        'eyebrow' => 'PETPREP POGLAVJE 3 · STAROST',
+        'title' => 'Certifikat — Skrb za starejšega ljubljenčka',
+        'sentence' => 'za 6 tednov nežne skrbi za svojega starejšega psa. Krajši sprehodi, mehkejša postelja, več potrpljenja in pozornosti – skrb, ki se prilagodi, ko ljubljenček potrebuje več.',
+        'weeks' => '6 tednov',
+        'days_of_care' => '42 dni skrbi',
+    ],
 ];

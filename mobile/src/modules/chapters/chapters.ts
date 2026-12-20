@@ -21,6 +21,8 @@ export type ChapterOfferStatus =
   | 'game_over'
   | 'refunded'
   | 'last_chapter'
+  /** M6-C07: chapter 3 jumps to the senior stage — the breed has no senior stage data. */
+  | 'no_stage_data'
   | 'unavailable';
 
 const STATUSES: readonly ChapterOfferStatus[] = [
@@ -33,8 +35,23 @@ const STATUSES: readonly ChapterOfferStatus[] = [
   'game_over',
   'refunded',
   'last_chapter',
+  'no_stage_data',
   'unavailable',
 ];
+
+/** M6-C07 (CHAPTERS_SPEC §4.4): how chapter 3 »Starost« ends — the parent's choice. */
+export type ChapterEnding = 'calm' | 'goodbye';
+
+export interface ChapterEndingSummary {
+  /** `calm` = »Mirna starost« (default, no death), `goodbye` = »Slovo«. */
+  choice: ChapterEnding;
+  /** The ending »Slovo« may be picked at all (only after the expert review — admin switch). */
+  goodbye_available: boolean;
+  /** Last instant »Slovo« can still be picked (day 35 of chapter 3); null before chapter 3. */
+  goodbye_until: string | null;
+  /** False once chapter 3 is over. */
+  changeable: boolean;
+}
 
 export interface ChapterNext {
   chapter: number;
@@ -45,7 +62,7 @@ export interface ChapterNext {
 }
 
 export interface ChapterSummary {
-  /** 1 = the 12-week challenge, 2 = »Najstnik«. */
+  /** 1 = the 12-week challenge, 2 = »Najstnik«, 3 = »Starost«. */
   chapter: number;
   weeks_total: number;
   ended: boolean;
@@ -55,6 +72,8 @@ export interface ChapterSummary {
   wish: { wished_at: string } | null;
   /** M6-C03: the parent's switch »Opomniki za nova poglavja« (default on; older servers send nothing). */
   reminders_enabled: boolean;
+  /** M6-C07: the chapter-3 ending choice (null before chapter 2 / older servers). */
+  ending: ChapterEndingSummary | null;
 }
 
 type Obj = Record<string, unknown>;
@@ -91,7 +110,37 @@ export function readChapterSummary(raw: unknown): ChapterSummary | null {
           },
     wish: typeof obj(c.wish)?.wished_at === 'string' ? { wished_at: obj(c.wish)?.wished_at as string } : null,
     reminders_enabled: c.reminders_enabled !== false,
+    ending: readEnding(c.ending),
   };
+}
+
+function readEnding(raw: unknown): ChapterEndingSummary | null {
+  const e = obj(raw);
+  if (e === null) return null;
+  return {
+    choice: e.choice === 'goodbye' ? 'goodbye' : 'calm',
+    goodbye_available: e.goodbye_available === true,
+    goodbye_until: typeof e.goodbye_until === 'string' ? e.goodbye_until : null,
+    changeable: e.changeable === true,
+  };
+}
+
+/**
+ * M6-C07: may the parent see the ending choice now? Only once »Slovo« is open (expert review) —
+ * until then the app never mentions a goodbye (CHAPTERS_SPEC §7) and »Mirna starost« simply applies.
+ * A parent who already picked »Slovo« keeps the card (to switch back) even if it closed again.
+ */
+export function showEndingChoice(summary: ChapterSummary | null | undefined): boolean {
+  const e = summary?.ending ?? null;
+  return e !== null && e.changeable && (e.goodbye_available || e.choice === 'goodbye');
+}
+
+/** M6-C07: »Slovo« can still be picked at $now (before chapter 3, or until day 35 of it). */
+export function goodbyeStillPossible(ending: ChapterEndingSummary, now: Date = new Date()): boolean {
+  if (!ending.goodbye_available || !ending.changeable) return false;
+  if (ending.goodbye_until === null) return true;
+  const until = Date.parse(ending.goodbye_until);
+  return Number.isNaN(until) ? false : now.getTime() <= until;
 }
 
 // ──────────────────────────────────────────────────────────────

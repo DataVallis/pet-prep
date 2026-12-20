@@ -27,6 +27,12 @@
       "reportTitle": "Chapter 2 report",
       "reportMilestone": "The final Care Score is {{score}}, but the dog did not learn all three teenage commands (Heel, Leave it, Wait), so no certificate was issued.",
       "reportMilestoneNoScore": "The dog did not learn all three teenage commands (Heel, Leave it, Wait), so no certificate was issued."
+    },
+    "chapter3": {
+      "readyTitle": "Chapter 3 “Old age” is finished",
+      "readyBody": "{{name}}: chapter 3 “Old age” is complete. You can now create the certificate “Caring for an older pet”.",
+      "generatedTitle": "Certificate “Caring for an older pet”",
+      "reportTitle": "Chapter 3 report"
     }
   },
   "form": {
@@ -80,6 +86,9 @@
     "close": "Close",
     "chapter2": {
       "badge": "PetPrep chapter 2: Teenager"
+    },
+    "chapter3": {
+      "badge": "PetPrep chapter 3: Old age"
     }
   },
   "date": "{{day}} {{month}} {{year}}",
@@ -118,7 +127,33 @@
       "notNow": "Not now",
       "sent": "Your parents got your wish. They will decide.",
       "close": "Close",
-      "error": "Couldn't send the wish. Try again later."
+      "error": "Couldn't send the wish. Try again later.",
+      "ask3": "Your dog is ready for a new chapter: “Old age” ({{weeks}} weeks). Do you want to tell your parents?"
+    },
+    "chapter3": {
+      "offerTitle": "Chapter 3 “Old age”",
+      "offerBody": "A few years have passed: the same dog is now older. It needs shorter, more frequent walks, a softer bed, more calm and gentleness. Your child learns how care adapts when a pet grows old.",
+      "offerCertificate": "At the end: the certificate “Caring for an older pet” (Care Score at least 70).",
+      "buy": "Buy chapter 3 · {{price}}",
+      "notInStore": "Chapter 3 can’t be bought right now. Please try again later.",
+      "result": {
+        "started": "Chapter 3 has started. The dog is older now — its new look will be ready in a few minutes."
+      }
+    },
+    "ending": {
+      "title": "How chapter 3 ends",
+      "intro": "You can choose how the story ends. Your child doesn’t decide this; you can change your choice.",
+      "calm": {
+        "title": "Peaceful old age (recommended)",
+        "body": "The dog stays old and calm. The chapter ends with a certificate and the dog lives on."
+      },
+      "goodbye": {
+        "title": "Goodbye",
+        "body": "In the last week the family gently says goodbye to the dog. Your child is told three days before, and nobody is to blame. Recommended for children aged 8 and up."
+      },
+      "until": "You can choose “Goodbye” until the end of week 5 of chapter 3, and “Peaceful old age” at any time until the end.",
+      "tooLate": "“Goodbye” can no longer be chosen. You can choose “Peaceful old age” until the end of the chapter.",
+      "error": "Your choice couldn’t be saved. Please try again."
     }
   }
 }

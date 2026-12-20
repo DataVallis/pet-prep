@@ -3,10 +3,12 @@
 namespace App\Services;
 
 use App\Enums\ChallengeCreditRevokeReason;
+use App\Enums\ChapterEnding;
 use App\Enums\LifeStage;
 use App\Enums\PetPlan;
 use App\Events\PetUpdated;
 use App\Exceptions\ChapterException;
+use App\Jobs\RegeneratePetStageMedia;
 use App\Models\ChallengeCertificate;
 use App\Models\ChapterCredit;
 use App\Models\Family;
@@ -53,8 +55,15 @@ class ChapterService
     /** Program days per chapter (O7: 12 / 8 / 6 weeks). */
     public const CHAPTER_DAYS = [1 => 84, 2 => 56, 3 => 42];
 
-    /** The last chapter that can be bought today (chapter 3 needs the expert review, §7). */
-    public const LAST_BUYABLE_CHAPTER = 2;
+    /**
+     * The last chapter there is (M6-C07: chapter 3 »Starost«). Chapter 3 has its own admin switch
+     * (`chapter_3`, AppSettingsService::chapterThreeEnabledForFamily) because it goes public only
+     * after the expert review (§7).
+     */
+    public const LAST_BUYABLE_CHAPTER = 3;
+
+    /** Days into chapter 3 until which the parent may still switch the ending to »Slovo« (§4.4: »do 5. tedna«). */
+    public const GOODBYE_CHOICE_DAYS = 35;
 
     /**
      * The age freeze comes this long after a chapter's end on the absolute clock, so the last
@@ -132,7 +141,8 @@ class ChapterService
      */
     public function milestoneMet(Pet $pet): bool
     {
-        if ($pet->chapterNumber() < 2) {
+        // Chapter 3 (§4.5): Care Score ≥ 70 only.
+        if ($pet->chapterNumber() !== 2) {
             return true;
         }
 
@@ -147,12 +157,15 @@ class ChapterService
      * The parent's chapter card of one pet (GET /api/parent/pets/{pet}/chapters).
      *
      * `next.status`: available | not_finished | not_puppy | not_dog | not_challenge | legacy |
-     * game_over | refunded | last_chapter | unavailable (switch off for this family).
+     * game_over | refunded | last_chapter | no_stage_data (chapter 3: the breed has no senior stage
+     * data) | unavailable (switch off for this family — chapter 3 has its own switch).
+     *
+     * M6-C07: `ending` = the parent's choice of how chapter 3 ends (endingSummary()).
      *
      * M6-C03: `wish` = the open wish of a child for the next chapter (`{wished_at}`, null when none —
      * never the child's name), `reminders_enabled` = the parent's switch »Opomniki za nova poglavja«.
      *
-     * @return array{chapter: int, weeks_total: int, started_at: string|null, ends_at: string|null, ended: bool, age_frozen: bool, next: array{chapter: int, status: string, product_id: string|null, weeks_total: int}|null, wish: array{wished_at: string}|null, reminders_enabled: bool}
+     * @return array{chapter: int, weeks_total: int, started_at: string|null, ends_at: string|null, ended: bool, age_frozen: bool, next: array{chapter: int, status: string, product_id: string|null, weeks_total: int}|null, wish: array{wished_at: string}|null, reminders_enabled: bool, ending: array{choice: 'calm'|'goodbye', goodbye_available: bool, goodbye_until: string|null, changeable: bool}|null}
      */
     public function summary(Pet $pet, ?CarbonInterface $now = null): array
     {
@@ -176,7 +189,90 @@ class ChapterService
             ],
             'wish' => $pet->chapter_wish_at === null ? null : ['wished_at' => CarbonImmutable::instance($pet->chapter_wish_at)->utc()->toIso8601String()],
             'reminders_enabled' => ! $pet->chapter_reminders_off,
+            'ending' => $this->endingSummary($pet, $now),
         ];
+    }
+
+    /**
+     * M6-C07 (§4.4): the parent's ending choice of chapter 3 — shown once chapter 2 runs or later
+     * (null before, and for a pet chapter 3 is not for). `goodbye_available` = the ending »Slovo«
+     * may be picked at all (expert review, admin switch); `goodbye_until` = the last instant it can
+     * still be picked (day 35 of chapter 3; null before chapter 3 starts); `changeable` = false
+     * once chapter 3 is over.
+     *
+     * @return array{choice: 'calm'|'goodbye', goodbye_available: bool, goodbye_until: string|null, changeable: bool}|null
+     */
+    public function endingSummary(Pet $pet, ?CarbonInterface $now = null): ?array
+    {
+        if ($pet->chapterNumber() < 2 || ! $pet->isDog()) {
+            return null;
+        }
+        // QA #1865: only a family chapter 3 is open for (or a pet already in it) ever hears of the
+        // ending — the »Slovo« flag alone must never reach other chapter-2 families.
+        $family = $pet->relationLoaded('family') ? $pet->family : Family::find($pet->family_id);
+        if ($pet->chapterNumber() !== 3 && ! $this->settings->chapterThreeEnabledForFamily($family)) {
+            return null;
+        }
+        $now = CarbonImmutable::instance($now ?? now())->utc();
+        $until = $this->goodbyeChoiceUntil($pet);
+        $endsAt = $pet->chapterNumber() === 3 ? $pet->chapterEndAt() : null;
+
+        return [
+            'choice' => ($pet->chapter_ending ?? ChapterEnding::Calm)->value,
+            'goodbye_available' => $this->settings->chapterThreeGoodbyeEnabled(),
+            'goodbye_until' => $until?->toIso8601String(),
+            'changeable' => ! ($endsAt !== null && $endsAt->lessThanOrEqualTo($now)) && $pet->chapter_revoked_at === null,
+        ];
+    }
+
+    /** The last instant the ending »Slovo« can still be picked (null = chapter 3 not started yet). */
+    private function goodbyeChoiceUntil(Pet $pet): ?CarbonImmutable
+    {
+        if ($pet->chapterNumber() !== 3 || $pet->chapter_started_at === null) {
+            return null;
+        }
+
+        return CarbonImmutable::instance($pet->chapter_started_at)->utc()->addDays(self::GOODBYE_CHOICE_DAYS);
+    }
+
+    /**
+     * M6-C07 (§4.4, O5): the parent picks how chapter 3 ends. »Mirna starost« (calm) can always be
+     * picked until the chapter is over (the parent may switch back »do zadnjega dne«); »Slovo«
+     * (goodbye) only while the expert review allows it (admin switch) and until day 35 of chapter 3.
+     *
+     * @throws ChapterException not_available (a pet chapter 3 is not for), goodbye_unavailable,
+     *                          goodbye_too_late, chapter_over (all 422)
+     */
+    public function chooseEnding(Pet $pet, User $parent, ChapterEnding $ending, ?CarbonInterface $now = null): Pet
+    {
+        $now = CarbonImmutable::instance($now ?? now())->startOfSecond()->utc();
+
+        return DB::transaction(function () use ($pet, $parent, $ending, $now): Pet {
+            $locked = Pet::whereKey($pet->id)->lockForUpdate()->firstOrFail();
+            $summary = $this->endingSummary($locked, $now);
+            if ($summary === null) {
+                throw new ChapterException('not_available', 'The ending can be chosen once chapter 2 has started.');
+            }
+            if (! $summary['changeable']) {
+                throw new ChapterException('chapter_over', 'Chapter 3 is over; its ending can no longer change.');
+            }
+            if ($ending === ChapterEnding::Goodbye && $locked->chapter_ending !== ChapterEnding::Goodbye) {
+                if (! $summary['goodbye_available']) {
+                    throw new ChapterException('goodbye_unavailable', 'The ending »Slovo« cannot be chosen yet.');
+                }
+                $until = $this->goodbyeChoiceUntil($locked);
+                if ($until !== null && $now->greaterThan($until)) {
+                    throw new ChapterException('goodbye_too_late', 'The ending »Slovo« can be chosen only until week 5 of chapter 3.');
+                }
+            }
+
+            if ($locked->chapter_ending !== $ending) {
+                $locked->forceFill(['chapter_ending' => $ending, 'chapter_ending_set_at' => $now])->save();
+                Log::info('Chapter 3 ending chosen', ['pet_id' => $locked->id, 'ending' => $ending->value, 'parent_id' => $parent->id]);
+            }
+
+            return $locked;
+        });
     }
 
     /**
@@ -187,18 +283,30 @@ class ChapterService
         $now = CarbonImmutable::instance($now ?? now())->utc();
         $family = $pet->relationLoaded('family') ? $pet->family : Family::find($pet->family_id);
 
+        $next = $pet->chapterNumber() + 1;
+
         return match (true) {
-            ! $ignoreSwitch && ! $this->settings->chaptersEnabledForFamily($family) => 'unavailable',
             $pet->chapterNumber() >= self::LAST_BUYABLE_CHAPTER => 'last_chapter',
+            ! $ignoreSwitch && ! ($next === 3
+                ? $this->settings->chapterThreeEnabledForFamily($family)
+                : $this->settings->chaptersEnabledForFamily($family)) => 'unavailable',
             $pet->chapter_revoked_at !== null => 'refunded',
             ! $pet->isDog() => 'not_dog',
             $pet->plan !== PetPlan::Challenge || $pet->born_at === null => 'not_challenge',
             $pet->isLegacyProfile() => 'legacy',
             $pet->is_game_over || ! $pet->is_active => 'game_over',
             ! $this->arrivedAsPuppy($pet) => 'not_puppy',
+            // M6-C07: chapter 3 jumps to the breed's senior stage (§4.1) — it needs that stage's data.
+            $next === 3 && $this->seniorStartMonths($pet) === null => 'no_stage_data',
             ! $this->chapterFinished($pet, $now) => 'not_finished',
             default => 'available',
         };
+    }
+
+    /** First month of the breed's »starejši« (senior) stage (§4.1 time skip), null without stage data. */
+    public function seniorStartMonths(Pet $pet): ?int
+    {
+        return $this->lifeStages->stageStarts($pet->breed_type->slug())[LifeStage::Senior->value] ?? null;
     }
 
     /** The dog's arrival stage was »mladiček« (puppy) — chapter 2 is about a teenage dog. */
@@ -289,6 +397,13 @@ class ChapterService
 
             // The age it has now (frozen at the end of the last chapter) is where it grows on from.
             $age = $this->lifeStages->ageMonthsAt($locked, $now);
+            // M6-C07 (§4.1): chapter 3 starts with a time skip — »Minilo je nekaj let …« — to the
+            // first month of the breed's senior stage (never younger than it is).
+            $beforeSkip = null;
+            if ($chapter === 3) {
+                $beforeSkip = $age;
+                $age = max((int) $age, (int) $this->seniorStartMonths($locked));
+            }
 
             $credit->forceFill([
                 'pet_id' => $locked->id,
@@ -302,6 +417,11 @@ class ChapterService
                 'chapter_credit_id' => $credit->id,
                 'chapter_revoked_at' => null,
                 'age_resumed_from_months' => $age,
+                'age_before_skip_months' => $beforeSkip,
+                // The anchor of the chapter that just ended (chapter 2 when chapter 3 starts), so its
+                // days keep their ages (LifeStageService::ageMonthsAt).
+                'previous_chapter_started_at' => $locked->chapter_started_at,
+                'previous_age_resumed_from_months' => $locked->age_resumed_from_months,
                 // A new chapter = a new certificate to look for.
                 'certificate_next_check_at' => null,
                 // M6-C03: a child's wish for this chapter is fulfilled; the reminders start over after it.
@@ -311,14 +431,23 @@ class ChapterService
                 'chapter_reminder_declines' => 0,
             ])->save();
 
+            // M6-C07: the senior stage starts at once (the time skip), so its media — a new reference
+            // image of the same dog, then its state clips — are queued now, at the purchase.
+            $transition = $chapter === 3 ? $this->lifeStages->syncStage($locked, $now) : null;
+            if ($locked->isDirty('life_stage')) {
+                $locked->save();
+            }
+
             Log::info('Chapter started', ['pet_id' => $locked->id, 'chapter' => $chapter, 'credit_id' => $credit->id, 'parent_id' => $parent->id]);
             PetUpdated::afterCommit($locked, 'chapter_started');
             // M6-C02: the chapter's own clips (teen-command school clips) are queued when it is
             // bought (media rule — never on first use); the school waits for them (»se še pripravlja«).
             $petId = $locked->id;
-            DB::afterCommit(function () use ($petId): void {
+            DB::afterCommit(function () use ($petId, $transition): void {
                 try {
-                    if (($fresh = Pet::find($petId)) !== null) {
+                    if ($transition !== null) {
+                        RegeneratePetStageMedia::dispatch($petId);
+                    } elseif (($fresh = Pet::find($petId)) !== null) {
                         app(PetMediaService::class)->queueStateVideos($fresh);
                     }
                 } catch (\Throwable $e) {

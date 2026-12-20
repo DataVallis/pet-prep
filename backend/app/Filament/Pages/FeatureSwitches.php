@@ -101,6 +101,9 @@ class FeatureSwitches extends Page implements HasForms
             'validation_signals_test_parent_ids' => array_map('strval', $settings->storedValidationSignals(fresh: true)['test_parent_ids']),
             'chapters_mode' => $settings->storedChapters(fresh: true)['mode']->value,
             'chapters_test_parent_ids' => array_map('strval', $settings->storedChapters(fresh: true)['test_parent_ids']),
+            'chapter_three_mode' => $settings->storedChapterThree(fresh: true)['mode']->value,
+            'chapter_three_test_parent_ids' => array_map('strval', $settings->storedChapterThree(fresh: true)['test_parent_ids']),
+            'chapter_three_goodbye' => $settings->storedChapterThree(fresh: true)['goodbye'],
             'real_pet_mode' => $settings->storedRealPet(fresh: true)['mode']->value,
             'real_pet_test_parent_ids' => array_map('strval', $settings->storedRealPet(fresh: true)['test_parent_ids']),
         ]);
@@ -182,6 +185,32 @@ class FeatureSwitches extends Page implements HasForms
                         Placeholder::make('chapters_help')
                             ->hiddenLabel()
                             ->content(new HtmlString(__('admin.features.chapters_help'))),
+                    ]),
+                // M6-C07 (CHAPTERS_SPEC §4): chapter 3 »Starost« — offer + start, its own switch (expert
+                // review §7 first), default off; `goodbye` = the ending »Slovo« may be picked.
+                Section::make(__('admin.features.chapter_three_section'))
+                    ->description(__('admin.features.chapter_three_description'))
+                    ->schema([
+                        Radio::make('chapter_three_mode')
+                            ->label(__('admin.features.chapter_three_mode'))
+                            ->options(collect(ChaptersMode::cases())->mapWithKeys(fn (ChaptersMode $m): array => [$m->value => $m->label()])->all())
+                            ->in(array_map(fn (ChaptersMode $m): string => $m->value, ChaptersMode::cases()))
+                            ->required()
+                            ->live(),
+                        Select::make('chapter_three_test_parent_ids')
+                            ->label(__('admin.features.test_parents'))
+                            ->multiple()
+                            ->searchable()
+                            ->getSearchResultsUsing(fn (string $search): array => self::parentsMatching($search))
+                            ->getOptionLabelsUsing(fn (array $values): array => self::parentLabels($values))
+                            ->required(fn (Get $get): bool => $get('chapter_three_mode') === ChaptersMode::TestFamilies->value)
+                            ->helperText(__('admin.features.test_parents_help')),
+                        Toggle::make('chapter_three_goodbye')
+                            ->label(__('admin.features.chapter_three_goodbye'))
+                            ->helperText(__('admin.features.chapter_three_goodbye_help')),
+                        Placeholder::make('chapter_three_help')
+                            ->hiddenLabel()
+                            ->content(new HtmlString(__('admin.features.chapter_three_help'))),
                     ]),
                 // M6-P (PHASE2_SPEC §6): »Moj pravi ljubljenček« — the real-pet area, default off.
                 Section::make(__('admin.features.real_pet_section'))
@@ -369,6 +398,13 @@ class FeatureSwitches extends Page implements HasForms
         $newChaptersIds = array_values(array_unique(array_map('intval', $chaptersIds)));
         sort($newChaptersIds);
         $storedChapters = $settings->storedChapters(fresh: true);
+        $chapterThreeMode = ChaptersMode::tryFrom((string) ($data['chapter_three_mode'] ?? '')) ?? ChaptersMode::Off;
+        /** @var list<int|string> $chapterThreeIds */
+        $chapterThreeIds = array_values($data['chapter_three_test_parent_ids'] ?? []);
+        $newChapterThreeIds = array_values(array_unique(array_map('intval', $chapterThreeIds)));
+        sort($newChapterThreeIds);
+        $chapterThreeGoodbye = (bool) ($data['chapter_three_goodbye'] ?? false);
+        $storedChapterThree = $settings->storedChapterThree(fresh: true);
         $realPetMode = RealPetMode::tryFrom((string) ($data['real_pet_mode'] ?? '')) ?? RealPetMode::Off;
         /** @var list<int|string> $realPetIds */
         $realPetIds = array_values($data['real_pet_test_parent_ids'] ?? []);
@@ -420,6 +456,9 @@ class FeatureSwitches extends Page implements HasForms
             if ($chaptersMode !== $storedChapters['mode'] || $newChaptersIds !== $storedChapters['test_parent_ids']) {
                 $settings->updateChapters($this->admin(), $chaptersMode, $chaptersIds);
             }
+            if ($chapterThreeMode !== $storedChapterThree['mode'] || $newChapterThreeIds !== $storedChapterThree['test_parent_ids'] || $chapterThreeGoodbye !== $storedChapterThree['goodbye']) {
+                $settings->updateChapterThree($this->admin(), $chapterThreeMode, $chapterThreeIds, $chapterThreeGoodbye);
+            }
             if ($realPetMode !== $storedRealPet['mode'] || $newRealPetIds !== $storedRealPet['test_parent_ids']) {
                 $settings->updateRealPet($this->admin(), $realPetMode, $realPetIds);
             }
@@ -446,6 +485,7 @@ class FeatureSwitches extends Page implements HasForms
             .' · '.__('admin.features.saved_body_partner_inquiries', ['state' => $settings->partnerInquiries(fresh: true) ? __('admin.features.state_media_on') : __('admin.features.state_media_off')])
             .' · '.__('admin.features.saved_body_validation_signals', ['mode' => $settings->storedValidationSignals(fresh: true)['mode']->label()])
             .' · '.__('admin.features.saved_body_chapters', ['mode' => $settings->storedChapters(fresh: true)['mode']->label()])
+            .' · '.__('admin.features.saved_body_chapter_three', ['mode' => $settings->storedChapterThree(fresh: true)['mode']->label()])
             .' · '.__('admin.features.saved_body_real_pet', ['mode' => $settings->storedRealPet(fresh: true)['mode']->label()]))->success()->send();
     }
 
@@ -455,7 +495,7 @@ class FeatureSwitches extends Page implements HasForms
     public function getChanges(): Collection
     {
         return AppSettingChange::with('user:id,name,email')
-            ->whereIn('key', [AppSettingsService::CATS_KEY, AppSettingsService::UNIQUE_MEDIA_KEY, AppSettingsService::STATE_MEDIA_KEY, AppSettingsService::PHASE_CLIPS_KEY, AppSettingsService::FRUGAL_CLIPS_KEY, AppSettingsService::QUALITY_CHECK_KEY, AppSettingsService::APP_ERROR_REPORTS_KEY, AppSettingsService::VIDEO_COMPRESSION_KEY, AppSettingsService::GIFT_VOUCHERS_KEY, AppSettingsService::PROMISE_KIT_KEY, AppSettingsService::PARTNER_INQUIRIES_KEY, AppSettingsService::VALIDATION_SIGNALS_KEY, AppSettingsService::CHAPTERS_KEY, AppSettingsService::REAL_PET_KEY])
+            ->whereIn('key', [AppSettingsService::CATS_KEY, AppSettingsService::UNIQUE_MEDIA_KEY, AppSettingsService::STATE_MEDIA_KEY, AppSettingsService::PHASE_CLIPS_KEY, AppSettingsService::FRUGAL_CLIPS_KEY, AppSettingsService::QUALITY_CHECK_KEY, AppSettingsService::APP_ERROR_REPORTS_KEY, AppSettingsService::VIDEO_COMPRESSION_KEY, AppSettingsService::GIFT_VOUCHERS_KEY, AppSettingsService::PROMISE_KIT_KEY, AppSettingsService::PARTNER_INQUIRIES_KEY, AppSettingsService::VALIDATION_SIGNALS_KEY, AppSettingsService::CHAPTERS_KEY, AppSettingsService::CHAPTER_THREE_KEY, AppSettingsService::REAL_PET_KEY])
             ->latest('id')->limit(20)->get();
     }
 

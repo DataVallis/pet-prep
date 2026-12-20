@@ -1016,7 +1016,7 @@ export default function ChildHudScreen() {
             priority: STACK_PRIORITY.fact,
             short: t('certificate:chapters.child.short'),
             icon: Sparkles,
-            node: <ChapterWishNote weeks={chapterWish.data?.weeks_total ?? 8} onClosed={() => setChapterWishClosed(true)} />,
+            node: <ChapterWishNote weeks={chapterWish.data?.weeks_total ?? 8} chapter={chapterWish.data?.chapter ?? null} onClosed={() => setChapterWishClosed(true)} />,
           },
         ]
       : []),

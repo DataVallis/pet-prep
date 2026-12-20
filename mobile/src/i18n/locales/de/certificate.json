@@ -27,6 +27,12 @@
       "reportTitle": "Bericht zu Kapitel 2",
       "reportMilestone": "Der endgültige Care Score ist {{score}}, aber der Hund hat nicht alle drei Teenager-Kommandos gelernt (Fuß, Lass es, Warte), daher wurde kein Zertifikat ausgestellt.",
       "reportMilestoneNoScore": "Der Hund hat nicht alle drei Teenager-Kommandos gelernt (Fuß, Lass es, Warte), daher wurde kein Zertifikat ausgestellt."
+    },
+    "chapter3": {
+      "readyTitle": "Kapitel 3 „Alter“ ist abgeschlossen",
+      "readyBody": "{{name}}: Kapitel 3 „Alter“ ist erfolgreich abgeschlossen. Sie können jetzt das Zertifikat „Pflege eines älteren Haustiers“ erstellen.",
+      "generatedTitle": "Zertifikat „Pflege eines älteren Haustiers“",
+      "reportTitle": "Bericht zu Kapitel 3"
     }
   },
   "form": {
@@ -80,6 +86,9 @@
     "close": "Schließen",
     "chapter2": {
       "badge": "PetPrep Kapitel 2: Teenager"
+    },
+    "chapter3": {
+      "badge": "PetPrep Kapitel 3: Alter"
     }
   },
   "date": "{{day}}. {{month}} {{year}}",
@@ -118,7 +127,33 @@
       "notNow": "Jetzt nicht",
       "sent": "Deine Eltern haben deinen Wunsch bekommen. Sie entscheiden.",
       "close": "Schließen",
-      "error": "Der Wunsch konnte nicht geschickt werden. Versuch es später noch einmal."
+      "error": "Der Wunsch konnte nicht geschickt werden. Versuch es später noch einmal.",
+      "ask3": "Dein Hund ist bereit für ein neues Kapitel: „Alter“ ({{weeks}} Wochen). Möchtest du es deinen Eltern sagen?"
+    },
+    "chapter3": {
+      "offerTitle": "Kapitel 3 „Alter“",
+      "offerBody": "Ein paar Jahre sind vergangen: Derselbe Hund ist jetzt älter. Er braucht kürzere, häufigere Spaziergänge, ein weicheres Bett, mehr Ruhe und Sanftheit. Ihr Kind lernt, wie sich die Pflege anpasst, wenn ein Tier alt wird.",
+      "offerCertificate": "Am Ende: das Zertifikat „Pflege eines älteren Haustiers“ (Care Score mindestens 70).",
+      "buy": "Kapitel 3 kaufen · {{price}}",
+      "notInStore": "Kapitel 3 kann gerade nicht gekauft werden. Bitte versuchen Sie es später erneut.",
+      "result": {
+        "started": "Kapitel 3 hat begonnen. Der Hund ist jetzt älter – sein neues Aussehen ist in ein paar Minuten bereit."
+      }
+    },
+    "ending": {
+      "title": "Wie Kapitel 3 endet",
+      "intro": "Sie können wählen, wie die Geschichte endet. Ihr Kind entscheidet das nicht; Sie können Ihre Wahl ändern.",
+      "calm": {
+        "title": "Ruhiges Alter (empfohlen)",
+        "body": "Der Hund bleibt alt und ruhig. Das Kapitel endet mit einem Zertifikat, der Hund lebt weiter."
+      },
+      "goodbye": {
+        "title": "Abschied",
+        "body": "In der letzten Woche verabschiedet sich die Familie sanft vom Hund. Ihr Kind erfährt es drei Tage vorher, und niemand ist schuld. Empfohlen für Kinder ab 8 Jahren."
+      },
+      "until": "„Abschied“ können Sie bis zum Ende der 5. Woche von Kapitel 3 wählen, „Ruhiges Alter“ jederzeit bis zum Ende.",
+      "tooLate": "„Abschied“ kann nicht mehr gewählt werden. „Ruhiges Alter“ können Sie bis zum Ende des Kapitels wählen.",
+      "error": "Ihre Wahl konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
     }
   }
 }

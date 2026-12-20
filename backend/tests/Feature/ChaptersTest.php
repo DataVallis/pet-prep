@@ -3,12 +3,17 @@
 use App\Enums\CareRefusal;
 use App\Enums\CertificateOutcome;
 use App\Enums\CertificateReason;
+use App\Enums\ChapterEnding;
 use App\Enums\ChaptersMode;
+use App\Enums\LifeStage;
 use App\Enums\PetPhaseClip;
 use App\Enums\PetPlan;
 use App\Enums\PetPose;
 use App\Enums\PushType;
 use App\Enums\TrainingCommand;
+use App\Filament\Pages\FeatureSwitches;
+use App\Jobs\RegeneratePetStageMedia;
+use App\Models\AppSettingChange;
 use App\Models\ChallengeCertificate;
 use App\Models\ChapterCredit;
 use App\Models\DevicePushToken;
@@ -118,13 +123,13 @@ function chapSwitch(string $mode = 'everyone'): void
     Cache::flush();
 }
 
-function chapBuy(User $parent, string $tx = 'tx-ch2'): void
+function chapBuy(User $parent, string $tx = 'tx-ch2', string $product = 'petprep_chapter_2'): void
 {
     app('auth')->forgetGuards();
     postJson('/api/webhooks/revenuecat', ['event' => [
         'id' => (string) Str::uuid(), 'type' => 'NON_RENEWING_PURCHASE',
         'app_user_id' => (string) $parent->id, 'original_app_user_id' => null, 'aliases' => [],
-        'product_id' => 'petprep_chapter_2', 'store' => 'APP_STORE', 'environment' => 'PRODUCTION',
+        'product_id' => $product, 'store' => 'APP_STORE', 'environment' => 'PRODUCTION',
         'transaction_id' => $tx, 'purchased_at_ms' => Carbon::now()->getTimestampMs(),
         'expiration_at_ms' => null, 'event_timestamp_ms' => Carbon::now()->getTimestampMs(),
     ]], ['Authorization' => 'Bearer '.CHAP_RC_SECRET])->assertOk();
@@ -272,7 +277,9 @@ describe('purchase and start', function () {
             ->assertJsonPath('status', 'started')
             ->assertJsonPath('chapter.chapter', 2)
             ->assertJsonPath('chapter.weeks_total', 8)
-            ->assertJsonPath('chapter.next.status', 'last_chapter');
+            // M6-C07: chapter 3 has its own switch (off here).
+            ->assertJsonPath('chapter.next.chapter', 3)
+            ->assertJsonPath('chapter.next.status', 'unavailable');
 
         $pet = $pet->fresh();
         expect($pet->chapter)->toBe(2)
@@ -670,5 +677,218 @@ describe('M6-C03 — the child\'s wish for the next chapter', function () {
         actingAsRole(User::factory()->parent()->create());
         postJson("/api/parent/pets/{$pet->id}/chapters/wish/decline")->assertNotFound();
         putJson("/api/parent/pets/{$pet->id}/chapters/reminders", ['enabled' => false])->assertNotFound();
+    });
+});
+
+/*
+| M6-C07 (CHAPTERS_SPEC §4): chapter 3 »Starost«. Chapter 2 runs 2027-01-10 10:00 → 2027-03-07
+| 10:00 UTC (age 14 → 22). Chapter 3 is bought 2027-03-20 10:00 UTC and runs 42 days → 2027-05-01
+| 10:00 UTC; the dog jumps to the first month of the breed's senior stage (§4.1).
+*/
+const CHAP3_START = '2027-03-20 10:00:00';
+const CHAP3_END = '2027-05-01 10:00:00';
+
+function chapThreeSwitch(string $mode = 'everyone', bool $goodbye = false): void
+{
+    DB::table('app_settings')->updateOrInsert(['key' => AppSettingsService::CHAPTER_THREE_KEY], ['value' => json_encode(['mode' => $mode, 'test_parent_ids' => [], 'goodbye' => $goodbye]), 'created_at' => now(), 'updated_at' => now()]);
+    Cache::flush();
+}
+
+/** Chapters 1 and 2 done with certificates; chapter 3 not bought yet. */
+function chapFinishChapterTwo(): array
+{
+    config(['services.revenuecat.chapter_products' => ['petprep_chapter_2' => 2, 'petprep_chapter_3' => 3]]);
+    chapSwitch();
+    [$parent, $child, $pet] = chapFinishChapterOne();
+    chapAt('2027-01-10 10:00:00');
+    chapBuy($parent);
+    app(ChapterService::class)->start($pet->fresh(), $parent, 'petprep_chapter_2', 'tx-ch2');
+    chapPlant($pet, $child, 100, '2027-01-11');
+    foreach (TrainingCommand::teen() as $command) {
+        PetTrainingSkill::create(['pet_id' => $pet->id, 'command' => $command->value, 'progress' => 100, 'sessions_completed' => 5, 'learned_at' => now()]);
+    }
+    chapAt('2027-03-07 10:00:00');
+    app(ChallengeCertificateService::class)->processCompletions();
+    expect(ChallengeCertificate::where('pet_id', $pet->id)->where('chapter', 2)->value('outcome'))->toBe(CertificateOutcome::Certificate);
+    // The decay tick keeps the stage current; here it is written by hand.
+    DB::table('pets')->where('id', $pet->id)->update(['life_stage' => 'young']);
+
+    return [$parent, $child, $pet->fresh()];
+}
+
+/** Chapter 3 started at CHAP3_START. */
+function chapStartChapterThree(bool $goodbye = false): array
+{
+    [$parent, $child, $pet] = chapFinishChapterTwo();
+    chapThreeSwitch(goodbye: $goodbye);
+    chapAt(CHAP3_START);
+    chapBuy($parent, 'tx-ch3', 'petprep_chapter_3');
+    app(ChapterService::class)->start($pet->fresh(), $parent, 'petprep_chapter_3', 'tx-ch3');
+
+    return [$parent, $child, $pet->fresh()];
+}
+
+describe('M6-C07 — chapter 3 »Starost«', function () {
+    it('is offered after chapter 2 only behind its own switch', function () {
+        [$parent, , $pet] = chapFinishChapterTwo();
+        $chapters = app(ChapterService::class);
+        chapAt('2027-03-10 10:00:00');
+        expect($chapters->offerStatus($pet->fresh()))->toBe('unavailable');
+
+        chapThreeSwitch('test_families');
+        app(AppSettingsService::class)->updateChapterThree(User::factory()->parent()->create(), ChaptersMode::TestFamilies, [$parent->id], false);
+        Cache::flush();
+        expect($chapters->offerStatus($pet->fresh()))->toBe('available');
+
+        actingAsRole($parent);
+        getJson("/api/parent/pets/{$pet->id}/chapters")->assertOk()
+            ->assertJsonPath('chapter', 2)
+            ->assertJsonPath('ended', true)
+            ->assertJsonPath('next.chapter', 3)
+            ->assertJsonPath('next.status', 'available')
+            ->assertJsonPath('next.product_id', 'petprep_chapter_3')
+            ->assertJsonPath('next.weeks_total', 6)
+            ->assertJsonPath('ending.choice', 'calm')
+            ->assertJsonPath('ending.goodbye_available', false)
+            ->assertJsonPath('ending.goodbye_until', null)
+            ->assertJsonPath('ending.changeable', true);
+    });
+
+    it('starts with a time skip to the senior stage and queues its media at the purchase', function () {
+        [$parent, , $pet] = chapFinishChapterTwo();
+        chapThreeSwitch();
+        $senior = app(ChapterService::class)->seniorStartMonths($pet);
+        expect($senior)->toBeGreaterThan(22);
+
+        chapAt(CHAP3_START);
+        chapBuy($parent, 'tx-ch3', 'petprep_chapter_3');
+        actingAsRole($parent);
+        postJson("/api/parent/pets/{$pet->id}/chapters/start", ['product_id' => 'petprep_chapter_3'], ['Idempotency-Key' => 'tx-ch3'])
+            ->assertOk()
+            ->assertJsonPath('status', 'started')
+            ->assertJsonPath('chapter.chapter', 3)
+            ->assertJsonPath('chapter.weeks_total', 6)
+            ->assertJsonPath('chapter.next', null)
+            ->assertJsonPath('chapter.ending.goodbye_until', '2027-04-24T10:00:00+00:00');
+
+        $pet = $pet->fresh();
+        expect($pet->chapter)->toBe(3)
+            ->and($pet->age_resumed_from_months)->toBe($senior)
+            ->and($pet->life_stage)->toBe(LifeStage::Senior)
+            // The purchase day already counts with the senior age (rules use local midnight).
+            ->and(app(LifeStageService::class)->ageMonthsOn($pet, '2027-03-20'))->toBe($senior)
+            ->and(chapAge($pet, '2027-03-27 10:00:01'))->toBe($senior + 1)
+            // Over after 6 weeks: frozen.
+            ->and(chapAge($pet, '2027-09-01 10:00:00'))->toBe($senior + 6)
+            // Before the purchase day the chapter-2 age stays.
+            ->and(chapAge($pet, '2027-03-19 10:00:00'))->toBe(22)
+            // QA #1865: chapter-2 days keep their ages (14 at its purchase + local weeks since).
+            ->and(chapAge($pet, '2027-01-24 10:00:01'))->toBe(16)
+            ->and(chapAge($pet, '2027-01-10 12:00:00'))->toBe(14)
+            // Chapter-1 days too (frozen at 14 after 2026-12-28).
+            ->and(chapAge($pet, '2027-01-05 10:00:00'))->toBe(14)
+            ->and(chapAge($pet, '2026-12-01 10:00:00'))->toBe(10);
+        Queue::assertPushed(RegeneratePetStageMedia::class, fn ($job) => $job->petId === $pet->id);
+    });
+
+    it('is the last chapter: no chapter 4, no wish card', function () {
+        [, $child, $pet] = chapStartChapterThree();
+        expect(app(ChapterService::class)->offerStatus($pet))->toBe('last_chapter')
+            ->and(app(ChapterService::class)->summary($pet)['next'])->toBeNull();
+        chapAt('2027-06-01 10:00:00');
+        expect(chapChildCard($child))->toBe(['status' => 'none', 'chapter' => null, 'weeks_total' => null]);
+    });
+
+    it('ends after 42 days with a certificate on Care Score alone and renders its own PDF', function () {
+        [, $child, $pet] = chapStartChapterThree();
+        chapPlant($pet, $child, 84, '2027-03-21');
+        app(ChallengeCertificateService::class)->processCompletions(Carbon::parse('2027-05-01 09:59:00', 'UTC'));
+        expect(ChallengeCertificate::where('pet_id', $pet->id)->where('chapter', 3)->count())->toBe(0);
+
+        chapAt(CHAP3_END);
+        app(ChallengeCertificateService::class)->processCompletions();
+        $row = ChallengeCertificate::where('pet_id', $pet->id)->where('chapter', 3)->first();
+        expect($row?->outcome)->toBe(CertificateOutcome::Certificate)
+            ->and($row?->started_at->utc()->toDateTimeString())->toBe(CHAP3_START);
+
+        foreach (['sl', 'en', 'de'] as $locale) {
+            $pdf = app(CertificatePdfRenderer::class)->render([
+                'locale' => $locale, 'child_name' => 'Maja', 'pet_name' => 'Luna', 'breed_label' => 'Labradorec',
+                'care_score' => 90, 'number' => 'PP-2027-000002', 'completed_local_date' => '2027-05-01', 'species' => 'dog', 'chapter' => 3,
+            ]);
+            expect(CertificatePdfRenderer::pageCount($pdf))->toBe(1);
+        }
+    });
+
+    it('lets the parent choose the ending: »Slovo« only once the review opened it and until week 5', function () {
+        [$parent, , $pet] = chapFamily();
+        actingAsRole($parent);
+        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'calm'])
+            ->assertStatus(422)->assertJsonPath('reason', 'not_available');
+        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'sad'])->assertStatus(422);
+
+        [$parent, , $pet] = chapStartChapterThree();
+        app('auth')->forgetGuards();
+        actingAsRole($parent);
+        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'goodbye'])
+            ->assertStatus(422)->assertJsonPath('reason', 'goodbye_unavailable');
+
+        chapThreeSwitch(goodbye: true);
+        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'goodbye'])
+            ->assertOk()->assertJsonPath('ending.choice', 'goodbye')->assertJsonPath('ending.goodbye_available', true);
+        expect($pet->fresh()->chapter_ending)->toBe(ChapterEnding::Goodbye);
+
+        // Back to »Mirna starost« at any time until the end; »Slovo« again only until day 35.
+        chapAt('2027-04-25 10:00:00');
+        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'calm'])->assertOk()->assertJsonPath('ending.choice', 'calm');
+        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'goodbye'])
+            ->assertStatus(422)->assertJsonPath('reason', 'goodbye_too_late');
+
+        chapAt('2027-05-02 10:00:00');
+        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'calm'])
+            ->assertStatus(422)->assertJsonPath('reason', 'chapter_over');
+
+        app('auth')->forgetGuards();
+        actingAsRole(User::factory()->parent()->create());
+        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'calm'])->assertNotFound();
+    });
+
+    it('the »Slovo« flag reaches only families chapter 3 is open for', function () {
+        [$parent, , $pet] = chapFinishChapterTwo();
+        $tester = User::factory()->parent()->create();
+        app(AppSettingsService::class)->updateChapterThree($tester, ChaptersMode::TestFamilies, [$tester->id], true);
+        Cache::flush();
+        chapAt('2027-03-10 10:00:00');
+        expect(app(ChapterService::class)->summary($pet->fresh())['ending'])->toBeNull();
+        actingAsRole($parent);
+        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'goodbye'])
+            ->assertStatus(422)->assertJsonPath('reason', 'not_available');
+
+        app(AppSettingsService::class)->updateChapterThree($tester, ChaptersMode::TestFamilies, [$tester->id, $parent->id], true);
+        Cache::flush();
+        expect(app(ChapterService::class)->summary($pet->fresh())['ending']['goodbye_available'])->toBeTrue();
+    });
+
+    it('names chapter 3 in the parent\'s wish push', function () {
+        expect(PushCopy::body(PushType::ChapterWish, '3', PushNotification::AUDIENCE_PARENT, 'sl'))->toContain('»Starost«')
+            ->and(PushCopy::body(PushType::ChapterWish, '2', PushNotification::AUDIENCE_PARENT, 'sl'))->toContain('»Najstnik«')
+            ->and(PushCopy::body(PushType::ChapterWish, null, PushNotification::AUDIENCE_PARENT, 'en'))->toContain('Teenager');
+    });
+
+    it('the admin saves the chapter-3 switch with »Slovo« and audits it', function () {
+        $admin = User::factory()->create(['role' => 'parent', 'is_superadmin' => true]);
+        $tester = User::factory()->parent()->create();
+        $this->actingAs($admin);
+
+        Livewire\Livewire::test(FeatureSwitches::class)
+            ->assertFormSet(['chapter_three_mode' => 'off', 'chapter_three_goodbye' => false])
+            ->fillForm(['chapter_three_mode' => 'test_families', 'chapter_three_test_parent_ids' => [(string) $tester->id], 'chapter_three_goodbye' => true])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        expect(app(AppSettingsService::class)->storedChapterThree(fresh: true))
+            ->toBe(['mode' => ChaptersMode::TestFamilies, 'test_parent_ids' => [$tester->id], 'goodbye' => true])
+            ->and(AppSettingChange::where('key', AppSettingsService::CHAPTER_THREE_KEY)->count())->toBe(1);
+        $this->get('/admin/feature-switches')->assertOk()->assertSee('Chapter 3');
     });
 });
