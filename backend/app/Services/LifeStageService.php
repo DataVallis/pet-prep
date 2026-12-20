@@ -132,13 +132,25 @@ class LifeStageService
                 // The purchase day itself already counts with the chapter's age (M6-C07: chapter 3's
                 // time skip to the senior stage takes effect the day it is bought — the rules of a
                 // day use the age at local midnight, ageMonthsOn()).
-                if ($at->setTimezone($tz)->toDateString() === $resumed->setTimezone($tz)->toDateString()) {
+                $local = CarbonImmutable::instance($at)->setTimezone($tz);
+                if ($local->toDateString() === $resumed->setTimezone($tz)->toDateString()) {
                     return $base;
                 }
 
                 // Before the chapter: the earlier chapter's age, never above the frozen one (for
                 // chapter 3 the age before its time skip — `age_before_skip_months`).
-                return min($pet->age_before_skip_months ?? $base, $arrival + $this->weeksSinceBirth($pet, $at));
+                $cap = $pet->age_before_skip_months ?? $base;
+                // Chapter 3 (QA #1865): the days of chapter 2 grow from chapter 2's own anchor.
+                if ($pet->previous_chapter_started_at !== null && $pet->previous_age_resumed_from_months !== null) {
+                    $previous = CarbonImmutable::instance($pet->previous_chapter_started_at)->utc();
+                    $previousBase = (int) $pet->previous_age_resumed_from_months;
+                    if ($local->greaterThanOrEqualTo($previous)) {
+                        return min($cap, $previousBase + $this->localWeeksBetween($previous->setTimezone($tz), $local, $tz));
+                    }
+                    $cap = min($cap, $previousBase);
+                }
+
+                return min($cap, $arrival + $this->weeksSinceBirth($pet, $at));
             }
 
             return $base + $this->localWeeksBetween($resumed->setTimezone($tz), $t->setTimezone($tz), $tz);

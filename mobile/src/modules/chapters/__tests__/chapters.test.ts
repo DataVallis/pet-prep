@@ -129,6 +129,8 @@ describe('M6-C07 ending choice', () => {
     expect(showEndingChoice(withEnding({ choice: 'calm', goodbye_available: false, goodbye_until: null, changeable: true }))).toBe(false);
     expect(showEndingChoice(withEnding({ choice: 'calm', goodbye_available: true, goodbye_until: null, changeable: false }))).toBe(false);
     expect(showEndingChoice(withEnding({ choice: 'calm', goodbye_available: true, goodbye_until: null, changeable: true }))).toBe(true);
+    // »Slovo« picked, then closed again: the card stays so the parent can switch back.
+    expect(showEndingChoice(withEnding({ choice: 'goodbye', goodbye_available: false, goodbye_until: null, changeable: true }))).toBe(true);
   });
 
   it('»Slovo« only until day 35 of chapter 3', () => {

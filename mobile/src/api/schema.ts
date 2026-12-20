@@ -6251,7 +6251,7 @@ export interface operations {
                         next: {
                             chapter: number;
                             /** @enum {string} */
-                            status: "unavailable" | "last_chapter" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
+                            status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
                             product_id: string | null;
                             weeks_total: number;
                         } | null;
@@ -6318,7 +6318,7 @@ export interface operations {
                             next: {
                                 chapter: number;
                                 /** @enum {string} */
-                                status: "unavailable" | "last_chapter" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
+                                status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
                                 product_id: string | null;
                                 weeks_total: number;
                             } | null;
@@ -6381,7 +6381,7 @@ export interface operations {
                         next: {
                             chapter: number;
                             /** @enum {string} */
-                            status: "unavailable" | "last_chapter" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
+                            status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
                             product_id: string | null;
                             weeks_total: number;
                         } | null;
@@ -6445,7 +6445,7 @@ export interface operations {
                         next: {
                             chapter: number;
                             /** @enum {string} */
-                            status: "unavailable" | "last_chapter" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
+                            status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
                             product_id: string | null;
                             weeks_total: number;
                         } | null;
@@ -6511,7 +6511,7 @@ export interface operations {
                         next: {
                             chapter: number;
                             /** @enum {string} */
-                            status: "unavailable" | "last_chapter" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
+                            status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
                             product_id: string | null;
                             weeks_total: number;
                         } | null;

@@ -781,7 +781,13 @@ describe('M6-C07 — chapter 3 »Starost«', function () {
             // Over after 6 weeks: frozen.
             ->and(chapAge($pet, '2027-09-01 10:00:00'))->toBe($senior + 6)
             // Before the purchase day the chapter-2 age stays.
-            ->and(chapAge($pet, '2027-03-19 10:00:00'))->toBe(22);
+            ->and(chapAge($pet, '2027-03-19 10:00:00'))->toBe(22)
+            // QA #1865: chapter-2 days keep their ages (14 at its purchase + local weeks since).
+            ->and(chapAge($pet, '2027-01-24 10:00:01'))->toBe(16)
+            ->and(chapAge($pet, '2027-01-10 12:00:00'))->toBe(14)
+            // Chapter-1 days too (frozen at 14 after 2026-12-28).
+            ->and(chapAge($pet, '2027-01-05 10:00:00'))->toBe(14)
+            ->and(chapAge($pet, '2026-12-01 10:00:00'))->toBe(10);
         Queue::assertPushed(RegeneratePetStageMedia::class, fn ($job) => $job->petId === $pet->id);
     });
 
@@ -845,6 +851,22 @@ describe('M6-C07 — chapter 3 »Starost«', function () {
         app('auth')->forgetGuards();
         actingAsRole(User::factory()->parent()->create());
         putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'calm'])->assertNotFound();
+    });
+
+    it('the »Slovo« flag reaches only families chapter 3 is open for', function () {
+        [$parent, , $pet] = chapFinishChapterTwo();
+        $tester = User::factory()->parent()->create();
+        app(AppSettingsService::class)->updateChapterThree($tester, ChaptersMode::TestFamilies, [$tester->id], true);
+        Cache::flush();
+        chapAt('2027-03-10 10:00:00');
+        expect(app(ChapterService::class)->summary($pet->fresh())['ending'])->toBeNull();
+        actingAsRole($parent);
+        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'goodbye'])
+            ->assertStatus(422)->assertJsonPath('reason', 'not_available');
+
+        app(AppSettingsService::class)->updateChapterThree($tester, ChaptersMode::TestFamilies, [$tester->id, $parent->id], true);
+        Cache::flush();
+        expect(app(ChapterService::class)->summary($pet->fresh())['ending']['goodbye_available'])->toBeTrue();
     });
 
     it('names chapter 3 in the parent\'s wish push', function () {

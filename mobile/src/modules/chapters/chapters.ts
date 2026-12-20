@@ -128,10 +128,11 @@ function readEnding(raw: unknown): ChapterEndingSummary | null {
 /**
  * M6-C07: may the parent see the ending choice now? Only once »Slovo« is open (expert review) —
  * until then the app never mentions a goodbye (CHAPTERS_SPEC §7) and »Mirna starost« simply applies.
+ * A parent who already picked »Slovo« keeps the card (to switch back) even if it closed again.
  */
 export function showEndingChoice(summary: ChapterSummary | null | undefined): boolean {
   const e = summary?.ending ?? null;
-  return e !== null && e.goodbye_available && e.changeable;
+  return e !== null && e.changeable && (e.goodbye_available || e.choice === 'goodbye');
 }
 
 /** M6-C07: »Slovo« can still be picked at $now (before chapter 3, or until day 35 of it). */

@@ -354,7 +354,7 @@ return [
         'chapters_help' => '<strong>»Vsi« šele, ko izdelki v trgovinah obstajajo in so najstniški ukazi zgrajeni</strong> — do takrat certifikat poglavja 2 ni mogoč. Sprememba velja v približno minuti.',
         'saved_body_chapters' => 'Poglavja: :mode',
         'chapter_three_section' => 'Poglavje 3 »Starost«',
-        'chapter_three_description' => 'Kdo lahko v aplikaciji za starše kupi in začne poglavje 3 »Starost« (6 tednov, pes preskoči v fazo starejši). Izklopljeno: aplikacija poglavja 3 ne ponudi, strežnik začetek zavrne (nakup se vseeno zapiše in počaka). Poglavje 3 gre v javnost šele po pregledu veterinarja in otroškega psihologa (CHAPTERS_SPEC §7).',
+        'chapter_three_description' => 'Kdo lahko v aplikaciji za starše kupi in začne poglavje 3 »Starost« (6 tednov, pes preskoči v fazo starejši). Izklopljeno: aplikacija poglavja 3 ne ponudi, strežnik začetek zavrne (nakup se vseeno zapiše; družina, ki je že plačala, ga lahko vseeno začne). Poglavje 3 gre v javnost šele po pregledu veterinarja in otroškega psihologa (CHAPTERS_SPEC §7).',
         'chapter_three_mode' => 'Poglavje 3',
         'chapter_three_goodbye' => 'Konec »Slovo« je mogoče izbrati',
         'chapter_three_goodbye_help' => 'Izklopljeno: starši lahko izberejo samo »Mirna starost« (privzeto). Vklopi šele, ko veterinar in otroški psiholog pregledata besedila in posnetke slovesa.',

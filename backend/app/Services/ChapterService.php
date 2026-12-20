@@ -207,6 +207,12 @@ class ChapterService
         if ($pet->chapterNumber() < 2 || ! $pet->isDog()) {
             return null;
         }
+        // QA #1865: only a family chapter 3 is open for (or a pet already in it) ever hears of the
+        // ending — the »Slovo« flag alone must never reach other chapter-2 families.
+        $family = $pet->relationLoaded('family') ? $pet->family : Family::find($pet->family_id);
+        if ($pet->chapterNumber() !== 3 && ! $this->settings->chapterThreeEnabledForFamily($family)) {
+            return null;
+        }
         $now = CarbonImmutable::instance($now ?? now())->utc();
         $until = $this->goodbyeChoiceUntil($pet);
         $endsAt = $pet->chapterNumber() === 3 ? $pet->chapterEndAt() : null;
@@ -280,10 +286,10 @@ class ChapterService
         $next = $pet->chapterNumber() + 1;
 
         return match (true) {
+            $pet->chapterNumber() >= self::LAST_BUYABLE_CHAPTER => 'last_chapter',
             ! $ignoreSwitch && ! ($next === 3
                 ? $this->settings->chapterThreeEnabledForFamily($family)
                 : $this->settings->chaptersEnabledForFamily($family)) => 'unavailable',
-            $pet->chapterNumber() >= self::LAST_BUYABLE_CHAPTER => 'last_chapter',
             $pet->chapter_revoked_at !== null => 'refunded',
             ! $pet->isDog() => 'not_dog',
             $pet->plan !== PetPlan::Challenge || $pet->born_at === null => 'not_challenge',
@@ -412,6 +418,10 @@ class ChapterService
                 'chapter_revoked_at' => null,
                 'age_resumed_from_months' => $age,
                 'age_before_skip_months' => $beforeSkip,
+                // The anchor of the chapter that just ended (chapter 2 when chapter 3 starts), so its
+                // days keep their ages (LifeStageService::ageMonthsAt).
+                'previous_chapter_started_at' => $locked->chapter_started_at,
+                'previous_age_resumed_from_months' => $locked->age_resumed_from_months,
                 // A new chapter = a new certificate to look for.
                 'certificate_next_check_at' => null,
                 // M6-C03: a child's wish for this chapter is fulfilled; the reminders start over after it.

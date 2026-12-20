@@ -355,7 +355,7 @@ return [
         'chapters_help' => '<strong>»Everyone« only once the store products exist and the teen commands are built</strong> — until then a chapter-2 certificate is impossible. A change applies within about a minute.',
         'saved_body_chapters' => 'Chapters: :mode',
         'chapter_three_section' => 'Chapter 3 »Old age«',
-        'chapter_three_description' => 'Who can buy and start chapter 3 »Old age« (6 weeks, the dog jumps to its senior stage) in the parent app. Off: the app offers no chapter 3 and the server refuses a start (a purchase is still credited and waits). Chapter 3 goes public only after the review by a vet and a child psychologist (CHAPTERS_SPEC §7).',
+        'chapter_three_description' => 'Who can buy and start chapter 3 »Old age« (6 weeks, the dog jumps to its senior stage) in the parent app. Off: the app offers no chapter 3 and the server refuses a start (a purchase is still credited; a family that already paid can still start it). Chapter 3 goes public only after the review by a vet and a child psychologist (CHAPTERS_SPEC §7).',
         'chapter_three_mode' => 'Chapter 3',
         'chapter_three_goodbye' => 'Ending »Goodbye« may be chosen',
         'chapter_three_goodbye_help' => 'Off: parents can only choose »Peaceful old age« (default). Turn on only once the vet and the child psychologist have reviewed the goodbye texts and clips.',

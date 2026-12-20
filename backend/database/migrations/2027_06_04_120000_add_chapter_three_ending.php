@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\Schema;
  * `chapter_ending_set_at` = when the parent last changed it (audit, never shown to the child).
  * `age_before_skip_months` = chapter 3's time skip (§4.1): the age the dog had at the purchase,
  * before it jumped to the senior stage — the ages of the days before the purchase stay as they were.
+ * `previous_chapter_started_at` / `previous_age_resumed_from_months` = the anchor of the chapter
+ * before the current one (chapter 2's purchase + its starting age), so the days of chapter 2 keep
+ * their ages after chapter 3 overwrote `chapter_started_at` / `age_resumed_from_months` (QA #1865).
  *
  * Existing rows get `calm` — nothing changes for them.
  */
@@ -23,6 +26,8 @@ return new class extends Migration
             $table->string('chapter_ending', 16)->default('calm');
             $table->timestamp('chapter_ending_set_at')->nullable();
             $table->unsignedSmallInteger('age_before_skip_months')->nullable();
+            $table->timestamp('previous_chapter_started_at')->nullable();
+            $table->unsignedSmallInteger('previous_age_resumed_from_months')->nullable();
         });
         DB::statement("ALTER TABLE pets ADD CONSTRAINT pets_chapter_ending_check CHECK (chapter_ending IN ('calm', 'goodbye'))");
     }
@@ -31,7 +36,7 @@ return new class extends Migration
     {
         DB::statement('ALTER TABLE pets DROP CONSTRAINT IF EXISTS pets_chapter_ending_check');
         Schema::table('pets', function (Blueprint $table) {
-            $table->dropColumn(['chapter_ending', 'chapter_ending_set_at', 'age_before_skip_months']);
+            $table->dropColumn(['chapter_ending', 'chapter_ending_set_at', 'age_before_skip_months', 'previous_chapter_started_at', 'previous_age_resumed_from_months']);
         });
     }
 };
