@@ -57,7 +57,7 @@
     },
     "app_release": {
       "path": "docs/research/app-release.json",
-      "sha256": "1036c0caa0eaf6c97ea8ea84f9434b796b7ff277d83a0938ef2bd2b8fb937556"
+      "sha256": "6abf2ba06fe66a7e079d07ef506a3fb411b3244a1be7e20fcb2fa7ea3559af2c"
     },
     "breed_colours": {
       "path": "backend/config/breed_colours.php",
