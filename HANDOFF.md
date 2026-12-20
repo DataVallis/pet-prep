@@ -210,6 +210,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-20 (thread session, opus, `claude/project-thread-mnpq7l`, copy: dog meter »Energija« → »Gibanje«)
+- David chose »Gibanje« on the card: the child HUD dog meter and the walk screen line now read »Gibanje« / »Exercise« / »Bewegung« (`child:metrics.energy`, `child:walk.energy`), matching the parent side. Cat stays »Igra«. Key names and rules unchanged. Ships with the next OTA.
+
 ### 2026-12-20 (thread session, opus, `claude/project-thread-mnpq7l`, copy: »Utrujen — rabi sprehod« → »Dolgčas mu je — rabi sprehod«)
 - David: a dog without enough steps must not be called »tired« (walks and nose games tire a dog). App copy only (sl/en/de `pet`, `cat`, `child` locales + tests + FEATURES / PRODUCT_SPEC / KIDS / PARENTS / CAT_TEXTS_REVIEW): dog »Dolgčas mu je — rabi sprehod« / »Bored — needs a walk« / »Langweilt sich — braucht einen Spaziergang«, cat »Dolgčas ji je — rabi igro«. No push or server text said »tired«; `pet_state` and rules unchanged. Open for David: the child HUD meter »Energija« (0 % = no walk yet) has the same confusion — the parent side already calls it »Gibanje«; options proposed in the thread. Ships with the next OTA.
 

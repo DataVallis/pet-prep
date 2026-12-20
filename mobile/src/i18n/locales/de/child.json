@@ -22,7 +22,7 @@
     "metrics": {
       "hunger": "Futter",
       "thirst": "Wasser",
-      "energy": "Energie",
+      "energy": "Bewegung",
       "hygiene": "Sauber"
     },
     "metricA11y": "{{label}} {{value}} %",
@@ -184,7 +184,7 @@
   "walk": {
     "title": "Spaziergang",
     "steps": "{{steps}} / {{goal}} Schritte",
-    "energy": "Energie {{pct}} %",
+    "energy": "Bewegung {{pct}} %",
     "mine": "Deine Schritte heute: {{steps}}",
     "fromFetch": "Davon aus dem Ballspiel: {{steps}}",
     "goalReached": "Super gemacht! Der Spaziergang für heute ist erledigt.",

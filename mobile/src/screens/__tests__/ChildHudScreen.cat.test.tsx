@@ -291,7 +291,7 @@ describe('ChildHudScreen — a dog is unchanged (M5-R06-08b)', () => {
     expect(screen.queryByTestId('action-scoop')).toBeNull();
     expect(screen.queryByTestId('action-wand')).toBeNull();
     expect(screen.queryByTestId('hud-cat-first-aid')).toBeNull();
-    expect(screen.getByText('Energija')).toBeTruthy();
+    expect(screen.getByText('Gibanje')).toBeTruthy();
   });
 
   it('dog with only a chewed slipper: food waits with "Najprej pospravi"', async () => {
