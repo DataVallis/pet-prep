@@ -210,6 +210,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-20 (thread session, opus, `claude/project-thread-koa6gx`, copy: vet lesson retry wait)
+- David found »Imaš 3 poskuse, med njimi vsaj uro.« on the Okrevanje card unclear. `recovery.lessonIntro` now says the rule plainly in SL / EN / DE: 3 tries, wait at least one hour before trying again (rule unchanged: `vet_lessons.attempt_gap_minutes` = 60). Copy only, reaches phones with the next OTA. Next: none.
+
 ### 2026-12-19 (thread session, opus, `claude/project-thread-hd9mc3`, Discord »E-mail could not be sent … to a buyer«)
 - Prod 22:01 (Ljubljana): a new real parent (family 27, AU) signed up with e-mail + password; the verification-code e-mail (outbound_emails id 3) was refused by the recipient's server (permanent, attempt 1 — most likely a mistyped address). No shop order, no buyer, nothing blocked (verification never locks the app; the parent added a child right after). Not caused by tonight's deploy.
 - Fix: account e-mails (M2-10b kinds) now alert with their own reason `account_email_failed` (own EN/SL text, e-mail kind as reference) instead of the shop text »to a buyer … correct the address on the order«; shop text also says »refused or failed every retry«. Tests in AccountEmailCodesTest / OutboundEmailTest. Docs: ARCHITECTURE M6-S09 e-mails line. Next: none; David may correct user 75's address in /admin if obviously mistyped.

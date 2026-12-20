@@ -6,7 +6,7 @@
     "intro": "Your pet was ill and lost 10 points. You can win back up to 9: 3 for the vet lesson, 3 for the vet's task and 3 for medicine on time.",
     "points": "Points back: {{points}} / {{max}}",
     "lessonTitle": "Vet lesson",
-    "lessonIntro": "5 questions about why your pet got ill and how to care for it. Get every answer right for 3 points. You have 3 tries, at least an hour apart.",
+    "lessonIntro": "5 questions about why your pet got ill and how to care for it. Get every answer right for 3 points. You have 3 tries. Before you can try again, you have to wait at least an hour.",
     "lessonStart": "Start the lesson",
     "lessonResume": "Continue the lesson",
     "lessonPassed": "Lesson passed — 3 points back!",

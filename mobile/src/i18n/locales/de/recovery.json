@@ -6,7 +6,7 @@
     "intro": "Dein Haustier war krank und hat 10 Punkte verloren. Du kannst bis zu 9 zurückgewinnen: 3 für die Tierarzt-Lektion, 3 für die Aufgabe vom Tierarzt und 3 für die Medizin zur richtigen Zeit.",
     "points": "Zurückgewonnene Punkte: {{points}} / {{max}}",
     "lessonTitle": "Tierarzt-Lektion",
-    "lessonIntro": "5 Fragen dazu, warum dein Haustier krank geworden ist und wie du es pflegst. Beantworte alle richtig für 3 Punkte. Du hast 3 Versuche, mindestens eine Stunde auseinander.",
+    "lessonIntro": "5 Fragen dazu, warum dein Haustier krank geworden ist und wie du es pflegst. Beantworte alle richtig für 3 Punkte. Du hast 3 Versuche. Bevor du es noch einmal versuchen kannst, musst du mindestens eine Stunde warten.",
     "lessonStart": "Lektion starten",
     "lessonResume": "Lektion fortsetzen",
     "lessonPassed": "Lektion bestanden — 3 Punkte zurück!",
