@@ -265,7 +265,8 @@ export function ChapterOfferCards({
 }: {
   kids: readonly ChildOfPet[];
   petName: (petId: number) => string;
-  onRealPet?: () => void;
+  /** M6-P06: the pet whose challenge led here — »Moj pravi ljubljenček« pre-fills from it. */
+  onRealPet?: (petId: number) => void;
 }) {
   const [answered, setAnswered] = useState<string[] | null>(null);
   useEffect(() => {
@@ -289,7 +290,7 @@ export function ChapterOfferCards({
           petId={petId}
           petName={petName(petId)}
           mode="overview"
-          onRealPet={onRealPet}
+          onRealPet={onRealPet ? () => onRealPet(petId) : undefined}
           onAnswered={() => setHidden((h) => [...h, petId])}
           answeredBefore={isAnswered(answered, petId, 2)}
         />

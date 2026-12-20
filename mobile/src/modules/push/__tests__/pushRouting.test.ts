@@ -117,6 +117,18 @@ describe('routePushTap', () => {
     expect(invalidate).toHaveBeenCalledWith({ queryKey: parentDashboardKey });
   });
 
+  it('parent, real_pet_reminder (M6-P04): the real pet push opens »Moj pravi ljubljenček« and refetches it', () => {
+    const client = new QueryClient();
+    const invalidate = jest.spyOn(client, 'invalidateQueries');
+
+    routePushTap({ type: 'real_pet_reminder', real_pet_id: 4 }, 'parent', client);
+
+    expect(useAppStore.getState().pushTarget).toEqual({ petId: 4, type: 'real_pet_reminder' });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['parent', 'realPets'] });
+    expect(parsePushData({ type: 'real_pet_reminder' })).toEqual({ type: 'real_pet_reminder', petId: null });
+    expect(isUrgentPush('real_pet_reminder')).toBe(false);
+  });
+
   it('ignores foreign payloads and signed-out sessions', () => {
     const client = new QueryClient();
     const invalidate = jest.spyOn(client, 'invalidateQueries');

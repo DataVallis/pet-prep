@@ -210,6 +210,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-20 (thread session, opus, `claude/project-thread-qml4fc`, M6-P04 + M6-P06 »Moj pravi ljubljenček«)
+- David (»razvijaj naprej, bom kasnej uredil kar moram«): Phase 2 continued behind the switch `real_pet` (still OFF). **M6-P04:** `real-pets:remind` (every 15 min) → `RealPetPushService` → `SendRealPetPush`, parents only: health reminder due today (08–20 family time, one per pet and day), streak ≥ 2 days with today's tasks open (19–21); `real_pets.reminders_enabled` / `health_push_on` / `streak_push_on` (migration `2027_06_10_120000`); app switch »Opomniki na telefon«, push type `real_pet_reminder` opens the overlay. **M6-P06:** »Dobili smo pravega psa« on the chapter offer card pre-fills species + breed and links `from_pet_id`. Windows / texts are Claude's defaults (PHASE2_SPEC P4a). Tests: `RealPetPushTest`, RealPetScreen / pushRouting Jest. Not verified on a phone. Next: M6-P05 subscription (built behind a second switch, waits for David's store products + price + lapse rule).
+- Not done in-session: the cloud-session subagents (CLAUDE.md rule 2) — `create_session` was not available in this thread, the work ran in the thread itself.
+
 ### 2026-12-20 (thread session, opus, `claude/project-thread-mnpq7l`, copy: dog meter »Energija« → »Gibanje«)
 - David chose »Gibanje« on the card: the child HUD dog meter and the walk screen line now read »Gibanje« / »Exercise« / »Bewegung« (`child:metrics.energy`, `child:walk.energy`), matching the parent side. Cat stays »Igra«. Key names and rules unchanged. Ships with the next OTA.
 

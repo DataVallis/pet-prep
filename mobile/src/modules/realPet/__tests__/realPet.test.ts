@@ -19,7 +19,7 @@ describe('realPet readers', () => {
     expect(readRealPetList(undefined)).toEqual({ enabled: false, pets: [] });
     expect(readRealPetList({ enabled: false, pets: [{ id: 1 }] })).toEqual({ enabled: false, pets: [] });
     const list = readRealPetList({ enabled: true, pets: [{ id: 3, species: 'cat', name: 'Mici', tasks_total: 5, tasks_done_today: 2, streak_days: 4, reminders_due: 1 }, { nope: true }] });
-    expect(list.pets).toEqual([{ id: 3, species: 'cat', name: 'Mici', breedName: null, tasksTotal: 5, tasksDoneToday: 2, streakDays: 4, remindersDue: 1 }]);
+    expect(list.pets).toEqual([{ id: 3, species: 'cat', name: 'Mici', breedName: null, fromPetId: null, tasksTotal: 5, tasksDoneToday: 2, streakDays: 4, remindersDue: 1 }]);
   });
 
   it('reads the detail defensively', () => {
@@ -84,7 +84,7 @@ describe('realPet helpers', () => {
     expect(weightChange([w(2, 12500), w(1, 12000)])).toBe(500);
     expect(weightChange([w(1, 12000)])).toBeNull();
     expect(rowSubtitle([])).toBe('Dobili ste pravega psa ali muco? Vpišite ga tukaj.');
-    expect(rowSubtitle([{ id: 1, species: 'dog', name: 'Max', breedName: null, tasksTotal: 5, tasksDoneToday: 3, streakDays: 0, remindersDue: 0 }])).toBe('Danes opravljeno 3 od 5');
+    expect(rowSubtitle([{ id: 1, species: 'dog', name: 'Max', breedName: null, fromPetId: null, tasksTotal: 5, tasksDoneToday: 3, streakDays: 0, remindersDue: 0 }])).toBe('Danes opravljeno 3 od 5');
   });
 
   it('maps server errors', () => {

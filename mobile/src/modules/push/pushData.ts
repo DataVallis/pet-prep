@@ -32,6 +32,9 @@ export const PUSH_TYPES = [
   'command_learned',
   // M6-C03: a child sent the wish for the next chapter (parents only; `{type, pet_id}`, never the child's name).
   'chapter_wish',
+  // M6-P04 »Moj pravi ljubljenček«: a health reminder due today / the streak reminder of the family's
+  // REAL pet (parents only; data `{type, real_pet_id}` — `petId` here is the REAL pet's id).
+  'real_pet_reminder',
   // M3-03: a LOCAL meal reminder this phone scheduled itself (`modules/reminders`; never sent by the server).
   'meal_reminder',
 ] as const;
@@ -40,7 +43,10 @@ export type PushType = (typeof PUSH_TYPES)[number];
 
 export interface PushData {
   type: PushType;
-  /** The pet the push is about; null only for `wish_created` (its data carries `wish_id`). */
+  /**
+   * The pet the push is about; null only for `wish_created` (its data carries `wish_id`). For
+   * `real_pet_reminder` (M6-P04) it is the REAL pet's id (or null) — never a game pet.
+   */
   petId: number | null;
 }
 
@@ -56,11 +62,13 @@ function isPushType(value: unknown): value is PushType {
 /** Read a notification's `data`; anything that is not a PetPrep escalation push → null. */
 export function parsePushData(data: unknown): PushData | null {
   if (typeof data !== 'object' || data === null) return null;
-  const { type, pet_id: petId, wish_id: wishId } = data as { type?: unknown; pet_id?: unknown; wish_id?: unknown };
+  const { type, pet_id: petId, wish_id: wishId, real_pet_id: realPetId } = data as { type?: unknown; pet_id?: unknown; wish_id?: unknown; real_pet_id?: unknown };
   if (!isPushType(type)) return null;
   const id = positiveId(petId);
   // M6-W01: the wish push names no pet (WISHES_API §6) — it opens the parent's wish list.
   if (type === 'wish_created') return positiveId(wishId) !== null || id !== null ? { type, petId: id } : null;
+  // M6-P04: the real pet's push carries `real_pet_id` (it opens »Moj pravi ljubljenček«).
+  if (type === 'real_pet_reminder') return { type, petId: positiveId(realPetId) };
   if (id === null) return null;
   return { type, petId: id };
 }
@@ -86,6 +94,7 @@ export function isUrgentPush(type: PushType | null | undefined): boolean {
     type !== 'upgrade_reminder' &&
     type !== 'command_learned' &&
     type !== 'chapter_wish' &&
+    type !== 'real_pet_reminder' &&
     type !== 'meal_reminder'
   );
 }

@@ -343,4 +343,20 @@ return [
         'cat_treats' => 'The treats are here. Come and see!',
         'other' => 'Something new is here. Come and see!',
     ],
+
+    // M6-P04 »Moj pravi ljubljenček« (PHASE2_SPEC §6 P9): the parents' reminders for the family's
+    // REAL pet. Parents only; title = the real pet's name; the body never names a child.
+    'real_pet' => [
+        'health_one' => 'Due today: :what.',
+        'health_many' => ':count health reminders are due today. Mark them in the app once they are done.',
+        'streak' => ':days days in a row: some of today\'s tasks are still open. Tick them in the app once they are done.',
+        'kinds' => [
+            'vaccination' => 'vaccination',
+            'parasites' => 'parasite protection',
+            'vet_check' => 'vet check-up',
+            'medication' => 'medication',
+            'grooming' => 'grooming',
+            'other' => 'a health reminder',
+        ],
+    ],
 ];

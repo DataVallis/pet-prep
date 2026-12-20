@@ -6,7 +6,8 @@ use Illuminate\Foundation\Http\FormRequest;
 
 /**
  * PATCH /api/parent/real-pets/{realPet} (M6-P02): change the profile; only the sent fields
- * change, `null` clears an optional one. The species cannot change.
+ * change, `null` clears an optional one. The species cannot change. `reminders_enabled`
+ * (M6-P04) switches the parents' push reminders for this pet.
  */
 class UpdateRealPetRequest extends FormRequest
 {
@@ -27,6 +28,8 @@ class UpdateRealPetRequest extends FormRequest
             'birth_date' => ['sometimes', 'nullable', 'date_format:Y-m-d'],
             'sex' => ['sometimes', 'nullable', 'string', 'in:male,female'],
             'arrived_on' => ['sometimes', 'nullable', 'date_format:Y-m-d'],
+            // M6-P04: the parents' push reminders for this pet (health due today, streak).
+            'reminders_enabled' => ['sometimes', 'boolean'],
         ];
     }
 }
