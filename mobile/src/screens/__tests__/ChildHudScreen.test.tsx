@@ -431,7 +431,7 @@ describe('ChildHudScreen', () => {
     fireEvent.press(screen.getByTestId('action-walk'));
     expect(screen.getByTestId('walk-overlay')).toBeTruthy();
     expect(screen.getByText('1.250 / 4.000 korakov')).toBeTruthy();
-    expect(screen.getByText('Energija 30 %')).toBeTruthy();
+    expect(screen.getByText('Gibanje 30 %')).toBeTruthy();
   });
 
   it('m4: closing the walk overlay sends the new steps right away', async () => {

@@ -85,7 +85,7 @@ describe('WalkTrackerOverlay', () => {
 
     expect(screen.getByText(WALK_STRINGS.title)).toBeTruthy();
     expect(screen.getByText(/1.250 \/ 4.000 korakov/)).toBeTruthy();
-    expect(screen.getByText('Energija 30 %')).toBeTruthy();
+    expect(screen.getByText('Gibanje 30 %')).toBeTruthy();
   });
 
   it('fills the progress bar proportionally', () => {

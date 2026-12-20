@@ -1,7 +1,7 @@
 /**
  * Child HUD geometry (PRODUCT_SPEC §8) — pure, unit-tested in `__tests__/hudLayout.test.ts`.
  *
- * The four vertical metric bars (Hrana, Voda, Energija, Čistoča) must fit between the
+ * The four vertical metric bars (Hrana, Voda, Gibanje, Čistoča) must fit between the
  * glass header card and the bottom action dock on every phone, from an iPhone SE
  * (667 pt, no notch) to a Pro Max (932 pt). Before 2026-10-05 the column had a fixed
  * `top: 130` and 100 pt tracks (~750 pt for the column) — the 4th bar and its "100%"

@@ -22,7 +22,7 @@
     "metrics": {
       "hunger": "Hrana",
       "thirst": "Voda",
-      "energy": "Energija",
+      "energy": "Gibanje",
       "hygiene": "Čistoča"
     },
     "metricA11y": "{{label}} {{value}}%",
@@ -184,7 +184,7 @@
   "walk": {
     "title": "Sprehod",
     "steps": "{{steps}} / {{goal}} korakov",
-    "energy": "Energija {{pct}} %",
+    "energy": "Gibanje {{pct}} %",
     "mine": "Tvoji koraki danes: {{steps}}",
     "fromFetch": "Od tega iz igre z žogo: {{steps}}",
     "goalReached": "Bravo! Današnji sprehod je opravljen.",
