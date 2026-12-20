@@ -145,6 +145,9 @@
     "buy": "Abonnieren: {{title}} ({{price}})",
     "restore": "Käufe wiederherstellen",
     "unavailable": "Ein Kauf ist gerade nicht möglich. Bitte später erneut versuchen.",
-    "waiting": "Kauf abgeschlossen. Wir bestätigen Ihr Abo, das kann einen Moment dauern."
+    "waiting": "Kauf abgeschlossen. Wir bestätigen Ihr Abo, das kann einen Moment dauern.",
+    "terms": "Das Abo verlängert sich automatisch um denselben Zeitraum zum selben Preis, bis Sie es mindestens 24 Stunden vor Ende des Zeitraums kündigen. Kündigen Sie es in den Abo-Einstellungen von App Store oder Google Play.",
+    "termsLink": "Nutzungsbedingungen",
+    "privacyLink": "Datenschutz"
   }
 }

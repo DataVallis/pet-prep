@@ -145,6 +145,9 @@
     "buy": "Subscribe: {{title}} ({{price}})",
     "restore": "Restore purchases",
     "unavailable": "Purchasing is not possible right now. Please try again later.",
-    "waiting": "Purchase complete. We are confirming your subscription, this can take a moment."
+    "waiting": "Purchase complete. We are confirming your subscription, this can take a moment.",
+    "terms": "The subscription renews automatically for the same period at the same price until you cancel it at least 24 hours before the period ends. Cancel it in your App Store or Google Play subscription settings.",
+    "termsLink": "Terms of use",
+    "privacyLink": "Privacy"
   }
 }

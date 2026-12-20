@@ -13,20 +13,25 @@ use Illuminate\Support\Facades\Log;
  * (called by RevenueCatWebhookService inside its transaction, family row locked). One row per
  * family = the latest state:
  *
- *  - INITIAL_PURCHASE, RENEWAL, PRODUCT_CHANGE, UNCANCELLATION, SUBSCRIPTION_EXTENDED,
- *    NON_RENEWING_PURCHASE → access until `expiration_at_ms` (granted);
+ *  - INITIAL_PURCHASE, RENEWAL, UNCANCELLATION, SUBSCRIPTION_EXTENDED, NON_RENEWING_PURCHASE,
+ *    REFUND_REVERSED → access until `expiration_at_ms` (granted);
+ *  - PRODUCT_CHANGE → recorded only (its `product_id` is the OLD product; the next RENEWAL /
+ *    INITIAL_PURCHASE carries the new product and expiry — RevenueCat's advice, QA #M6-P05 M3);
  *  - CANCELLATION → no renewal; access stays until the expiry — except a refund
- *    (`cancel_reason` CUSTOMER_SUPPORT), which ends it now (revoked);
+ *    (`cancel_reason` CUSTOMER_SUPPORT), which ends it now (revoked); a REFUND event likewise;
  *  - EXPIRATION → ends at `expiration_at_ms` (or now) (revoked);
  *  - BILLING_ISSUE and anything else → recorded only (RevenueCat's grace period arrives as a
  *    later event with a new expiry).
  *
- * Out of order: an event older than the one that last changed the row (`event_timestamp_ms`)
- * changes nothing. Data of the real pets is never touched here — only access (RealPetAccess).
+ * Guards: an event older than the one that last changed the row (`event_timestamp_ms`) changes
+ * nothing; an ending event (EXPIRATION / non-refund CANCELLATION) of ANOTHER store subscription
+ * (`original_transaction_id` differs) or whose expiry is earlier than the stored one (a replaced
+ * plan, another parent's lapsed subscription) changes nothing (QA M2). Data of the real pets is
+ * never touched here — only access (RealPetAccess).
  */
 class RealPetSubscriptionService
 {
-    private const EXTENDING = ['INITIAL_PURCHASE', 'RENEWAL', 'PRODUCT_CHANGE', 'UNCANCELLATION', 'SUBSCRIPTION_EXTENDED', 'NON_RENEWING_PURCHASE'];
+    private const EXTENDING = ['INITIAL_PURCHASE', 'RENEWAL', 'UNCANCELLATION', 'SUBSCRIPTION_EXTENDED', 'NON_RENEWING_PURCHASE', 'REFUND_REVERSED'];
 
     /**
      * @param  array<string, mixed>  $event
@@ -38,6 +43,14 @@ class RealPetSubscriptionService
         $row = RealPetSubscription::where('family_id', $family->id)->first();
         if ($row !== null && $row->last_event_at !== null && $eventAt->lessThan($row->last_event_at)) {
             Log::info('RealPetSubscription: older event ignored', ['family_id' => $family->id, 'type' => $type]);
+
+            return PurchaseEventOutcome::Recorded;
+        }
+
+        $refund = $type === 'REFUND' || ($type === 'CANCELLATION' && strtoupper((string) ($event['cancel_reason'] ?? '')) === 'CUSTOMER_SUPPORT');
+        $ending = $type === 'EXPIRATION' || ($type === 'CANCELLATION' && ! $refund);
+        if ($ending && $row !== null && $this->otherSubscription($row, $event, $expires)) {
+            Log::info('RealPetSubscription: ending event of another / replaced subscription ignored', ['family_id' => $family->id, 'type' => $type]);
 
             return PurchaseEventOutcome::Recorded;
         }
@@ -54,13 +67,13 @@ class RealPetSubscriptionService
                 'will_renew' => $type !== 'NON_RENEWING_PURCHASE',
             ];
             $outcome = PurchaseEventOutcome::Granted;
+        } elseif ($refund) {
+            // A refund: access ends now (never later than the store said).
+            $fields['will_renew'] = false;
+            $fields['expires_at'] = $expires !== null && $expires->lessThan(now()) ? $expires : now();
+            $outcome = PurchaseEventOutcome::Revoked;
         } elseif ($type === 'CANCELLATION') {
             $fields['will_renew'] = false;
-            if (strtoupper((string) ($event['cancel_reason'] ?? '')) === 'CUSTOMER_SUPPORT') {
-                // A refund: access ends now (never later than the store said).
-                $fields['expires_at'] = $expires !== null && $expires->lessThan(now()) ? $expires : now();
-                $outcome = PurchaseEventOutcome::Revoked;
-            }
         } elseif ($type === 'EXPIRATION') {
             $fields['will_renew'] = false;
             $fields['expires_at'] = $expires !== null && $expires->lessThan(now()) ? $expires : now();
@@ -97,6 +110,22 @@ class RealPetSubscriptionService
         $row->forceFill(['family_id' => $to->id])->save();
 
         return 1;
+    }
+
+    /**
+     * The ending event is about a different store subscription than the stored one, or about an
+     * earlier period than the stored expiry.
+     *
+     * @param  array<string, mixed>  $event
+     */
+    private function otherSubscription(RealPetSubscription $row, array $event, ?Carbon $expires): bool
+    {
+        $original = self::str($event['original_transaction_id'] ?? null);
+        if ($original !== null && $row->original_transaction_id !== null && $original !== $row->original_transaction_id) {
+            return true;
+        }
+
+        return $expires !== null && $row->expires_at !== null && $expires->lessThan($row->expires_at);
     }
 
     private static function ms(mixed $ms): ?Carbon

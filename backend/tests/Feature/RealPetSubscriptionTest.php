@@ -1,19 +1,23 @@
 <?php
 
 use App\Enums\RealPetMode;
+use App\Jobs\SendRealPetPush;
 use App\Models\Family;
 use App\Models\PurchaseEvent;
 use App\Models\RealPet;
+use App\Models\RealPetReminder;
 use App\Models\RealPetSubscription;
 use App\Models\RealPetTask;
 use App\Models\User;
 use App\Services\AccountExportService;
 use App\Services\AppSettingsService;
 use App\Services\FamilyService;
+use App\Services\RealPet\RealPetPushService;
 use App\Services\RealPet\RealPetService;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
 
 use function Pest\Laravel\deleteJson;
@@ -169,6 +173,68 @@ describe('gate on', function () {
         Carbon::setTestNow(Carbon::parse('2026-12-14 09:00:01', 'UTC'));
         rpsAs($parent);
         getJson('/api/parent/real-pets')->assertJsonPath('access', 'lapsed');
+    });
+
+    it('a REFUND event ends access now; REFUND_REVERSED gives it back', function () {
+        [$parent] = rpsFamily();
+        rpsEvent($parent, 'INITIAL_PURCHASE', '2027-01-14 09:00:00');
+        expect(rpsEvent($parent, 'REFUND', '2027-01-14 09:00:00'))->toBe('revoked');
+        Carbon::setTestNow(Carbon::parse('2026-12-14 09:00:01', 'UTC'));
+        rpsAs($parent);
+        getJson('/api/parent/real-pets')->assertJsonPath('access', 'lapsed');
+
+        expect(rpsEvent($parent, 'REFUND_REVERSED', '2027-01-14 09:00:00'))->toBe('granted');
+        rpsAs($parent);
+        getJson('/api/parent/real-pets')->assertJsonPath('access', 'subscribed');
+    });
+
+    it('PRODUCT_CHANGE is recorded only — the next renewal carries the new product', function () {
+        [$parent, , $family] = rpsFamily();
+        rpsEvent($parent, 'INITIAL_PURCHASE', '2027-01-14 09:00:00');
+        expect(rpsEvent($parent, 'PRODUCT_CHANGE', '2027-01-14 09:00:00', ['new_product_id' => 'petprep_real_pet_yearly']))->toBe('recorded');
+        expect(RealPetSubscription::where('family_id', $family->id)->first())
+            ->product_id->toBe('petprep_real_pet_monthly')
+            ->expires_at->toDateTimeString()->toBe('2027-01-14 09:00:00');
+    });
+
+    it('an EXPIRATION of a replaced plan or another subscription never locks a paying family', function () {
+        [$parent, , $family] = rpsFamily();
+        rpsEvent($parent, 'INITIAL_PURCHASE', '2027-12-14 09:00:00', ['product_id' => 'petprep_real_pet_yearly']);
+        Carbon::setTestNow(Carbon::parse('2026-12-14 10:00:00', 'UTC'));
+        // the replaced monthly plan ends (earlier expiry), then another parent's subscription (other transaction)
+        expect(rpsEvent($parent, 'EXPIRATION', '2026-12-14 09:30:00'))->toBe('recorded');
+        expect(rpsEvent($parent, 'EXPIRATION', '2027-12-14 09:00:00', ['original_transaction_id' => 'otx-other']))->toBe('recorded');
+        rpsAs($parent);
+        getJson('/api/parent/real-pets')->assertJsonPath('access', 'subscribed');
+        expect(RealPetSubscription::where('family_id', $family->id)->first()->isActive())->toBeTrue();
+    });
+
+    it('a repeated event id changes nothing the second time', function () {
+        [$parent] = rpsFamily();
+        $body = ['event' => [
+            'id' => 'evt-dup', 'type' => 'INITIAL_PURCHASE', 'app_user_id' => (string) $parent->id, 'aliases' => [],
+            'product_id' => 'petprep_real_pet_monthly', 'store' => 'APP_STORE', 'environment' => 'PRODUCTION',
+            'expiration_at_ms' => Carbon::parse('2027-01-14 09:00:00', 'UTC')->getTimestampMs(),
+            'event_timestamp_ms' => Carbon::now()->getTimestampMs(),
+        ]];
+        app('auth')->forgetGuards();
+        postJson('/api/webhooks/revenuecat', $body, ['Authorization' => 'Bearer '.RPS_SECRET])->assertOk();
+        postJson('/api/webhooks/revenuecat', $body, ['Authorization' => 'Bearer '.RPS_SECRET])->assertOk();
+        expect(PurchaseEvent::where('event_id', 'evt-dup')->count())->toBe(1)->and(RealPetSubscription::count())->toBe(1);
+    });
+
+    it('subscribed → the child may tick; lapsed → no push reminders', function () {
+        [$parent, $child, $family, $pet] = rpsFamily();
+        rpsEvent($parent, 'INITIAL_PURCHASE', '2027-01-14 09:00:00');
+        rpsAs($child);
+        getJson('/api/child/real-pets')->assertJsonPath('can_tick', true);
+
+        config(['push.enabled' => true]);
+        RealPetReminder::create(['real_pet_id' => $pet->id, 'kind' => 'vaccination', 'next_due_on' => '2027-01-20']);
+        Carbon::setTestNow(Carbon::parse('2027-01-20 09:00:00', 'UTC'));
+        Queue::fake([SendRealPetPush::class]);
+        expect(app(RealPetPushService::class)->processDue()['health'])->toBe(0);
+        Queue::assertNothingPushed();
     });
 
     it('an older event never undoes a newer one; an expiration without a subscription creates nothing', function () {

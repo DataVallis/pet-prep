@@ -240,11 +240,13 @@ export function readRealPetDetail(data: unknown): RealPetDetail | null {
 }
 
 /** `GET /api/child/real-pets` (and every child tick answer). */
-export function readChildRealPets(data: unknown): { enabled: boolean; pets: ChildRealPet[] } {
+export function readChildRealPets(data: unknown): { enabled: boolean; canTick: boolean; pets: ChildRealPet[] } {
   const o = obj(data);
-  if (!o || o.enabled !== true) return { enabled: false, pets: [] };
+  if (!o || o.enabled !== true) return { enabled: false, canTick: false, pets: [] };
   return {
     enabled: true,
+    // M6-P05: false = the family's subscription is not running (an older server → true).
+    canTick: o.can_tick !== false,
     pets: list(o.pets)
       .filter((p) => typeof p.id === 'number')
       .map((p) => ({

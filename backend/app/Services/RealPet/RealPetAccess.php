@@ -57,14 +57,30 @@ class RealPetAccess
      */
     public function subscriptionPayload(Family $family): ?array
     {
+        $full = $this->exportPayload($family);
+
+        return $full === null ? null : array_intersect_key($full, array_flip(['product_id', 'store', 'expires_at', 'will_renew', 'active']));
+    }
+
+    /**
+     * Everything stored about the family's subscription (GDPR export).
+     *
+     * @return array{product_id: string, store: string|null, environment: string|null, original_transaction_id: string|null, expires_at: string|null, will_renew: bool, active: bool, last_event_at: string|null, last_event_type: string|null}|null
+     */
+    public function exportPayload(Family $family): ?array
+    {
         $subscription = RealPetSubscription::where('family_id', $family->id)->first();
 
         return $subscription === null ? null : [
             'product_id' => $subscription->product_id,
             'store' => $subscription->store,
+            'environment' => $subscription->environment,
+            'original_transaction_id' => $subscription->original_transaction_id,
             'expires_at' => $subscription->expires_at?->toIso8601String(),
             'will_renew' => $subscription->will_renew,
             'active' => $subscription->isActive(),
+            'last_event_at' => $subscription->last_event_at?->toIso8601String(),
+            'last_event_type' => $subscription->last_event_type,
         ];
     }
 

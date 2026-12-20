@@ -149,6 +149,9 @@
     "buy": "Naroči: {{title}} ({{price}})",
     "restore": "Obnovi nakupe",
     "unavailable": "Nakup trenutno ni mogoč. Poskusite kasneje.",
-    "waiting": "Nakup je uspel. Naročnino potrjujemo, to lahko traja nekaj trenutkov."
+    "waiting": "Nakup je uspel. Naročnino potrjujemo, to lahko traja nekaj trenutkov.",
+    "terms": "Naročnina se samodejno podaljša za isto obdobje po isti ceni, dokler je ne prekličete najmanj 24 ur pred koncem obdobja. Prekličete jo v nastavitvah naročnin v App Store ali Google Play.",
+    "termsLink": "Pogoji uporabe",
+    "privacyLink": "Zasebnost"
   }
 }

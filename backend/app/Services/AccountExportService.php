@@ -168,7 +168,7 @@ class AccountExportService
             // M6-P02 »Moj pravi ljubljenček«: the family's real pets with tasks, ticks, reminders and log.
             'real_pets' => app(RealPetService::class)->exportFor($family),
             // M6-P05: the family's »Moj pravi ljubljenček« subscription state (null = none).
-            'real_pet_subscription' => app(RealPetAccess::class)->subscriptionPayload($family),
+            'real_pet_subscription' => app(RealPetAccess::class)->exportPayload($family),
             // M6-W02 »Želje«: the family's item purchases (store product, when, which pet).
             'wish_purchases' => DB::table('wish_credits')->where('family_id', $family->id)->orderBy('purchased_at')->orderBy('id')
                 ->get(['product_id', 'item_key', 'store', 'purchased_at', 'pet_id', 'assigned_at', 'revoked_at'])

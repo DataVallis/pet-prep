@@ -223,4 +223,18 @@ describe('ChildRealPetSheet', () => {
     expect(m.setChildRealPetTask).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId('child-real-pet-error')).toBeTruthy();
   });
+
+  it('M6-P05: says ticking is paused (never a word about buying) when the family\'s subscription is not running', async () => {
+    m.getChildRealPets.mockResolvedValue({
+      enabled: true,
+      can_tick: false,
+      pets: [{ id: 7, name: 'Max', species: 'dog', streak_days: 0, tasks: [{ id: 1, kind: 'water', done: false, done_by_me: false }] }],
+    });
+    renderWithQuery(<ChildRealPetSheet visible onClose={jest.fn()} />);
+    await flush();
+
+    expect(screen.getByTestId('child-real-pet-paused').props.children).toBe('Odkljukavanje je trenutno ustavljeno. Vprašaj starša.');
+    fireEvent.press(screen.getByTestId('child-real-pet-task-1'));
+    expect(m.setChildRealPetTask).not.toHaveBeenCalled();
+  });
 });

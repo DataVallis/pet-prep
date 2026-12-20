@@ -7,7 +7,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { ActivityIndicator, BackHandler, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import { Check, ChevronLeft, Plus, X } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -26,6 +26,7 @@ import {
 } from '@/hooks/queries/useRealPetQueries';
 import { purchaseOutcomeMessage, restoreOutcomeMessage, restorePurchases, type RestoreOutcome } from '@/modules/purchases';
 import { useQueryClient } from '@tanstack/react-query';
+import { privacyUrl, termsUrl } from '@/modules/auth/signup';
 import {
   canWriteRealPet,
   errorText,
@@ -530,7 +531,6 @@ function WalksSection({ pet }: { pet: RealPetDetail }) {
   );
 }
 
-/** M6-P04: the parents' push reminders for this pet (health due today, streak) — on by default. */
 /**
  * M6-P05: the »Moj pravi ljubljenček« subscription — shown only when the server's gate is on
  * (`access` ≠ preview): the store products to subscribe (read-only until then / after a lapse,
@@ -604,6 +604,18 @@ function SubscriptionCard({ list }: { list: RealPetList }) {
           />
         ))
       )}
+      {/* App Store 3.1.2: what renews, how to cancel, terms and privacy — before the purchase. */}
+      <Text style={styles.small} testID="real-pet-subscription-terms">
+        {t('realPet:subscription.terms')}
+      </Text>
+      <View style={styles.chips}>
+        <Pressable onPress={() => void Linking.openURL(termsUrl())} accessibilityRole="link" testID="real-pet-subscription-terms-link">
+          <Text style={styles.link}>{t('realPet:subscription.termsLink')}</Text>
+        </Pressable>
+        <Pressable onPress={() => void Linking.openURL(privacyUrl())} accessibilityRole="link" testID="real-pet-subscription-privacy-link">
+          <Text style={styles.link}>{t('realPet:subscription.privacyLink')}</Text>
+        </Pressable>
+      </View>
       <SecondaryButton label={t('realPet:subscription.restore')} onPress={() => void restore()} testID="real-pet-subscription-restore" />
       {resultText && <Text style={styles.muted}>{resultText}</Text>}
       {restored && <Text style={styles.muted}>{restoreOutcomeMessage(restored)}</Text>}
@@ -611,6 +623,7 @@ function SubscriptionCard({ list }: { list: RealPetList }) {
   );
 }
 
+/** M6-P04: the parents' push reminders for this pet (health due today, streak) — on by default. */
 function PushSection({ pet }: { pet: RealPetDetail }) {
   const update = useRealPetWrite((on: boolean) => api.updateRealPet(pet.id, { reminders_enabled: on }));
   const [error, setError] = useState<FormError | null>(null);
@@ -775,6 +788,7 @@ const styles = StyleSheet.create({
   body: { fontSize: 15, lineHeight: 21, color: C.text },
   muted: { fontSize: 14, color: C.muted },
   small: { fontSize: 12, color: C.muted },
+  link: { fontSize: 13, color: C.accent, textDecorationLine: 'underline' },
   label: { fontSize: 13, fontWeight: '600', color: C.muted },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: {
