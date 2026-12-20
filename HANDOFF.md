@@ -210,6 +210,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-20 (thread session, opus, `claude/project-thread-qq2j8m`, copy: »Zehá« in the vet quiz)
+- David: the vet-lesson quiz answer »Zehá« must be plain »Zeha«. Fixed in `config/vet_lessons.php`; searched all SL texts (backend config / lang / seeders / data, app `locales/sl`) for accent marks Slovenian doesn't use and also fixed »ko jé ali pije« → »ko je ali pije« in `wishes.json` (two parent hints). Rule: Slovenian copy uses no stress/accent marks. Server text with the next deploy, app text with the next OTA. Next: none.
+
 ### 2026-12-20 (thread session, opus, `claude/project-thread-koa6gx`, copy: vet lesson retry wait)
 - David found »Imaš 3 poskuse, med njimi vsaj uro.« on the Okrevanje card unclear. `recovery.lessonIntro` now says the rule plainly in SL / EN / DE: 3 tries, wait at least one hour before trying again (rule unchanged: `vet_lessons.attempt_gap_minutes` = 60). Copy only, reaches phones with the next OTA. Next: none.
 
