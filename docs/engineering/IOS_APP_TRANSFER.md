@@ -1,7 +1,7 @@
 # Prenos iOS aplikacije PetPrep na drug Apple Developer račun
 
 > Stanje: načrt 26. 11. 2026 (Claude, klepet brez repozitorija); 7. 12. 2026 v repozitoriju, A4 / C3 kot ukaza `apple:transfer-prepare` / `apple:transfer-complete`. Iz: Data Vallis d.o.o. (Team ID `4345XU4MU8`) → račun »David Tacer s.p.« (Team ID **`48KD9937DT`**, David 8. 12. 2026).
-> **Stanje 21. 12. 2026: prenos SPREJET** — aplikacija je na ekipi `48KD9937DT` (ascAppId `6818167116`). Narejeno v EAS isti dan: C1 push ključ `N3TSZSUQY7`, C4 certifikat (velja do 21. 12. 2027) + profil `2V6T734K2T`, ključ App Store Connect API za oddajo `7Q89DN4BLN` (issuer `9815e2a3-539d-4d7a-ace3-9b335a8511d6`). Push na telefon z novim ključem še ni preverjen. C3 narejen (ključ `2Z676BNQ7L`, `Migrated: 1`). Odprto: C2, C6 (4.2.1), C7, App Privacy (E), D.
+> **Stanje 21. 12. 2026: prenos SPREJET** — aplikacija je na ekipi `48KD9937DT` (ascAppId `6818167116`). Narejeno v EAS isti dan: C1 push ključ `N3TSZSUQY7`, C4 certifikat (velja do 21. 12. 2027) + profil `2V6T734K2T`, ključ App Store Connect API za oddajo `7Q89DN4BLN` (issuer `9815e2a3-539d-4d7a-ace3-9b335a8511d6`). Push na telefon z novim ključem še ni preverjen. C3 narejen (ključ `2Z676BNQ7L`, `Migrated: 1`). C2 narejen (RevenueCat ključa `5TW9343XCK` in `Q6A599MRNS`), App Privacy (E) objavljen. Odprto: C6 (4.2.1), C7, D.
 > David 7. 12.: prenos zdaj, aplikacija še ni javna; status trgovca (DSA) novega računa je še »In Review« (sprejeto). Ostane na s.p.; RevenueCat isti projekt, samo novi ključi. Gradnja 4.1.9 **po** prenosu, z novo ekipo.
 > David 26. 11.: aplikacija je bila že izdana v App Store, zato je pravi prenos (App Transfer) mogoč.
 > Bundle ID, Apple ID aplikacije, ocene, izdelki za nakup in Expo / EAS projekt ostanejo isti. Zamenja se Apple ekipa (Team ID) in z njo vsi ključi.
@@ -53,9 +53,9 @@
 3. expo.dev → *Credentials*: izbriši nabor poverilnic stare ekipe za ta bundle ID.
 4. Posodobi `HANDOFF.md`, `ROADMAP.md` (Key ID / Team ID), `PRODUCTION_ENV.md`, pravne strani in opise, kjer je naveden prodajalec.
 
-## E. App Privacy (popraviti v novem računu)
+## E. App Privacy (objavljeno 21. 12. 2026)
 
-V App Store Connect piše »Data Not Collected«, kar ne drži. Predlog po Applovih definicijah (»collect« = podatek gre z naprave in ga hranimo), politiki zasebnosti in kodi, 21. 12. 2026; oddati ga mora David. **Sledenje (tracking): povsod Ne.**
+Prej je pisalo »Data Not Collected«, kar ni držalo. Odgovori po Applovih definicijah (»collect« = podatek gre z naprave in ga hranimo), politiki zasebnosti in kodi; David potrdil 21. 12. 2026. Ob novi vrsti podatkov v aplikaciji tabelo in App Store Connect dopolni. **Sledenje (tracking): povsod Ne.**
 
 | Vrsta | Kaj pri nas | Namen | Povezano z uporabnikom |
 |---|---|---|---|
