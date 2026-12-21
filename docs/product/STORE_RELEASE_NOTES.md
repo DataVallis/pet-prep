@@ -4,6 +4,149 @@ One section per store version, newest first. Paste into **App Store Connect → 
 
 Rules: facts only (no planned features), no child personal data, iOS and Android notes differ only where a change is platform-specific (Health Connect = Android). Character counts are checked with a script (Unicode code points, as both consoles count).
 
+## 4.2.1 — first iOS build after the transfer to the s.p. account (prepared 2026-12-21, not yet built)
+
+**Why a store build:** the iOS app moved to team `48KD9937DT` (`docs/engineering/IOS_APP_TRANSFER.md` C6). The new signing team cannot read the old keychain, so everybody on iOS signs in once more. The version change also changes both native fingerprints: after the merge the live 4.2.0 gets no OTA, on Android until a 4.2.1 Android build ships.
+
+**Google Play:** use the last bullet only (no new sign-in on Android).
+
+### App Store — What's New
+
+**English** — en-US
+
+```
+What's new in 4.2.1
+• Please sign in again once after this update: parents with their usual sign-in, children with a new 6-digit code from a parent.
+• Your pets, scores and purchases stay as they are.
+• Small fixes and improvements.
+```
+
+**Slovenščina** — sl
+
+```
+Novo v 4.2.1
+• Po tej posodobitvi se enkrat znova prijavite: starši kot običajno, otroci z novo 6-mestno kodo, ki jo ustvari starš.
+• Ljubljenčki, ocene in nakupi ostanejo, kot so.
+• Manjši popravki in izboljšave.
+```
+
+**Deutsch** — de-DE
+
+```
+Neu in 4.2.1
+• Bitte melden Sie sich nach diesem Update einmal neu an: Eltern wie gewohnt, Kinder mit einem neuen 6-stelligen Code von einem Elternteil.
+• Haustiere, Punktestände und Käufe bleiben erhalten.
+• Kleine Fehlerbehebungen und Verbesserungen.
+```
+
+**Français** — fr-FR
+
+```
+Nouveautés de la version 4.2.1
+• Après cette mise à jour, reconnectez-vous une fois : les parents comme d'habitude, les enfants avec un nouveau code à 6 chiffres créé par un parent.
+• Vos animaux, scores et achats sont conservés.
+• Petites corrections et améliorations.
+```
+
+**Español** — es-ES
+
+```
+Novedades de la versión 4.2.1
+• Tras esta actualización, vuelve a iniciar sesión una vez: los padres como siempre y los niños con un nuevo código de 6 dígitos creado por uno de los padres.
+• Tus mascotas, puntuaciones y compras se mantienen.
+• Pequeñas correcciones y mejoras.
+```
+
+**Italiano** — it
+
+```
+Novità della versione 4.2.1
+• Dopo questo aggiornamento accedi di nuovo una volta: i genitori come al solito, i bambini con un nuovo codice a 6 cifre creato da un genitore.
+• Animali, punteggi e acquisti restano invariati.
+• Piccole correzioni e miglioramenti.
+```
+
+**Português** — pt-PT
+
+```
+Novidades da versão 4.2.1
+• Depois desta atualização, inicie sessão novamente uma vez: os pais como habitualmente, as crianças com um novo código de 6 dígitos criado por um dos pais.
+• Os animais, as pontuações e as compras mantêm-se.
+• Pequenas correções e melhorias.
+```
+
+**Nederlands** — nl-NL
+
+```
+Nieuw in 4.2.1
+• Log na deze update één keer opnieuw in: ouders zoals gewoonlijk, kinderen met een nieuwe 6-cijferige code van een ouder.
+• Je huisdieren, scores en aankopen blijven behouden.
+• Kleine verbeteringen en oplossingen.
+```
+
+**Polski** — pl
+
+```
+Co nowego w wersji 4.2.1
+• Po tej aktualizacji zaloguj się raz ponownie: rodzice jak zwykle, dzieci nowym 6-cyfrowym kodem utworzonym przez rodzica.
+• Zwierzaki, wyniki i zakupy pozostają bez zmian.
+• Drobne poprawki i ulepszenia.
+```
+
+**Čeština** — cs
+
+```
+Novinky ve verzi 4.2.1
+• Po této aktualizaci se jednou znovu přihlaste: rodiče jako obvykle, děti novým 6místným kódem od rodiče.
+• Mazlíčci, skóre i nákupy zůstávají zachovány.
+• Drobné opravy a vylepšení.
+```
+
+**Hrvatski** — hr
+
+```
+Novo u verziji 4.2.1
+• Nakon ovog ažuriranja jednom se ponovno prijavite: roditelji kao i obično, djeca novim 6-znamenkastim kodom koji izradi roditelj.
+• Ljubimci, rezultati i kupnje ostaju isti.
+• Manji ispravci i poboljšanja.
+```
+
+**Svenska** — sv
+
+```
+Nytt i 4.2.1
+• Logga in en gång till efter uppdateringen: föräldrar som vanligt, barn med en ny 6-siffrig kod från en förälder.
+• Husdjur, poäng och köp finns kvar.
+• Små rättningar och förbättringar.
+```
+
+**Dansk** — da
+
+```
+Nyt i 4.2.1
+• Log ind igen én gang efter opdateringen: forældre som normalt, børn med en ny 6-cifret kode fra en forælder.
+• Kæledyr, point og køb bevares.
+• Små rettelser og forbedringer.
+```
+
+**Suomi** — fi
+
+```
+Uutta versiossa 4.2.1
+• Kirjaudu kerran uudelleen tämän päivityksen jälkeen: vanhemmat tavalliseen tapaan, lapset vanhemman luomalla uudella 6-numeroisella koodilla.
+• Lemmikit, pisteet ja ostokset säilyvät.
+• Pieniä korjauksia ja parannuksia.
+```
+
+**Norsk bokmål** — no
+
+```
+Nytt i 4.2.1
+• Logg inn på nytt én gang etter oppdateringen: foreldre som vanlig, barn med en ny 6-sifret kode fra en forelder.
+• Kjæledyr, poeng og kjøp beholdes.
+• Små rettelser og forbedringer.
+```
+
 ## 4.1.9 — security + parent check + 7-day trial store build (prepared 2026-12-06, trial lines added 2026-12-08, not yet submitted)
 
 **Why a store build:** PR #1772 (security audit 2026-11-25) made store builds HTTPS-only (iOS `NSAllowsArbitraryLoads: false`; Android cleartext only in development builds via `withCleartextForDev` in `app.config.ts`). That is a native change → both native fingerprints change → **no OTA reaches the 4.1.8 store builds** until 4.1.9 is installed. Everything merged after #1772 that touches `mobile/` (e.g. #1781 dog cuddle sound, the Health Connect parent check) reaches phones only with this build or OTA on top of it.
