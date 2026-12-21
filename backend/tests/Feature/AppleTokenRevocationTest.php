@@ -241,8 +241,8 @@ describe('AppleClientSecret', function () {
         $claims = json_decode(RsaJwt::base64UrlDecode($p), true);
         $raw = RsaJwt::base64UrlDecode($s);
 
-        expect($header)->toBe(['alg' => 'ES256', 'kid' => 'Z8WR3WL68G'])
-            ->and($claims['iss'])->toBe('4345XU4MU8')
+        expect($header)->toBe(['alg' => 'ES256', 'kid' => '2Z676BNQ7L'])
+            ->and($claims['iss'])->toBe('48KD9937DT')
             ->and($claims['sub'])->toBe('com.datavallis.petprep')
             ->and($claims['aud'])->toBe('https://appleid.apple.com')
             ->and($claims['iat'])->toBe(now()->getTimestamp())

@@ -163,8 +163,8 @@ return [
         // the private key (.p8) is a SECRET — base64 of the whole file (one line)
         // or raw PEM with `\n` escapes. Without it revocation is skipped (logged),
         // the deletion itself still succeeds.
-        'team_id' => env('APPLE_TEAM_ID', '4345XU4MU8'),
-        'key_id' => env('APPLE_KEY_ID', 'Z8WR3WL68G'),
+        'team_id' => env('APPLE_TEAM_ID', '48KD9937DT'),
+        'key_id' => env('APPLE_KEY_ID', '2Z676BNQ7L'),
         'private_key' => env('APPLE_SIGN_IN_PRIVATE_KEY'),
         // client_id of the token / revoke calls = the iOS bundle id (empty → the
         // first of `audiences`, else com.datavallis.petprep).
