@@ -37,6 +37,8 @@
         <!-- Stage image »looks older« check (David 2026-11-28, production default shadow): off for the suite; StageImageAgeingTest switches it on. -->
         <env name="AI_QUALITY_STAGE_MODE" value="off"/>
         <env name="AI_QUALITY_VISION_ENABLED" value="false"/>
+        <!-- No DNS from the suite; EmailDomainTest covers the lookup with a fake. -->
+        <env name="EMAIL_SIGNUPS_CHECK_DNS" value="false"/>
         <env name="PUSH_ENABLED" value="false"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>

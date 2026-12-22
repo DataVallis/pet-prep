@@ -61,7 +61,7 @@ function vssRegister(array $overrides = [], string $ip = '198.51.100.160'): Test
     test()->withHeaders(['Authorization' => ''])->withServerVariables(['REMOTE_ADDR' => $ip]);
 
     return postJson('/api/register', array_merge([
-        'name' => 'Mama Ana', 'email' => 'ana@example.com', 'password' => 'Varno1Geslo',
+        'name' => 'Mama Ana', 'email' => 'ana@petprep-test.si', 'password' => 'Varno1Geslo',
         'password_confirmation' => 'Varno1Geslo', 'timezone' => 'Europe/Ljubljana', 'accept_terms' => true,
         'acquisition_source' => 'ad', 'acquisition_detail' => 'FB-1',
     ], $overrides));
@@ -78,7 +78,7 @@ function vssWriteAll(User $parent): array
     patchJson('/api/parent/settings', ['acquisition_source' => 'instagram'])->assertOk();
     postJson('/api/parent/dashboard-opened', ['trigger' => 'launch'])->assertNoContent();
     postJson('/api/parent/phase2-interest/viewed')->assertNoContent();
-    $status = postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => 'p'.$parent->id.'@example.com'])->status();
+    $status = postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => 'p'.$parent->id.'@petprep-test.si'])->status();
 
     return [
         'acquisition' => $parent->fresh()->acquisition_source,
@@ -104,7 +104,7 @@ describe('modes × endpoints', function () {
         expect(EmailContact::count())->toBe(0);
 
         vssRegister()->assertCreated();
-        expect(User::where('email', 'ana@example.com')->value('acquisition_source'))->toBeNull();
+        expect(User::where('email', 'ana@petprep-test.si')->value('acquisition_source'))->toBeNull();
         getJson('/api/app-features')->assertOk()->assertExactJson(['validation_signals_signup' => false]);
     });
 
@@ -124,7 +124,7 @@ describe('modes × endpoints', function () {
 
         // A brand-new account is never on the list: the sign-up answer is ignored, the picker stays hidden.
         vssRegister()->assertCreated();
-        expect(User::where('email', 'ana@example.com')->value('acquisition_source'))->toBeNull();
+        expect(User::where('email', 'ana@petprep-test.si')->value('acquisition_source'))->toBeNull();
         getJson('/api/app-features')->assertOk()->assertJsonPath('validation_signals_signup', false);
     });
 
@@ -166,7 +166,7 @@ describe('modes × endpoints', function () {
 
         getJson('/api/app-features')->assertOk()->assertExactJson(['validation_signals_signup' => true]);
         vssRegister()->assertCreated();
-        expect(User::where('email', 'ana@example.com')->value('acquisition_source'))->toBe('ad');
+        expect(User::where('email', 'ana@petprep-test.si')->value('acquisition_source'))->toBe('ad');
     });
 });
 
@@ -175,7 +175,7 @@ describe('withdrawal and switching off', function () {
         $parent = User::factory()->parent()->create();
         vssSet(ValidationSignalsMode::TestFamilies, [$parent->id]);
         vssAs($parent);
-        postJson('/api/parent/phase2-interest', ['price_choice' => 'monthly_2_99', 'notify' => true, 'email' => 'mama@example.com'])->assertOk();
+        postJson('/api/parent/phase2-interest', ['price_choice' => 'monthly_2_99', 'notify' => true, 'email' => 'mama@petprep-test.si'])->assertOk();
         expect(EmailContact::count())->toBe(1);
         $before = Phase2Interest::sole()->only(['submitted_at', 'first_viewed_at', 'last_viewed_at']);
 
@@ -184,7 +184,7 @@ describe('withdrawal and switching off', function () {
         vssAs($parent);
 
         // A new answer is refused …
-        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => 'mama@example.com'])
+        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => 'mama@petprep-test.si'])
             ->assertUnprocessable()->assertJsonPath('code', 'feature_unavailable');
         // … the withdrawal always works, also with a price sent along (ignored).
         postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => false])->assertOk()->assertExactJson(['status' => 'saved']);
@@ -258,7 +258,7 @@ describe('withdrawal and switching off', function () {
 describe('admin page, audit and cache', function () {
     it('saves the mode with test parents from /admin → Funkcije and audits it', function () {
         $admin = vssAdmin();
-        $tester = User::factory()->parent()->create(['email' => 'tester@example.com']);
+        $tester = User::factory()->parent()->create(['email' => 'tester@petprep-test.si']);
         $this->actingAs($admin);
 
         Livewire::test(FeatureSwitches::class)

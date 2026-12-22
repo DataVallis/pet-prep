@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\EmailSignup;
+use App\Rules\RealEmailAddress;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Validation\Rule;
@@ -40,7 +41,7 @@ class StoreSummaryLeadRequest extends FormRequest
             // Printable ASCII without spaces only: no NUL / control bytes, no quoted local parts with
             // spaces, no non-ASCII — so the address is stored whole and lower-cases the same in PHP
             // and in PostgreSQL (the table's CHECK email = lower(email)).
-            'email' => ['required', 'string', 'max:190', 'regex:/^[\x21-\x7E]+$/', 'email'],
+            'email' => ['bail', 'required', 'string', 'max:190', 'regex:/^[\x21-\x7E]+$/', 'email', new RealEmailAddress],
             // The parent ticked the consent box; without it nothing is stored.
             'consent' => ['required', 'accepted'],
             'consent_version' => ['required', 'string', Rule::in(EmailSignup::LEGACY_CONSENT_VERSIONS)],

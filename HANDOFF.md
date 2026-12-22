@@ -216,6 +216,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-22 (thread session, opus, `claude/project-thread-2j2epm`, M6-S15 fake e-mail addresses refused)
+- David saw `login-monitor@example.com` among the website e-mails. New rule `App\Rules\RealEmailAddress` (reserved / placeholder domains, ~12,700 throw-away domains, domains without mail) on `/api/email-signups`, `/api/summary-leads`, `/api/partner-inquiries` and `/api/parent/phase2-interest`; the website (same branch name in pet-prep-website) checks the same before Klaviyo. Honeypot and per-IP limits existed already.
+- DNS fails open, also when the resolver cannot even find `gmail.com`. Not verified: a live DNS lookup from the production container (the cloud session has no DNS). After the deploy check that a real address passes and one on a made-up domain does not. Switch: `EMAIL_SIGNUPS_CHECK_DNS=false`.
+- Debt: the throw-away list is a copy from 2026-12-22 in both repos (`backend/resources/data/`, `src/data/`); refresh both by hand. The old `example.com` row was not deleted (David can in /admin → E-mails (website)).
+
 ### 2026-12-22 (thread session, opus, `claude/project-thread-dqbvjj`, public launch 25 December)
 - David decided the public launch for 2026-12-25 on both stores. Checked: iOS 4.2.1 is public in the App Store; Google Play has 4.2.0 (18) in production since 2026-12-19 but unpublished by David (his screenshots), so the public page is 404. fal.ai balance −0.12 $, 0 live purchases so far.
 - Website PR pet-prep-website #813 (**not merged, waits for David's OK**): `launchState: "live"`, store buttons on every page (a phone sees its own store), texts in 15 languages. Rollback: revert the PR.

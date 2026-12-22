@@ -61,7 +61,7 @@ function vsRegister(array $overrides = [], string $ip = '198.51.100.140'): TestR
 
     return postJson('/api/register', array_merge([
         'name' => 'Mama Ana',
-        'email' => 'ana@example.com',
+        'email' => 'ana@petprep-test.si',
         'password' => 'Varno1Geslo',
         'password_confirmation' => 'Varno1Geslo',
         'timezone' => 'Europe/Ljubljana',
@@ -100,10 +100,10 @@ function vsOpen(User $parent, string $utc): void
 describe('acquisition source at POST /api/register', function () {
     it('stores the source with its detail for ad / other', function () {
         vsRegister(['acquisition_source' => 'ad', 'acquisition_detail' => '  JESEN-26  '])->assertCreated();
-        vsRegister(['email' => 'b@example.com', 'acquisition_source' => 'other', 'acquisition_detail' => 'Plakat v vrtcu'], '198.51.100.141')->assertCreated();
+        vsRegister(['email' => 'b@petprep-test.si', 'acquisition_source' => 'other', 'acquisition_detail' => 'Plakat v vrtcu'], '198.51.100.141')->assertCreated();
 
-        $ad = User::where('email', 'ana@example.com')->sole();
-        $other = User::where('email', 'b@example.com')->sole();
+        $ad = User::where('email', 'ana@petprep-test.si')->sole();
+        $other = User::where('email', 'b@petprep-test.si')->sole();
         expect($ad->acquisition_source)->toBe('ad')
             ->and($ad->acquisition_detail)->toBe('JESEN-26')
             ->and($ad->acquisition_recorded_at)->not->toBeNull()
@@ -138,11 +138,11 @@ describe('acquisition source at POST /api/register', function () {
 
     it('cuts a long detail to 60 characters and ignores a detail that is not text', function () {
         vsRegister(['acquisition_source' => 'ad', 'acquisition_detail' => str_repeat('a', 80)])->assertCreated();
-        vsRegister(['email' => 'b@example.com', 'acquisition_source' => 'other', 'acquisition_detail' => ['x']], '198.51.100.141')->assertCreated();
+        vsRegister(['email' => 'b@petprep-test.si', 'acquisition_source' => 'other', 'acquisition_detail' => ['x']], '198.51.100.141')->assertCreated();
 
-        expect(User::where('email', 'ana@example.com')->value('acquisition_detail'))->toBe(str_repeat('a', 60))
-            ->and(User::where('email', 'b@example.com')->value('acquisition_source'))->toBe('other')
-            ->and(User::where('email', 'b@example.com')->value('acquisition_detail'))->toBeNull();
+        expect(User::where('email', 'ana@petprep-test.si')->value('acquisition_detail'))->toBe(str_repeat('a', 60))
+            ->and(User::where('email', 'b@petprep-test.si')->value('acquisition_source'))->toBe('other')
+            ->and(User::where('email', 'b@petprep-test.si')->value('acquisition_detail'))->toBeNull();
     });
 
     it('stores nothing for an old app that sends no fields', function () {
@@ -358,7 +358,7 @@ describe('POST /api/parent/phase2-interest', function () {
             ->and(EmailContact::count())->toBe(0);
 
         getJson('/api/parent/dashboard')->assertOk()->assertJsonPath('phase2_interest', ['submitted' => true, 'notify' => false, 'price_choice' => 'monthly_5_99']);
-        postJson('/api/parent/phase2-interest', ['price_choice' => 'monthly_5_99', 'notify' => true, 'email' => 'mama@example.com'])->assertOk();
+        postJson('/api/parent/phase2-interest', ['price_choice' => 'monthly_5_99', 'notify' => true, 'email' => 'mama@petprep-test.si'])->assertOk();
         getJson('/api/parent/dashboard')->assertOk()->assertJsonPath('phase2_interest', ['submitted' => true, 'notify' => true, 'price_choice' => 'monthly_5_99']);
 
         // Another parent of the same family has not answered.
@@ -370,16 +370,16 @@ describe('POST /api/parent/phase2-interest', function () {
     it('puts the e-mail into the unified e-mail store and reuses an existing contact', function () {
         // The same address already left on the website (newsletter).
         app(EmailSignupService::class)->record([
-            'email' => 'ana@example.com', 'consent_version' => '2026-11', 'purpose' => 'newsletter', 'source' => 'real_cost',
+            'email' => 'ana@petprep-test.si', 'consent_version' => '2026-11', 'purpose' => 'newsletter', 'source' => 'real_cost',
         ]);
-        $parent = User::factory()->parent()->create(['email' => 'ana@example.com']);
+        $parent = User::factory()->parent()->create(['email' => 'ana@petprep-test.si']);
         vsAs($parent);
 
-        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => ' Ana@Example.com '])->assertOk();
+        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => ' Ana@Petprep-Test.SI '])->assertOk();
 
         $contact = EmailContact::sole();
         $signup = EmailSignup::where('source', 'app_phase2')->sole();
-        expect($contact->email)->toBe('ana@example.com')
+        expect($contact->email)->toBe('ana@petprep-test.si')
             ->and($contact->signups_count)->toBe(2)
             // The website consent is never replaced by the app checkbox.
             ->and($contact->consent_version)->toBe('2026-11')
@@ -389,7 +389,7 @@ describe('POST /api/parent/phase2-interest', function () {
             ->and(Phase2Interest::sole()->notify)->toBeTrue();
 
         // The same answer again adds no second signup.
-        postJson('/api/parent/phase2-interest', ['price_choice' => 'monthly_2_99', 'notify' => true, 'email' => 'ana@example.com'])->assertOk();
+        postJson('/api/parent/phase2-interest', ['price_choice' => 'monthly_2_99', 'notify' => true, 'email' => 'ana@petprep-test.si'])->assertOk();
         expect(EmailSignup::where('source', 'app_phase2')->count())->toBe(1);
     });
 
@@ -397,13 +397,13 @@ describe('POST /api/parent/phase2-interest', function () {
         $parent = User::factory()->parent()->create();
         vsAs($parent);
 
-        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => 'old@example.com'])->assertOk();
-        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => 'new@example.com'])->assertOk();
+        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => 'old@petprep-test.si'])->assertOk();
+        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => 'new@petprep-test.si'])->assertOk();
 
-        expect(EmailContact::pluck('email')->all())->toBe(['new@example.com'])
+        expect(EmailContact::pluck('email')->all())->toBe(['new@petprep-test.si'])
             ->and(Phase2Interest::sole()->email_signup_id)->toBe(EmailSignup::sole()->id);
 
-        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => false, 'email' => 'new@example.com'])->assertOk();
+        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => false, 'email' => 'new@petprep-test.si'])->assertOk();
 
         $row = Phase2Interest::sole();
         expect(EmailContact::count())->toBe(0)
@@ -419,7 +419,7 @@ describe('POST /api/parent/phase2-interest', function () {
         // No earlier answer: the price is still required.
         postJson('/api/parent/phase2-interest', ['notify' => false])->assertUnprocessable()->assertJsonValidationErrors('price_choice');
 
-        postJson('/api/parent/phase2-interest', ['price_choice' => 'monthly_2_99', 'notify' => true, 'email' => 'mama@example.com'])->assertOk();
+        postJson('/api/parent/phase2-interest', ['price_choice' => 'monthly_2_99', 'notify' => true, 'email' => 'mama@petprep-test.si'])->assertOk();
         $submittedAt = Phase2Interest::sole()->submitted_at;
         $this->travel(2)->hours();
         // `email` is ignored when notify is false (exclude_unless), even an invalid one.
@@ -436,7 +436,7 @@ describe('POST /api/parent/phase2-interest', function () {
             ->assertJsonPath('phase2_interest', ['submitted' => true, 'notify' => false, 'price_choice' => 'monthly_2_99']);
 
         // A notify: true without a price is still a normal answer and needs the price.
-        postJson('/api/parent/phase2-interest', ['notify' => true, 'email' => 'mama@example.com'])->assertUnprocessable()->assertJsonValidationErrors('price_choice');
+        postJson('/api/parent/phase2-interest', ['notify' => true, 'email' => 'mama@petprep-test.si'])->assertUnprocessable()->assertJsonValidationErrors('price_choice');
     });
 
     it('removes only this parent\'s signup when two parents share one address (QA #1480 M4)', function () {
@@ -444,9 +444,9 @@ describe('POST /api/parent/phase2-interest', function () {
         $oce = vsSecondParent($mama);
 
         vsAs($mama);
-        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => 'family@example.com'])->assertOk();
+        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => 'family@petprep-test.si'])->assertOk();
         vsAs($oce);
-        postJson('/api/parent/phase2-interest', ['price_choice' => 'monthly_5_99', 'notify' => true, 'email' => 'family@example.com'])->assertOk();
+        postJson('/api/parent/phase2-interest', ['price_choice' => 'monthly_5_99', 'notify' => true, 'email' => 'family@petprep-test.si'])->assertOk();
 
         $contact = EmailContact::sole();
         expect($contact->signups_count)->toBe(2)->and($contact->signups()->count())->toBe(2);
@@ -471,10 +471,10 @@ describe('POST /api/parent/phase2-interest', function () {
         $parent = User::factory()->parent()->create();
         vsAs($parent);
         postJson('/api/parent/phase2-interest/viewed')->assertNoContent();
-        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => 'gone@example.com'])->assertOk();
+        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => 'gone@petprep-test.si'])->assertOk();
         expect(app(FunnelService::class)->phase2(12)['notify'])->toBe(1);
 
-        EmailContact::where('email', 'gone@example.com')->delete(); // /admin → E-mails → Delete
+        EmailContact::where('email', 'gone@petprep-test.si')->delete(); // /admin → E-mails → Delete
 
         expect(Phase2Interest::sole()->notify)->toBeTrue(); // the stored flag is untouched …
         getJson('/api/parent/dashboard')->assertOk()->assertJsonPath('phase2_interest.notify', false); // … but never exposed
@@ -504,7 +504,7 @@ describe('GDPR export and account deletion', function () {
         patchJson('/api/parent/settings', ['acquisition_source' => 'ad', 'acquisition_detail' => 'JESEN-26'])->assertOk();
         postJson('/api/parent/dashboard-opened', ['trigger' => 'launch'])->assertNoContent();
         postJson('/api/parent/phase2-interest/viewed')->assertNoContent();
-        postJson('/api/parent/phase2-interest', ['price_choice' => 'monthly_2_99', 'notify' => true, 'email' => 'notify@example.com'])->assertOk();
+        postJson('/api/parent/phase2-interest', ['price_choice' => 'monthly_2_99', 'notify' => true, 'email' => 'notify@petprep-test.si'])->assertOk();
 
         getJson('/api/parent/account/export')->assertOk()
             ->assertJsonPath('parents.0.acquisition.source', 'ad')
@@ -513,7 +513,7 @@ describe('GDPR export and account deletion', function () {
             ->assertJsonPath('parents.0.dashboard_opens', [['opened_at' => '2026-11-21T08:00:00+00:00', 'trigger' => 'launch']])
             ->assertJsonPath('parents.0.phase2_interest.price_choice', 'monthly_2_99')
             ->assertJsonPath('parents.0.phase2_interest.notify', true)
-            ->assertJsonPath('parents.0.phase2_interest.notify_email', 'notify@example.com')
+            ->assertJsonPath('parents.0.phase2_interest.notify_email', 'notify@petprep-test.si')
             ->assertJsonPath('parents.0.phase2_interest.submitted_at', '2026-11-21T08:00:00+00:00');
     });
 
@@ -528,36 +528,36 @@ describe('GDPR export and account deletion', function () {
     });
 
     it('deletes the rows and the app e-mail with the account; website signups of the address stay', function () {
-        $parent = User::factory()->parent()->create(['email' => 'mama@example.com']);
+        $parent = User::factory()->parent()->create(['email' => 'mama@petprep-test.si']);
         $keeper = User::factory()->parent()->create();
         // The address the parent leaves in the app was also used on the website.
         app(EmailSignupService::class)->record([
-            'email' => 'shared@example.com', 'consent_version' => '2026-11', 'purpose' => 'newsletter', 'source' => 'breed_quiz',
+            'email' => 'shared@petprep-test.si', 'consent_version' => '2026-11', 'purpose' => 'newsletter', 'source' => 'breed_quiz',
         ]);
 
         vsAs($parent);
         postJson('/api/parent/dashboard-opened')->assertNoContent();
-        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => 'shared@example.com'])->assertOk();
+        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => 'shared@petprep-test.si'])->assertOk();
         vsAs($keeper);
         postJson('/api/parent/dashboard-opened')->assertNoContent();
-        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => 'only-app@example.com'])->assertOk();
+        postJson('/api/parent/phase2-interest', ['price_choice' => 'free', 'notify' => true, 'email' => 'only-app@petprep-test.si'])->assertOk();
 
         vsAs($parent);
         postJson('/api/parent/account/delete', ['password' => 'password', 'confirm' => true])->assertOk();
 
-        $shared = EmailContact::where('email', 'shared@example.com')->sole();
+        $shared = EmailContact::where('email', 'shared@petprep-test.si')->sole();
         expect(ParentDashboardOpen::where('user_id', $parent->id)->count())->toBe(0)
             ->and(Phase2Interest::where('user_id', $parent->id)->count())->toBe(0)
             ->and($shared->signups()->pluck('source')->all())->toBe(['breed_quiz'])
             ->and($shared->signups_count)->toBe(1)
             // Another family's rows are untouched.
             ->and(ParentDashboardOpen::where('user_id', $keeper->id)->count())->toBe(1)
-            ->and(EmailContact::where('email', 'only-app@example.com')->exists())->toBeTrue();
+            ->and(EmailContact::where('email', 'only-app@petprep-test.si')->exists())->toBeTrue();
 
         // An address that was only in the app goes with its account.
         vsAs($keeper);
         postJson('/api/parent/account/delete', ['password' => 'password', 'confirm' => true])->assertOk();
-        expect(EmailContact::where('email', 'only-app@example.com')->exists())->toBeFalse()
+        expect(EmailContact::where('email', 'only-app@petprep-test.si')->exists())->toBeFalse()
             ->and(Phase2Interest::count())->toBe(0)
             ->and(ParentDashboardOpen::count())->toBe(0);
     });
@@ -628,9 +628,9 @@ describe('funnel additions', function () {
         foreach ($parents as $p) {
             $svc->viewed($p);
         }
-        $svc->submit($parents[0], Phase2PriceChoice::Monthly299, true, 'a@example.com');
+        $svc->submit($parents[0], Phase2PriceChoice::Monthly299, true, 'a@petprep-test.si');
         $svc->submit($parents[1], Phase2PriceChoice::Free, false, null);
-        $svc->submit($parents[2], Phase2PriceChoice::Monthly299, true, 'c@example.com');
+        $svc->submit($parents[2], Phase2PriceChoice::Monthly299, true, 'c@petprep-test.si');
         // A superadmin's answer is never counted.
         $admin = User::factory()->create(['role' => 'parent', 'is_superadmin' => true]);
         $svc->viewed($admin);

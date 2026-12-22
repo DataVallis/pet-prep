@@ -167,7 +167,7 @@ describe('thank-you page', function () {
 describe('free sample', function () {
     it('S1: summary-leads with source promise_kit_sample answers a signed sample link (English fallback, null without a file)', function () {
         $lead = fn (string $locale) => postJson('/api/summary-leads', [
-            'email' => 'parent@example.com', 'consent' => true, 'consent_version' => EmailSignup::LEGACY_CONSENT_VERSIONS[0], 'source' => 'promise_kit_sample', 'locale' => $locale,
+            'email' => 'parent@petprep-test.si', 'consent' => true, 'consent_version' => EmailSignup::LEGACY_CONSENT_VERSIONS[0], 'source' => 'promise_kit_sample', 'locale' => $locale,
         ]);
         expect($lead('fr')->assertCreated()->json('sample_url'))->toBeNull();
 
@@ -178,7 +178,7 @@ describe('free sample', function () {
 
         // M6-S09 unified e-mail store: one contact, one `newsletter` signup per request, source kept.
         $contact = EmailContact::sole();
-        expect($contact->email)->toBe('parent@example.com')->and($contact->signups_count)->toBe(2)
+        expect($contact->email)->toBe('parent@petprep-test.si')->and($contact->signups_count)->toBe(2)
             ->and($contact->signups->pluck('source')->unique()->all())->toBe(['promise_kit_sample'])
             ->and($contact->signups->pluck('purpose')->unique()->all())->toBe(['newsletter']);
     });
@@ -195,10 +195,10 @@ describe('admin', function () {
         $service->resend($admin, $order);
         expect(OutboundEmail::where('shop_order_id', $order->id)->count())->toBe(2);
 
-        $service->changeEmailAndResend($admin, $order->fresh(), 'New@Example.com');
-        expect($order->fresh()->customer_email)->toBe('new@example.com')
+        $service->changeEmailAndResend($admin, $order->fresh(), 'New@Petprep-Test.SI');
+        expect($order->fresh()->customer_email)->toBe('new@petprep-test.si')
             ->and(OutboundEmail::where('status', 'cancelled')->count())->toBe(2)
-            ->and(OutboundEmail::where('status', 'pending')->sole()->to_address)->toBe('new@example.com')
+            ->and(OutboundEmail::where('status', 'pending')->sole()->to_address)->toBe('new@petprep-test.si')
             ->and(ShopAuditLog::pluck('action')->all())->toBe(['reveal_code', 'resend_email', 'change_email']);
     });
 
