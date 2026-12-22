@@ -38,7 +38,7 @@ beforeEach(function () {
 function esBody(array $overrides = []): array
 {
     return array_merge([
-        'email' => 'mama.testna@example.test',
+        'email' => 'mama.testna@petprep-test.si',
         'consent' => true,
         'consent_version' => '2026-11',
         'purpose' => 'newsletter',
@@ -69,7 +69,7 @@ describe('POST /api/email-signups', function () {
         $this->postJson('/api/email-signups', esFullBody())->assertNoContent();
 
         $contact = EmailContact::sole();
-        expect($contact->email)->toBe('mama.testna@example.test')
+        expect($contact->email)->toBe('mama.testna@petprep-test.si')
             ->and($contact->consent_version)->toBe('2026-11')
             ->and($contact->consented_at->toIso8601String())->toBe('2026-11-17T10:00:00+00:00')
             ->and($contact->first_seen_at->toIso8601String())->toBe('2026-11-17T10:00:00+00:00')
@@ -107,15 +107,15 @@ describe('POST /api/email-signups', function () {
     });
 
     it('accepts both purposes and a source the server has not heard of yet', function () {
-        $this->postJson('/api/email-signups', esBody(['purpose' => 'early_access', 'source' => 'early_access_form', 'email' => 'a@example.test']))->assertNoContent();
-        $this->postJson('/api/email-signups', esBody(['source' => 'new_widget_2', 'email' => 'b@example.test']))->assertNoContent();
+        $this->postJson('/api/email-signups', esBody(['purpose' => 'early_access', 'source' => 'early_access_form', 'email' => 'a@petprep-test.si']))->assertNoContent();
+        $this->postJson('/api/email-signups', esBody(['source' => 'new_widget_2', 'email' => 'b@petprep-test.si']))->assertNoContent();
 
         expect(EmailSignup::orderBy('id')->pluck('source', 'purpose')->all())->toBe(['early_access' => 'early_access_form', 'newsletter' => 'new_widget_2']);
     });
 
     it('accepts every website language', function () {
         foreach (WebsiteLocale::ALL as $i => $locale) {
-            $this->postJson('/api/email-signups', esBody(['locale' => $locale, 'email' => "l{$i}@example.test"]))->assertNoContent();
+            $this->postJson('/api/email-signups', esBody(['locale' => $locale, 'email' => "l{$i}@petprep-test.si"]))->assertNoContent();
         }
 
         expect(EmailSignup::count())->toBe(count(WebsiteLocale::ALL));
@@ -137,28 +137,28 @@ describe('POST /api/email-signups', function () {
     });
 
     it('treats letter case and surrounding spaces as the same e-mail', function () {
-        $this->postJson('/api/email-signups', esBody(['email' => 'Mama.Testna@Example.TEST']))->assertNoContent();
-        $this->postJson('/api/email-signups', esBody(['email' => '  mama.testna@example.test ']))->assertNoContent();
+        $this->postJson('/api/email-signups', esBody(['email' => 'Mama.Testna@Petprep-Test.SI']))->assertNoContent();
+        $this->postJson('/api/email-signups', esBody(['email' => '  mama.testna@petprep-test.si ']))->assertNoContent();
 
         $contact = EmailContact::sole();
-        expect($contact->email)->toBe('mama.testna@example.test')->and($contact->signups_count)->toBe(2)->and(EmailSignup::count())->toBe(2);
+        expect($contact->email)->toBe('mama.testna@petprep-test.si')->and($contact->signups_count)->toBe(2)->and(EmailSignup::count())->toBe(2);
     });
 
     it('keeps the stored consent unless a NEWER consent version is accepted', function () {
-        EmailContact::factory()->create(['email' => 'stara@example.test', 'consent_version' => '2025-01', 'consented_at' => now()->subYear()]);
+        EmailContact::factory()->create(['email' => 'stara@petprep-test.si', 'consent_version' => '2025-01', 'consented_at' => now()->subYear()]);
 
-        $this->postJson('/api/email-signups', esBody(['email' => 'stara@example.test']))->assertNoContent();
+        $this->postJson('/api/email-signups', esBody(['email' => 'stara@petprep-test.si']))->assertNoContent();
 
-        $old = EmailContact::where('email', 'stara@example.test')->sole();
+        $old = EmailContact::where('email', 'stara@petprep-test.si')->sole();
         expect($old->consent_version)->toBe('2026-11')->and($old->consented_at->toDateTimeString())->toBe('2026-11-17 10:00:00');
     });
 
     it('a repeat signup never clears an unsubscribe (QA #1316 / #1418)', function () {
-        EmailContact::factory()->create(['email' => 'odjava@example.test', 'unsubscribed_at' => now()->subDay()]);
+        EmailContact::factory()->create(['email' => 'odjava@petprep-test.si', 'unsubscribed_at' => now()->subDay()]);
 
-        $this->postJson('/api/email-signups', esBody(['email' => 'odjava@example.test']))->assertNoContent();
+        $this->postJson('/api/email-signups', esBody(['email' => 'odjava@petprep-test.si']))->assertNoContent();
 
-        expect(EmailContact::where('email', 'odjava@example.test')->sole()->unsubscribed_at)->not->toBeNull();
+        expect(EmailContact::where('email', 'odjava@petprep-test.si')->sole()->unsubscribed_at)->not->toBeNull();
     });
 
     it('accepts the early-access consent version ea-2026-11 and keeps it per signup', function () {
@@ -174,7 +174,7 @@ describe('POST /api/email-signups', function () {
 
     it('accepts every section value the website sends', function () {
         foreach (['step5', 'result', 'hero', 'home_cta', 'breed_cta', 'care_cta', 'page_cta'] as $i => $section) {
-            $this->postJson('/api/email-signups', esBody(['section' => $section, 'email' => "s{$i}@example.test"]))->assertNoContent();
+            $this->postJson('/api/email-signups', esBody(['section' => $section, 'email' => "s{$i}@petprep-test.si"]))->assertNoContent();
         }
         expect(EmailSignup::count())->toBe(7);
     });
@@ -204,8 +204,8 @@ describe('POST /api/email-signups', function () {
         'no email' => [['email' => ''], 'email'],
         'bad email' => [['email' => 'not-an-email'], 'email'],
         'email too long' => [['email' => str_repeat('a', 186).'@x.si'], 'email'],
-        'email with a NUL byte' => [['email' => "a\0b@example.test"], 'email'],
-        'email with non-ASCII letters' => [['email' => 'žan@example.test'], 'email'],
+        'email with a NUL byte' => [['email' => "a\0b@petprep-test.si"], 'email'],
+        'email with non-ASCII letters' => [['email' => 'žan@petprep-test.si'], 'email'],
         'consent missing' => [['consent' => null], 'consent'],
         'consent not given' => [['consent' => false], 'consent'],
         'unknown consent version' => [['consent_version' => '1999-01'], 'consent_version'],
@@ -241,7 +241,7 @@ describe('POST /api/email-signups', function () {
 
     it('accepts values exactly at the limits', function () {
         $this->postJson('/api/email-signups', esFullBody([
-            'email' => str_repeat('c', 64).'@'.str_repeat('d', 60).'.example.test',
+            'email' => str_repeat('c', 64).'@'.str_repeat('d', 60).'.petprep-test.si',
             'source' => str_repeat('a', 32),
             'page_path' => '/'.str_repeat('p', 299),
             'section' => str_repeat('s', 40),
@@ -267,7 +267,7 @@ describe('POST /api/email-signups', function () {
     it('is throttled to 20 per hour per IP (429), another IP is not', function () {
         for ($i = 1; $i <= 20; $i++) {
             $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.9'])
-                ->postJson('/api/email-signups', esBody(['email' => "t{$i}@example.test"]))->assertNoContent();
+                ->postJson('/api/email-signups', esBody(['email' => "t{$i}@petprep-test.si"]))->assertNoContent();
         }
 
         $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.9'])
@@ -308,10 +308,10 @@ describe('POST /api/email-signups', function () {
 
 describe('database', function () {
     it('refuses a second contact with the same e-mail and an upper-case e-mail', function () {
-        EmailContact::factory()->create(['email' => 'a@example.test']);
+        EmailContact::factory()->create(['email' => 'a@petprep-test.si']);
 
-        expect(fn () => EmailContact::factory()->create(['email' => 'a@example.test']))->toThrow(UniqueConstraintViolationException::class);
-        expect(fn () => EmailContact::factory()->create(['email' => 'B@example.test']))->toThrow(QueryException::class);
+        expect(fn () => EmailContact::factory()->create(['email' => 'a@petprep-test.si']))->toThrow(UniqueConstraintViolationException::class);
+        expect(fn () => EmailContact::factory()->create(['email' => 'B@petprep-test.si']))->toThrow(QueryException::class);
     });
 
     it('refuses signups the contract does not allow (CHECK constraints)', function (array $override) {
@@ -378,11 +378,11 @@ describe('migration of summary_leads', function () {
             'created_at' => '2026-11-15 10:00:00', 'updated_at' => '2026-11-15 10:00:00',
         ], $o);
         DB::table('summary_leads')->insert([
-            $row(['email' => 'one@example.test']),
-            $row(['email' => 'two@example.test', 'source' => 'breed_quiz', 'locale' => 'xx', 'breed' => 'cavalier-king-charles-spaniel', 'stage' => null,
+            $row(['email' => 'one@petprep-test.si']),
+            $row(['email' => 'two@petprep-test.si', 'source' => 'breed_quiz', 'locale' => 'xx', 'breed' => 'cavalier-king-charles-spaniel', 'stage' => null,
                 'visits' => 3, 'created_at' => '2026-11-10 08:00:00', 'last_seen_at' => '2026-11-16 09:30:00', 'consent_version' => '2025-01', 'consented_at' => '2026-11-10 08:00:00']),
-            $row(['email' => 'three@example.test', 'locale' => null, 'breed' => null, 'stage' => 'puppy']),
-            $row(['email' => 'four@example.test', 'source' => 'promise_kit_sample', 'locale' => 'de', 'breed' => null, 'stage' => null]),
+            $row(['email' => 'three@petprep-test.si', 'locale' => null, 'breed' => null, 'stage' => 'puppy']),
+            $row(['email' => 'four@petprep-test.si', 'source' => 'promise_kit_sample', 'locale' => 'de', 'breed' => null, 'stage' => null]),
         ]);
     }
 
@@ -394,7 +394,7 @@ describe('migration of summary_leads', function () {
         expect(Schema::hasTable('summary_leads'))->toBeFalse()
             ->and(EmailContact::count())->toBe(4)->and(EmailSignup::count())->toBe(4);
 
-        $two = EmailContact::where('email', 'two@example.test')->sole();
+        $two = EmailContact::where('email', 'two@petprep-test.si')->sole();
         expect($two->signups_count)->toBe(3)
             ->and($two->first_seen_at->toDateTimeString())->toBe('2026-11-10 08:00:00')
             ->and($two->last_seen_at->toDateTimeString())->toBe('2026-11-16 09:30:00')
@@ -413,11 +413,11 @@ describe('migration of summary_leads', function () {
             ->and($s->consent_version)->toBe('2025-01')
             ->and($s->created_at->toDateTimeString())->toBe('2026-11-10 08:00:00');
 
-        $one = EmailContact::where('email', 'one@example.test')->sole()->signups->sole();
+        $one = EmailContact::where('email', 'one@petprep-test.si')->sole()->signups->sole();
         expect($one->source)->toBe('real_cost')->and($one->locale)->toBe('sl')->and($one->breed)->toBe('labrador_retriever')->and($one->stage)->toBe('adult');
 
         // The Promise kit sample form (M6-S09 shop) keeps its own source.
-        $four = EmailContact::where('email', 'four@example.test')->sole()->signups->sole();
+        $four = EmailContact::where('email', 'four@petprep-test.si')->sole()->signups->sole();
         expect($four->source)->toBe('promise_kit_sample')->and($four->purpose)->toBe('newsletter')->and($four->locale)->toBe('de');
     });
 
@@ -431,10 +431,10 @@ describe('migration of summary_leads', function () {
         expect(Schema::hasTable('email_contacts'))->toBeFalse()->and(Schema::hasTable('email_signups'))->toBeFalse();
         $rows = DB::table('summary_leads')->orderBy('email')->get()->keyBy('email');
         expect($rows)->toHaveCount(4)
-            ->and($rows['four@example.test']->source)->toBe('promise_kit_sample')
-            ->and($rows['two@example.test']->visits)->toBe(3)
-            ->and($rows['two@example.test']->source)->toBe('breed_quiz')
-            ->and($rows['two@example.test']->breed)->toBe('cavalier_king_charles_spaniel')
-            ->and($rows['one@example.test']->locale)->toBe('sl');
+            ->and($rows['four@petprep-test.si']->source)->toBe('promise_kit_sample')
+            ->and($rows['two@petprep-test.si']->visits)->toBe(3)
+            ->and($rows['two@petprep-test.si']->source)->toBe('breed_quiz')
+            ->and($rows['two@petprep-test.si']->breed)->toBe('cavalier_king_charles_spaniel')
+            ->and($rows['one@petprep-test.si']->locale)->toBe('sl');
     });
 });

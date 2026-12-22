@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Enums\PartnerInquiryType;
+use App\Rules\RealEmailAddress;
 use App\Support\WebsiteLocale;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -39,7 +40,7 @@ class StorePartnerInquiryRequest extends FormRequest
         return [
             'company' => ['required', 'string', 'max:160'],
             'contact_name' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'string', 'email', 'max:190'],
+            'email' => ['bail', 'required', 'string', 'email', 'max:190', new RealEmailAddress],
             'type' => ['required', 'string', Rule::enum(PartnerInquiryType::class)],
             'message' => ['required', 'string', 'max:4000'],
             'website' => ['nullable'],

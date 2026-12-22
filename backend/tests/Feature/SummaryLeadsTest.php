@@ -29,7 +29,7 @@ beforeEach(function () {
 function slBody(array $overrides = []): array
 {
     return array_merge([
-        'email' => 'mama.testna@example.test',
+        'email' => 'mama.testna@petprep-test.si',
         'consent' => true,
         'consent_version' => '2026-11',
         'source' => 'real_cost',
@@ -53,7 +53,7 @@ describe('POST /api/summary-leads', function () {
 
         $contact = EmailContact::sole();
         $signup = EmailSignup::sole();
-        expect($contact->email)->toBe('mama.testna@example.test')
+        expect($contact->email)->toBe('mama.testna@petprep-test.si')
             ->and($contact->consent_version)->toBe('2026-11')
             ->and($contact->consented_at->toIso8601String())->toBe('2026-11-15T10:00:00+00:00')
             ->and($contact->signups_count)->toBe(1)
@@ -114,25 +114,25 @@ describe('POST /api/summary-leads', function () {
     });
 
     it('treats letter case and surrounding spaces as the same e-mail', function () {
-        $this->postJson('/api/summary-leads', slBody(['email' => 'Mama.Testna@Example.TEST']))->assertCreated();
-        $this->postJson('/api/summary-leads', slBody(['email' => '  mama.testna@example.test ']))->assertCreated();
-        $this->postJson('/api/summary-leads', slBody(['email' => 'MAMA.TESTNA@EXAMPLE.TEST']))->assertCreated();
+        $this->postJson('/api/summary-leads', slBody(['email' => 'Mama.Testna@Petprep-Test.SI']))->assertCreated();
+        $this->postJson('/api/summary-leads', slBody(['email' => '  mama.testna@petprep-test.si ']))->assertCreated();
+        $this->postJson('/api/summary-leads', slBody(['email' => 'MAMA.TESTNA@PETPREP-TEST.SI']))->assertCreated();
 
         $row = EmailContact::sole();
-        expect($row->email)->toBe('mama.testna@example.test')->and($row->signups_count)->toBe(3);
+        expect($row->email)->toBe('mama.testna@petprep-test.si')->and($row->signups_count)->toBe(3);
     });
 
     it('keeps the stored consent unless a NEWER consent version is accepted', function () {
         // A row from before the current sentence existed (unknown / older version).
-        EmailContact::factory()->create(['email' => 'stara@example.test', 'consent_version' => '2025-01', 'consented_at' => now()->subYear()]);
+        EmailContact::factory()->create(['email' => 'stara@petprep-test.si', 'consent_version' => '2025-01', 'consented_at' => now()->subYear()]);
         // A row with the current version.
-        EmailContact::factory()->create(['email' => 'nova@example.test', 'consent_version' => '2026-11', 'consented_at' => now()->subMonth()]);
+        EmailContact::factory()->create(['email' => 'nova@petprep-test.si', 'consent_version' => '2026-11', 'consented_at' => now()->subMonth()]);
 
-        $this->postJson('/api/summary-leads', slBody(['email' => 'stara@example.test']))->assertCreated();
-        $this->postJson('/api/summary-leads', slBody(['email' => 'nova@example.test']))->assertCreated();
+        $this->postJson('/api/summary-leads', slBody(['email' => 'stara@petprep-test.si']))->assertCreated();
+        $this->postJson('/api/summary-leads', slBody(['email' => 'nova@petprep-test.si']))->assertCreated();
 
-        $old = EmailContact::where('email', 'stara@example.test')->sole();
-        $new = EmailContact::where('email', 'nova@example.test')->sole();
+        $old = EmailContact::where('email', 'stara@petprep-test.si')->sole();
+        $new = EmailContact::where('email', 'nova@petprep-test.si')->sole();
         expect($old->consent_version)->toBe('2026-11')
             ->and($old->consented_at->toDateTimeString())->toBe('2026-11-15 10:00:00')
             ->and($new->consent_version)->toBe('2026-11')
@@ -141,7 +141,7 @@ describe('POST /api/summary-leads', function () {
 
     it('a different e-mail is a second contact', function () {
         $this->postJson('/api/summary-leads', slBody())->assertCreated();
-        $this->postJson('/api/summary-leads', slBody(['email' => 'oce.testni@example.test']))->assertCreated();
+        $this->postJson('/api/summary-leads', slBody(['email' => 'oce.testni@petprep-test.si']))->assertCreated();
 
         expect(EmailContact::count())->toBe(2);
     });
@@ -168,10 +168,10 @@ describe('POST /api/summary-leads', function () {
         'no email' => [['email' => ''], 'email'],
         'bad email' => [['email' => 'not-an-email'], 'email'],
         'email too long' => [['email' => str_repeat('a', 186).'@x.si'], 'email'],
-        'email with a NUL byte' => [['email' => "a\0b@example.test"], 'email'],
-        'email with a quoted local part and a space' => [['email' => '"a b"@example.test'], 'email'],
-        'email with non-ASCII letters' => [['email' => 'žan@example.test'], 'email'],
-        'email with a space inside' => [['email' => 'a b@example.test'], 'email'],
+        'email with a NUL byte' => [['email' => "a\0b@petprep-test.si"], 'email'],
+        'email with a quoted local part and a space' => [['email' => '"a b"@petprep-test.si'], 'email'],
+        'email with non-ASCII letters' => [['email' => 'žan@petprep-test.si'], 'email'],
+        'email with a space inside' => [['email' => 'a b@petprep-test.si'], 'email'],
         'consent missing' => [['consent' => null], 'consent'],
         'consent not given' => [['consent' => false], 'consent'],
         'unknown consent version' => [['consent_version' => '1999-01'], 'consent_version'],
@@ -189,10 +189,10 @@ describe('POST /api/summary-leads', function () {
 
     it('accepts values exactly at the limits and both breed slug styles', function () {
         $this->postJson('/api/summary-leads', slBody([
-            'email' => str_repeat('c', 64).'@'.str_repeat('d', 60).'.example.test',
+            'email' => str_repeat('c', 64).'@'.str_repeat('d', 60).'.petprep-test.si',
             'breed' => str_repeat('a', 64),
         ]))->assertCreated();
-        $this->postJson('/api/summary-leads', slBody(['email' => 'b@example.test', 'breed' => 'cavalier-king-charles-spaniel']))->assertCreated();
+        $this->postJson('/api/summary-leads', slBody(['email' => 'b@petprep-test.si', 'breed' => 'cavalier-king-charles-spaniel']))->assertCreated();
 
         expect(EmailContact::count())->toBe(2);
         // the old slug style with hyphens is stored as the underscore breed type id
@@ -215,7 +215,7 @@ describe('POST /api/summary-leads', function () {
     it('is throttled to 10 per hour per IP (429), another IP is not', function () {
         for ($i = 1; $i <= 10; $i++) {
             $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.9'])
-                ->postJson('/api/summary-leads', slBody(['email' => "t{$i}@example.test"]))->assertCreated();
+                ->postJson('/api/summary-leads', slBody(['email' => "t{$i}@petprep-test.si"]))->assertCreated();
         }
 
         $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.9'])

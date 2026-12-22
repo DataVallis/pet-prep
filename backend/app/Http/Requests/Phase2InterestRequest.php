@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Enums\Phase2PriceChoice;
 use App\Models\User;
+use App\Rules\RealEmailAddress;
 use App\Services\Validation\Phase2InterestService;
 use App\Services\Validation\ValidationSignals;
 use Illuminate\Contracts\Validation\Validator as ValidatorContract;
@@ -70,7 +71,7 @@ class Phase2InterestRequest extends FormRequest
             'notify' => ['required', 'boolean'],
             // Required when `notify` is true (the app prefills the account e-mail). Printable ASCII
             // only, like the website's e-mail store.
-            'email' => ['exclude_unless:notify,true', 'nullable', 'required_if_accepted:notify', 'string', 'max:190', 'regex:/^[\x21-\x7E]+$/', 'email'],
+            'email' => ['bail', 'exclude_unless:notify,true', 'nullable', 'required_if_accepted:notify', 'string', 'max:190', 'regex:/^[\x21-\x7E]+$/', 'email', new RealEmailAddress],
         ];
     }
 

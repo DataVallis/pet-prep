@@ -10,6 +10,7 @@ use App\Models\AppSettingChange;
 use App\Models\PartnerInquiry;
 use App\Models\User;
 use App\Services\AppSettingsService;
+use App\Support\WebsiteLocale;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Carbon;
@@ -44,7 +45,7 @@ function piBody(array $overrides = []): array
     return array_merge([
         'company' => 'Zavarovalnica Triglav Test d.d.',
         'contact_name' => 'Mojca Testna',
-        'email' => 'mojca.testna@example.test',
+        'email' => 'mojca.testna@petprep-test.si',
         'type' => 'insurer',
         'message' => 'Zanima nas sodelovanje, prosimo za klic.',
         'website' => '',
@@ -72,23 +73,23 @@ describe('POST /api/partner-inquiries', function () {
         $row = PartnerInquiry::sole();
         expect($row->company)->toBe('Zavarovalnica Triglav Test d.d.')
             ->and($row->contact_name)->toBe('Mojca Testna')
-            ->and($row->email)->toBe('mojca.testna@example.test')
+            ->and($row->email)->toBe('mojca.testna@petprep-test.si')
             ->and($row->type->value)->toBe('insurer')
             ->and($row->locale)->toBe('sl');
     });
 
     it('accepts every website locale (all 15 site languages, 2026-11-17)', function () {
-        foreach (\App\Support\WebsiteLocale::ALL as $i => $locale) {
+        foreach (WebsiteLocale::ALL as $i => $locale) {
             $this->withServerVariables(['REMOTE_ADDR' => '10.2.0.'.($i + 1)])
-                ->postJson('/api/partner-inquiries', piBody(['email' => "p{$i}@example.test", 'locale' => $locale]))->assertCreated();
+                ->postJson('/api/partner-inquiries', piBody(['email' => "p{$i}@petprep-test.si", 'locale' => $locale]))->assertCreated();
         }
 
-        expect(PartnerInquiry::whereIn('locale', \App\Support\WebsiteLocale::ALL)->count())->toBe(count(\App\Support\WebsiteLocale::ALL));
+        expect(PartnerInquiry::whereIn('locale', WebsiteLocale::ALL)->count())->toBe(count(WebsiteLocale::ALL));
     });
 
     it('accepts every type, an absent locale and an absent honeypot', function () {
         foreach (['series', 'sponsored_content', 'insurer', 'directory', 'shelter', 'other'] as $i => $type) {
-            $body = piBody(['type' => $type, 'email' => "p{$i}@example.test"]);
+            $body = piBody(['type' => $type, 'email' => "p{$i}@petprep-test.si"]);
             unset($body['locale'], $body['website']);
             $this->withServerVariables(['REMOTE_ADDR' => '10.1.0.'.($i + 1)])
                 ->postJson('/api/partner-inquiries', $body)->assertCreated();
@@ -130,7 +131,7 @@ describe('POST /api/partner-inquiries', function () {
         $this->postJson('/api/partner-inquiries', piBody([
             'company' => str_repeat('a', 160),
             'contact_name' => str_repeat('b', 120),
-            'email' => str_repeat('c', 64).'@'.str_repeat('d', 60).'.example.test',
+            'email' => str_repeat('c', 64).'@'.str_repeat('d', 60).'.petprep-test.si',
             'message' => str_repeat('m', 4000),
         ]))->assertCreated();
     });
@@ -151,7 +152,7 @@ describe('POST /api/partner-inquiries', function () {
     it('is throttled to 5 per hour per IP (429), another IP is not', function () {
         for ($i = 1; $i <= 5; $i++) {
             $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.9'])
-                ->postJson('/api/partner-inquiries', piBody(['email' => "t{$i}@example.test"]))->assertCreated();
+                ->postJson('/api/partner-inquiries', piBody(['email' => "t{$i}@petprep-test.si"]))->assertCreated();
         }
 
         $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.9'])
@@ -231,7 +232,7 @@ describe('Discord alert', function () {
                 ->and($embed['url'])->toBe(url('/admin/partner-inquiries'))
                 ->and($embed['fields'])->toBe([])
                 ->and($embed['footer']['text'])->toContain(AdminAlertKind::PartnerInquiry->value);
-            foreach (['Triglav', 'Mojca', 'Testna', 'mojca.testna', 'example.test', 'Zanima nas'] as $pii) {
+            foreach (['Triglav', 'Mojca', 'Testna', 'mojca.testna', 'petprep-test.si', 'Zanima nas'] as $pii) {
                 expect($raw)->not->toContain($pii);
             }
             expect($raw)->not->toContain('"locale"');
@@ -247,7 +248,7 @@ describe('Discord alert', function () {
         config(['services.discord.alerts_webhook_url' => PI_DISCORD]);
         Http::fake([PI_DISCORD => Http::response('{"message":"boom"}', 500)]);
         $this->withServerVariables(['REMOTE_ADDR' => '10.9.9.9'])
-            ->postJson('/api/partner-inquiries', piBody(['email' => 'two@example.test']))->assertCreated();
+            ->postJson('/api/partner-inquiries', piBody(['email' => 'two@petprep-test.si']))->assertCreated();
         expect(PartnerInquiry::count())->toBe(2);
     });
 });
