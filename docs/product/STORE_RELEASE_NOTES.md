@@ -1,10 +1,136 @@
 # Store release notes (»What's New« / »Kaj je novega«)
 
-One section per store version, newest first. Paste into **App Store Connect → the version → What's New in This Version** (per localization, max 4000 characters) and **Google Play Console → Production → Create new release → Release notes** (per language, max **500** characters). Notes are written in **all 15 PetPrep languages** (the website's `locales`: en, sl, de, fr, es, it, pt, nl, pl, cs, hr, sv, da, fi, nb — David 2026-12-06). **Today the store listings exist only in English (en-US, default) and Slovenian (sl)**; the app UI speaks en / sl / de since 2026-12-13 (`mobile/src/i18n/language.ts`) — the German listing texts are ready (claude.ai Project file `german-app/STORE_LISTING_DE.md`, HANDOFF §1b.35); App Store Connect and Play accept What's New only for a localization the listing already has. The other 13 are ready for when those listing localizations are added (that also needs a translated name, description and screenshots — store listing texts: claude.ai Project `petprep/APP_STORE_LISTING.md`, `petprep/GOOGLE_PLAY_LISTING.md`). Translations other than EN / SL are Claude's, not yet read by a native speaker.
+One section per store version, newest first. Paste into **App Store Connect → the version → What's New in This Version** (per localization, max 4000 characters) and **Google Play Console → Production → Create new release → Release notes** (per language, max **500** characters). Notes are written in **all 15 PetPrep languages** (the website's `locales`: en, sl, de, fr, es, it, pt, nl, pl, cs, hr, sv, da, fi, nb — David 2026-12-06). **Store listings exist in English (en-US, default), Slovenian (sl) and German (de-DE)** — German in Google Play since 2026-12-22 (in Google's review), in the App Store with version 4.2.2 (texts: claude.ai Project file `german-app/STORE_LISTING_DE.md`); the app UI speaks en / sl / de since 2026-12-13 (`mobile/src/i18n/language.ts`); App Store Connect and Play accept What's New only for a localization the listing already has. The other 12 are ready for when those listing localizations are added (that also needs a translated name, description and screenshots — store listing texts: claude.ai Project `petprep/APP_STORE_LISTING.md`, `petprep/GOOGLE_PLAY_LISTING.md`). Translations other than EN / SL are Claude's, not yet read by a native speaker.
 
 Rules: facts only (no planned features), no child personal data, iOS and Android notes differ only where a change is platform-specific (Health Connect = Android). Character counts are checked with a script (Unicode code points, as both consoles count).
 
-## 4.2.1 — first iOS build after the transfer to the s.p. account (iOS build 46 approved 2026-12-22; Android: David uploads it 2026-12-22)
+## 4.2.2 — corrected App Store description + German listing, both stores (prepared 2026-12-22, not yet built)
+
+**Why a store build:** Apple locks the description of a released version, and the live one still promised »A mixed-breed dog and a domestic cat are free forever« and a choice of age on arrival (both gone since the 7-day trial). The new version carries the corrected EN / SL texts and the first German listing. No native code changed. The version is part of both native fingerprints, so after this merge no OTA reaches 4.2.1; **Android skips 4.2.1 and ships 4.2.2**, so both platforms share one version again.
+
+**Both stores:** the same notes (Android 4.2.0 has not had the medicine game yet; iOS got it by OTA on 2026-12-22).
+
+**English** — en-US
+
+```
+What's new in 4.2.2
+• Medicine is now given by hand: a small game for each kind of medicine when your pet is getting better after an illness.
+• Small fixes and improvements.
+```
+
+**Slovenščina** — sl
+
+```
+Novo v 4.2.2
+• Zdravilo zdaj daste ljubljenčku z roko: kratka igra za vsako vrsto zdravila, ko okreva po bolezni.
+• Manjši popravki in izboljšave.
+```
+
+**Deutsch** — de-DE
+
+```
+Neu in 4.2.2
+• Medizin wird jetzt von Hand gegeben: ein kleines Spiel für jede Art von Medizin, wenn sich das Haustier von einer Krankheit erholt.
+• Kleine Fehlerbehebungen und Verbesserungen.
+```
+
+**Français** — fr-FR
+
+```
+Nouveautés de la version 4.2.2
+• Le médicament se donne maintenant à la main : un petit jeu pour chaque type de médicament, quand l'animal se remet d'une maladie.
+• Petites corrections et améliorations.
+```
+
+**Español** — es-ES
+
+```
+Novedades de la versión 4.2.2
+• Ahora la medicina se da a mano: un pequeño juego para cada tipo de medicina cuando la mascota se recupera de una enfermedad.
+• Pequeñas correcciones y mejoras.
+```
+
+**Italiano** — it
+
+```
+Novità della versione 4.2.2
+• Ora la medicina si dà a mano: un piccolo gioco per ogni tipo di medicina, quando l'animale si riprende da una malattia.
+• Piccole correzioni e miglioramenti.
+```
+
+**Português** — pt-PT
+
+```
+Novidades da versão 4.2.2
+• O medicamento agora é dado à mão: um pequeno jogo para cada tipo de medicamento, quando o animal recupera de uma doença.
+• Pequenas correções e melhorias.
+```
+
+**Nederlands** — nl-NL
+
+```
+Nieuw in 4.2.2
+• Medicijnen geef je nu met de hand: een klein spel voor elk soort medicijn als het huisdier herstelt van een ziekte.
+• Kleine verbeteringen en bugfixes.
+```
+
+**Polski** — pl
+
+```
+Co nowego w wersji 4.2.2
+• Lek podaje się teraz ręcznie: krótka gra dla każdego rodzaju leku, gdy zwierzak wraca do zdrowia po chorobie.
+• Drobne poprawki i ulepszenia.
+```
+
+**Čeština** — cs
+
+```
+Novinky ve verzi 4.2.2
+• Lék se teď podává ručně: krátká hra pro každý druh léku, když se mazlíček zotavuje z nemoci.
+• Drobné opravy a vylepšení.
+```
+
+**Hrvatski** — hr
+
+```
+Novo u verziji 4.2.2
+• Lijek se sada daje rukom: kratka igra za svaku vrstu lijeka dok se ljubimac oporavlja od bolesti.
+• Manji ispravci i poboljšanja.
+```
+
+**Svenska** — sv
+
+```
+Nytt i 4.2.2
+• Medicinen ges nu för hand: ett litet spel för varje sorts medicin när husdjuret återhämtar sig från en sjukdom.
+• Små korrigeringar och förbättringar.
+```
+
+**Dansk** — da
+
+```
+Nyt i 4.2.2
+• Medicinen gives nu i hånden: et lille spil for hver slags medicin, når kæledyret kommer sig efter sygdom.
+• Små rettelser og forbedringer.
+```
+
+**Suomi** — fi
+
+```
+Uutta versiossa 4.2.2
+• Lääke annetaan nyt käsin: pieni peli jokaiselle lääkkeelle, kun lemmikki toipuu sairaudesta.
+• Pieniä korjauksia ja parannuksia.
+```
+
+**Norsk** — nb
+
+```
+Nytt i 4.2.2
+• Medisinen gis nå for hånd: et lite spill for hver type medisin når kjæledyret blir friskt etter sykdom.
+• Små rettelser og forbedringer.
+```
+
+## 4.2.1 — first iOS build after the transfer to the s.p. account (iOS build 46 approved 2026-12-22; Android: skipped, goes straight to 4.2.2)
 
 **Why a store build:** the iOS app moved to team `48KD9937DT` (`docs/engineering/IOS_APP_TRANSFER.md` C6). The new signing team cannot read the old keychain, so everybody on iOS signs in once more. The version change also changes both native fingerprints: after the merge the live 4.2.0 gets no OTA, on Android until a 4.2.1 Android build ships.
 
