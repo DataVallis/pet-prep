@@ -59,9 +59,8 @@
     },
     "liquid": {
       "name": "flüssige Medizin",
-      "how": "Steck die Spitze der Spritze seitlich ins Maul, hinter die Zähne. Drück langsam — halte den Knopf mindestens 2 Sekunden gedrückt.",
-      "action": "Gedrückt halten zum langsamen Drücken",
-      "tooFast": "Zu schnell — ein Teil wurde ausgespuckt. Drück langsamer.",
+      "how": "Steck die Spitze der Spritze seitlich ins Maul, hinter die Zähne. Dann drück langsam.",
+      "action": "Langsam drücken",
       "done": "Alles geschluckt. Gut gemacht!"
     },
     "spot_on": {
@@ -77,7 +76,7 @@
       "name": "Ohrentropfen",
       "how": "Träufle die Tropfen ins Ohr und massiere dann sanft den Ohrgrund, damit sie sich verteilen.",
       "drip": "Ins Ohr träufeln",
-      "massage": "Gedrückt halten zum Massieren",
+      "massage": "Ohr massieren",
       "done": "Die Tropfen sind ganz hineingekommen. Gut gemacht!"
     },
     "eye_drops": {
@@ -98,5 +97,34 @@
     "medicine_not_due": "Jetzt ist keine Zeit für die Medizin.",
     "medicine_wrong_form": "Das ist eine andere Medizin — am Bildschirm ist jetzt die richtige.",
     "unknown": "Das hat diesmal nicht geklappt. Versuch es noch einmal."
+  },
+  "play": {
+    "miss": "Fast! Bring es zum grünen Kreis.",
+    "tooFast": "Du hast zu früh losgelassen und ein Teil wurde ausgespuckt. Drück noch einmal, langsam bis zum Ende.",
+    "keepHolding": "Halte weiter, bis die Pipette leer ist.",
+    "tablet": {
+      "place": "Zieh die Tablette ins Maul. Haustiere spucken sie oft aus. Trick: Leg sie zuerst ins Leckerli.",
+      "treatReady": "Die Tablette ist versteckt. Zieh jetzt das Leckerli ins Maul.",
+      "emptyTreat": "Das Leckerli ist noch leer. Versteck zuerst die Tablette darin.",
+      "spat": "Pfui! Die Tablette wurde ausgespuckt. Versuch es noch einmal oder versteck sie im Leckerli."
+    },
+    "liquid": {
+      "place": "Zieh die Spritze seitlich ans Maul.",
+      "squeeze": "Leg den Finger auf das Bild und halte ihn, um langsam zu drücken. Lass nicht zu früh los."
+    },
+    "spot_on": {
+      "part": "Reib mit dem Finger und scheitle das Fell dort, wo dein Haustier es nicht ablecken kann. Wo ist das?",
+      "place": "Man sieht die Haut. Zieh die Pipette dorthin.",
+      "squeeze": "Leg den Finger auf das Bild und halte ihn, bis die Pipette leer ist.",
+      "wrong": "Dort könnte dein Haustier es ablecken. Probier die Stelle, die es nicht erreicht."
+    },
+    "ear_drops": {
+      "place": "Zieh das Fläschchen zum Ohr.",
+      "massage": "Die Tropfen sind drin. Reib das Ohr mit dem Finger, damit sie sich verteilen."
+    },
+    "eye_drops": {
+      "place": "Zieh die Pipette zum Auge. Überleg, von welcher Seite du kommst, damit dein Haustier nicht erschrickt.",
+      "wrong": "Es hat die Pipette gesehen und sich weggedreht. Komm von oben."
+    }
   }
 }

@@ -59,9 +59,8 @@
     },
     "liquid": {
       "name": "liquid medicine",
-      "how": "Put the syringe tip into the side of the mouth, behind the teeth. Squeeze slowly — hold the button for at least 2 seconds.",
-      "action": "Hold to squeeze slowly",
-      "tooFast": "Too fast — it spat some out. Squeeze more slowly.",
+      "how": "Put the syringe tip into the side of the mouth, behind the teeth. Then squeeze slowly.",
+      "action": "Squeeze slowly",
       "done": "All down. Well done!"
     },
     "spot_on": {
@@ -77,7 +76,7 @@
       "name": "ear drops",
       "how": "Drip the drops into the ear, then gently massage the base of the ear so they spread.",
       "drip": "Drip into the ear",
-      "massage": "Hold to massage",
+      "massage": "Massage the ear",
       "done": "The drops reached all the way in. Well done!"
     },
     "eye_drops": {
@@ -98,5 +97,34 @@
     "medicine_not_due": "It isn't time for the medicine now.",
     "medicine_wrong_form": "That's a different medicine — the screen has the right one now.",
     "unknown": "That didn't work this time. Try again."
+  },
+  "play": {
+    "miss": "Almost! Bring it to the green circle.",
+    "tooFast": "You let go too soon and it spat some out. Squeeze again, slowly to the end.",
+    "keepHolding": "Keep holding until the pipette is empty.",
+    "tablet": {
+      "place": "Drag the tablet into the mouth. Pets often spit it out. Trick: drop it into the treat first.",
+      "treatReady": "The tablet is hidden. Now drag the treat into the mouth.",
+      "emptyTreat": "The treat is still empty. Hide the tablet in it first.",
+      "spat": "Ptui! It spat the tablet out. Try again, or hide it in the treat."
+    },
+    "liquid": {
+      "place": "Drag the syringe to the side of the mouth.",
+      "squeeze": "Put your finger on the picture and hold it to squeeze slowly. Don't let go too soon."
+    },
+    "spot_on": {
+      "part": "Rub with your finger to part the fur where your pet can't lick it off. Where is that?",
+      "place": "You can see the skin. Drag the pipette there.",
+      "squeeze": "Put your finger on the picture and hold it to squeeze the pipette empty.",
+      "wrong": "Your pet could lick it off there. Try the place it can't reach."
+    },
+    "ear_drops": {
+      "place": "Drag the bottle to the ear.",
+      "massage": "The drops are in. Rub the ear with your finger so they spread."
+    },
+    "eye_drops": {
+      "place": "Drag the dropper to the eye. Think about which way to come so your pet doesn't get scared.",
+      "wrong": "It saw the dropper and turned away. Come from above."
+    }
   }
 }

@@ -30,6 +30,8 @@ export const PUSH_TYPES = [
   'upgrade_reminder',
   // David 2026-11-28: a child's dog learned a school command for the first time (parents; `{type, pet_id}`).
   'command_learned',
+  // M6-V01: a recovery medicine dose is due (caretaker children, once per dose) — the tap opens »Okrevanje«.
+  'medicine_due',
   // M6-C03: a child sent the wish for the next chapter (parents only; `{type, pet_id}`, never the child's name).
   'chapter_wish',
   // M6-P04 »Moj pravi ljubljenček«: a health reminder due today / the streak reminder of the family's

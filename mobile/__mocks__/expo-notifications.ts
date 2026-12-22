@@ -47,6 +47,9 @@ export const addNotificationReceivedListener = jest.fn(() => ({ remove: jest.fn(
 export const getLastNotificationResponseAsync = jest.fn(() => Promise.resolve(null));
 export const clearLastNotificationResponseAsync = jest.fn(() => Promise.resolve());
 
+export const getPresentedNotificationsAsync = jest.fn((): Promise<unknown[]> => Promise.resolve([]));
+export const dismissNotificationAsync = jest.fn((_identifier: string) => Promise.resolve());
+
 // M3-03 local meal reminders: an in-memory OS schedule (tests read / reset it).
 export enum SchedulableTriggerInputTypes {
   CALENDAR = 'calendar',

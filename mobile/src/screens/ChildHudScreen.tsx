@@ -615,6 +615,15 @@ export default function ChildHudScreen() {
   const [isSocialisationVisible, setSocialisationVisible] = useState(false);
   // M6-V02: the recovery after an illness (lesson, vet's task, medicine).
   const [isRecoveryVisible, setRecoveryVisible] = useState(false);
+  // M6-V04: a tapped »Čas je za zdravilo« push opens it (once, when this pet is on screen).
+  const recoveryPetId = useAppStore((s) => s.recoveryPetId);
+  const shownPetId = view?.pet.id ?? null;
+  const canOpenRecovery = view !== null && view !== undefined && view.recovery !== null && !lockedNow;
+  useEffect(() => {
+    if (recoveryPetId === null || shownPetId === null) return;
+    useAppStore.getState().setRecoveryPetId(null);
+    if (recoveryPetId === shownPetId && canOpenRecovery) setRecoveryVisible(true);
+  }, [recoveryPetId, shownPetId, canOpenRecovery]);
   // M5-T05: the care guide »Kako skrbim za …« — opens by itself once per pet on this device,
   // then from the »?« button (never over a lock).
   // M5-T06: the set-up screen covers the HUD (capped: a clip that hangs never blocks the pet).

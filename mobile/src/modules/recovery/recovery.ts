@@ -173,19 +173,10 @@ export function tabletSwallowed(way: TabletWay, random: () => number = Math.rand
   return random() >= BARE_TABLET_SPIT_CHANCE;
 }
 
-// ── Syringe / massage hold ───────────────────────────────────────
+// ── Syringe ──────────────────────────────────────────────────────
 
-/** Liquid by syringe: squeeze slowly — a hold of at least 2 s; at 4 s it is done by itself. */
+/** Liquid by syringe: squeeze slowly — a hold of at least 2 s. */
 export const SYRINGE_MIN_MS = 2_000;
-export const SYRINGE_MAX_MS = 4_000;
-/** Ear drops: massage the base of the ear for 2 s. */
-export const MASSAGE_MS = 2_000;
-
-export type HoldVerdict = 'too_fast' | 'ok';
-
-export function syringeVerdict(heldMs: number): HoldVerdict {
-  return heldMs >= SYRINGE_MIN_MS ? 'ok' : 'too_fast';
-}
 
 // ── Spot-on / eye drops: where ───────────────────────────────────
 
@@ -220,6 +211,11 @@ export function medicineName(f: MedicineForm): string {
 
 export function medicineText(f: MedicineForm, key: 'how' | 'action' | 'done'): string {
   return tr(`recovery:forms.${f}.${key}`);
+}
+
+/** A text of the medicine game: `play.<form>.<key>`, or a shared one (`play.<key>`). */
+export function medicinePlayText(...path: [MedicineForm, string] | ['miss' | 'tooFast' | 'keepHolding']): string {
+  return tr(`recovery:play.${path.join('.')}`);
 }
 
 export function taskText(kind: RecoveryTaskKind): string {

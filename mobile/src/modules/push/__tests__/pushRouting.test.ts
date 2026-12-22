@@ -37,6 +37,8 @@ describe('parsePushData', () => {
     expect(parsePushData({ type: 'walk_reminder', pet_id: 3 })).toEqual({ type: 'walk_reminder', petId: 3 });
     // M5-R02 morning rule: the puppy must go out after the night.
     expect(parsePushData({ type: 'take_out_reminder', pet_id: 4 })).toEqual({ type: 'take_out_reminder', petId: 4 });
+    // M6-V01: the medicine is due.
+    expect(parsePushData({ type: 'medicine_due', pet_id: 8 })).toEqual({ type: 'medicine_due', petId: 8 });
     // M2-01d
     expect(parsePushData({ type: 'challenge_completed', pet_id: 5 })).toEqual({ type: 'challenge_completed', petId: 5 });
     // M5-R18 / R20: the parent's groomer / bath reminder.
@@ -195,4 +197,10 @@ describe('usePushNotifications', () => {
 
     expect(useAppStore.getState().isAlbumVisible).toBe(false);
   });
+});
+
+it('medicine_due (child) asks the HUD to open »Okrevanje« of that pet', () => {
+  signIn('child');
+  routePushTap({ type: 'medicine_due', pet_id: 8 }, 'child', new QueryClient());
+  expect(useAppStore.getState().recoveryPetId).toBe(8);
 });
