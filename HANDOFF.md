@@ -222,6 +222,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 - iOS 4.2.2 (47): built by David, attached and submitted to Apple by Claude on his request 2026-12-22 16:02, »Waiting for Review«, automatic release. Android 4.2.2: David uploads the .aab. Play Console asks for code optimization (R8) by February 2027 → ROADMAP M5-F14.
 - Not verified: Apple's and Google's reviews; the German texts were not read by a native speaker. Next: §1b.38 step 3.
 
+### 2026-12-22 (thread session, opus, `claude/project-thread-0hpaau`, M6-S16 breed titles and food links)
+- Second GSC export (to Dec 20: 2,256 clicks, 724k impressions; Dec 18–20 = 302 clicks, the three days before 156; Google's core update ended Dec 18). Analysis in project files `seo/gsc-analiza-2026-12-22.md`. David approved both proposals.
+- Website PR #815: titles of dog and cat pages = temperament, weight, lifespan, who it suits (15 languages); related foods up to 8 per page (`src/lib/relatedFoods.ts`); source names in food descriptions without dates and authors.
+- Not verified: effect in Google; native-speaker reading of the titles. Next: mid-January 2027 compare GSC with both exports — food pages (M6-S12) and breed pages (M6-S16). Do not change food titles before that.
+
 ### 2026-12-22 (thread session, opus, `claude/project-thread-2j2epm`, M6-S15 fake e-mail addresses refused)
 - David saw `login-monitor@example.com` among the website e-mails. New rule `App\Rules\RealEmailAddress` (reserved / placeholder domains, ~12,700 throw-away domains, domains without mail) on `/api/email-signups`, `/api/summary-leads`, `/api/partner-inquiries` and `/api/parent/phase2-interest`; the website (same branch name in pet-prep-website) checks the same before Klaviyo. Honeypot and per-IP limits existed already.
 - DNS fails open, also when the resolver cannot even find `gmail.com`. Not verified: a live DNS lookup from the production container (the cloud session has no DNS). After the deploy check that a real address passes and one on a made-up domain does not. Switch: `EMAIL_SIGNUPS_CHECK_DNS=false`.
