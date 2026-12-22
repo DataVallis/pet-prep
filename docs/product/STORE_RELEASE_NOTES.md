@@ -4,7 +4,7 @@ One section per store version, newest first. Paste into **App Store Connect → 
 
 Rules: facts only (no planned features), no child personal data, iOS and Android notes differ only where a change is platform-specific (Health Connect = Android). Character counts are checked with a script (Unicode code points, as both consoles count).
 
-## 4.2.1 — first iOS build after the transfer to the s.p. account (prepared 2026-12-21, not yet built)
+## 4.2.1 — first iOS build after the transfer to the s.p. account (iOS build 46 approved 2026-12-22; Android not yet built)
 
 **Why a store build:** the iOS app moved to team `48KD9937DT` (`docs/engineering/IOS_APP_TRANSFER.md` C6). The new signing team cannot read the old keychain, so everybody on iOS signs in once more. The version change also changes both native fingerprints: after the merge the live 4.2.0 gets no OTA, on Android until a 4.2.1 Android build ships.
 
