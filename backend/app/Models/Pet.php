@@ -289,6 +289,8 @@ class Pet extends Model
         'trial_reminder_sent_at',
         // M6-T01: internal trial bookkeeping (the app reads the plan payload).
         'trial_granted',
+        // M5-12: admin-only test score (TestScoreService); never in an API payload.
+        'test_score_floor',
         'trial_reminders_sent',
         'trial_build',
         // M5-F02: when an unpaid mutt challenge became the free plan (program clock bookkeeping).

@@ -62,6 +62,8 @@ it('lifts the overall score, leaves report periods and the history alone, and ca
         ->and(testScoreOf($child, $pet, '2026-10-06')[0])->toBe(50)
         ->and(PetDailyRoutine::where('pet_id', $pet->id)->where('status', 'done')->count())->toBe(10);
 
+    expect($pet->fresh()->toArray())->not->toHaveKey('test_score_floor');
+
     app(TestScoreService::class)->set($pet, 40);
     expect(testScoreOf($child, $pet))->toBe([50, 50]); // never lowers the real score
 
