@@ -4,7 +4,7 @@ One section per store version, newest first. Paste into **App Store Connect → 
 
 Rules: facts only (no planned features), no child personal data, iOS and Android notes differ only where a change is platform-specific (Health Connect = Android). Character counts are checked with a script (Unicode code points, as both consoles count).
 
-## 4.2.2 — corrected App Store description + German listing, both stores (prepared 2026-12-22, not yet built)
+## 4.2.2 — corrected App Store description + German listing, both stores (iOS build 47 submitted 2026-12-22; Android: David uploads it)
 
 **Why a store build:** Apple locks the description of a released version, and the live one still promised »A mixed-breed dog and a domestic cat are free forever« and a choice of age on arrival (both gone since the 7-day trial). The new version carries the corrected EN / SL texts and the first German listing. No native code changed. The version is part of both native fingerprints, so after this merge no OTA reaches 4.2.1; **Android skips 4.2.1 and ships 4.2.2**, so both platforms share one version again.
 
