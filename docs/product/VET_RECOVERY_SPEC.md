@@ -47,13 +47,14 @@ Glede na vzrok bolezni:
 ## 6. Rehabilitacija — zdravilo (3 točke)
 
 - V vsakem dnevu okrevanja **2 odmerka**: **zjutraj** v 2 urah po koncu nočnih tihih ur in **zvečer** v 2 urah pred začetkom nočnih tihih ur (brez tihih ur: 07:00–09:00 in 19:00–21:00) *(Claude)*. Odmerek se lahko da tudi med šolskimi tihimi urami, če je okno odprto.
-- Ko je okno odprto, aplikacija pokaže **oznako »Čas za zdravilo«** na zaslonu (kot packa); otrok tapne in da zdravilo s preprostim gibom na statični sliki (brez novih videov, kot packe).
+- Ko je okno odprto, aplikacija pokaže **oznako »Čas za zdravilo«** na zaslonu (kot packa); otrok tapne in da zdravilo s prstom na risbi živali (brez novih videov, kot packe). Tap na obvestilo »Čas je za zdravilo« odpre okrevanje.
+- **Dajanje je zares interaktivno (M6-V04, David 22. 12. 2026: »to sploh ni interaktivno«):** otrok zdravilo povleče na pravo mesto, drgne in iztiska; napačen poskus da samo namig. Po oddanem odmerku ostane »bravo« na zaslonu, dokler otrok ne pritisne »Nazaj«, obvestilo pa izgine s telefona. »Lažje kretnje« in bralnik zaslona dobijo gumbe.
 - **Različna zdravila, kot jih res predpisujejo veterinarji** (David 8. 12. 2026: »naj bojo različne … ampule proti bolham, tablete … v tekoči obliki pa mu moraš špricnit v usta«). Vsak odmerek ima svojo obliko; razpored določi strežnik glede na vzrok in vrsto:
-  - **Tableta** — kuža jo lahko **izpljune** (David: »ko veš da je težko dat tablete psom«). Če jo otrok da »golo«, jo kuža izpljune z verjetnostjo 1/2 in otrok poskusi znova; **zvijača: skrij jo v priboljšek** — takrat jo vedno pogoltne. Pri muci enako (pasta / žepek za tablete).
-  - **Tekoče zdravilo z brizgo** — konico v lice (za podočnik), **počasi** stiskaj (drži 2–4 s); prehitro → kuža izpljune, poskusi znova.
-  - **Ampula proti bolham in klopom (spot-on)** — razmakni dlako **med lopaticama** in iztisni; samo enkrat v okrevanju (v resnici enkrat na mesec).
-  - **Kapljice za uho** — kapni v uho, nato **masiraj dno uhlja** (drži).
-  - **Kapljice za oko** — kapni **od zgoraj**, z roko za glavo.
+  - **Tableta** — kuža jo lahko **izpljune** (David: »ko veš da je težko dat tablete psom«). Če jo otrok da »golo«, jo kuža izpljune z verjetnostjo 1/2 in otrok poskusi znova; **zvijača: skrij jo v priboljšek** (povleci tableto v priboljšek, nato priboljšek v gobček) — takrat jo vedno pogoltne. Pri muci enako (pasta / žepek za tablete).
+  - **Tekoče zdravilo z brizgo** — povleci konico v lice (za podočnik), nato **počasi** stiskaj (drži 2,5 s); spustiš prej → kuža izpljune, poskusi znova.
+  - **Ampula proti bolham in klopom (spot-on)** — podrgni in razmakni dlako **med lopaticama** (glava / rep → namig), prinesi ampulo in jo drži, da se iztisne; samo enkrat v okrevanju (v resnici enkrat na mesec).
+  - **Kapljice za uho** — povleci stekleničko k ušesu, nato **masiraj uho** (drgni s prstom).
+  - **Kapljice za oko** — pripelji kapalko **od zgoraj**; od spredaj ali spodaj se žival umakne.
   - Razpored *(Claude)*: packa (pes) — tableta, tekočina, ampula, tableta, tekočina, tableta; sprehod (pes) — tableta, kapljice za uho, tekočina, kapljice za oko, tableta, tekočina; mačka — tableta, tekočina, ampula, kapljice za oko, tekočina, tableta.
   - Viri za način dajanja: VCA Animal Hospitals (»Giving Your Dog Pills«, »Administering Liquid Medication to Dogs«, »Applying Ear Medication«, »Administering Eye Medication«), navodila proizvajalcev spot-on pripravkov. To so poenostavitve za igro, ne navodila za zdravljenje.
 - Ob odprtju okna en push otrokom (ne v tihih urah).

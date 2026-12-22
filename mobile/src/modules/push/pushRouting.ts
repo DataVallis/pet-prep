@@ -10,6 +10,7 @@
  *    `wish_created` (M6-W05) opens the parent's wish list (and refetches it).
  *  - `item_ready` (M6-W03, child): the HUD (the pet with its new item) — the pet state and the
  *    »Želje« catalogue are refetched so »Na poti …« turns into »Že ima« and the new scene shows.
+ *  - `medicine_due` (M6-V04, child): the HUD opens »Okrevanje« (store `recoveryPetId`) once the pet is there.
  *  - `upgrade_reminder` (M6-U02, parent): the dashboard opens the upgrade paywall for that pet
  *    (PR 1 flow) while the server still allows the upgrade, else the child's page.
  *  - `chapter_wish` (M6-C03, parent): the child's page of that pet (its chapter card shows the
@@ -64,6 +65,7 @@ export function routePushTap(
   if (role === 'child') {
     store.setAlbumVisible(false);
     void queryClient.invalidateQueries({ queryKey: childPetKey });
+    if (push.type === 'medicine_due') store.setRecoveryPetId(push.petId);
     if (push.type === 'item_ready') void queryClient.invalidateQueries({ queryKey: CHILD_WISHES_KEY });
   } else {
     store.setPushTarget({ petId: push.petId, type: push.type });

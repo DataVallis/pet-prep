@@ -3,12 +3,12 @@
  *
  * - home: points back, the vet lesson, the vet's task and the medicine (status + what's next);
  * - lesson: the server's 5 questions one by one, then its verdict with »Kaj sem se naučil«;
- * - dose: the open dose, given with a drawn gesture by its form (no AI media, like the mess
- *   clean-up): a bare tablet may be spat out (try again or hide it in a treat), a syringe is
- *   squeezed slowly (hold ≥ 2 s), flea drops go between the shoulder blades, ear drops are
- *   followed by a massage (hold), eye drops come from above. Only a finished give is posted.
+ * - dose: the open dose, given by hand on a drawing (`MedicineGame`, no AI media): drag, rub
+ *   and squeeze by its form. Only a finished give is posted. The dose stays on screen until the
+ *   child goes back: the answer of a given dose already says »no open dose« (David 2026-12-22:
+ *   »piše da ni čas za zdravila ko zaključiš«), so the form is remembered when it starts.
  *
- * Easy gestures / screen reader (`GestureMode` 'hold'): a hold button completes on a tap.
+ * Easy gestures / screen reader (`GestureMode` 'hold'): labelled buttons, one tap each.
  * A wrong try is never shaming and costs nothing — the child simply tries again.
  */
 
@@ -23,19 +23,21 @@ import { classifyActionError } from '@/modules/childPet/actionMessages';
 import type { ChildPetView } from '@/modules/childPet/childPetView';
 import { familyClock, whenText } from '@/modules/childPet/familyTime';
 import { useGestureMode, type GestureMode } from '@/modules/gestures/easyGestures';
+import { MedicineGame } from '@/modules/recovery/MedicineGame';
+import { MedicineItem, PetBody, PetHead } from '@/modules/recovery/MedicineGraphics';
+import { dismissDeliveredPushes } from '@/modules/push/dismissDelivered';
+import type { Species } from '@/modules/species/species';
 import {
   EYE_DROP_TARGET,
-  MASSAGE_MS,
+  EYE_DROP_WAYS,
   RECOVERY_STRINGS as R,
   SPOT_ON_TARGET,
   SPOT_ON_ZONES,
-  SYRINGE_MAX_MS,
   lessonCanStart,
   medicineName,
   medicineText,
   partStatusText,
   recoveryRefusalText,
-  syringeVerdict,
   tabletSwallowed,
   taskText,
   type ChildRecovery,
@@ -48,6 +50,7 @@ import { t } from '@/i18n';
 import { MIN_TOUCH, alpha, palette, radius } from '@/theme';
 
 type Mode = 'home' | 'lesson' | 'dose';
+type StartMode = Exclude<Mode, 'dose'>;
 
 const tr = (key: string): string => (t as unknown as (k: string) => string)(key);
 
@@ -55,7 +58,7 @@ export interface RecoveryOverlayProps {
   view: ChildPetView;
   onClose: () => void;
   /** Open straight on the lesson (the vet screen's button). */
-  startOn?: Mode;
+  startOn?: StartMode;
   /** Injectable for tests: the tablet's spit-out roll. */
   random?: () => number;
 }
@@ -63,17 +66,29 @@ export interface RecoveryOverlayProps {
 export default function RecoveryOverlay({ view, onClose, startOn = 'home', random }: RecoveryOverlayProps) {
   const recovery = view.recovery;
   const [mode, setMode] = useState<Mode>(startOn);
+  const [doseForm, setDoseForm] = useState<MedicineForm | null>(null);
   const gestureMode = useGestureMode(view);
 
   if (recovery === null) return null;
+  const openForm = recovery.medicine.open_dose?.form ?? null;
   return (
     <CatOverlayFrame title={mode === 'lesson' ? R.lessonTitle : R.title} icon={<HeartPulse color={palette.mint} size={22} />} onClose={onClose} testID="recovery">
-      {mode === 'home' && <RecoveryHome view={view} recovery={recovery} onLesson={() => setMode('lesson')} onDose={() => setMode('dose')} />}
-      {mode === 'lesson' && <LessonFlow onDone={() => (startOn === 'lesson' ? onClose() : setMode('home'))} view={view} />}
-      {mode === 'dose' && recovery.medicine.open_dose !== null && (
-        <DoseFlow form={recovery.medicine.open_dose.form} gestureMode={gestureMode} random={random} onDone={() => setMode('home')} />
+      {mode === 'home' && (
+        <RecoveryHome
+          view={view}
+          recovery={recovery}
+          onLesson={() => setMode('lesson')}
+          onDose={() => {
+            if (openForm === null) return;
+            setDoseForm(openForm);
+            setMode('dose');
+          }}
+        />
       )}
-      {mode === 'dose' && recovery.medicine.open_dose === null && <DoseClosed onBack={() => setMode('home')} />}
+      {mode === 'lesson' && <LessonFlow onDone={() => (startOn === 'lesson' ? onClose() : setMode('home'))} view={view} />}
+      {mode === 'dose' && doseForm !== null && (
+        <DoseFlow form={doseForm} petId={view.pet.id} species={view.pet.species} gestureMode={gestureMode} random={random} onDone={() => setMode('home')} />
+      )}
     </CatOverlayFrame>
   );
 }
@@ -254,15 +269,26 @@ function LessonResultView({ attempt, answers, result, onDone }: { attempt: Lesso
 
 type DoseStep = { kind: 'give' } | { kind: 'saving' } | { kind: 'done' } | { kind: 'error'; text: string };
 
-function DoseFlow({ form, gestureMode, random, onDone }: { form: MedicineForm; gestureMode: GestureMode; random?: () => number; onDone: () => void }) {
+interface DoseFlowProps {
+  form: MedicineForm;
+  petId: number;
+  species: Species | null;
+  gestureMode: GestureMode;
+  random?: () => number;
+  onDone: () => void;
+}
+
+function DoseFlow({ form, petId, species, gestureMode, random, onDone }: DoseFlowProps) {
   const give = useGiveRecoveryDose();
   const [step, setStep] = useState<DoseStep>({ kind: 'give' });
-  const [hint, setHint] = useState<string | null>(null);
 
   const finish = () => {
     setStep({ kind: 'saving' });
     give.mutate(form, {
-      onSuccess: () => setStep({ kind: 'done' }),
+      onSuccess: () => {
+        setStep({ kind: 'done' });
+        void dismissDeliveredPushes('medicine_due', petId);
+      },
       onError: (e) => {
         const f = classifyActionError(e);
         setStep({ kind: 'error', text: f.kind === 'refused' ? recoveryRefusalText(f.reason) : recoveryRefusalText(null) });
@@ -274,20 +300,37 @@ function DoseFlow({ form, gestureMode, random, onDone }: { form: MedicineForm; g
   if (step.kind === 'done' || step.kind === 'error') {
     return (
       <View style={gameStyles.centered} testID={step.kind === 'done' ? 'recovery-dose-done' : 'recovery-dose-error'}>
-        <Text style={local.stageEmoji}>{step.kind === 'done' ? '🐶' : '🐕'}</Text>
+        <PetHead species={species} mood={step.kind === 'done' ? 'happy' : 'calm'} width={208} height={195} />
         <Text style={[gameStyles.bodyCenter, step.kind === 'done' && gameStyles.doneText]}>{step.kind === 'done' ? medicineText(form, 'done') : step.text}</Text>
         <PrimaryButton label={R.back} onPress={onDone} testID="recovery-dose-back" />
       </View>
     );
   }
 
+  if (gestureMode === 'swipe') {
+    return (
+      <View style={local.play} testID={`recovery-dose-${form}`}>
+        <Text style={local.question}>{capitalized(medicineName(form))}</Text>
+        <MedicineGame form={form} species={species} random={random} onGiven={finish} />
+      </View>
+    );
+  }
+  return <DoseButtons form={form} species={species} random={random} onGiven={finish} />;
+}
+
+const capitalized = (text: string): string => text.charAt(0).toLocaleUpperCase() + text.slice(1);
+
+/** »Lažje kretnje« / screen reader: the same choices as labelled buttons, one tap each. */
+function DoseButtons({ form, species, random, onGiven }: { form: MedicineForm; species: Species | null; random?: () => number; onGiven: () => void }) {
+  const [hint, setHint] = useState<string | null>(null);
+  const [dripped, setDripped] = useState(false);
   return (
     <ScrollView contentContainerStyle={gameStyles.content} testID={`recovery-dose-${form}`}>
-      <Text style={local.question}>{medicineName(form)}</Text>
+      <Text style={local.question}>{capitalized(medicineName(form))}</Text>
       <Text style={gameStyles.body}>{medicineText(form, 'how')}</Text>
       <View style={local.stage} accessible={false}>
-        <Text style={local.stageEmoji}>🐕</Text>
-        <Text style={local.stageItem}>{FORM_EMOJI[form]}</Text>
+        {form === 'spot_on' ? <PetBody species={species} width={170} height={160} /> : <PetHead species={species} width={170} height={160} />}
+        <MedicineItem form={form} />
       </View>
       <View style={gameStyles.feedbackSlot}>
         {hint !== null && (
@@ -300,123 +343,38 @@ function DoseFlow({ form, gestureMode, random, onDone }: { form: MedicineForm; g
         <>
           <PrimaryButton
             label={medicineText(form, 'action')}
-            onPress={() => (tabletSwallowed('bare', random) ? finish() : setHint(tr('recovery:forms.tablet.spat')))}
+            onPress={() => (tabletSwallowed('bare', random) ? onGiven() : setHint(tr('recovery:forms.tablet.spat')))}
             testID="recovery-tablet-bare"
           />
-          <SecondaryButton label={tr('recovery:forms.tablet.treat')} onPress={() => tabletSwallowed('treat') && finish()} testID="recovery-tablet-treat" />
+          <SecondaryButton label={tr('recovery:forms.tablet.treat')} onPress={() => tabletSwallowed('treat') && onGiven()} testID="recovery-tablet-treat" />
         </>
       )}
-      {form === 'liquid' && (
-        <HoldButton
-          label={medicineText(form, 'action')}
-          gestureMode={gestureMode}
-          completeAtMs={SYRINGE_MAX_MS}
-          onRelease={(ms) => (syringeVerdict(ms) === 'ok' ? finish() : setHint(tr('recovery:forms.liquid.tooFast')))}
-          testID="recovery-syringe"
-        />
-      )}
+      {form === 'liquid' && <PrimaryButton label={medicineText(form, 'action')} onPress={onGiven} testID="recovery-syringe" />}
       {form === 'spot_on' &&
         SPOT_ON_ZONES.map((zone: SpotOnZone) => (
           <SecondaryButton
             key={zone}
             label={tr(`recovery:forms.spot_on.${zone}`)}
-            onPress={() => (zone === SPOT_ON_TARGET ? finish() : setHint(tr('recovery:forms.spot_on.wrong')))}
+            onPress={() => (zone === SPOT_ON_TARGET ? onGiven() : setHint(tr('recovery:forms.spot_on.wrong')))}
             testID={`recovery-spot-${zone}`}
           />
         ))}
-      {form === 'ear_drops' && <EarDrops gestureMode={gestureMode} onFinish={finish} />}
+      {form === 'ear_drops' &&
+        (dripped ? (
+          <PrimaryButton label={tr('recovery:forms.ear_drops.massage')} onPress={onGiven} testID="recovery-ear-massage" />
+        ) : (
+          <PrimaryButton label={tr('recovery:forms.ear_drops.drip')} onPress={() => setDripped(true)} testID="recovery-ear-drip" />
+        ))}
       {form === 'eye_drops' &&
-        (['front', 'above'] as const).map((way) => (
+        EYE_DROP_WAYS.map((way) => (
           <SecondaryButton
             key={way}
             label={tr(`recovery:forms.eye_drops.${way}`)}
-            onPress={() => (way === EYE_DROP_TARGET ? finish() : setHint(tr('recovery:forms.eye_drops.wrong')))}
+            onPress={() => (way === EYE_DROP_TARGET ? onGiven() : setHint(tr('recovery:forms.eye_drops.wrong')))}
             testID={`recovery-eye-${way}`}
           />
         ))}
     </ScrollView>
-  );
-}
-
-const FORM_EMOJI: Record<MedicineForm, string> = { tablet: '💊', liquid: '💉', spot_on: '🧴', ear_drops: '💧', eye_drops: '👁️' };
-
-function EarDrops({ gestureMode, onFinish }: { gestureMode: GestureMode; onFinish: () => void }) {
-  const [dripped, setDripped] = useState(false);
-  if (!dripped) return <PrimaryButton label={tr('recovery:forms.ear_drops.drip')} onPress={() => setDripped(true)} testID="recovery-ear-drip" />;
-  return (
-    <HoldButton
-      label={tr('recovery:forms.ear_drops.massage')}
-      gestureMode={gestureMode}
-      completeAtMs={MASSAGE_MS}
-      onRelease={(ms) => ms >= MASSAGE_MS && onFinish()}
-      testID="recovery-ear-massage"
-    />
-  );
-}
-
-function DoseClosed({ onBack }: { onBack: () => void }) {
-  return (
-    <View style={gameStyles.centered} testID="recovery-dose-closed">
-      <Text style={gameStyles.bodyCenter}>{recoveryRefusalText('medicine_not_due')}</Text>
-      <SecondaryButton label={R.back} onPress={onBack} testID="recovery-dose-closed-back" />
-    </View>
-  );
-}
-
-/**
- * Hold to act: `onRelease(heldMs)` when the finger lifts, or with `completeAtMs` when held
- * that long. Easy gestures / screen reader: one tap = a full hold.
- */
-export function HoldButton({
-  label,
-  gestureMode,
-  completeAtMs,
-  onRelease,
-  testID,
-}: {
-  label: string;
-  gestureMode: GestureMode;
-  completeAtMs: number;
-  onRelease: (heldMs: number) => void;
-  testID: string;
-}) {
-  const startedAt = useRef<number | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [holding, setHolding] = useState(false);
-
-  useEffect(() => () => {
-    if (timer.current !== null) clearTimeout(timer.current);
-  }, []);
-
-  const end = (ms: number) => {
-    if (timer.current !== null) clearTimeout(timer.current);
-    timer.current = null;
-    startedAt.current = null;
-    setHolding(false);
-    onRelease(ms);
-  };
-
-  if (gestureMode === 'hold') {
-    return <PrimaryButton label={label} onPress={() => onRelease(completeAtMs)} testID={testID} />;
-  }
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      testID={testID}
-      onPressIn={() => {
-        startedAt.current = Date.now();
-        setHolding(true);
-        timer.current = setTimeout(() => end(completeAtMs), completeAtMs);
-      }}
-      onPressOut={() => {
-        if (startedAt.current === null) return;
-        end(Date.now() - startedAt.current);
-      }}
-      style={[local.hold, holding && local.holding]}
-    >
-      <Text style={local.holdText}>{label}</Text>
-    </Pressable>
   );
 }
 
@@ -452,15 +410,5 @@ const local = StyleSheet.create({
     gap: 16,
     backgroundColor: alpha(palette.white, 0.05),
   },
-  stageEmoji: { fontSize: 72 },
-  stageItem: { fontSize: 44 },
-  hold: {
-    minHeight: 56,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 28,
-    backgroundColor: palette.mint,
-  },
-  holding: { backgroundColor: palette.okDark },
-  holdText: { color: palette.graphite, fontSize: 16, fontWeight: '800' },
+  play: { flex: 1, gap: 8 },
 });

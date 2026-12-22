@@ -35,9 +35,20 @@ use Laravel\Sanctum\PersonalAccessToken;
  * — stored, and refreshed on every re-registration that sends it. Without
  * it the stored language is kept; a new row gets `locales.unstated_device`
  * ('sl': every app build before M1-18 is Slovenian-only and sends none).
+ *
+ * iOS app transfer (David 2026-12-22, »dvojne notifikacije isti čas slo in en«):
+ * 4.2.1 is the first iOS build of the new Apple team. iOS hides the old team's
+ * keychain from it, so the updated app gets a new Expo token (and forgets the
+ * session and the language) while the old token keeps delivering to the same
+ * phone. `retireInstallsBeforeTransfer()` turns the old registration off.
  */
 class PushDeviceService
 {
+    /** The first iOS version built by the new Apple team (its keychain, so its Expo token, starts empty). */
+    public const IOS_TRANSFER_VERSION = '4.2.1';
+
+    public const REASON_REPLACED = 'replaced_after_ios_transfer';
+
     public function register(
         User $user,
         string $expoPushToken,
@@ -100,7 +111,50 @@ class PushDeviceService
             ...($followed !== null ? ['followed_at'] : []),
         ]);
 
+        if ($platform === DevicePlatform::Ios && self::isTransferredBuild($appVersion)) {
+            $this->retireInstallsBeforeTransfer($user, $expoPushToken);
+        }
+
         return DevicePushToken::where('user_id', $user->id)->where('expo_push_token', $expoPushToken)->firstOrFail();
+    }
+
+    /**
+     * Disable the installs this user left behind when the phone moved to the
+     * new team's build: iOS tokens on which the user has a row of an older
+     * version and which nobody opened since the new token first registered.
+     * The whole old install goes quiet (all its profiles), so a parent and the
+     * children of a shared phone don't have to be opened one by one. Another
+     * device of the user still on the old version comes back by itself: every
+     * app start registers again and clears `disabled_at`.
+     */
+    private function retireInstallsBeforeTransfer(User $user, string $newToken): void
+    {
+        $newSince = DevicePushToken::where('expo_push_token', $newToken)->min('created_at');
+        if ($newSince === null) {
+            return;
+        }
+        $tokens = DevicePushToken::enabled()
+            ->where('user_id', $user->id)
+            ->where('platform', DevicePlatform::Ios->value)
+            ->where('expo_push_token', '!=', $newToken)
+            ->get(['expo_push_token', 'app_version'])
+            ->reject(fn (DevicePushToken $row): bool => self::isTransferredBuild($row->app_version))
+            ->pluck('expo_push_token')->unique();
+
+        foreach ($tokens as $token) {
+            if (DevicePushToken::where('expo_push_token', $token)->where('last_seen_at', '>=', $newSince)->exists()) {
+                continue; // opened after the new install appeared: a second, living device
+            }
+            DevicePushToken::enabled()->where('expo_push_token', $token)->pluck('id')
+                ->each(fn (int $id) => $this->disable($id, self::REASON_REPLACED));
+        }
+    }
+
+    /** "4.2.1 (abc1234)" → true from {@see IOS_TRANSFER_VERSION} on; unknown versions are old. */
+    private static function isTransferredBuild(?string $appVersion): bool
+    {
+        return preg_match('/^\d+(\.\d+)*/', (string) $appVersion, $m) === 1
+            && version_compare($m[0], self::IOS_TRANSFER_VERSION, '>=');
     }
 
     /**

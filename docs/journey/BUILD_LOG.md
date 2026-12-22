@@ -8,6 +8,14 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-22 — Zdravilo daš zares, s prstom
+
+**Kaj:** ko kuža okreva po bolezni, otrok zdravila ne izbere več z gumbom, ampak ga da: tableto povleče v gobček (ali jo prej skrije v priboljšek), brizgo počasi iztisne, razmakne dlako med lopaticami in iztisne ampulo, kapne v uho in ga masira, h kapljicam za oko pride od zgoraj. Vse je narisano, za psa in muco. Popravljeni sta tudi dve napaki, ki ju je David našel na telefonu: sporočilo »ni čas za zdravilo« takoj po danem odmerku in dvojna obvestila po menjavi Applove ekipe.
+**Zakaj je pomembno:** otrok se nauči prijema, ne odgovora; pet različnih zdravil je pet različnih gibov.
+**Kako povedati:**
+- 👩 »Otrok vadi, kako se psu da tableto, še preden jo mora dati pravemu psu.«
+- 🧒 »Pozor, tableto lahko izpljune. Poznaš zvijačo s priboljškom?«
+
 ## 2026-12-20 — Poglavje 3 »Starost« je pripravljeno (za stikalom)
 
 **Kaj:** po poglavju 2 lahko družina z istim kužkom nadaljuje v poglavje 3: »minilo je nekaj let« in kuža je starejši. Šest tednov skrbi, prilagojene starejšemu psu, na koncu certifikat »Skrb za starejšega ljubljenčka«. Starš sam izbere, kako se zgodba konča — privzeto »Mirna starost«, kjer kuža živi naprej. Vse je za stikalom in izklopljeno.

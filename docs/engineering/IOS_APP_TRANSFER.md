@@ -11,6 +11,7 @@
 - Aplikacija ostane v App Store, posodobitve tečejo naprej.
 - **Push:** žetoni naprav ostanejo veljavni; pošiljanje deluje šele z APNs ključem nove ekipe (korak C1). Nova gradnja za to ni potrebna.
 - **OTA (EAS Update):** deluje naprej na obstoječo gradnjo — vezan je na Expo projekt, ne na Apple ekipo.
+- **Dvojna obvestila (najdeno in popravljeno 22. 12. 2026):** z novim keychainom dobi telefon tudi nov Expo žeton, stari pa še dostavlja, zato je vsako obvestilo prišlo dvakrat (staro v prejšnjem jeziku). Strežnik ob prvi prijavi iz 4.2.1 staro prijavo istega uporabnika izklopi (`PushDeviceService::retireInstallsBeforeTransfer`). Pozabljen je tudi izbrani jezik aplikacije — izbere se znova v nastavitvah.
 - **Enkratna ponovna prijava:** po prvi novi gradnji, podpisani z novo ekipo, aplikacija ne more več brati starega keychaina (SecureStore). Starši se prijavijo znova, otroci enkrat vnesejo PIN. OTA tega ne sproži, samo nova gradnja iz trgovine.
 - **Prijava z Apple:** Apple ID uporabnika (`sub`) je vezan na ekipo. Brez selitve (A4 + C3) bi starši z Apple prijavo po prenosu veljali za nove uporabnike.
 

@@ -6,9 +6,9 @@ import {
   readLessonResult,
   recoveryActionDue,
   showRecoveryChip,
-  syringeVerdict,
   tabletSwallowed,
 } from '@/modules/recovery/recovery';
+import { BODY_ZONES, HEAD_TARGETS, eyeApproach, stageFit, zoneAt } from '@/modules/recovery/doseGame';
 import { makeRecovery } from '@/test-utils/fixtures';
 
 describe('readChildRecovery', () => {
@@ -68,9 +68,24 @@ describe('tablet', () => {
   });
 });
 
-it('syringe: at least 2 s', () => {
-  expect(syringeVerdict(1999)).toBe('too_fast');
-  expect(syringeVerdict(2000)).toBe('ok');
+describe('medicine game rules', () => {
+  it('the dropper comes from above only when it is higher than it is to the side', () => {
+    const { x, y } = HEAD_TARGETS.eye;
+    expect(eyeApproach({ x, y: y - 50 })).toBe('above');
+    expect(eyeApproach({ x: x - 50, y })).toBe('front');
+    expect(eyeApproach({ x, y: y + 50 })).toBe('front');
+  });
+
+  it('a small stage fits the whole drawing, centred', () => {
+    expect(stageFit(160, 300)).toEqual({ scale: 0.5, left: 0, top: 75 });
+    expect(stageFit(0, 0)).toEqual({ scale: 1, left: 0, top: 0 });
+  });
+
+  it('names the part of the body under the finger', () => {
+    expect(zoneAt(BODY_ZONES.shoulders)).toBe('shoulders');
+    expect(zoneAt(BODY_ZONES.tail)).toBe('tail');
+    expect(zoneAt({ x: 160, y: 290 })).toBeNull();
+  });
 });
 
 it('reads a lesson attempt and result', () => {

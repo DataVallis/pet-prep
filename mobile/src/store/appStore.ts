@@ -216,6 +216,9 @@ interface AppStore {
    */
   pushTarget: PushTarget | null;
   setPushTarget: (target: PushTarget | null) => void;
+  /** Child: a tapped `medicine_due` push asks the HUD to open »Okrevanje« of this pet; the HUD clears it. */
+  recoveryPetId: number | null;
+  setRecoveryPetId: (petId: number | null) => void;
   /**
    * M5-R06-08a: the cat mini-game overlay over the HUD (wand, scoop, weekly litter change,
    * grooming, scratching); null = closed. One game at a time: `openCatGame` refuses while
@@ -378,6 +381,8 @@ export const useAppStore = create<AppStore>((set, get) => ({
     ),
   pushTarget: null,
   setPushTarget: (pushTarget) => set({ pushTarget }),
+  recoveryPetId: null,
+  setRecoveryPetId: (recoveryPetId) => set({ recoveryPetId }),
   catOverlay: null,
   openCatGame: (kind) => {
     const open = get().catOverlay;
@@ -437,6 +442,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       playOverlay: null,
       dismissedPlayInvitations: [],
       pushTarget: null,
+      recoveryPetId: null,
       catOverlay: null,
       careTaskOverlay: null,
       abandonedCatSessions: [],

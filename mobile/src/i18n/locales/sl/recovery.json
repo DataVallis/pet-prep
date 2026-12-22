@@ -59,9 +59,8 @@
     },
     "liquid": {
       "name": "sirup",
-      "how": "Konico brizge daj ob strani v usta, za zobe. Stiskaj počasi — gumb drži vsaj 2 sekundi.",
-      "action": "Drži in počasi stiskaj",
-      "tooFast": "Prehitro — nekaj ga je izpljunil. Stiskaj počasneje.",
+      "how": "Konico brizge daj ob strani v usta, za zobe. Nato počasi stiskaj.",
+      "action": "Počasi stisni",
       "done": "Vse je popil. Bravo!"
     },
     "spot_on": {
@@ -77,7 +76,7 @@
       "name": "kapljice za uho",
       "how": "Kapni kapljice v uho, nato nežno masiraj dno uhlja, da se razporedijo.",
       "drip": "Kapni v uho",
-      "massage": "Drži za masažo",
+      "massage": "Masiraj uho",
       "done": "Kapljice so prišle do konca. Bravo!"
     },
     "eye_drops": {
@@ -98,5 +97,34 @@
     "medicine_not_due": "Zdaj ni čas za zdravilo.",
     "medicine_wrong_form": "To je drugo zdravilo — na zaslonu je zdaj pravo.",
     "unknown": "Tokrat ni uspelo. Poskusi znova."
+  },
+  "play": {
+    "miss": "Skoraj! Prinesi do zelenega kroga.",
+    "tooFast": "Prekratko! Nekaj je izpljunil. Stisni še enkrat, počasi do konca.",
+    "keepHolding": "Drži, dokler ampula ni prazna.",
+    "tablet": {
+      "place": "Povleci tableto v gobček. Ljubljenčki jo radi izpljunejo. Zvijača: najprej jo spusti v priboljšek.",
+      "treatReady": "Tableta je skrita. Zdaj povleci priboljšek v gobček.",
+      "emptyTreat": "Priboljšek je še prazen. Najprej vanj skrij tableto.",
+      "spat": "Ptuj! Tableto je izpljunil. Poskusi znova ali jo skrij v priboljšek."
+    },
+    "liquid": {
+      "place": "Povleci brizgo k strani gobčka.",
+      "squeeze": "Položi prst na sliko in drži, da počasi iztisneš. Ne spusti prezgodaj."
+    },
+    "spot_on": {
+      "part": "S prstom podrgni in razmakni dlako tam, kjer se ljubljenček ne more polizati. Kje je to?",
+      "place": "Koža se vidi. Povleci ampulo tja.",
+      "squeeze": "Položi prst na sliko in drži, da ampulo iztisneš do konca.",
+      "wrong": "Tam bi se lahko polizal. Poskusi mesto, ki ga ne doseže."
+    },
+    "ear_drops": {
+      "place": "Povleci stekleničko k ušesu.",
+      "massage": "Kapljice so notri. S prstom podrgni uho, da se razporedijo."
+    },
+    "eye_drops": {
+      "place": "Povleci kapalko k očesu. Premisli, s katere strani prideš, da se ljubljenček ne ustraši.",
+      "wrong": "Videl je kapalko in se obrnil stran. Pridi od zgoraj."
+    }
   }
 }

@@ -382,6 +382,7 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 
 - [x] M6-V01 *(8. 12. 2026, strežnik)* Okrevanje: `pet_recoveries` / lekcije / odmerki, kviz (46 vprašanj SL + EN), naloga veterinarja (packa v 1 h / cilj sprehoda), zdravila (5 oblik, 6 odmerkov), push `medicine_due`, Care Score −10 + do 9 nazaj (vsaj −1), samo nove bolezni
 - [x] M6-V02 *(8. 12. 2026, aplikacija — na telefonu še ni preverjeno)* Lekcija na zaslonu »pri veterinarju« (`VetLessonEntry`), oznaka »Okrevanje« + `RecoveryOverlay` (kviz, naloga, zdravila z gibi: tableta izpljune / priboljšek, brizga, ampula, kapljice), starš: vrnjene točke pri bolezni
+- [x] M6-V04 *(22. 12. 2026, aplikacija — na telefonu še ni preverjeno)* Zdravila s prstom na risbi (`MedicineGame`: povleci, drgni, iztisni; 5 oblik, pes in muca), popravek »Zdaj ni čas za zdravilo« po danem odmerku, tap na `medicine_due` odpre okrevanje, dano zdravilo pobriše obvestilo; strežnik: ena prijava telefona po prenosu iOS (dvojna obvestila)
 - [~] ~~M6-V03 Strokovni pregled vprašanj lekcije (veterinar)~~ — odpade (David 8. 12. 2026: »ne bo tega gledal veterinar«); vprašanja ostanejo z viri
 
 ## M6-G — Pasji frizerji na straneh pasem (David, 10. 12. 2026; spec `docs/business/GROOMER_LISTINGS_SPEC.md`)
