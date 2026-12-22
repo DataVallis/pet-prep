@@ -374,6 +374,16 @@ return [
     ],
 
     // M5-R21: shared looks (PetLookResource).
+    'test_score' => [
+        'action' => 'Test score',
+        'help' => 'For internal / test families only: the Care Score never shows or ends below this value, so you can go through the certificate. The care history stays as it is.',
+        'field' => 'Care Score at least',
+        'field_help' => 'The certificate needs 70. Leave empty to go back to the real score.',
+        'saved' => 'Care Score is now at least :score',
+        'cleared' => 'Test score off, the real score counts again',
+        'internal_only' => 'Only for a family marked internal / test',
+    ],
+
     'looks' => [
         'navigation' => 'Shared looks',
         'model' => 'shared look',

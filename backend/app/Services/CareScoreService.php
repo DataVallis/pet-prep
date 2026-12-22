@@ -58,6 +58,8 @@ use Illuminate\Support\Collection;
  *        Care Score, the pet score and the illnesses count from each child's own
  *        start (scoreSinceOf() / scoreStartOf()) and no day is `pre_challenge`; only
  *        the 12-week progress (and the certificate's end) still count from the purchase.
+ * Test score (M5-12): `pets.test_score_floor` (internal / test families only, TestScoreService)
+ *        lifts the overall and final score to at least that value; counts and lights stay real.
  */
 class CareScoreService
 {
@@ -268,7 +270,7 @@ class CareScoreService
         return [
             'traffic_light' => $this->petLight($board, $pet),
             'care_score' => [
-                'score' => $expected > 0 ? $this->clamp($done / $expected * 100 - $penalty) : null,
+                'score' => $expected > 0 ? self::withTestFloor($pet, $this->clamp($done / $expected * 100 - $penalty)) : null,
                 'done' => $done,
                 'expected' => $expected,
                 'illnesses' => $illnesses,
@@ -385,10 +387,11 @@ class CareScoreService
         $illnesses = count($counted);
         $penalty = self::illnessPenalty($board, $pet, $counted, $childId);
 
+        $score = $fair > 0 ? $this->clamp(min(100.0, $done / $fair * 100) - $penalty) : null;
+
         return [
-            'score' => $fair > 0
-                ? $this->clamp(min(100.0, $done / $fair * 100) - $penalty)
-                : null,
+            // The test score covers the overall / final score only, never a report period.
+            'score' => $score !== null && $fromDate === null ? self::withTestFloor($pet, $score) : $score,
             'done' => $done,
             // Fair-share expected routines (1 / n per shared routine).
             'expected' => round($fair, 2),
@@ -880,6 +883,12 @@ class CareScoreService
         }
 
         return $penalty;
+    }
+
+    /** M5-12: a pet of an internal / test family may hold a test score (TestScoreService); null = the real one. */
+    private static function withTestFloor(Pet $pet, int $score): int
+    {
+        return max($score, (int) ($pet->test_score_floor ?? 0));
     }
 
     private function clamp(float $value): int
