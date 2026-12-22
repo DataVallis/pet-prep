@@ -215,6 +215,22 @@ it('sends e-mail only when a real mailer is configured — bell first, mail sepa
     Notification::assertSentTimes(AiBudgetAlertNotification::class, 3);
 });
 
+it('sends the e-mail from the address our mail server accepts, not from MAIL_FROM_ADDRESS', function () {
+    $admin = bwAdmin();
+    config([
+        'mail.default' => 'array',
+        'mail.from.address' => 'hello@no-such-domain.invalid',
+        'shop.email.from_address' => 'curio@petprep.si',
+    ]);
+
+    Notification::sendNow($admin, AiBudgetAlertNotification::falBalance('exhausted', -0.12, 20.0), ['mail']);
+
+    $messages = app('mailer')->getSymfonyTransport()->messages();
+    expect($messages)->toHaveCount(1)
+        ->and($messages[0]->getEnvelope()->getSender()->getAddress())->toBe('curio@petprep.si')
+        ->and($messages[0]->getOriginalMessage()->getFrom()[0]->getAddress())->toBe('curio@petprep.si');
+});
+
 it('a failing mailer never repeats the bell and never stops the other budgets (QA M2)', function () {
     $admin = bwAdmin();
     config([
