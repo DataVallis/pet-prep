@@ -289,6 +289,8 @@ class Pet extends Model
         'trial_reminder_sent_at',
         // M6-T01: internal trial bookkeeping (the app reads the plan payload).
         'trial_granted',
+        // M5-12: admin-only test score (TestScoreService); never in an API payload.
+        'test_score_floor',
         'trial_reminders_sent',
         'trial_build',
         // M5-F02: when an unpaid mutt challenge became the free plan (program clock bookkeeping).
@@ -381,6 +383,8 @@ class Pet extends Model
             'is_game_over' => 'boolean',
             'is_hard_stopped' => 'boolean',
             'certificate_eligible' => 'boolean',
+            // M5-12: test Care Score of an internal family's pet (TestScoreService only; not fillable).
+            'test_score_floor' => 'integer',
             'origin' => PetOrigin::class,
             'arrival_age_months' => 'integer',
             'life_stage' => LifeStage::class,

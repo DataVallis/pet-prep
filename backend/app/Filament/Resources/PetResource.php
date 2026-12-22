@@ -15,7 +15,9 @@ use App\Services\ChallengeCreditService;
 use App\Services\Media\ReferenceImageRetryService;
 use App\Services\PetNameService;
 use App\Services\SpeciesAvailability;
+use App\Services\TestScoreService;
 use App\Support\FamilyLocation;
+use DomainException;
 use Filament\Actions\Action as PageAction;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -84,6 +86,44 @@ class PetResource extends Resource
                 default => 'success',
             })
             ->sortable();
+    }
+
+    /** M5-12: test Care Score for a pet of an internal / test family (TestScoreService). Empty = off. */
+    public static function configureTestScoreAction(Tables\Actions\Action|PageAction $action): Tables\Actions\Action|PageAction
+    {
+        return $action
+            ->label(__('admin.test_score.action'))
+            ->icon('heroicon-o-beaker')
+            ->color('warning')
+            ->modalHeading(__('admin.test_score.action'))
+            ->modalDescription(__('admin.test_score.help'))
+            ->fillForm(fn (Pet $record): array => ['floor' => $record->test_score_floor ?? 75])
+            ->form([
+                Forms\Components\TextInput::make('floor')
+                    ->label(__('admin.test_score.field'))
+                    ->helperText(__('admin.test_score.field_help'))
+                    ->integer()->minValue(1)->maxValue(100),
+            ])
+            ->authorize(fn (): bool => auth()->user()?->is_superadmin === true)
+            ->visible(fn (Pet $record): bool => $record->test_score_floor !== null || $record->family?->is_internal === true)
+            ->action(function (Pet $record, array $data): void {
+                $service = app(TestScoreService::class);
+                $floor = $data['floor'] ?? null;
+                if ($floor === null || $floor === '') {
+                    $service->clear($record);
+                    Notification::make()->title(__('admin.test_score.cleared'))->success()->send();
+
+                    return;
+                }
+                try {
+                    $service->set($record, (int) $floor);
+                } catch (DomainException) {
+                    Notification::make()->title(__('admin.test_score.internal_only'))->danger()->send();
+
+                    return;
+                }
+                Notification::make()->title(__('admin.test_score.saved', ['score' => (int) $floor]))->success()->send();
+            });
     }
 
     /**
@@ -380,6 +420,7 @@ class PetResource extends Resource
             ->actions([
                 Tables\Actions\EditAction::make(),
                 self::configureClearNameAction(Tables\Actions\Action::make('clearName')),
+                self::configureTestScoreAction(Tables\Actions\Action::make('testScore')),
                 // PR #22 review: re-queue a reference image that failed (budget, fal balance, errors).
                 Tables\Actions\Action::make('retryMedia')
                     ->label('Retry image')

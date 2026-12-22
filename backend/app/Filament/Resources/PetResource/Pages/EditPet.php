@@ -18,6 +18,7 @@ class EditPet extends EditRecord
     {
         return [
             PetResource::configureClearNameAction(Actions\Action::make('clearName')),
+            PetResource::configureTestScoreAction(Actions\Action::make('testScore')),
             Actions\DeleteAction::make(),
         ];
     }

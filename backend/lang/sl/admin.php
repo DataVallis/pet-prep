@@ -373,6 +373,16 @@ return [
     ],
 
     // M5-R21: skupni videzi (PetLookResource).
+    'test_score' => [
+        'action' => 'Testna ocena',
+        'help' => 'Samo za interne / testne družine: ocena skrbi se nikoli ne pokaže in ne konča pod to vrednostjo, da lahko preizkusiš certifikat. Zgodovina skrbi ostane, kot je.',
+        'field' => 'Ocena skrbi najmanj',
+        'field_help' => 'Za certifikat je potrebnih 70. Pusti prazno za pravo oceno.',
+        'saved' => 'Ocena skrbi je zdaj najmanj :score',
+        'cleared' => 'Testna ocena je izklopljena, spet velja prava',
+        'internal_only' => 'Samo za družino, označeno kot interno / test',
+    ],
+
     'looks' => [
         'navigation' => 'Skupni videzi',
         'model' => 'skupni videz',

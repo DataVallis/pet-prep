@@ -8,6 +8,7 @@ use App\Models\ActivityLog;
 use App\Models\DevicePushToken;
 use App\Models\Family;
 use App\Models\FamilyMember;
+use App\Services\TestScoreService;
 use App\Support\FamilyLocation;
 use Filament\Infolists\Components\Grid;
 use Filament\Infolists\Components\IconEntry;
@@ -278,7 +279,7 @@ class FamilyResource extends Resource
             ->modalDescription(__('admin.families.internal_help'))
             ->authorize(fn (): bool => auth()->user()?->is_superadmin === true)
             ->action(function (Family $record): void {
-                $record->forceFill(['is_internal' => ! $record->is_internal])->save();
+                app(TestScoreService::class)->setInternal($record, ! $record->is_internal);
                 Notification::make()
                     ->title($record->is_internal ? __('admin.families.marked_internal') : __('admin.families.marked_counted'))
                     ->success()
