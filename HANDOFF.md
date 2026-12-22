@@ -214,6 +214,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-22 (thread session, opus, `claude/project-thread-gnmseq`, fix: AI budget warning e-mails refused)
+- `mail.datavallis.com` refused every AI budget / fal balance warning e-mail to the superadmin (12× since 2026-11-23, `450 4.1.8 Sender address rejected: Domain not found`): `AiBudgetAlertNotification` used the global `MAIL_FROM_ADDRESS`, which has no valid production value. Now sent from `SHOP_MAIL_FROM_ADDRESS` (`curio@petprep.si`) like the parents' and shop e-mails. Bell and Discord warnings were never affected; parents' e-mails use their own sender and did not hit this error.
+- Separate: outbound_emails id 3 (2026-12-19) was refused because the recipient address was made up. Not verified: delivery of a warning after the deploy (next fal low / exhausted warning). No env change needed.
+
 ### 2026-12-22 (thread session, opus, `claude/project-thread-iwkwm6`, M5-12 test Care Score)
 - David wants to see the certificate on Suki (pet 8, family 7), whose real score is too low. New `pets.test_score_floor` + `TestScoreService` + /admin action »Test score« on pets of families marked internal / test; `CareScoreService` lifts the overall and final score only. Ledger, illnesses and logs untouched; counting the family again clears it.
 - Suki was born 2026-10-14, so 84 program days end 2027-01-06; the row is written after that local day closes. Next: §1b.37.

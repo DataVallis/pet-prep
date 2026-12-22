@@ -142,7 +142,10 @@ class AiBudgetAlertNotification extends Notification
 
     public function toMail(User $notifiable): MailMessage
     {
+        // The sender the mail server accepts, never MAIL_FROM_ADDRESS: production has no valid one, so
+        // mail.datavallis.com refused every warning (450 4.1.8 »Sender address rejected«, 2026-12-22).
         return (new MailMessage)
+            ->from((string) config('shop.email.from_address'), 'PetPrep')
             ->subject('PetPrep: '.$this->title())
             ->line($this->body())
             ->action(__('admin.ai_alerts.open'), url('/admin/ai-budget'));
