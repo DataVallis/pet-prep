@@ -62,6 +62,7 @@ import {
   Settings,
   Award,
   BookOpen,
+  CircleHelp,
   HandHeart,
   Gift,
   Hourglass,
@@ -184,6 +185,10 @@ import { useCareGuide } from '@/modules/careGuide/careGuideSeen';
 import BirthdayCard from '@/modules/birthday/BirthdayCard';
 import ChapterWishNote from '@/modules/chapters/ChapterWishNote';
 import { useChildChapterWish } from '@/hooks/queries/useChildChapterWish';
+import { useChildSituation } from '@/hooks/queries/useChildSituation';
+import SituationNote from '@/modules/situations/SituationNote';
+import SituationOverlay from '@/modules/situations/SituationOverlay';
+import type { Situation } from '@/modules/situations/situations';
 import BirthdayHat from '@/modules/birthday/BirthdayHat';
 import { showBirthdayHat } from '@/modules/birthday/birthday';
 import { useBirthdayCard } from '@/modules/birthday/birthdaySeen';
@@ -489,6 +494,9 @@ export default function ChildHudScreen() {
   }, [chapterWish.data?.status]);
   const chapterWishShown =
     chapterWishSeen && !chapterWishClosed && (chapterWish.data?.status === 'ask' || chapterWish.data?.status === 'wished');
+  // M6-N02: a surprise situation; the opened one is kept so the answer's explanation stays on screen.
+  const situation = useChildSituation(view !== undefined && !view.lock.is_locked).data ?? null;
+  const [openSituation, setOpenSituation] = useState<Situation | null>(null);
   const reduceMotion = useReduceMotion();
   const play = usePlay();
   // "Mogoče kasneje" lives in the session store (survives the HUD remounting).
@@ -940,7 +948,9 @@ export default function ChildHudScreen() {
   // M6-V02: the recovery layer covers the HUD like a care mini-game (never over a lock or another layer).
   const showRecovery =
     isRecoveryVisible && !locked && view.recovery !== null && !isWalkModalVisible && !showCleaning && !showTraining && !showAlbum && !showPlay && !showCatGame && !showCareTask && !showSlipper;
-  const coveredByOverlay = isWalkModalVisible || showCleaning || showTraining || showAlbum || showPlay || showCatGame || showCareTask || showSlipper || showRecovery;
+  const showSituation =
+    openSituation !== null && !locked && !isWalkModalVisible && !showCleaning && !showTraining && !showAlbum && !showPlay && !showCatGame && !showCareTask && !showSlipper && !showRecovery;
+  const coveredByOverlay = isWalkModalVisible || showCleaning || showTraining || showAlbum || showPlay || showCatGame || showCareTask || showSlipper || showRecovery || showSituation;
   // David 2026-10-31 (»Meals today prestaviš dol«): the card sits directly above the dock, outside
   // the top stack — visible also while the stack is collapsed or a mess card is open; not under a
   // lock (the lock screen covers the HUD) or under a full-screen layer (walk, cleaning, games, album).
@@ -1027,6 +1037,17 @@ export default function ChildHudScreen() {
             short: t('certificate:chapters.child.short'),
             icon: Sparkles,
             node: <ChapterWishNote weeks={chapterWish.data?.weeks_total ?? 8} chapter={chapterWish.data?.chapter ?? null} onClosed={() => setChapterWishClosed(true)} />,
+          },
+        ]
+      : []),
+    ...(situation !== null && !coveredByOverlay
+      ? [
+          {
+            key: 'situation',
+            priority: STACK_PRIORITY.advice,
+            short: t('extras:situation.short'),
+            icon: CircleHelp,
+            node: <SituationNote onOpen={() => setOpenSituation(situation)} />,
           },
         ]
       : []),
@@ -1612,6 +1633,8 @@ export default function ChildHudScreen() {
       {showCareTask && <CareTaskOverlayHost view={view} />}
       {/* M6-V02: recovery after an illness — lesson, vet's task, medicine (drawn, no clips). */}
       {showRecovery && <RecoveryOverlay view={view} onClose={() => setRecoveryVisible(false)} />}
+      {/* M6-N02: a surprise situation with a decision. */}
+      {showSituation && openSituation !== null && <SituationOverlay key={openSituation.id} situation={openSituation} onClose={() => setOpenSituation(null)} />}
       {showPlay && playOverlay !== null && (
         <PlayOverlay
           view={view}

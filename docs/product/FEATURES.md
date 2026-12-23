@@ -414,7 +414,7 @@ Samo za nove pse iz različice aplikacije, ki šolanje zna. **📱 Na telefonu 7
 | Certifikat odgovornosti | Glej §7. | otrok, starš | ✅ | M2-01d |
 | Zaprta beta (TestFlight + Google Play, 20–50 družin) | — | — | 🗓 | M5-07 |
 | Števec stroškov | Starš na strani otroka vidi, koliko bi pravi pes te velikosti stal od prihoda ljubljenčka do danes, na mesec in na leto (ocena z virom PDSA; samo psi). | starš | ✅ za stikalom, privzeto izklopljeno (23. 12. 2026) | M6-N01 |
-| Nepričakovane situacije z odločitvijo | Vprašanje otroku, npr. »Pojedel je čokolado. Kaj narediš?«, z razlago. | otrok | 🗓 (januar 2027) | M6-N02 |
+| Nepričakovane situacije z odločitvijo | Vprašanje otroku na nekaj dni, npr. »Pojedel je čokolado. Kaj narediš?«, z razlago; brez kazni in točk (pes in muca). | otrok | ✅ za stikalom, privzeto izklopljeno (23. 12. 2026) | M6-N02 |
 | Varstvo med dopustom | Med počitnicami za ljubljenčka skrbi varuh, otrok pred odhodom pripravi varstvo. | otrok, starš | 🗓 (januar 2027) | M6-N03 |
 | Certifikat kot slika za deljenje | Slika s fotografijo ljubljenčka, »Deli« in »Shrani sliko« (danes PDF). | starš | 🗓 (januar 2027) | M6-N04 |
 | Prošnja za oceno v trgovini | Sistemsko okno za oceno po dobrem trenutku, samo staršu. | starš | 🗓 (januar 2027) | M6-N05 |

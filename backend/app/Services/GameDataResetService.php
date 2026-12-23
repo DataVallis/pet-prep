@@ -175,6 +175,8 @@ class GameDataResetService
         'pet_media_derivatives',
         'pet_media',
         'pet_play_events',
+        // M6-N02 surprise situations (→ pets, users)
+        'pet_situations',
         'pet_status_periods',
         'pet_training_sessions',
         'pet_training_skills',

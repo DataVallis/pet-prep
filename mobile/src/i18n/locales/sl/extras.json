@@ -13,5 +13,18 @@
     "note": "Ocena: najnižji stroški za psa te velikosti v Združenem kraljestvu, preračunani v evre. Cene pri vas so lahko drugačne.",
     "source": "Vir: {{source}}",
     "sourceHint": "Odpre vir v brskalniku"
+  },
+  "situation": {
+    "card": "Nekaj se je zgodilo. Kaj narediš?",
+    "short": "Kaj narediš?",
+    "openHint": "Odpre vprašanje",
+    "title": "Kaj narediš?",
+    "confirm": "To naredim",
+    "saving": "Preverjam …",
+    "right": "Točno tako!",
+    "wrong": "Zdaj veš za naslednjič",
+    "urgent": "V resničnem življenju to ne more čakati: takoj povej odraslemu.",
+    "done": "Razumem",
+    "error": "Ni uspelo. Poskusi malo kasneje."
   }
 }

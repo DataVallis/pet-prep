@@ -10,6 +10,8 @@ enum AppFeature: string
 {
     /** M6-N01: the parent's running cost counter. */
     case CostCounter = 'cost_counter';
+    /** M6-N02: the child's surprise situations with a decision. */
+    case Situations = 'situations';
 
     public function label(): string
     {

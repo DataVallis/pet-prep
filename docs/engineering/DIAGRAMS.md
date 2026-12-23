@@ -1001,6 +1001,8 @@ erDiagram
   PETS |o--o| CHALLENGE_CREDITS : "paid by (one unrevoked)"
   FAMILIES |o--o{ PURCHASE_EVENTS : "RevenueCat ledger (null after delete)"
   FAMILIES ||--o| QUIET_HOURS : "one per family"
+  PETS ||--o{ PET_SITUATIONS : "real-life questions, one row per child and showing (M6-N02)"
+  USERS ||--o{ PET_SITUATIONS : "answered by the child"
   FAMILIES ||--o{ QUIET_HOURS_CHANGES : "change log (2026-11-24)"
   PETS |o--o{ QUIET_HOURS_CHANGES : "own hours changes"
   FAMILIES ||--o{ FAMILY_INVITES : "second parent"

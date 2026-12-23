@@ -374,6 +374,10 @@ return [
                 'label' => 'Števec stroškov (starš)',
                 'help' => 'Starš vidi, koliko bi pravi pes te velikosti stal od prihoda ljubljenčka. Ocena, vir PDSA. Samo psi, brez vpliva na oceno skrbi.',
             ],
+            'situations' => [
+                'label' => 'Nepričakovane situacije (otrok)',
+                'help' => 'Vsakih nekaj dni otrok dobi vprašanje, npr. »Kuža je pojedel čokolado. Kaj narediš?«, in razlago. Brez kazni in brez točk.',
+            ],
         ],
         'partner_inquiries_section' => 'Povpraševanja partnerjev',
         'partner_inquiries_description' => 'Obrazec za povpraševanje na petprep.si/partnerji. Izklopljeno: strežnik odgovori 503 in ne shrani ničesar (spletna stran pokaže, da obrazec ni na voljo). Privzeto vklopljeno.',

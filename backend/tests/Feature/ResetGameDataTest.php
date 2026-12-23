@@ -244,6 +244,8 @@ function rgSeed(): array
     $realReminderId = rgInsert('real_pet_reminders', ['real_pet_id' => $realPetId, 'kind' => 'vaccination', 'next_due_on' => $today]);
     rgInsert('real_pet_entries', ['real_pet_id' => $realPetId, 'type' => 'health', 'on_date' => $today, 'reminder_id' => $realReminderId, 'kind' => 'vaccination', 'user_id' => $parent->id]);
     rgInsert('real_pet_subscriptions', ['family_id' => $family->id, 'product_id' => 'petprep_real_pet_monthly', 'expires_at' => $now]);
+    // M6-N02: a surprise situation shown to the child.
+    rgInsert('pet_situations', ['pet_id' => $pet->id, 'user_id' => $child->id, 'situation_key' => 'dog_chocolate', 'option_order' => '[0,1,2]', 'shown_at' => $now]);
     // M6-V01: a recovery after an illness, the child's lesson and one dose.
     $recoveryId = rgInsert('pet_recoveries', ['pet_id' => $pet->id, 'illness_started_at' => $now, 'cause' => 'hygiene']);
     rgInsert('pet_recovery_lessons', ['recovery_id' => $recoveryId, 'user_id' => $child->id, 'attempts' => 1]);

@@ -8,6 +8,14 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-23 — Kaj narediš, če kuža poje čokolado?
+
+**Kaj:** otrok na nekaj dni dobi vprašanje iz resničnega življenja: kuža je pojedel čokolado, muca grize lilijo, na sprehodu priteče tuj pes. Izbere odgovor in takoj izve, kaj je prav in zakaj. 24 situacij za psa in muco, vsaka z virom. Starš pa lahko vidi, koliko bi pravi pes te velikosti stal od prihoda ljubljenčka do danes. Oboje je še za stikalom.
+**Zakaj je pomembno:** pri nevarnih situacijah je pravi odgovor vedno isti: takoj povej odraslemu. Brez kazni in točk, otrok se lahko zmoti brez strahu.
+**Kako povedati:**
+- 👩 »Vaš otrok bo vedel, kaj narediti, še preden se zgodi zares.«
+- 🧒 »Kuža je ukradel čokolado. Kaj narediš?«
+
 ## 2026-12-22 — Zdravilo daš zares, s prstom
 
 **Kaj:** ko kuža okreva po bolezni, otrok zdravila ne izbere več z gumbom, ampak ga da: tableto povleče v gobček (ali jo prej skrije v priboljšek), brizgo počasi iztisne, razmakne dlako med lopaticami in iztisne ampulo, kapne v uho in ga masira, h kapljicam za oko pride od zgoraj. Vse je narisano, za psa in muco. Popravljeni sta tudi dve napaki, ki ju je David našel na telefonu: sporočilo »ni čas za zdravilo« takoj po danem odmerku in dvojna obvestila po menjavi Applove ekipe.
