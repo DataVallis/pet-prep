@@ -22,6 +22,7 @@ use Throwable;
  *    its last day — a holiday IS a hard stop for every other rule (decay, routines, Care Score …).
  *  - The hard stop is only switched off again when the holiday switched it on. A parent who resumes
  *    the pet earlier ends the holiday ({@see HardStopService::set()} → {@see endEarly()}).
+ *  - A parent who stops the pet himself during the holiday keeps it stopped after it ({@see keepStopped()}).
  *  - Switching the feature off never leaves a pet stuck: a started holiday still ends by itself.
  *
  * Every write holds the pet's row lock first.
@@ -45,6 +46,7 @@ class HolidayCareService
         private readonly AppSettingsService $settings,
         private readonly HardStopService $hardStops,
         private readonly PetLoopGuard $guard,
+        private readonly DailyWalkService $dailyWalks,
     ) {}
 
     public function availableFor(Pet $pet): bool
@@ -150,6 +152,12 @@ class HolidayCareService
         ]);
     }
 
+    /** HardStopService: the parent stopped the pet himself during its holiday, so the holiday's end does not resume it. */
+    public static function keepStopped(Pet $pet): void
+    {
+        PetHoliday::where('pet_id', $pet->id)->where('status', HolidayStatus::Active)->update(['paused_pet' => false]);
+    }
+
     /**
      * Tick stage of `pets:process-decay`, before the decay: start and end holidays.
      *
@@ -193,6 +201,10 @@ class HolidayCareService
             if ($playing && $today <= $holiday->ends_on) {
                 return false;
             }
+            // Deactivated in /admin: the hard stop can't be lifted now — the holiday ends once the pet is active again.
+            if (! $pet->is_active && ! $pet->is_game_over) {
+                return false;
+            }
             $this->finish($pet, $holiday);
 
             return true;
@@ -218,6 +230,11 @@ class HolidayCareService
     {
         self::endEarly($pet);
         if ($holiday->paused_pet) {
+            // The day that just ended was a holiday: close it before the pet plays again, or the
+            // decay stage of this same tick would close it as a day without a walk (illness).
+            if ($this->dailyWalks->closeDayIfNeeded($pet, now(), allowIllness: false)) {
+                $pet->save();
+            }
             $this->hardStops->set($pet->id, false);
         }
     }
@@ -230,7 +247,7 @@ class HolidayCareService
     /**
      * The parent's card.
      *
-     * @return array{available: bool, days_left: int, earliest: string, latest: string, max_days: int, holiday: array{starts_on: string, ends_on: string, days: int, status: 'planned'|'active', sitter: 'grandparents'|'neighbour'|'friend'|'pet_hotel'|null, prepared: bool}|null}
+     * @return array{available: bool, days_left: int, earliest: string, latest: string, max_days: int, holiday: array{starts_on: string, ends_on: string, days: int, status: 'planned'|'active', sitter: 'grandparents'|'neighbour'|'friend'|'pet_hotel'|null, prepared: bool, resumes: bool}|null}
      */
     public function parentPayload(Pet $pet): array
     {
@@ -252,6 +269,8 @@ class HolidayCareService
                 'status' => $holiday->status->value,
                 'sitter' => $holiday->sitter?->value,
                 'prepared' => $holiday->prepared_at !== null,
+                // False = the parent stopped the pet himself: it stays stopped after the holiday.
+                'resumes' => $holiday->status === HolidayStatus::Planned ? ! $pet->is_hard_stopped : $holiday->paused_pet,
             ],
         ];
     }

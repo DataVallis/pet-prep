@@ -19,11 +19,12 @@ class HardStopService
 {
     /**
      * @param  bool|null  $active  the wanted state (idempotent); null = legacy toggle
+     * @param  bool  $byParent  the parent's own request (not the holiday stage of the tick)
      * @return array{pet: Pet, changed: bool}|null null when the pet is gone or no longer active
      */
-    public function set(int $petId, ?bool $active): ?array
+    public function set(int $petId, ?bool $active, bool $byParent = false): ?array
     {
-        return DB::transaction(function () use ($petId, $active): ?array {
+        return DB::transaction(function () use ($petId, $active, $byParent): ?array {
             $pet = Pet::whereKey($petId)->lockForUpdate()->first();
 
             if ($pet === null || ! $pet->is_active) {
@@ -33,6 +34,11 @@ class HardStopService
             $target = $active ?? ! $pet->is_hard_stopped;
 
             if ((bool) $pet->is_hard_stopped === $target) {
+                // M6-N03: stopped by its holiday, now also by the parent → it stays stopped after the holiday.
+                if ($target && $byParent) {
+                    HolidayCareService::keepStopped($pet);
+                }
+
                 return ['pet' => $pet, 'changed' => false];
             }
 

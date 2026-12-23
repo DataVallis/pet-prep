@@ -39182,6 +39182,8 @@ export interface operations {
                             /** @enum {string|null} */
                             sitter: "grandparents" | "neighbour" | "friend" | "pet_hotel" | null;
                             prepared: boolean;
+                            /** @description False = the parent stopped the pet himself: it stays stopped after the holiday. */
+                            resumes: boolean;
                         } | null;
                     };
                 };
@@ -39240,6 +39242,8 @@ export interface operations {
                             /** @enum {string|null} */
                             sitter: "grandparents" | "neighbour" | "friend" | "pet_hotel" | null;
                             prepared: boolean;
+                            /** @description False = the parent stopped the pet himself: it stays stopped after the holiday. */
+                            resumes: boolean;
                         } | null;
                     };
                 };
@@ -39295,6 +39299,8 @@ export interface operations {
                             /** @enum {string|null} */
                             sitter: "grandparents" | "neighbour" | "friend" | "pet_hotel" | null;
                             prepared: boolean;
+                            /** @description False = the parent stopped the pet himself: it stays stopped after the holiday. */
+                            resumes: boolean;
                         } | null;
                     };
                 };

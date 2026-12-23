@@ -1001,6 +1001,9 @@ erDiagram
   PETS |o--o| CHALLENGE_CREDITS : "paid by (one unrevoked)"
   FAMILIES |o--o{ PURCHASE_EVENTS : "RevenueCat ledger (null after delete)"
   FAMILIES ||--o| QUIET_HOURS : "one per family"
+  PETS ||--o{ PET_SITUATIONS : "real-life questions, one row per child and showing (M6-N02)"
+  USERS ||--o{ PET_SITUATIONS : "answered by the child"
+  PETS ||--o{ PET_HOLIDAYS : "at most one planned / active (M6-N03)"
   FAMILIES ||--o{ QUIET_HOURS_CHANGES : "change log (2026-11-24)"
   PETS |o--o{ QUIET_HOURS_CHANGES : "own hours changes"
   FAMILIES ||--o{ FAMILY_INVITES : "second parent"
@@ -1354,13 +1357,26 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-  T["pets:process-decay<br/>guard.begin()"] --> ST["each stage: payment locks → decay → escalation<br/>→ routines → certificates → birthdays<br/>(a stage that throws as a whole: report, next stage still runs)"]
+  T["pets:process-decay<br/>guard.begin()"] --> ST["each stage: payment locks → holidays → decay → escalation<br/>→ routines → certificates → birthdays<br/>(a stage that throws as a whole: report, next stage still runs)"]
   ST --> L{"per pet: own transaction + row lock<br/>(savepoint inside a caller's)"}
   L -- ok --> N[next pet]
   L -- throws --> RB["roll back this pet only<br/>PetLoopGuard::failed(stage, pet id, e)<br/>→ report() → System health"]
   RB --> N
   N --> F["guard.finish(): one log line per run (counts)<br/>+ one queued Discord game_loop_pet_error<br/>for pets not alerted today (Ljubljana day)"]
   F --> H[heartbeat]
+```
+
+**Holiday with a pet-sitter (M6-N03, PRODUCT_SPEC §14.3).** A holiday is a hard stop that starts and ends by itself at the pet-local midnight.
+
+```mermaid
+stateDiagram-v2
+  [*] --> planned: parent announces it
+  planned --> planned: child picks a sitter + packs the bag
+  planned --> cancelled: parent cancels / game over / server slept over it
+  planned --> active: tick on starts_on → hard stop ON<br/>(paused_pet = it was not stopped before)
+  active --> active: parent stops the pet himself → paused_pet = false
+  active --> finished: tick after ends_on, or the parent ends it / resumes the pet
+  finished --> [*]: paused_pet → close the day without illness, hard stop OFF<br/>otherwise the pet stays stopped
 ```
 
 **Game-loop stall guard (DEPLOYMENT.md D34, incident 2026-11-04).** A killed run can block its event only until its overlap lock expires; a stall is reported by a separate event.
