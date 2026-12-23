@@ -213,7 +213,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 6. **Before the beta (M5-06, M5-05, §1b.6, .8):** legal review + Kids / Families check, delete dev test accounts, external uptime check.
 7. **Quality-check calibration (M5-T18, §1b.19):** after real production clips, switch pet images and clips from shadow to enforce.
 8. **M4-05 object storage:** switched 2026-12-08; mirror done (same project, known risk); left: phone check, then `--prune-local` after ≥ 1 week (§1b.1); docs PR to tick ROADMAP M6-K rows that already ship.
-9. **January improvements (ROADMAP M6-N01–N03):** cost counter, surprise situations, holiday pet-sitter — rules first, David approves, then build.
+9. **January improvements (ROADMAP M6-N01–N05):** cost counter, surprise situations, holiday pet-sitter, certificate as a shareable picture, parent-only store rating prompt — rules first, David approves, then build.
 
 ## 6. Session log
 
@@ -221,6 +221,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 ### 2026-12-23 (thread session, opus, `claude/project-thread-q73hfd`, docs only — January plan M6-N)
 - Competitor review for ideas (public pages only, apps not tried). David approved three for January: running cost counter for the parent (M6-N01), surprise situations with a choice (M6-N02), pet-sitter during holidays in the 12-week challenge (M6-N03, same mechanism as M6-C04). Breed quiz stays website only.
+- Later the same day David added the certificate as a shareable picture (M6-N04; checked in code: today only a PDF opened in the browser, no pet photo) and the parent-only store rating prompt (M6-N05); both likely need the January store build. Lock-screen walk progress: no.
 - Nothing built. Next: write the rules for each in PRODUCT_SPEC and get David's OK (open questions are in ROADMAP M6-N), after the Christmas launch.
 
 ### 2026-12-23 (thread session, opus, `claude/project-thread-1xtu3g`, M6-S18 Meta Pixel)
