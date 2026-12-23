@@ -221,7 +221,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
 ### 2026-12-23 (thread session, opus, `claude/m6-n03-holiday-care`, M6-N03 holiday with a sitter)
-- New table `pet_holidays` (expand only), `HolidayCareService`, tick stage `holidays`, parent card in »Nadzor«, child card + overlay, lock texts. Switch `app_features.holiday_care`, **off**. It touches the game loop → merge only after the launch freeze (27. 12.).
+- New table `pet_holidays` (expand only), `HolidayCareService`, tick stage `holidays`, parent card in »Nadzor«, child card + overlay, lock texts. Switch `app_features.holiday_care`, **off**. It touches the game loop; merged before the launch on David's »objavi vse« (23. 12.) after the review.
 - Independent review (same day) found and this PR fixed: a dog fell ill the morning after a holiday (the day was closed after the hard stop was lifted), a parent's own stop during a holiday was lost, a pet deactivated meanwhile stayed stopped.
 - Not verified: on a phone. Debt: no push to the child when a holiday is announced (the card on the home screen only).
 
