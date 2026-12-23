@@ -12,6 +12,8 @@ enum AppFeature: string
     case CostCounter = 'cost_counter';
     /** M6-N02: the child's surprise situations with a decision. */
     case Situations = 'situations';
+    /** M6-N03: a family holiday with a pet-sitter. */
+    case HolidayCare = 'holiday_care';
 
     public function label(): string
     {

@@ -379,6 +379,10 @@ return [
                 'label' => 'Surprise situations (child)',
                 'help' => 'Every few days the child gets a question such as »Your dog ate chocolate. What do you do?« and an explanation. No penalty, no points.',
             ],
+            'holiday_care' => [
+                'label' => 'Holiday with a sitter (parent + child)',
+                'help' => 'The parent announces a holiday (up to 14 days in 12 weeks), the child picks a sitter and packs the bag. During the holiday the pet waits as in a hard stop. Turning this off does not strand a pet: a running holiday still ends by itself.',
+            ],
         ],
         'partner_inquiries_section' => 'Partner inquiries',
         'partner_inquiries_description' => 'The inquiry form on petprep.si/partners. Off: the server answers 503 and stores nothing (the website shows that the form is unavailable). On by default.',

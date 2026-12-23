@@ -216,7 +216,7 @@ class AccountExportService
             return;
         }
 
-        foreach (['activities_log', 'pet_daily_steps', 'parent_walk_entries', 'pet_daily_walks', 'pet_daily_routines', 'pet_status_periods', 'pet_hygiene_events', 'pet_training_sessions', 'pet_care_sessions', 'pet_wishes', 'pet_treat_events', 'pet_recoveries', 'pet_situations'] as $table) {
+        foreach (['activities_log', 'pet_daily_steps', 'parent_walk_entries', 'pet_daily_walks', 'pet_daily_routines', 'pet_status_periods', 'pet_hygiene_events', 'pet_training_sessions', 'pet_care_sessions', 'pet_wishes', 'pet_treat_events', 'pet_recoveries', 'pet_situations', 'pet_holidays'] as $table) {
             $rows += DB::table($table)->whereIn('pet_id', $petIds)->count();
         }
         // M5-R05: free plays are exported as daily counts — only invitations are rows.
@@ -433,6 +433,8 @@ class AccountExportService
         $wishes = $byPet('pet_wishes', ['child_user_id', 'item_key', 'design', 'status', 'decided_by_user_id', 'decided_at', 'created_at'], 'created_at');
         $items = $byPet('pet_items', ['item_key', 'kind', 'variant', 'design', 'quantity_total', 'quantity_left', 'acquired_at', 'revoked_at'], 'acquired_at');
         $treats = $byPet('pet_treat_events', ['child_user_id', 'given_at', 'local_date'], 'given_at');
+        // M6-N03 holidays with a sitter: when, who prepared the care and how.
+        $holidays = $byPet('pet_holidays', ['starts_on', 'ends_on', 'status', 'sitter', 'packed', 'prepared_by', 'prepared_at'], 'starts_on');
         // M6-N02 surprise situations: which one, when, the picked option (its index in config/situations.php) and whether it was right.
         $situations = $byPet('pet_situations', ['user_id', 'situation_key', 'shown_at', 'answered_at', 'choice', 'correct'], 'shown_at');
         // M6-V01 recovery after an illness: the recovery, every lesson attempt summary and every dose (who gave it).
@@ -456,7 +458,7 @@ class AccountExportService
         // M2-01d: finished challenges (certificate / report) per pet, with the printed names.
         $certificates = ChallengeCertificate::whereIn('pet_id', $petIds)->orderBy('id')->get()->groupBy('pet_id');
 
-        return $pets->map(function (Pet $pet) use ($certificates, $caretakers, $contracts, $activities, $steps, $parentWalks, $walks, $routines, $periods, $hygiene, $skills, $sessions, $careSessions, $plays, $freePlays, $expires, $wishes, $items, $treats, $situations, $recoveries, $recoveryLessons, $recoveryDoses): array {
+        return $pets->map(function (Pet $pet) use ($certificates, $caretakers, $contracts, $activities, $steps, $parentWalks, $walks, $routines, $periods, $hygiene, $skills, $sessions, $careSessions, $plays, $freePlays, $expires, $wishes, $items, $treats, $holidays, $situations, $recoveries, $recoveryLessons, $recoveryDoses): array {
             $dna = is_array($pet->pet_dna) ? $pet->pet_dna : [];
             $rows = fn (Collection $group) => $group->get($pet->id, collect());
             $album = $this->growth->albumFor($pet, $expires)->toArray()['growth'];
@@ -668,6 +670,15 @@ class AccountExportService
                     'child_id' => $r->child_user_id,
                     'given_at' => $this->iso($r->given_at),
                     'local_date' => $this->date($r->local_date),
+                ])->values()->all(),
+                'holidays' => $rows($holidays)->map(fn ($r) => [
+                    'starts_on' => $this->date($r->starts_on),
+                    'ends_on' => $this->date($r->ends_on),
+                    'status' => $r->status,
+                    'sitter' => $r->sitter,
+                    'packed' => $r->packed === null ? null : json_decode($r->packed, true),
+                    'prepared_by_child_id' => $r->prepared_by,
+                    'prepared_at' => $this->iso($r->prepared_at),
                 ])->values()->all(),
                 'situations' => $rows($situations)->map(fn ($r) => [
                     'child_id' => $r->user_id,

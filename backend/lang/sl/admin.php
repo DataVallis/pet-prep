@@ -378,6 +378,10 @@ return [
                 'label' => 'Nepričakovane situacije (otrok)',
                 'help' => 'Vsakih nekaj dni otrok dobi vprašanje, npr. »Kuža je pojedel čokolado. Kaj narediš?«, in razlago. Brez kazni in brez točk.',
             ],
+            'holiday_care' => [
+                'label' => 'Varstvo med dopustom (starš in otrok)',
+                'help' => 'Starš napove dopust (do 14 dni v 12 tednih), otrok izbere varuha in pripravi torbo. Med dopustom igra stoji kot pri premoru staršev. Izklop ljubljenčka ne pusti ujetega: začet dopust se konča sam.',
+            ],
         ],
         'partner_inquiries_section' => 'Povpraševanja partnerjev',
         'partner_inquiries_description' => 'Obrazec za povpraševanje na petprep.si/partnerji. Izklopljeno: strežnik odgovori 503 in ne shrani ničesar (spletna stran pokaže, da obrazec ni na voljo). Privzeto vklopljeno.',

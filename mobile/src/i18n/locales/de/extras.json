@@ -24,5 +24,68 @@
     "urgent": "Im echten Leben kann das nicht warten: Sag sofort einem Erwachsenen Bescheid.",
     "done": "Verstanden",
     "error": "Das hat nicht geklappt. Versuch es etwas später noch einmal."
+  },
+  "holiday": {
+    "sitters": {
+      "grandparents": "Oma und Opa",
+      "neighbour": "Nachbarn",
+      "friend": "Freunde der Familie",
+      "pet_hotel": "Tierpension"
+    },
+    "bag": {
+      "food": "Futter für alle Tage",
+      "bowls": "Näpfe für Futter und Wasser",
+      "leash": "Die Leine",
+      "bed": "Das Bettchen",
+      "toy": "Das Lieblingsspielzeug",
+      "vet_number": "Die Nummer der Tierarztpraxis",
+      "litter": "Streu und Katzenklo",
+      "carrier": "Die Transportbox"
+    },
+    "parent": {
+      "title": "Urlaub: {{name}}",
+      "intro": "Fahrt ihr weg? Kündigt den Urlaub an, dann bereitet euer Kind die Betreuung vor: Es wählt, wer aufpasst, und packt die Tasche.",
+      "plan": "Urlaub ankündigen",
+      "noneLeft": "Ihr habt alle 14 Urlaubstage in 12 Wochen vorerst aufgebraucht.",
+      "firstDay": "Erster Tag",
+      "days": "Anzahl der Tage",
+      "less": "weniger",
+      "more": "mehr",
+      "effect": "Im Urlaub steht das Spiel still, die Bedürfnisse sinken nicht und die Tage zählen nicht gegen euer Kind. Nach dem letzten Tag kommt das Tier um Mitternacht von selbst zurück.",
+      "save": "Urlaub speichern",
+      "back": "Zurück",
+      "notPrepared": "Euer Kind hat die Betreuung noch nicht vorbereitet.",
+      "prepared": "Euer Kind hat die Betreuung vorbereitet. Es passen auf: {{sitter}}.",
+      "active": "Das Tier wird gerade betreut.",
+      "cancelPlan": "Urlaub absagen",
+      "endNow": "Tier jetzt zurückholen",
+      "refused": "Dieser Urlaub kann nicht gespeichert werden. Prüft das Datum und die Anzahl der Tage.",
+      "error": "Das hat nicht geklappt. Prüft die Verbindung und versucht es noch einmal.",
+      "staysStopped": "Ihr habt das Tier selbst pausiert, deshalb bleibt es nach dem Urlaub pausiert, bis ihr es fortsetzt.",
+      "endStopped": "Urlaub beenden"
+    },
+    "child": {
+      "short": "Betreuung vorbereiten",
+      "shortBack": "Wieder zu Hause",
+      "card": "Am {{date}} fahren wir in den Urlaub. Bereite die Betreuung vor!",
+      "openHint": "Öffnet die Vorbereitung",
+      "closeHint": "Schließt die Nachricht",
+      "title": "Betreuung im Urlaub",
+      "intro": "Dein Tier kann nicht allein zu Hause bleiben. Wer passt auf und was braucht es?",
+      "who": "Wer passt auf?",
+      "bag": "Pack die Tasche (alles wird gebraucht)",
+      "confirm": "Die Betreuung ist fertig",
+      "doneTitle": "Alles ist bereit!",
+      "doneBody": "Bis zum {{date}} kümmerst du dich noch selbst. Dann übernimmt die Betreuung.",
+      "close": "OK",
+      "error": "Das hat nicht geklappt. Versuch es etwas später noch einmal.",
+      "back": "Dein Tier ist wieder zu Hause! Nächstes Mal kannst du die Betreuung vorbereiten.",
+      "backPrepared": "Dein Tier ist wieder zu Hause! Die Tasche war gepackt und alles hat gut geklappt."
+    },
+    "lock": {
+      "title": "Dein Tier wird betreut",
+      "body": "Nach dem {{date}} kommt es nach Hause. Schönen Urlaub!",
+      "bodyPrepared": "Es passen auf: {{sitter}}. Nach dem {{date}} kommt es nach Hause. Schönen Urlaub!"
+    }
   }
 }

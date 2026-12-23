@@ -1013,6 +1013,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/child/pet/holiday": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The planned / running holiday, or one that ended within the last day; else `holiday: null`.
+         *     Also answers while the pet is locked (the lock screen says who looks after it)
+         * @description GET /api/child/pet/holiday
+         */
+        get: operations["childHoliday.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/child/pet/holiday/prepare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pick the sitter and pack the bag, until the holiday starts. 422 `no_holiday` | `bag_incomplete`
+         * @description POST /api/child/pet/holiday/prepare
+         */
+        post: operations["childHoliday.prepare"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/child/pet": {
         parameters: {
             query?: never;
@@ -2239,6 +2280,35 @@ export interface paths {
          */
         post: operations["parentDashboard.toggleHardStop"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/parent/pets/{pet}/holiday": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The planned / running holiday and what can be planned
+         * @description GET /api/parent/pets/{pet}/holiday
+         */
+        get: operations["parentHoliday.show"];
+        put?: never;
+        /**
+         * Announce a holiday (from tomorrow; 422 `not_available` | `pet_not_playing` | `already_planned` |
+         *     `bad_dates` | `too_many_days`)
+         * @description POST /api/parent/pets/{pet}/holiday
+         */
+        post: operations["parentHoliday.store"];
+        /**
+         * Cancel the planned holiday, or end the running one now (the pet plays again). Idempotent
+         * @description DELETE /api/parent/pets/{pet}/holiday
+         */
+        delete: operations["parentHoliday.destroy"];
         options?: never;
         head?: never;
         patch?: never;
@@ -3706,6 +3776,12 @@ export interface components {
             pet_id?: number | null;
             active?: boolean | null;
         };
+        /**
+         * HolidaySitter
+         * @description M6-N03: who looks after the pet (the child picks from a list, never free text).
+         * @enum {string}
+         */
+        HolidaySitter: "grandparents" | "neighbour" | "friend" | "pet_hotel";
         /** JoinFamilyRequest */
         JoinFamilyRequest: {
             /** @description 8 characters; case and surrounding spaces are forgiven. */
@@ -4217,6 +4293,16 @@ export interface components {
             features?: string[] | null;
         };
         /**
+         * PlanHolidayRequest
+         * @description POST /api/parent/pets/{pet}/holiday (M6-N03): pet-local dates, both inclusive. Authorization in the controller.
+         */
+        PlanHolidayRequest: {
+            /** Format: date */
+            starts_on: string;
+            /** Format: date */
+            ends_on: string;
+        };
+        /**
          * PlayKind
          * @description What the child did with the dog (M5-R05, David 2026-10-07): a short ball game or a cuddle. Mirrored by the pet_play_events_kind_check constraint.
          *     | |
@@ -4241,6 +4327,14 @@ export interface components {
              *     | `cuddle` <br/> Cuddles: stroking the dog with a finger. |
              */
             kind: components["schemas"]["PlayKind"];
+        };
+        /**
+         * PrepareHolidayRequest
+         * @description POST /api/child/pet/holiday/prepare (M6-N03): the sitter and the packed bag, both from fixed lists.
+         */
+        PrepareHolidayRequest: {
+            sitter: components["schemas"]["HolidaySitter"];
+            packed: string[];
         };
         /**
          * RealPetEntryRequest
@@ -7933,6 +8027,104 @@ export interface operations {
                     };
                 };
             };
+        };
+    };
+    "childHoliday.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        holiday: {
+                            starts_on: string;
+                            ends_on: string;
+                            /** @enum {string} */
+                            status: "planned" | "active" | "finished" | "cancelled";
+                            /** @enum {string|null} */
+                            sitter: "grandparents" | "neighbour" | "friend" | "pet_hotel" | null;
+                            prepared: boolean;
+                            bag: [
+                                "food",
+                                "bowls",
+                                "leash",
+                                "bed",
+                                "toy",
+                                "vet_number"
+                            ] | [
+                                "food",
+                                "bowls",
+                                "litter",
+                                "carrier",
+                                "toy",
+                                "vet_number"
+                            ];
+                        } | null;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "childHoliday.prepare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PrepareHolidayRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        holiday: {
+                            starts_on: string;
+                            ends_on: string;
+                            /** @enum {string} */
+                            status: "planned" | "active" | "finished" | "cancelled";
+                            /** @enum {string|null} */
+                            sitter: "grandparents" | "neighbour" | "friend" | "pet_hotel" | null;
+                            prepared: boolean;
+                            bag: [
+                                "food",
+                                "bowls",
+                                "leash",
+                                "bed",
+                                "toy",
+                                "vet_number"
+                            ] | [
+                                "food",
+                                "bowls",
+                                "litter",
+                                "carrier",
+                                "toy",
+                                "vet_number"
+                            ];
+                        } | null;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
         };
     };
     "childPet.show": {
@@ -38950,6 +39142,179 @@ export interface operations {
                 };
             };
             422: components["responses"]["ValidationException"];
+        };
+    };
+    "parentHoliday.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pet: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description False = not offered to this family (admin switch) or the pet does not play. */
+                        available: boolean;
+                        days_left: number;
+                        earliest: string;
+                        latest: string;
+                        /** @constant */
+                        max_days: 14;
+                        /** @description A planned or running holiday (also shown when the switch was turned off meanwhile). */
+                        holiday: {
+                            starts_on: string;
+                            ends_on: string;
+                            days: number;
+                            /** @enum {string} */
+                            status: "planned" | "active" | "finished" | "cancelled";
+                            /** @enum {string|null} */
+                            sitter: "grandparents" | "neighbour" | "friend" | "pet_hotel" | null;
+                            prepared: boolean;
+                            /** @description False = the parent stopped the pet himself: it stays stopped after the holiday. */
+                            resumes: boolean;
+                        } | null;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        message: "No such pet in your family.";
+                        /** @constant */
+                        reason: "pet_not_found";
+                    };
+                };
+            };
+        };
+    };
+    "parentHoliday.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pet: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanHolidayRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description False = not offered to this family (admin switch) or the pet does not play. */
+                        available: boolean;
+                        days_left: number;
+                        earliest: string;
+                        latest: string;
+                        /** @constant */
+                        max_days: 14;
+                        /** @description A planned or running holiday (also shown when the switch was turned off meanwhile). */
+                        holiday: {
+                            starts_on: string;
+                            ends_on: string;
+                            days: number;
+                            /** @enum {string} */
+                            status: "planned" | "active" | "finished" | "cancelled";
+                            /** @enum {string|null} */
+                            sitter: "grandparents" | "neighbour" | "friend" | "pet_hotel" | null;
+                            prepared: boolean;
+                            /** @description False = the parent stopped the pet himself: it stays stopped after the holiday. */
+                            resumes: boolean;
+                        } | null;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        message: "No such pet in your family.";
+                        /** @constant */
+                        reason: "pet_not_found";
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "parentHoliday.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pet: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description False = not offered to this family (admin switch) or the pet does not play. */
+                        available: boolean;
+                        days_left: number;
+                        earliest: string;
+                        latest: string;
+                        /** @constant */
+                        max_days: 14;
+                        /** @description A planned or running holiday (also shown when the switch was turned off meanwhile). */
+                        holiday: {
+                            starts_on: string;
+                            ends_on: string;
+                            days: number;
+                            /** @enum {string} */
+                            status: "planned" | "active" | "finished" | "cancelled";
+                            /** @enum {string|null} */
+                            sitter: "grandparents" | "neighbour" | "friend" | "pet_hotel" | null;
+                            prepared: boolean;
+                            /** @description False = the parent stopped the pet himself: it stays stopped after the holiday. */
+                            resumes: boolean;
+                        } | null;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        message: "No such pet in your family.";
+                        /** @constant */
+                        reason: "pet_not_found";
+                    };
+                };
+            };
         };
     };
     "parentSettings.update": {

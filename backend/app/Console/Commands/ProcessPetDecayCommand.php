@@ -6,6 +6,7 @@ use App\Services\ChallengeCertificateService;
 use App\Services\ChallengeService;
 use App\Services\EscalationService;
 use App\Services\GameLoop\PetLoopGuard;
+use App\Services\HolidayCareService;
 use App\Services\PetBirthdayService;
 use App\Services\PetDecayService;
 use App\Services\RoutineLedgerService;
@@ -46,6 +47,12 @@ class ProcessPetDecayCommand extends Command
         $ok = $this->stage('payment locks', function () use ($challenges): void {
             $trials = $challenges->processTrials();
             $this->info("Payment locks: {$trials['locked']}.");
+        }) && $ok;
+
+        // M6-N03: a holiday with a sitter starts / ends with the pet's day — before this tick's decay.
+        $ok = $this->stage('holidays', function (): void {
+            $r = app(HolidayCareService::class)->processDue();
+            $this->info("Holidays: checked {$r['checked']} pets, changed {$r['changed']}, failed {$r['failed']}.");
         }) && $ok;
 
         $ok = $this->stage('decay', function () use ($decayService): void {

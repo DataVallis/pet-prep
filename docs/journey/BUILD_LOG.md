@@ -10,7 +10,7 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ## 2026-12-23 — Kaj narediš, če kuža poje čokolado?
 
-**Kaj:** otrok na nekaj dni dobi vprašanje iz resničnega življenja: kuža je pojedel čokolado, muca grize lilijo, na sprehodu priteče tuj pes. Izbere odgovor in takoj izve, kaj je prav in zakaj. 24 situacij za psa in muco, vsaka z virom. Starš pa lahko vidi, koliko bi pravi pes te velikosti stal od prihoda ljubljenčka do danes. Oboje je še za stikalom.
+**Kaj:** otrok na nekaj dni dobi vprašanje iz resničnega življenja: kuža je pojedel čokolado, muca grize lilijo, na sprehodu priteče tuj pes. Izbere odgovor in takoj izve, kaj je prav in zakaj. 24 situacij za psa in muco, vsaka z virom. Starš pa lahko vidi, koliko bi pravi pes te velikosti stal od prihoda ljubljenčka do danes. Tretja novost je dopust: starš ga napove, otrok izbere, kdo bo skrbel za ljubljenčka, in spakira torbo. Vse troje je še za stikalom.
 **Zakaj je pomembno:** pri nevarnih situacijah je pravi odgovor vedno isti: takoj povej odraslemu. Brez kazni in točk, otrok se lahko zmoti brez strahu.
 **Kako povedati:**
 - 👩 »Vaš otrok bo vedel, kaj narediti, še preden se zgodi zares.«

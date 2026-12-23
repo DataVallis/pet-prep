@@ -52,7 +52,7 @@ Uporabi obstoječi mehanizem **Želje** (SHOP_SPEC: otrok prosi, kupi samo star�
 - **Mejnik poglavja:** pes zna vse ukaze najstniškega sklopa → pogoj za certifikat poglavja 2 (poleg Care Score ≥ 70). *O4, potrdil David 5. 12. 2026.*
 
 ### 3.3 Prvi dopust z varstvom
-> David 23. 12. 2026: varstvo med dopustom gre v načrt za januar tudi za 12-tedenski izziv (ROADMAP M6-N03); isti mehanizem, pravila za poglavje 1 še čakajo potrditev.
+> David 23. 12. 2026: varstvo med dopustom gre v načrt za januar tudi za 12-tedenski izziv (ROADMAP M6-N03); osnovni mehanizem je zgrajen (`HolidayCareService`, PRODUCT_SPEC §14.3) in velja v vsakem poglavju; za poglavje 2 ostanejo odprti kakovost priprave, posnetek snidenja in ocena na certifikatu (M6-C04).
 
 - Enkrat v poglavju (starš izbere teden, privzeto 5. teden) družina »gre na dopust«: otrok **pred odhodom** pripravi varstvo — izbere, kdo bo skrbel (sosed, babica, pasji hotel, varuška), pripravi hrano za vse dni, napiše navodila (izbira s seznama, brez prostega besedila zaradi zasebnosti) in odda »torbo« (posoda, povodec, igrača).
 - **Med dopustom** (predlog 3 dni) otrok ne skrbi neposredno; potrebe skrbi varuh. Kakovost priprave določa, kako gladko gre: dobra priprava → pes je ob vrnitvi vesel; slaba priprava → pes je ob vrnitvi zmeden / nemiren, nikoli bolan ali v game overu.
