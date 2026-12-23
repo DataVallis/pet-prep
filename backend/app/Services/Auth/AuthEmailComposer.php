@@ -5,6 +5,7 @@ namespace App\Services\Auth;
 use App\Enums\AuthCodePurpose;
 use App\Models\OutboundEmail;
 use App\Models\User;
+use App\Support\CompanyLine;
 use App\Support\RequestLocale;
 
 /**
@@ -70,13 +71,14 @@ class AuthEmailComposer
             'neverShare' => $t('never_share'),
             'signoff' => $t('signoff'),
             'footer' => $t('footer'),
+            'company' => CompanyLine::for($locale),
             'logoUrl' => (string) config('shop.branding.logo_url'),
         ];
 
         $text = implode("\n", [
             $vars['hello'], '', $vars['intro'], '',
             $vars['codeLabel'].': '.self::CODE_TOKEN, $vars['valid'], '',
-            $vars['ignore'], $vars['neverShare'], '', $vars['signoff'], '', $vars['footer'],
+            $vars['ignore'], $vars['neverShare'], '', $vars['signoff'], '', $vars['footer'], $vars['company'],
         ]);
 
         return ['subject' => $vars['subject'], 'html' => view('emails.auth.code', $vars)->render(), 'text' => $text];

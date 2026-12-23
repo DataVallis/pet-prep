@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\AuthCodePurpose;
 use App\Enums\UserRole;
 use App\Jobs\SendShopAlert;
 use App\Models\AuthCode;
@@ -8,6 +9,7 @@ use App\Models\User;
 use App\Services\Auth\AuthEmailComposer;
 use App\Services\Auth\PasswordLoginGuard;
 use App\Services\Mail\OutboundEmailSender;
+use App\Support\CompanyLine;
 use Illuminate\Mail\SentMessage;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -298,6 +300,21 @@ it('forgot is throttled per IP (5 / min)', function () {
         postJson('/api/password/forgot', ['email' => 'x@example.com'])->assertStatus(202);
     }
     postJson('/api/password/forgot', ['email' => 'x@example.com'])->assertStatus(429);
+});
+
+it('every account e-mail names the company (PetPrep d.o.o.) in its footer, in all 15 languages', function () {
+    $user = User::factory()->parent()->create();
+    foreach (AuthEmailComposer::LOCALES as $locale) {
+        expect(is_file(lang_path($locale.'/company.php')))->toBeTrue();
+        foreach (AuthCodePurpose::cases() as $purpose) {
+            $mail = app(AuthEmailComposer::class)->compose($user, $purpose, $locale);
+            foreach (['html', 'text'] as $part) {
+                expect($mail[$part])->toContain('PetPrep d.o.o., Cesta k Tamu 12, 2000 Maribor')
+                    ->toContain('7645902000')->toContain('72832231');
+            }
+        }
+    }
+    expect(CompanyLine::for('sl'))->toBe('PetPrep d.o.o., Cesta k Tamu 12, 2000 Maribor, Slovenija · matična številka 7645902000 · davčna številka 72832231');
 });
 
 it('e-mail texts exist with the same keys in all 15 languages', function () {

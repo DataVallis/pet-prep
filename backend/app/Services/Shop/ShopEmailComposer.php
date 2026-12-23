@@ -5,6 +5,7 @@ namespace App\Services\Shop;
 use App\Models\GiftVoucher;
 use App\Models\OutboundEmail;
 use App\Models\ShopOrder;
+use App\Support\CompanyLine;
 
 /**
  * Builds the buyer's e-mail of a paid order and puts it in the queue (M6-S09, spec
@@ -69,6 +70,7 @@ class ShopEmailComposer
             'linkDays' => $linkDays,
             'support' => (string) config('shop.email.support_address'),
             'number' => (string) $order->number,
+            'company' => CompanyLine::for($locale),
             'logoUrl' => (string) config('shop.branding.logo_url'),
         ];
 
@@ -114,6 +116,7 @@ class ShopEmailComposer
         $lines[] = $t('signature');
         $lines[] = '';
         $lines[] = $t('order', ['number' => $v['number']]).' · '.$t('receipt');
+        $lines[] = $v['company'];
 
         return implode("\n", $lines);
     }
