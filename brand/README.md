@@ -73,6 +73,7 @@ Proportion: fog/white ~65 %, graphite ~25 %, mint ~8 %, raspberry ≤ 2 %.
 - Touch targets ≥ 44 pt; contrast WCAG AA.
 
 ## Voice
+- **Core message (David 2026-12-23):** every introduction of PetPrep (e-mails, website, decks, store, social) uses the approved screen-time / emotional-intelligence paragraph in `docs/product/MESSAGING.md` (SL / DE / EN) — not "another app the child hangs on all day"; real steps count; empathy, patience, responsibility as *part of* emotional intelligence.
 - Child: informal "ti", short, never frightening. Parent: formal "vi" (SL), facts with sources. Owner (Phase 2): observation + reason + one suggestion.
 - AI health: never a diagnosis, always a path to the vet, note "The AI assistant is not a substitute for a vet", urgent things first.
 - Partner offers are labelled and the commission disclosed. Never invented numbers or reviews.
