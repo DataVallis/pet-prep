@@ -172,7 +172,8 @@ it('is in the family\'s data export and goes with the child', function () {
     siAt('2026-12-11 12:00');
     siAnswer(siGet($child));
     $export = app(AccountExportService::class)->exportFor($parent);
-    expect($export['pets'][0]['situations'][0]['correct'])->toBeTrue();
+    expect($export['pets'][0]['situations'][0]['correct'])->toBeTrue()
+        ->and($export['pets'][0]['situations'][0]['choice'])->toBe(PetSituation::sole()->choice);
     app(AccountDeletionService::class)->deleteChildProfile($parent, $child, acknowledgePaidChallenge: true);
     expect(PetSituation::count())->toBe(0);
 });
