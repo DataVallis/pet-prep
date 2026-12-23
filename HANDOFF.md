@@ -216,6 +216,9 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-23 (thread session, opus, `claude/project-thread-dncah3`, website video in full screen)
+- David: the home promo reel was cropped in full screen (the inline `object-cover` zoomed 9:16 to a landscape monitor). M6-S17: a global `video:fullscreen` rule in the website's `globals.css` shows the whole portrait frame, black at the sides; covers every site video. Checked in Chromium (desktop, phone portrait + landscape); not checked in Safari. Live with the next website deploy (daily 03:47).
+
 ### 2026-12-23 (thread session, opus, `claude/project-thread-534s1p`, core message)
 - David approved one core paragraph (SL / DE / EN): PetPrep is not an app that keeps children on screens, a few minutes a few times a day, real steps count, empathy / patience / responsibility as *part of* emotional intelligence. New `docs/product/MESSAGING.md`; pointers in `brand/README.md` Voice, `docs/audiences/README.md`, growth-marketer agent; DECISIONS line.
 - Same day: the AT/DE line »PetPrep issues no certificates« was wrong (we have the Certificate of Responsibility); corrected in MESSAGING.md rule 4, all drafts and form texts.
