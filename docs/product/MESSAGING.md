@@ -37,10 +37,14 @@ Other site languages: translate from EN naturally, keeping the same three claims
    it is the "foundation" of it — emotional intelligence is broader (e.g. recognising one's own emotions). No study
    numbers unless we have a source.
 3. **Never call PetPrep a game the child "plays all day"** and don't show a child staring at a phone for long in visuals.
-4. In Austria/Germany material keep the separate line that PetPrep does **not** replace the *Sachkundenachweis* and
-   issues no certificates.
+4. In Austria/Germany material keep the separate line that PetPrep does **not** replace the official *Sachkundenachweis*.
+   **Never write that PetPrep issues no certificates** — the child gets a *Certificate of Responsibility* (CERTIFICATE_SPEC)
+   after a good 12-week challenge. Say instead (David 2026-12-23):
+   - SL: »PetPrep ne nadomešča uradnega potrdila o usposobljenosti. Naš Certifikat odgovornosti je družinski spomin, ne pravni dokument.«
+   - DE: »PetPrep ersetzt den amtlichen Sachkundenachweis nicht. Das Zertifikat, das ein Kind am Ende der 12-Wochen-Challenge bei gutem Ergebnis erhält, ist eine Erinnerung für die Familie und kein amtliches Dokument.«
+   - EN: »PetPrep does not replace the official certificate of competence. Our Certificate of Responsibility is a family keepsake, not a legal document.«
 5. Don't name other products or competitors (standing rule, David 2026-12-09).
 
 ## Where it is already used
 
-- Austrian partner outreach e-mails (12 drafts + 3 contact-form texts, 2026-12-23).
+- Austrian partner outreach e-mails (12 drafts + 3 contact-form texts, 2026-12-23; certificate line corrected the same day).

@@ -218,6 +218,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 ### 2026-12-23 (thread session, opus, `claude/project-thread-534s1p`, core message)
 - David approved one core paragraph (SL / DE / EN): PetPrep is not an app that keeps children on screens, a few minutes a few times a day, real steps count, empathy / patience / responsibility as *part of* emotional intelligence. New `docs/product/MESSAGING.md`; pointers in `brand/README.md` Voice, `docs/audiences/README.md`, growth-marketer agent; DECISIONS line.
+- Same day: the AT/DE line »PetPrep issues no certificates« was wrong (we have the Certificate of Responsibility); corrected in MESSAGING.md rule 4, all drafts and form texts.
 - Used in the 12 Austrian partner e-mail drafts (DT Mail, david@petprep.si, not sent) and the 3 contact-form texts. Next: apply it to the website home / store listings / pitch deck when those are next touched.
 
 ### 2026-12-22 (thread session, opus, `claude/project-thread-dqbvjj`, version 4.2.2 and store descriptions)
