@@ -284,6 +284,9 @@ export type SendChapterWishResponse = operations['childChapterWish.send']['respo
 /** M6-N02: `GET /api/child/pet/situation` 200 — the open surprise situation or null. */
 export type ChildSituationResponse = operations['childSituation.show']['responses'][200]['content']['application/json'];
 export type AnswerSituationResponse = operations['childSituation.answer']['responses'][200]['content']['application/json'];
+/** M6-N03: the holiday with a pet-sitter (parent card / child preparation). */
+export type PetHolidayResponse = operations['parentHoliday.show']['responses'][200]['content']['application/json'];
+export type ChildHolidayResponse = operations['childHoliday.show']['responses'][200]['content']['application/json'];
 
 /** M5-08 H6: what brought the parent to the dashboard (`POST /api/parent/dashboard-opened`). */
 export type DashboardOpenTrigger = NonNullable<components['schemas']['DashboardOpenedRequest']['trigger']>;
@@ -1804,6 +1807,14 @@ export const api = {
   getChildChapterWish: () => apiRequest<ChildChapterWishResponse>('/api/child/pet/chapter-wish'),
   sendChapterWish: () => apiRequest<SendChapterWishResponse>('/api/child/pet/chapter-wish', { method: 'POST' }),
   dismissChapterWish: () => apiRequest<ChildChapterWishResponse>('/api/child/pet/chapter-wish/dismiss', { method: 'POST' }),
+  /** M6-N03: the pet's holiday with a sitter — parent: read, announce, cancel / end now; child: read, prepare. */
+  getPetHoliday: (petId: number) => apiRequest<PetHolidayResponse>(`/api/parent/pets/${petId}/holiday`),
+  planPetHoliday: (petId: number, body: { starts_on: string; ends_on: string }) =>
+    apiRequest<PetHolidayResponse>(`/api/parent/pets/${petId}/holiday`, { method: 'POST', body }),
+  cancelPetHoliday: (petId: number) => apiRequest<PetHolidayResponse>(`/api/parent/pets/${petId}/holiday`, { method: 'DELETE' }),
+  getChildHoliday: () => apiRequest<ChildHolidayResponse>('/api/child/pet/holiday'),
+  prepareChildHoliday: (body: { sitter: string; packed: string[] }) =>
+    apiRequest<ChildHolidayResponse>('/api/child/pet/holiday/prepare', { method: 'POST', body }),
   /** M6-N02: the child's surprise situation and its one final answer. */
   getChildSituation: () => apiRequest<ChildSituationResponse>('/api/child/pet/situation'),
   answerChildSituation: (body: { id: number; option: number }) =>

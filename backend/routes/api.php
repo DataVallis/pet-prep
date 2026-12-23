@@ -15,6 +15,7 @@ use App\Http\Controllers\ChapterController;
 use App\Http\Controllers\ChildAuthController;
 use App\Http\Controllers\ChildChapterWishController;
 use App\Http\Controllers\ChildContractController;
+use App\Http\Controllers\ChildHolidayController;
 use App\Http\Controllers\ChildPetController;
 use App\Http\Controllers\ChildProfileController;
 use App\Http\Controllers\ChildRealPetController;
@@ -29,6 +30,7 @@ use App\Http\Controllers\FamilyController;
 use App\Http\Controllers\GiftVoucherController;
 use App\Http\Controllers\PairingController;
 use App\Http\Controllers\ParentDashboardController;
+use App\Http\Controllers\ParentHolidayController;
 use App\Http\Controllers\ParentSettingsController;
 use App\Http\Controllers\ParentValidationController;
 use App\Http\Controllers\PartnerInquiryController;
@@ -345,6 +347,10 @@ Route::middleware(['auth:sanctum', 'ability:parent', 'throttle:api'])
         Route::post('pets/{pet}/challenge/activate', [BillingController::class, 'activate']);
         // M6-U01 (FREE_PET_UPGRADE_SPEC §5.3): which pet the next store purchase is for (before the store sheet).
         Route::post('pets/{pet}/challenge/intent', [BillingController::class, 'intent']);
+        // M6-N03: a holiday with a pet-sitter.
+        Route::get('pets/{pet}/holiday', [ParentHolidayController::class, 'show']);
+        Route::post('pets/{pet}/holiday', [ParentHolidayController::class, 'store']);
+        Route::delete('pets/{pet}/holiday', [ParentHolidayController::class, 'destroy']);
         // Chapters (CHAPTERS_SPEC, David 2026-12-05): the pet's chapter card + starting chapter 2 »Najstnik».
         Route::get('pets/{pet}/chapters', [ChapterController::class, 'show']);
         Route::post('pets/{pet}/chapters/start', [ChapterController::class, 'start']);
@@ -440,6 +446,8 @@ Route::middleware(['auth:sanctum', 'ability:child', 'throttle:api'])
         Route::get('pet/chapter-wish', [ChildChapterWishController::class, 'show']);
         // M6-N02: a surprise situation with a decision (no game effect).
         Route::get('pet/situation', [ChildSituationController::class, 'show']);
+        // M6-N03: the pet's holiday with a sitter.
+        Route::get('pet/holiday', [ChildHolidayController::class, 'show']);
         // M6-P02 »Moj pravi ljubljenček«: the family's real pets + today's tasks the child ticks.
         Route::get('real-pets', [ChildRealPetController::class, 'index']);
 
@@ -450,6 +458,7 @@ Route::middleware(['auth:sanctum', 'ability:child', 'throttle:api'])
             Route::post('wishes', [WishController::class, 'store']);
             Route::post('pet/chapter-wish', [ChildChapterWishController::class, 'send']);
             Route::post('pet/situation/answer', [ChildSituationController::class, 'answer']);
+            Route::post('pet/holiday/prepare', [ChildHolidayController::class, 'prepare']);
             Route::post('pet/chapter-wish/dismiss', [ChildChapterWishController::class, 'dismiss']);
             Route::post('pet/treat', [WishController::class, 'treat']);
             Route::post('pet/feed', [ChildPetController::class, 'feed']);

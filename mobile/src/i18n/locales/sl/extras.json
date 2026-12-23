@@ -26,5 +26,66 @@
     "urgent": "V resničnem življenju to ne more čakati: takoj povej odraslemu.",
     "done": "Razumem",
     "error": "Ni uspelo. Poskusi malo kasneje."
+  },
+  "holiday": {
+    "sitters": {
+      "grandparents": "Babica in dedek",
+      "neighbour": "Sosedje",
+      "friend": "Družinski prijatelji",
+      "pet_hotel": "Hotel za živali"
+    },
+    "bag": {
+      "food": "Hrana za vse dni",
+      "bowls": "Skledi za hrano in vodo",
+      "leash": "Povodec",
+      "bed": "Posteljica",
+      "toy": "Najljubša igrača",
+      "vet_number": "Telefon veterinarja",
+      "litter": "Pesek in stranišče",
+      "carrier": "Transportni boks"
+    },
+    "parent": {
+      "title": "Dopust: {{name}}",
+      "intro": "Greste na dopust? Napovejte ga, otrok pa pripravi varstvo: izbere varuha in spakira torbo.",
+      "plan": "Napovej dopust",
+      "noneLeft": "Za zdaj ste porabili vseh 14 dni dopusta v 12 tednih.",
+      "firstDay": "Prvi dan",
+      "days": "Število dni",
+      "less": "manj",
+      "more": "več",
+      "effect": "Med dopustom igra stoji, potrebe ne padajo in dnevi otroku ne štejejo v škodo. Zadnji dan opolnoči se ljubljenček vrne sam.",
+      "save": "Shrani dopust",
+      "back": "Nazaj",
+      "notPrepared": "Otrok varstva še ni pripravil.",
+      "prepared": "Otrok je pripravil varstvo. Skrbi: {{sitter}}.",
+      "active": "Ljubljenček je na varstvu.",
+      "cancelPlan": "Prekliči dopust",
+      "endNow": "Ljubljenček se vrne zdaj",
+      "refused": "Tega dopusta ni mogoče shraniti. Preverite datum in število dni.",
+      "error": "Ni uspelo. Preverite povezavo in poskusite znova."
+    },
+    "child": {
+      "short": "Pripravi varstvo",
+      "shortBack": "Spet doma",
+      "card": "{{date}} gremo na dopust. Pripravi varstvo!",
+      "openHint": "Odpre pripravo varstva",
+      "closeHint": "Zapre sporočilo",
+      "title": "Varstvo med dopustom",
+      "intro": "Ljubljenček ne more sam ostati doma. Kdo bo skrbel zanj in kaj potrebuje?",
+      "who": "Kdo bo skrbel?",
+      "bag": "Spakiraj torbo (vse je potrebno)",
+      "confirm": "Varstvo je pripravljeno",
+      "doneTitle": "Vse je pripravljeno!",
+      "doneBody": "Do {{date}} skrbiš še ti. Potem prevzame varuh.",
+      "close": "V redu",
+      "error": "Ni uspelo. Poskusi malo kasneje.",
+      "back": "Tvoj ljubljenček je spet doma! Naslednjič lahko varstvo pripraviš ti.",
+      "backPrepared": "Tvoj ljubljenček je spet doma! Torba je bila pripravljena, vse je teklo gladko."
+    },
+    "lock": {
+      "title": "Ljubljenček je na varstvu",
+      "body": "Domov pride po {{date}}. Lep dopust!",
+      "bodyPrepared": "Skrbi: {{sitter}}. Domov pride po {{date}}. Lep dopust!"
+    }
   }
 }

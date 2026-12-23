@@ -8,6 +8,7 @@
  * opens the paywall. Last, "O aplikaciji": `AppVersionCard` (version line + update check).
  */
 
+import { Fragment } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/Text';
 import { fonts, tightTracking } from '@/theme';
@@ -21,7 +22,9 @@ import JoinFamilyCard, { joinNoticeText, type JoinNotice } from '@/components/pa
 import LanguageCard from '@/components/parent/LanguageCard';
 import TimeFormatCard from '@/components/parent/TimeFormatCard';
 import NotificationsCard from '@/components/parent/NotificationsCard';
+import HolidayCard from '@/components/parent/HolidayCard';
 import PetControlsCard from '@/components/parent/PetControlsCard';
+import { petLabel } from '@/modules/petName/petName';
 import QuietHoursCard from '@/components/parent/QuietHoursCard';
 import { followsFamily } from '@/modules/familyZone/familyZone';
 import FamilyTimezoneCard from '@/components/parent/FamilyTimezoneCard';
@@ -88,7 +91,11 @@ export default function ControlsScreen({
           <>
             <Text style={styles.group}>{CONTROLS_STRINGS.pets}</Text>
             {family.pets.map((pet) => (
-              <PetControlsCard key={pet.id} pet={pet} family={family} />
+              <Fragment key={pet.id}>
+                <PetControlsCard pet={pet} family={family} />
+                {/* M6-N03: a holiday with a pet-sitter (nothing when the server does not offer it). */}
+                <HolidayCard petId={pet.id} petName={petLabel(pet)} enabled={pet.is_active && !pet.is_game_over} />
+              </Fragment>
             ))}
           </>
         )}

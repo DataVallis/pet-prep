@@ -3,6 +3,7 @@ import { Text } from '@/components/ui/Text';
 import { Lock } from 'lucide-react-native';
 
 import ParentExitLink from '@/components/ParentExitLink';
+import { HolidayLockText } from '@/modules/holiday/HolidayLockText';
 import { VetLessonEntry } from '@/modules/recovery/VetLessonEntry';
 import { deviceTimeZone, lockClockWithFallback } from '@/modules/childPet/familyTime';
 import { useAppStore, type LockDetails, type LockState } from '@/store/appStore';
@@ -104,8 +105,14 @@ export default function LockedScreen() {
         <View style={styles.iconCircle}>
           <Lock color={palette.dangerDark} size={48} strokeWidth={2} />
         </View>
-        <Text style={styles.title}>{title}</Text>
-        <Text style={[styles.body, translucent && styles.bodyOnGlass]}>{body}</Text>
+        <HolidayLockText enabled={lockState === 'hard_stop'} usual={{ title, body }}>
+          {(texts) => (
+            <>
+              <Text style={styles.title}>{texts.title}</Text>
+              <Text style={[styles.body, translucent && styles.bodyOnGlass]}>{texts.body}</Text>
+            </>
+          )}
+        </HolidayLockText>
         {lockState === 'game_over' && details.challengeFinished === true && (
           <Text style={styles.finished} testID="locked-challenge-finished">
             {t('certificate:child.lockedFinished')}

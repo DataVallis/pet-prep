@@ -24,5 +24,66 @@
     "urgent": "In real life this can’t wait: tell a grown-up straight away.",
     "done": "Got it",
     "error": "That didn’t work. Try again a little later."
+  },
+  "holiday": {
+    "sitters": {
+      "grandparents": "Grandparents",
+      "neighbour": "Neighbours",
+      "friend": "Family friends",
+      "pet_hotel": "A pet hotel"
+    },
+    "bag": {
+      "food": "Food for all the days",
+      "bowls": "Food and water bowls",
+      "leash": "The lead",
+      "bed": "The bed",
+      "toy": "The favourite toy",
+      "vet_number": "The vet’s phone number",
+      "litter": "Litter and the tray",
+      "carrier": "The carrier"
+    },
+    "parent": {
+      "title": "Holiday: {{name}}",
+      "intro": "Going away? Announce it, and your child prepares the care: picks a sitter and packs the bag.",
+      "plan": "Announce a holiday",
+      "noneLeft": "You have used all 14 holiday days in 12 weeks for now.",
+      "firstDay": "First day",
+      "days": "Number of days",
+      "less": "less",
+      "more": "more",
+      "effect": "The game stands still during the holiday, needs do not drop and the days do not count against your child. The pet comes back by itself at midnight after the last day.",
+      "save": "Save the holiday",
+      "back": "Back",
+      "notPrepared": "Your child has not prepared the care yet.",
+      "prepared": "Your child has prepared the care. Looking after the pet: {{sitter}}.",
+      "active": "The pet is with its sitter.",
+      "cancelPlan": "Cancel the holiday",
+      "endNow": "Bring the pet back now",
+      "refused": "This holiday can’t be saved. Check the date and the number of days.",
+      "error": "That didn’t work. Check your connection and try again."
+    },
+    "child": {
+      "short": "Prepare the care",
+      "shortBack": "Back home",
+      "card": "We go on holiday on {{date}}. Prepare the care!",
+      "openHint": "Opens the preparation",
+      "closeHint": "Closes the message",
+      "title": "Care during the holiday",
+      "intro": "Your pet can’t stay home alone. Who will look after it, and what does it need?",
+      "who": "Who will look after it?",
+      "bag": "Pack the bag (everything is needed)",
+      "confirm": "The care is ready",
+      "doneTitle": "Everything is ready!",
+      "doneBody": "You look after your pet until {{date}}. Then the sitter takes over.",
+      "close": "OK",
+      "error": "That didn’t work. Try again a little later.",
+      "back": "Your pet is back home! Next time you can prepare the care.",
+      "backPrepared": "Your pet is back home! The bag was ready and everything went smoothly."
+    },
+    "lock": {
+      "title": "Your pet is with its sitter",
+      "body": "It comes home after {{date}}. Enjoy your holiday!",
+      "bodyPrepared": "Looking after it: {{sitter}}. It comes home after {{date}}. Enjoy your holiday!"
+    }
   }
 }

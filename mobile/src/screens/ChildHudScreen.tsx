@@ -63,6 +63,7 @@ import {
   Award,
   BookOpen,
   CircleHelp,
+  Luggage,
   HandHeart,
   Gift,
   Hourglass,
@@ -185,6 +186,9 @@ import { useCareGuide } from '@/modules/careGuide/careGuideSeen';
 import BirthdayCard from '@/modules/birthday/BirthdayCard';
 import ChapterWishNote from '@/modules/chapters/ChapterWishNote';
 import { useChildChapterWish } from '@/hooks/queries/useChildChapterWish';
+import { useChildHoliday } from '@/hooks/queries/useHoliday';
+import HolidayNote, { showHolidayNote } from '@/modules/holiday/HolidayNote';
+import HolidayOverlay from '@/modules/holiday/HolidayOverlay';
 import { useChildSituation } from '@/hooks/queries/useChildSituation';
 import SituationNote from '@/modules/situations/SituationNote';
 import SituationOverlay from '@/modules/situations/SituationOverlay';
@@ -497,6 +501,10 @@ export default function ChildHudScreen() {
   // M6-N02: a surprise situation; the opened one is kept so the answer's explanation stays on screen.
   const situation = useChildSituation(view !== undefined && !view.lock.is_locked).data ?? null;
   const [openSituation, setOpenSituation] = useState<Situation | null>(null);
+  // M6-N03: a holiday with a sitter — prepare the care before it, »back home« after it.
+  const holiday = useChildHoliday(view !== undefined && !view.lock.is_locked, false).data ?? null;
+  const [holidayOpen, setHolidayOpen] = useState(false);
+  const [holidayBackClosed, setHolidayBackClosed] = useState(false);
   const reduceMotion = useReduceMotion();
   const play = usePlay();
   // "Mogoče kasneje" lives in the session store (survives the HUD remounting).
@@ -950,7 +958,9 @@ export default function ChildHudScreen() {
     isRecoveryVisible && !locked && view.recovery !== null && !isWalkModalVisible && !showCleaning && !showTraining && !showAlbum && !showPlay && !showCatGame && !showCareTask && !showSlipper;
   const showSituation =
     openSituation !== null && !locked && !isWalkModalVisible && !showCleaning && !showTraining && !showAlbum && !showPlay && !showCatGame && !showCareTask && !showSlipper && !showRecovery;
-  const coveredByOverlay = isWalkModalVisible || showCleaning || showTraining || showAlbum || showPlay || showCatGame || showCareTask || showSlipper || showRecovery || showSituation;
+  const showHoliday =
+    holidayOpen && holiday?.status === 'planned' && !locked && !isWalkModalVisible && !showCleaning && !showTraining && !showAlbum && !showPlay && !showCatGame && !showCareTask && !showSlipper && !showRecovery && !showSituation;
+  const coveredByOverlay = isWalkModalVisible || showCleaning || showTraining || showAlbum || showPlay || showCatGame || showCareTask || showSlipper || showRecovery || showSituation || showHoliday;
   // David 2026-10-31 (»Meals today prestaviš dol«): the card sits directly above the dock, outside
   // the top stack — visible also while the stack is collapsed or a mess card is open; not under a
   // lock (the lock screen covers the HUD) or under a full-screen layer (walk, cleaning, games, album).
@@ -1037,6 +1047,17 @@ export default function ChildHudScreen() {
             short: t('certificate:chapters.child.short'),
             icon: Sparkles,
             node: <ChapterWishNote weeks={chapterWish.data?.weeks_total ?? 8} chapter={chapterWish.data?.chapter ?? null} onClosed={() => setChapterWishClosed(true)} />,
+          },
+        ]
+      : []),
+    ...(showHolidayNote(holiday) && !coveredByOverlay && !(holiday.status === 'finished' && holidayBackClosed)
+      ? [
+          {
+            key: 'holiday',
+            priority: STACK_PRIORITY.advice,
+            short: t(holiday.status === 'finished' ? 'extras:holiday.child.shortBack' : 'extras:holiday.child.short'),
+            icon: Luggage,
+            node: <HolidayNote holiday={holiday} onOpen={() => setHolidayOpen(true)} onClose={() => setHolidayBackClosed(true)} />,
           },
         ]
       : []),
@@ -1633,6 +1654,8 @@ export default function ChildHudScreen() {
       {showCareTask && <CareTaskOverlayHost view={view} />}
       {/* M6-V02: recovery after an illness — lesson, vet's task, medicine (drawn, no clips). */}
       {showRecovery && <RecoveryOverlay view={view} onClose={() => setRecoveryVisible(false)} />}
+      {/* M6-N03: prepare the pet's care before a holiday. */}
+      {showHoliday && holiday !== null && <HolidayOverlay holiday={holiday} onClose={() => setHolidayOpen(false)} />}
       {/* M6-N02: a surprise situation with a decision. */}
       {showSituation && openSituation !== null && <SituationOverlay key={openSituation.id} situation={openSituation} onClose={() => setOpenSituation(null)} />}
       {showPlay && playOverlay !== null && (

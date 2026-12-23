@@ -39,6 +39,11 @@ class HardStopService
             // Non-quiet update: hooks thaw / freeze and record the status period.
             $pet->update(['is_hard_stopped' => $target]);
 
+            // M6-N03: a pet that plays again is back from its holiday.
+            if (! $target) {
+                HolidayCareService::endEarly($pet);
+            }
+
             PetUpdated::afterCommit($pet, $target ? 'hard_stop_activated' : 'hard_stop_deactivated');
 
             return ['pet' => $pet, 'changed' => true];
