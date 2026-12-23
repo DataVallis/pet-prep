@@ -1,0 +1,15 @@
+{
+  "costs": {
+    "title": "Was ein echter Hund kosten würde",
+    "soFar": "mindestens ~{{amount}} €",
+    "since_one": "seit der Ankunft des Tieres ({{count}} Tag)",
+    "since_other": "seit der Ankunft des Tieres ({{count}} Tage)",
+    "setup": "Für den Start: ~{{amount}} €",
+    "monthly": "Jeden Monat: ~{{amount}} €",
+    "yearly": "Pro Jahr: ~{{amount}} €",
+    "giant": "Für Riesenhunde gibt es keine eigene Zahl, deshalb steht hier die für große Hunde. Rechnen Sie mit mehr.",
+    "note": "Eine Schätzung: die niedrigsten Kosten für einen Hund dieser Größe im Vereinigten Königreich, in Euro umgerechnet. Die Preise bei Ihnen können abweichen.",
+    "source": "Quelle: {{source}}",
+    "sourceHint": "Öffnet die Quelle im Browser"
+  }
+}

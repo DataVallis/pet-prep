@@ -927,7 +927,8 @@ describe('GET /api/parent/dashboard (M2-05)', function () {
         // payload the dashboard builds for the pet (3; owned items → `media.items`) — constant, not per day.
         // David 2026-11-22: + 1 `app_settings` read for `validation_signals` (cached 60 s) — constant.
         // M6-V01: + 1 `pet_recoveries` read for the board (illness points back) — constant.
-        expect($challenge)->toBe($week)->toBeLessThanOrEqual(66);
+        // M6-N01: + 1 `app_settings` read for `app_features` (cached 60 s) — constant.
+        expect($challenge)->toBe($week)->toBeLessThanOrEqual(67);
     });
 
     it('never shows another family', function () {

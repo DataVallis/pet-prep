@@ -29,6 +29,7 @@ import en_careTasks from './locales/en/careTasks.json';
 import en_recovery from './locales/en/recovery.json';
 import en_wishes from './locales/en/wishes.json';
 import en_realPet from './locales/en/realPet.json';
+import en_extras from './locales/en/extras.json';
 import sl_common from './locales/sl/common.json';
 import sl_auth from './locales/sl/auth.json';
 import sl_child from './locales/sl/child.json';
@@ -54,6 +55,7 @@ import sl_careTasks from './locales/sl/careTasks.json';
 import sl_recovery from './locales/sl/recovery.json';
 import sl_wishes from './locales/sl/wishes.json';
 import sl_realPet from './locales/sl/realPet.json';
+import sl_extras from './locales/sl/extras.json';
 import de_common from './locales/de/common.json';
 import de_auth from './locales/de/auth.json';
 import de_child from './locales/de/child.json';
@@ -79,8 +81,9 @@ import de_careTasks from './locales/de/careTasks.json';
 import de_wishes from './locales/de/wishes.json';
 import de_recovery from './locales/de/recovery.json';
 import de_realPet from './locales/de/realPet.json';
+import de_extras from './locales/de/extras.json';
 
-export const NAMESPACES = ['common', 'auth', 'child', 'behaviour', 'training', 'contract', 'parent', 'family', 'account', 'pet', 'push', 'paywall', 'purchases', 'play', 'cat', 'certificate', 'socialisation', 'facts', 'careGuide', 'preparation', 'birthday', 'careTasks', 'wishes', 'recovery', 'realPet'] as const;
+export const NAMESPACES = ['common', 'auth', 'child', 'behaviour', 'training', 'contract', 'parent', 'family', 'account', 'pet', 'push', 'paywall', 'purchases', 'play', 'cat', 'certificate', 'socialisation', 'facts', 'careGuide', 'preparation', 'birthday', 'careTasks', 'wishes', 'recovery', 'realPet', 'extras'] as const;
 export type Namespace = (typeof NAMESPACES)[number];
 
 export const en = {
@@ -109,6 +112,7 @@ export const en = {
   recovery: en_recovery,
   wishes: en_wishes,
   realPet: en_realPet,
+  extras: en_extras,
 } as const;
 
 /** Plural suffixes differ per language (sl: _one/_two/_few/_other), so key parity is a test, not a type. */
@@ -138,6 +142,7 @@ const sl = {
   recovery: sl_recovery,
   wishes: sl_wishes,
   realPet: sl_realPet,
+  extras: sl_extras,
 };
 
 /** German (Austria, 2026-12-13): plural suffixes _one/_other like English. */
@@ -167,6 +172,7 @@ const de = {
   wishes: de_wishes,
   recovery: de_recovery,
   realPet: de_realPet,
+  extras: de_extras,
 };
 
 export const resources = { en, sl, de } as const;

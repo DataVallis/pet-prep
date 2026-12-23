@@ -37898,6 +37898,29 @@ export interface operations {
                                  *     never scored. [] when the breed's source gives no frequency.
                                  */
                                 care_reminders: unknown[];
+                                /**
+                                 * @description M6-N01: what a real dog of this size would have cost since the pet arrived
+                                 *     (estimate). Null = switched off, a cat, an unborn pet. Never in the child state.
+                                 */
+                                costs: {
+                                    /**
+                                     * @description Whole euros, converted at a fixed rate — the app shows them with »~« and »at least«.
+                                     * @constant
+                                     */
+                                    currency: "EUR";
+                                    /** @description Full days since the pet arrived (a finished chapter stops the count). */
+                                    days: number;
+                                    /** @description The start-up costs + the monthly costs of these days. */
+                                    so_far: number;
+                                    setup: number;
+                                    monthly: number;
+                                    /** @description 12 months, without the start-up costs. */
+                                    yearly: number;
+                                    /** @description A giant dog: the source has no figure, the large one is a floor. */
+                                    minimum_of_large: boolean;
+                                    source: string;
+                                    source_url: string;
+                                } | null;
                                 traffic_light: {
                                     /** @constant */
                                     color: "yellow";
@@ -38568,6 +38591,29 @@ export interface operations {
                                  *     never scored. [] when the breed's source gives no frequency.
                                  */
                                 care_reminders: unknown[];
+                                /**
+                                 * @description M6-N01: what a real dog of this size would have cost since the pet arrived
+                                 *     (estimate). Null = switched off, a cat, an unborn pet. Never in the child state.
+                                 */
+                                costs: {
+                                    /**
+                                     * @description Whole euros, converted at a fixed rate — the app shows them with »~« and »at least«.
+                                     * @constant
+                                     */
+                                    currency: "EUR";
+                                    /** @description Full days since the pet arrived (a finished chapter stops the count). */
+                                    days: number;
+                                    /** @description The start-up costs + the monthly costs of these days. */
+                                    so_far: number;
+                                    setup: number;
+                                    monthly: number;
+                                    /** @description 12 months, without the start-up costs. */
+                                    yearly: number;
+                                    /** @description A giant dog: the source has no figure, the large one is a floor. */
+                                    minimum_of_large: boolean;
+                                    source: string;
+                                    source_url: string;
+                                } | null;
                                 traffic_light: {
                                     /** @constant */
                                     color: "yellow";

@@ -2,9 +2,11 @@
 
 namespace App\Services;
 
+use App\Enums\AppFeature;
 use App\Enums\CatsAvailability;
 use App\Enums\ChaptersMode;
 use App\Enums\FamilyRole;
+use App\Enums\FeatureMode;
 use App\Enums\RealPetMode;
 use App\Enums\UserRole;
 use App\Enums\ValidationSignalsMode;
@@ -99,6 +101,9 @@ class AppSettingsService
 
     /** »Moj pravi ljubljenček« (M6-P, PHASE2_SPEC §6) — off | test_families | everyone. No row → off. */
     public const REAL_PET_KEY = 'real_pet';
+
+    /** Small app features (ROADMAP M6-N, AppFeature) — a mode per feature, shared test families. No row → all off. */
+    public const APP_FEATURES_KEY = 'app_features';
 
     public const AI_BUDGET_KEY = 'ai_budget';
 
@@ -488,6 +493,63 @@ class AppSettingsService
             'test_parent_ids' => $ids,
             'subscription_required' => $subscriptionRequired ?? $this->storedRealPet(fresh: true)['subscription_required'],
         ]);
+    }
+
+    /**
+     * The small app features (M6-N): a mode per AppFeature (missing → off) and the shared test families.
+     *
+     * @return array{modes: array<string, FeatureMode>, test_parent_ids: list<int>}
+     */
+    public function storedAppFeatures(bool $fresh = false): array
+    {
+        $read = fn (): array => AppSetting::find(self::APP_FEATURES_KEY)?->value ?? [];
+        /** @var array{modes?: array<string, string>, test_parent_ids?: list<int|string>} $value */
+        $value = $fresh ? $read() : Cache::remember(self::cacheKey(self::APP_FEATURES_KEY), self::CACHE_TTL_SECONDS, $read);
+
+        $modes = [];
+        foreach (AppFeature::cases() as $feature) {
+            $modes[$feature->value] = FeatureMode::tryFrom((string) ($value['modes'][$feature->value] ?? '')) ?? FeatureMode::Off;
+        }
+
+        return ['modes' => $modes, 'test_parent_ids' => array_values(array_map('intval', $value['test_parent_ids'] ?? []))];
+    }
+
+    /** Is the feature on for this family (a test family = any of its parents is listed)? */
+    public function appFeatureEnabled(AppFeature $feature, ?Family $family): bool
+    {
+        $stored = $this->storedAppFeatures();
+
+        return match ($stored['modes'][$feature->value]) {
+            FeatureMode::Everyone => true,
+            FeatureMode::Off => false,
+            FeatureMode::TestFamilies => $family !== null && $this->familyHasParentIn($family, $stored['test_parent_ids']),
+        };
+    }
+
+    /**
+     * Save the small app features (superadmin), audit the change and bust the cache.
+     *
+     * @param  array<string, FeatureMode>  $modes  by AppFeature value; a missing feature = off
+     * @param  list<int|string>  $testParentIds  parent users; anything else is refused
+     *
+     * @throws InvalidArgumentException a listed id is not a parent account
+     */
+    public function updateAppFeatures(User $actor, array $modes, array $testParentIds): void
+    {
+        $ids = array_values(array_unique(array_map('intval', $testParentIds)));
+        sort($ids);
+
+        $parents = User::whereIn('id', $ids)->where('role', UserRole::Parent->value)->count();
+        if ($parents !== count($ids)) {
+            throw new InvalidArgumentException('Test families can only be picked by parent accounts.');
+        }
+
+        $values = [];
+        foreach (AppFeature::cases() as $feature) {
+            $values[$feature->value] = ($modes[$feature->value] ?? FeatureMode::Off)->value;
+        }
+
+        $this->store($actor, self::APP_FEATURES_KEY, ['modes' => $values, 'test_parent_ids' => $ids]);
     }
 
     /**

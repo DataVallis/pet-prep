@@ -1,0 +1,17 @@
+{
+  "costs": {
+    "title": "Koliko bi stal pravi pes",
+    "soFar": "najmanj ~{{amount}} €",
+    "since_one": "od prihoda ljubljenčka ({{count}} dan)",
+    "since_two": "od prihoda ljubljenčka ({{count}} dneva)",
+    "since_few": "od prihoda ljubljenčka ({{count}} dnevi)",
+    "since_other": "od prihoda ljubljenčka ({{count}} dni)",
+    "setup": "Na začetku: ~{{amount}} €",
+    "monthly": "Vsak mesec: ~{{amount}} €",
+    "yearly": "Na leto: ~{{amount}} €",
+    "giant": "Za orjaške pse ni posebne številke, zato je tu tista za velike pse. Računajte na več.",
+    "note": "Ocena: najnižji stroški za psa te velikosti v Združenem kraljestvu, preračunani v evre. Cene pri vas so lahko drugačne.",
+    "source": "Vir: {{source}}",
+    "sourceHint": "Odpre vir v brskalniku"
+  }
+}
