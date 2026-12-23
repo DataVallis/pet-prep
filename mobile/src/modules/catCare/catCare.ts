@@ -147,7 +147,7 @@ export interface ChildWand {
   sessions_today: number;
   my_sessions_today: number | null;
   min_gap_minutes: number;
-  /** End of the 2 h gap after the last successful game; null when none runs. */
+  /** End of the 2 h gap after the last successful game (none once today's goal is reached); null when none runs. */
   next_allowed_at: string | null;
   /** Why a start would be refused now (not the lock); null = it may start. */
   blocked_reason: string | null;
@@ -156,6 +156,8 @@ export interface ChildWand {
   session: WandSession | null;
   session_running: boolean;
   missed_yesterday: boolean;
+  /** Pet-local date the grown-up kitten's lower goal began (for 7 days), else null (an older server: null). */
+  goal_lowered_on: string | null;
 }
 
 export interface LitterUse {
@@ -423,6 +425,7 @@ export function readChildWand(raw: unknown): ChildWand | null {
     session: readWandSession(raw.session),
     session_running: raw.session_running === true,
     missed_yesterday: raw.missed_yesterday === true,
+    goal_lowered_on: str(raw.goal_lowered_on),
   };
 }
 

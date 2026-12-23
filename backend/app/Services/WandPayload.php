@@ -19,7 +19,10 @@ use Carbon\CarbonInterface;
  *   it "Igra" for a cat (`pet.species`).
  * - `my_sessions_today`: the viewing child's own successful sessions (fair
  *   share: ⌈goal / n⌉; null in the broadcast).
- * - `min_gap_minutes`: the 2 h gap after the last SUCCESSFUL session.
+ * - `min_gap_minutes`: the 2 h gap after the last SUCCESSFUL session — only until
+ *   today's goal is reached; then extra games start without a wait (David 2026-12-23).
+ * - `goal_lowered_on`: local date (Y-m-d) the lower goal of a grown-up kitten began
+ *   (3 → 2), for 7 days; else null — the app explains it to the child.
  * - `next_allowed_at`: when the refusal in `blocked_reason` ends (gap end,
  *   end of quiet hours, expiry of another child's / another kind of game,
  *   the family-local midnight for wand_day_ending); without a timed
@@ -57,6 +60,7 @@ final class WandPayload
         public readonly ?array $session,
         public readonly bool $sessionRunning,
         public readonly bool $missedYesterday,
+        public readonly ?string $goalLoweredOn = null,
     ) {}
 
     public static function for(Pet $pet, ?User $viewer = null, ?CarbonInterface $now = null): ?self
@@ -90,11 +94,12 @@ final class WandPayload
             session: $mine !== null ? PetActivityService::wandSessionPayload($mine, $tz) : null,
             sessionRunning: $live !== null,
             missedYesterday: $missed,
+            goalLoweredOn: $service->goalLoweredOn($pet, $today),
         );
     }
 
     /**
-     * @return array{goal: int, sessions_today: int, my_sessions_today: int|null, min_gap_minutes: int, next_allowed_at: string|null, blocked_reason: 'wand_not_available'|'needs_cleaning'|'wand_quiet_hours'|'wand_too_soon'|'care_session_active'|'wand_session_active'|'wand_day_ending'|'media_not_ready'|null, can_start: bool, session: array{id: string, started_at: string, ends_at: string, expires_at: string, duration_ms: int, catch_at_ms: int, pounces_ms: list<int>, min_away_moves: int, segments: int, min_move_interval_ms: int, pounce_window_ms: int, rules_version?: int, stalk_ms?: int, first_cue_ms?: int, cue_window_ms?: int, after_catch_ms?: int, after_miss_ms?: int, max_cues?: int, catches_needed?: int, catch_clip_ms?: int}|null, session_running: bool, missed_yesterday: bool}
+     * @return array{goal: int, sessions_today: int, my_sessions_today: int|null, min_gap_minutes: int, next_allowed_at: string|null, blocked_reason: 'wand_not_available'|'needs_cleaning'|'wand_quiet_hours'|'wand_too_soon'|'care_session_active'|'wand_session_active'|'wand_day_ending'|'media_not_ready'|null, can_start: bool, session: array{id: string, started_at: string, ends_at: string, expires_at: string, duration_ms: int, catch_at_ms: int, pounces_ms: list<int>, min_away_moves: int, segments: int, min_move_interval_ms: int, pounce_window_ms: int, rules_version?: int, stalk_ms?: int, first_cue_ms?: int, cue_window_ms?: int, after_catch_ms?: int, after_miss_ms?: int, max_cues?: int, catches_needed?: int, catch_clip_ms?: int}|null, session_running: bool, missed_yesterday: bool, goal_lowered_on: string|null}
      */
     public function toArray(): array
     {
@@ -117,6 +122,8 @@ final class WandPayload
             'session_running' => $this->sessionRunning,
             // Yesterday's play routine was missed (M5-R06-05: scratching).
             'missed_yesterday' => $this->missedYesterday,
+            // Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null.
+            'goal_lowered_on' => $this->goalLoweredOn,
         ];
     }
 }

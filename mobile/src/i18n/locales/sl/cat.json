@@ -35,6 +35,7 @@
     "tip": "Ne mahaj ji z njim tik pred nosom. Ko skoči, hitro umakni pero!",
     "today": "Igre danes: {{done}} od {{goal}}",
     "todayDone": "Današnje igre so opravljene ✓",
+    "todayMore": "Današnje igre so opravljene ✓ Če želiš, se lahko igraš še.",
     "length": "Igra traja {{seconds}} s.",
     "start": "Začni igro",
     "stalking": "Muca opazuje pero …",
@@ -96,6 +97,7 @@
       "success": "Kakšen lov!",
       "again": "Še en lov?",
       "counts": "Igra šteje za danes.",
+      "extra": "Dodatna igra, kar tako za veselje!",
       "stored": "Ta lov je že shranjen.",
       "learn": "Muca mora plen na koncu ujeti – tako je lov zanjo srečen.",
       "againButton": "Še en lov",
@@ -316,6 +318,10 @@
     "game_over": "Muca je odšla v zavetišče. Pogovori se s starši."
   },
   "hud": {
+    "grewUp": "Muca {{name}} je zrasla! Zdaj se moraš z njo igrati le še {{goal}}× na dan. Če želiš, se lahko igraš tudi večkrat.",
+    "grewUpNoName": "Muca je zrasla! Zdaj se moraš z njo igrati le še {{goal}}× na dan. Če želiš, se lahko igraš tudi večkrat.",
+    "grewUpShort": "Muca {{name}} je zrasla!",
+    "grewUpShortNoName": "Muca je zrasla!",
     "scoop": "Pesek",
     "wand": "Igra",
     "scoopA11y": "Počisti pesek",
@@ -324,6 +330,7 @@
       "litterClean": "Čist",
       "wandCount": "{{done}}/{{goal}}",
       "wandDone": "Opravljeno ✓",
+      "wandMore": "Še enkrat? ✓",
       "scratcherFirst": "Najprej praskalnik",
       "asleep": "Spi",
       "preparing": "Pripravlja se"

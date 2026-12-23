@@ -21,6 +21,7 @@ use App\Services\PlayService;
 use App\Services\Push\ExpoPushClient;
 use App\Services\RoutineLedgerService;
 use App\Services\WandPlayService;
+use Carbon\CarbonImmutable;
 use Database\Seeders\BreedStageParamsSeeder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
@@ -243,6 +244,43 @@ describe('wand session (server-driven, CAT_SPEC §5.2)', function () {
         $routine = collect(app(RoutineLedgerService::class)->routinesFor(collect([$cat->fresh()]), '2026-10-21', '2026-10-21')[$cat->id])
             ->firstWhere('type', RoutineType::Play);
         expect($routine->status)->toBe(RoutineStatus::Done)->and($routine->steps)->toBe(2)->and($routine->actorUserId)->toBe($child->id);
+    });
+
+    it('lets the child play extra games without the 2 h gap once the goal is reached; meter and routine stay done (David 2026-12-23)', function () {
+        [, $child, $cat] = wpFamily();
+        wpAt('2026-10-21 09:00');
+        wpPlay($child)->assertJsonPath('status', 'accepted');
+        wpStart($child)->assertStatus(422)->assertJsonPath('reason', 'wand_too_soon');
+
+        wpAt('2026-10-21 11:01');
+        wpPlay($child)->assertJsonPath('status', 'accepted')
+            ->assertJsonPath('state.wand.blocked_reason', null)
+            ->assertJsonPath('state.wand.next_allowed_at', null)
+            ->assertJsonPath('state.wand.can_start', true);
+
+        // The goal (2) is reached → a third game at once.
+        $extra = wpPlay($child)->assertOk()->assertJsonPath('status', 'accepted');
+        expect($extra->json('state.wand.sessions_today'))->toBe(3)
+            ->and($extra->json('state.pet.energy_level'))->toBe(100);
+        $routine = collect(app(RoutineLedgerService::class)->routinesFor(collect([$cat->fresh()]), '2026-10-21', '2026-10-21')[$cat->id])
+            ->firstWhere('type', RoutineType::Play);
+        expect($routine->status)->toBe(RoutineStatus::Done)->and($routine->goal)->toBe(2);
+    });
+
+    it('says for 7 days since when a grown-up kitten needs fewer games', function () {
+        [, , $cat] = wpFamily('2026-10-20 08:00', BreedType::MaineCoon, 3);
+        $service = app(WandPlayService::class);
+        $day = CarbonImmutable::parse('2026-10-21');
+        while ($service->goalOn($cat, $day->toDateString()) === 3) {
+            $day = $day->addDay();
+        }
+        $on = fn (int $days) => $service->goalLoweredOn($cat, $day->addDays($days)->toDateString());
+
+        expect($service->goalOn($cat, $day->toDateString()))->toBe(2)
+            ->and($on(-1))->toBeNull()
+            ->and($on(0))->toBe($day->toDateString())
+            ->and($on(6))->toBe($day->toDateString())
+            ->and($on(7))->toBeNull();
     });
 
     it('lets the same child restart at once (the unfinished game is aborted) and blocks a sibling while a game runs', function () {
@@ -804,7 +842,7 @@ describe('state, export, data', function () {
             ->and($state['wand'])->toBe([
                 'goal' => 2, 'sessions_today' => 0, 'my_sessions_today' => 0, 'min_gap_minutes' => 120,
                 'next_allowed_at' => null, 'blocked_reason' => null, 'can_start' => true, 'session' => null,
-                'session_running' => false, 'missed_yesterday' => false,
+                'session_running' => false, 'missed_yesterday' => false, 'goal_lowered_on' => null,
             ])
             ->and($state['pet']['energy_level'])->toBe(0)
             ->and($state['training']['can_start'])->toBeFalse();

@@ -6,6 +6,7 @@ import { act, renderHook, waitFor } from '@testing-library/react-native';
 
 import { normalizeChildState, type ChildPetView } from '@/modules/childPet/childPetView';
 import {
+  kittenGrewUpFor,
   markPuppyGrewUpDismissed,
   puppyGrewUpFor,
   puppyGrewUpShort,
@@ -14,7 +15,7 @@ import {
   usePuppyGrewUp,
   wasPuppyGrewUpDismissed,
 } from '@/modules/behaviour/puppyGrewUp';
-import { makeLiveChildState, makePetProfile, makeTakeOut, type LiveStateOverrides } from '@/test-utils/fixtures';
+import { makeLiveChildState, makePetProfile, makeTakeOut, makeWandState, type LiveStateOverrides } from '@/test-utils/fixtures';
 
 // 2026-11-27 20:30 in Ljubljana (UTC+1) — the evening of Bafo's last puppy day.
 const LAST_EVENING = '2026-11-27T19:30:00Z';
@@ -115,6 +116,24 @@ describe('device memory', () => {
     });
     expect(await wasPuppyGrewUpDismissed({ petId: 7, fromDate: '2026-11-28' })).toBe(true);
     await expect(markPuppyGrewUpDismissed({ petId: 7, fromDate: '2026-11-28' })).resolves.toBeUndefined();
+  });
+});
+
+describe('kittenGrewUpFor (David 2026-12-23)', () => {
+  const catView = (wand: Parameters<typeof makeWandState>[0], o: LiveStateOverrides = {}) =>
+    normalizeChildState(makeLiveChildState({ ...o, pet: { name: 'Bela', species: 'cat', breed_type: 'maine_coon' }, wand: makeWandState(wand) }));
+
+  it('tells the child why fewer games are needed, with the new goal', () => {
+    const card = kittenGrewUpFor(catView({ goal: 2, goal_lowered_on: '2026-12-21' }))!;
+    expect(card).toEqual({ petId: expect.any(Number), fromDate: '2026-12-21', name: 'Bela', playGoal: 2 });
+    expect(puppyGrewUpText(card)).toBe('Muca Bela je zrasla! Zdaj se moraš z njo igrati le še 2× na dan. Če želiš, se lahko igraš tudi večkrat.');
+    expect(puppyGrewUpShort({ ...card, name: null })).toBe('Muca je zrasla!');
+  });
+
+  it('is null without a lowered goal, for a dog and while locked', () => {
+    expect(kittenGrewUpFor(catView({ goal: 2 }))).toBeNull();
+    expect(kittenGrewUpFor(view())).toBeNull();
+    expect(kittenGrewUpFor(catView({ goal: 2, goal_lowered_on: '2026-12-21' }, { lock: { is_locked: true, reason: 'hard_stopped' } }))).toBeNull();
   });
 });
 

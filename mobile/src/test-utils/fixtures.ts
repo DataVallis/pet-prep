@@ -993,6 +993,7 @@ export function makeWandState(overrides: Record<string, unknown> = {}) {
     session: null,
     session_running: false,
     missed_yesterday: false,
+    goal_lowered_on: null,
     ...overrides,
   };
 }

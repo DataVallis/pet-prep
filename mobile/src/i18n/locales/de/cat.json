@@ -35,6 +35,7 @@
     "tip": "Wedle nicht direkt vor dem Gesicht deiner Katze. Wenn sie springt, zieh die Feder schnell weg!",
     "today": "Spiele heute: {{done}} von {{goal}}",
     "todayDone": "Das Spielziel für heute ist erledigt ✓",
+    "todayMore": "Das Spielziel für heute ist erledigt ✓ Wenn du magst, könnt ihr weiterspielen.",
     "length": "Ein Spiel dauert {{seconds}} s.",
     "start": "Spiel starten",
     "stalking": "Deine Katze beobachtet die Feder …",
@@ -94,6 +95,7 @@
       "success": "Was für eine Jagd!",
       "again": "Noch eine Jagd?",
       "counts": "Dieses Spiel zählt für heute.",
+      "extra": "Ein Extraspiel, einfach zum Spaß!",
       "stored": "Diese Jagd ist schon gespeichert.",
       "learn": "Eine Katze muss am Ende ihre Beute fangen – das macht die Jagd zu einer glücklichen.",
       "againButton": "Noch eine Jagd",
@@ -314,6 +316,10 @@
     "game_over": "Deine Katze ist ins Tierheim gekommen. Sprich mit deinen Eltern."
   },
   "hud": {
+    "grewUp": "{{name}} ist groß geworden! Jetzt reichen {{goal}} Spiele am Tag. Wenn du magst, könnt ihr auch öfter spielen.",
+    "grewUpNoName": "Deine Katze ist groß geworden! Jetzt reichen {{goal}} Spiele am Tag. Wenn du magst, könnt ihr auch öfter spielen.",
+    "grewUpShort": "{{name}} ist groß geworden!",
+    "grewUpShortNoName": "Deine Katze ist groß geworden!",
     "scoop": "Katzenklo",
     "wand": "Spielen",
     "scoopA11y": "Katzenklo sauber machen",
@@ -322,6 +328,7 @@
       "litterClean": "Sauber",
       "wandCount": "{{done}}/{{goal}}",
       "wandDone": "Fertig ✓",
+      "wandMore": "Noch mal? ✓",
       "scratcherFirst": "Erst Kratzbaum",
       "asleep": "Schläft",
       "preparing": "Wird vorbereitet"

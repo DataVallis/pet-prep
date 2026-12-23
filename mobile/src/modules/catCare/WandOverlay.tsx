@@ -119,7 +119,7 @@ export default function WandOverlay({ view, onClose, reduceMotion, clock, testID
           <Text style={styles.muted}>{W.tip}</Text>
           {wand !== null && (
             <Text style={[styles.bodyStrong, wand.goal > 0 && wand.sessions_today >= wand.goal && styles.doneText]} testID={`${testID}-today`}>
-              {wand.goal > 0 && wand.sessions_today >= wand.goal ? W.todayDone : W.today(wand.sessions_today, wand.goal)}
+              {wand.goal > 0 && wand.sessions_today >= wand.goal ? (wand.can_start ? W.todayMore : W.todayDone) : W.today(wand.sessions_today, wand.goal)}
             </Text>
           )}
           <Text style={styles.muted}>{W.length(WAND_SESSION_SECONDS)}</Text>

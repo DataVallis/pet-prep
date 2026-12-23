@@ -217,6 +217,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-23 (thread session, opus, `claude/project-thread-t5j2q6`, M5-R06-10 extra cat games)
+- A child asked why the cat may now be played with only twice a day: the kitten had grown up (goal 3 → 2) and the app never said so. David chose »Obvezni 2, dodatne po želji«: once the goal is reached the 2 h gap no longer applies, extra games change neither meter nor routine; new `wand.goal_lowered_on` drives a »Muca … je zrasla!« card for 7 days; the dock says »Še enkrat? ✓«. SL / EN / DE.
+- Not verified on a phone. Server part works with older apps too (`can_start` true); texts and card need the OTA after the next production deploy.
+
 ### 2026-12-23 (thread session, opus, `claude/project-thread-dqbvjj`, launch check two days before)
 - Android 20 (4.2.2) with the EN / SL / DE listing was uploaded by David and submitted by Claude on 2026-12-22 ~16:09; on 2026-12-23 13:00 Play Console shows it »Aktivno« in production and nothing left in review. The app is still unpublished (public page = 404) until David publishes it on Thu 24. 12.
 - Server: scheduler and storage fine, queues empty, no failed jobs and no app errors in 24 h. Open: fal.ai balance −0.12 $ (no new pet media), AI budget caps still 50 / 300 $, no new family since 22. 12., 0 live purchases.

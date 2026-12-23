@@ -14,7 +14,9 @@
  * - `next_stage` = `young` from the NEXT pet-local day (`familyCalendar(view.timezone)`),
  * - `take_out` is null (also when the app opens after the take-out already happened),
  * - not locked.
- * An adult / young dog, a cat, a legacy pet or a puppy with days left never gets it.
+ * A grown-up KITTEN has its own card ({@link kittenGrewUpFor}, David 2026-12-23): the server says
+ * since when the daily play goal is lower (`wand.goal_lowered_on`, 3 → 2 games, for 7 days).
+ * An adult / young dog, a legacy pet or a puppy with days left never gets it.
  *
  * Dismissed with × per pet + boundary date on this device (SecureStore, ids + dates only, no
  * personal data); an unreadable store counts as dismissed (never a card on every start). The
@@ -37,6 +39,8 @@ export interface PuppyGrewUp {
   fromDate: string;
   /** The pet's name for the text (allowed in the child app — never in a push); null → nameless text. */
   name: string | null;
+  /** A cat's card: the new daily play goal. Absent = the dog's potty card. */
+  playGoal?: number;
 }
 
 /** Pure: the card for this state at `serverNowMs`, or null. */
@@ -54,13 +58,28 @@ export function puppyGrewUpFor(view: ChildPetView, serverNowMs: number): PuppyGr
   return { petId: pet.id, fromDate: next.fromDate, name: pet.name };
 }
 
+/** Pure: the grown-up kitten's card (fewer required games a day, more if the child likes), or null. */
+export function kittenGrewUpFor(view: ChildPetView): PuppyGrewUp | null {
+  const wand = view.cat.wand;
+  if (view.lock.is_locked || view.pet.species !== 'cat' || wand === null || wand.goal <= 0 || wand.goal_lowered_on === null) return null;
+  return { petId: view.pet.id, fromDate: wand.goal_lowered_on, name: view.pet.name, playGoal: wand.goal };
+}
+
 /** Card text: »Kuža Bafo je zrasel! Od jutri ga ni treba več peljati ven na potrebo — zdaj štejejo sprehodi.« */
 export function puppyGrewUpText(card: PuppyGrewUp): string {
+  if (card.playGoal !== undefined) {
+    return card.name !== null
+      ? t('cat:hud.grewUp', { name: card.name, goal: card.playGoal })
+      : t('cat:hud.grewUpNoName', { goal: card.playGoal });
+  }
   return card.name !== null ? t('behaviour:child.grewUp', { name: card.name }) : t('behaviour:child.grewUpNoName');
 }
 
 /** Collapsed pill: »Kuža Bafo je zrasel!«. */
 export function puppyGrewUpShort(card: PuppyGrewUp): string {
+  if (card.playGoal !== undefined) {
+    return card.name !== null ? t('cat:hud.grewUpShort', { name: card.name }) : t('cat:hud.grewUpShortNoName');
+  }
   return card.name !== null ? t('behaviour:child.grewUpShort', { name: card.name }) : t('behaviour:child.grewUpShortNoName');
 }
 
@@ -118,7 +137,7 @@ export async function markPuppyGrewUpDismissed(card: Pick<PuppyGrewUp, 'petId' |
  * remembers it. Hidden until the device memory is read (never a flash of a dismissed card).
  */
 export function usePuppyGrewUp(view: ChildPetView | undefined, serverNowMs: number): { card: PuppyGrewUp | null; dismiss: () => void } {
-  const card = view ? puppyGrewUpFor(view, serverNowMs) : null;
+  const card = view ? (puppyGrewUpFor(view, serverNowMs) ?? kittenGrewUpFor(view)) : null;
   const id = card ? entry(card) : null;
   // `checked` = the entry whose memory has been read; `hidden` = dismissed (stored or just now).
   const [memory, setMemory] = useState<{ checked: string | null; hidden: boolean }>({ checked: null, hidden: true });
