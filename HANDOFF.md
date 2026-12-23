@@ -220,7 +220,8 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 ### 2026-12-23 (thread session, opus, `claude/project-thread-1xtu3g`, M6-S18 Meta Pixel)
 - The website had no Meta Pixel and the Tag Manager container is empty. David created the pixel »PetPrep« 1829458071499090 (Meta portfolio Data Vallis, ad account »PetPrep, d.o.o.« 938317782626553). pet-prep-website #819 adds it: only after consent to advertising cookies, never on children's pages or private pages; `PageView`, `StoreClick`, `PopupView`, `InitiateCheckout`, `Lead`; privacy policy in 15 languages; Kockica asks every visitor again. Do not add the pixel a second time (Tag Manager, Meta's snippet).
-- Not verified: events in Events Manager (after the website deploy). `StoreClick` needs #813 live. A completed purchase and app installs are not measured in Meta. Next: §1b »Meta oglasi«.
+- Deployed 2026-12-23 evening on David's request; checked live: no Meta request before consent, the script loads after »accept all«, nothing on colouring pages. Independent privacy review (opus): 0 blockers; #820 fixes a page view of a children's page on a slow connection and calls after withdrawal (live with the next nightly website deploy).
+- Not verified: events in Events Manager. `StoreClick` needs #813 live. A completed purchase and app installs are not measured in Meta. Next: §1b »Meta oglasi«.
 
 ### 2026-12-23 (thread session, opus, `claude/project-thread-t5j2q6`, M5-R06-10 extra cat games)
 - A child asked why the cat may now be played with only twice a day: the kitten had grown up (goal 3 → 2) and the app never said so. David chose »Obvezni 2, dodatne po želji«: once the goal is reached the 2 h gap no longer applies, extra games change neither meter nor routine; new `wand.goal_lowered_on` drives a »Muca … je zrasla!« card for 7 days; the dock says »Še enkrat? ✓«. SL / EN / DE.
