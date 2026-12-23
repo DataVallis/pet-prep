@@ -84,7 +84,7 @@ Testni ID-ji (Stripe test, 17. 11. 2026): izdelek bona `prod_Ve7EBi9SnjHz6l` / c
 - Pošiljatelj **`curio@petprep.si`**, ime prevedeno v jezik e-pošte (»Curio iz PetPrep«, »Curio from PetPrep«, »Curio von PetPrep« …, David 17. 11. 2026); logotip je vgrajen v e-pošto (prikaže se tudi, ko odjemalec blokira slike z interneta); naročilo kompleta ima PDF kompleta v jeziku nakupa kot priponko.
 - Prej: pošiljatelj **`Curio from PetPrep <curio@petprep.si>`**, odgovori na `hello@petprep.si` (David 17. 11. 2026: ne `noreply@`; ime Data Vallis kupec ne vidi). **SPF, DKIM in DMARC za `petprep.si`** morajo dovoliti `mail.datavallis.com` (David).
 - Ista vrsta služi kasneje vsem e-poštam PetPrepa (potrditev računa, ponastavitev gesla — M2-10b).
-- Besedila v vseh 15 jezikih (`lang/<jezik>/shop.php`).
+- Besedila v vseh 15 jezikih (`lang/<jezik>/shop.php`). V nogi vsake e-pošte (tudi kod za račun) je podjetje: PetPrep d.o.o., naslov, matična in davčna številka (`config/legal.php`, `Support\CompanyLine`, `lang/<jezik>/company.php`; David 23. 12. 2026).
 
 ### 3.7 Admin kot trgovina (samo superadmin) **(David 17. 11. 2026)**
 - **Naročila**: seznam (številka, datum, izdelek, znesek, DDV, valuta, kupec, država, stanje, test/živo), filtri in iskanje (e-naslov, številka, ID Stripe); podrobnosti z bonom, e-poštami, dogodki Stripe in povezavo na plačilo v Stripe. Dejanja: »Pokaži kodo«, »Pošlji e-pošto znova«, »Spremeni e-naslov in pošlji«, »Odpri v Stripe«. Vračilo se sproži v Stripe, stanje se posodobi samo.

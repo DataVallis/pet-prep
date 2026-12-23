@@ -52,6 +52,9 @@ it('E1: a paid gift order\'s e-mail goes out from Curio with reply-to hello@, HT
         ->and($message->getSubject())->toMatch('/^Vaš darilni bon PetPrep · PP-\d{4}-\d{6}$/') // order number keeps orders in separate threads
         ->and($message->getHtmlBody())->toContain($code)
         ->and($message->getTextBody())->toContain($code);
+    // The footer names the company (David 2026-12-23).
+    $company = 'PetPrep d.o.o., Cesta k Tamu 12, 2000 Maribor, Slovenija · matična številka 7645902000 · davčna številka 72832231';
+    expect($message->getHtmlBody())->toContain($company)->and($message->getTextBody())->toContain($company);
     // The logo is embedded (cid), not a remote image.
     expect($message->getHtmlBody())->toContain('cid:')->not->toContain('petprep-wordmark-320.png');
     $attachments = array_values(array_filter($message->getAttachments(), fn ($p) => $p->getDisposition() !== 'inline'));

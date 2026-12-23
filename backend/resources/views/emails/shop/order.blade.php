@@ -70,6 +70,7 @@
 <tr><td style="padding:24px 32px 28px 32px;font-size:12px;line-height:18px;color:#5A635D;border-top:1px solid #DDE3DE;">
     <p style="margin:16px 0 4px 0;">{{ $t('order', ['number' => $number]) }}</p>
     <p style="margin:0;">{{ $t('receipt') }}</p>
+    <p style="margin:4px 0 0 0;">{{ $company }}</p>
 </td></tr>
 </table>
 </td></tr>
