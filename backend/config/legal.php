@@ -1,14 +1,14 @@
 <?php
 
 /*
-| Legal texts the parent accepts at sign-up (M2-10a). The texts themselves
-| (terms of use, privacy policy at petprep.si/pogoji and /zasebnost) are
-| still pending — growth-marketer + lawyer before the beta. Bump the version
-| whenever a published text changes; users.terms_version records which one
-| a parent accepted (stored only, returned nowhere).
+| Legal texts the parent accepts at sign-up (M2-10a): terms of use and
+| privacy policy on petprep.si. The version is the date shown there
+| (`legalUpdated` in the website's src/lib/site.ts). Bump it whenever a
+| published text changes; users.terms_version records which one a parent
+| accepted (stored only, returned nowhere).
 */
 return [
-    'terms_version' => env('LEGAL_TERMS_VERSION', 'draft-2026-10'),
+    'terms_version' => env('LEGAL_TERMS_VERSION', '2026-12-23'),
 
     // The operator named in e-mail footers (App\Support\CompanyLine). Same data as the website's
     // `site.company` (src/lib/site.ts); not VAT-registered, so the tax number, never a VAT ID.
