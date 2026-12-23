@@ -2,8 +2,10 @@
 
 namespace App\Filament\Pages;
 
+use App\Enums\AppFeature;
 use App\Enums\CatsAvailability;
 use App\Enums\ChaptersMode;
+use App\Enums\FeatureMode;
 use App\Enums\RealPetMode;
 use App\Enums\UserRole;
 use App\Enums\ValidationSignalsMode;
@@ -107,6 +109,8 @@ class FeatureSwitches extends Page implements HasForms
             'real_pet_mode' => $settings->storedRealPet(fresh: true)['mode']->value,
             'real_pet_test_parent_ids' => array_map('strval', $settings->storedRealPet(fresh: true)['test_parent_ids']),
             'real_pet_subscription_required' => $settings->storedRealPet(fresh: true)['subscription_required'],
+            'app_features' => array_map(fn (FeatureMode $m): string => $m->value, $settings->storedAppFeatures(fresh: true)['modes']),
+            'app_features_test_parent_ids' => array_map('strval', $settings->storedAppFeatures(fresh: true)['test_parent_ids']),
         ]);
     }
 
@@ -238,6 +242,27 @@ class FeatureSwitches extends Page implements HasForms
                         Placeholder::make('real_pet_help')
                             ->hiddenLabel()
                             ->content(new HtmlString(__('admin.features.real_pet_help'))),
+                    ]),
+                // M6-N: small app features — one mode each, shared test families, default off.
+                Section::make(__('admin.features.app_features_section'))
+                    ->description(__('admin.features.app_features_description'))
+                    ->schema([
+                        ...array_map(fn (AppFeature $feature): Radio => Radio::make('app_features.'.$feature->value)
+                            ->label($feature->label())
+                            ->helperText($feature->description())
+                            ->options(collect(FeatureMode::cases())->mapWithKeys(fn (FeatureMode $m): array => [$m->value => $m->label()])->all())
+                            ->in(array_map(fn (FeatureMode $m): string => $m->value, FeatureMode::cases()))
+                            ->inline()
+                            ->required()
+                            ->live(), AppFeature::cases()),
+                        Select::make('app_features_test_parent_ids')
+                            ->label(__('admin.features.test_parents'))
+                            ->multiple()
+                            ->searchable()
+                            ->getSearchResultsUsing(fn (string $search): array => self::parentsMatching($search))
+                            ->getOptionLabelsUsing(fn (array $values): array => self::parentLabels($values))
+                            ->required(fn (Get $get): bool => in_array(FeatureMode::TestFamilies->value, (array) $get('app_features'), true))
+                            ->helperText(__('admin.features.test_parents_help')),
                     ]),
                 // M5-R21 (David 2026-10-14): unique vs shared AI media of paid breeds.
                 Section::make(__('admin.features.media_section'))
@@ -417,6 +442,14 @@ class FeatureSwitches extends Page implements HasForms
         sort($newRealPetIds);
         $storedRealPet = $settings->storedRealPet(fresh: true);
         $realPetPaywall = (bool) ($data['real_pet_subscription_required'] ?? false);
+        $featureModes = array_map(
+            fn (AppFeature $f): FeatureMode => FeatureMode::tryFrom((string) ($data['app_features'][$f->value] ?? '')) ?? FeatureMode::Off,
+            array_column(AppFeature::cases(), null, 'value'),
+        );
+        /** @var list<int|string> $featureIds */
+        $featureIds = array_values($data['app_features_test_parent_ids'] ?? []);
+        $newFeatureIds = array_values(array_unique(array_map('intval', $featureIds)));
+        sort($newFeatureIds);
 
         try {
             // Each switch is written only when its own fields changed, so saving
@@ -469,6 +502,9 @@ class FeatureSwitches extends Page implements HasForms
                 || $realPetPaywall !== $storedRealPet['subscription_required']) {
                 $settings->updateRealPet($this->admin(), $realPetMode, $realPetIds, $realPetPaywall);
             }
+            if ($settings->storedAppFeatures(fresh: true) !== ['modes' => $featureModes, 'test_parent_ids' => $newFeatureIds]) {
+                $settings->updateAppFeatures($this->admin(), $featureModes, $featureIds);
+            }
         } catch (InvalidArgumentException $e) {
             Notification::make()->title(__('admin.features.not_saved'))->body($e->getMessage())->danger()->send();
 
@@ -493,7 +529,8 @@ class FeatureSwitches extends Page implements HasForms
             .' · '.__('admin.features.saved_body_validation_signals', ['mode' => $settings->storedValidationSignals(fresh: true)['mode']->label()])
             .' · '.__('admin.features.saved_body_chapters', ['mode' => $settings->storedChapters(fresh: true)['mode']->label()])
             .' · '.__('admin.features.saved_body_chapter_three', ['mode' => $settings->storedChapterThree(fresh: true)['mode']->label()])
-            .' · '.__('admin.features.saved_body_real_pet', ['mode' => $settings->storedRealPet(fresh: true)['mode']->label()]))->success()->send();
+            .' · '.__('admin.features.saved_body_real_pet', ['mode' => $settings->storedRealPet(fresh: true)['mode']->label()])
+            .collect($settings->storedAppFeatures(fresh: true)['modes'])->map(fn (FeatureMode $m, string $f): string => ' · '.AppFeature::from($f)->label().': '.$m->label())->implode(''))->success()->send();
     }
 
     /**
@@ -502,7 +539,7 @@ class FeatureSwitches extends Page implements HasForms
     public function getChanges(): Collection
     {
         return AppSettingChange::with('user:id,name,email')
-            ->whereIn('key', [AppSettingsService::CATS_KEY, AppSettingsService::UNIQUE_MEDIA_KEY, AppSettingsService::STATE_MEDIA_KEY, AppSettingsService::PHASE_CLIPS_KEY, AppSettingsService::FRUGAL_CLIPS_KEY, AppSettingsService::QUALITY_CHECK_KEY, AppSettingsService::APP_ERROR_REPORTS_KEY, AppSettingsService::VIDEO_COMPRESSION_KEY, AppSettingsService::GIFT_VOUCHERS_KEY, AppSettingsService::PROMISE_KIT_KEY, AppSettingsService::PARTNER_INQUIRIES_KEY, AppSettingsService::VALIDATION_SIGNALS_KEY, AppSettingsService::CHAPTERS_KEY, AppSettingsService::CHAPTER_THREE_KEY, AppSettingsService::REAL_PET_KEY])
+            ->whereIn('key', [AppSettingsService::CATS_KEY, AppSettingsService::UNIQUE_MEDIA_KEY, AppSettingsService::STATE_MEDIA_KEY, AppSettingsService::PHASE_CLIPS_KEY, AppSettingsService::FRUGAL_CLIPS_KEY, AppSettingsService::QUALITY_CHECK_KEY, AppSettingsService::APP_ERROR_REPORTS_KEY, AppSettingsService::VIDEO_COMPRESSION_KEY, AppSettingsService::GIFT_VOUCHERS_KEY, AppSettingsService::PROMISE_KIT_KEY, AppSettingsService::PARTNER_INQUIRIES_KEY, AppSettingsService::VALIDATION_SIGNALS_KEY, AppSettingsService::CHAPTERS_KEY, AppSettingsService::CHAPTER_THREE_KEY, AppSettingsService::REAL_PET_KEY, AppSettingsService::APP_FEATURES_KEY])
             ->latest('id')->limit(20)->get();
     }
 

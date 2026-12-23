@@ -702,6 +702,8 @@ export function makeFamilyPet(overrides: Partial<FamilyPetFixture> = {}): Family
     birthday: null,
     // M5-R18 / R20: no groomer / bath reminder.
     care_reminders: [],
+    // M6-N01: the cost counter is switched off.
+    costs: null,
     traffic_light: { color: 'green', reasons: [] },
     care_score: { score: null, done: 0, expected: 0, illnesses: 0, illness_points_back: 0, since: '2026-10-01T08:00:00+00:00' },
     today: {

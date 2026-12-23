@@ -368,6 +368,14 @@ return [
         'real_pet_mode' => 'My real pet',
         'real_pet_help' => '<strong>»Everyone« only once the subscription exists in the stores</strong> — until then the area is a free preview for test families. A change applies within about a minute.',
         'saved_body_real_pet' => 'My real pet: :mode',
+        'app_features_section' => 'Small app features',
+        'app_features_description' => 'Each feature has its own mode; the test families are shared. Off: the app does not show the feature. A change applies within about a minute.',
+        'app_features' => [
+            'cost_counter' => [
+                'label' => 'Cost counter (parent)',
+                'help' => 'The parent sees what a real dog of this size would have cost since the pet arrived. Estimate, source PDSA. Dogs only; no effect on the Care Score.',
+            ],
+        ],
         'partner_inquiries_section' => 'Partner inquiries',
         'partner_inquiries_description' => 'The inquiry form on petprep.si/partners. Off: the server answers 503 and stores nothing (the website shows that the form is unavailable). On by default.',
         'partner_inquiries' => 'Accept partner inquiries',

@@ -49,6 +49,7 @@ import { parentPreparationTitle, preparationBody, readPreparation } from '@/modu
 import { parentBirthdayLine, readBirthday } from '@/modules/birthday/birthday';
 import PetMediaView from '@/components/PetMediaView';
 import ChallengeBuyButton from '@/components/parent/ChallengeBuyButton';
+import CostCounterCard from '@/components/parent/CostCounterCard';
 import CertificateCard from '@/components/parent/CertificateCard';
 import ChapterEndingCard from '@/components/parent/ChapterEndingCard';
 import ChapterOfferCard from '@/components/parent/ChapterOfferCard';
@@ -429,6 +430,9 @@ export default function ChildDetailScreen({
           {pet !== null && (
             <CareRemindersCard petId={pet.id} reminders={(pet as { care_reminders?: unknown }).care_reminders} timezone={petZone} />
           )}
+
+          {/* M6-N01: what a real dog of this size would have cost so far (admin switch; null = no card). */}
+          {pet !== null && <CostCounterCard costs={(pet as { costs?: unknown }).costs} testID="detail-costs" />}
 
           {/* M5-R08: the parent sets / changes / removes the pet's name here (a label only). */}
           {pet !== null && (

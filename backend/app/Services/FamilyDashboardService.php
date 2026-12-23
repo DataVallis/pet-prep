@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\ActivityType;
+use App\Enums\AppFeature;
 use App\Enums\MediaDisplay;
 use App\Enums\PetStatusPeriodKind;
 use App\Enums\RoutineType;
@@ -72,6 +73,7 @@ class FamilyDashboardService
         private readonly ChallengeCertificateService $certificates,
         private readonly SocialisationService $socialisation,
         private readonly CareTaskService $careTasks,
+        private readonly AppSettingsService $settings,
     ) {}
 
     private const CHILD_ACTIONS = [
@@ -139,6 +141,8 @@ class FamilyDashboardService
         $timelines = $this->timelines($pets, $children->pluck('name', 'id')->all() + $parents->pluck('name', 'id')->all());
         // M5-R05: today's ball games / cuddles per pet (all children, one query).
         $playToday = $this->play->todayCounts($pets);
+        // M6-N01: the cost counter's admin switch.
+        $showCosts = $this->settings->appFeatureEnabled(AppFeature::CostCounter, $family);
         // M2-01d: finished challenges (certificate / report rows) of the family, one query.
         $certificates = ChallengeCertificate::where('family_id', $family->id)->get()
             ->each(fn (ChallengeCertificate $c) => $c->setRelation('child', $children->firstWhere('id', $c->child_user_id))
@@ -256,7 +260,7 @@ class FamilyDashboardService
                     'certificate' => $certificate !== null ? $this->certificates->payload($certificate, $current->effectiveTimezone())->toArray() : null,
                 ];
             })->values()->all(),
-            'pets' => $pets->map(function (Pet $pet) use ($playToday, $caretakers, $contracts, $timelines, $board, $familyQuiet) {
+            'pets' => $pets->map(function (Pet $pet) use ($playToday, $caretakers, $contracts, $timelines, $board, $familyQuiet, $showCosts) {
                 // M5-R01 profile, shared with the care guide (one computation per pet).
                 $profile = PetProfilePayload::for($pet);
 
@@ -364,6 +368,9 @@ class FamilyDashboardService
                     // period — the parent confirms them (POST /api/parent/pets/{pet}/care-reminders);
                     // never scored. [] when the breed's source gives no frequency.
                     'care_reminders' => CareTasksPayload::reminders($pet),
+                    // M6-N01: what a real dog of this size would have cost since the pet arrived
+                    // (estimate). Null = switched off, a cat, an unborn pet. Never in the child state.
+                    'costs' => $showCosts ? PetCostPayload::for($pet)?->toArray() : null,
                 ], $this->scores->petSummary($board, $pet));
             })->values()->all(),
         ];

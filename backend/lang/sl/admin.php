@@ -367,6 +367,14 @@ return [
         'real_pet_mode' => 'Moj pravi ljubljenček',
         'real_pet_help' => '<strong>»Vsi« šele, ko naročnina obstaja v trgovinah</strong> — do takrat je del brezplačen predogled za testne družine. Sprememba velja v približno minuti.',
         'saved_body_real_pet' => 'Moj pravi ljubljenček: :mode',
+        'app_features_section' => 'Manjše funkcije aplikacije',
+        'app_features_description' => 'Vsaka funkcija ima svoje stikalo, testne družine so skupne. Izklopljeno: aplikacija funkcije ne pokaže. Sprememba velja v približno minuti.',
+        'app_features' => [
+            'cost_counter' => [
+                'label' => 'Števec stroškov (starš)',
+                'help' => 'Starš vidi, koliko bi pravi pes te velikosti stal od prihoda ljubljenčka. Ocena, vir PDSA. Samo psi, brez vpliva na oceno skrbi.',
+            ],
+        ],
         'partner_inquiries_section' => 'Povpraševanja partnerjev',
         'partner_inquiries_description' => 'Obrazec za povpraševanje na petprep.si/partnerji. Izklopljeno: strežnik odgovori 503 in ne shrani ničesar (spletna stran pokaže, da obrazec ni na voljo). Privzeto vklopljeno.',
         'partner_inquiries' => 'Sprejemaj povpraševanja partnerjev',

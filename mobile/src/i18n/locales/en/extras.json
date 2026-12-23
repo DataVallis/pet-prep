@@ -1,0 +1,15 @@
+{
+  "costs": {
+    "title": "What a real dog would cost",
+    "soFar": "at least ~{{amount}} €",
+    "since_one": "since your pet arrived ({{count}} day)",
+    "since_other": "since your pet arrived ({{count}} days)",
+    "setup": "To get started: ~{{amount}} €",
+    "monthly": "Every month: ~{{amount}} €",
+    "yearly": "A year: ~{{amount}} €",
+    "giant": "There is no figure for giant dogs, so this is the one for large dogs. Expect more.",
+    "note": "An estimate: the lowest costs for a dog of this size in the United Kingdom, converted to euros. Prices where you live may differ.",
+    "source": "Source: {{source}}",
+    "sourceHint": "Opens the source in the browser"
+  }
+}
