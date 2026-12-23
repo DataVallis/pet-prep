@@ -80,6 +80,21 @@ it('is on the parent dashboard only while the switch is on for the family', func
     expect($costs()['days'])->toBe(30);
 });
 
+it('tells the app about the store rating window only while its switch is on (M6-N05)', function () {
+    [$parent] = costFamily();
+    $flag = function () use ($parent) {
+        app('auth')->forgetGuards();
+        actingAsRole($parent);
+
+        return getJson('/api/parent/dashboard')->assertOk()->json('family.store_review');
+    };
+
+    expect($flag())->toBeFalse();
+    app(AppSettingsService::class)->updateAppFeatures(User::factory()->parent()->create(), [AppFeature::StoreReview->value => FeatureMode::TestFamilies], [$parent->id]);
+    Cache::flush();
+    expect($flag())->toBeTrue();
+});
+
 it('is never in the child state', function () {
     [, $child] = costFamily();
     costSwitch(FeatureMode::Everyone);

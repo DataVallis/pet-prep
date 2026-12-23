@@ -55,6 +55,8 @@ import { readWishesOpenCount } from '@/modules/wishes/wishes';
 import { t } from '@/i18n';
 import { catCount, petCountText } from '@/modules/species/species';
 import { strings } from '@/i18n/strings';
+import { storeReviewOn } from '@/modules/storeReview/storeReview';
+import { useStoreReview } from '@/modules/storeReview/useStoreReview';
 import { pushTargetChild } from '@/modules/certificate/certificate';
 import AcquisitionCard from '@/components/parent/AcquisitionCard';
 import EmailVerificationCard from '@/components/parent/EmailVerificationCard';
@@ -246,6 +248,21 @@ export default function ParentDashboardScreen() {
     }
     setPushTarget(null);
   }, [pushTarget, dashboard.data, children, family, setPushTarget]);
+
+  // M6-N05: the store's rating window after a good moment — only on the calm overview.
+  useStoreReview(
+    family,
+    parentId !== null &&
+      storeReviewOn(dashboard.data) &&
+      activeTab === 'dashboard' &&
+      overlay.kind === 'none' &&
+      pushTarget === null &&
+      notice === null &&
+      !dashboard.isError &&
+      !serverUpdating &&
+      (wishesOpenCount ?? 0) === 0 &&
+      !(family?.pets ?? []).some((p) => canUpgradePet(p)),
+  );
 
   // One stable position for the live subscriptions, whatever tab / overlay is shown.
   return (

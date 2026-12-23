@@ -16,12 +16,14 @@
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { useQueryClient } from '@tanstack/react-query';
-import { Award, ChevronRight, ClipboardList, FileText, Pencil } from 'lucide-react-native';
+import { Award, ChevronRight, ClipboardList, FileText, Image as ImageIcon, Pencil } from 'lucide-react-native';
 
 import type { ParentDashboardResponse } from '@/api/client';
 import { Text } from '@/components/ui/Text';
 import { Card, PARENT_COLORS as C } from '@/components/parent/ParentUi';
 import CertificateFormSheet from '@/components/parent/CertificateFormSheet';
+import CertificatePictureSheet from '@/components/parent/CertificatePictureSheet';
+import { t } from '@/i18n';
 import {
   CERTIFICATE_PARENT_STRINGS as S,
   certificateCardTitle,
@@ -42,6 +44,8 @@ interface CertificateCardProps {
   childName: string;
   /** false: a soft block inside another card (overview); true: a card of its own (detail). */
   framed?: boolean;
+  /** M6-N04: the pet's own picture for the shareable picture (null → the brand mark). */
+  photoUrl?: string | null;
   /** Report: "Odpri 12-tedenski pregled" (overview → the detail; detail → the 84-day period). */
   onOpenReport?: () => void;
   testID?: string;
@@ -76,11 +80,13 @@ function FinishedChallengeCard({
   certificate,
   childName,
   framed = true,
+  photoUrl = null,
   onOpenReport,
   testID = 'certificate-card',
 }: CertificateCardProps & { certificate: ParentCertificate }) {
   const card = parentCertificateCard(certificate);
   const [formOpen, setFormOpen] = useState(false);
+  const [pictureOpen, setPictureOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const queryClient = useQueryClient();
   const certificateId = certificate.id;
@@ -179,6 +185,15 @@ function FinishedChallengeCard({
             <Pencil color={C.accent} size={16} />
             <Text style={styles.secondaryText}>{S.edit}</Text>
           </Pressable>
+          <Pressable
+            style={({ pressed }) => [styles.secondary, pressed && styles.pressed]}
+            onPress={() => setPictureOpen(true)}
+            accessibilityRole="button"
+            testID={`${testID}-picture`}
+          >
+            <ImageIcon color={C.accent} size={16} />
+            <Text style={styles.secondaryText}>{t('extras:picture.open')}</Text>
+          </Pressable>
         </>
       )}
 
@@ -205,6 +220,9 @@ function FinishedChallengeCard({
         </>
       )}
 
+      <Modal visible={pictureOpen} animationType="slide" onRequestClose={() => setPictureOpen(false)} statusBarTranslucent>
+        {pictureOpen && <CertificatePictureSheet certificate={c} photoUrl={photoUrl} onClose={() => setPictureOpen(false)} testID={`${testID}-picture-sheet`} />}
+      </Modal>
       <Modal visible={formOpen} transparent animationType="slide" onRequestClose={closeForm} statusBarTranslucent>
         {formOpen && card.kind !== 'report' && (
           <CertificateFormSheet

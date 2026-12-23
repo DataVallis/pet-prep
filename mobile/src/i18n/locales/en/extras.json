@@ -87,5 +87,22 @@
       "body": "It comes home after {{date}}. Enjoy your holiday!",
       "bodyPrepared": "Looking after it: {{sitter}}. It comes home after {{date}}. Enjoy your holiday!"
     }
+  },
+  "picture": {
+    "open": "Picture to share",
+    "title": "Certificate picture",
+    "heading": "Responsibility Certificate",
+    "weeks": "{{count}} weeks of care",
+    "score": "Care Score {{score}} / 100",
+    "childOn": "Child’s name on the picture",
+    "childNote": "The name is hidden by default. Turn it on only if others may see it too.",
+    "share": "Share",
+    "save": "Save the picture",
+    "saved": "The picture is saved to your photos.",
+    "denied": "Saving to your photos is not allowed. Allow it in the phone’s settings or use “Share”.",
+    "error": "The picture could not be made. Please try again.",
+    "loading": "Preparing the picture …",
+    "close": "Close",
+    "a11y": "Certificate picture: {{pet}}, Care Score {{score}} out of 100"
   }
 }

@@ -37623,6 +37623,8 @@ export interface operations {
                             timezone: string;
                             parents: string;
                             children: string;
+                            /** @description M6-N05: this family's parents may get the store's rating window (the app picks the moment). */
+                            store_review: boolean;
                             pets: {
                                 /**
                                  * @description M5-R05: completed ball games / cuddles of today's family-local day
@@ -38316,6 +38318,8 @@ export interface operations {
                             timezone: string;
                             parents: string;
                             children: string;
+                            /** @description M6-N05: this family's parents may get the store's rating window (the app picks the moment). */
+                            store_review: boolean;
                             pets: {
                                 /**
                                  * @description M5-R05: completed ball games / cuddles of today's family-local day

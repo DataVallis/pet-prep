@@ -410,3 +410,14 @@ Gumb "Kupili smo pravo žival" → aplikacija postane asistent za pravega psa: I
 - Če otrok varstva ne pripravi, ni posledic; ob vrnitvi piše, da ga lahko pripravi naslednjič. Na oceno skrbi priprava ne vpliva.
 - Starš lahko dopust prekliče ali ljubljenčka vrne prej (tudi z običajnim »Nadaljuj«); štejejo samo porabljeni dnevi. Hard stop, ki ga starš vklopi sam pred dopustom ali med njim, po dopustu ostane vklopljen; kartica to pove. Dnevi dopusta se zaprejo kot ustavljeni dnevi: pes jutro po dopustu ni bolan zaradi sprehoda, ki ga ni bilo.
 - Izklop stikala v adminu začetega dopusta ne prekine: konča se sam.
+
+### 14.4 Certifikat kot slika (M6-N04)
+- Ko je certifikat ustvarjen, ima starš gumb **»Slika za deljenje«**: pokončna slika s fotografijo ljubljenčka, njegovim imenom, Care Score, številom tednov in `petprep.si`. **»Deli«** odpre sistemski meni telefona, **»Shrani sliko«** jo doda med fotografije.
+- **Ime otroka je privzeto skrito**; starš ga lahko vklopi za to sliko. Slika nastane na telefonu in se nikamor ne pošlje, dokler je starš sam ne deli.
+- Samo starš, samo certifikat (ne poročilo). Aplikacija sme fotografije le dodajati, nikoli brati. PDF ostane.
+
+### 14.5 Prošnja za oceno v trgovini (M6-N05)
+- Sistemsko okno App Store / Google Play na mirnem **Pregledu starša**, nekaj sekund po odprtju. **Nikoli otroku.**
+- Dober trenutek: otrok ima za sabo prvi teden (≥ 7 dni) in Care Score ≥ 70, ali pa je certifikat ustvarjen. Vsak trenutek šteje enkrat, med dvema prošnjama je **vsaj 90 dni**.
+- Nikoli ob težavi v družini (veterinar, hard stop, konec igre, čakanje na plačilo, rdeči semafor), ob odprti želji otroka, sporočilu ali ponudbi za nakup.
+- Brez našega predhodnega vprašanja in brez nagrade. Trgovina sama odloči, ali se okno res pokaže, in nam tega ne pove. Stikalo `app_features.store_review`, privzeto izklopljeno.

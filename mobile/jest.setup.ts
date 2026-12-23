@@ -91,3 +91,10 @@ jest.mock('react-native-gesture-handler');
 jest.mock('@shopify/react-native-skia');
 jest.mock('expo-audio');
 jest.mock('expo-haptics');
+// M6-N04 / N05: the certificate picture and the store's rating window (native).
+jest.mock('expo-sharing', () => ({ shareAsync: jest.fn(() => Promise.resolve()) }));
+jest.mock('expo-media-library', () => ({
+  requestPermissionsAsync: jest.fn(() => Promise.resolve({ granted: true })),
+  Asset: { create: jest.fn(() => Promise.resolve({})) },
+}));
+jest.mock('expo-store-review', () => ({ hasAction: jest.fn(() => Promise.resolve(false)), requestReview: jest.fn(() => Promise.resolve()) }));

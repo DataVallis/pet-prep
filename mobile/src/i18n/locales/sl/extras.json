@@ -89,5 +89,22 @@
       "body": "Domov pride po {{date}}. Lep dopust!",
       "bodyPrepared": "Skrbi: {{sitter}}. Domov pride po {{date}}. Lep dopust!"
     }
+  },
+  "picture": {
+    "open": "Slika za deljenje",
+    "title": "Slika certifikata",
+    "heading": "Certifikat odgovornosti",
+    "weeks": "{{count}} tednov skrbi",
+    "score": "Care Score {{score}} / 100",
+    "childOn": "Ime otroka na sliki",
+    "childNote": "Ime je privzeto skrito. Vklopite ga samo, če naj ga vidijo tudi drugi.",
+    "share": "Deli",
+    "save": "Shrani sliko",
+    "saved": "Slika je shranjena med fotografije.",
+    "denied": "Shranjevanje med fotografije ni dovoljeno. Dovolite ga v nastavitvah telefona ali uporabite »Deli«.",
+    "error": "Slike ni bilo mogoče pripraviti. Poskusite znova.",
+    "loading": "Pripravljam sliko …",
+    "close": "Zapri",
+    "a11y": "Slika certifikata: {{pet}}, Care Score {{score}} od 100"
   }
 }

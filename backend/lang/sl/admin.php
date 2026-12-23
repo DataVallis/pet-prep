@@ -382,6 +382,10 @@ return [
                 'label' => 'Varstvo med dopustom (starš in otrok)',
                 'help' => 'Starš napove dopust (do 14 dni v 12 tednih), otrok izbere varuha in pripravi torbo. Med dopustom igra stoji kot pri premoru staršev. Izklop ljubljenčka ne pusti ujetega: začet dopust se konča sam.',
             ],
+            'store_review' => [
+                'label' => 'Prošnja za oceno v trgovini (starš)',
+                'help' => 'Po dobrem trenutku (končan prvi teden, ustvarjen certifikat) se staršu lahko odpre okno za oceno v App Store / Google Play. Nikoli otroku, nikoli ob težavi ali nakupu, največ enkrat v 90 dneh. Potrebuje januarsko različico aplikacije.',
+            ],
         ],
         'partner_inquiries_section' => 'Povpraševanja partnerjev',
         'partner_inquiries_description' => 'Obrazec za povpraševanje na petprep.si/partnerji. Izklopljeno: strežnik odgovori 503 in ne shrani ničesar (spletna stran pokaže, da obrazec ni na voljo). Privzeto vklopljeno.',

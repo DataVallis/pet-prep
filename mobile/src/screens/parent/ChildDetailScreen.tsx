@@ -349,6 +349,7 @@ export default function ChildDetailScreen({
           <CertificateCard
             certificate={child.certificate}
             childName={child.name}
+            photoUrl={child.certificate !== null && pet !== null && child.certificate.pet_id === pet.id ? (media?.referenceImageUrl ?? null) : null}
             onOpenReport={() => setDays(84)}
             testID="detail-certificate"
           />
