@@ -62,7 +62,7 @@ use Random\Randomizer;
  * pull-away rule (2026-10-30 / 31), which nobody could score. The version lives in
  * the session's schedule (`rules_version`, rulesOf()); a start without it keeps
  * the v1 minute and score() byte for byte.
- * Goal, 2 h gap, play meter, routine and the scratched sofa are the same for
+ * Goal, 2 h gap (only until the goal is reached), play meter, routine and the scratched sofa are the same for
  * both. Start refusals (quiet hours, day ending) keep reserving the v1 minute
  * for both versions — the payload's `can_start` and every start agree.
  *
@@ -84,6 +84,9 @@ class WandPlayService
 
     /** GAMES_SPEC §5 (David 2026-11-08): the simple hunt — let go when the cat crouches. */
     public const RULES_SIMPLE = 3;
+
+    /** How many days after the play goal dropped the app may still say so. */
+    public const GOAL_LOWERED_DAYS = 7;
 
     public function __construct(
         private readonly LifeStageService $lifeStages,
@@ -112,7 +115,30 @@ class WandPlayService
         return is_int($value) && $value > 0 ? $value : 0;
     }
 
-    /** Minutes between two successful sessions (0 without data). */
+    /**
+     * The local date today's LOWER play goal began (the kitten grew up: 3 → 2 games), when that
+     * was at most GOAL_LOWERED_DAYS ago; else null. The app tells the child why (David 2026-12-23).
+     */
+    public function goalLoweredOn(Pet $pet, string $localDate): ?string
+    {
+        $goal = $this->goalOn($pet, $localDate);
+        if ($goal <= 0) {
+            return null;
+        }
+        $day = CarbonImmutable::parse($localDate, 'UTC');
+        if ($this->goalOn($pet, $day->subDays(self::GOAL_LOWERED_DAYS)->toDateString()) <= $goal) {
+            return null;
+        }
+        for ($back = 1; $back < self::GOAL_LOWERED_DAYS; $back++) {
+            if ($this->goalOn($pet, $day->subDays($back)->toDateString()) > $goal) {
+                break;
+            }
+        }
+
+        return $day->subDays($back - 1)->toDateString();
+    }
+
+    /** Minutes between two successful sessions up to today's goal (0 without data). */
     public function minGapMinutes(Pet $pet, string $localDate): int
     {
         $value = $this->lifeStages->stageValueOn($pet, $localDate, StageParamKey::PlayMinGapMinutes)['value'] ?? null;
@@ -156,14 +182,23 @@ class WandPlayService
             ->first();
     }
 
-    /** End of the gap after the last successful session, when that is still ahead of $now. */
+    /**
+     * End of the gap after the last successful session, when that is still ahead of $now.
+     * David 2026-12-23: the gap only spreads the REQUIRED games over the day — once today's
+     * goal is reached, extra games are free play (no wait; the routine is already done).
+     */
     public function gapEndsAt(Pet $pet, CarbonInterface $now): ?CarbonImmutable
     {
         $last = $this->lastSuccess($pet);
         if ($last === null || $last->finished_at === null) {
             return null;
         }
-        $gap = $this->minGapMinutes($pet, $pet->localDate($now));
+        $today = $pet->localDate($now);
+        $goal = $this->goalOn($pet, $today);
+        if ($goal > 0 && $this->successfulOn($pet, $today) >= $goal) {
+            return null;
+        }
+        $gap = $this->minGapMinutes($pet, $today);
         $end = CarbonImmutable::instance($last->finished_at)->utc()->addMinutes($gap);
 
         return $end->greaterThan($now) ? $end : null;

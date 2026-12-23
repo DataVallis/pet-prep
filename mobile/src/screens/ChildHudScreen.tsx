@@ -477,7 +477,8 @@ export default function ChildHudScreen() {
   const digestionNow = useDigestionClock(view);
   // M5-R14: re-render when the summer midday heat window opens / closes.
   const heatNow = useHeatClock(view);
-  // David 2026-11-27: the last puppy day's take-out ended the potty clock → »… je zrasel!« once (× per pet, device).
+  // David 2026-11-27: the last puppy day's take-out ended the potty clock → »… je zrasel!« once (× per pet, device);
+  // David 2026-12-23: a grown-up kitten's lower play goal → »… je zrasla!«.
   const grewUp = usePuppyGrewUp(view, heatNow);
   // M6-C03 (CHAPTERS_SPEC §2a): the calm »new adventure« card — the server decides when (dogs only).
   const chapterWish = useChildChapterWish(view !== undefined && !cat && !view.lock.is_locked);
@@ -1007,7 +1008,7 @@ export default function ChildHudScreen() {
       : []),
     ...(heat ? [{ key: 'heat', priority: STACK_PRIORITY.advice, short: t('careTasks:heat.title'), icon: Sun, node: <HeatNote /> }] : []),
     // In the take-out card's place (calm, never urgent) — the potty clock has just ended for good.
-    ...(grewUp.card !== null && !cat && !coveredByOverlay
+    ...(grewUp.card !== null && !coveredByOverlay
       ? [
           {
             key: 'puppy-grew-up',

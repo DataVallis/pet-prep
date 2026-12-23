@@ -35,6 +35,7 @@
     "tip": "Don't wave it right in front of your kitty's face. When it pounces, pull the feather away quickly!",
     "today": "Games today: {{done}} of {{goal}}",
     "todayDone": "Today's play goal is done ✓",
+    "todayMore": "Today's play goal is done ✓ You can keep playing if you like.",
     "length": "A game lasts {{seconds}} s.",
     "start": "Start the game",
     "stalking": "Your kitty is watching the feather …",
@@ -94,6 +95,7 @@
       "success": "What a hunt!",
       "again": "One more hunt?",
       "counts": "This game counts for today.",
+      "extra": "An extra game, just for fun!",
       "stored": "This hunt is already saved.",
       "learn": "A cat needs to catch its prey at the end – that makes the hunt a happy one.",
       "againButton": "One more hunt",
@@ -314,6 +316,10 @@
     "game_over": "Your kitty has gone to the shelter. Talk to your parents."
   },
   "hud": {
+    "grewUp": "{{name}} has grown up! Now {{goal}} games a day are enough. You can play more if you like.",
+    "grewUpNoName": "Your kitty has grown up! Now {{goal}} games a day are enough. You can play more if you like.",
+    "grewUpShort": "{{name}} has grown up!",
+    "grewUpShortNoName": "Your kitty has grown up!",
     "scoop": "Litter",
     "wand": "Play",
     "scoopA11y": "Clean the litter box",
@@ -322,6 +328,7 @@
       "litterClean": "Clean",
       "wandCount": "{{done}}/{{goal}}",
       "wandDone": "Done ✓",
+      "wandMore": "Again? ✓",
       "scratcherFirst": "Scratcher first",
       "asleep": "Asleep",
       "preparing": "Getting ready"

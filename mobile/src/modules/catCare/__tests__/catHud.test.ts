@@ -99,7 +99,9 @@ describe('"Igra" (feather wand)', () => {
   });
 
   it('goal reached: "Opravljeno ✓"', () => {
-    expect(wandDock(catView({ wand: makeWandState({ sessions_today: 2 }) })).hint?.text).toBe('Opravljeno ✓');
+    // David 2026-12-23: past the goal extra games are free — the dock invites while one can start.
+    expect(wandDock(catView({ wand: makeWandState({ sessions_today: 2 }) })).hint?.text).toBe('Še enkrat? ✓');
+    expect(wandDock(catView({ wand: makeWandState({ sessions_today: 2, can_start: false, blocked_reason: 'wand_quiet_hours' }) })).hint?.text).toBe('Opravljeno ✓');
   });
 
   it('a timed block names its end (gap, quiet hours, another child — QA 08a m5), tomorrow on two lines', () => {

@@ -417,7 +417,7 @@ export default function WandGameV2({ view, onClose, reduceMotion, clock, testID 
         </View>
         {wand !== null && (
           <Text style={styles.muted} testID={`${testID}-today`}>
-            {wand.goal > 0 && wand.sessions_today >= wand.goal ? W.todayDone : W.today(wand.sessions_today, wand.goal)}
+            {wand.goal > 0 && wand.sessions_today >= wand.goal ? (wand.can_start ? W.todayMore : W.todayDone) : W.today(wand.sessions_today, wand.goal)}
           </Text>
         )}
         {wand !== null && !wand.can_start && wand.blocked_reason !== null && (
@@ -459,7 +459,7 @@ export default function WandGameV2({ view, onClose, reduceMotion, clock, testID 
           {r.success ? S.result.success : S.result.again}
         </Text>
         {phase.status === 'unchanged' && <Text style={styles.muted}>{S.result.stored}</Text>}
-        {r.success && phase.status !== 'unchanged' && <Text style={styles.body}>{S.result.counts}</Text>}
+        {r.success && phase.status !== 'unchanged' && <Text style={styles.body}>{wand !== null && wand.goal > 0 && wand.sessions_today > wand.goal ? S.result.extra : S.result.counts}</Text>}
         {r.hint !== null && (
           <Text style={styles.bodyStrong} testID={`${testID}-result-hint`}>
             {S.hint.letGo}

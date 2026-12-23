@@ -82,7 +82,7 @@ export const TIMED_WAND_REASONS: readonly string[] = ['wand_too_soon', 'wand_qui
 /**
  * "Igra" (feather wand): enabled unless locked or not available — the game screen explains a
  * block with its time (the server sends `next_allowed_at` for every timed reason, QA 08a m5).
- * Hint: "Opravljeno ✓" once today's goal is reached, the time a block ends, "Spi" in quiet
+ * Hint: once today's goal is reached "Še enkrat? ✓" (extra games are free) or "Opravljeno ✓" while none can start, the time a block ends, "Spi" in quiet
  * hours without a time, else "1/2".
  */
 export function wandDock(view: ChildPetView): CatDockState {
@@ -93,7 +93,10 @@ export function wandDock(view: ChildPetView): CatDockState {
   const disabled = wand.goal <= 0 || wand.blocked_reason === 'wand_not_available' || preparing;
   const hints = CAT_HUD_STRINGS.hints;
   if (preparing) return { disabled, due: false, hint: dockText(hints.preparing) };
-  if (wand.goal > 0 && wand.sessions_today >= wand.goal) return { disabled, due: false, hint: dockText(hints.wandDone) };
+  if (wand.goal > 0 && wand.sessions_today >= wand.goal) {
+    // David 2026-12-23: past the goal the child may play on (no 2 h wait) — say so while a game can start.
+    return { disabled, due: false, hint: dockText(wand.can_start ? hints.wandMore : hints.wandDone) };
+  }
   if (!wand.can_start && wand.session === null && wand.blocked_reason !== null) {
     // Only a timed reason names a time (QA 08b m2) — e.g. never for `needs_cleaning`.
     const at = TIMED_WAND_REASONS.includes(wand.blocked_reason) ? dockWhen(wand.next_allowed_at, view.server_time, view.timezone) : null;

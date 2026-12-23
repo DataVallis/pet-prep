@@ -804,7 +804,7 @@ sequenceDiagram
   Note over W: cat with a profile only (a dog → 422 wand_not_available) · locks (423) first
   C->>API: POST /api/child/pet/wand/start {rules?: 2}
   API->>W: lock pet · decay catch-up (midnight → meter 0) · expire / interrupt stale sessions
-  W->>DB: goal today > 0? mess open? quiet hours now or before the game + TTL ends (cat sleeps)?<br/>last SUCCESSFUL finish + 120 min > now?<br/>another child's game running? game + TTL past local midnight?
+  W->>DB: goal today > 0? mess open? quiet hours now or before the game + TTL ends (cat sleeps)?<br/>last SUCCESSFUL finish + 120 min > now (only below today's goal)?<br/>another child's game running? game + TTL past local midnight?
   alt refused
     API-->>C: 422 needs_cleaning / wand_quiet_hours (next = end of quiet) / wand_too_soon (next = gap end) / wand_session_active (next = its TTL) / wand_day_ending (next = midnight)
   else ok

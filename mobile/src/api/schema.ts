@@ -7554,6 +7554,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -8657,6 +8659,8 @@ export interface operations {
                             session_running: boolean;
                             /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                             missed_yesterday: boolean;
+                            /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                            goal_lowered_on: string | null;
                         } | null;
                         /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                         litter: {
@@ -9781,6 +9785,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -10903,6 +10909,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -12025,6 +12033,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -13147,6 +13157,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -14269,6 +14281,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -15395,6 +15409,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -16521,6 +16537,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -17647,6 +17665,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -18773,6 +18793,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -19899,6 +19921,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -21021,6 +21045,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -22143,6 +22169,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -23269,6 +23297,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -24391,6 +24421,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -25517,6 +25549,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -26639,6 +26673,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -27765,6 +27801,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -28891,6 +28929,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -30017,6 +30057,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -31143,6 +31185,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -32269,6 +32313,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -33895,6 +33941,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -35022,6 +35070,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -36149,6 +36199,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -41256,6 +41308,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
@@ -42360,6 +42414,8 @@ export interface operations {
                                 session_running: boolean;
                                 /** @description Yesterday's play routine was missed (M5-R06-05: scratching). */
                                 missed_yesterday: boolean;
+                                /** @description Local date (Y-m-d) the grown-up kitten's lower goal began, for 7 days; else null. */
+                                goal_lowered_on: string | null;
                             } | null;
                             /** @description M5-R06-05 cat litter tray (uses, scoop deadlines, weekly change); null for a dog. */
                             litter: {
