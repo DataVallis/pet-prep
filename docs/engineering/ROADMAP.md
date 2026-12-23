@@ -343,7 +343,7 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 - [x] M6-C01 *(6. 12. 2026, PR M6-C01, strežnik; QA plačila + migracija, en krog)* Jedro poglavij: `chapter_credits`, `pets.chapter*` / `age_frozen_at` / `age_resumed_from_months`, staranje se ustavi po poglavju (O1), zamrznitev že končanih ob uvedbi, `GET/POST /api/parent/pets/{pet}/chapters[/start]`, webhook (nakup / vračilo / prenos), potrdilo na poglavje (`milestone`), PDF »Najstnik«, stikalo »Poglavja« (privzeto izklopljeno), izvoz GDPR. Samo pes, ki je prišel kot mladiček.
 - [x] M6-C02 *(7. 12. 2026, PR M6-C02 — strežnik + aplikacija; številke trme potrdil David 8. 12.)* Najstniški ukazi »K nogi«, »Pusti«, »Počakaj« v šoli + posnetki (ob začetku poglavja 2); trma v puberteti (§3.1: × 2,14 obeti, doslednost 4 / 7 dni)
 - [x] M6-C03 *(13. 12. 2026, strežnik + aplikacija; ni preverjeno na telefonu)* Otrokova želja za naslednje poglavje (§2a: kartica 7 dni po koncu, nato največ vsakih 30 dni, stikalo staršu, ustavi se po 3× »Ne zdaj«, brez push otroku)
-- [ ] M6-C04 Prvi dopust z varstvom (§3.3)
+- [ ] M6-C04 Prvi dopust z varstvom (§3.3) — skupaj z M6-N03 (isti mehanizem tudi v poglavju 1)
 - [ ] M6-C05 Obisk pri veterinarju (§3.4)
 - [x] M6-C06 *(13. 12. 2026, aplikacija + `chapter` v otrokovem certifikatu; nakup deluje, ko David doda izdelek `petprep_chapter_2` (HANDOFF §1b.33); ni preverjeno na telefonu)* Aplikacija: ponudba ob certifikatu (»Dobili smo …« / poglavje 2), nakup in začetek, »Teden N od 8«, certifikat poglavja 2; izdelek v trgovinah (David)
 - [ ] M6-C07 Poglavje 3 »Starost« (šele po strokovnem pregledu §7) in paket 29,99 €
@@ -410,6 +410,14 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 
 - [x] M6-L01 *(13. 12. 2026; pride z gradnjo 4.1.9, na telefonu še ni preverjeno)* Nemščina (`de-AT`) v aplikaciji in na strežniku: vsi zasloni, obvestila, certifikat, izvoz, beseda za brisanje, barve pasem, vprašanja pri veterinarju, oblike predmetov; izbira EN | SL | DE; besedila za trgovine: v obeh trgovinah odobreno z različico 4.2.2 23. 12. 2026
 - [x] M6-L02 *(17. 12. 2026; strežnik z dnevnim deployem, uvoz ob deployu)* Dejstva o pasmah v nemščini: stolpca `title_de` / `why_de` (zunaj vsebinskega hasha — odobritve ostanejo), nemške predloge v generatorju (829 dejstev), ročni prevod 93 dejstev (border collie, maine coon, ragdoll); brez nemščine → angleščina
+
+## M6-N — Januarske izboljšave (David 23. 12. 2026: »kul ja«; *načrt*, gradnja po božičnem začetku, januar 2027)
+
+Vir: pregled konkurence 23. 12. 2026. Pred gradnjo vsake naloge najprej kratka pravila v `PRODUCT_SPEC.md`, ki jih potrdi David.
+
+- [ ] M6-N01 **Števec stroškov za starša** — starš v aplikaciji sproti vidi, koliko bi pravi pes te velikosti stal od začetka izziva do danes (in na mesec / leto). Zneski iz istih virov kot spletna stran »Koliko je dela s psom?« (M6-S04), označeni kot ocena, z virom; samo starš, brez vpliva na Care Score. Mačke šele, ko imamo zanje vir.
+- [ ] M6-N02 **Nepričakovane situacije z odločitvijo** — občasno vprašanje otroku, npr. »Pojedel je čokolado. Kaj narediš?«, z nekaj odgovori in kratko razlago z virom (`care-knowledge`, vprašanja lekcije pri veterinarju M6-V01); pri nevarnem je pravilen odgovor vedno »takoj povej odraslemu / pokliči veterinarja«. Odprto za Davida: pogostost in ali vpliva na Care Score (predlog: brez kazni). Nikoli v tihih urah.
+- [ ] M6-N03 **Varstvo med dopustom v 12-tedenskem izzivu** — danes lahko starš igro samo ustavi; predlog: starš napove dopust, varuh skrbi, otrok pred odhodom pripravi varstvo. Podlaga je M6-C04 (`CHAPTERS_SPEC.md` §3.3), ki je bil načrtovan samo za poglavje 2 — zgradi se enkrat za oboje. Odprto za Davida: najdaljši dopust, kolikokrat na izziv, ali dnevi štejejo v 84 dni in v Care Score.
 
 ## Po MVP (backlog)
 - **Poglavja izziva + partnerski priročnik ob certifikatu** (David 5. 12. 2026; *načrt*, smer v `docs/business/BUSINESS_MODEL.md` §3a, odgovor na B8): poglavje 2 »Najstnik« (~19,99 €, nov certifikat), poglavje 3 »Starost« (zelo previdno, nadzor starša); priročnik s partnerji pred nakupom (zavetišča, vzreditelji, šole za mladičke, začetni paket). Osnutek specifikacije: `docs/product/CHAPTERS_SPEC.md` (5. 12. 2026). David je 5. 12. 2026 odgovoril na O1–O7 (staranje se po poglavju ustavi + želja za naslednje poglavje, brez kastracije). Pred gradnjo: viri, strokovni pregled poglavja 3.
