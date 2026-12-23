@@ -281,6 +281,9 @@ export type StartChapterResponse = operations['chapter.start']['responses'][200]
 /** M6-C03: `GET /api/child/pet/chapter-wish` 200 — the child's card »new adventure« (never a price). */
 export type ChildChapterWishResponse = operations['childChapterWish.show']['responses'][200]['content']['application/json'];
 export type SendChapterWishResponse = operations['childChapterWish.send']['responses'][200]['content']['application/json'];
+/** M6-N02: `GET /api/child/pet/situation` 200 — the open surprise situation or null. */
+export type ChildSituationResponse = operations['childSituation.show']['responses'][200]['content']['application/json'];
+export type AnswerSituationResponse = operations['childSituation.answer']['responses'][200]['content']['application/json'];
 
 /** M5-08 H6: what brought the parent to the dashboard (`POST /api/parent/dashboard-opened`). */
 export type DashboardOpenTrigger = NonNullable<components['schemas']['DashboardOpenedRequest']['trigger']>;
@@ -1801,6 +1804,10 @@ export const api = {
   getChildChapterWish: () => apiRequest<ChildChapterWishResponse>('/api/child/pet/chapter-wish'),
   sendChapterWish: () => apiRequest<SendChapterWishResponse>('/api/child/pet/chapter-wish', { method: 'POST' }),
   dismissChapterWish: () => apiRequest<ChildChapterWishResponse>('/api/child/pet/chapter-wish/dismiss', { method: 'POST' }),
+  /** M6-N02: the child's surprise situation and its one final answer. */
+  getChildSituation: () => apiRequest<ChildSituationResponse>('/api/child/pet/situation'),
+  answerChildSituation: (body: { id: number; option: number }) =>
+    apiRequest<AnswerSituationResponse>('/api/child/pet/situation/answer', { method: 'POST', body }),
 
   /**
    * POST /api/parent/pets/{pet}/chapters/start (M6-C06) — start the next chapter with the family's

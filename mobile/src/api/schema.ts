@@ -1850,6 +1850,47 @@ export interface paths {
         patch: operations["childSettings.update"];
         trace?: never;
     };
+    "/child/pet/situation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The open situation, or `situation: null` (nothing due, switched off, the pet sleeps, a lock).
+         *     The right option is not in the body
+         * @description GET /api/child/pet/situation
+         */
+        get: operations["childSituation.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/child/pet/situation/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Answer it (once). 422 `situation_not_open` = unknown or already answered
+         * @description POST /api/child/pet/situation/answer
+         */
+        post: operations["childSituation.answer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/devices": {
         parameters: {
             query?: never;
@@ -4464,6 +4505,14 @@ export interface components {
             /** @enum {string} */
             signature_format: "svg_path" | "png";
             signature: string;
+        };
+        /**
+         * SituationAnswerRequest
+         * @description POST /api/child/pet/situation/answer (M6-N02): the picked option, by its shown position.
+         */
+        SituationAnswerRequest: {
+            id: number;
+            option: number;
         };
         /**
          * SocialSignInRequest
@@ -36605,6 +36654,69 @@ export interface operations {
                     "application/json": {
                         /** @enum {string} */
                         media_display: "video" | "picture";
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "childSituation.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        situation: {
+                            id: number;
+                            urgent: boolean;
+                            question: string;
+                            options: unknown[];
+                        } | null;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "childSituation.answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SituationAnswerRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        result: {
+                            correct: boolean;
+                            right_option: number;
+                            explanation: string;
+                            urgent: string | boolean;
+                            source_url: string;
+                        } | null;
                     };
                 };
             };

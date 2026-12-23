@@ -11,5 +11,18 @@
     "note": "Eine Schätzung: die niedrigsten Kosten für einen Hund dieser Größe im Vereinigten Königreich, in Euro umgerechnet. Die Preise bei Ihnen können abweichen.",
     "source": "Quelle: {{source}}",
     "sourceHint": "Öffnet die Quelle im Browser"
+  },
+  "situation": {
+    "card": "Es ist etwas passiert. Was würdest du tun?",
+    "short": "Was würdest du tun?",
+    "openHint": "Öffnet die Frage",
+    "title": "Was würdest du tun?",
+    "confirm": "Das würde ich tun",
+    "saving": "Wird geprüft …",
+    "right": "Genau richtig!",
+    "wrong": "Jetzt weißt du es fürs nächste Mal",
+    "urgent": "Im echten Leben kann das nicht warten: Sag sofort einem Erwachsenen Bescheid.",
+    "done": "Verstanden",
+    "error": "Das hat nicht geklappt. Versuch es etwas später noch einmal."
   }
 }

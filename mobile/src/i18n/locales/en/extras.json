@@ -11,5 +11,18 @@
     "note": "An estimate: the lowest costs for a dog of this size in the United Kingdom, converted to euros. Prices where you live may differ.",
     "source": "Source: {{source}}",
     "sourceHint": "Opens the source in the browser"
+  },
+  "situation": {
+    "card": "Something happened. What would you do?",
+    "short": "What would you do?",
+    "openHint": "Opens the question",
+    "title": "What would you do?",
+    "confirm": "That is what I would do",
+    "saving": "Checking …",
+    "right": "Exactly right!",
+    "wrong": "Now you know for next time",
+    "urgent": "In real life this can’t wait: tell a grown-up straight away.",
+    "done": "Got it",
+    "error": "That didn’t work. Try again a little later."
   }
 }

@@ -21,6 +21,7 @@ use App\Http\Controllers\ChildRealPetController;
 use App\Http\Controllers\ChildRecoveryController;
 use App\Http\Controllers\ChildReportController;
 use App\Http\Controllers\ChildSettingsController;
+use App\Http\Controllers\ChildSituationController;
 use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\EmailSignupController;
 use App\Http\Controllers\FalAiWebhookController;
@@ -437,6 +438,8 @@ Route::middleware(['auth:sanctum', 'ability:child', 'throttle:api'])
         Route::get('wishes', [WishController::class, 'childIndex']);
         // M6-C03: the card »new adventure« (wish for the next chapter).
         Route::get('pet/chapter-wish', [ChildChapterWishController::class, 'show']);
+        // M6-N02: a surprise situation with a decision (no game effect).
+        Route::get('pet/situation', [ChildSituationController::class, 'show']);
         // M6-P02 »Moj pravi ljubljenček«: the family's real pets + today's tasks the child ticks.
         Route::get('real-pets', [ChildRealPetController::class, 'index']);
 
@@ -446,6 +449,7 @@ Route::middleware(['auth:sanctum', 'ability:child', 'throttle:api'])
             // M6-W01 »Želje«: wish for an item; give a treat (looks only, max 2 / day).
             Route::post('wishes', [WishController::class, 'store']);
             Route::post('pet/chapter-wish', [ChildChapterWishController::class, 'send']);
+            Route::post('pet/situation/answer', [ChildSituationController::class, 'answer']);
             Route::post('pet/chapter-wish/dismiss', [ChildChapterWishController::class, 'dismiss']);
             Route::post('pet/treat', [WishController::class, 'treat']);
             Route::post('pet/feed', [ChildPetController::class, 'feed']);

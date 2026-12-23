@@ -375,6 +375,10 @@ return [
                 'label' => 'Cost counter (parent)',
                 'help' => 'The parent sees what a real dog of this size would have cost since the pet arrived. Estimate, source PDSA. Dogs only; no effect on the Care Score.',
             ],
+            'situations' => [
+                'label' => 'Surprise situations (child)',
+                'help' => 'Every few days the child gets a question such as »Your dog ate chocolate. What do you do?« and an explanation. No penalty, no points.',
+            ],
         ],
         'partner_inquiries_section' => 'Partner inquiries',
         'partner_inquiries_description' => 'The inquiry form on petprep.si/partners. Off: the server answers 503 and stores nothing (the website shows that the form is unavailable). On by default.',
