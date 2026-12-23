@@ -85,5 +85,22 @@
       "body": "Nach dem {{date}} kommt es nach Hause. Schönen Urlaub!",
       "bodyPrepared": "Es passen auf: {{sitter}}. Nach dem {{date}} kommt es nach Hause. Schönen Urlaub!"
     }
+  },
+  "picture": {
+    "open": "Bild zum Teilen",
+    "title": "Bild des Zertifikats",
+    "heading": "Verantwortungszertifikat",
+    "weeks": "{{count}} Wochen Fürsorge",
+    "score": "Care Score {{score}} / 100",
+    "childOn": "Name des Kindes auf dem Bild",
+    "childNote": "Der Name ist standardmäßig ausgeblendet. Schaltet ihn nur ein, wenn ihn auch andere sehen dürfen.",
+    "share": "Teilen",
+    "save": "Bild speichern",
+    "saved": "Das Bild ist in euren Fotos gespeichert.",
+    "denied": "Speichern in den Fotos ist nicht erlaubt. Erlaubt es in den Handy-Einstellungen oder nutzt „Teilen“.",
+    "error": "Das Bild konnte nicht erstellt werden. Versucht es noch einmal.",
+    "loading": "Das Bild wird vorbereitet …",
+    "close": "Schließen",
+    "a11y": "Bild des Zertifikats: {{pet}}, Care Score {{score}} von 100"
   }
 }

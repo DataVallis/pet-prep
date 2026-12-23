@@ -14,6 +14,8 @@ enum AppFeature: string
     case Situations = 'situations';
     /** M6-N03: a family holiday with a pet-sitter. */
     case HolidayCare = 'holiday_care';
+    /** M6-N05: the store's rating window for a parent after a good moment. */
+    case StoreReview = 'store_review';
 
     public function label(): string
     {

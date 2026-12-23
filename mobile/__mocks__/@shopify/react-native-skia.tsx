@@ -19,3 +19,7 @@ export const RoundedRect = Nothing;
 export const Line = Nothing;
 export const RadialGradient = Nothing;
 export const vec = (x: number, y: number) => ({ x, y });
+
+/** M6-N04: a view drawn into an image. */
+export const ImageFormat = { JPEG: 3, PNG: 4, WEBP: 6 };
+export const makeImageFromView = jest.fn(() => Promise.resolve({ encodeToBytes: () => new Uint8Array([1, 2, 3]) }));

@@ -200,6 +200,7 @@ export default function ChildOverviewCard({ child, pet, timezone, onOpen, onChil
       {/* M2-01d: the challenge ended — create / open the certificate, or the report. */}
       <CertificateCard
         certificate={child.certificate}
+        photoUrl={pet !== null && child.certificate?.pet_id === pet.id ? normalizePetMedia(pet.media).referenceImageUrl : null}
         childName={child.name}
         framed={false}
         onOpenReport={() => onOpen(child)}

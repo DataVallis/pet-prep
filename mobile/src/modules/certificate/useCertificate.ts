@@ -6,7 +6,7 @@
  * the certificates list, if cached). `useOpenCertificatePdf` opens the signed PDF URL in
  * the system viewer (`Linking.openURL` — Safari / the Android browser render the PDF and
  * offer Share / Download), refreshing the URL first because it expires after 60–90 min.
- * No native module is needed (no expo-sharing / expo-web-browser in the app).
+ * The shareable picture (M6-N04) is separate: `certificatePicture.ts`.
  */
 
 import { useCallback, useRef, useState } from 'react';

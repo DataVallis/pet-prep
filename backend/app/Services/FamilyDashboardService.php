@@ -260,6 +260,8 @@ class FamilyDashboardService
                     'certificate' => $certificate !== null ? $this->certificates->payload($certificate, $current->effectiveTimezone())->toArray() : null,
                 ];
             })->values()->all(),
+            // M6-N05: this family's parents may get the store's rating window (the app picks the moment).
+            'store_review' => $this->settings->appFeatureEnabled(AppFeature::StoreReview, $family),
             'pets' => $pets->map(function (Pet $pet) use ($playToday, $caretakers, $contracts, $timelines, $board, $familyQuiet, $showCosts) {
                 // M5-R01 profile, shared with the care guide (one computation per pet).
                 $profile = PetProfilePayload::for($pet);

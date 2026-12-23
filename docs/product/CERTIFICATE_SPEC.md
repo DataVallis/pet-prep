@@ -14,6 +14,7 @@
 - **Testna ocena (M5-12, David 22. 12. 2026):** ljubljenček **interne / testne** družine ima lahko v /admin nastavljeno najnižjo oceno (»Testna ocena«); velja tudi za končno oceno. Pravim družinam je ni mogoče nastaviti; že zapisan certifikat ali poročilo se ne spremeni.
 - **Ustvarjanje (ne samodejno):** starš v aplikaciji tapne **»Ustvari certifikat«**, izbere **jezik** (EN, SL; kasneje več), lahko **popravi ime otroka** (privzeto vzdevek) in **ime ljubljenčka** (privzeto ime ali pasma), nato **»Ustvari«**. Strežnik shrani podatke in izriše PDF (A4). Starš ga lahko **ponovno ustvari** s popravki — številka, ocena in datumi ostanejo.
 - **Prikaz:** starš pri otroku (odpri / deli PDF); **otrok** na svojem zaslonu vidi certifikat (ko ga je starš ustvaril); **push staršu**, ko je izziv otroka končan (enkrat): certifikat je pripravljen za ustvarjanje oz. poročilo je na voljo.
+- **Slika za deljenje (M6-N04, od naslednje različice v trgovinah):** starš iz ustvarjenega certifikata naredi sliko s fotografijo ljubljenčka in jo deli ali shrani; ime otroka je privzeto skrito. Pravila: `PRODUCT_SPEC.md` §14.4.
 - **Zasebnost:** na certifikatu samo ime, ki ga vpiše starš (privzeto vzdevek), brez priimka in drugih osebnih podatkov. PDF ni javen (podpisan URL, samo starši družine in ta otrok).
 
 ## 2. Vsebina certifikata (iz dizajna)
@@ -22,7 +23,6 @@ Logotip »Radovednež« + napis, oznaka »12-TEDENSKI PETPREP IZZIV«, naslov »
 
 ## 3. Odprto / kasneje
 
-- **Slika za deljenje** s fotografijo ljubljenčka, »Deli« in »Shrani sliko« (*načrt*, januar 2027, ROADMAP M6-N04).
 - Fizična licenca po pošti (⏸).
 - Več jezikov (z M1-18 lokalizacijo).
 - Javna stran za preverjanje številke certifikata (*predlog*).
