@@ -381,7 +381,7 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 - [x] M6-T02 Videzi mešančka v izbirniku (8 izbranih, slika za izbirnik) — 8. 12. 2026: `pet_looks.offered_order`, videzi v `colours` mešančka, izbira `look-{id}` ob generate-pin
 - [ ] M6-T03 (delno 7. 12. 2026: `trial_v1`, izbira samo izziv + mladiček, besedila o preizkusu; 8. 12. 2026: kartica ob koncu preizkusa + predogled certifikata (`plan.trial_ended`); 13. 12. 2026: okvir »7 dni brezplačno, brez kartice« v izbirniku (trajanje, kaj potem, cena iz trgovine, brez naročnine), starš »Brezplačni preizkus: še N dni« / »zadnji dan« + pasica, otrok »Kuža spi in te čaka …«; manjka Apple izdelek »7-day Trial« — David v trgovini) Aplikacija: zaslon pred preizkusom, »še N dni«, otrok »kuža spi«, poročilo 7. dan + predogled certifikata, Apple izdelek »7-day Trial« (0 €) — **QA: plačila, en krog**
 - [ ] M6-T04 Izbris neaktivnih računov po 12 mesecih + politika zasebnosti (15 jezikov) — **QA: izbris podatkov, en krog**
-- [~] M6-T05 Spletna stran (15 jezikov), opisi v trgovinah, FEATURES, audiences, deck — *13. 12. 2026: spletna stran narejena (pet-prep-website #806: cenik »Brezplačni prvi teden«, gumbi, pogosta vprašanja, pogoji §3–§7, register pasem »Brez rodovnika«, vseh 15 jezikov), FEATURES in audiences (PARENTS, INVESTORS) posodobljeni; deck je bil posodobljen 8. 12. (v8.5 / v12). Opisi v trgovinah 22. 12. 2026: Google Play popravljen (EN, SL) in poslan v pregled, App Store pride z različico 4.2.2.*
+- [~] M6-T05 Spletna stran (15 jezikov), opisi v trgovinah, FEATURES, audiences, deck — *13. 12. 2026: spletna stran narejena (pet-prep-website #806: cenik »Brezplačni prvi teden«, gumbi, pogosta vprašanja, pogoji §3–§7, register pasem »Brez rodovnika«, vseh 15 jezikov), FEATURES in audiences (PARENTS, INVESTORS) posodobljeni; deck je bil posodobljen 8. 12. (v8.5 / v12). Opisi v trgovinah 22. 12. 2026: Google Play in App Store popravljena (EN, SL, DE), odobreno z različico 4.2.2 23. 12. 2026.*
 
 ## M6-V — Okrevanje po bolezni (David, 8. 12. 2026; spec `docs/product/VET_RECOVERY_SPEC.md`)
 
@@ -406,7 +406,7 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 
 ## M6-L — Jeziki aplikacije (David 13. 12. 2026: »Dodaj nemški prevod v aplikacijo«; Avstrija = prvi tuji trg)
 
-- [x] M6-L01 *(13. 12. 2026; pride z gradnjo 4.1.9, na telefonu še ni preverjeno)* Nemščina (`de-AT`) v aplikaciji in na strežniku: vsi zasloni, obvestila, certifikat, izvoz, beseda za brisanje, barve pasem, vprašanja pri veterinarju, oblike predmetov; izbira EN | SL | DE; besedila za trgovine: Google Play vneseno 22. 12. 2026, App Store z različico 4.2.2
+- [x] M6-L01 *(13. 12. 2026; pride z gradnjo 4.1.9, na telefonu še ni preverjeno)* Nemščina (`de-AT`) v aplikaciji in na strežniku: vsi zasloni, obvestila, certifikat, izvoz, beseda za brisanje, barve pasem, vprašanja pri veterinarju, oblike predmetov; izbira EN | SL | DE; besedila za trgovine: v obeh trgovinah odobreno z različico 4.2.2 23. 12. 2026
 - [x] M6-L02 *(17. 12. 2026; strežnik z dnevnim deployem, uvoz ob deployu)* Dejstva o pasmah v nemščini: stolpca `title_de` / `why_de` (zunaj vsebinskega hasha — odobritve ostanejo), nemške predloge v generatorju (829 dejstev), ročni prevod 93 dejstev (border collie, maine coon, ragdoll); brez nemščine → angleščina
 
 ## Po MVP (backlog)
