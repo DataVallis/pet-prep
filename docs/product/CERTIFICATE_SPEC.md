@@ -22,6 +22,7 @@ Logotip »Radovednež« + napis, oznaka »12-TEDENSKI PETPREP IZZIV«, naslov »
 
 ## 3. Odprto / kasneje
 
+- **Slika za deljenje** s fotografijo ljubljenčka, »Deli« in »Shrani sliko« (*načrt*, januar 2027, ROADMAP M6-N04).
 - Fizična licenca po pošti (⏸).
 - Več jezikov (z M1-18 lokalizacijo).
 - Javna stran za preverjanje številke certifikata (*predlog*).
