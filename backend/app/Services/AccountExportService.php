@@ -433,8 +433,8 @@ class AccountExportService
         $wishes = $byPet('pet_wishes', ['child_user_id', 'item_key', 'design', 'status', 'decided_by_user_id', 'decided_at', 'created_at'], 'created_at');
         $items = $byPet('pet_items', ['item_key', 'kind', 'variant', 'design', 'quantity_total', 'quantity_left', 'acquired_at', 'revoked_at'], 'acquired_at');
         $treats = $byPet('pet_treat_events', ['child_user_id', 'given_at', 'local_date'], 'given_at');
-        // M6-N02 surprise situations: which one, when and whether it was right.
-        $situations = $byPet('pet_situations', ['user_id', 'situation_key', 'shown_at', 'answered_at', 'correct'], 'shown_at');
+        // M6-N02 surprise situations: which one, when, the picked option (its index in config/situations.php) and whether it was right.
+        $situations = $byPet('pet_situations', ['user_id', 'situation_key', 'shown_at', 'answered_at', 'choice', 'correct'], 'shown_at');
         // M6-V01 recovery after an illness: the recovery, every lesson attempt summary and every dose (who gave it).
         $recoveries = $byPet('pet_recoveries', ['id', 'illness_started_at', 'cause', 'returned_at', 'days_from', 'days_to', 'task_status', 'rehab_status'], 'illness_started_at');
         $recoveryIds = $recoveries->flatten(1)->pluck('id')->all();
@@ -674,6 +674,7 @@ class AccountExportService
                     'situation' => $r->situation_key,
                     'shown_at' => $this->iso($r->shown_at),
                     'answered_at' => $this->iso($r->answered_at),
+                    'choice' => $r->choice === null ? null : (int) $r->choice,
                     'correct' => $r->correct === null ? null : (bool) $r->correct,
                 ])->values()->all(),
                 'recoveries' => $rows($recoveries)->map(fn ($r) => [
