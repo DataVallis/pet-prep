@@ -60,7 +60,9 @@
       "cancelPlan": "Cancel the holiday",
       "endNow": "Bring the pet back now",
       "refused": "This holiday can’t be saved. Check the date and the number of days.",
-      "error": "That didn’t work. Check your connection and try again."
+      "error": "That didn’t work. Check your connection and try again.",
+      "staysStopped": "You paused the pet yourself, so it stays paused after the holiday until you resume it.",
+      "endStopped": "End the holiday"
     },
     "child": {
       "short": "Prepare the care",

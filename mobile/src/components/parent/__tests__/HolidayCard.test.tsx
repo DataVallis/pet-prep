@@ -62,3 +62,9 @@ it('shows nothing when it is not offered', async () => {
   await waitFor(() => expect(get).toHaveBeenCalled());
   expect(screen.queryByTestId('holiday-7')).toBeNull();
 });
+
+it('says that a pet the parent stopped himself stays stopped after the holiday', async () => {
+  get.mockResolvedValue({ ...PLANNED, holiday: { ...PLANNED.holiday, status: 'active', resumes: false } });
+  render();
+  expect(await screen.findByTestId('holiday-7-stays-stopped')).toBeTruthy();
+});

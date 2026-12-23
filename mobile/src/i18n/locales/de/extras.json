@@ -60,7 +60,9 @@
       "cancelPlan": "Urlaub absagen",
       "endNow": "Tier jetzt zurückholen",
       "refused": "Dieser Urlaub kann nicht gespeichert werden. Prüft das Datum und die Anzahl der Tage.",
-      "error": "Das hat nicht geklappt. Prüft die Verbindung und versucht es noch einmal."
+      "error": "Das hat nicht geklappt. Prüft die Verbindung und versucht es noch einmal.",
+      "staysStopped": "Ihr habt das Tier selbst pausiert, deshalb bleibt es nach dem Urlaub pausiert, bis ihr es fortsetzt.",
+      "endStopped": "Urlaub beenden"
     },
     "child": {
       "short": "Betreuung vorbereiten",

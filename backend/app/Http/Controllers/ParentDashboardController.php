@@ -268,7 +268,7 @@ class ParentDashboardController extends Controller
         }
 
         // Row lock + status period + one broadcast after commit (HardStopService).
-        $result = $this->hardStops->set($pet->id, $request->desiredState());
+        $result = $this->hardStops->set($pet->id, $request->desiredState(), byParent: true);
 
         if ($result === null) {
             return response()->json(['message' => 'No active pet session found.'], 404);

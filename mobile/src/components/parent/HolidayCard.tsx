@@ -55,7 +55,12 @@ export default function HolidayCard({ petId, petName, enabled }: HolidayCardProp
               ? t('extras:holiday.parent.prepared', { sitter: t(`extras:holiday.sitters.${holiday.sitter}`) })
               : t('extras:holiday.parent.notPrepared')}
         </Text>
-        <Action label={t(active ? 'extras:holiday.parent.endNow' : 'extras:holiday.parent.cancelPlan')} onPress={() => save.mutate(null)} disabled={busy} testID={`${testID}-cancel`} />
+        {!holiday.resumes && (
+          <Text style={styles.muted} testID={`${testID}-stays-stopped`}>
+            {t('extras:holiday.parent.staysStopped')}
+          </Text>
+        )}
+        <Action label={t(!active ? 'extras:holiday.parent.cancelPlan' : holiday.resumes ? 'extras:holiday.parent.endNow' : 'extras:holiday.parent.endStopped')} onPress={() => save.mutate(null)} disabled={busy} testID={`${testID}-cancel`} />
         {error}
       </Card>
     );

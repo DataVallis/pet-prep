@@ -62,7 +62,9 @@
       "cancelPlan": "Prekliči dopust",
       "endNow": "Ljubljenček se vrne zdaj",
       "refused": "Tega dopusta ni mogoče shraniti. Preverite datum in število dni.",
-      "error": "Ni uspelo. Preverite povezavo in poskusite znova."
+      "error": "Ni uspelo. Preverite povezavo in poskusite znova.",
+      "staysStopped": "Ljubljenčka ste ustavili sami, zato po dopustu ostane ustavljen, dokler ga ne nadaljujete.",
+      "endStopped": "Končaj dopust"
     },
     "child": {
       "short": "Pripravi varstvo",

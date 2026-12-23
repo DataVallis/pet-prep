@@ -24,7 +24,7 @@ export interface ParentHoliday {
   days_left: number;
   earliest: string;
   latest: string;
-  holiday: { starts_on: string; ends_on: string; days: number; status: 'planned' | 'active'; sitter: Sitter | null; prepared: boolean } | null;
+  holiday: { starts_on: string; ends_on: string; days: number; status: 'planned' | 'active'; sitter: Sitter | null; prepared: boolean; resumes: boolean } | null;
 }
 
 const isDate = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -51,6 +51,8 @@ export function readParentHoliday(raw: unknown): ParentHoliday | null {
           status: h.status,
           sitter: readSitter(h.sitter),
           prepared: h.prepared === true,
+          // False = the parent stopped the pet himself: it stays stopped after the holiday.
+          resumes: h.resumes !== false,
         }
       : null;
   return { available: raw.available === true, days_left: raw.days_left, earliest: raw.earliest, latest: raw.latest, holiday: open };

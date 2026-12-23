@@ -117,6 +117,47 @@ it('the whole tick starts it before the decay', function () {
     expect($pet->fresh()->is_hard_stopped)->toBeTrue()->and($pet->fresh()->hunger_level)->toBe($hunger);
 });
 
+it('a dog is healthy the morning after a holiday, in the whole tick', function () {
+    [$parent, , $pet] = hcFamily();
+    hcPlan($parent, $pet, '2026-12-08', '2026-12-10')->assertOk();
+    foreach (['2026-12-08 00:00', '2026-12-09 00:00', '2026-12-10 00:00', '2026-12-10 23:59', '2026-12-11 00:00', '2026-12-11 00:01', '2026-12-11 07:01', '2026-12-11 08:00'] as $at) {
+        hcAt($at);
+        $this->artisan('pets:process-decay')->assertSuccessful();
+        expect($pet->fresh()->illness_until)->toBeNull($at);
+    }
+    expect($pet->fresh()->is_hard_stopped)->toBeFalse()
+        ->and($pet->fresh()->localDate($pet->fresh()->last_step_reset_at))->toBe('2026-12-11');
+});
+
+it('a parent who stops the pet himself during a holiday keeps it stopped after it', function () {
+    [$parent, , $pet] = hcFamily();
+    hcPlan($parent, $pet, '2026-12-08', '2026-12-08')->assertOk()->assertJsonPath('holiday.resumes', true);
+    hcAt('2026-12-08 00:00');
+    hcTick();
+    hcAs($parent);
+    getJson("/api/parent/pets/{$pet->id}/holiday")->assertJsonPath('holiday.resumes', true);
+    postJson('/api/parent/hard-stop', ['pet_id' => $pet->id, 'active' => true])->assertOk()->assertJsonPath('changed', false);
+    getJson("/api/parent/pets/{$pet->id}/holiday")->assertJsonPath('holiday.resumes', false);
+    hcAt('2026-12-09 00:00');
+    hcTick();
+    expect($pet->fresh()->is_hard_stopped)->toBeTrue()->and(PetHoliday::sole()->status)->toBe(HolidayStatus::Finished);
+});
+
+it('a pet deactivated during a holiday comes back once it is active again', function () {
+    [$parent, , $pet] = hcFamily();
+    hcPlan($parent, $pet, '2026-12-08', '2026-12-08')->assertOk();
+    hcAt('2026-12-08 00:00');
+    hcTick();
+    $pet->fresh()->update(['is_active' => false]);
+    hcAt('2026-12-10 00:00');
+    hcTick();
+    expect(PetHoliday::sole()->status)->toBe(HolidayStatus::Active);
+    $pet->fresh()->update(['is_active' => true]);
+    hcTick();
+    expect($pet->fresh()->is_hard_stopped)->toBeFalse()
+        ->and(PetHoliday::sole()->status)->toBe(HolidayStatus::Finished)->and(PetHoliday::sole()->ends_on)->toBe('2026-12-08');
+});
+
 it('refuses bad dates, a second holiday and more than 14 days in 12 weeks', function () {
     [$parent, , $pet] = hcFamily();
     foreach ([['2026-12-07', '2026-12-08'], ['2026-12-12', '2026-12-11'], ['2027-02-06', '2027-02-07']] as [$from, $to]) {
