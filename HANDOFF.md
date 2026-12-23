@@ -216,6 +216,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-23 (thread session, opus, `claude/project-thread-534s1p`, core message)
+- David approved one core paragraph (SL / DE / EN): PetPrep is not an app that keeps children on screens, a few minutes a few times a day, real steps count, empathy / patience / responsibility as *part of* emotional intelligence. New `docs/product/MESSAGING.md`; pointers in `brand/README.md` Voice, `docs/audiences/README.md`, growth-marketer agent; DECISIONS line.
+- Used in the 12 Austrian partner e-mail drafts (DT Mail, david@petprep.si, not sent) and the 3 contact-form texts. Next: apply it to the website home / store listings / pitch deck when those are next touched.
+
 ### 2026-12-22 (thread session, opus, `claude/project-thread-dqbvjj`, version 4.2.2 and store descriptions)
 - Google Play (David signed in, Claude edited in the browser): EN + SL full description corrected (no »free forever«, no age on arrival; 7 days free instead), German de-DE listing added; sent to Google's review 15:20.
 - App Store: the texts of the released 4.2.1 are locked, so David chose 4.2.2 for both platforms; `mobile/app.json` 4.2.1 → 4.2.2 and release notes in 15 languages. After the merge no OTA reaches 4.2.1.

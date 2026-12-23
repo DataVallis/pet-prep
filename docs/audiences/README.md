@@ -9,6 +9,8 @@
 | `INVESTORS.md` | investitorji, pospeševalniki | številke, trg, model, tveganja | 2-pager, pitch deck, data room |
 | `PARTNERS.md` | trgovine za male živali, zavetišča, veterinarji, šole | koristi za partnerja, varnost | partnerski 1-pager, e-mail ponudbe |
 
+**Osrednje sporočilo (David 23. 12. 2026):** v vsakem besedilu, ki PetPrep predstavi (vodiči, 2-pagerji, decki, e-maili, landing, objave), uporabi odobreni odstavek iz `docs/product/MESSAGING.md` — PetPrep ni aplikacija, ki otroka zadrži pred zaslonom; štejejo pravi koraki; empatija, potrpežljivost in odgovornost so pomemben del čustvene inteligence.
+
 **Pravila:** samo resnična dejstva · kar še ni zgrajeno, je označeno *načrt* · številke z datumom in virom · brez osebnih podatkov otrok · vsak dokument ima na vrhu "Stanje na dan".
 
 Vir zgodbe in številk: `docs/journey/BUILD_LOG.md`. Vir pravil: `docs/product/PRODUCT_SPEC.md`. Vir odločitev: `docs/product/DECISIONS.md`. Diagrami: `docs/engineering/DIAGRAMS.md`.
