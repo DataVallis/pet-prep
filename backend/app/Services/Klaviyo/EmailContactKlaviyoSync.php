@@ -122,8 +122,8 @@ class EmailContactKlaviyoSync
             ->filter();
         $subscribed = [];
         if ($pending->isNotEmpty()) {
-            $blocked = $this->klaviyo->blockedFromMarketing($pending->keys()->all());
-            foreach (array_intersect_key($blocked, $pending->all()) as $email => $left) {
+            $status = $this->klaviyo->marketingStatus($pending->keys()->all());
+            foreach (array_intersect_key($status['blocked'], $pending->all()) as $email => $left) {
                 if ($left !== null) {
                     // Remembered here, so a deleted profile or another Klaviyo account never brings them back.
                     $counts['unsubscribed'] += $this->markLeft($email, $left);
@@ -132,8 +132,11 @@ class EmailContactKlaviyoSync
                 $again = $left !== null && $batch[$email]['app_consent_at']?->gt($left);
                 $pending[$email] = $again ? array_intersect_key($pending[$email], ['newsletter' => true]) : [];
             }
+            // One date per person, the earliest: Klaviyo keeps one subscription for the whole account and
+            // refuses a consent dated after it (a second list, or a website form that subscribed them before us).
+            $since = $pending->map(fn (array $l, string $email) => collect($l)->push($status['since'][$email] ?? null)->filter()->sort()->first());
             foreach ($lists as $purpose => $listId) {
-                $consents = $pending->map(fn (array $l) => $l[$purpose] ?? null)->filter()->all();
+                $consents = $pending->map(fn (array $l, string $email) => isset($l[$purpose]) ? $since[$email] : null)->filter()->all();
                 if ($consents !== []) {
                     $refused = $this->isolateRefused(collect($consents), fn (Collection $part) => $this->klaviyo->subscribe($listId, $part->all()));
                     $subscribed += array_diff_key($consents, $refused);
@@ -213,7 +216,8 @@ class EmailContactKlaviyoSync
     /** @param  array{properties: array<string, mixed>, lists: array<string, Carbon>, unsubscribed: bool, app_consent_at: Carbon|null}  $profile */
     private function hash(array $profile): string
     {
-        return hash('sha256', (string) json_encode([$profile['properties'], array_keys($profile['lists'])]));
+        // The number: raise it to send everyone once more (2 = the people refused for their consent date, 2026-12-24).
+        return hash('sha256', (string) json_encode([2, $profile['properties'], array_keys($profile['lists'])]));
     }
 
     /** @return Collection<int, string> every address we could send, lower-case; KlaviyoAudience decides which we may */
