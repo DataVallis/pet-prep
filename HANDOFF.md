@@ -221,6 +221,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-24 (thread session, opus, `claude/project-thread-hap7pk`, fix: pushes in the wrong language on a shared phone)
+- **Report (David):** an English push while the app is Slovenian. **Found in code:** `POST /api/devices` stored the language only on the row of the profile signed in at that moment; the other profiles on the same phone kept the old one. **Fix (server only):** a stated `locale` / `hour12` now goes to every row of that Expo token. Existing wrong rows heal at the next app start after the deploy; no migration.
+- **Not verified:** that the reported phone is this case (the admin MCP shows no device language). Checked and ruled out: missing Slovenian push texts. Next: David confirms after the deploy.
+
 ### 2026-12-24 (thread session, opus, `claude/project-thread-dqbvjj`, M6-S21 visible store badges on the website)
 - David hardly noticed where to download the app. Website PR #822: official App Store / Google Play badges (15 languages, `public/badges/`) in the header, home hero (smaller headline, badges on the first screen), bottom bar and at the top of every page's footer. Files come from npm `@rewilok/app-store-badges` 0.1.3; a new language needs both.
 - David topped up fal.ai (249.88 $) and set the AI budget caps to 150 / 700 $. Apple approved the German texts of all 7 in-app purchases (David's e-mail, 24 December).

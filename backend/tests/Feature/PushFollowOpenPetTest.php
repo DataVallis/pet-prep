@@ -9,6 +9,7 @@ use App\Models\PushTicket;
 use App\Models\User;
 use App\Services\NotificationService;
 use App\Services\Push\ExpoPushClient;
+use App\Services\Push\PushCopy;
 use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Carbon;
@@ -267,5 +268,38 @@ describe('child pushes on a shared phone follow the pet opened last', function (
         // B's push reaches both phones that last opened B's pet.
         expect(pfTicketRows(pfDeliver(pfDecide($f['petB']))))
             ->toBe(collect([pfRow($f['b'])->id, pfRow($f['b'], $tablet)->id])->sort()->values()->all());
+    });
+
+    it('a language or clock switch in one profile applies to every profile on that phone', function () {
+        $f = pfFamily();
+        $s = pfSessions($f);
+        $sent = pfExpo();
+        $ownPhone = 'ExponentPushToken[childAOwnPhone0000000]';
+        $register = function (string $bearer, array $extra, string $expo = PF_PHONE): void {
+            pfBearer($bearer);
+            postJson('/api/devices', ['expo_push_token' => $expo, 'platform' => 'android', ...$extra])->assertOk();
+        };
+
+        $register($f['a']->createToken('own phone', ['child'])->plainTextToken, ['locale' => 'en', 'hour12' => true], $ownPhone);
+        $register($s['parent'], ['locale' => 'en', 'hour12' => true]);
+        $register($s['b'], ['locale' => 'en', 'hour12' => true]);
+        $register($s['a'], ['locale' => 'en', 'hour12' => true]);
+        $register($s['a'], ['locale' => 'sl', 'hour12' => false]); // the language is switched as child A
+
+        foreach ([$f['parent'], $f['a'], $f['b']] as $user) {
+            expect(pfRow($user)->locale)->toBe('sl')->and(pfRow($user)->hour12)->toBeFalse();
+        }
+        // Another phone of the same child keeps its own language and clock.
+        expect(pfRow($f['a'], $ownPhone)->locale)->toBe('en')
+            ->and(pfRow($f['a'], $ownPhone)->hour12)->toBeTrue();
+
+        // The parent's push arrives in Slovenian although the parent did not sign in since the switch.
+        pfDeliver(pfDecide($f['petB'], PushType::Illness));
+        expect(collect($sent)->pluck('body')->unique()->values()->all())
+            ->toBe([PushCopy::body(PushType::Illness, 'hunger', PushNotification::AUDIENCE_PARENT, 'sl')]);
+
+        // An old app that states neither changes nothing for the others.
+        $register($s['b'], []);
+        expect(pfRow($f['parent'])->locale)->toBe('sl')->and(pfRow($f['b'])->locale)->toBe('sl');
     });
 });
