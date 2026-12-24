@@ -5,7 +5,7 @@
 import { StyleSheet } from 'react-native';
 import { render, screen } from '@testing-library/react-native';
 
-import { Text, brandFontStyle } from '@/components/ui/Text';
+import { Text, TextInput, brandFontStyle } from '@/components/ui/Text';
 import { fonts } from '@/theme';
 import { setBrandFontsReady } from '@/theme/typography';
 
@@ -72,5 +72,20 @@ describe('Text', () => {
     const style = StyleSheet.flatten(screen.getByText('Pozdravljen').props.style);
     expect(style).toMatchObject({ fontFamily: fonts.bodyBold, fontSize: 14 });
     expect(style.fontWeight).toBeUndefined();
+  });
+});
+
+describe('TextInput', () => {
+  const styleOf = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.style);
+
+  it.each([true, false])('always sends a letterSpacing, so a reused iOS field drops the old one (fonts ready: %s)', (ready) => {
+    setBrandFontsReady(ready);
+    render(<TextInput testID="email" style={{ fontSize: 15 }} />);
+    expect(styleOf('email')).toMatchObject({ fontSize: 15, letterSpacing: 0 });
+  });
+
+  it('keeps the spacing a code field asks for', () => {
+    render(<TextInput testID="code" style={{ letterSpacing: 6 }} />);
+    expect(styleOf('code')).toMatchObject({ letterSpacing: 6, fontFamily: fonts.body });
   });
 });
