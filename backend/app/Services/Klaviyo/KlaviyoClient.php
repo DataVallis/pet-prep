@@ -107,8 +107,10 @@ class KlaviyoClient
      * consented: Klaviyo then sends no confirmation e-mail and skips the list's »Added to list«
      * flows, so nobody gets a welcome e-mail days after signing up (David 2026-12-24).
      *
-     * Klaviyo lifts an earlier unsubscribe on this call: pass an address blockedFromMarketing() reports
-     * only with a consent the person gave AFTER they left.
+     * Klaviyo lifts an earlier unsubscribe on this call: pass an address marketingStatus() reports
+     * as blocked only with a consent the person gave AFTER they left.
+     *
+     * It refuses a time later than the subscription a profile already has: see `since` there.
      *
      * @param  array<string, Carbon>  $consentedAt  e-mail => time of the consent (in the past)
      */
@@ -135,18 +137,22 @@ class KlaviyoClient
     }
 
     /**
-     * Addresses (lower case) Klaviyo must NOT get a subscription for: unsubscribed, suppressed, or in
+     * How these addresses (lower case) stand with e-mail marketing at Klaviyo.
+     *
+     * `since`: the subscribed ones => when Klaviyo says they subscribed.
+     *
+     * `blocked`: addresses Klaviyo must NOT get a subscription for: unsubscribed, suppressed, or in
      * any state other than »subscribed« / »never subscribed«. An address without a profile is absent.
      * The value is the time the person left (now when unknown, or when the address bounces or complained
      * and no later consent may bring it back); null = only waiting, e.g. for a confirmation.
      *
      * @param  list<string>  $emails  at most BATCH
-     * @return array<string, Carbon|null>
+     * @return array{blocked: array<string, Carbon|null>, since: array<string, Carbon>}
      */
-    public function blockedFromMarketing(array $emails): array
+    public function marketingStatus(array $emails): array
     {
         $list = implode(',', array_map(fn (string $e) => '"'.str_replace(['\\', '"'], ['\\\\', '\\"'], $e).'"', $emails));
-        $out = [];
+        $out = ['blocked' => [], 'since' => []];
         $this->each('profiles', ['filter' => "any(email,[{$list}])", 'additional-fields[profile]' => 'subscriptions', 'page[size]' => 100], function (array $p) use (&$out) {
             $email = strtolower((string) data_get($p, 'attributes.email'));
             $m = data_get($p, 'attributes.subscriptions.email.marketing', []);
@@ -156,11 +162,13 @@ class KlaviyoClient
                 $final = collect([...(array) data_get($m, 'suppression', []), ...(array) data_get($m, 'list_suppressions', [])])->pluck('reason')
                     ->intersect(['HARD_BOUNCE', 'INVALID_EMAIL', 'SPAM_COMPLAINT'])->isNotEmpty();
                 $changed = data_get($m, 'consent_timestamp') ?? data_get($m, 'last_updated');
-                $out[$email] = match (true) {
+                $out['blocked'][$email] = match (true) {
                     ! $suppressed && $consent !== 'UNSUBSCRIBED' => null,
                     $final => now(),
                     default => $this->suppressionTime($p) ?? ($changed ? Carbon::parse($changed, 'UTC') : now()),
                 };
+            } elseif ($email !== '' && $consent === 'SUBSCRIBED' && data_get($m, 'consent_timestamp')) {
+                $out['since'][$email] = Carbon::parse(data_get($m, 'consent_timestamp'), 'UTC')->utc();
             }
         });
 

@@ -319,6 +319,18 @@ test('one refused address is isolated and skipped until it changes; the others g
     expect(sentTo('bulk'))->toBeEmpty();
 })->with(['profile-bulk-import-jobs', 'profile-subscription-bulk-create-jobs']);
 
+test('a person Klaviyo already has, or with two consents, gets the earliest date: Klaviyo refuses a later one', function () {
+    klaviyoFake(known: [klaviyoProfile('early@example.com', ['consent' => 'SUBSCRIBED', 'consent_timestamp' => '2026-10-06T13:40:42.919197+00:00'])]);
+    contactWithSignup('early@example.com');
+    $c = contactWithSignup('two@example.com');
+    EmailSignup::factory()->create(['email_contact_id' => $c->id, 'purpose' => 'newsletter', 'source' => 'real_cost', 'consent_version' => '2026-11', 'created_at' => Carbon::parse('2026-12-20 08:00:00', 'UTC')]);
+
+    expect(syncKlaviyo())->toMatchArray(['skipped' => 0]);
+    $dates = collect(sentTo('profile-subscription-bulk-create-jobs'))->flatMap(fn (Request $r) => collect($r['data']['attributes']['profiles']['data'])
+        ->map(fn (array $p) => $p['attributes']['email'].' '.$p['attributes']['subscriptions']['email']['marketing']['consented_at']))->all();
+    expect($dates)->toBe(['early@example.com 2026-10-06T13:40:42Z', 'two@example.com 2026-12-01T08:00:00Z', 'two@example.com 2026-12-01T08:00:00Z']);
+});
+
 test('the reason of a refusal is logged without an address or a quoted value', function () {
     $e = new KlaviyoException('profiles', 400, ['invalid'], KlaviyoException::reasons([
         ['detail' => "Invalid email address bad@example.com for 'Ana Novak'.", 'source' => ['pointer' => '/data/attributes/profiles/data/3/attributes/email']],
@@ -637,7 +649,7 @@ test('a network error is retried and carries no address', function () {
     Http::swap(new HttpFactory);
     Http::fake(fn () => throw new ConnectionException('cURL error 7 for https://a.klaviyo.com/api/profiles?filter=secret.person%40example.com'));
     try {
-        app(KlaviyoClient::class)->blockedFromMarketing(['secret.person@example.com']);
+        app(KlaviyoClient::class)->marketingStatus(['secret.person@example.com']);
         $this->fail('expected KlaviyoException');
     } catch (KlaviyoException $e) {
         expect((string) $e)->not->toContain('secret.person')->and($e->isRetryable())->toBeTrue()->and($e->getPrevious())->toBeNull();
