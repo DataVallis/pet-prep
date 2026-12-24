@@ -996,6 +996,13 @@ describe('gear fallback video profile', function () {
     });
 });
 
+/** Ledger spend on item files since the first later round. */
+function ircRoundSpend(): float
+{
+    return (float) AiSpendLedger::query()->counted()->whereNotNull('item_media_id')
+        ->where('created_at', '>=', ItemMediaHealRound::min('created_at'))->sum('cost_usd');
+}
+
 /* ─────────────────────────── Later rounds (David 2026-12-24) ─────────────────────────── */
 
 describe('given-up content heals itself later', function () {
@@ -1070,7 +1077,7 @@ describe('given-up content heals itself later', function () {
         config(['media.item_media.heal_daily_usd' => 0.0]);
         expect($healer->run())->toBe(['started' => 0, 'waiting' => 0]);
 
-        config(['media.item_media.heal_daily_usd' => 3.0]); // one bed round ≈ 2.6 $
+        config(['media.item_media.heal_daily_usd' => 3.0]); // one bed round ≈ 1.9 $
         expect($healer->run(dryRun: true))->toBe(['started' => 1, 'waiting' => 1])
             ->and($healer->run())->toBe(['started' => 1, 'waiting' => 1])
             ->and($healer->startedTodayUsd())->toBeLessThanOrEqual(3.0);
@@ -1136,5 +1143,74 @@ describe('given-up content heals itself later', function () {
         ircComplete();
 
         expect($items->actionReady($pet->fresh(), 'treats'))->toBeTrue();
+    });
+
+    it('QA #1905: a drinking clip round that fails on placement keeps the picture and the eating clip, within the reserved cost', function () {
+        ircNeedsFfmpeg();
+        $fail = 'action_done';
+        ircFakeFal(function (ItemMedia $row) use (&$fail) {
+            return $row->isDrinkClip() ? [$fail] : [];
+        });
+        $items = app(ItemMediaService::class);
+        $pet = ircPet('bowls', 'dog_bowls_steel_stand');
+        $items->ensure($pet);
+        ircComplete();
+        $files = [ircRow($pet, 'image')->storage_path, ircRow($pet, 'clip')->storage_path];
+        $fail = 'item_grounded';
+        Carbon::setTestNow(now()->addHours(25));
+        app(ItemMediaHealer::class)->run();
+        for ($i = 0; $i < 6; $i++) {
+            ircComplete(1);
+            $state = $items->statesFor($pet->fresh())['bowls'];
+            expect([$state['image']?->storage_path, $state['clip']?->storage_path])->toBe($files);
+        }
+
+        expect(ircRow($pet, 'drink_clip')->isExhausted())->toBeTrue()->and(ircSubmits('edit'))->toHaveCount(1)
+            ->and(ircRoundSpend())->toBeLessThanOrEqual((float) ItemMediaHealRound::sum('estimated_cost_usd'));
+    });
+
+    it('QA #1905: a new key image that passed stays when its clips keep failing on placement (bed, bowls), within the reserved cost', function (string $item, string $design, int $clips) {
+        ircNeedsFfmpeg();
+        $fail = 'action_done';
+        ircFakeFal(function (ItemMedia $row, string $rubric) use (&$fail) {
+            return $rubric === MediaVisionCheck::RUBRIC_ITEM_CLIP ? [$fail] : [];
+        });
+        $items = app(ItemMediaService::class);
+        $pet = ircPet($item, $design);
+        $items->ensure($pet);
+        ircComplete();
+        $fail = 'item_grounded';
+        $before = ircSubmits('kling')->count();
+        Carbon::setTestNow(now()->addHours(25));
+        app(ItemMediaHealer::class)->run();
+        ircComplete(20);
+
+        expect($items->statesFor($pet->fresh())[$item]['image'])->not->toBeNull()
+            ->and(ircSubmits('edit'))->toHaveCount(2)->and(ircSubmits('kling')->count() - $before)->toBe(3 * $clips)
+            ->and(ircRoundSpend())->toBeLessThanOrEqual((float) ItemMediaHealRound::sum('estimated_cost_usd'));
+    })->with([['bed', 'dog_bed_navy_bolster', 1], ['bowls', 'dog_bowls_steel_stand', 2]]);
+
+    it('QA #1905: provider failures and failed checks share the three tries of a round', function () {
+        ircFakeFal(fn (ItemMedia $row, string $rubric) => $rubric === MediaVisionCheck::RUBRIC_ITEM ? ['item_grounded'] : []);
+        $items = app(ItemMediaService::class);
+        $pet = ircPet();
+        $items->ensure($pet);
+        ircComplete();
+        $before = ircSubmits('edit')->count();
+        Carbon::setTestNow(now()->addHours(25));
+        app(ItemMediaHealer::class)->run();
+
+        // Try 1 fails at the provider, tries 2 and 3 fail their check → given up, no fourth request.
+        sendFalWebhook(['request_id' => ircRow($pet, 'image')->request_id, 'status' => 'ERROR', 'error' => 'boom', 'payload' => ['detail' => 'internal']])->assertOk();
+        Carbon::setTestNow(now()->addMinutes(31));
+        $items->heal();
+        ircComplete();
+        Carbon::setTestNow(now()->addMinutes(31));
+        $items->heal();
+        ircComplete();
+
+        expect(ircSubmits('edit')->count() - $before)->toBe(3)
+            ->and(ircRow($pet, 'image')->isExhausted())->toBeTrue()
+            ->and(ircRoundSpend())->toBeLessThanOrEqual((float) ItemMediaHealRound::sum('estimated_cost_usd'));
     });
 });

@@ -23,7 +23,9 @@ use Illuminate\Support\Facades\Log;
  * (one round per entry, then it stays on its fallback until a new picture or the admin). A clip
  * that failed its check gets a new KEY IMAGE first (the clip follows its store) because a new clip
  * from the same start frame tends to repeat the fault — unless the other bowls clip of that image
- * is fine or a superadmin approved the image. Only content an active owner's pet waits for now;
+ * is fine or a superadmin approved the image. Inside a round a clip never remakes the key image and
+ * provider and check retries share one budget (ItemMediaService::hasTriesLeft()), so a working
+ * picture is never lost and the reserved worst case is the real maximum. Only content an active owner's pet waits for now;
  * the worst case of every round counts against `heal_daily_usd`.
  */
 class ItemMediaHealer
@@ -105,7 +107,7 @@ class ItemMediaHealer
     /** @return Collection<int, ItemMediaHealRound> rounds of this content made from its current animal picture */
     private function roundsOf(ItemMedia $image): Collection
     {
-        return ItemMediaHealRound::query()->where('key_image_id', $image->id)->where('source_path', $image->target_path)->get();
+        return ItemMediaHealRound::of($image)->get();
     }
 
     /** What the round makes first: the row itself, or the key image of a clip that failed its check. */
@@ -123,12 +125,16 @@ class ItemMediaHealer
         return $otherClipFine ? $row : $image;
     }
 
-    /** Every try of the round failing its check: the target, and for a key image the clips made from it. */
+    /** Every try of the round failing: the target, and for a key image the clips made from it, + their checks. */
     private function worstCaseUsd(ItemMedia $target): float
     {
         $clip = $this->items->clipsEnabled() ? $this->profiles->clipVideo('item')->estimatedCostUsd() : 0.0;
         $clips = in_array($target->item_key, ItemMedia::DRINK_ITEMS, true) ? 2 : 1;
-        $once = $target->isClip() ? $clip : ($this->profiles->itemImage()?->estimatedCostUsd() ?? 0.0) + $clips * $clip;
+        // A check whose paid call returned no verdict is repeated.
+        $check = (1 + StillQualityService::VISION_ERROR_RETRIES) * ($this->profiles->vision()?->estimatedCostUsd() ?? 0.0);
+        $once = $target->isClip()
+            ? $clip + $check
+            : ($this->profiles->itemImage()?->estimatedCostUsd() ?? 0.0) + $check + $clips * ($clip + $check);
 
         return round((1 + StillQualityService::maxRetries()) * $once, 4);
     }

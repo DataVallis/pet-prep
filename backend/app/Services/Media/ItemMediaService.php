@@ -17,6 +17,7 @@ use App\Jobs\SendTreatsWaitingAlert;
 use App\Jobs\StoreItemMedia;
 use App\Models\AiSpendLedger;
 use App\Models\ItemMedia;
+use App\Models\ItemMediaHealRound;
 use App\Models\ItemMediaNotice;
 use App\Models\Pet;
 use App\Models\PetItem;
@@ -98,7 +99,7 @@ class ItemMediaService
      * clip does not exist yet is disabled (»se pripravlja«) — never usable without its animation.
      * Such an item is never »shown without its content« once the recovery gave up: it stays
      * WAITING (the action stays locked, the bought treats stay on the pet) until its clip is there
-     * — the next automatic chain (a new picture / stage) or the admin's Regenerate / »Approve
+     * — the next automatic chain (a new picture / stage), a later round (ItemMediaHealer) or the admin's Regenerate / »Approve
      * anyway« after the Discord alert. Durable items have no action of their own (bed, bowls, toys
      * only dress a scene that works without them), so they keep the fallback.
      */
@@ -906,6 +907,23 @@ class ItemMediaService
         return [$breedKey, $traits, (int) ($dna['seed'] ?? $pet->id), $image, $pet->id];
     }
 
+    /** A later round (ItemMediaHealer) was started for this key image / clip and its current animal picture. */
+    public function inHealRound(ItemMedia $row): bool
+    {
+        $image = $row->isClip() ? $this->siblingImage($row) : $row;
+
+        return $image !== null && ! $image->isPicture() && ItemMediaHealRound::of($image)->exists();
+    }
+
+    /**
+     * May this chain make one more file after a failed check? In a later round the provider retries
+     * (`auto_retries`) count too: the round was reserved for 1 + maxRetries() generations per file.
+     */
+    public function hasTriesLeft(ItemMedia $row): bool
+    {
+        return $row->quality_retries + ($this->inHealRound($row) ? $row->auto_retries : 0) < StillQualityService::maxRetries();
+    }
+
     /** The key image row of a clip row (its start frame), null when missing. */
     public function keyImageOf(ItemMedia $clip): ?ItemMedia
     {
@@ -931,7 +949,9 @@ class ItemMediaService
     {
         $image = $this->siblingImage($clip);
         if ($image === null || ! $image->isReady() || ! $image->isShown() || $image->quality === PetMedia::QUALITY_APPROVED
-            || (! $freshChain && $image->quality_retries >= StillQualityService::maxRetries())) {
+            || (! $freshChain && $image->quality_retries >= StillQualityService::maxRetries())
+            // A later round keeps the picture it has: only the clip is tried again (QA #1905).
+            || (! $freshChain && $this->inHealRound($clip))) {
             return false;
         }
 
@@ -1728,6 +1748,12 @@ class ItemMediaService
 
                     if ($row->completed_at !== null && $row->completed_at->gt($dueBefore)) {
                         continue; // too early for the next try
+                    }
+
+                    if (! $row->isPicture() && $this->inHealRound($row) && ! $this->hasTriesLeft($row)) {
+                        $exhausted[] = $row; // the round's reserved tries are used up
+
+                        continue;
                     }
 
                     $noMedia = is_string($row->error) && str_contains($row->error, PetMedia::FAL_NO_MEDIA_GENERATED);

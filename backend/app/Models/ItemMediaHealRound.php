@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
@@ -21,6 +22,16 @@ class ItemMediaHealRound extends Model
 
     /** @var list<string> */
     protected $fillable = ['key_image_id', 'kind', 'source_path', 'estimated_cost_usd'];
+
+    /**
+     * Rounds of a content made from its current animal picture.
+     *
+     * @return Builder<self>
+     */
+    public static function of(ItemMedia $image): Builder
+    {
+        return self::query()->where('key_image_id', $image->id)->where('source_path', $image->target_path);
+    }
 
     protected function casts(): array
     {
