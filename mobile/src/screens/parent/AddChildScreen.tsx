@@ -331,8 +331,12 @@ function ProfileStep({ onCreated }: { onCreated: (child: { id: number; name: str
             maxLength={4}
             editable={!create.isPending}
             accessibilityLabel={S.birthYearLabel}
+            accessibilityHint={S.birthYearHint}
             testID="child-birth-year"
           />
+          <Text style={styles.fieldHint} testID="child-birth-year-hint">
+            {S.birthYearHint}
+          </Text>
 
           <View style={styles.privacyBox}>
             <Lock color={palette.ok} size={16} />
@@ -897,6 +901,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: palette.graphite,
   },
+  fieldHint: { fontSize: 13, lineHeight: 18, color: palette.n600 },
   privacyBox: {
     marginTop: 10,
     flexDirection: 'row',

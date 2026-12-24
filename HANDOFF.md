@@ -220,6 +220,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-24 (thread session, opus, `claude/project-thread-oh4egl`, birth-year hint for adults)
+- »Add a child«: hint under the optional birth year + friendlier out-of-range message (SL / EN / DE): an adult trying out a breed leaves it empty. Validation (last 18 years, app + API) unchanged. JS only, reaches phones by OTA after the next production deploy.
+- Not verified: on a phone. Next: nothing.
+
 ### 2026-12-24 (thread session, opus, `claude/project-thread-6n19yk`, fix: wide letters in the e-mail field)
 - David's iPhone showed the sign-in placeholder as »E - m a i l«. Most likely cause: iOS reuses native text fields and the field kept `letterSpacing` from a code input (forgotten password, e-mail confirmation, join family). The brand `TextInput` now always sends `letterSpacing: 0` unless the style sets one. JS only, no store build.
 - Not verified: on a phone (reaches phones with the OTA after the next production deploy).

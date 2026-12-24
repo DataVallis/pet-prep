@@ -48,7 +48,7 @@
    - Med hard stopom (ali če je seja neaktivna) tudi podpis ni mogoč — starševski premor ima prednost.
    - Psi, ustvarjeni pred to spremembo, veljajo za rojene (brez zaklepa, tudi brez podpisane pogodbe).
 3. **Otrok nima lastnega emaila; PIN je njegova prijava** (token vezan na otroški profil, ki ga ustvari starš). *Odločeno 2. 10. 2026.*
-   - **Otroški profil (izvedeno 4. 10. 2026, M2-02):** starš vpiše samo **vzdevek** (do 30 znakov, priimek ni potreben) in po želji **letnico rojstva**. Brez e-pošte, gesla, priimka ali datuma rojstva.
+   - **Otroški profil (izvedeno 4. 10. 2026, M2-02):** starš vpiše samo **vzdevek** (do 30 znakov, priimek ni potreben) in po želji **letnico rojstva** (otroci do 18 let). Brez e-pošte, gesla, priimka ali datuma rojstva. Odrasel, ki pasmo preizkuša sam, letnico pusti prazno; to piše pod poljem in v sporočilu ob starejši letnici (24. 12. 2026).
    - **PIN za otroka:** starš izbere otroka (in po želji psa, h kateremu se pridruži) → 6-mestni PIN, 15 minut, enkraten; nov PIN za istega otroka razveljavi prejšnjega. Prvi PIN otroka poveže (nov nerojen pes ali skupni pes), vsak naslednji samo **prijavi novo napravo** istega otroka (isti pes). *(Claude, čaka Davida)*
    - Otrok je lahko prijavljen na **največ 3 napravah**; starš ga lahko odjavi z vseh naprav. *(Claude, čaka Davida)*
    - Napačna/potekla/porabljena koda: otrok vidi samo "Koda ni veljavna, prosi starša za novo". Po preveč napačnih poskusih počaka 15 minut.
