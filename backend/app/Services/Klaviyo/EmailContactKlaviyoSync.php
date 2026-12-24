@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Log;
  * 4. **Push:** every address of KlaviyoAudience whose payload hash changed: the profile with its
  *    properties, then the subscription, once per list, as a historical import — Klaviyo sends nothing
  *    (David 2026-12-24) — and never after an unsubscribe here or in Klaviyo, unless the parent said
- *    yes in the app AFTER it.
+ *    yes in the app AFTER it. An unsubscribed person's profile is not updated any more either.
  * 5. **Segments** that are still missing are created.
  *
  * A single address the profile import refuses (400 / 422) is logged (status + codes, no e-mail) and
@@ -91,8 +91,7 @@ class EmailContactKlaviyoSync
             $emails = $emails->values();
             $states = KlaviyoProfile::whereIn('email', $emails)->get()->keyBy('email');
             $changed = $this->audience->profiles($emails)
-                ->reject(fn (array $p, string $email) => $states->get($email)?->payload_hash === $this->hash($p)
-                    || ($p['unsubscribed'] && $states->get($email)?->payload_hash === null)) // left before we ever sent them
+                ->reject(fn (array $p, string $email) => $p['unsubscribed'] || $states->get($email)?->payload_hash === $this->hash($p))
                 ->take($left);
             $left -= $changed->count();
 
@@ -124,20 +123,23 @@ class EmailContactKlaviyoSync
         }
         $batch = $batch->diffKeys($refused);
 
-        // Consents not handled yet. An unsubscribed person is never offered to a list again.
-        $pending = $batch->map(fn (array $p, string $email) => $p['unsubscribed'] ? [] : array_diff_key($p['lists'], array_flip($states->get($email)->lists ?? [])))
+        // Consents not handled yet.
+        $pending = $batch->map(fn (array $p, string $email) => array_diff_key($p['lists'], array_flip($states->get($email)->lists ?? [])))
             ->filter();
         $subscribed = [];
         if ($pending->isNotEmpty()) {
             $blocked = $this->klaviyo->blockedFromMarketing($pending->keys()->all());
-            $blocked = array_filter($blocked, fn (?Carbon $left, string $email) => $left === null || ! $batch[$email]['app_consent_at']?->gt($left), ARRAY_FILTER_USE_BOTH);
-            // Remembered here, so a deleted profile or another Klaviyo account never brings them back.
-            foreach (array_filter($blocked) as $email => $left) {
-                $counts['unsubscribed'] += $this->markLeft($email, $left);
+            foreach (array_intersect_key($blocked, $pending->all()) as $email => $left) {
+                if ($left !== null) {
+                    // Remembered here, so a deleted profile or another Klaviyo account never brings them back.
+                    $counts['unsubscribed'] += $this->markLeft($email, $left);
+                }
+                // Only a yes in the app AFTER they left counts, and only for the news, never an older sign-up.
+                $again = $left !== null && $batch[$email]['app_consent_at']?->gt($left);
+                $pending[$email] = $again ? array_intersect_key($pending[$email], ['newsletter' => true]) : [];
             }
             foreach ($lists as $purpose => $listId) {
-                $consents = $pending->reject(fn (array $l, string $email) => array_key_exists($email, $blocked))
-                    ->map(fn (array $l) => $l[$purpose] ?? null)->filter()->all();
+                $consents = $pending->map(fn (array $l) => $l[$purpose] ?? null)->filter()->all();
                 if ($consents !== []) {
                     $this->klaviyo->subscribe($listId, $consents);
                     $subscribed += $consents;
@@ -192,7 +194,7 @@ class EmailContactKlaviyoSync
     private function emails(): Collection
     {
         return EmailContact::orderBy('id')->pluck('email')
-            ->merge($this->audience->parents()->whereNotNull('news_consent_at')->orderBy('id')->pluck('email')->map(fn (string $e) => strtolower($e)))
+            ->merge($this->audience->parents()->whereNotNull('news_consent_at')->whereNotNull('email_verified_at')->orderBy('id')->pluck('email')->map(fn (string $e) => strtolower($e)))
             ->unique()->values();
     }
 

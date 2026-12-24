@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\DB;
  * server sends the system e-mails, so ONLY people who agreed to news are there; one profile per address.
  *
  * - Agreed = a website sign-up with a consent (one list per purpose), or the news box / switch in the
- *   app (`users.news_consent_at`, list `newsletter`). An app account and »Obvestite me« are no consent.
+ *   app (`users.news_consent_at`, list `newsletter`; counts once the address is confirmed). An app account and »Obvestite me« are no consent.
  * - When that person is also an app parent, the profile says so (stage, animal), to write to them sensibly.
  * - Never a child, a child's data, any name, the pet's name or breed in the app, a device or an IP.
  * - Parents of internal / test families, superadmins and children are left out, also when the same
@@ -81,7 +81,8 @@ class KlaviyoAudience
             /** @var Collection<int, EmailSignup> $signups */
             $signups = ($contact?->signups ?? collect())->whereIn('consent_version', EmailContact::CONSENT_VERSIONS)
                 ->filter(fn (EmailSignup $s) => $cutoff === null || $s->created_at->gt($cutoff))->values();
-            $appConsent = $parent?->news_consent_at;
+            // A typo at sign-up must not subscribe a stranger: the consent waits for the confirmed address.
+            $appConsent = $parent?->email_verified_at !== null ? $parent->news_consent_at : null;
             $left = $contact?->unsubscribed_at;
             $back = $left !== null && $appConsent !== null && $appConsent->gt($left); // said yes in the app after leaving
 

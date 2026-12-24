@@ -577,6 +577,41 @@ test('an unsubscribe in Klaviyo switches the consent in the app off; only a late
     expect(subscribedOn())->toBe($expected);
 })->with([['UNSUBSCRIBE', ['NEWS' => ['mama@example.com']]], ['SPAM_COMPLAINT', []]]);
 
+test('an unsubscribed person gets no profile update any more', function () {
+    klaviyoFake();
+    $parent = User::factory()->create(['role' => 'parent', 'email' => 'mama@example.com']);
+    contactWithSignup('mama@example.com');
+    syncKlaviyo();
+
+    $this->travel(1)->hour();
+    $parent->family->forceFill(['trial_claimed_at' => now()])->save();
+    klaviyoFake(suppressed: [klaviyoProfile('mama@example.com', ['consent' => 'UNSUBSCRIBED', 'suppression' => [['reason' => 'UNSUBSCRIBE', 'timestamp' => now()->toIso8601String()]]])]);
+    syncKlaviyo();
+    expect(sentTo('bulk'))->toBeEmpty()->and(KlaviyoProfile::count())->toBe(1);
+});
+
+test('a yes in the app after an unsubscribe does not revive the older website sign-up', function () {
+    klaviyoFake(known: [klaviyoProfile('mama@example.com', ['consent' => 'UNSUBSCRIBED', 'suppression' => [['reason' => 'UNSUBSCRIBE', 'timestamp' => '2026-12-10T08:00:00']]])]);
+    $contact = contactWithSignup('mama@example.com');
+    $parent = newsParent('mama@example.com');
+
+    syncKlaviyo();
+    expect(subscribedOn())->toBe(['NEWS' => ['mama@example.com']])
+        ->and($contact->fresh()->unsubscribed_at->toDateString())->toBe('2026-12-10')
+        ->and($parent->fresh()->news_consent_at)->not->toBeNull();
+});
+
+test('the consent in the app waits until the address is confirmed', function () {
+    klaviyoFake();
+    $parent = newsParent('typo@example.com', ['email_verified_at' => null]);
+    syncKlaviyo();
+    expect(sentTo('bulk'))->toBeEmpty();
+
+    $parent->forceFill(['email_verified_at' => now()])->save();
+    syncKlaviyo();
+    expect(subscribedOn())->toBe(['NEWS' => ['typo@example.com']]);
+});
+
 test('an unsubscribe found in Klaviyo is remembered, also for another Klaviyo account', function () {
     klaviyoFake(known: [klaviyoProfile('left@example.com', ['consent' => 'UNSUBSCRIBED'])]);
     $contact = contactWithSignup('left@example.com');
