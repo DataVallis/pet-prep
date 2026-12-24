@@ -2,154 +2,228 @@
 
 namespace App\Services\Klaviyo;
 
+use App\Jobs\DeleteKlaviyoProfile;
 use App\Models\EmailContact;
-use App\Models\EmailSignup;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Models\KlaviyoObject;
+use App\Models\KlaviyoProfile;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Website e-mail contacts → Klaviyo (M6-S10, ROADMAP; David 2026-11-17). One run:
+ * All our e-mail addresses → Klaviyo (M6-S10, M6-S19; David 2026-12-24 »da vse sinhronizira«). One run:
  *
- * 1. **Unsubscribes first:** every address Klaviyo suppressed (unsubscribe, bounce, spam complaint,
- *    removed from the PetPrep list) since the last run (minus 2 h overlap) gets `unsubscribed_at`
- *    here. Cursor in the cache (moved only after a complete pull); without it the last 30 days.
- * 2. **Push:** contacts with a WEBSITE consent (a signup whose consent version is in
- *    EmailContact::CONSENT_VERSIONS — the app's »Obvestite me« is never sent) for a purpose in
- *    PURPOSES (early access; newsletter only once the news start), no `unsubscribed_at`,
- *    new or changed since the last push: profile properties are created / updated (only what the
- *    privacy policy names: language, page, breed + what was signed up for and dates). A contact is
- *    subscribed once, on its first push, and only when Klaviyo has no marketing history for it
- *    (never subscribed — the website's own early-access subscribe and any unsubscribe are left
- *    alone). The subscription is a normal one, so the list's double opt-in applies.
- *    (Coordinator default 2026-12-13 while David is away: website consents only + double opt-in;
- *    David can widen it.)
- * 3. `provider_synced_at` = start of the run − 1 s, so a signup arriving during the run is sent next
- *    time. A batch Klaviyo refuses with a non-retryable 4xx is logged (status + count, no e-mails)
- *    and skipped; 429 / 5xx / network errors stop the run and the job retries.
+ * 1. **Orphans:** an address that belongs to no contact and no app parent any more (account deleted,
+ *    e-mail changed, family marked internal) → its Klaviyo profile is deleted.
+ * 2. **Lists** are created or found (KlaviyoCatalog); no list id has to be configured.
+ * 3. **Unsubscribes:** every address Klaviyo suppressed since the last run (minus 2 h overlap) gets
+ *    `unsubscribed_at` here. Cursor in the cache, moved only after a complete pull; without it 30 days.
+ * 4. **Push:** every contact and app parent (KlaviyoAudience) whose payload hash changed. Everyone gets
+ *    a profile with properties; only a person with a website consent is subscribed, once per list, as a
+ *    historical import — Klaviyo sends nothing (David 2026-12-24) — and never when they
+ *    unsubscribed here or in Klaviyo.
+ * 5. **Segments** that are still missing are created.
+ *
+ * An address Klaviyo refuses (400 / 422) is logged (status + codes, no e-mail) and skipped; any other
+ * error (429, 5xx, network, missing scope) stops the run and the job retries.
  */
 class EmailContactKlaviyoSync
 {
     public const CURSOR_KEY = 'klaviyo:suppressions-since';
 
-    /** Contacts pushed per run (the hourly schedule catches up on larger backlogs). */
-    public const MAX_PER_RUN = 500;
+    /** Profiles pushed per run (the hourly schedule catches up on larger backlogs). */
+    public const MAX_PER_RUN = 1000;
 
     public const OVERLAP_MINUTES = 120;
 
-    /**
-     * Purposes sent for now. The privacy policy says newsletter sign-ups (quiz, calculator) stay on
-     * our server until PetPrep starts sending news — add `newsletter` here (and update the policy
-     * text) when David starts the news.
-     */
-    public const PURPOSES = ['early_access'];
+    public function __construct(
+        private readonly KlaviyoClient $klaviyo,
+        private readonly KlaviyoCatalog $catalog,
+        private readonly KlaviyoAudience $audience,
+    ) {}
 
-    public function __construct(private readonly KlaviyoClient $klaviyo) {}
-
-    /** @return array{unsubscribed: int, updated: int, subscribed: int, skipped: int}|null null = not configured */
+    /** @return array{deleted: int, unsubscribed: int, updated: int, subscribed: int, skipped: int, segments: int}|null null = not configured */
     public function run(): ?array
     {
-        if (! $this->klaviyo->isConfigured()) {
+        // Also without a key: the address leaves our table and the deletion fails visibly (failed_jobs).
+        $deleted = $this->deleteOrphans();
+        if (! $this->klaviyo->hasKey()) {
             return null;
         }
         $startedAt = now()->startOfSecond();
-        $syncedAt = $startedAt->copy()->subSecond();
+        $counts = ['deleted' => $deleted, 'unsubscribed' => 0, 'updated' => 0, 'subscribed' => 0, 'skipped' => 0, 'segments' => 0];
 
-        $unsubscribed = $this->pullUnsubscribes($startedAt);
+        $existing = $this->klaviyo->listIds();
+        $lists = $this->catalog->lists($existing);
+        $counts['unsubscribed'] = $this->pullUnsubscribes($startedAt, array_values(array_unique([...$existing, ...$lists])));
 
-        $counts = ['updated' => 0, 'subscribed' => 0, 'skipped' => 0];
-        EmailContact::query()
-            ->whereNull('unsubscribed_at')
-            ->where(fn ($q) => $q->whereNull('provider_synced_at')->orWhereColumn('last_seen_at', '>', 'provider_synced_at'))
-            ->where('last_seen_at', '<', $startedAt)
-            ->whereHas('signups', fn ($q) => $this->sendable($q))
-            ->orderBy('id')
-            ->limit(self::MAX_PER_RUN)
-            ->with(['signups' => fn ($q) => $this->sendable($q)])
-            ->get()
-            ->chunk(KlaviyoClient::BATCH)
-            ->each(function (Collection $batch) use ($syncedAt, &$counts) {
-                try {
-                    $this->pushBatch($batch, $syncedAt, $counts);
-                } catch (KlaviyoException $e) {
-                    if ($e->isRetryable()) {
-                        throw $e;
+        $this->pushChanged($lists, $counts);
+        $counts['segments'] = $this->catalog->ensureSegments($this->languages());
+
+        return $counts;
+    }
+
+    /** Forget what was sent and which lists / segments exist (new Klaviyo account). Exclusions stay. */
+    public function forgetState(): void
+    {
+        DB::transaction(function () {
+            KlaviyoProfile::whereNull('excluded_at')->delete();
+            KlaviyoObject::query()->delete();
+        });
+        Cache::forget(self::CURSOR_KEY);
+    }
+
+    /**
+     * @param  array<string, string>  $lists
+     * @param  array{deleted: int, unsubscribed: int, updated: int, subscribed: int, skipped: int, segments: int}  $counts
+     */
+    private function pushChanged(array $lists, array &$counts): void
+    {
+        $left = self::MAX_PER_RUN;
+        foreach ($this->emails()->chunk(500) as $emails) {
+            $emails = $emails->values();
+            $states = KlaviyoProfile::whereIn('email', $emails)->get()->keyBy('email');
+            $changed = $this->audience->profiles($emails)
+                ->reject(function (array $p, string $email) use ($states) {
+                    $state = $states->get($email);
+                    if ($state?->excluded_at !== null) {
+                        // Erased on request; only a NEW sign-up on the website brings the address back.
+                        return $p['contact_seen_at'] === null || $p['contact_seen_at']->lte($state->excluded_at);
                     }
-                    $counts['skipped'] += $batch->count();
-                    Log::warning('Klaviyo refused a batch of contacts; skipped until they change.', ['endpoint' => $e->endpoint, 'status' => $e->status, 'codes' => $e->codes, 'contacts' => $batch->count()]);
-                }
-            });
 
-        return ['unsubscribed' => $unsubscribed, ...$counts];
-    }
+                    return $state?->payload_hash === $this->hash($p);
+                })
+                ->take($left);
+            $left -= $changed->count();
 
-    /**
-     * @param  Collection<int, EmailContact>  $batch
-     * @param  array{updated: int, subscribed: int, skipped: int}  $counts
-     */
-    private function pushBatch(Collection $batch, Carbon $syncedAt, array &$counts): void
-    {
-        $new = $batch->filter(fn (EmailContact $c) => $c->provider_synced_at === null);
-        // Ask before importing: the import itself would create the profiles.
-        $known = $new->isNotEmpty() ? $this->klaviyo->knownToMarketing($new->pluck('email')->values()->all()) : [];
-
-        $this->klaviyo->importProfiles($batch->map(fn (EmailContact $c) => $this->profile($c))->values()->all());
-        $toSubscribe = $new->reject(fn (EmailContact $c) => isset($known[$c->email]))->pluck('email')->values()->all();
-        if ($toSubscribe !== []) {
-            $this->klaviyo->subscribe($toSubscribe);
+            foreach ($changed->chunk(KlaviyoClient::BATCH) as $batch) {
+                $this->pushOrSplit($batch, $states, $lists, $counts);
+            }
+            if ($left <= 0) {
+                return;
+            }
         }
-        EmailContact::whereKey($batch->modelKeys())->update(['provider_synced_at' => $syncedAt]);
-        $counts['updated'] += $batch->count() - count($toSubscribe);
-        $counts['subscribed'] += count($toSubscribe);
     }
 
-    /** Website consent (never the app's »Obvestite me«) for a purpose we send today. */
     /**
-     * @param  Builder<EmailSignup>|HasMany<EmailSignup, EmailContact>  $query
-     * @return Builder<EmailSignup>|HasMany<EmailSignup, EmailContact>
+     * One address Klaviyo does not accept must not hold back the other 99: a refused batch (400 / 422) is
+     * halved until the bad address stands alone; that one is skipped until it changes.
+     *
+     * @param  Collection<string, array{properties: array<string, mixed>, lists: array<string, Carbon>, unsubscribed: bool, contact_seen_at: Carbon|null}>  $batch
+     * @param  Collection<string, KlaviyoProfile>  $states
+     * @param  array<string, string>  $lists
+     * @param  array{deleted: int, unsubscribed: int, updated: int, subscribed: int, skipped: int, segments: int}  $counts
      */
-    private function sendable($query)
+    private function pushOrSplit(Collection $batch, Collection $states, array $lists, array &$counts): void
     {
-        return $query->whereIn('consent_version', EmailContact::CONSENT_VERSIONS)->whereIn('purpose', self::PURPOSES);
+        try {
+            $this->pushBatch($batch, $states, $lists, $counts);
+        } catch (KlaviyoException $e) {
+            if (! in_array($e->status, [400, 422], true)) {
+                throw $e; // throttled, down, or a key without the needed scope
+            }
+            if ($batch->count() > 1) {
+                foreach ($batch->chunk((int) ceil($batch->count() / 2)) as $half) {
+                    $this->pushOrSplit($half, $states, $lists, $counts);
+                }
+
+                return;
+            }
+            $email = (string) $batch->keys()->first();
+            KlaviyoProfile::updateOrCreate(['email' => $email], ['payload_hash' => $this->hash($batch->first())]);
+            $counts['skipped']++;
+            Log::warning('Klaviyo refused a profile; skipped until it changes.', ['endpoint' => $e->endpoint, 'status' => $e->status, 'codes' => $e->codes]);
+        }
     }
 
-    private function pullUnsubscribes(Carbon $startedAt): int
+    /**
+     * @param  Collection<string, array{properties: array<string, mixed>, lists: array<string, Carbon>, unsubscribed: bool, contact_seen_at: Carbon|null}>  $batch
+     * @param  Collection<string, KlaviyoProfile>  $states
+     * @param  array<string, string>  $lists
+     * @param  array{deleted: int, unsubscribed: int, updated: int, subscribed: int, skipped: int, segments: int}  $counts
+     */
+    private function pushBatch(Collection $batch, Collection $states, array $lists, array &$counts): void
+    {
+        $this->klaviyo->importProfiles($batch->map(fn (array $p, string $email) => ['email' => $email, 'properties' => $p['properties']])->values()->all());
+
+        // Consents not handled yet. An unsubscribed person is never offered to a list again.
+        $pending = $batch->map(fn (array $p, string $email) => $p['unsubscribed'] ? [] : array_diff_key($p['lists'], array_flip($states->get($email)?->excluded_at === null ? ($states->get($email)->lists ?? []) : [])))
+            ->filter();
+        $subscribed = [];
+        if ($pending->isNotEmpty()) {
+            $blocked = $this->klaviyo->blockedFromMarketing($pending->keys()->all());
+            foreach ($lists as $purpose => $listId) {
+                $consents = $pending->reject(fn (array $l, string $email) => isset($blocked[$email]))
+                    ->map(fn (array $l) => $l[$purpose] ?? null)->filter()->all();
+                if ($consents !== []) {
+                    $this->klaviyo->subscribe($listId, $consents);
+                    $subscribed += $consents;
+                }
+            }
+        }
+
+        foreach ($batch as $email => $p) {
+            KlaviyoProfile::updateOrCreate(['email' => $email], [
+                'payload_hash' => $this->hash($p),
+                'lists' => array_keys($p['lists']),
+                'synced_at' => now(),
+                'excluded_at' => null,
+            ]);
+        }
+        EmailContact::whereIn('email', $batch->keys())->update(['provider_synced_at' => now()]);
+        $counts['subscribed'] += count($subscribed);
+        $counts['updated'] += $batch->count() - count($subscribed);
+    }
+
+    /** @param  array{properties: array<string, mixed>, lists: array<string, Carbon>, unsubscribed: bool, contact_seen_at: Carbon|null}  $profile */
+    private function hash(array $profile): string
+    {
+        return hash('sha256', (string) json_encode([$profile['properties'], array_keys($profile['lists'])]));
+    }
+
+    /** @return Collection<int, string> every address that belongs in Klaviyo, lower-case */
+    private function emails(): Collection
+    {
+        return EmailContact::orderBy('id')->pluck('email')
+            ->merge($this->audience->parents()->orderBy('id')->pluck('email')->map(fn (string $e) => strtolower($e)))
+            ->unique()->values();
+    }
+
+    private function deleteOrphans(): int
+    {
+        $orphans = KlaviyoProfile::pluck('email')->diff($this->emails());
+        foreach ($orphans as $email) {
+            KlaviyoProfile::where('email', $email)->delete();
+            // Later, so an import Klaviyo is still working on cannot recreate the profile.
+            DeleteKlaviyoProfile::dispatch($email)->delay(now()->addMinutes(10));
+        }
+
+        return $orphans->count();
+    }
+
+    /** @return list<string> languages that occur on the website sign-ups and app devices */
+    private function languages(): array
+    {
+        return DB::table('email_signups')->whereNotNull('locale')->distinct()->pluck('locale')
+            ->merge(DB::table('device_push_tokens')->whereNotNull('locale')->distinct()->pluck('locale'))
+            ->unique()->values()->all();
+    }
+
+    /** @param  list<string>  $listIds */
+    private function pullUnsubscribes(Carbon $startedAt, array $listIds): int
     {
         $cursor = Cache::get(self::CURSOR_KEY);
         // Klaviyo's profile index lags behind its suppressions: re-read a generous window (idempotent).
         $since = ($cursor ? Carbon::parse($cursor, 'UTC') : $startedAt->copy()->subDays(30))->subMinutes(self::OVERLAP_MINUTES);
 
         $count = 0;
-        foreach ($this->klaviyo->suppressedSince($since) as $email => $at) {
+        foreach ($this->klaviyo->suppressedSince($since, $listIds) as $email => $at) {
             $count += EmailContact::where('email', $email)->whereNull('unsubscribed_at')->update(['unsubscribed_at' => $at]);
         }
         Cache::forever(self::CURSOR_KEY, $startedAt->toIso8601String());
 
         return $count;
-    }
-
-    /** @return array{email: string, properties: array<string, mixed>} */
-    private function profile(EmailContact $c): array
-    {
-        /** @var Collection<int, EmailSignup> $s website-consent signups, oldest first */
-        $s = $c->signups->sortBy('created_at')->values();
-        $latest = fn (string $field) => $s->pluck($field)->filter()->last();
-
-        // Same property names as the website's own early-access subscribe (src/lib/klaviyo.ts).
-        return [
-            'email' => $c->email,
-            'properties' => array_filter([
-                'petprep_language' => $latest('locale'),
-                'petprep_signup_page' => $latest('page_path'),
-                'petprep_breed' => $latest('breed'),
-                'petprep_purposes' => $s->pluck('purpose')->filter()->unique()->values()->all(),
-                'petprep_signups' => $s->count(),
-                'petprep_first_seen' => $c->first_seen_at->toIso8601String(),
-                'petprep_last_seen' => $c->last_seen_at->toIso8601String(),
-            ], fn ($v) => $v !== null),
-        ];
     }
 }

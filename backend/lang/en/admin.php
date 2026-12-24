@@ -908,7 +908,7 @@ return [
         'consented_at' => 'Consent given',
         'unsubscribed_at' => 'Unsubscribed',
         'provider_synced_at' => 'Sent to provider (Klaviyo)',
-        'not_synced' => 'Not yet (job is planned)',
+        'not_synced' => 'Not yet',
         'from' => 'From (signup date)',
         'until' => 'Until (signup date)',
         'export_csv' => 'Export CSV (filtered)',
@@ -923,7 +923,11 @@ return [
             'newsletter' => 'Newsletter',
             'early_access' => 'Early access',
         ],
-        'retention_note' => 'Every e-mail visitors leave on petprep.si (calculator, breed quiz, early-access form …) with consent. One e-mail is one contact; each submission is its own row (source, purpose, page, section, breed, language, UTM). Nothing is deleted automatically: delete a contact (with its signups) only when the person asks (and when they unsubscribe in Klaviyo). No IP address, browser or name is stored and the server sends nothing. The CSV contains addresses: only for import into Klaviyo; partners get numbers only, never the addresses. The push to Klaviyo (a job) is planned.',
+        'retention_note' => 'Every e-mail visitors leave on petprep.si (calculator, breed quiz, early-access form …) with consent. One e-mail is one contact; each submission is its own row (source, purpose, page, section, breed, language, UTM). Nothing is deleted automatically: delete a contact (with its signups) only when the person asks. No IP address, browser or name is stored and the server sends nothing. The CSV contains addresses: only for import into Klaviyo; partners get numbers only, never the addresses. The server sends the contacts to Klaviyo every hour, once its key is set; an unsubscribe there comes back by itself.',
+    ],
+    'klaviyo_stop' => [
+        'label' => 'Do not send to Klaviyo',
+        'description' => 'Deletes this parent\'s profile in Klaviyo and never sends the address there again. The app account stays as it is. Only a new sign-up on the website lifts this.',
     ],
     'partner_inquiries' => [
         'discord' => [

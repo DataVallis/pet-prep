@@ -41,7 +41,7 @@ class ParentRegistrationService
         ?AcquisitionAnswer $acquisition = null,
     ): array {
         $email = User::normalizeEmail($email);
-        $termsVersion = (string) config('legal.terms_version', '2026-12-23');
+        $termsVersion = (string) config('legal.terms_version', '2026-12-28');
 
         try {
             return DB::transaction(function () use ($name, $email, $password, $timezone, $deviceName, $termsVersion, $acquisition): array {

@@ -11,7 +11,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Hourly push of website e-mail contacts to Klaviyo (M6-S10) — see EmailContactKlaviyoSync.
+ * Hourly push of our e-mail addresses to Klaviyo (M6-S10, M6-S19) — see EmailContactKlaviyoSync.
  * Unique (one run at a time); a network error, 429 or 5xx throws and the run is retried; nothing is
  * marked as sent for a batch Klaviyo did not accept. Logs counts only, never e-mails.
  */
@@ -33,7 +33,7 @@ class SyncEmailContactsToKlaviyo implements ShouldBeUnique, ShouldQueue
     {
         $result = $sync->run();
         if ($result === null) {
-            Log::info('Klaviyo sync skipped: KLAVIYO_PRIVATE_KEY / KLAVIYO_LIST_ID not set.');
+            Log::info('Klaviyo sync skipped: KLAVIYO_PRIVATE_KEY is not set.');
 
             return;
         }

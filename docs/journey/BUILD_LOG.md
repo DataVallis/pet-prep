@@ -8,6 +8,14 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-24 — Vsi stiki na enem mestu, brez enega samega odvečnega maila
+
+**Kaj:** strežnik zna v Klaviyo prenesti vse e-naslove: s spletne strani in staršev iz aplikacije. Sam naredi sezname in skupine po jeziku, živali in fazi. Prenos je tih, nihče ne dobi pozdravnega maila za nazaj. Deluje, ko David vpiše ključ (*načrt: po objavi nove politike zasebnosti*).
+**Zakaj je pomembno:** novice dobi samo, kdor je vanje privolil. Podatki otrok in imena nikoli ne gredo ven.
+**Kako povedati:**
+- 👩 »Pišemo vam samo, če ste to želeli.«
+- 🛠 »Skupine po jeziku nastanejo same, privolitev pa ostane pogoj za vsako.«
+
 ## 2026-12-23 — Kaj narediš, če kuža poje čokolado?
 
 **Kaj:** otrok na nekaj dni dobi vprašanje iz resničnega življenja: kuža je pojedel čokolado, muca grize lilijo, na sprehodu priteče tuj pes. Izbere odgovor in takoj izve, kaj je prav in zakaj. 24 situacij za psa in muco, vsaka z virom. Starš pa lahko vidi, koliko bi pravi pes te velikosti stal od prihoda ljubljenčka do danes. Tretja novost je dopust: starš ga napove, otrok izbere, kdo bo skrbel za ljubljenčka, in spakira torbo. Vse troje je še za stikalom.
