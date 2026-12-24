@@ -44,11 +44,12 @@
     "nicknamePlaceholder": "e.g. Mia",
     "birthYearLabel": "Year of birth (optional)",
     "birthYearPlaceholder": "e.g. 2016",
+    "birthYearHint": "For children up to 18. If you are trying out a breed yourself, leave the year empty.",
     "privacy": "We don't need an e-mail address or a surname.",
     "privacyDetail": "Your child signs in only with the code you create here.",
     "next": "Next",
     "nicknameInvalid": "Enter a nickname (up to {{max}} characters, no @).",
-    "birthYearInvalid": "The year must be between {{min}} and {{max}}.",
+    "birthYearInvalid": "For children up to 18 (born {{min}}–{{max}}). If you are trying out a breed yourself, leave the year empty.",
     "createErrors": {
       "too_many_children": "A family can have at most 10 children.",
       "invalid_name": "A nickname can only contain letters, numbers, spaces, hyphens, apostrophes and full stops.",

@@ -125,6 +125,8 @@ describe('AddChildScreen', () => {
       expect(screen.getByTestId('child-birth-year').props.accessibilityLabel).toBe(S.birthYearLabel);
       expect(screen.getByTestId('required-legend')).toHaveTextContent('* obvezno polje');
       expect(screen.getByLabelText(S.birthYearLabel)).toBeTruthy();
+      // An adult trying out a breed learns that the year can stay empty (David 2026-12-24).
+      expect(screen.getByTestId('child-birth-year-hint')).toHaveTextContent(/preizkušate sami, pustite letnico prazno/);
       expect(screen.queryByPlaceholderText(/e-pošt/i)).toBeNull();
 
       fireEvent.press(screen.getByText(S.next)); // empty nickname → disabled
@@ -137,7 +139,9 @@ describe('AddChildScreen', () => {
       fireEvent.changeText(screen.getByTestId('child-birth-year'), '1990');
       fireEvent.press(screen.getByText(S.next));
 
-      expect(screen.getByTestId('add-child-error')).toHaveTextContent(S.birthYearInvalid(2008, 2026));
+      expect(screen.getByTestId('add-child-error')).toHaveTextContent(
+        'Za otroke do 18 let (letnik 2008–2026). Če pasmo preizkušate sami, pustite letnico prazno.',
+      );
       expect(createChild).not.toHaveBeenCalled();
     });
 
