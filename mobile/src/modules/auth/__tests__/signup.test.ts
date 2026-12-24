@@ -68,6 +68,12 @@ describe('signupBody', () => {
     });
   });
 
+  it('M6-S19: sends the news consent only when the parent ticked it', () => {
+    expect(signupBody(valid, 'iPhone', undefined)).not.toHaveProperty('news_consent');
+    expect(signupBody({ ...valid, newsConsent: false }, 'iPhone', undefined)).not.toHaveProperty('news_consent');
+    expect(signupBody({ ...valid, newsConsent: true }, 'iPhone', undefined).news_consent).toBe(true);
+  });
+
   it('M5-08: adds the optional acquisition answer; nothing picked = no fields', () => {
     expect(signupBody(valid, 'iPhone', undefined)).not.toHaveProperty('acquisition_source');
     expect(signupBody(valid, 'iPhone', undefined, { source: 'tiktok', detail: 'ignored' })).toMatchObject({ acquisition_source: 'tiktok' });

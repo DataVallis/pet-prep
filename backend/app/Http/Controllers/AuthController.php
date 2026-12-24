@@ -56,6 +56,7 @@ class AuthController extends Controller
      *   fails the sign-up. Stored only while the admin switch »Validation
      *   signals« is »Everyone« (`GET /api/app-features`
      *   `validation_signals_signup`); otherwise ignored.
+     * - Optional `news_consent` (M6-S19): true = the parent ticked »news by e-mail«.
      *
      * POST /api/register
      */
@@ -70,6 +71,7 @@ class AuthController extends Controller
                 $request->deviceName(),
                 // David 2026-11-22: stored only while the »Validation signals« switch is `everyone`.
                 app(ValidationSignals::class)->signupEnabled() ? $request->acquisitionAnswer() : null,
+                $request->boolean('news_consent'),
             );
         } catch (EmailTakenException $e) {
             // Concurrent sign-up with the same address won the race.
@@ -139,7 +141,8 @@ class AuthController extends Controller
      *
      * Optional `acquisition_source` / `acquisition_detail` (as at
      * `POST /api/register`) are stored only when this call creates the
-     * account; for an existing account they are ignored.
+     * account; for an existing account they are ignored. The same goes for the
+     * optional `news_consent` (M6-S19, news by e-mail).
      *
      * POST /api/auth/social
      *
@@ -158,6 +161,7 @@ class AuthController extends Controller
             $request->deviceName(),
             // David 2026-11-22: stored only while the »Validation signals« switch is `everyone`.
             app(ValidationSignals::class)->signupEnabled() ? $request->acquisitionAnswer() : null,
+            $request->boolean('news_consent'),
         );
 
         $user = $result->user;
@@ -316,6 +320,8 @@ class AuthController extends Controller
              * @var 'friend_family'|'instagram'|'tiktok'|'facebook'|'youtube'|'school_kindergarten'|'search'|'website'|'ad'|'other'|null
              */
             'acquisition_source' => $user->isParent() ? $user->acquisition_source : null,
+            // M6-S19: this parent wants PetPrep news by e-mail (the switch in the settings); a child: false.
+            'news_consent' => $user->isParent() && $user->news_consent_at !== null,
             // David 2026-11-22: the admin switch »Validation signals« is on for this parent's
             // family — only then may the app show the acquisition question, count dashboard opens
             // and show »Dobili smo pravo žival«. Always false for a child.

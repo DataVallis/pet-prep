@@ -10,8 +10,8 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ## 2026-12-24 — Vsi stiki na enem mestu, brez enega samega odvečnega maila
 
-**Kaj:** strežnik zna v Klaviyo prenesti vse e-naslove: s spletne strani in staršev iz aplikacije. Sam naredi sezname in skupine po jeziku, živali in fazi. Prenos je tih, nihče ne dobi pozdravnega maila za nazaj. Deluje, ko David vpiše ključ (*načrt: po objavi nove politike zasebnosti*).
-**Zakaj je pomembno:** novice dobi samo, kdor je vanje privolil. Podatki otrok in imena nikoli ne gredo ven.
+**Kaj:** v Klaviyo gredo samo ljudje, ki želijo novice: s spletne strani ali iz aplikacije, kjer je ob registraciji nova neobvezna kljukica in v Nadzoru stikalo. Strežnik sam naredi sezname in skupine po jeziku, živali in fazi. Prenos je tih, nihče ne dobi pozdravnega maila za nazaj. Deluje, ko David vpiše ključ (*načrt: po objavi nove politike zasebnosti*).
+**Zakaj je pomembno:** novice dobi samo, kdor je vanje privolil, in odjava velja povsod. Podatki otrok in imena nikoli ne gredo ven.
 **Kako povedati:**
 - 👩 »Pišemo vam samo, če ste to želeli.«
 - 🛠 »Skupine po jeziku nastanejo same, privolitev pa ostane pogoj za vsako.«

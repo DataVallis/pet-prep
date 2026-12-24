@@ -432,5 +432,11 @@
       "offline": "No connection. Try again when you're back online.",
       "failed": "Couldn't send. Please try again."
     }
+  },
+  "news": {
+    "title": "News by e-mail",
+    "label": "I'd like PetPrep news, tips and offers.",
+    "hint": "You can unsubscribe at any time, here or with the link in every e-mail.",
+    "saveError": "The change wasn't saved. Please try again."
   }
 }

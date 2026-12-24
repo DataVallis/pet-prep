@@ -11,7 +11,7 @@ use Illuminate\Validation\Validator;
 
 /**
  * PATCH /api/parent/settings — a partial body (VALIDATION_PLAN §4.1, David 2026-11-21): the family
- * timezone and / or the one-time »Kje ste izvedeli za PetPrep?« answer. PUT keeps
+ * timezone, the consent to news by e-mail and / or the one-time »Kje ste izvedeli za PetPrep?« answer. PUT keeps
  * UpdateParentSettingsRequest (timezone only, required).
  */
 class PatchParentSettingsRequest extends FormRequest
@@ -43,15 +43,17 @@ class PatchParentSettingsRequest extends FormRequest
     {
         return [
             // IANA identifier, case-sensitive (e.g. "Europe/Ljubljana"). Optional; required only
-            // when the body carries no acquisition field (after(); static `sometimes` so the
+            // when the body carries no other field (after(); static `sometimes` so the
             // OpenAPI type shows it optional).
             'timezone' => ['sometimes', 'string', 'timezone:all'],
+            // Consent to PetPrep news by e-mail (M6-S19): true = give, false = withdraw.
+            'news_consent' => ['sometimes', 'boolean'],
             ...$this->acquisitionRules(),
         ];
     }
 
     /**
-     * A body with neither a timezone nor an acquisition field → `timezone` required (as PUT).
+     * A body with neither a timezone, a news consent nor an acquisition field → `timezone` required (as PUT).
      *
      * @return array<int, callable>
      */
@@ -59,7 +61,7 @@ class PatchParentSettingsRequest extends FormRequest
     {
         return [
             function (Validator $validator): void {
-                if (! $this->has('timezone') && ! $this->sentAcquisition()) {
+                if (! $this->has('timezone') && ! $this->has('news_consent') && ! $this->sentAcquisition()) {
                     $validator->errors()->add('timezone', __('validation.required', ['attribute' => 'timezone']));
                 }
             },

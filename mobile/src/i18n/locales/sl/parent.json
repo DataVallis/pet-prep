@@ -436,5 +436,11 @@
       "offline": "Ni povezave. Poskusite znova, ko boste spet na spletu.",
       "failed": "Pošiljanje ni uspelo. Poskusite znova."
     }
+  },
+  "news": {
+    "title": "Novice po e-pošti",
+    "label": "Želim prejemati novice, nasvete in ponudbe PetPrep.",
+    "hint": "Odjavite se lahko kadar koli, tukaj ali s povezavo v vsakem sporočilu.",
+    "saveError": "Sprememba ni shranjena. Poskusite znova."
   }
 }

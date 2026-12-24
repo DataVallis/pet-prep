@@ -107,8 +107,8 @@ class KlaviyoClient
      * consented: Klaviyo then sends no confirmation e-mail and skips the list's »Added to list«
      * flows, so nobody gets a welcome e-mail days after signing up (David 2026-12-24).
      *
-     * Klaviyo lifts an earlier unsubscribe on this call: never pass an address blockedFromMarketing()
-     * reports as blocked.
+     * Klaviyo lifts an earlier unsubscribe on this call: pass an address blockedFromMarketing() reports
+     * only with a consent the person gave AFTER they left.
      *
      * @param  array<string, Carbon>  $consentedAt  e-mail => time of the consent (in the past)
      */
@@ -125,7 +125,7 @@ class KlaviyoClient
             'data' => [
                 'type' => 'profile-subscription-bulk-create-job',
                 'attributes' => [
-                    'custom_source' => 'PetPrep website (server sync)',
+                    'custom_source' => 'PetPrep (server sync)',
                     'historical_import' => true,
                     'profiles' => ['data' => $profiles],
                 ],
@@ -137,10 +137,11 @@ class KlaviyoClient
     /**
      * Addresses (lower case) Klaviyo must NOT get a subscription for: unsubscribed, suppressed, or in
      * any state other than »subscribed« / »never subscribed«. An address without a profile is absent.
-     * The value says whether the person really left (true) or is only waiting, e.g. for a confirmation.
+     * The value is the time the person left (now when unknown, or when the address bounces or complained
+     * and no later consent may bring it back); null = only waiting, e.g. for a confirmation.
      *
      * @param  list<string>  $emails  at most BATCH
-     * @return array<string, bool>
+     * @return array<string, Carbon|null>
      */
     public function blockedFromMarketing(array $emails): array
     {
@@ -152,7 +153,14 @@ class KlaviyoClient
             $consent = strtoupper((string) data_get($m, 'consent', ''));
             $suppressed = ! empty(data_get($m, 'suppression')) || ! empty(data_get($m, 'list_suppressions'));
             if ($email !== '' && ($suppressed || ! in_array($consent, ['', 'SUBSCRIBED', 'NEVER_SUBSCRIBED'], true))) {
-                $out[$email] = $suppressed || $consent === 'UNSUBSCRIBED';
+                $final = collect([...(array) data_get($m, 'suppression', []), ...(array) data_get($m, 'list_suppressions', [])])->pluck('reason')
+                    ->intersect(['HARD_BOUNCE', 'INVALID_EMAIL', 'SPAM_COMPLAINT'])->isNotEmpty();
+                $changed = data_get($m, 'consent_timestamp') ?? data_get($m, 'last_updated');
+                $out[$email] = match (true) {
+                    ! $suppressed && $consent !== 'UNSUBSCRIBED' => null,
+                    $final => now(),
+                    default => $this->suppressionTime($p) ?? ($changed ? Carbon::parse($changed, 'UTC') : now()),
+                };
             }
         });
 
@@ -178,7 +186,7 @@ class KlaviyoClient
             $this->each('profiles', ['filter' => $filter, 'additional-fields[profile]' => 'subscriptions', 'page[size]' => 100], function (array $p) use (&$out) {
                 $email = strtolower((string) data_get($p, 'attributes.email'));
                 $time = $this->suppressionTime($p);
-                if ($email !== '' && $time !== null && (! isset($out[$email]) || $time->lt($out[$email]))) {
+                if ($email !== '' && $time !== null && (! isset($out[$email]) || $time->gt($out[$email]))) {
                     $out[$email] = $time;
                 }
             });
@@ -263,7 +271,7 @@ class KlaviyoClient
             }
         }
 
-        return $times === [] ? null : collect($times)->sort()->first()->utc();
+        return $times === [] ? null : collect($times)->sort()->last()->utc();
     }
 
     private function request(): PendingRequest

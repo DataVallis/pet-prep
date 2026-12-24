@@ -927,7 +927,7 @@ return [
     ],
     'klaviyo_stop' => [
         'label' => 'Do not send to Klaviyo',
-        'description' => 'Deletes this parent\'s profile in Klaviyo and never sends the address there again. The app account stays as it is. Only a new sign-up on the website lifts this.',
+        'description' => 'Deletes this parent\'s profile in Klaviyo and never sends the address there again. The app account stays as it is. Only a new sign-up on the website or a new consent in the app lifts this.',
     ],
     'partner_inquiries' => [
         'discord' => [

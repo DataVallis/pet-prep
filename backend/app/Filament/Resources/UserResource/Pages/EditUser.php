@@ -54,10 +54,13 @@ class EditUser extends EditRecord
                 ->icon('heroicon-o-no-symbol')
                 ->color('gray')
                 ->visible(fn (User $record): bool => (bool) auth()->user()?->is_superadmin && $record->isParent() && filled($record->email)
-                    && ! KlaviyoProfile::where('email', User::normalizeEmail($record->email))->whereNotNull('excluded_at')->exists())
+                    && $record->klaviyo_opted_out_at === null)
                 ->requiresConfirmation()
                 ->modalDescription(__('admin.klaviyo_stop.description'))
-                ->action(fn (User $record) => KlaviyoProfile::exclude($record->email)),
+                ->action(function (User $record): void {
+                    KlaviyoProfile::exclude($record->email);
+                    $record->refresh();
+                }),
             Actions\Action::make('deleteFamily')
                 ->label('Delete family')
                 ->icon('heroicon-o-trash')

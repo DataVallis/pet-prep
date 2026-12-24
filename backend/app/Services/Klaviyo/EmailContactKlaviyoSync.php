@@ -6,6 +6,7 @@ use App\Jobs\DeleteKlaviyoProfile;
 use App\Models\EmailContact;
 use App\Models\KlaviyoObject;
 use App\Models\KlaviyoProfile;
+use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
@@ -13,18 +14,18 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 /**
- * All our e-mail addresses → Klaviyo (M6-S10, M6-S19; David 2026-12-24 »da vse sinhronizira«). One run:
+ * Everyone who agreed to news → Klaviyo (M6-S10, M6-S19; David 2026-12-24). One run:
  *
  * 1. **Orphans:** an address we sent that KlaviyoAudience no longer allows (account deleted, e-mail
  *    changed, family marked internal, objection) → its Klaviyo profile is deleted.
  * 2. **Lists** are created or found (KlaviyoCatalog); no list id has to be configured.
  * 3. **Unsubscribes:** every address Klaviyo suppressed since the last run (minus 2 h overlap) gets
- *    `unsubscribed_at` here. Cursor in the cache, moved only after a complete pull; without it the whole history. An
+ *    `unsubscribed_at` here and loses the consent given in the app. Cursor in the cache, moved only after a complete pull; without it the whole history. An
  *    unsubscribe seen while subscribing is written down here too.
- * 4. **Push:** every contact and app parent (KlaviyoAudience) whose payload hash changed. Everyone gets
- *    a profile with properties; only a person with a website consent is subscribed, once per list, as a
- *    historical import — Klaviyo sends nothing (David 2026-12-24) — and never when they
- *    unsubscribed here or in Klaviyo.
+ * 4. **Push:** every address of KlaviyoAudience whose payload hash changed: the profile with its
+ *    properties, then the subscription, once per list, as a historical import — Klaviyo sends nothing
+ *    (David 2026-12-24) — and never after an unsubscribe here or in Klaviyo, unless the parent said
+ *    yes in the app AFTER it.
  * 5. **Segments** that are still missing are created.
  *
  * A single address the profile import refuses (400 / 422) is logged (status + codes, no e-mail) and
@@ -90,7 +91,8 @@ class EmailContactKlaviyoSync
             $emails = $emails->values();
             $states = KlaviyoProfile::whereIn('email', $emails)->get()->keyBy('email');
             $changed = $this->audience->profiles($emails)
-                ->reject(fn (array $p, string $email) => $states->get($email)?->payload_hash === $this->hash($p))
+                ->reject(fn (array $p, string $email) => $states->get($email)?->payload_hash === $this->hash($p)
+                    || ($p['unsubscribed'] && $states->get($email)?->payload_hash === null)) // left before we ever sent them
                 ->take($left);
             $left -= $changed->count();
 
@@ -104,7 +106,7 @@ class EmailContactKlaviyoSync
     }
 
     /**
-     * @param  Collection<string, array{properties: array<string, mixed>, lists: array<string, Carbon>, unsubscribed: bool}>  $batch
+     * @param  Collection<string, array{properties: array<string, mixed>, lists: array<string, Carbon>, unsubscribed: bool, app_consent_at: Carbon|null}>  $batch
      * @param  Collection<string, KlaviyoProfile>  $states
      * @param  array<string, string>  $lists
      * @param  array{deleted: int, unsubscribed: int, updated: int, subscribed: int, skipped: int, segments: int}  $counts
@@ -128,10 +130,13 @@ class EmailContactKlaviyoSync
         $subscribed = [];
         if ($pending->isNotEmpty()) {
             $blocked = $this->klaviyo->blockedFromMarketing($pending->keys()->all());
+            $blocked = array_filter($blocked, fn (?Carbon $left, string $email) => $left === null || ! $batch[$email]['app_consent_at']?->gt($left), ARRAY_FILTER_USE_BOTH);
             // Remembered here, so a deleted profile or another Klaviyo account never brings them back.
-            $counts['unsubscribed'] += EmailContact::whereIn('email', array_keys(array_filter($blocked)))->whereNull('unsubscribed_at')->update(['unsubscribed_at' => now()]);
+            foreach (array_filter($blocked) as $email => $left) {
+                $counts['unsubscribed'] += $this->markLeft($email, $left);
+            }
             foreach ($lists as $purpose => $listId) {
-                $consents = $pending->reject(fn (array $l, string $email) => isset($blocked[$email]))
+                $consents = $pending->reject(fn (array $l, string $email) => array_key_exists($email, $blocked))
                     ->map(fn (array $l) => $l[$purpose] ?? null)->filter()->all();
                 if ($consents !== []) {
                     $this->klaviyo->subscribe($listId, $consents);
@@ -156,7 +161,7 @@ class EmailContactKlaviyoSync
      * Imports the profiles. One address Klaviyo does not accept must not hold back the other 99: a
      * refused batch is halved until the bad address stands alone.
      *
-     * @param  Collection<string, array{properties: array<string, mixed>, lists: array<string, Carbon>, unsubscribed: bool}>  $batch
+     * @param  Collection<string, array{properties: array<string, mixed>, lists: array<string, Carbon>, unsubscribed: bool, app_consent_at: Carbon|null}>  $batch
      * @return array<string, KlaviyoException> the refused addresses
      */
     private function import(Collection $batch): array
@@ -177,7 +182,7 @@ class EmailContactKlaviyoSync
         }
     }
 
-    /** @param  array{properties: array<string, mixed>, lists: array<string, Carbon>, unsubscribed: bool}  $profile */
+    /** @param  array{properties: array<string, mixed>, lists: array<string, Carbon>, unsubscribed: bool, app_consent_at: Carbon|null}  $profile */
     private function hash(array $profile): string
     {
         return hash('sha256', (string) json_encode([$profile['properties'], array_keys($profile['lists'])]));
@@ -187,7 +192,7 @@ class EmailContactKlaviyoSync
     private function emails(): Collection
     {
         return EmailContact::orderBy('id')->pluck('email')
-            ->merge($this->audience->parents()->orderBy('id')->pluck('email')->map(fn (string $e) => strtolower($e)))
+            ->merge($this->audience->parents()->whereNotNull('news_consent_at')->orderBy('id')->pluck('email')->map(fn (string $e) => strtolower($e)))
             ->unique()->values();
     }
 
@@ -213,12 +218,21 @@ class EmailContactKlaviyoSync
         return $deleted;
     }
 
-    /** @return list<string> languages that occur on the website sign-ups and app devices */
+    /** @return list<string> languages of the website consents and of the parents who said yes in the app */
     private function languages(): array
     {
-        return DB::table('email_signups')->whereNotNull('locale')->distinct()->pluck('locale')
-            ->merge(DB::table('device_push_tokens')->whereNotNull('locale')->distinct()->pluck('locale'))
+        return DB::table('email_signups')->whereIn('consent_version', EmailContact::CONSENT_VERSIONS)->whereNotNull('locale')->distinct()->pluck('locale')
+            ->merge(DB::table('device_push_tokens')->whereNotNull('locale')
+                ->whereIn('user_id', User::whereNotNull('news_consent_at')->select('id'))->distinct()->pluck('locale'))
             ->unique()->values()->all();
+    }
+
+    /** Unsubscribed in Klaviyo: no older consent, on the website or in the app, counts any more. */
+    private function markLeft(string $email, Carbon $at): int
+    {
+        User::whereRaw('lower(email) = ?', [$email])->where('news_consent_at', '<=', $at)->update(['news_consent_at' => null, 'news_consent_version' => null]);
+
+        return EmailContact::where('email', $email)->whereNull('unsubscribed_at')->update(['unsubscribed_at' => $at]);
     }
 
     /** @param  list<string>  $listIds */
@@ -231,7 +245,7 @@ class EmailContactKlaviyoSync
 
         $count = 0;
         foreach ($this->klaviyo->suppressedSince($since, $listIds) as $email => $at) {
-            $count += EmailContact::where('email', $email)->whereNull('unsubscribed_at')->update(['unsubscribed_at' => $at]);
+            $count += $this->markLeft($email, $at);
         }
         Cache::forever(self::CURSOR_KEY, $startedAt->toIso8601String());
 

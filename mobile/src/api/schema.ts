@@ -293,6 +293,7 @@ export interface paths {
          *       fails the sign-up. Stored only while the admin switch »Validation
          *       signals« is »Everyone« (`GET /api/app-features`
          *       `validation_signals_signup`); otherwise ignored.
+         *     - Optional `news_consent` (M6-S19): true = the parent ticked »news by e-mail«.
          *
          *     POST /api/register
          */
@@ -337,7 +338,8 @@ export interface paths {
          *
          *     Optional `acquisition_source` / `acquisition_detail` (as at
          *     `POST /api/register`) are stored only when this call creates the
-         *     account; for an existing account they are ignored.
+         *     account; for an existing account they are ignored. The same goes for the
+         *     optional `news_consent` (M6-S19, news by e-mail).
          *
          *     POST /api/auth/social
          */
@@ -2345,7 +2347,9 @@ export interface paths {
          *       the question existed. Once set, they are ignored (still 200); an
          *       unknown value is ignored too (never a 422). `detail` is kept only with
          *       `other` / `ad`, trimmed, at most 60 characters.
-         *     - `timezone` is required only when the body carries no acquisition field.
+         *     - `news_consent` (M6-S19): true = send me PetPrep news by e-mail, false =
+         *       withdraw (also older news sign-ups of this address on the website).
+         *     - `timezone` is required only when the body carries no other field.
          *     - The answer is ignored (200) while the admin switch »Validation
          *       signals« is off for this parent's family.
          *     - Order: the answer is stored FIRST, then the timezone — a 422
@@ -4130,16 +4134,18 @@ export interface components {
         /**
          * PatchParentSettingsRequest
          * @description PATCH /api/parent/settings — a partial body (VALIDATION_PLAN §4.1, David 2026-11-21): the family
-         *     timezone and / or the one-time »Kje ste izvedeli za PetPrep?« answer. PUT keeps
+         *     timezone, the consent to news by e-mail and / or the one-time »Kje ste izvedeli za PetPrep?« answer. PUT keeps
          *     UpdateParentSettingsRequest (timezone only, required).
          */
         PatchParentSettingsRequest: {
             /**
              * @description IANA identifier, case-sensitive (e.g. "Europe/Ljubljana"). Optional; required only
-             *     when the body carries no acquisition field (after(); static `sometimes` so the
+             *     when the body carries no other field (after(); static `sometimes` so the
              *     OpenAPI type shows it optional).
              */
             timezone?: string;
+            /** @description Consent to PetPrep news by e-mail (M6-S19): true = give, false = withdraw. */
+            news_consent?: boolean;
             /**
              * @description »Kje ste izvedeli za PetPrep?« — optional; an unknown value is stored as null (never a 422).
              * @enum {string|null}
@@ -4481,6 +4487,8 @@ export interface components {
             /** @enum {unknown} */
             accept_terms: "yes" | "on" | "1" | 1 | "true" | true;
             device_name?: string | null;
+            /** @description Optional consent to PetPrep news by e-mail (M6-S19); left out or false = no consent. */
+            news_consent?: boolean | null;
             /**
              * @description »Kje ste izvedeli za PetPrep?« — optional; an unknown value is stored as null (never a 422).
              * @enum {string|null}
@@ -4640,6 +4648,8 @@ export interface components {
              */
             locale?: "en" | "sl" | "de" | null;
             device_name?: string | null;
+            /** @description Optional consent to PetPrep news by e-mail (M6-S19), used only when this call creates the account; left out or false = no consent. */
+            news_consent?: boolean | null;
             /**
              * @description »Kje ste izvedeli za PetPrep?« — optional; an unknown value is stored as null (never a 422).
              * @enum {string|null}
@@ -5625,6 +5635,8 @@ export interface operations {
                          * @enum {string|null}
                          */
                         acquisition_source: "friend_family" | "instagram" | "tiktok" | "facebook" | "youtube" | "school_kindergarten" | "search" | "website" | "ad" | "other" | null;
+                        /** @description M6-S19: this parent wants PetPrep news by e-mail (the switch in the settings); a child: false. */
+                        news_consent: boolean;
                         validation_signals: boolean;
                         real_pet: boolean;
                     };
@@ -39377,6 +39389,8 @@ export interface operations {
                              * @enum {string|null}
                              */
                             acquisition_source: "friend_family" | "instagram" | "tiktok" | "facebook" | "youtube" | "school_kindergarten" | "search" | "website" | "ad" | "other" | null;
+                            /** @description Consent to news by e-mail given in the app (M6-S19). */
+                            news_consent: boolean;
                         };
                     };
                 };

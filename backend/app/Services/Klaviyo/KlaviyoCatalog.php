@@ -13,9 +13,8 @@ use Illuminate\Support\Sleep;
  * David reads them in Klaviyo.
  *
  * - **Lists hold only people who consented to marketing** (one list per purpose).
- * - **Segments** slice the profiles by property (language, animal, source, stage). Klaviyo also sends a
- *   campaign to »never subscribed« profiles, so every segment meant for sending REQUIRES the
- *   subscribed status; the two that do not are named accordingly.
+ * - **Segments** slice them by property (language, animal, source, stage). Klaviyo also sends a campaign
+ *   to »never subscribed« profiles, so every segment REQUIRES the subscribed status.
  *
  * An object is looked up by name once (adopted when it exists), then only its id is used: a rename in
  * Klaviyo stays, a segment deleted there is not made again; a deleted list is, because contacts need it.
@@ -59,7 +58,7 @@ class KlaviyoCatalog
             KlaviyoObject::updateOrCreate(['kind' => 'list', 'key' => $key], ['klaviyo_id' => $ids[$key]]);
             if ($row !== null) {
                 // The old list is gone: offer its people to the new one.
-                DB::update('UPDATE klaviyo_profiles SET payload_hash = NULL, lists = lists - ?::text WHERE jsonb_exists(lists, ?)', [$key, $key]);
+                DB::update('UPDATE klaviyo_profiles SET payload_hash = ?, lists = lists - ?::text WHERE jsonb_exists(lists, ?)', ['', $key, $key]);
             }
         }
 
@@ -103,7 +102,9 @@ class KlaviyoCatalog
      */
     public static function segments(array $languages): array
     {
-        $subscribed = self::consent('subscribed');
+        $subscribed = ['type' => 'profile-marketing-consent', 'consent' => [
+            'channel' => 'email', 'can_receive_marketing' => true, 'consent_status' => ['subscription' => 'subscribed'],
+        ]];
         $out = ['subscribers' => ['name' => 'PetPrep · Vsi naročniki', 'conditions' => [$subscribed]]];
         foreach (array_intersect(WebsiteLocale::ALL, $languages) as $locale) {
             $out['language_'.$locale] = ['name' => 'PetPrep · Jezik '.strtoupper($locale), 'conditions' => [$subscribed, self::text('petprep_language', $locale)]];
@@ -118,17 +119,7 @@ class KlaviyoCatalog
             'stage_app' => ['name' => 'PetPrep · Faza: v aplikaciji, brez nakupa', 'conditions' => [$subscribed, self::text('petprep_stage', 'app')]],
             'stage_trial' => ['name' => 'PetPrep · Faza: preizkus', 'conditions' => [$subscribed, self::text('petprep_stage', 'trial')]],
             'stage_customer' => ['name' => 'PetPrep · Faza: kupec', 'conditions' => [$subscribed, self::text('petprep_stage', 'customer')]],
-            'app_no_consent' => ['name' => 'PetPrep · Starši iz aplikacije BREZ privolitve (ne pošiljaj)', 'conditions' => [self::consent('never_subscribed'), self::flag('petprep_app_parent')]],
-            'notify_real_pet' => ['name' => 'PetPrep · Obvesti: Moj pravi ljubljenček (samo to obvestilo)', 'conditions' => [self::consent('any'), self::flag('petprep_notify_real_pet')]],
         ];
-    }
-
-    /** @return array<string, mixed> */
-    private static function consent(string $subscription): array
-    {
-        return ['type' => 'profile-marketing-consent', 'consent' => [
-            'channel' => 'email', 'can_receive_marketing' => true, 'consent_status' => ['subscription' => $subscription],
-        ]];
     }
 
     /** @return array<string, mixed> */
@@ -141,12 +132,6 @@ class KlaviyoCatalog
     private static function contains(string $property, string $value): array
     {
         return self::property($property, ['type' => 'list', 'operator' => 'contains', 'value' => $value]);
-    }
-
-    /** @return array<string, mixed> */
-    private static function flag(string $property): array
-    {
-        return self::property($property, ['type' => 'boolean', 'operator' => 'equals', 'value' => true]);
     }
 
     /**

@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Schema;
  *    admin to be erased, or objected: nothing from before that moment is ever sent). A sent address that
  *    may not be there any more is an orphan: its Klaviyo profile is deleted.
  *  - users.klaviyo_opted_out_at: the objection of a parent, on the account, so it survives a changed e-mail.
+ *  - users.news_consent_at / _version: the parent's consent to news, given in the app (NewsConsentService).
  *  - klaviyo_objects: ids of the lists and segments the sync created (or adopted by name), so a
  *    rename or a deletion David makes in Klaviyo is respected.
  */
@@ -33,6 +34,8 @@ return new class extends Migration
 
         Schema::table('users', function (Blueprint $table) {
             $table->timestamp('klaviyo_opted_out_at')->nullable();
+            $table->timestamp('news_consent_at')->nullable();
+            $table->string('news_consent_version', 16)->nullable();
         });
 
         Schema::create('klaviyo_objects', function (Blueprint $table) {
@@ -49,7 +52,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('klaviyo_opted_out_at');
+            $table->dropColumn(['klaviyo_opted_out_at', 'news_consent_at', 'news_consent_version']);
         });
         Schema::dropIfExists('klaviyo_objects');
         Schema::dropIfExists('klaviyo_profiles');

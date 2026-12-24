@@ -926,7 +926,7 @@ return [
     ],
     'klaviyo_stop' => [
         'label' => 'Ne pošiljaj v Klaviyo',
-        'description' => 'V Klaviyu izbriše profil tega starša in naslova tja ne pošlje nikoli več. Račun v aplikaciji ostane. To prekliče samo nova prijava na spletni strani.',
+        'description' => 'V Klaviyu izbriše profil tega starša in naslova tja ne pošlje nikoli več. Račun v aplikaciji ostane. To prekliče samo nova prijava na spletni strani ali nova privolitev v aplikaciji.',
     ],
     'partner_inquiries' => [
         'discord' => [

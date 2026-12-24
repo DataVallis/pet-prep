@@ -70,6 +70,8 @@ export interface UserResponse extends SessionUser {
   validation_signals?: AuthUserBody['validation_signals'];
   /** M6-P03: admin switch »Moj pravi ljubljenček« on for the user's family. Missing (older server) = off. */
   real_pet?: boolean;
+  /** M6-S19: the parent wants PetPrep news by e-mail. Missing = an older server (then no switch). */
+  news_consent?: AuthUserBody['news_consent'];
 }
 
 /** M6-P03 bodies of »Moj pravi ljubljenček« writes (PHASE2_SPEC §6). */
@@ -1626,6 +1628,10 @@ export const api = {
    */
   updateAcquisitionSource: (body: AcquisitionFields) =>
     apiRequest<UpdateAcquisitionResponse>('/api/parent/settings', { method: 'PATCH', body: { ...body } }),
+
+  /** PATCH /api/parent/settings {news_consent} (M6-S19) — give or withdraw the consent to news by e-mail. */
+  updateNewsConsent: (consent: boolean) =>
+    apiRequest<UpdateAcquisitionResponse>('/api/parent/settings', { method: 'PATCH', body: { news_consent: consent } }),
 
   /**
    * GET /api/app-features (public, M5-08 switch) — `validation_signals_signup`. Anonymous, bounded (5 s),

@@ -39,12 +39,13 @@ class ParentRegistrationService
         string $timezone,
         string $deviceName,
         ?AcquisitionAnswer $acquisition = null,
+        bool $newsConsent = false,
     ): array {
         $email = User::normalizeEmail($email);
         $termsVersion = (string) config('legal.terms_version', '2026-12-28');
 
         try {
-            return DB::transaction(function () use ($name, $email, $password, $timezone, $deviceName, $termsVersion, $acquisition): array {
+            return DB::transaction(function () use ($name, $email, $password, $timezone, $deviceName, $termsVersion, $acquisition, $newsConsent): array {
                 $user = new User;
                 $user->forceFill([
                     'name' => $name,
@@ -56,6 +57,8 @@ class ParentRegistrationService
                     'terms_accepted_at' => now(),
                     // Which legal texts were accepted (texts still pending).
                     'terms_version' => $termsVersion,
+                    // M6-S19: the optional, unticked box »news by e-mail«.
+                    ...NewsConsentService::columns($newsConsent),
                 ]);
                 if ($acquisition !== null) {
                     $user->forceFill($acquisition->columns());

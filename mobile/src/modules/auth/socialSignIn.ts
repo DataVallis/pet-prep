@@ -76,6 +76,8 @@ export function socialSignInBody(
     deviceName: string;
     /** M5-08: the optional answer from the terms sheet (server uses it only for a NEW account). */
     acquisition?: AcquisitionChoice | null;
+    /** M6-S19: the optional news box on the same sheet (server uses it only for a NEW account). */
+    newsConsent?: boolean;
   },
 ): SocialSignInRequest {
   return {
@@ -86,6 +88,7 @@ export function socialSignInBody(
     ...(credential.name ? { name: credential.name } : {}),
     timezone: options.timezone ?? FALLBACK_TIMEZONE,
     ...(options.termsAccepted ? { terms_accepted: true } : {}),
+    ...(options.newsConsent ? { news_consent: true } : {}),
     device_name: options.deviceName,
   };
 }
@@ -147,8 +150,9 @@ export async function performSocialSignIn(
   termsAccepted: boolean,
   deps: SocialSignInDeps = defaultDeps,
   acquisition: AcquisitionChoice | null = null,
+  newsConsent = false,
 ): Promise<{ session: SignInPayload; created: boolean }> {
-  const body = socialSignInBody(credential, { termsAccepted, timezone: deps.timezone(), deviceName: deps.device(), acquisition });
+  const body = socialSignInBody(credential, { termsAccepted, timezone: deps.timezone(), deviceName: deps.device(), acquisition, newsConsent });
   let response: SocialSignInResponse;
   try {
     response = await deps.request(body);
@@ -182,9 +186,10 @@ async function settle(
   termsAccepted: boolean,
   deps: SocialSignInDeps,
   acquisition: AcquisitionChoice | null = null,
+  newsConsent = false,
 ): Promise<SocialSignInOutcome> {
   try {
-    const { session, created } = await performSocialSignIn(credential, termsAccepted, deps, acquisition);
+    const { session, created } = await performSocialSignIn(credential, termsAccepted, deps, acquisition, newsConsent);
     return { kind: 'signed_in', session, created };
   } catch (err) {
     if (!termsAccepted && isTermsRequired(err)) return { kind: 'terms_required', credential };
@@ -206,12 +211,13 @@ export async function startSocialSignIn(provider: SocialProvider, deps: SocialSi
 
 /**
  * After the parent accepted the terms: the same ID token again, with `terms_accepted: true` and the
- * optional M5-08 acquisition answer from the sheet. Never throws.
+ * optional M5-08 acquisition answer and M6-S19 news consent from the sheet. Never throws.
  */
 export function completeSocialSignUp(
   credential: ProviderCredential,
   deps: SocialSignInDeps = defaultDeps,
   acquisition: AcquisitionChoice | null = null,
+  newsConsent = false,
 ): Promise<SocialSignInOutcome> {
-  return settle(credential, true, deps, acquisition);
+  return settle(credential, true, deps, acquisition, newsConsent);
 }

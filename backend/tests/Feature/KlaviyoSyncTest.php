@@ -17,6 +17,7 @@ use App\Services\Klaviyo\EmailContactKlaviyoSync;
 use App\Services\Klaviyo\KlaviyoCatalog;
 use App\Services\Klaviyo\KlaviyoClient;
 use App\Services\Klaviyo\KlaviyoException;
+use App\Services\NewsConsentService;
 use App\Services\Validation\Phase2InterestService;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Http\Client\ConnectionException;
@@ -27,13 +28,14 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Sleep;
+use Laravel\Sanctum\Sanctum;
 use Livewire\Livewire;
 
 /*
 |--------------------------------------------------------------------------
 | M6-S10 + M6-S19 — all our e-mails → Klaviyo (hourly job)
 |--------------------------------------------------------------------------
-| Everyone (website contacts, app parents) is a profile; only a website consent subscribes, once per
+| Only people who agreed to news (website sign-up, or the box / switch in the app) go there, once per
 | list, as a historical import (no e-mail from Klaviyo) and never after an unsubscribe. Lists and
 | segments are made by the sync. Children, names and internal families never leave. A deleted
 | account or contact is deleted in Klaviyo too.
@@ -100,6 +102,12 @@ function subscribedOn(): array
     ])->all();
 }
 
+/** An app parent who agreed to news in the app. */
+function newsParent(string $email, array $more = []): User
+{
+    return tap(User::factory()->create(['role' => 'parent', 'email' => $email, ...$more]), fn (User $u) => app(NewsConsentService::class)->set($u, true));
+}
+
 function syncKlaviyo(): ?array
 {
     return app(EmailContactKlaviyoSync::class)->run();
@@ -157,26 +165,27 @@ test('each purpose has its own list; a later consent only adds the new list', fu
     expect(subscribedOn())->toBe(['NEWS' => ['both@example.com']]);
 });
 
-test('an app parent is a profile, never subscribed; no child, name or internal family leaves', function () {
+test('an app parent goes only with a consent; no child, name or internal family leaves', function () {
     klaviyoFake();
-    $parent = User::factory()->create(['role' => 'parent', 'email' => 'Mama@Example.com', 'name' => 'Mama Novak']);
+    $parent = newsParent('Mama@Example.com', ['name' => 'Mama Novak']);
+    User::factory()->create(['role' => 'parent', 'email' => 'no-consent@example.com']);
     User::factory()->create(['role' => 'child', 'parent_id' => $parent->id, 'name' => 'Otrok Novak', 'email' => 'otrok@example.com']);
-    $internal = User::factory()->create(['role' => 'parent', 'email' => 'test-family@example.com']);
+    $internal = newsParent('test-family@example.com');
     $internal->family->forceFill(['is_internal' => true])->save();
-    User::factory()->create(['role' => 'parent', 'email' => 'admin@example.com', 'is_superadmin' => true]);
-    User::factory()->create(['role' => 'parent', 'email' => 'apple@example.com', 'password' => null])->forceFill(['email' => null])->save();
+    newsParent('admin@example.com', ['is_superadmin' => true]);
+    newsParent('apple@example.com', ['password' => null])->forceFill(['email' => null])->save();
     DevicePushToken::create(['user_id' => $parent->id, 'expo_push_token' => 'ExponentPushToken[aaaaaaaaaaaaaaaa]', 'platform' => 'ios', 'locale' => 'de', 'last_seen_at' => now()]);
 
-    expect(syncKlaviyo())->toMatchArray(['updated' => 1, 'subscribed' => 0]);
+    expect(syncKlaviyo())->toMatchArray(['updated' => 0, 'subscribed' => 1]);
     expect(array_keys(importedProfiles()))->toBe(['mama@example.com'])
         ->and(importedProfiles()['mama@example.com'])->toMatchArray(['petprep_language' => 'de', 'petprep_sources' => ['app'], 'petprep_app_parent' => true, 'petprep_stage' => 'app'])
         ->and(json_encode(sentTo('bulk')[0]->data()))->not->toContain('Novak')
-        ->and(subscribedOn())->toBe([]);
+        ->and(subscribedOn())->toBe(['NEWS' => ['mama@example.com']]);
 });
 
 test('the stage follows the family: trial, then customer; a SANDBOX purchase does not count', function () {
     klaviyoFake();
-    $parent = User::factory()->create(['role' => 'parent', 'email' => 'kupec@example.com']);
+    $parent = newsParent('kupec@example.com');
     $family = $parent->family;
     $family->forceFill(['trial_claimed_at' => now()])->save();
     $purchase = (new RealPetSubscription)->forceFill(['family_id' => $family->id, 'product_id' => 'x', 'environment' => 'SANDBOX', 'expires_at' => now()->addMonth()]);
@@ -190,16 +199,12 @@ test('the stage follows the family: trial, then customer; a SANDBOX purchase doe
     expect(importedProfiles()['kupec@example.com']['petprep_stage'])->toBe('customer');
 });
 
-test('the app\'s »Obvestite me« is a profile flag, not a subscription', function () {
+test('the app\'s »Obvestite me« is no consent to news: the address does not go', function () {
     klaviyoFake();
-    // The address the parent typed need not be the one of the account; one of a test family does not go.
     app(Phase2InterestService::class)->submit(User::factory()->create(['role' => 'parent', 'email' => 'mama@example.com']), Phase2PriceChoice::cases()[0], true, 'app@example.com');
-    app(Phase2InterestService::class)->submit(tap(User::factory()->create(['role' => 'parent']), fn (User $u) => $u->family->forceFill(['is_internal' => true])->save()), Phase2PriceChoice::cases()[0], true, 'later@example.com');
 
     syncKlaviyo();
-    expect(array_keys(importedProfiles()))->toEqualCanonicalizing(['mama@example.com', 'app@example.com']);
-    expect(importedProfiles()['app@example.com']['petprep_notify_real_pet'])->toBeTrue()
-        ->and(subscribedOn())->toBe([]);
+    expect(sentTo('bulk'))->toBeEmpty();
 });
 
 test('nobody who unsubscribed, here or in Klaviyo, is subscribed again', function () {
@@ -215,7 +220,7 @@ test('nobody who unsubscribed, here or in Klaviyo, is subscribed again', functio
     }
     contactWithSignup('here@example.com', ['unsubscribed_at' => now()->subDay()]);
 
-    expect(syncKlaviyo())->toMatchArray(['updated' => 4, 'subscribed' => 2]);
+    expect(syncKlaviyo())->toMatchArray(['updated' => 3, 'subscribed' => 2]);
     expect(subscribedOn())->toBe(['EARLY' => ['web@example.com', 'fresh@example.com']]);
 
     // Asked once: the next run does not offer them again.
@@ -270,7 +275,7 @@ test('lists are created once, adopted by name, taken from the config, and made a
         ->and(KlaviyoObject::where('kind', 'list')->pluck('klaviyo_id', 'key')->all())->toBe(['newsletter' => 'FOUND']);
 });
 
-test('segments are made once for the languages in use; every one meant for sending requires the subscription', function () {
+test('segments are made once for the languages in use; every one requires the subscription', function () {
     klaviyoFake();
     contactWithSignup('a@example.com');
     contactWithSignup('b@example.com', [], ['locale' => 'de']);
@@ -283,17 +288,13 @@ test('segments are made once for the languages in use; every one meant for sendi
     klaviyoFake();
     expect(syncKlaviyo()['segments'])->toBe(0);
 
-    expect($made)->toHaveCount(13)
+    expect($made)->toHaveCount(11)
         ->and($made->pluck('name'))->toContain('PetPrep · Jezik SL', 'PetPrep · Jezik DE')->not->toContain('PetPrep · Jezik EN');
     foreach ($made as $segment) {
         $groups = $segment['definition']['condition_groups'];
         expect($groups)->each(fn ($g) => $g->conditions->toHaveCount(1)); // groups are ANDed, conditions in a group ORed
         $consent = $groups[0]['conditions'][0]['consent']['consent_status']['subscription'];
-        expect($consent)->toBe(match (true) {
-            str_contains($segment['name'], 'ne pošiljaj') => 'never_subscribed',
-            str_contains($segment['name'], 'samo to obvestilo') => 'any',
-            default => 'subscribed',
-        });
+        expect($consent)->toBe('subscribed');
     }
 });
 
@@ -332,15 +333,15 @@ test('a 429 or a missing scope stops the run for a retry; errors never carry the
 
 test('a deleted account or a changed e-mail deletes the old Klaviyo profile', function () {
     klaviyoFake();
-    $gone = User::factory()->create(['role' => 'parent', 'email' => 'gone@example.com']);
-    $moved = User::factory()->create(['role' => 'parent', 'email' => 'before@example.com']);
+    $gone = newsParent('gone@example.com');
+    $moved = newsParent('before@example.com');
     syncKlaviyo();
 
     app(AccountDeletionService::class)->deleteParentAccount($gone);
     $moved->update(['email' => 'after@example.com']);
     Queue::fake();
     klaviyoFake();
-    expect(syncKlaviyo())->toMatchArray(['deleted' => 2, 'updated' => 1]);
+    expect(syncKlaviyo())->toMatchArray(['deleted' => 2, 'subscribed' => 1]);
 
     Queue::assertPushed(DeleteKlaviyoProfile::class, 2);
     expect(KlaviyoProfile::pluck('email')->all())->toBe(['after@example.com']);
@@ -369,7 +370,7 @@ test('a contact erased by an admin stays out while the app account remains; a ne
 test('an admin can stop sending a parent who objects', function () {
     Queue::fake();
     klaviyoFake();
-    $parent = User::factory()->create(['role' => 'parent', 'email' => 'mama@example.com']);
+    $parent = newsParent('mama@example.com');
     syncKlaviyo();
     $this->actingAs(User::factory()->create(['role' => 'parent', 'is_superadmin' => true]));
 
@@ -381,21 +382,18 @@ test('an admin can stop sending a parent who objects', function () {
     expect(sentTo('bulk'))->toBeEmpty();
 });
 
-test('withdrawing »Obvestite me« only updates the parent\'s profile', function () {
+test('withdrawing »Obvestite me« leaves the news of the parent alone', function () {
     Queue::fake();
     klaviyoFake();
-    $parent = User::factory()->create(['role' => 'parent', 'email' => 'mama@example.com']);
+    $parent = newsParent('mama@example.com');
     $service = app(Phase2InterestService::class);
     $service->submit($parent, Phase2PriceChoice::cases()[0], true, 'mama@example.com');
-    $this->travel(1)->minute();
     syncKlaviyo();
-    expect(importedProfiles()['mama@example.com']['petprep_notify_real_pet'])->toBeTrue();
 
     $service->withdraw($parent);
-    Queue::assertNotPushed(DeleteKlaviyoProfile::class);
-    klaviyoFake();
     syncKlaviyo();
-    expect(importedProfiles()['mama@example.com']['petprep_notify_real_pet'])->toBeFalse();
+    Queue::assertNotPushed(DeleteKlaviyoProfile::class);
+    expect($parent->fresh()->news_consent_at)->not->toBeNull();
 });
 
 test('--fresh sends everything again but keeps the exclusions', function () {
@@ -463,10 +461,10 @@ test('the command queues the job and is scheduled hourly at :37', function () {
     expect((new SyncEmailContactsToKlaviyo)->timeout)->toBeLessThan((int) config('queue.connections.redis.retry_after'));
 });
 
-test('an objection is not lifted by the app and never revives an older consent', function () {
+test('an objection is not lifted by »Obvestite me« and never revives an older consent', function () {
     Queue::fake();
     klaviyoFake();
-    $parent = User::factory()->create(['role' => 'parent', 'email' => 'mama@example.com']);
+    $parent = newsParent('mama@example.com');
     contactWithSignup('mama@example.com', [], ['purpose' => 'newsletter', 'consent_version' => '2026-11']);
     syncKlaviyo();
     KlaviyoProfile::exclude('mama@example.com');
@@ -483,13 +481,13 @@ test('an objection is not lifted by the app and never revives an older consent',
     klaviyoFake();
     syncKlaviyo();
     expect(subscribedOn())->toBe(['EARLY' => ['mama@example.com']])
-        ->and(importedProfiles()['mama@example.com'])->toMatchArray(['petprep_app_parent' => false, 'petprep_sources' => ['early_access_form'], 'petprep_notify_real_pet' => false]);
+        ->and(importedProfiles()['mama@example.com'])->toMatchArray(['petprep_app_parent' => false, 'petprep_sources' => ['early_access_form']]);
 });
 
 test('an objection survives a changed e-mail', function () {
     Queue::fake();
     klaviyoFake();
-    $parent = User::factory()->create(['role' => 'parent', 'email' => 'mama@example.com']);
+    $parent = newsParent('mama@example.com');
     syncKlaviyo();
     KlaviyoProfile::exclude('mama@example.com');
     $parent->refresh()->update(['email' => 'nova@example.com']);
@@ -517,13 +515,67 @@ test('our own families and superadmins do not leave through a website contact ei
     expect(sentTo('bulk'))->toBeEmpty();
 });
 
-test('a parent registered long ago is a profile without a subscription, also with an unverified address', function () {
-    klaviyoFake();
-    User::factory()->create(['role' => 'parent', 'email' => 'old@example.com', 'email_verified_at' => null])->forceFill(['terms_version' => 'draft-2026-10'])->save();
+test('the consent box at sign-up is optional and stored only when ticked', function () {
+    $body = ['name' => 'Ana', 'password' => 'Varno1Geslo', 'password_confirmation' => 'Varno1Geslo', 'accept_terms' => true];
+    $this->postJson('/api/register', [...$body, 'email' => 'brez@petprep.si'])->assertCreated();
+    $this->postJson('/api/register', [...$body, 'email' => 'ne@petprep.si', 'news_consent' => false])->assertCreated();
+    $this->postJson('/api/register', [...$body, 'email' => 'da@petprep.si', 'news_consent' => true])->assertCreated();
 
-    syncKlaviyo();
-    expect(array_keys(importedProfiles()))->toBe(['old@example.com'])->and(subscribedOn())->toBe([]);
+    expect(User::whereNotNull('news_consent_at')->pluck('news_consent_version', 'email')->all())->toBe(['da@petprep.si' => NewsConsentService::VERSION]);
 });
+
+test('a parent changes the consent in the settings; no means no news at all, yes works again', function () {
+    Queue::fake();
+    klaviyoFake();
+    $parent = User::factory()->create(['role' => 'parent', 'email' => 'mama@example.com']);
+    contactWithSignup('mama@example.com');
+    Sanctum::actingAs($parent, ['parent']);
+    $this->getJson('/api/user')->assertOk()->assertJsonPath('news_consent', false);
+
+    $this->patchJson('/api/parent/settings', ['news_consent' => true])->assertOk()->assertJsonPath('settings.news_consent', true);
+    syncKlaviyo();
+    expect(subscribedOn())->toBe(['EARLY' => ['mama@example.com'], 'NEWS' => ['mama@example.com']]);
+
+    $this->travel(1)->hour();
+    $this->patchJson('/api/parent/settings', ['news_consent' => false])->assertOk()->assertJsonPath('settings.news_consent', false);
+    Queue::assertPushed(DeleteKlaviyoProfile::class, 1);
+    klaviyoFake();
+    syncKlaviyo();
+    expect(sentTo('bulk'))->toBeEmpty();
+
+    $this->travel(1)->hour();
+    $this->patchJson('/api/parent/settings', ['news_consent' => true])->assertOk();
+    klaviyoFake();
+    syncKlaviyo();
+    expect(subscribedOn())->toBe(['NEWS' => ['mama@example.com']]);
+});
+
+test('a child cannot give the consent', function () {
+    $parent = User::factory()->create(['role' => 'parent']);
+    Sanctum::actingAs($child = User::factory()->create(['role' => 'child', 'parent_id' => $parent->id]), ['child']);
+    $this->patchJson('/api/parent/settings', ['news_consent' => true])->assertForbidden();
+    expect($child->fresh()->news_consent_at)->toBeNull();
+});
+
+test('an unsubscribe in Klaviyo switches the consent in the app off; only a later yes brings the person back', function (string $reason, array $expected) {
+    Queue::fake();
+    klaviyoFake();
+    $parent = newsParent('mama@example.com');
+    contactWithSignup('mama@example.com');
+    syncKlaviyo();
+
+    $this->travel(1)->hour();
+    $left = klaviyoProfile('mama@example.com', ['consent' => 'UNSUBSCRIBED', 'suppression' => [['reason' => $reason, 'timestamp' => now()->toIso8601String()]]]);
+    klaviyoFake(suppressed: [$left], known: [$left]);
+    syncKlaviyo();
+    expect($parent->fresh()->news_consent_at)->toBeNull()->and(subscribedOn())->toBe([]);
+
+    $this->travel(1)->day();
+    app(NewsConsentService::class)->set($parent->refresh(), true);
+    klaviyoFake(known: [$left]);
+    syncKlaviyo();
+    expect(subscribedOn())->toBe($expected);
+})->with([['UNSUBSCRIBE', ['NEWS' => ['mama@example.com']]], ['SPAM_COMPLAINT', []]]);
 
 test('an unsubscribe found in Klaviyo is remembered, also for another Klaviyo account', function () {
     klaviyoFake(known: [klaviyoProfile('left@example.com', ['consent' => 'UNSUBSCRIBED'])]);

@@ -59,6 +59,8 @@ export interface SignupForm {
   password: string;
   passwordRepeat: string;
   acceptTerms: boolean;
+  /** Optional consent to news by e-mail (M6-S19); never ticked in advance. */
+  newsConsent?: boolean;
 }
 
 export type SignupField = 'name' | 'email' | 'password' | 'passwordRepeat' | 'acceptTerms';
@@ -139,6 +141,7 @@ export function signupBody(
     accept_terms: true,
     device_name: deviceName,
   };
+  if (form.newsConsent === true) body.news_consent = true;
   if (timezone !== undefined) body.timezone = timezone;
   // M5-08: never required — nothing picked = the fields are left out (the server stores null).
   return { ...body, ...acquisitionFields(acquisition ?? EMPTY_ACQUISITION) };
