@@ -466,7 +466,7 @@ class PetMediaService
             return false;
         }
 
-        if (! $neverSubmitted && ! $this->resetForNewGeneration($slot, bump: $slot->isServable() || $slot->request_id !== null)) {
+        if (! $neverSubmitted && ! $this->resetForNewGeneration($slot, bump: $slot->isServable() || $slot->request_id !== null, keepQualityRetry: $retry && ! $newImage)) {
             return false; // another worker moved it meanwhile (PR #24 review m7)
         }
 
@@ -1668,9 +1668,15 @@ class PetMediaService
      * Put a finished slot (ready / failed) back to `pending` for a new generation —
      * conditional (`WHERE status NOT IN (pending, running)`), so a slot another
      * worker just claimed is never reset under it (PR #24 review m7).
+     *
+     * `$keepQualityRetry` (QA #1903): an automatic retry of a generation that failed for another
+     * reason (fal error) stays in its quality chain — the clip's ONE quality regeneration is not
+     * given out again. The capped automatic retries always keep it; an explicit Regenerate or a
+     * new reference image starts a new chain.
      */
-    public function resetForNewGeneration(PetMedia $slot, bool $bump, ?int $autoRetryBelow = null, ?int $variantBelow = null): bool
+    public function resetForNewGeneration(PetMedia $slot, bool $bump, ?int $autoRetryBelow = null, ?int $variantBelow = null, bool $keepQualityRetry = false): bool
     {
+        $keepQualityRetry = $keepQualityRetry || $autoRetryBelow !== null || $variantBelow !== null;
         $candidate = PetMedia::whereKey($slot->id)->value('candidate_path');
 
         // QA #736 M1: a key / pose image whose current generation already has a check verdict is
@@ -1703,6 +1709,9 @@ class PetMediaService
                 ...($slot->isImage() ? [] : ['seed_override' => PetMedia::freshSeed()]),
                 'status' => PetMedia::STATUS_PENDING,
                 'generation' => DB::raw('generation + '.($bump ? 1 : 0)),
+                ...($bump && $keepQualityRetry
+                    ? ['quality_retry_generation' => DB::raw('CASE WHEN quality_retry_generation = generation THEN generation + 1 ELSE quality_retry_generation END')]
+                    : []),
                 'request_id' => null,
                 'status_url' => null,
                 'response_url' => null,
@@ -2915,7 +2924,7 @@ class PetMediaService
         }
 
         if ($row->status === PetMedia::STATUS_FAILED
-            && ! $this->resetForNewGeneration($row, bump: $row->request_id !== null || $row->isServable())) {
+            && ! $this->resetForNewGeneration($row, bump: $row->request_id !== null || $row->isServable(), keepQualityRetry: true)) {
             return true; // another worker moved it meanwhile
         }
 

@@ -782,6 +782,44 @@ describe('mode serious: only serious defects are regenerated', function () {
         expect($slot->needsReview())->toBeTrue()->and($slot->generation)->toBe(2)->and(mqQueueCalls())->toBe(2);
     });
 
+    it('QA #1903: a fal error in the retry does not give the clip a second quality regeneration', function () {
+        mqFakeFal(['moving'], [mqSeriousAnswer(['people'])]);
+        $pet = mqPet();
+        $media = app(PetMediaService::class);
+        $slot = $media->slot($pet, 'video', PetStateEnum::Idle);
+        $media->submitVideo($slot->id);
+        $slot->refresh();
+        sendFalWebhook(['request_id' => $slot->request_id, 'status' => 'OK', 'payload' => ['video' => ['url' => 'https://v3.fal.media/files/mq/a.mp4']]])->assertOk();
+        $slot->refresh();
+        expect($slot->generation)->toBe(2);
+        sendFalWebhook(['request_id' => $slot->request_id, 'status' => 'ERROR', 'error' => 'boom', 'payload' => ['detail' => 'boom']])->assertOk();
+
+        // The automatic retry of the failed request: generation 3 is still the quality retry.
+        $media->queueStateVideos($pet->fresh(), includeFailed: true);
+        mqRun($slot);
+
+        expect($slot->fresh()->needsReview())->toBeTrue()
+            ->and($slot->fresh())->generation->toBe(3)->quality_retry_generation->toBe(3)
+            ->and(PetMediaQualityCheck::whereNotNull('retried_at')->count())->toBe(1);
+
+        // An explicit Regenerate starts a new chain with its own one retry.
+        expect($media->regenerate($slot->fresh()))->toBeTrue()
+            ->and($slot->fresh()->quality_retry_generation)->not->toBe($slot->fresh()->generation);
+    });
+
+    it('QA #1903: the capped automatic activity retry keeps the quality chain too', function () {
+        $slot = mqStoredClip(mqPet());
+        $slot->update(['status' => 'failed', 'error_reason' => 'http_error', 'generation' => 2, 'quality_retry_generation' => 2]);
+        $media = app(PetMediaService::class);
+
+        expect($media->resetForNewGeneration($slot, bump: true, autoRetryBelow: 5))->toBeTrue()
+            ->and($slot->fresh())->generation->toBe(3)->quality_retry_generation->toBe(3);
+
+        $slot->update(['status' => 'failed']);
+        expect($media->resetForNewGeneration($slot, bump: true))->toBeTrue()
+            ->and($slot->fresh())->generation->toBe(4)->quality_retry_generation->toBe(3);
+    });
+
     it('a retry with only a minor fault is served', function () {
         mqFakeFal(['moving'], [mqSeriousAnswer(['gear']), mqSeriousAnswer([])]);
 

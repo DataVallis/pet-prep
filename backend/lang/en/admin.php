@@ -427,7 +427,7 @@ return [
         'regenerate_no_pets' => 'Nothing to regenerate — no active pet uses this look',
         'regenerate_ai_off' => 'AI is disabled on the server (no fal.ai key or profile)',
         'regenerate_clip' => 'Regenerate one clip',
-        'regenerate_clip_confirm' => 'Remakes only the chosen clip of this look (one paid AI generation, the images stay the same). Every pet of the look shows the old clip until the new one is stored.',
+        'regenerate_clip_confirm' => 'Remakes only the chosen clip of this look (one paid AI generation, the images stay the same; one more if the check finds a serious defect in the new clip). Every pet of the look shows the old clip until the new one is stored.',
         'regenerate_clip_field' => 'Clip (stage, estimated cost, check remark)',
         'regenerate_clip_queued' => 'Clip queued — the new one is ready in a few minutes',
         'regenerate_clip_not_available' => 'This clip is being generated right now or is no longer available',

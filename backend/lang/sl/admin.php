@@ -426,7 +426,7 @@ return [
         'regenerate_no_pets' => 'Ničesar ni za ponovno ustvarjanje — tega videza ne uporablja noben aktiven ljubljenček',
         'regenerate_ai_off' => 'AI je na strežniku izklopljen (ni ključa ali profila fal.ai)',
         'regenerate_clip' => 'Ponovno ustvari en posnetek',
-        'regenerate_clip_confirm' => 'Naredi znova samo izbrani posnetek tega videza (ena plačana AI generacija, slike ostanejo iste). Vsi ljubljenčki tega videza kažejo starega, dokler novi ni shranjen.',
+        'regenerate_clip_confirm' => 'Naredi znova samo izbrani posnetek tega videza (ena plačana AI generacija, slike ostanejo iste; če preverjanje pri novem najde hudo napako, lahko še ena). Vsi ljubljenčki tega videza kažejo starega, dokler novi ni shranjen.',
         'regenerate_clip_field' => 'Posnetek (obdobje, ocena stroška, opomba preverjanja)',
         'regenerate_clip_queued' => 'Posnetek je v vrsti — nov bo čez nekaj minut',
         'regenerate_clip_not_available' => 'Ta posnetek se ravno ustvarja ali ni več na voljo',
