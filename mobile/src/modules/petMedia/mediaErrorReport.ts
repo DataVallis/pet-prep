@@ -22,6 +22,11 @@
  *    negative = expired — device clock skew applies);
  *  - `player`: expo-video's `StatusChangeEventPayload.error.message`, scrubbed + clipped.
  *
+ * NOT reported (2026-12-24): the first failure (`stage=refetch`) of a REMOTE clip whose signature
+ * has already expired — the app came back after more than an hour with the old payload, the server
+ * answers 403 and the view fetches a fresh URL by itself (`isHandledExpiry`). If the fresh URL
+ * fails too, `cooldown` / `given-up` are reported as before.
+ *
  * Never the URL, the signed query, a media / pet / family / child id or a name. Spans use at
  * most three digits (`s` / `m` / `h` / `d`) so the scrubber's 4+-digit rule never eats them.
  * The reporter adds the rest (release builds only, server switch `app_error_reports`, scrub).
@@ -132,6 +137,11 @@ export class PetMediaError extends Error {
   }
 }
 
+/** An expired link the view is already replacing with a fresh one — expected, not an error (header). */
+export function isHandledExpiry(failure: Pick<PetMediaFailure, 'local' | 'stage' | 'linkLeftMs'>): boolean {
+  return !failure.local && failure.stage === 'refetch' && failure.linkLeftMs !== null && failure.linkLeftMs <= 0;
+}
+
 /** label|stage pairs already reported in this app session. */
 const reported = new Set<string>();
 
@@ -141,6 +151,7 @@ const reported = new Set<string>();
  */
 export function reportPetMediaFailure(failure: PetMediaFailure): boolean {
   try {
+    if (isHandledExpiry(failure)) return false;
     const once = `${failure.label}|${failure.stage}`;
     if (reported.has(once)) return false;
     const queued = reportAppError('pet-media', new PetMediaError(petMediaErrorMessage(failure)));

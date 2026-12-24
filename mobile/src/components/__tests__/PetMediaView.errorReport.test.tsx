@@ -17,8 +17,10 @@ jest.mock('@/modules/errorReporting/reporter', () => ({ reportAppError: jest.fn(
 const reportMock = reportAppError as jest.MockedFunction<typeof reportAppError>;
 
 const NOW = Date.UTC(2026, 10, 24, 10, 0, 0);
-const EXPIRES = Math.floor(NOW / 1000) - 12 * 60; // signature expired 12 min ago
-const url = (path: string, v: string, sig = 's1') => `https://api.petprep.si/api/media/${path}?expires=${EXPIRES}&v=${v}&signature=${sig}`;
+const EXPIRES = Math.floor(NOW / 1000) + 12 * 60; // signature valid for 12 more min
+const EXPIRED = Math.floor(NOW / 1000) - 53 * 60;
+const url = (path: string, v: string, sig = 's1', expires = EXPIRES) =>
+  `https://api.petprep.si/api/media/${path}?expires=${expires}&v=${v}&signature=${sig}`;
 const IMG = url('1', 'img');
 const IDLE = url('2', 'idle');
 const PLAYING = url('5', 'play');
@@ -59,8 +61,34 @@ describe('PetMediaView → pet-media reports', () => {
     expect(reportMock).toHaveBeenCalledTimes(1);
     expect(reportMock.mock.calls[0]?.[0]).toBe('pet-media');
     const [message] = messages();
-    expect(message).toMatch(/^pet-media state:idle src=remote stage=refetch layer=2s link=-12m player=HTTP 403 for /);
+    expect(message).toMatch(/^pet-media state:idle src=remote stage=refetch layer=2s link=\+11m player=HTTP 403 for /);
     expect(message).not.toMatch(/signature|s1|expires=/);
+  });
+
+  it('an expired link after hours in the background: refetched and played again without a report; a fresh link that fails is reported', () => {
+    const onMediaExpired = jest.fn();
+    const withIdle = (idle: string) =>
+      normalizePetMedia(makeMedia({ status: 'ready', reference_image_url: IMG, videos: { idle }, states: ['idle'], items: {} }));
+    const props = { petState: 'idle' as PetState, breed: 'mutt' as const, onMediaExpired };
+    const fail = (index: number) =>
+      act(() => {
+        mockVideoPlayers[index]?.emit('statusChange', { status: 'error', error: { message: 'You do not have permission to access the requested resource.' } });
+      });
+
+    const view = render(<PetMediaView media={withIdle(url('2', 'idle', 's1', EXPIRED))} {...props} />);
+    fail(0);
+    expect(onMediaExpired).toHaveBeenCalledTimes(1);
+    expect(reportMock).not.toHaveBeenCalled();
+
+    // The refetched payload brings a fresh signature → a new player with that URL.
+    view.rerender(<PetMediaView media={withIdle(url('2', 'idle', 's2'))} {...props} />);
+    expect(mockVideoPlayers).toHaveLength(2);
+    expect(mockVideoPlayers[1]?.play).toHaveBeenCalled();
+    expect(reportMock).not.toHaveBeenCalled();
+
+    fail(1);
+    expect(messages()).toHaveLength(1);
+    expect(messages()[0]).toMatch(/ src=remote stage=cooldown .*link=\+12m /);
   });
 
   it('bought toy: refetch → cooldown → given-up, each reported once; a remount does not repeat them', () => {
@@ -126,7 +154,7 @@ describe('PetMediaView → pet-media reports', () => {
       });
       expect(player.play).toHaveBeenCalledTimes(2);
       expect(messages()).toHaveLength(1);
-      expect(messages()[0]).toMatch(/^pet-media item:toy_1 src=remote stage=stalled layer=4s link=-12m player=paused$/);
+      expect(messages()[0]).toMatch(/^pet-media item:toy_1 src=remote stage=stalled layer=4s link=\+11m player=paused$/);
 
       // Stopped again → kicked again, but reported only once per session.
       act(() => {

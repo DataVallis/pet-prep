@@ -115,28 +115,39 @@ describe('petMediaErrorMessage', () => {
 });
 
 describe('reportPetMediaFailure', () => {
+  const live = (overrides: Partial<PetMediaFailure> = {}) => failure({ linkLeftMs: 720_000, ...overrides });
+
+  it('an expired remote link that is being refetched is expected → not reported; anything else is', () => {
+    expect(reportPetMediaFailure(live({ linkLeftMs: -1 }))).toBe(false);
+    expect(reportMock).not.toHaveBeenCalled();
+    // The fresh URL failed too, a broken local copy, an unknown expiry → real failures.
+    expect(reportPetMediaFailure(live({ linkLeftMs: -1, stage: 'cooldown' }))).toBe(true);
+    expect(reportPetMediaFailure(live({ linkLeftMs: -1, local: true }))).toBe(true);
+    expect(reportPetMediaFailure(live({ label: 'state:idle', linkLeftMs: null }))).toBe(true);
+  });
+
   it('reports scope pet-media with a PetMediaError carrying the message', () => {
-    expect(reportPetMediaFailure(failure())).toBe(true);
+    expect(reportPetMediaFailure(live())).toBe(true);
     expect(reportMock).toHaveBeenCalledTimes(1);
     const [scope, error] = reportMock.mock.calls[0] ?? [];
     expect(scope).toBe('pet-media');
     expect(error).toBeInstanceOf(PetMediaError);
     expect((error as Error).name).toBe('PetMediaError');
-    expect((error as Error).message).toBe('pet-media item:toy_1 src=remote stage=refetch layer=3s link=-12m player=-');
+    expect((error as Error).message).toBe('pet-media item:toy_1 src=remote stage=refetch layer=3s link=+12m player=-');
   });
 
   it('one report per label + stage per session', () => {
-    reportPetMediaFailure(failure());
-    reportPetMediaFailure(failure({ layerAgeMs: 9_000 }));
-    reportPetMediaFailure(failure({ stage: 'cooldown' }));
-    reportPetMediaFailure(failure({ label: 'state:playing' }));
+    reportPetMediaFailure(live());
+    reportPetMediaFailure(live({ layerAgeMs: 9_000 }));
+    reportPetMediaFailure(live({ stage: 'cooldown' }));
+    reportPetMediaFailure(live({ label: 'state:playing' }));
     expect(reportMock).toHaveBeenCalledTimes(3);
   });
 
   it('a report that was not queued (switch off / release only) may be tried again', () => {
     reportMock.mockReturnValueOnce(false);
-    expect(reportPetMediaFailure(failure())).toBe(false);
-    expect(reportPetMediaFailure(failure())).toBe(true);
+    expect(reportPetMediaFailure(live())).toBe(false);
+    expect(reportPetMediaFailure(live())).toBe(true);
     expect(reportMock).toHaveBeenCalledTimes(2);
   });
 
@@ -144,6 +155,6 @@ describe('reportPetMediaFailure', () => {
     reportMock.mockImplementationOnce(() => {
       throw new Error('boom');
     });
-    expect(reportPetMediaFailure(failure())).toBe(false);
+    expect(reportPetMediaFailure(live())).toBe(false);
   });
 });

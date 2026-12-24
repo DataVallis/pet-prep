@@ -221,6 +221,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-24 (thread session, opus, `claude/project-thread-tmic1a`, fix: false alert for an expired video link)
+- **Report (David):** two `PetMediaError` alerts from iOS 4.2.2 at 17:23–17:24. **1) `state:idle src=remote stage=refetch link=-53m` (403):** the app came back with a payload older than the link's 60–90 min, the view refetches a fresh link by itself; no `cooldown` report followed. This expected step is no longer reported (`isHandledExpiry`); a fresh link that fails too still is. Playback itself is unchanged. JS only → next OTA.
+- **2) `state:hungry src=local stage=stalled player=paused`:** iOS paused the loop, the stall watchdog called `play()` after 3 s. One case in 7 days, cause unknown, nothing changed. **Not verified:** either case on a device. Next: look again if `stalled` repeats.
+
 ### 2026-12-24 (thread session, opus, `claude/project-thread-hap7pk`, fix: pushes in the wrong language on a shared phone)
 - **Report (David):** an English push while the app is Slovenian. **Found in code:** `POST /api/devices` stored the language only on the row of the profile signed in at that moment; the other profiles on the same phone kept the old one. **Fix (server only):** a stated `locale` / `hour12` now goes to every row of that Expo token. Existing wrong rows heal at the next app start after the deploy; no migration.
 - **Not verified:** that the reported phone is this case (the admin MCP shows no device language). Checked and ruled out: missing Slovenian push texts. Next: David confirms after the deploy.
