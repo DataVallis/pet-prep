@@ -9,8 +9,11 @@ use App\Filament\Support\LookSummary;
 use App\Models\PetLook;
 use App\Models\PetMedia;
 use App\Models\User;
+use App\Services\Media\LookClipRegenerator;
 use App\Services\Media\PetMediaService;
 use App\Services\Results\LookRegeneration;
+use Filament\Actions\Action;
+use Filament\Forms\Components\Select;
 use Filament\Infolists\Components\Grid;
 use Filament\Infolists\Components\Section;
 use Filament\Infolists\Components\TextEntry;
@@ -22,6 +25,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 
 /**
  * Shared looks (M4-10 free pool + M5-R21 paid breed + colour) — read only,
@@ -218,6 +222,43 @@ class PetLookResource extends Resource
                 };
 
                 $notification->send();
+            });
+    }
+
+    /**
+     * David 2026-12-24: one clip of the look again (LookClipRegenerator), with its check remark.
+     */
+    public static function regenerateClipAction(Action $action): Action
+    {
+        return $action
+            ->label(__('admin.looks.regenerate_clip'))
+            ->icon('heroicon-o-film')
+            ->color('gray')
+            ->modalDescription(__('admin.looks.regenerate_clip_confirm'))
+            ->visible(fn (PetLook $record): bool => static::canAccess() && app(LookClipRegenerator::class)->clipsOf($record)->isNotEmpty())
+            ->form([
+                Select::make('clip')
+                    ->label(__('admin.looks.regenerate_clip_field'))
+                    ->options(function (PetLook $record): array {
+                        $clips = app(LookClipRegenerator::class);
+
+                        return $clips->clipsOf($record)->mapWithKeys(fn (PetMedia $m): array => [$m->id => implode(' · ', array_filter([
+                            LookSummary::fileLabel($m),
+                            (string) $m->life_stage,
+                            '$'.number_format($clips->costOf($m), 2),
+                            $m->status === PetMedia::STATUS_FAILED ? __('admin.looks.file_failed') : null,
+                            $m->quality_reason !== null ? Str::limit((string) $m->quality_reason, 120) : null,
+                        ]))])->all();
+                    })
+                    ->native(false)
+                    ->required(),
+            ])
+            ->action(function (PetLook $record, array $data): void {
+                $actor = auth()->user();
+                $outcome = app(LookClipRegenerator::class)->regenerate($record, (int) $data['clip'], $actor instanceof User ? $actor : null);
+
+                $notification = Notification::make()->title(__('admin.looks.regenerate_clip_'.$outcome));
+                ($outcome === LookClipRegenerator::QUEUED ? $notification->success() : $notification->warning())->send();
             });
     }
 

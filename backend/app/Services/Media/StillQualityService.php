@@ -776,8 +776,12 @@ class StillQualityService
      */
     public function itemClipModes(): array
     {
+        // David 2026-12-24: the clip mode `serious` is about pet clips — item clips have their own
+        // enforcing AI check, their technical part stays recorded only (as in shadow).
+        $technical = $this->settings->qualityCheckMode(fresh: true);
+
         return [
-            'technical' => $this->settings->qualityCheckMode(fresh: true),
+            'technical' => $technical === AppSettingsService::QUALITY_SERIOUS ? AppSettingsService::QUALITY_SHADOW : $technical,
             'ai' => $this->settings->qualityClipAi(fresh: true) ? $this->stillsMode() : AppSettingsService::QUALITY_OFF,
         ];
     }

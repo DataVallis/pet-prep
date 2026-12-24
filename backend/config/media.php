@@ -241,7 +241,10 @@ return [
     | Enforce: pass → the candidate becomes the servable file; fail → ONE automatic regeneration
     | (new fal request); a second fail → »Needs review« in /admin, not shown (the app's fallback).
     | Shadow (default until calibrated, QA #363 M1): verdict + metrics recorded, the clip is
-    | always served. Mode: /admin → Feature switches »Quality check« (app_settings `quality_check`).
+    | always served. Serious (David 2026-12-24): like enforce, but only for a serious defect (people /
+    | hands, gear, a second or wrong animal, a broken body, a frozen clip) and at most
+    | `serious_daily_usd` of regenerations a day; minor faults are recorded and served.
+    | Mode: /admin → Feature switches »Quality check« (app_settings `quality_check`).
     | Still images (David 2026-11-04, StillQualityService): key / pose / item key images and
     | catalogue pictures get the vision check BEFORE a video is made from them — own modes
     | `stills_mode` (items, default enforce) and `pet_stills_mode` (pet / look key + pose images,
@@ -250,10 +253,13 @@ return [
     | the »looks older« check (`stage_mode`, default shadow).
     */
     'quality_check' => [
-        // QA #363 M1: off | shadow | enforce — only the default while /admin → Feature switches has
+        // QA #363 M1: off | shadow | serious | enforce — only the default while /admin → Feature switches has
         // no `quality_check` row. Shadow (record verdicts, always serve) until the thresholds below
         // are calibrated on production clips; David switches to enforce in the panel.
         'mode' => env('AI_QUALITY_CHECK_MODE', 'shadow'),
+        // David 2026-12-24: daily cap (USD, estimated, budget timezone) of the automatic regenerations
+        // of mode `serious`; over it the clip is served as in shadow. /admin → Feature switches wins.
+        'serious_daily_usd' => (float) env('AI_QUALITY_SERIOUS_DAILY_USD', 5.0),
         'vision_profile' => env('AI_QUALITY_VISION_PROFILE', 'openrouter_vision_gemini_flash'),
         // Frames sent to the vision model (one contact sheet, `sheet_columns` per row).
         'frames' => 6,

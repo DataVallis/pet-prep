@@ -3,6 +3,7 @@
 use App\Enums\AiSpendPurpose;
 use App\Enums\PetPhaseClip;
 use App\Enums\PetStateEnum;
+use App\Filament\Pages\FeatureSwitches;
 use App\Filament\Resources\PetResource\Pages\EditPet;
 use App\Filament\Resources\PetResource\RelationManagers\MediaRelationManager;
 use App\Jobs\CheckPetMediaQuality;
@@ -20,6 +21,7 @@ use App\Services\Media\MediaProfiles;
 use App\Services\Media\MediaQualityService;
 use App\Services\Media\MediaVisionCheck;
 use App\Services\Media\PetMediaService;
+use App\Services\Media\StillQualityService;
 use App\Services\SystemHealth\SystemHealthService;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Cache;
@@ -710,4 +712,153 @@ describe('school performing clips are 5 s (David 2026-10-23)', function () {
             ->toEqualCanonicalizing(['school_sit_performing' => 5.0, 'school_come_performing' => 3.0, 'school_sit_success' => 3.0])
             ->toHaveKey('school_sit_performing', 5.0);
     });
+});
+
+/* ─────────────────────────── Mode »serious« (David 2026-12-24) ─────────────────────────── */
+
+/** A vision answer naming serious defects (minor faults only = []). */
+function mqSeriousAnswer(array $serious, string $reason = 'a human hand places a bowl'): array
+{
+    return ['output' => json_encode([
+        'anatomy_ok' => true, 'same_animal' => true, 'action_done' => false, 'artifacts' => $serious !== [],
+        'serious' => $serious, 'verdict' => 'fail', 'reason' => $reason,
+    ]), 'usage' => ['prompt_tokens' => 2400, 'completion_tokens' => 40, 'cost' => 0.0008]];
+}
+
+function mqSubmitIdle(Pet $pet): PetMedia
+{
+    $slot = app(PetMediaService::class)->slot($pet, 'video', PetStateEnum::Idle);
+    app(PetMediaService::class)->submitVideo($slot->id);
+    mqRun($slot);
+
+    return $slot->refresh();
+}
+
+it('reads the serious defects of a verdict tolerantly', function () {
+    $base = ['anatomy_ok' => true, 'same_animal' => true, 'action_done' => true, 'artifacts' => false, 'verdict' => 'pass', 'reason' => 'x'];
+    $parse = fn (array $extra) => MediaVisionCheck::parse((string) json_encode($extra + $base));
+
+    expect($parse([])['serious'])->toBe([])
+        ->and($parse(['serious' => 'people'])['serious'])->toBe([])
+        ->and($parse(['serious' => ['blurry', 'people', 3, ['x']]])['serious'])->toBe(['people'])
+        ->and(MediaVisionCheck::fails($parse(['serious' => ['people']])))->toBeTrue()
+        ->and(MediaVisionCheck::fails($parse([])))->toBeFalse()
+        ->and(MediaVisionCheck::seriousDefects(['same_animal' => false] + $base))->toBe(['wrong_animal'])
+        ->and(MediaVisionCheck::seriousDefects(null))->toBe([]);
+});
+
+describe('mode serious: only serious defects are regenerated', function () {
+    beforeEach(function () {
+        if (! mqHasFfmpeg()) {
+            $this->markTestSkipped('ffmpeg / ffprobe not installed (CI installs it; production image has it).');
+        }
+        useQualityCheck('serious');
+    });
+
+    it('a minor fault is served and recorded, nothing is regenerated', function () {
+        mqFakeFal(['moving'], [mqSeriousAnswer([], 'the dog starts standing')]);
+        $slot = mqSubmitIdle(mqPet());
+
+        expect($slot)->status->toBe('ready')->quality->toBe('shadow_failed')->generation->toBe(1)
+            ->quality_reason->toContain('starts standing')
+            ->and(mqQueueCalls())->toBe(1)
+            ->and(PetMediaQualityCheck::sole()->retry_cost_usd)->toBeNull();
+    });
+
+    it('a hand → one regeneration; the good retry is served and the cost counted', function () {
+        mqFakeFal(['moving'], [mqSeriousAnswer(['people']), mqVisionAnswer(true)]);
+        $slot = mqSubmitIdle(mqPet());
+
+        expect($slot)->status->toBe('ready')->quality->toBe('passed')->generation->toBe(2)
+            ->and(mqQueueCalls())->toBe(2)
+            ->and(PetMediaQualityCheck::where('generation', 1)->sole())->reason->toContain('[serious: people]')->retry_cost_usd->toBe(0.7)
+            ->and(app(MediaQualityService::class)->seriousRetriesTodayUsd())->toBe(0.7);
+    });
+
+    it('a second serious defect → needs review, never a third generation', function () {
+        mqFakeFal(['moving'], [mqSeriousAnswer(['people'])]);
+        $slot = mqSubmitIdle(mqPet());
+
+        expect($slot->needsReview())->toBeTrue()->and($slot->generation)->toBe(2)->and(mqQueueCalls())->toBe(2);
+    });
+
+    it('a retry with only a minor fault is served', function () {
+        mqFakeFal(['moving'], [mqSeriousAnswer(['gear']), mqSeriousAnswer([])]);
+
+        expect(mqSubmitIdle(mqPet()))->status->toBe('ready')->quality->toBe('shadow_failed')->generation->toBe(2)
+            ->and(mqQueueCalls())->toBe(2);
+    });
+
+    it('a frozen clip is serious without an AI call', function () {
+        mqFakeFal(['frozen', 'moving'], [mqVisionAnswer(true)]);
+
+        expect(mqSubmitIdle(mqPet()))->status->toBe('ready')->generation->toBe(2)
+            ->and(mqQueueCalls())->toBe(2)->and(mqVisionCalls())->toBe(1);
+    });
+
+    it('a sudden jump alone is served, but the AI still looks for a hand behind it', function () {
+        mqFakeFal(['spike'], [mqVisionAnswer(true)]);
+        expect(mqSubmitIdle(mqPet()))->status->toBe('ready')->quality->toBe('shadow_failed')->generation->toBe(1)
+            ->and(mqVisionCalls())->toBe(1);
+    });
+
+    it('a hand behind a sudden jump is regenerated', function () {
+        mqFakeFal(['spike', 'moving'], [mqSeriousAnswer(['people']), mqVisionAnswer(true)]);
+        expect(mqSubmitIdle(mqPet()))->status->toBe('ready')->quality->toBe('passed')->generation->toBe(2);
+    });
+
+    it('over the daily cap (yesterday does not count) the clip is served, not regenerated', function () {
+        config(['media.quality_check.serious_daily_usd' => 1.0]);
+        mqFakeFal(['moving'], [mqSeriousAnswer(['people']), mqVisionAnswer(true), mqSeriousAnswer(['people'])]);
+
+        $first = mqSubmitIdle(mqPet());
+        expect($first->generation)->toBe(2);
+
+        $second = mqSubmitIdle(mqPet());
+        expect($second)->status->toBe('ready')->quality->toBe('shadow_failed')->generation->toBe(1)
+            ->and(mqQueueCalls())->toBe(3);
+
+        PetMediaQualityCheck::whereNotNull('retried_at')->update(['retried_at' => now()->subDay()]);
+        expect(app(MediaQualityService::class)->seriousRetriesTodayUsd())->toBe(0.0);
+    });
+
+    it('cap 0 = never regenerates', function () {
+        config(['media.quality_check.serious_daily_usd' => 0.0]);
+        mqFakeFal(['moving'], [mqSeriousAnswer(['people'])]);
+
+        expect(mqSubmitIdle(mqPet()))->status->toBe('ready')->generation->toBe(1)->and(mqQueueCalls())->toBe(1);
+    });
+
+    it('media:quality-check --regenerate re-queues only the seriously defective stored clip', function () {
+        mqFakeFal(['moving'], [mqSeriousAnswer([]), mqSeriousAnswer(['people']), mqVisionAnswer(true)]);
+        $minor = mqStoredClip($minorPet = mqPet());
+        $this->artisan('media:quality-check', ['--pet' => $minorPet->id, '--regenerate' => true])
+            ->expectsOutputToContain('only a minor fault')->assertSuccessful();
+        expect($minor->fresh())->generation->toBe(1)->quality->toBe('shadow_failed')->and(mqQueueCalls())->toBe(0);
+
+        $hand = mqStoredClip($handPet = mqPet());
+        $this->artisan('media:quality-check', ['--pet' => $handPet->id, '--regenerate' => true])->assertSuccessful();
+        expect($hand->fresh()->generation)->toBe(2)->and(mqQueueCalls())->toBe(1);
+    });
+});
+
+it('mode serious is for clips only, saved with its daily cap in /admin (audited); item clips stay as in shadow', function () {
+    $admin = User::factory()->create(['role' => 'parent', 'is_superadmin' => true]);
+    $settings = app(AppSettingsService::class);
+    $this->actingAs($admin);
+
+    Livewire::test(FeatureSwitches::class)
+        ->assertFormSet(['quality_serious_daily_usd' => 5.0])
+        ->fillForm(['quality_check' => 'serious', 'quality_serious_daily_usd' => 3])
+        ->call('save')->assertHasNoFormErrors();
+
+    expect($settings->qualityCheckMode(fresh: true))->toBe('serious')
+        ->and($settings->qualitySeriousDailyUsd(fresh: true))->toBe(3.0)
+        ->and(app(StillQualityService::class)->itemClipModes()['technical'])->toBe('shadow')
+        ->and(AppSettingChange::where('user_id', $admin->id)->latest('id')->first()->new)->toMatchArray(['mode' => 'serious', 'serious_daily_usd' => 3.0]);
+
+    // Another save keeps the cap; the still checks refuse the clip-only mode.
+    $settings->updateQualityCheck($admin, 'shadow');
+    expect($settings->qualitySeriousDailyUsd(fresh: true))->toBe(3.0);
+    expect(fn () => $settings->updateQualityCheck($admin, 'shadow', 'serious'))->toThrow(InvalidArgumentException::class);
 });
