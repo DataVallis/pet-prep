@@ -47,6 +47,8 @@ Website repo (`DataVallis/pet-prep-website`, branch `feat/L-<code>`):
 1. `src/i18n/config.ts`: add the code to `locales`, `localeMeta` (htmlLang, og, label in its own language, short,
    intl, country = home country ISO-2 for the vet directory), and every slug map (`pageSlugs`, `compareSlug`, …):
    ASCII slugs in the language, never reused across pages.
+1b. `public/badges/ios-<code>.svg` and `android-<code>.svg`: the official store badges in that language, sizes and trademark
+   line in `src/lib/storeBadges.ts` (test fails without them).
 2. `src/content/<code>.ts` from `en.ts` (every page, FAQ, legal pages **marked** with the note "Translation —
    the English version is binding" — David confirmed 2026-10-31), add it to `src/content/index.ts`.
 3. `src/content/registry/<code>.ts` (register words) and `src/content/registry/locales/<code>.json`
