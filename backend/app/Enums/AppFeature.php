@@ -14,6 +14,8 @@ enum AppFeature: string
     case Situations = 'situations';
     /** M6-N03: a family holiday with a pet-sitter. */
     case HolidayCare = 'holiday_care';
+    /** M6-S20: service e-mails to parents (server only, nothing in the app). */
+    case LifecycleEmails = 'lifecycle_emails';
 
     public function label(): string
     {

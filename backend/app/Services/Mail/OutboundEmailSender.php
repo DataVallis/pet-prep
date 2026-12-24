@@ -3,12 +3,15 @@
 namespace App\Services\Mail;
 
 use App\Enums\AuthCodePurpose;
+use App\Enums\LifecycleEmailKind;
 use App\Jobs\SendShopAlert;
 use App\Models\GiftVoucher;
 use App\Models\OutboundEmail;
 use App\Models\ShopOrder;
 use App\Services\Auth\AuthCodeService;
 use App\Services\Auth\AuthEmailComposer;
+use App\Services\Lifecycle\LifecycleEmailComposer;
+use App\Services\Lifecycle\LifecycleEmailService;
 use App\Services\Shop\ShopEmailComposer;
 use App\Services\Shop\ShopFiles;
 use App\Services\Shop\VoucherPdfRenderer;
@@ -39,6 +42,8 @@ use Throwable;
  * Account e-mails (M2-10b, kind = AuthCodePurpose): the code is only in the encrypted `secret` and
  * replaces AuthEmailComposer::CODE_TOKEN right before sending; an e-mail whose code was replaced,
  * used or ran out is cancelled instead of sent, and the secret is wiped once the row is final.
+ * Service e-mails to parents (M6-S20, kind = LifecycleEmailKind) are checked again right before sending
+ * (still true, still wanted) and carry the one-click List-Unsubscribe headers.
  */
 class OutboundEmailSender
 {
@@ -147,6 +152,12 @@ class OutboundEmailSender
 
             return 'cancelled';
         }
+        $lifecycle = LifecycleEmailKind::ofEmailKind($email->kind) !== null;
+        if ($lifecycle && ! app(LifecycleEmailService::class)->stillApplies($email)) {
+            $email->forceFill(['status' => OutboundEmail::STATUS_CANCELLED, 'next_attempt_at' => null, 'last_error' => 'No longer applies (paid, cared for, switched off or address changed)'])->save();
+
+            return 'cancelled';
+        }
         $attempt = $email->attempts + 1;
         try {
             $attachments = $this->attachments($email);
@@ -157,13 +168,18 @@ class OutboundEmailSender
                 $html = str_replace(AuthEmailComposer::CODE_TOKEN, e((string) $email->secret), $html);
                 $text = str_replace(AuthEmailComposer::CODE_TOKEN, (string) $email->secret, $text);
             }
-            Mail::html($html, function (Message $m) use ($email, $attachments, $text, $html): void {
+            Mail::html($html, function (Message $m) use ($email, $attachments, $text, $html, $lifecycle): void {
                 $m->to($email->to_address, $email->to_name)
                     ->from((string) config('shop.email.from_address'), self::fromName($email->locale, $email->kind))
                     ->replyTo((string) config('shop.email.reply_to'))
                     ->subject($email->subject);
                 if ($text !== '') {
                     $m->getSymfonyMessage()->text($text);
+                }
+                if ($lifecycle) {
+                    $headers = $m->getSymfonyMessage()->getHeaders();
+                    $headers->addTextHeader('List-Unsubscribe', '<'.LifecycleEmailComposer::optOutUrl((int) $email->user_id, $email->locale).'>');
+                    $headers->addTextHeader('List-Unsubscribe-Post', 'List-Unsubscribe=One-Click');
                 }
                 // The logo travels inside the e-mail (cid), so it shows even where remote images are blocked.
                 $logoUrl = (string) config('shop.branding.logo_url');
@@ -222,7 +238,7 @@ class OutboundEmailSender
             Log::warning('Email failed for good', ['email_id' => $email->id, 'attempt' => $attempt, 'permanent' => $permanent]);
             if ($alert || $attempt > count($delays)) {
                 // Account e-mails (M2-10b) have no buyer or order: their own text, so the alert does not send the admin to a shop order.
-                $reason = AuthCodePurpose::ofEmailKind($email->kind) !== null
+                $reason = self::isAccountEmail($email->kind)
                     ? SendShopAlert::REASON_ACCOUNT_EMAIL_FAILED
                     : SendShopAlert::REASON_EMAIL_FAILED;
                 SendShopAlert::dispatch($reason, $email->shop_order_id, $email->id, $email->kind);
@@ -271,12 +287,18 @@ class OutboundEmailSender
         return (bool) preg_match('/Connection could not be established|Failed to authenticate|Unable to connect|Connection refused|timed out|got code\D{0,3}"?(?:421|454|530|534|535)\b/i', $m);
     }
 
+    /** An e-mail to a parent account (codes M2-10b, service e-mails M6-S20), not to a shop buyer. */
+    private static function isAccountEmail(?string $kind): bool
+    {
+        return AuthCodePurpose::ofEmailKind($kind) !== null || LifecycleEmailKind::ofEmailKind($kind) !== null;
+    }
+
     /** Sender name in the e-mail's language (»Curio iz PetPrep«); SHOP_MAIL_FROM_NAME only when a language has none. */
     public static function fromName(?string $locale, ?string $kind = null): string
     {
         $locale = (string) ($locale ?: 'en');
         // Account e-mails (M2-10b) come from »PetPrep«, not from Curio.
-        $key = AuthCodePurpose::ofEmailKind($kind) !== null ? 'auth_mail.from_name' : 'shop.from_name';
+        $key = self::isAccountEmail($kind) ? 'auth_mail.from_name' : 'shop.from_name';
         $name = trans($key, [], $locale);
 
         return is_string($name) && $name !== $key ? $name : (string) config('shop.email.from_name');

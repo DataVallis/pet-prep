@@ -96,6 +96,8 @@
 
 Brez imena otroka v obvestilu. Nikoli v tihih urah. Po nakupu, game overu ali izbrisu se ne pošljejo.
 
+**E-pošta (M6-S20, David 24. 12. 2026, za stikalom):** starš poleg obvestila dobi še mail zadnjih 24 ur pred koncem in mail ob koncu preizkusa. Opomnika po 7 in 30 dneh ostaneta samo obvestili, po e-pošti bi bila že trženje (privolitev).
+
 ## 8. Poročilo 7. dan in predogled certifikata (T7)
 
 - Poročilo tedna za starša: dnevi, ko je otrok skrbel, pravočasnost hranjenja in sprehodov, šola (naučeni ukazi), semafor. Gradimo na obstoječem tedenskem poročilu.

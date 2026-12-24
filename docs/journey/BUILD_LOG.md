@@ -8,6 +8,13 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-24 — Starš dobi mail, preden je prepozno
+
+**Kaj:** strežnik zna staršu pisati, ko se brezplačni teden izteka (»otrok je skrbel 5 od 7 dni«), ko se konča, ko 24 ur ni nihče poskrbel za ljubljenčka in ko je izziv zaključen. 15 jezikov, brez cen in brez imena otroka, odjava z enim klikom. Zaenkrat za izklopljenim stikalom.
+**Zakaj je pomembno:** starš brez vklopljenih obvestil do zdaj ni izvedel, da ljubljenček potrebuje pomoč. Pošiljanje ne stane nič dodatnega.
+**Kako povedati:**
+- 👩 »Če otrok pozabi na ljubljenčka, boste izvedeli pravočasno.«
+
 ## 2026-12-23 — Kaj narediš, če kuža poje čokolado?
 
 **Kaj:** otrok na nekaj dni dobi vprašanje iz resničnega življenja: kuža je pojedel čokolado, muca grize lilijo, na sprehodu priteče tuj pes. Izbere odgovor in takoj izve, kaj je prav in zakaj. 24 situacij za psa in muco, vsaka z virom. Starš pa lahko vidi, koliko bi pravi pes te velikosti stal od prihoda ljubljenčka do danes. Tretja novost je dopust: starš ga napove, otrok izbere, kdo bo skrbel za ljubljenčka, in spakira torbo. Vse troje je še za stikalom.
