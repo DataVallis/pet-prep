@@ -23,6 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // Admin MCP server (David 2026-12-08): POST /mcp, no web / api middleware group.
         then: function () {
             Route::middleware([])->group(base_path('routes/mcp.php'));
+            // M6-S20: opt-out links of the service e-mails — signed, no session, no CSRF (one-click POST).
+            Route::middleware(['signed:relative', 'throttle:30,1'])->group(base_path('routes/email.php'));
         },
     )
     // M1-08: channel auth for the mobile apps with the Sanctum bearer token —

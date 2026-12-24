@@ -246,6 +246,8 @@ function rgSeed(): array
     rgInsert('real_pet_subscriptions', ['family_id' => $family->id, 'product_id' => 'petprep_real_pet_monthly', 'expires_at' => $now]);
     // M6-N03: a planned holiday with a sitter.
     rgInsert('pet_holidays', ['pet_id' => $pet->id, 'created_by' => $parent->id, 'starts_on' => '2027-01-02', 'ends_on' => '2027-01-05']);
+    // M6-S20 service e-mail decided for the parent (→ pets, users).
+    rgInsert('lifecycle_emails', ['user_id' => $parent->id, 'pet_id' => $pet->id, 'kind' => 'trial_ended', 'dedupe_key' => 'trial_ended:1', 'created_at' => $now]);
     // M6-N02: a surprise situation shown to the child.
     rgInsert('pet_situations', ['pet_id' => $pet->id, 'user_id' => $child->id, 'situation_key' => 'dog_chocolate', 'option_order' => '[0,1,2]', 'shown_at' => $now]);
     // M6-V01: a recovery after an illness, the child's lesson and one dose.

@@ -14,7 +14,7 @@ use Illuminate\Support\Carbon;
  * admin alert goes out. Attachments are descriptions (rebuilt at send time), never files.
  *
  * @property int $id
- * @property string $kind gift_voucher | promise_kit | email_verification | password_reset (M2-10b)
+ * @property string $kind gift_voucher | promise_kit | email_verification | password_reset (M2-10b) | LifecycleEmailKind values (M6-S20)
  * @property int|null $shop_order_id
  * @property int|null $user_id the account an account e-mail belongs to (M2-10b; cascade on delete)
  * @property string|null $secret one-time code of an account e-mail (encrypted; wiped once sent / failed / cancelled)

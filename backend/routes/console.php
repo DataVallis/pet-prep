@@ -51,6 +51,17 @@ Schedule::command('emails:send')
     ->name('emails-send')
     ->description('Send queued e-mails (website shop)');
 
+// Every 15 min (M6-S20, David 2026-12-24): service e-mails to parents (trial ending / ended, nobody
+// cared for the pet, challenge finished) into the outbound_emails queue. Nothing while the admin
+// switch »Service e-mails to parents« is off. Off the quarter hour.
+Schedule::command('emails:lifecycle')
+    ->cron('9,24,39,54 * * * *')
+    // Four indexed scans; each e-mail is claimed by a unique key, so an overlap is harmless (D34).
+    ->withoutOverlapping(15)
+    ->runInBackground()
+    ->name('emails-lifecycle')
+    ->description('Queue the service e-mails to parents (trial, inactivity, challenge finished)');
+
 // Daily (M2-02): delete child login PINs that expired more than 7 days ago.
 // 03:17 UTC — off the hour, outside the families' evening rush.
 Schedule::command('pins:prune')

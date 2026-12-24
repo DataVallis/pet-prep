@@ -110,6 +110,8 @@ class GameDataResetService
      */
     public const DELETE_ORDER = [
         // push (tickets → notifications / devices → tokens, users, pets)
+        // M6-S20 service e-mails to parents (→ outbound_emails, pets, users)
+        'lifecycle_emails',
         'push_tickets',
         'push_notifications',
         'device_push_tokens',

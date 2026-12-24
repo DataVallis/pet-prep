@@ -181,6 +181,9 @@ it('R7: the migration gives existing rows source=store, valid constraints, and d
     $migration = require database_path('migrations/2027_03_25_120000_create_gift_vouchers.php');
     // M6-S09 changes gift_vouchers on top: roll it back first, re-apply it after.
     $shop = require database_path('migrations/2027_04_16_120000_stripe_shop.php');
+    // M6-S20 has a foreign key on outbound_emails: rolled back first, as `migrate:rollback` would.
+    $lifecycle = require database_path('migrations/2027_06_25_120000_create_lifecycle_emails.php');
+    $lifecycle->down();
 
     $shop->down();
     $migration->down();
@@ -190,6 +193,7 @@ it('R7: the migration gives existing rows source=store, valid constraints, and d
 
     $migration->up();
     $shop->up();
+    $lifecycle->up();
     expect(DB::table('challenge_credits')->pluck('source')->all())->toBe(['store']);
     // The CHECK holds for the old row and refuses a store row without its event.
     expect(fn () => DB::transaction(fn () => DB::table('challenge_credits')->insert([
@@ -215,6 +219,9 @@ it('R9: one unrevoked credit per pet across both sources', function () {
 it('R10: the M6-S09 migration deletes Lemon Squeezy test vouchers with their unassigned credit, but refuses a real voucher or a test credit a pet uses', function () {
     [$parent, $child, $family] = rgParent();
     $shop = require database_path('migrations/2027_04_16_120000_stripe_shop.php');
+    // M6-S20 has a foreign key on outbound_emails: rolled back first, as `migrate:rollback` would.
+    $lifecycle = require database_path('migrations/2027_06_25_120000_create_lifecycle_emails.php');
+    $lifecycle->down();
     $shop->down(); // back to the Lemon Squeezy schema of gift_vouchers
 
     $lsVoucher = fn (string $env, int $n) => DB::table('gift_vouchers')->insertGetId([
@@ -245,6 +252,7 @@ it('R10: the M6-S09 migration deletes Lemon Squeezy test vouchers with their una
     // Production on 2026-11-17: one redeemed SANDBOX voucher + its unassigned credit → both deleted, migration runs.
     $credit($lsVoucher('SANDBOX', 3));
     $shop->up();
+    $lifecycle->up();
     expect(DB::table('gift_vouchers')->count())->toBe(0)
         ->and(DB::table('challenge_credits')->where('source', 'web_gift')->count())->toBe(0)
         ->and(DB::getSchemaBuilder()->hasTable('shop_orders'))->toBeTrue();
