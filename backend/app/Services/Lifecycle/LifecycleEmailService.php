@@ -106,8 +106,9 @@ class LifecycleEmailService
     }
 
     /**
-     * Checked right before sending (a retry can be hours late): the parent still wants it, still has
-     * this address, and the news is still true. A row without its decision (pruned) is never sent.
+     * Checked right before sending (a retry can be hours late): the switch is still on for the family,
+     * the parent still belongs to it, still wants the e-mail, still has this address, and the news is
+     * still true. A row without its decision (pruned) is never sent.
      */
     public function stillApplies(OutboundEmail $email): bool
     {
@@ -117,6 +118,11 @@ class LifecycleEmailService
             return false;
         }
         $pet = $row->pet;
+        $family = $pet->family;
+        if ($family === null || ! $family->parents()->whereKey($row->user_id)->exists()
+            || ! $this->settings->appFeatureEnabled(AppFeature::LifecycleEmails, $family)) {
+            return false;
+        }
 
         return match ($row->kind) {
             LifecycleEmailKind::TrialEnding => $pet->inRunningTrial() && $pet->is_active && ! $pet->is_game_over,
@@ -125,6 +131,27 @@ class LifecycleEmailService
                 && $this->silentHours($pet, CarbonImmutable::now()) >= self::INACTIVE_HOURS,
             LifecycleEmailKind::ChallengeFinished => true,
         };
+    }
+
+    /** Null = may go now; otherwise the next 8:00 on the family's clock (a retry must not arrive at night). */
+    public function postponedUntil(OutboundEmail $email): ?CarbonImmutable
+    {
+        $family = LifecycleEmail::with('pet.family')->where('outbound_email_id', $email->id)->first()?->pet?->family;
+        if ($family === null) {
+            return null;
+        }
+        $local = CarbonImmutable::now()->setTimezone($family->timezone);
+        if ($this->inWindow($local)) {
+            return null;
+        }
+        $day = $local->hour < self::FROM_HOUR ? $local : $local->addDay();
+
+        return $day->setTime(self::FROM_HOUR, 0)->utc();
+    }
+
+    private function inWindow(CarbonImmutable $local): bool
+    {
+        return $local->hour >= self::FROM_HOUR && $local->hour < self::UNTIL_HOUR;
     }
 
     /** @return Builder<Pet> */
@@ -154,10 +181,7 @@ class LifecycleEmailService
             ->whereNotExists(fn ($q) => $this->childActions($q)->where('a.created_at', '>', $now->subHours(self::INACTIVE_HOURS)))
             // The challenge is over: nobody has to care any more.
             ->whereNotExists(fn ($q) => $q->selectRaw('1')->from('challenge_certificates as cc')
-                ->whereColumn('cc.pet_id', 'pets.id')->whereColumn('cc.chapter', 'pets.chapter'))
-            ->whereNotExists(fn ($q) => $q->selectRaw('1')->from('lifecycle_emails as le')
-                ->whereColumn('le.pet_id', 'pets.id')->where('le.kind', LifecycleEmailKind::ChildInactive->value)
-                ->where('le.created_at', '>', $now->subDays(self::INACTIVE_REST_DAYS)));
+                ->whereColumn('cc.pet_id', 'pets.id')->whereColumn('cc.chapter', 'pets.chapter'));
     }
 
     /** @return Builder<Pet> */
@@ -205,9 +229,8 @@ class LifecycleEmailService
         if ($family === null) {
             return false;
         }
-        $hour = $now->setTimezone($family->timezone)->hour;
 
-        return $hour >= self::FROM_HOUR && $hour < self::UNTIL_HOUR
+        return $this->inWindow($now->setTimezone($family->timezone))
             && ($this->familyOn[$family->id] ??= $this->settings->appFeatureEnabled(AppFeature::LifecycleEmails, $family));
     }
 
@@ -221,7 +244,12 @@ class LifecycleEmailService
             return 0;
         }
 
-        return $this->queue($pet, LifecycleEmailKind::ChildInactive, "child_inactive:{$pet->id}:".$this->lastCareAt($pet)->getTimestamp());
+        $key = "child_inactive:{$pet->id}:".$this->lastCareAt($pet)->getTimestamp();
+        // Only an EARLIER silence starts the rest: a parent missed in this one still gets the e-mail.
+        $resting = LifecycleEmail::where('pet_id', $pet->id)->where('kind', LifecycleEmailKind::ChildInactive->value)
+            ->where('dedupe_key', '!=', $key)->where('created_at', '>', $now->subDays(self::INACTIVE_REST_DAYS))->exists();
+
+        return $resting ? 0 : $this->queue($pet, LifecycleEmailKind::ChildInactive, $key);
     }
 
     /** One e-mail per pet, chapter, outcome and day: siblings who finish together share it. */

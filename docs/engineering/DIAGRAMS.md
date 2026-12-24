@@ -298,9 +298,11 @@ flowchart LR
   T[emails:lifecycle every 15 min] --> SW{switch lifecycle_emails<br/>off · test families · everyone}
   SW -- on, 08–20 family time --> K[trial ending · trial ended<br/>nobody cared 24 h · challenge finished]
   K -->|verified address, not switched off,<br/>once per parent + event| Q[(lifecycle_emails + outbound_emails)]
-  Q --> S[emails:send every minute] --> C{stillApplies?}
+  Q --> S[emails:send every minute] --> C{stillApplies?<br/>switch, family, opt-out, news}
   C -- no --> X[cancelled]
-  C -- yes --> M[SMTP, List-Unsubscribe]
+  C -- yes --> W{08–20 family time?}
+  W -- no, wait for 8:00 --> Q
+  W -- yes --> M[SMTP, List-Unsubscribe]
   M --> O[signed opt-out page] --> U[(users.lifecycle_emails_off_at)]
 ```
 

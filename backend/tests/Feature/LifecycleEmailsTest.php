@@ -235,6 +235,65 @@ it('does not send an e-mail that is no longer true or wanted', function (string 
     expect(OutboundEmail::sole()->status)->toBe(OutboundEmail::STATUS_CANCELLED);
 })->with(['paid', 'trial over', 'switched off', 'new address']);
 
+function leSecondParent(Pet $pet): User
+{
+    $other = User::factory()->parent()->create(['email' => 'drugi'.random_int(1, 999999).'@posta.si']);
+    DB::table('family_user')->where('user_id', $other->id)->update(['family_id' => $pet->family_id]);
+
+    return $other->fresh();
+}
+
+it('cancels a queued e-mail of a parent who left the family, and sends the other parent\'s', function () {
+    [$parent, , $pet] = leTrial('2027-01-21 08:00:00');
+    $other = leSecondParent($pet);
+    expect(leRun())->toBe(['trial_ending' => 2]);
+    DB::table('family_user')->where('user_id', $other->id)->delete();
+    app(OutboundEmailSender::class)->run();
+    expect(OutboundEmail::where('user_id', $other->id)->sole()->status)->toBe(OutboundEmail::STATUS_CANCELLED)
+        ->and(OutboundEmail::where('user_id', $parent->id)->sole()->status)->toBe(OutboundEmail::STATUS_SENT);
+});
+
+it('cancels queued e-mails when the switch goes off', function () {
+    leTrial('2027-01-21 08:00:00');
+    leRun();
+    leSwitch(FeatureMode::Off);
+    app(OutboundEmailSender::class)->run();
+    expect(OutboundEmail::sole()->status)->toBe(OutboundEmail::STATUS_CANCELLED);
+});
+
+it('keeps a late retry until 8:00 on the family\'s clock', function (string $nowUtc) {
+    leTrial('2027-01-21 08:00:00');
+    leAt('2027-01-20 18:54:00');
+    leRun();
+    leAt($nowUtc);
+    app(OutboundEmailSender::class)->run();
+    $email = OutboundEmail::sole();
+    expect($email->status)->toBe(OutboundEmail::STATUS_PENDING)
+        ->and($email->attempts)->toBe(0)
+        ->and($email->next_attempt_at->toIso8601ZuluString())->toBe('2027-01-21T07:00:00Z');
+
+    leAt('2027-01-21 07:00:00');
+    app(OutboundEmailSender::class)->run();
+    expect($email->fresh()->status)->toBe(OutboundEmail::STATUS_SENT);
+})->with(['evening' => '2027-01-20 19:30:00', 'night' => '2027-01-21 01:00:00']);
+
+it('still writes to the second parent when queuing failed for them the first time', function () {
+    [, $child, $pet] = leFamily();
+    leCare($child, $pet, now()->subHours(25));
+    leSecondParent($pet);
+    $n = 0;
+    OutboundEmail::creating(function () use (&$n): void {
+        if (++$n === 2) {
+            throw new RuntimeException('x');
+        }
+    });
+    leRun();
+    expect(OutboundEmail::count())->toBe(1);
+    leRun();
+    leRun();
+    expect(OutboundEmail::count())->toBe(2);
+});
+
 it('switches the reminders off and on only through the signed link, and opening it changes nothing', function () {
     [$parent] = leFamily();
     $url = LifecycleEmailComposer::optOutUrl($parent->id, 'sl');

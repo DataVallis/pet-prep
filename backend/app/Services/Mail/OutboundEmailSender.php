@@ -43,7 +43,8 @@ use Throwable;
  * replaces AuthEmailComposer::CODE_TOKEN right before sending; an e-mail whose code was replaced,
  * used or ran out is cancelled instead of sent, and the secret is wiped once the row is final.
  * Service e-mails to parents (M6-S20, kind = LifecycleEmailKind) are checked again right before sending
- * (still true, still wanted) and carry the one-click List-Unsubscribe headers.
+ * (switch on, parent still in the family, still true, still wanted), wait for 8:00 outside 08–20 family
+ * time (attempts unchanged) and carry the one-click List-Unsubscribe headers.
  */
 class OutboundEmailSender
 {
@@ -154,9 +155,15 @@ class OutboundEmailSender
         }
         $lifecycle = LifecycleEmailKind::ofEmailKind($email->kind) !== null;
         if ($lifecycle && ! app(LifecycleEmailService::class)->stillApplies($email)) {
-            $email->forceFill(['status' => OutboundEmail::STATUS_CANCELLED, 'next_attempt_at' => null, 'last_error' => 'No longer applies (paid, cared for, switched off or address changed)'])->save();
+            $email->forceFill(['status' => OutboundEmail::STATUS_CANCELLED, 'next_attempt_at' => null, 'last_error' => 'No longer applies (paid, cared for, switched off, left the family or address changed)'])->save();
 
             return 'cancelled';
+        }
+        $later = $lifecycle ? app(LifecycleEmailService::class)->postponedUntil($email) : null;
+        if ($later !== null) {
+            $email->forceFill(['status' => OutboundEmail::STATUS_PENDING, 'next_attempt_at' => $later])->save();
+
+            return 'retry';
         }
         $attempt = $email->attempts + 1;
         try {
