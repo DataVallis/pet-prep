@@ -44,11 +44,12 @@
     "nicknamePlaceholder": "z. B. Mia",
     "birthYearLabel": "Geburtsjahr (optional)",
     "birthYearPlaceholder": "z. B. 2016",
+    "birthYearHint": "Für Kinder bis 18 Jahre. Wenn Sie selbst eine Rasse ausprobieren, lassen Sie das Jahr leer.",
     "privacy": "Wir brauchen keine E-Mail-Adresse und keinen Nachnamen.",
     "privacyDetail": "Ihr Kind meldet sich nur mit dem Code an, den Sie hier erstellen.",
     "next": "Weiter",
     "nicknameInvalid": "Geben Sie einen Spitznamen ein (bis zu {{max}} Zeichen, ohne @).",
-    "birthYearInvalid": "Das Jahr muss zwischen {{min}} und {{max}} liegen.",
+    "birthYearInvalid": "Für Kinder bis 18 Jahre (Jahrgang {{min}}–{{max}}). Wenn Sie selbst eine Rasse ausprobieren, lassen Sie das Jahr leer.",
     "createErrors": {
       "too_many_children": "Eine Familie kann höchstens 10 Kinder haben.",
       "invalid_name": "Ein Spitzname darf nur Buchstaben, Zahlen, Leerzeichen, Bindestriche, Apostrophe und Punkte enthalten.",

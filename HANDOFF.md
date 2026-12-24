@@ -224,6 +224,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 - One control with the current language → one list (`components/language/`), on the start screen, in the child settings, in »Nadzor« and in the certificate form; `LanguageSwitch` (a pill per language) is gone. Phone languages first. JS only, no store build. The website already had a dropdown.
 - Checked in a browser render with 15 languages. Not verified: on a phone (reaches phones with the OTA after the next production deploy).
 
+### 2026-12-24 (thread session, opus, `claude/project-thread-oh4egl`, birth-year hint for adults)
+- »Add a child«: hint under the optional birth year + friendlier out-of-range message (SL / EN / DE): an adult trying out a breed leaves it empty. Validation (last 18 years, app + API) unchanged. JS only, reaches phones by OTA after the next production deploy.
+- Not verified: on a phone. Next: nothing.
+
 ### 2026-12-24 (thread session, opus, `claude/project-thread-6n19yk`, fix: wide letters in the e-mail field)
 - David's iPhone showed the sign-in placeholder as »E - m a i l«. Most likely cause: iOS reuses native text fields and the field kept `letterSpacing` from a code input (forgotten password, e-mail confirmation, join family). The brand `TextInput` now always sends `letterSpacing: 0` unless the style sets one. JS only, no store build.
 - Not verified: on a phone (reaches phones with the OTA after the next production deploy).

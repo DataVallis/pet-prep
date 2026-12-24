@@ -48,11 +48,12 @@
     "nicknamePlaceholder": "npr. Maja",
     "birthYearLabel": "Letnica rojstva (neobvezno)",
     "birthYearPlaceholder": "npr. 2016",
+    "birthYearHint": "Za otroke do 18 let. Če pasmo preizkušate sami, pustite letnico prazno.",
     "privacy": "Ne potrebujemo e-pošte ali priimka.",
     "privacyDetail": "Otrok se bo prijavil samo s kodo, ki jo ustvarite tukaj.",
     "next": "Naprej",
     "nicknameInvalid": "Vpišite vzdevek (do {{max}} znakov, brez @).",
-    "birthYearInvalid": "Letnica mora biti med {{min}} in {{max}}.",
+    "birthYearInvalid": "Za otroke do 18 let (letnik {{min}}–{{max}}). Če pasmo preizkušate sami, pustite letnico prazno.",
     "createErrors": {
       "too_many_children": "V družini je lahko največ 10 otrok.",
       "invalid_name": "Vzdevek lahko vsebuje le črke, številke, presledke, vezaj, opuščaj in piko.",
