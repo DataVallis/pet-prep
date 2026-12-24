@@ -223,7 +223,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 ### 2026-12-24 (thread session, opus, `claude/project-thread-yyu24u`, M6-W07 failed »Želje« media heal themselves)
 - David does not want to repair failed item pictures / clips by hand for ~140 breeds. New `ItemMediaHealer` in `media:item-media`: given-up content gets a fresh round after 1 and 3 days (new key image first when a clip failed its check), worst case ≤ 5 $ a day (`AI_ITEM_HEAL_DAILY_USD`), treats included. Replaces the 2026-11-19 and 2026-11-15 »no later retry« rules. PR #1903 covers pet clips only; the two do not share a cap.
-- Waits for David: his answer on the card in the thread »Ponovi AI medije, ki niso nastali«. Merge after 27. 12. and after one QA round (AI cost).
+- David confirmed on the card (»Da, popravlja naj sam«, 24. 12.). Merge after 27. 12. and after one QA round (AI cost).
 - Not verified: how often a later round succeeds in production. With the 5 $ cap 1 or 2 items a day get a round (worst case ≈ 2.6 $, bowls ≈ 4.7 $).
 
 ### 2026-12-24 (thread session, opus, `claude/project-thread-dqbvjj`, M6-S21 visible store badges on the website)
