@@ -306,8 +306,8 @@ test('a refused segment never fails the sync of the contacts', function () {
     expect(KlaviyoObject::where('kind', 'segment')->count())->toBe(0);
 });
 
-test('one refused address is isolated and skipped until it changes; the others go through', function () {
-    klaviyoFake(first: fn (Request $r, string $url) => str_contains($url, 'profile-bulk-import-jobs') && str_contains($r->body(), 'bad@') ? Http::response(['errors' => [['code' => 'invalid', 'detail' => 'bad@example.com']]], 400) : null);
+test('one refused address is isolated and skipped until it changes; the others go through', function (string $endpoint) {
+    klaviyoFake(first: fn (Request $r, string $url) => str_contains($url, $endpoint) && str_contains($r->body(), 'bad@') ? Http::response(['errors' => [['code' => 'invalid', 'detail' => 'bad@example.com']]], 400) : null);
     foreach (['one', 'bad', 'two', 'three'] as $who) {
         contactWithSignup("{$who}@example.com");
     }
@@ -317,6 +317,15 @@ test('one refused address is isolated and skipped until it changes; the others g
     klaviyoFake();
     syncKlaviyo();
     expect(sentTo('bulk'))->toBeEmpty();
+})->with(['profile-bulk-import-jobs', 'profile-subscription-bulk-create-jobs']);
+
+test('the reason of a refusal is logged without an address or a quoted value', function () {
+    $e = new KlaviyoException('profiles', 400, ['invalid'], KlaviyoException::reasons([
+        ['detail' => "Invalid email address bad@example.com for 'Ana Novak'.", 'source' => ['pointer' => '/data/attributes/profiles/data/3/attributes/email']],
+        ['detail' => ['no text'], 'source' => ['pointer' => 'bad@example.com']],
+    ]));
+
+    expect($e->getMessage())->toBe('Klaviyo profiles answered HTTP 400 (invalid): Invalid email address […] for […]. at /data/attributes/profiles/data/3/attributes/email');
 });
 
 test('a 429 or a missing scope stops the run for a retry; errors never carry the body', function (int $status) {
