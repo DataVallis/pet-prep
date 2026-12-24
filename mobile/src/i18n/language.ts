@@ -38,6 +38,16 @@ export function normaliseLanguage(tag: string | null | undefined): Language | nu
   return isLanguage(code) ? code : null;
 }
 
+/**
+ * Order of the language picker: the phone's own languages first (in the phone's order), then the
+ * rest by their own name — so a long list still starts with the likely choice.
+ */
+export function orderLanguages(deviceTags: readonly (string | null | undefined)[]): Language[] {
+  const first = [...new Set(deviceTags.map(normaliseLanguage).filter((l) => l !== null))];
+  const rest = SUPPORTED_LANGUAGES.filter((l) => !first.includes(l));
+  return [...first, ...rest.sort((a, b) => LANGUAGE_NAMES[a].localeCompare(LANGUAGE_NAMES[b]))];
+}
+
 /** First supported language among the device's preferences, else English. */
 export function pickDeviceLanguage(deviceTags: readonly (string | null | undefined)[]): Language {
   for (const tag of deviceTags) {

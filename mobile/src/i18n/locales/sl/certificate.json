@@ -39,11 +39,6 @@
     "title": "Certifikat odgovornosti",
     "editTitle": "Uredi certifikat",
     "language": "Jezik certifikata",
-    "languages": {
-      "en": "English",
-      "sl": "Slovenščina",
-      "de": "Deutsch"
-    },
     "childName": "Ime otroka na certifikatu",
     "petName": "Ime ljubljenčka",
     "nameHint": "Ime bo izpisano na certifikatu. Priimek ni potreben.",

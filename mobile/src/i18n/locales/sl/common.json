@@ -2,7 +2,9 @@
   "language": {
     "title": "Jezik",
     "label": "Jezik aplikacije",
-    "hint": "Velja za to napravo."
+    "hint": "Velja za to napravo.",
+    "back": "Nazaj",
+    "close": "Zapri"
   },
   "clock": {
     "am": "dop.",

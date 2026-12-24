@@ -1,5 +1,5 @@
 /**
- * M5-T11 »Prikaz: Video / Slika« — two pills (radio group), styled like `LanguageSwitch`:
+ * M5-T11 »Prikaz: Video / Slika« — two pills (radio group):
  * dark tone in the child HUD sheet, light tone in the parent's family card. Controlled: the
  * caller passes the value (server / optimistic) and saves the change.
  */

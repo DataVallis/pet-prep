@@ -93,6 +93,14 @@ it('the gear button opens the settings sheet; picking English switches the HUD l
   fireEvent.press(open);
   expect(screen.getByTestId('hud-settings-sheet')).toBeTruthy();
 
+  // One row with the current language; the list replaces the sheet's content, back returns.
+  expect(screen.getByTestId('child-language').props.accessibilityLabel).toBe('Jezik: Slovenščina');
+  fireEvent.press(screen.getByTestId('child-language'));
+  expect(screen.queryByTestId('child-media-display')).toBeNull();
+  fireEvent.press(screen.getByTestId('child-language-back'));
+  expect(screen.getByTestId('child-media-display')).toBeTruthy();
+
+  fireEvent.press(screen.getByTestId('child-language'));
   fireEvent.press(screen.getByTestId('child-language-en'));
   await screen.findByLabelText('Settings');
   expect(currentLanguage()).toBe('en');

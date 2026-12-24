@@ -2,7 +2,9 @@
   "language": {
     "title": "Sprache",
     "label": "App-Sprache",
-    "hint": "Gilt für dieses Gerät."
+    "hint": "Gilt für dieses Gerät.",
+    "back": "Zurück",
+    "close": "Schließen"
   },
   "clock": {
     "am": "AM",
