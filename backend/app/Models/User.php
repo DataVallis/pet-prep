@@ -115,6 +115,8 @@ class User extends Authenticatable implements FilamentUser
         return [
             'email_verified_at' => 'datetime',
             'terms_accepted_at' => 'datetime',
+            // M6-S19: objected to their data in Klaviyo (KlaviyoProfile::exclude only).
+            'klaviyo_opted_out_at' => 'datetime',
             'password' => 'hashed',
             // M0-16: admin second factor (TwoFactorService only).
             'two_factor_secret' => 'encrypted',

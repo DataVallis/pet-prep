@@ -12,12 +12,14 @@ use App\Models\KlaviyoProfile;
 use App\Models\RealPetSubscription;
 use App\Models\User;
 use App\Services\AccountDeletionService;
+use App\Services\EmailSignupService;
 use App\Services\Klaviyo\EmailContactKlaviyoSync;
 use App\Services\Klaviyo\KlaviyoCatalog;
 use App\Services\Klaviyo\KlaviyoClient;
 use App\Services\Klaviyo\KlaviyoException;
 use App\Services\Validation\Phase2InterestService;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Carbon;
@@ -190,9 +192,12 @@ test('the stage follows the family: trial, then customer; a SANDBOX purchase doe
 
 test('the app\'s »Obvestite me« is a profile flag, not a subscription', function () {
     klaviyoFake();
-    contactWithSignup('app@example.com', [], ['source' => 'app_phase2', 'consent_version' => 'app-p2-2026-11', 'breed' => null]);
+    // The address the parent typed need not be the one of the account; one of a test family does not go.
+    app(Phase2InterestService::class)->submit(User::factory()->create(['role' => 'parent', 'email' => 'mama@example.com']), Phase2PriceChoice::cases()[0], true, 'app@example.com');
+    app(Phase2InterestService::class)->submit(tap(User::factory()->create(['role' => 'parent']), fn (User $u) => $u->family->forceFill(['is_internal' => true])->save()), Phase2PriceChoice::cases()[0], true, 'later@example.com');
 
     syncKlaviyo();
+    expect(array_keys(importedProfiles()))->toEqualCanonicalizing(['mama@example.com', 'app@example.com']);
     expect(importedProfiles()['app@example.com']['petprep_notify_real_pet'])->toBeTrue()
         ->and(subscribedOn())->toBe([]);
 });
@@ -231,7 +236,7 @@ test('unsubscribes from the account or any list are pulled first, with a 2 h ove
     expect(EmailContact::where('email', 'gone@example.com')->first()->unsubscribed_at->toIso8601String())->toBe('2026-12-12T09:00:00+00:00')
         ->and(EmailContact::where('email', 'listgone@example.com')->first()->unsubscribed_at->toIso8601String())->toBe('2026-12-12T08:00:00+00:00');
     expect(sentTo('profile-subscription'))->toBeEmpty()
-        ->and(sentTo('greater-than(subscriptions.email.marketing.suppression.timestamp,2026-11-24T08:00:00Z)', 'GET'))->toHaveCount(1)
+        ->and(sentTo('greater-than(subscriptions.email.marketing.suppression.timestamp,2025-12-31T22:00:00Z)', 'GET'))->toHaveCount(1)
         ->and(sentTo('equals(subscriptions.email.marketing.list_suppressions.list_id,"SITE")', 'GET'))->toHaveCount(1);
     expect(Cache::get(EmailContactKlaviyoSync::CURSOR_KEY))->toBe('2026-12-24T10:00:00+00:00');
 });
@@ -355,7 +360,7 @@ test('a contact erased by an admin stays out while the app account remains; a ne
     expect(sentTo('bulk'))->toBeEmpty();
 
     $this->travel(1)->day();
-    contactWithSignup('mama@example.com');
+    contactWithSignup('mama@example.com', [], ['created_at' => now()->subMinute()]);
     klaviyoFake();
     syncKlaviyo();
     expect(subscribedOn())->toBe(['EARLY' => ['mama@example.com']]);
@@ -456,4 +461,113 @@ test('the command queues the job and is scheduled hourly at :37', function () {
     $event = collect(app(Schedule::class)->events())->first(fn ($e) => str_contains((string) $e->command, 'klaviyo:sync-contacts'));
     expect($event)->not->toBeNull()->and($event->expression)->toBe('37 * * * *');
     expect((new SyncEmailContactsToKlaviyo)->timeout)->toBeLessThan((int) config('queue.connections.redis.retry_after'));
+});
+
+test('an objection is not lifted by the app and never revives an older consent', function () {
+    Queue::fake();
+    klaviyoFake();
+    $parent = User::factory()->create(['role' => 'parent', 'email' => 'mama@example.com']);
+    contactWithSignup('mama@example.com', [], ['purpose' => 'newsletter', 'consent_version' => '2026-11']);
+    syncKlaviyo();
+    KlaviyoProfile::exclude('mama@example.com');
+
+    $this->travel(1)->day();
+    app(Phase2InterestService::class)->submit($parent, Phase2PriceChoice::cases()[0], true, 'mama@example.com');
+    klaviyoFake();
+    syncKlaviyo();
+    expect(sentTo('bulk'))->toBeEmpty();
+
+    // A new website sign-up is sent, with its own consent only and nothing from the app account.
+    $this->travel(1)->day();
+    app(EmailSignupService::class)->recordSignup(['email' => 'mama@example.com', 'consent_version' => 'ea-2026-11', 'purpose' => 'early_access', 'source' => 'early_access_form']);
+    klaviyoFake();
+    syncKlaviyo();
+    expect(subscribedOn())->toBe(['EARLY' => ['mama@example.com']])
+        ->and(importedProfiles()['mama@example.com'])->toMatchArray(['petprep_app_parent' => false, 'petprep_sources' => ['early_access_form'], 'petprep_notify_real_pet' => false]);
+});
+
+test('an objection survives a changed e-mail', function () {
+    Queue::fake();
+    klaviyoFake();
+    $parent = User::factory()->create(['role' => 'parent', 'email' => 'mama@example.com']);
+    syncKlaviyo();
+    KlaviyoProfile::exclude('mama@example.com');
+    $parent->refresh()->update(['email' => 'nova@example.com']);
+
+    klaviyoFake();
+    syncKlaviyo();
+    expect(sentTo('bulk'))->toBeEmpty()->and(KlaviyoProfile::count())->toBe(0);
+
+    // A newer website sign-up with the new address counts.
+    $this->travel(1)->day();
+    contactWithSignup('nova@example.com', [], ['created_at' => now()]);
+    klaviyoFake();
+    syncKlaviyo();
+    expect(subscribedOn())->toBe(['EARLY' => ['nova@example.com']]);
+});
+
+test('our own families and superadmins do not leave through a website contact either', function () {
+    klaviyoFake();
+    User::factory()->create(['role' => 'parent', 'email' => 'internal@example.com'])->family->forceFill(['is_internal' => true])->save();
+    User::factory()->create(['role' => 'parent', 'email' => 'boss@example.com', 'is_superadmin' => true]);
+    contactWithSignup('internal@example.com');
+    contactWithSignup('boss@example.com');
+
+    syncKlaviyo();
+    expect(sentTo('bulk'))->toBeEmpty();
+});
+
+test('a parent registered long ago is a profile without a subscription, also with an unverified address', function () {
+    klaviyoFake();
+    User::factory()->create(['role' => 'parent', 'email' => 'old@example.com', 'email_verified_at' => null])->forceFill(['terms_version' => 'draft-2026-10'])->save();
+
+    syncKlaviyo();
+    expect(array_keys(importedProfiles()))->toBe(['old@example.com'])->and(subscribedOn())->toBe([]);
+});
+
+test('an unsubscribe found in Klaviyo is remembered, also for another Klaviyo account', function () {
+    klaviyoFake(known: [klaviyoProfile('left@example.com', ['consent' => 'UNSUBSCRIBED'])]);
+    $contact = contactWithSignup('left@example.com');
+    syncKlaviyo();
+    expect($contact->fresh()->unsubscribed_at)->not->toBeNull();
+
+    app(EmailContactKlaviyoSync::class)->forgetState();
+    klaviyoFake();
+    syncKlaviyo();
+    expect(subscribedOn())->toBe([]);
+});
+
+test('a network error is retried and carries no address', function () {
+    Http::swap(new HttpFactory);
+    Http::fake(fn () => throw new ConnectionException('cURL error 7 for https://a.klaviyo.com/api/profiles?filter=secret.person%40example.com'));
+    try {
+        app(KlaviyoClient::class)->blockedFromMarketing(['secret.person@example.com']);
+        $this->fail('expected KlaviyoException');
+    } catch (KlaviyoException $e) {
+        expect((string) $e)->not->toContain('secret.person')->and($e->isRetryable())->toBeTrue()->and($e->getPrevious())->toBeNull();
+    }
+});
+
+test('a request Klaviyo refuses for everyone fails the run and nobody is marked as done', function (string $endpoint) {
+    klaviyoFake(first: fn (Request $r, string $url) => str_contains($url, $endpoint) ? Http::response(['errors' => [['code' => 'invalid']]], 400) : null);
+    contactWithSignup('a@example.com');
+    contactWithSignup('b@example.com');
+    expect(fn () => syncKlaviyo())->toThrow(KlaviyoException::class);
+
+    klaviyoFake();
+    syncKlaviyo();
+    expect(subscribedOn())->toBe(['EARLY' => ['a@example.com', 'b@example.com']]);
+})->with(['profile-bulk-import-jobs', 'profile-subscription-bulk-create-jobs']);
+
+test('a sign-up between a deletion and its job is sent again after the job', function () {
+    Queue::fake();
+    klaviyoFake();
+    contactWithSignup('x@example.com')->delete();
+    contactWithSignup('x@example.com');
+    syncKlaviyo();
+
+    klaviyoFake();
+    Queue::pushed(DeleteKlaviyoProfile::class)->first()->handle(app(KlaviyoClient::class));
+    syncKlaviyo();
+    expect(subscribedOn())->toBe(['EARLY' => ['x@example.com']]);
 });

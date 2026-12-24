@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
+use App\Enums\UserRole;
 use App\Jobs\DeleteKlaviyoProfile;
-use App\Services\Klaviyo\KlaviyoAudience;
 use App\Services\Klaviyo\KlaviyoClient;
 use Database\Factories\EmailContactFactory;
 use Illuminate\Database\Eloquent\Collection;
@@ -90,7 +90,7 @@ class EmailContact extends Model
         // profile for every deleted contact. 10 min later, so Klaviyo's own asynchronous import /
         // subscribe jobs from a run moments ago cannot recreate it afterwards.
         static::deleted(function (EmailContact $contact) {
-            $isParent = app(KlaviyoAudience::class)->parents()->whereRaw('lower(email) = ?', [$contact->email])->exists();
+            $isParent = User::where('role', UserRole::Parent->value)->whereRaw('lower(email) = ?', [$contact->email])->exists();
             if ($contact->withdrawnOnly && $isParent) {
                 return; // Not an erasure: the next sync updates the parent's profile.
             }

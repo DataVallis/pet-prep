@@ -2,6 +2,7 @@
 
 namespace App\Services\Klaviyo;
 
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Carbon;
@@ -10,8 +11,8 @@ use Illuminate\Support\Facades\Http;
 /**
  * Thin client for the Klaviyo REST API (M6-S10, lists + segments M6-S19), revision `services.klaviyo.revision`.
  *
- * A non-2xx answer throws KlaviyoException (endpoint + status + Klaviyo error codes only); network
- * errors throw ConnectionException. Neither the private key nor an e-mail address is ever put into
+ * A non-2xx answer or a network error throws KlaviyoException (endpoint + status + error codes only;
+ * Laravel's ConnectionException is never let out, its message holds the URL and so the addresses in it). Neither the private key nor an e-mail address is ever put into
  * an exception message or the log.
  */
 class KlaviyoClient
@@ -51,8 +52,7 @@ class KlaviyoClient
      */
     public function findByName(string $kind, string $name): ?string
     {
-        $response = $this->request()->get('/api/'.$kind, ['filter' => 'equals(name,"'.$name.'")']);
-        $this->check($kind, $response);
+        $response = $this->send($kind, fn (PendingRequest $http) => $http->get('/api/'.$kind, ['filter' => 'equals(name,"'.$name.'")']));
         $id = $response->json('data.0.id');
 
         return is_string($id) && $id !== '' ? $id : null;
@@ -75,8 +75,7 @@ class KlaviyoClient
     /** @param  array<string, mixed>  $attributes */
     private function create(string $endpoint, string $type, array $attributes): string
     {
-        $response = $this->request()->post('/api/'.$endpoint, ['data' => ['type' => $type, 'attributes' => $attributes]]);
-        $this->check($endpoint, $response);
+        $response = $this->send($endpoint, fn (PendingRequest $http) => $http->post('/api/'.$endpoint, ['data' => ['type' => $type, 'attributes' => $attributes]]));
         $id = $response->json('data.id');
         if (! is_string($id) || $id === '') {
             throw new KlaviyoException($endpoint, $response->status(), ['no_id']);
@@ -92,7 +91,7 @@ class KlaviyoClient
      */
     public function importProfiles(array $profiles): void
     {
-        $this->check('profile-bulk-import-jobs', $this->request()->post('/api/profile-bulk-import-jobs', [
+        $this->send('profile-bulk-import-jobs', fn (PendingRequest $http) => $http->post('/api/profile-bulk-import-jobs', [
             'data' => [
                 'type' => 'profile-bulk-import-job',
                 'attributes' => ['profiles' => ['data' => array_map(fn (array $p) => [
@@ -108,7 +107,7 @@ class KlaviyoClient
      * consented: Klaviyo then sends no confirmation e-mail and skips the list's »Added to list«
      * flows, so nobody gets a welcome e-mail days after signing up (David 2026-12-24).
      *
-     * Klaviyo lifts an earlier unsubscribe on this call: never pass an address marketingStates()
+     * Klaviyo lifts an earlier unsubscribe on this call: never pass an address blockedFromMarketing()
      * reports as blocked.
      *
      * @param  array<string, Carbon>  $consentedAt  e-mail => time of the consent (in the past)
@@ -122,7 +121,7 @@ class KlaviyoClient
                 'subscriptions' => ['email' => ['marketing' => ['consent' => 'SUBSCRIBED', 'consented_at' => $at->copy()->utc()->format('Y-m-d\TH:i:s\Z')]]],
             ]];
         }
-        $this->check('profile-subscription-bulk-create-jobs', $this->request()->post('/api/profile-subscription-bulk-create-jobs', [
+        $this->send('profile-subscription-bulk-create-jobs', fn (PendingRequest $http) => $http->post('/api/profile-subscription-bulk-create-jobs', [
             'data' => [
                 'type' => 'profile-subscription-bulk-create-job',
                 'attributes' => [
@@ -138,9 +137,10 @@ class KlaviyoClient
     /**
      * Addresses (lower case) Klaviyo must NOT get a subscription for: unsubscribed, suppressed, or in
      * any state other than »subscribed« / »never subscribed«. An address without a profile is absent.
+     * The value says whether the person really left (true) or is only waiting, e.g. for a confirmation.
      *
      * @param  list<string>  $emails  at most BATCH
-     * @return array<string, true>
+     * @return array<string, bool>
      */
     public function blockedFromMarketing(array $emails): array
     {
@@ -152,7 +152,7 @@ class KlaviyoClient
             $consent = strtoupper((string) data_get($m, 'consent', ''));
             $suppressed = ! empty(data_get($m, 'suppression')) || ! empty(data_get($m, 'list_suppressions'));
             if ($email !== '' && ($suppressed || ! in_array($consent, ['', 'SUBSCRIBED', 'NEVER_SUBSCRIBED'], true))) {
-                $out[$email] = true;
+                $out[$email] = $suppressed || $consent === 'UNSUBSCRIBED';
             }
         });
 
@@ -190,7 +190,7 @@ class KlaviyoClient
     /** Ask Klaviyo to delete every profile with this e-mail (asynchronous on their side). */
     public function requestDeletion(string $email): void
     {
-        $this->check('data-privacy-deletion-jobs', $this->request()->post('/api/data-privacy-deletion-jobs', [
+        $this->send('data-privacy-deletion-jobs', fn (PendingRequest $http) => $http->post('/api/data-privacy-deletion-jobs', [
             'data' => [
                 'type' => 'data-privacy-deletion-job',
                 'attributes' => ['profile' => ['data' => ['type' => 'profile', 'attributes' => ['email' => $email]]]],
@@ -207,9 +207,8 @@ class KlaviyoClient
      */
     private function each(string $endpoint, array $query, callable $each): void
     {
-        $response = $this->request()->get('/api/'.$endpoint, $query);
+        $response = $this->send($endpoint, fn (PendingRequest $http) => $http->get('/api/'.$endpoint, $query));
         for ($page = 1; ; $page++) {
-            $this->check($endpoint, $response);
             $json = $response->json();
             foreach ($json['data'] ?? [] as $item) {
                 if (is_array($item)) {
@@ -227,14 +226,21 @@ class KlaviyoClient
             if (parse_url($next, PHP_URL_HOST) !== parse_url((string) config('services.klaviyo.base_url'), PHP_URL_HOST)) {
                 throw new KlaviyoException($endpoint, 0, ['foreign_next_link']);
             }
-            $response = $this->request()->get($next);
+            $response = $this->send($endpoint, fn (PendingRequest $http) => $http->get($next));
         }
     }
 
-    private function check(string $endpoint, Response $response): void
+    /** @param  callable(PendingRequest): Response  $call */
+    private function send(string $endpoint, callable $call): Response
     {
+        try {
+            $response = $call($this->request());
+        } catch (ConnectionException) {
+            // Not chained: the original message holds the URL.
+            throw new KlaviyoException($endpoint, 0, ['network']);
+        }
         if ($response->successful()) {
-            return;
+            return $response;
         }
         $codes = collect((array) $response->json('errors', []))->pluck('code')->filter(fn ($c) => is_string($c))->unique()->values()->all();
 

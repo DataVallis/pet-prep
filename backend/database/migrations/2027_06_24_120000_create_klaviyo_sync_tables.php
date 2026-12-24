@@ -10,8 +10,9 @@ use Illuminate\Support\Facades\Schema;
  *
  *  - klaviyo_profiles: one row per address we sent to Klaviyo — hash of the last payload (what
  *    changed is sent again), the lists it was offered to, and `excluded_at` (the person asked an
- *    admin to be erased but keeps an app account: never sent again). A row whose address belongs to
- *    no contact and no app parent any more is an orphan: its Klaviyo profile is deleted.
+ *    admin to be erased, or objected: nothing from before that moment is ever sent). A sent address that
+ *    may not be there any more is an orphan: its Klaviyo profile is deleted.
+ *  - users.klaviyo_opted_out_at: the objection of a parent, on the account, so it survives a changed e-mail.
  *  - klaviyo_objects: ids of the lists and segments the sync created (or adopted by name), so a
  *    rename or a deletion David makes in Klaviyo is respected.
  */
@@ -30,6 +31,10 @@ return new class extends Migration
         });
         DB::statement('ALTER TABLE klaviyo_profiles ADD CONSTRAINT klaviyo_profiles_email_lower_check CHECK (email = lower(email))');
 
+        Schema::table('users', function (Blueprint $table) {
+            $table->timestamp('klaviyo_opted_out_at')->nullable();
+        });
+
         Schema::create('klaviyo_objects', function (Blueprint $table) {
             $table->id();
             $table->string('kind', 8);
@@ -43,6 +48,9 @@ return new class extends Migration
 
     public function down(): void
     {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn('klaviyo_opted_out_at');
+        });
         Schema::dropIfExists('klaviyo_objects');
         Schema::dropIfExists('klaviyo_profiles');
     }

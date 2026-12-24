@@ -15,7 +15,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $payload_hash sha256 of the last properties + lists accepted by Klaviyo
  * @property list<string> $lists keys of KlaviyoCatalog::LISTS already handled for this address
  * @property Carbon|null $synced_at
- * @property Carbon|null $excluded_at erased on request while the app account stays: never sent again
+ * @property Carbon|null $excluded_at erased or objected: sign-ups up to this moment never count again
  */
 class KlaviyoProfile extends Model
 {
@@ -26,12 +26,15 @@ class KlaviyoProfile extends Model
     protected $attributes = ['lists' => '[]'];
 
     /**
-     * Never send this address again and delete its Klaviyo profile (an erasure or an objection of a
-     * person whose app account stays). Only a new sign-up on the website lifts it.
+     * Delete the Klaviyo profile of this address and never send it again (an erasure or an objection
+     * of a person whose app account stays). The app account is marked too, so a changed e-mail does
+     * not bring it back. A NEW sign-up on the website is sent again, but only what it says itself:
+     * no older consent and nothing from the app account.
      */
     public static function exclude(string $email): void
     {
         $email = strtolower(trim($email));
+        User::whereRaw('lower(email) = ?', [$email])->update(['klaviyo_opted_out_at' => now()]);
         self::updateOrCreate(['email' => $email], ['payload_hash' => null, 'lists' => [], 'excluded_at' => now()]);
         // Later, so an import Klaviyo is still working on cannot recreate the profile.
         DeleteKlaviyoProfile::dispatch($email)->delay(now()->addMinutes(10))->afterCommit();
