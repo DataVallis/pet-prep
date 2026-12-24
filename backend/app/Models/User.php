@@ -142,6 +142,8 @@ class User extends Authenticatable implements FilamentUser
             'client_features_at' => 'datetime',
             // VALIDATION_PLAN §4.1 (David 2026-11-21): when the parent answered »Kje ste izvedeli za PetPrep?«.
             'acquisition_recorded_at' => 'datetime',
+            // M6-S20: the parent switched the service e-mails (trial, inactivity, certificate) off.
+            'lifecycle_emails_off_at' => 'datetime',
         ];
     }
 

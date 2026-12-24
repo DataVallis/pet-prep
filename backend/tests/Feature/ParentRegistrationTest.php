@@ -77,7 +77,7 @@ describe('POST /api/register', function () {
         expect($user->role)->toBe(UserRole::Parent)
             ->and(Hash::check('Varno1Geslo', $user->password))->toBeTrue()
             ->and($user->terms_accepted_at)->not->toBeNull()
-            ->and($user->terms_version)->toBe('2026-12-28')
+            ->and($user->terms_version)->toBe('2026-12-24')
             ->and($user->email_verified_at)->toBeNull();
 
         $member = FamilyMember::where('user_id', $user->id)->sole();

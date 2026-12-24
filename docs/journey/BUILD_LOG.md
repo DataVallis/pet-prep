@@ -10,11 +10,18 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ## 2026-12-24 — Vsi stiki na enem mestu, brez enega samega odvečnega maila
 
-**Kaj:** v Klaviyo gredo samo ljudje, ki želijo novice: s spletne strani ali iz aplikacije, kjer je ob registraciji nova neobvezna kljukica in v Nadzoru stikalo. Strežnik sam naredi sezname in skupine po jeziku, živali in fazi. Prenos je tih, nihče ne dobi pozdravnega maila za nazaj. Deluje, ko David vpiše ključ (*načrt: po objavi nove politike zasebnosti*).
+**Kaj:** v Klaviyo gredo samo ljudje, ki želijo novice: s spletne strani ali iz aplikacije, kjer je ob registraciji nova neobvezna kljukica in v Nadzoru stikalo. Strežnik sam naredi sezname in skupine po jeziku, živali in fazi. Prenos je tih, nihče ne dobi pozdravnega maila za nazaj. Ključ je vpisan, prvi prenos steče po objavi 24. 12.
 **Zakaj je pomembno:** novice dobi samo, kdor je vanje privolil, in odjava velja povsod. Podatki otrok in imena nikoli ne gredo ven.
 **Kako povedati:**
 - 👩 »Pišemo vam samo, če ste to želeli.«
 - 🛠 »Skupine po jeziku nastanejo same, privolitev pa ostane pogoj za vsako.«
+
+## 2026-12-24 — Starš dobi mail, preden je prepozno
+
+**Kaj:** strežnik zna staršu pisati, ko se brezplačni teden izteka (»otrok je skrbel 5 od 7 dni«), ko se konča, ko 24 ur ni nihče poskrbel za ljubljenčka in ko je izziv zaključen. 15 jezikov, brez cen in brez imena otroka, odjava z enim klikom. Zaenkrat za izklopljenim stikalom.
+**Zakaj je pomembno:** starš brez vklopljenih obvestil do zdaj ni izvedel, da ljubljenček potrebuje pomoč. Pošiljanje ne stane nič dodatnega.
+**Kako povedati:**
+- 👩 »Če otrok pozabi na ljubljenčka, boste izvedeli pravočasno.«
 
 ## 2026-12-23 — Kaj narediš, če kuža poje čokolado?
 

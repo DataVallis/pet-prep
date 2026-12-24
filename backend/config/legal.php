@@ -8,7 +8,7 @@
 | accepted (stored only, returned nowhere).
 */
 return [
-    'terms_version' => env('LEGAL_TERMS_VERSION', '2026-12-28'),
+    'terms_version' => env('LEGAL_TERMS_VERSION', '2026-12-24'),
 
     // The operator named in e-mail footers (App\Support\CompanyLine). Same data as the website's
     // `site.company` (src/lib/site.ts); not VAT-registered, so the tax number, never a VAT ID.
