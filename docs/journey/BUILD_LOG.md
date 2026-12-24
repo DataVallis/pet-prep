@@ -8,6 +8,14 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-24 — Ko AI trikrat zgreši, poskusi še jutri
+
+**Kaj:** AI včasih naredi mačko z dvema glavama ali miško, ki sredi videa izgine. Takih datotek ne pokažemo. Od 46 datotek za »Želje« so 4 padle trikrat zapored in so obstale. Zdaj strežnik čez dan in čez tri dni sam naredi novo sliko in iz nje nov video, z dnevno omejitvijo stroška.
+**Zakaj je pomembno:** pri 140 pasmah tega nihče ne more popravljati na roke.
+**Kako povedati:**
+- 👩 »Slabega videa ne pokažemo. Počakamo na dobrega.«
+- 🛠 »Napake AI so naključne, zato pomaga nov poskus z novo začetno sliko.«
+
 ## 2026-12-24 — Vsi stiki na enem mestu, brez enega samega odvečnega maila
 
 **Kaj:** v Klaviyo gredo samo ljudje, ki želijo novice: s spletne strani ali iz aplikacije, kjer je ob registraciji nova neobvezna kljukica in v Nadzoru stikalo. Strežnik sam naredi sezname in skupine po jeziku, živali in fazi. Prenos je tih, nihče ne dobi pozdravnega maila za nazaj. Ključ je vpisan, prvi prenos steče po objavi 24. 12.

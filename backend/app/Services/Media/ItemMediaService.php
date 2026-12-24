@@ -75,7 +75,8 @@ use Illuminate\Support\Facades\URL;
  * click is ever needed for a durable item; /admin can Regenerate a row or »Generate missing« for
  * a pet. ACTION items (treats — {@see ACTION_ITEMS}, David 2026-11-15) are the exception: their
  * action is disabled until the clip exists ({@see actionReady()}), so an exhausted treat chain
- * keeps »Priboljšek« locked (the treats stay on the pet) until the admin regenerates it.
+ * keeps »Priboljšek« locked (the treats stay on the pet) until a later round
+ * (ItemMediaHealer, David 2026-12-24: 1 and 3 days later, daily cap) or the admin regenerates it.
  *
  * Quality check (David 2026-11-04, StillQualityService): a downloaded catalogue picture / key
  * image (stills mode on) or clip (clip mode on) is a CANDIDATE (`candidate_path`) until its check
@@ -1009,6 +1010,31 @@ class ItemMediaService
         return false;
     }
 
+    /**
+     * Is this given-up key image / clip what an active owner's pet lacks NOW (its current picture and
+     * design; an ACTION item only while it is in use)? ItemMediaHealer spends only on those.
+     */
+    public function givenUpForAnOwner(ItemMedia $row): bool
+    {
+        foreach ($this->petsOf($row) as $pet) {
+            if ($pet->is_game_over || ! $this->actionInUse($pet, (string) $row->item_key)) {
+                continue;
+            }
+            $state = $this->statesFor($pet)[$row->item_key] ?? null;
+            if ($state === null || $state['content_key'] !== $row->design) {
+                continue;
+            }
+            // A given-up drinking clip never changes the item's outcome, so it is not `given_up_row`.
+            $drinkMissing = $row->isDrinkClip() && $row->isExhausted() && $this->clipsEnabled()
+                && $state['image'] !== null && $state['drink_clip'] === null && $row->target_path === $state['image']->storage_path;
+            if ($state['given_up_row']?->id === $row->id || $drinkMissing) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /** The key image row a clip is made from (same scope, owner, design, stage). */
     private function siblingImage(ItemMedia $clip): ?ItemMedia
     {
@@ -1332,7 +1358,7 @@ class ItemMediaService
     }
 
     /**
-     * David 2026-11-19 (»ne naslednji dan ne poskusi ponovno«): a DURABLE item's key image / clip (bed,
+     * David 2026-11-19 (a later round follows since 2026-12-24 — ItemMediaHealer): a DURABLE item's key image / clip (bed,
      * bowls, toys — not treats, not catalogue pictures) whose candidate failed its check after every
      * automatic try. No »Needs review« wait, no admin step: the chain is given up AT ONCE (exhausted +
      * alerted, candidate kept for an optional »Approve anyway«), so statesFor() makes the item a

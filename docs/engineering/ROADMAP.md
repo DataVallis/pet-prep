@@ -322,6 +322,7 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 - [x] M6-W04 Aplikacija – otrok: »Želje« (katalog brez cen, »Prosi starša«, »Že ima«, »Mogoče kdaj drugič«), postelja v spanju, skledi pri hranjenju, igrača pri igri, gumb »Priboljšek« — *aplikacija: katalog, prošnje, priboljšek (PR #416, 27. 10. 2026); postelja / skledi / igrača v medijih = W03*
 - [x] M6-W05 Aplikacija – starš: seznam »Želje (N)« na nadzorni plošči, Kupi / Ne zdaj, nakup brez prošnje (presenečenje) — *PR #416, 27. 10. 2026; nakup deluje, ko bodo izdelki v trgovinah (W02)*
 - [x] M6-W06 Ovratnica (David 6. 12. 2026, kartica »Kot druge stvari, 5,99 €«) — 2026-12-06, `claude/project-thread-p1u9qi` (strežnik + aplikacija JS): trajna stvar `collar`, 3 dizajni na vrsto (`config/shop_designs.php`), izdelek `petprep_wish_collar` 5,99 €, ključna slika + zanka namesto prizora »miruje« (`itemMedia.ts`), realističnost ovratnice ocenjena na vratu (`MediaVisionCheck` worn), ploščica v albumu; **nakup deluje, ko David doda izdelek v App Store / Google Play + RevenueCat (HANDOFF §1b)**; ni preverjeno na telefonu
+- [x] M6-W07 Spodletele vsebine »Želja« se popravijo same (David 24. 12. 2026) — `claude/project-thread-yyu24u`: `ItemMediaHealer`, nov krog čez 1 in 3 dni, največ 5 $ na dan; **združitev šele po Davidovi potrditvi in po 27. 12.**; ni preverjeno v produkciji
 
 ## M6-K — Baza znanja o skrbi (David, 31. 10. 2026; načrt `docs/product/CARE_KNOWLEDGE_SPEC.md`, čaka odločitve §10)
 

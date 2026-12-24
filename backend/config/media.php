@@ -207,6 +207,11 @@ return [
         'picture_aspect_ratio' => '1:1',
         'max_auto_retries' => 2,
         'retry_after_minutes' => 30,
+        // David 2026-12-24 (ItemMediaHealer): content given up after its automatic tries gets one fresh
+        // round this many hours later per entry ([] = never), for at most `heal_daily_usd` a day
+        // (USD, worst case of the started rounds, budget timezone; 0 = off; inside the AI budget).
+        'heal_after_hours' => [24, 72],
+        'heal_daily_usd' => (float) env('AI_ITEM_HEAL_DAILY_USD', 5.0),
         // David 2026-12-08 (Bafo's bowls clip, item_media 89): Kling 3.0 Pro kept adding a collar to
         // one dog whatever the prompt / negative prompt said (8 tries; also cfg 0.9 and an end frame).
         // Kling 2.6 Pro made the same clip without it (tested 2026-12-08). Once a clip's check finds
