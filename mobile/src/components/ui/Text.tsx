@@ -49,7 +49,14 @@ export const Text = forwardRef<RNText, TextProps>(function Text({ style, ...rest
   return nested ? text : <InsideText.Provider value>{text}</InsideText.Provider>;
 });
 
+/**
+ * iOS reuses native text fields between screens, and a field that once had `letterSpacing`
+ * (the e-mail code inputs) keeps it when the next field sets none — the sign-in placeholder
+ * then reads »E - m a i l«. An explicit 0 under the caller's style always resets it.
+ */
+const INPUT_RESET: TextStyle = { letterSpacing: 0 };
+
 export const TextInput = forwardRef<RNTextInput, TextInputProps>(function TextInput({ style, ...rest }, ref) {
   const brand = brandFontStyle(style);
-  return <RNTextInput ref={ref} {...rest} style={brand.fontFamily ? [style, brand] : style} />;
+  return <RNTextInput ref={ref} {...rest} style={[INPUT_RESET, style, brand]} />;
 });
