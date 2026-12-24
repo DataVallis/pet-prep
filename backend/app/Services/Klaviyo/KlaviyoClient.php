@@ -250,9 +250,10 @@ class KlaviyoClient
         if ($response->successful()) {
             return $response;
         }
-        $codes = collect((array) $response->json('errors', []))->pluck('code')->filter(fn ($c) => is_string($c))->unique()->values()->all();
+        $errors = (array) $response->json('errors', []);
+        $codes = collect($errors)->pluck('code')->filter(fn ($c) => is_string($c))->unique()->values()->all();
 
-        throw new KlaviyoException($endpoint, $response->status(), $codes);
+        throw new KlaviyoException($endpoint, $response->status(), $codes, KlaviyoException::reasons($errors));
     }
 
     /** @param  array<string, mixed>  $profile */

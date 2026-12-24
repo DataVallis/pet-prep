@@ -28,9 +28,10 @@ use Illuminate\Support\Facades\Log;
  *    yes in the app AFTER it. An unsubscribed person's profile is not updated any more either.
  * 5. **Segments** that are still missing are created.
  *
- * A single address the profile import refuses (400 / 422) is logged (status + codes, no e-mail) and
- * skipped until it changes. When most of a batch or a subscription is refused, our request is wrong:
- * nobody is marked as done and the run fails. Any other error (429, 5xx, network, missing scope) stops
+ * A single address the profile import or a subscription refuses (400 / 422; Klaviyo turns down the
+ * whole request for one bad address) is logged (status, codes, reason, no e-mail) and skipped until it
+ * changes. When most of a batch is refused, our request is wrong: nobody is marked as done and the
+ * run fails. Any other error (429, 5xx, network, missing scope) stops
  * the run and the job retries.
  */
 class EmailContactKlaviyoSync
@@ -112,16 +113,9 @@ class EmailContactKlaviyoSync
      */
     private function pushBatch(Collection $batch, Collection $states, array $lists, array &$counts): void
     {
-        $refused = $this->import($batch);
-        if (count($refused) > 1 && count($refused) * 2 >= $batch->count()) {
-            throw reset($refused);
-        }
-        foreach ($refused as $email => $e) {
-            KlaviyoProfile::updateOrCreate(['email' => $email], ['payload_hash' => $this->hash($batch[$email])]);
-            $counts['skipped']++;
-            Log::warning('Klaviyo refused a profile; skipped until it changes.', ['endpoint' => $e->endpoint, 'status' => $e->status, 'codes' => $e->codes]);
-        }
-        $batch = $batch->diffKeys($refused);
+        $refused = $this->isolateRefused($batch, fn (Collection $part) => $this->klaviyo->importProfiles(
+            $part->map(fn (array $p, string $email) => ['email' => $email, 'properties' => $p['properties']])->values()->all()));
+        $batch = $this->skipRefused($refused, $batch, $counts);
 
         // Consents not handled yet.
         $pending = $batch->map(fn (array $p, string $email) => array_diff_key($p['lists'], array_flip($states->get($email)->lists ?? [])))
@@ -141,8 +135,10 @@ class EmailContactKlaviyoSync
             foreach ($lists as $purpose => $listId) {
                 $consents = $pending->map(fn (array $l) => $l[$purpose] ?? null)->filter()->all();
                 if ($consents !== []) {
-                    $this->klaviyo->subscribe($listId, $consents);
-                    $subscribed += $consents;
+                    $refused = $this->isolateRefused(collect($consents), fn (Collection $part) => $this->klaviyo->subscribe($listId, $part->all()));
+                    $subscribed += array_diff_key($consents, $refused);
+                    $batch = $this->skipRefused($refused, $batch, $counts);
+                    $pending = $pending->diffKeys($refused);
                 }
             }
         }
@@ -160,28 +156,58 @@ class EmailContactKlaviyoSync
     }
 
     /**
-     * Imports the profiles. One address Klaviyo does not accept must not hold back the other 99: a
-     * refused batch is halved until the bad address stands alone.
+     * Sends a batch. One address Klaviyo does not accept must not hold back the other 99: a refused
+     * batch is halved until the bad address stands alone. Most of them refused = our request is wrong.
      *
-     * @param  Collection<string, array{properties: array<string, mixed>, lists: array<string, Carbon>, unsubscribed: bool, app_consent_at: Carbon|null}>  $batch
+     * @template T
+     *
+     * @param  Collection<string, T>  $batch  keyed by e-mail
+     * @param  callable(Collection<string, T>): void  $send
      * @return array<string, KlaviyoException> the refused addresses
      */
-    private function import(Collection $batch): array
+    private function isolateRefused(Collection $batch, callable $send): array
     {
-        try {
-            $this->klaviyo->importProfiles($batch->map(fn (array $p, string $email) => ['email' => $email, 'properties' => $p['properties']])->values()->all());
+        $try = function (Collection $part) use (&$try, $send): array {
+            try {
+                $send($part);
 
-            return [];
-        } catch (KlaviyoException $e) {
-            if (! in_array($e->status, [400, 422], true)) {
-                throw $e; // throttled, down, or a key without the needed scope
-            }
-            if ($batch->count() === 1) {
-                return [(string) $batch->keys()->first() => $e];
-            }
+                return [];
+            } catch (KlaviyoException $e) {
+                if (! $e->isRefusal()) {
+                    throw $e; // throttled, down, or a key without the needed scope
+                }
+                if ($part->count() === 1) {
+                    return [(string) $part->keys()->first() => $e];
+                }
 
-            return $batch->chunk((int) ceil($batch->count() / 2))->flatMap(fn (Collection $half) => $this->import($half))->all();
+                return $part->chunk((int) ceil($part->count() / 2))->flatMap(fn (Collection $half) => $try($half))->all();
+            }
+        };
+        $refused = $try($batch);
+        if (count($refused) > 1 && count($refused) * 2 >= $batch->count()) {
+            throw reset($refused);
         }
+
+        return $refused;
+    }
+
+    /**
+     * Remembers refused addresses, so they are tried again only when their data changes.
+     *
+     * @param  array<string, KlaviyoException>  $refused
+     * @param  Collection<string, array{properties: array<string, mixed>, lists: array<string, Carbon>, unsubscribed: bool, app_consent_at: Carbon|null}>  $batch
+     * @param  array{deleted: int, unsubscribed: int, updated: int, subscribed: int, skipped: int, segments: int}  $counts
+     * @return Collection<string, array{properties: array<string, mixed>, lists: array<string, Carbon>, unsubscribed: bool, app_consent_at: Carbon|null}> the batch without them
+     */
+    private function skipRefused(array $refused, Collection $batch, array &$counts): Collection
+    {
+        foreach ($refused as $email => $e) {
+            KlaviyoProfile::updateOrCreate(['email' => $email], ['payload_hash' => $this->hash($batch[$email])]);
+            $counts['skipped']++;
+            Log::warning('Klaviyo refused an address; skipped until it changes.', ['endpoint' => $e->endpoint, 'status' => $e->status, 'codes' => $e->codes, 'reasons' => $e->reasons]);
+        }
+
+        return $batch->diffKeys($refused);
     }
 
     /** @param  array{properties: array<string, mixed>, lists: array<string, Carbon>, unsubscribed: bool, app_consent_at: Carbon|null}  $profile */
