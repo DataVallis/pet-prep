@@ -35,6 +35,10 @@ use Laravel\Sanctum\PersonalAccessToken;
  * — stored, and refreshed on every re-registration that sends it. Without
  * it the stored language is kept; a new row gets `locales.unstated_device`
  * ('sl': every app build before M1-18 is Slovenian-only and sends none).
+ * The language and the 12 h clock belong to the PHONE, not to the profile: a
+ * registration that states them writes them to every row of the install, so on
+ * a shared phone the other profiles' pushes switch too (2026-12-24: the app was
+ * Slovenian, the pushes of the profile not signed in at the switch English).
  *
  * iOS app transfer (David 2026-12-22, »dvojne notifikacije isti čas slo in en«):
  * 4.2.1 is the first iOS build of the new Apple team. iOS hides the old team's
@@ -110,6 +114,14 @@ class PushDeviceService
             ...($hour12 !== null ? ['hour12'] : []),
             ...($followed !== null ? ['followed_at'] : []),
         ]);
+
+        // The other profiles kept on this phone (shared family phone) follow its language and clock.
+        $phoneSettings = array_filter(['locale' => $locale, 'hour12' => $hour12], fn ($value): bool => $value !== null);
+        if ($phoneSettings !== []) {
+            DevicePushToken::where('expo_push_token', $expoPushToken)
+                ->where('user_id', '!=', $user->id)
+                ->update($phoneSettings);
+        }
 
         if ($platform === DevicePlatform::Ios && self::isTransferredBuild($appVersion)) {
             $this->retireInstallsBeforeTransfer($user, $expoPushToken);
