@@ -59,6 +59,8 @@ class SocialSignInRequest extends FormRequest
             // follow Accept-Language.
             'locale' => ['nullable', 'string', Rule::in(RequestLocale::supported())],
             'device_name' => ['nullable', 'string', 'max:255'],
+            // Optional consent to PetPrep news by e-mail (M6-S19), used only when this call creates the account; left out or false = no consent.
+            'news_consent' => ['sometimes', 'nullable', 'boolean'],
             ...$this->acquisitionRules(),
         ];
     }

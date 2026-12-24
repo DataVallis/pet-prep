@@ -17,6 +17,7 @@ import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, Sc
 
 import GoogleSignInButton from '@/components/auth/GoogleSignInButton';
 import TermsCheckbox from '@/components/auth/TermsCheckbox';
+import NewsConsentCheckbox from '@/components/auth/NewsConsentCheckbox';
 import AcquisitionPicker from '@/components/auth/AcquisitionPicker';
 import { EMPTY_ACQUISITION, type AcquisitionChoice } from '@/modules/validation/acquisition';
 import { AUTH_STYLES } from '@/components/auth/authStyles';
@@ -67,6 +68,8 @@ export default function SocialSignInSection({
   const [pendingCredential, setPendingCredential] = useState<ProviderCredential | null>(null);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [termsInvalid, setTermsInvalid] = useState(false);
+  // M6-S19: optional news by e-mail, sent with the `terms_accepted` retry.
+  const [newsConsent, setNewsConsent] = useState(false);
   // M5-08: optional answer on the new-account sheet, sent with the `terms_accepted` retry.
   const [acquisition, setAcquisition] = useState<AcquisitionChoice>(EMPTY_ACQUISITION);
 
@@ -87,6 +90,7 @@ export default function SocialSignInSection({
       case 'terms_required':
         setTermsAccepted(false);
         setTermsInvalid(false);
+        setNewsConsent(false);
         setAcquisition(EMPTY_ACQUISITION);
         setPendingCredential(outcome.credential);
         return;
@@ -117,7 +121,7 @@ export default function SocialSignInSection({
     }
     setBusy('terms');
     try {
-      apply(await completeSocialSignUp(pendingCredential, undefined, showAcquisition ? acquisition : null));
+      apply(await completeSocialSignUp(pendingCredential, undefined, showAcquisition ? acquisition : null, newsConsent));
     } finally {
       setBusy(null);
     }
@@ -194,6 +198,12 @@ export default function SocialSignInSection({
               disabled={busy !== null}
               invalid={termsInvalid}
               testID={`${testID}-terms-checkbox`}
+            />
+            <NewsConsentCheckbox
+              checked={newsConsent}
+              onToggle={() => setNewsConsent((v) => !v)}
+              disabled={busy !== null}
+              testID={`${testID}-news-checkbox`}
             />
             <Pressable
               style={({ pressed }) => [styles.primaryButton, (!termsAccepted || busy !== null) && styles.buttonDisabled, pressed && styles.pressed]}

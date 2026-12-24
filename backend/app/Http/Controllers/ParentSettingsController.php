@@ -6,6 +6,7 @@ use App\Exceptions\TimezoneChangeTooSoonException;
 use App\Http\Requests\PatchParentSettingsRequest;
 use App\Http\Requests\UpdateParentSettingsRequest;
 use App\Services\FamilySettingsService;
+use App\Services\NewsConsentService;
 use App\Services\Validation\AcquisitionSourceService;
 use App\Services\Validation\ValidationSignals;
 use Illuminate\Http\JsonResponse;
@@ -53,7 +54,9 @@ class ParentSettingsController extends Controller
      *   the question existed. Once set, they are ignored (still 200); an
      *   unknown value is ignored too (never a 422). `detail` is kept only with
      *   `other` / `ad`, trimmed, at most 60 characters.
-     * - `timezone` is required only when the body carries no acquisition field.
+     * - `news_consent` (M6-S19): true = send me PetPrep news by e-mail, false =
+     *   withdraw (also older news sign-ups of this address on the website).
+     * - `timezone` is required only when the body carries no other field.
      * - The answer is ignored (200) while the admin switch »Validation
      *   signals« is off for this parent's family.
      * - Order: the answer is stored FIRST, then the timezone — a 422
@@ -67,6 +70,10 @@ class ParentSettingsController extends Controller
         // Ignored (still 200) while the »Validation signals« switch is off for this family.
         $answer = app(ValidationSignals::class)->enabledFor($request->user()) ? $request->acquisitionAnswer() : null;
         $parent = $this->acquisition->recordOnce($request->user(), $answer);
+
+        if ($request->has('news_consent')) {
+            app(NewsConsentService::class)->set($parent, $request->boolean('news_consent'));
+        }
 
         if ($request->has('timezone')) {
             try {
@@ -86,6 +93,8 @@ class ParentSettingsController extends Controller
                  * @var 'friend_family'|'instagram'|'tiktok'|'facebook'|'youtube'|'school_kindergarten'|'search'|'website'|'ad'|'other'|null
                  */
                 'acquisition_source' => $parent->acquisition_source,
+                // Consent to news by e-mail given in the app (M6-S19).
+                'news_consent' => $parent->news_consent_at !== null,
             ],
         ], 200);
     }

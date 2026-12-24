@@ -5,6 +5,7 @@
  * is stored like a login and AppNavigator routes the parent to the dashboard, whose
  * empty state offers "Dodaj otroka". The device timezone becomes the family timezone.
  * M5-08: optional »Kje ste izvedeli za PetPrep?« (`AcquisitionPicker`) above the terms.
+ * M6-S19: optional, unticked »news by e-mail« box under the terms.
  */
 
 import { useState } from 'react';
@@ -29,6 +30,7 @@ import { light, palette } from '@/theme';
 import { AUTH_STYLES } from '@/components/auth/authStyles';
 import SocialSignInSection from '@/components/auth/SocialSignInSection';
 import TermsCheckbox from '@/components/auth/TermsCheckbox';
+import NewsConsentCheckbox from '@/components/auth/NewsConsentCheckbox';
 import AcquisitionPicker from '@/components/auth/AcquisitionPicker';
 import { EMPTY_ACQUISITION, type AcquisitionChoice } from '@/modules/validation/acquisition';
 import { useSignupPickerVisible } from '@/hooks/queries/useValidationQueries';
@@ -42,7 +44,7 @@ interface ParentSignupScreenProps {
   onLogin: () => void;
 }
 
-const EMPTY_FORM: SignupForm = { name: '', email: '', password: '', passwordRepeat: '', acceptTerms: false };
+const EMPTY_FORM: SignupForm = { name: '', email: '', password: '', passwordRepeat: '', acceptTerms: false, newsConsent: false };
 
 function FieldError({ message, testID }: { message: string | undefined; testID: string }) {
   if (!message) return null;
@@ -244,6 +246,12 @@ export default function ParentSignupScreen({ onBack, onLogin }: ParentSignupScre
               testID="signup-terms"
             />
             <FieldError message={errors.acceptTerms} testID="signup-terms-error" />
+            <NewsConsentCheckbox
+              checked={form.newsConsent === true}
+              onToggle={() => update('newsConsent', form.newsConsent !== true)}
+              disabled={formLocked}
+              testID="signup-news"
+            />
 
             {general && (
               <View style={styles.errorBox} testID="signup-error">

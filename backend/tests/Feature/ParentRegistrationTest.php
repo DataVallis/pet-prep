@@ -77,7 +77,7 @@ describe('POST /api/register', function () {
         expect($user->role)->toBe(UserRole::Parent)
             ->and(Hash::check('Varno1Geslo', $user->password))->toBeTrue()
             ->and($user->terms_accepted_at)->not->toBeNull()
-            ->and($user->terms_version)->toBe('2026-12-23')
+            ->and($user->terms_version)->toBe('2026-12-24')
             ->and($user->email_verified_at)->toBeNull();
 
         $member = FamilyMember::where('user_id', $user->id)->sole();
@@ -291,7 +291,7 @@ describe('e-mail uniqueness in the database (PR #25)', function () {
         // transaction — another request stores the same address.
         app()->bind(ParentRegistrationService::class, fn ($app) => new class($app->make(FamilyService::class)) extends ParentRegistrationService
         {
-            public function register(string $name, string $email, string $password, string $timezone, string $deviceName, ?AcquisitionAnswer $acquisition = null): array
+            public function register(string $name, string $email, string $password, string $timezone, string $deviceName, ?AcquisitionAnswer $acquisition = null, bool $newsConsent = false): array
             {
                 DB::table('users')->insert([
                     'name' => 'Racer', 'email' => 'ana@example.com', 'password' => 'x',

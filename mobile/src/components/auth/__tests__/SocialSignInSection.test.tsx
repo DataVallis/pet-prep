@@ -138,13 +138,16 @@ describe('SocialSignInSection', () => {
 
     expect(screen.queryByTestId('social-signin-acquisition') !== null).toBe(shown);
     if (shown) fireEvent.press(screen.getByTestId('social-signin-acquisition-youtube'));
+    expect(screen.getByTestId('social-signin-news-checkbox').props.accessibilityState.checked).toBe(false);
+    if (shown) fireEvent.press(screen.getByTestId('social-signin-news-checkbox'));
     fireEvent.press(screen.getByTestId('social-signin-terms-checkbox'));
     fireEvent.press(screen.getByTestId('social-signin-terms-submit'));
     await flush();
 
     const retry = socialSignIn.mock.calls[1][0] as Record<string, unknown>;
-    if (shown) expect(retry).toMatchObject({ acquisition_source: 'youtube', terms_accepted: true });
+    if (shown) expect(retry).toMatchObject({ acquisition_source: 'youtube', terms_accepted: true, news_consent: true });
     else expect(retry).not.toHaveProperty('acquisition_source');
+    if (!shown) expect(retry).not.toHaveProperty('news_consent');
   });
 
   it('cancelling the terms sheet signs nobody in', async () => {

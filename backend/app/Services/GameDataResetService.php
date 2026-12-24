@@ -89,6 +89,9 @@ class GameDataResetService
         // app's own `app_phase2` signups go with their accounts (execute(), VALIDATION_PLAN §4.4).
         'email_contacts',
         'email_signups',
+        // M6-S19: what Klaviyo holds. The next sync deletes the profiles of wiped app parents there.
+        'klaviyo_profiles',
+        'klaviyo_objects',
         // M6-S06 anonymous breed-quiz counters from petprep.si: website statistics, not game data.
         'breed_quiz_stats',
         // M5-11 admin MCP server: superadmin tokens (superadmins are kept) and the MCP audit

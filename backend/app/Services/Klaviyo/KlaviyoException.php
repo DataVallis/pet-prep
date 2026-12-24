@@ -16,9 +16,9 @@ class KlaviyoException extends RuntimeException
         parent::__construct("Klaviyo {$endpoint} answered HTTP {$status}".($codes !== [] ? ' ('.implode(', ', $codes).')' : ''));
     }
 
-    /** 429, 5xx (and network errors, thrown as ConnectionException) are worth a retry; other 4xx are not. */
+    /** 429, 5xx and network errors (code `network`) are worth a retry; other 4xx are not. */
     public function isRetryable(): bool
     {
-        return $this->status === 429 || $this->status >= 500;
+        return $this->status === 429 || in_array('network', $this->codes, true) || $this->status >= 500;
     }
 }

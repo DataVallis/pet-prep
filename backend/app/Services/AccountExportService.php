@@ -269,6 +269,8 @@ class AccountExportService
                 'detail' => $u->acquisition_detail,
                 'recorded_at' => $this->iso($u->acquisition_recorded_at),
             ],
+            // M6-S19: consent to news by e-mail given in the app (null = none).
+            'news_consent_at' => $this->iso($u->news_consent_at),
             // H6: when this parent opened the dashboard (≤ 1 per 30 min, kept 400 days).
             'dashboard_opens' => ParentDashboardOpen::where('user_id', $u->id)->orderBy('opened_at')->orderBy('id')
                 ->get(['opened_at', 'trigger'])

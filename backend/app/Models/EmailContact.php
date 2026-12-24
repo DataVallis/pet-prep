@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\UserRole;
 use App\Jobs\DeleteKlaviyoProfile;
 use App\Services\Klaviyo\KlaviyoClient;
 use Database\Factories\EmailContactFactory;
@@ -24,7 +25,7 @@ use Illuminate\Support\Facades\Log;
  * signup never clears `unsubscribed_at`.
  *
  * `provider_synced_at` = when EmailContactKlaviyoSync (M6-S10, hourly) last sent the contact to
- * Klaviyo; a contact is "changed since the last push" when `last_seen_at` is later than it.
+ * Klaviyo (display only; what changed is decided by the hash in `klaviyo_profiles`, M6-S19).
  * `unsubscribed_at` is written by that sync from Klaviyo's suppressions. Deleting a contact asks
  * Klaviyo to delete the profile too (DeleteKlaviyoProfile, after commit, 10 min delay).
  *
@@ -55,6 +56,12 @@ class EmailContact extends Model
      */
     public const CONSENT_VERSIONS = ['2026-11', 'ea-2026-11'];
 
+    /**
+     * Set before delete() when the contact goes only because an app parent withdrew »Obvestite me«
+     * (Phase2InterestService) — not because the person asked to be erased.
+     */
+    public bool $withdrawnOnly = false;
+
     /** @var list<string> */
     protected $fillable = [
         'email', 'first_seen_at', 'last_seen_at', 'signups_count', 'consent_version', 'consented_at',
@@ -83,6 +90,17 @@ class EmailContact extends Model
         // profile for every deleted contact. 10 min later, so Klaviyo's own asynchronous import /
         // subscribe jobs from a run moments ago cannot recreate it afterwards.
         static::deleted(function (EmailContact $contact) {
+            $isParent = User::where('role', UserRole::Parent->value)->whereRaw('lower(email) = ?', [$contact->email])->exists();
+            if ($contact->withdrawnOnly && $isParent) {
+                return; // Not an erasure: the next sync updates the parent's profile.
+            }
+            if ($isParent) {
+                // Erased on request, but the app account stays: the sync must not send it again (M6-S19).
+                KlaviyoProfile::exclude($contact->email);
+
+                return;
+            }
+            KlaviyoProfile::where('email', $contact->email)->delete();
             if (app(KlaviyoClient::class)->hasKey()) {
                 DeleteKlaviyoProfile::dispatch($contact->email)->delay(now()->addMinutes(10))->afterCommit();
             } else {

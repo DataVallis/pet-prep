@@ -432,5 +432,11 @@
       "offline": "Keine Verbindung. Versuchen Sie es noch einmal, wenn Sie wieder online sind.",
       "failed": "Konnte nicht gesendet werden. Bitte versuchen Sie es noch einmal."
     }
+  },
+  "news": {
+    "title": "Neuigkeiten per E-Mail",
+    "label": "Ich möchte Neuigkeiten, Tipps und Angebote von PetPrep erhalten.",
+    "hint": "Sie können sich jederzeit abmelden, hier oder über den Link in jeder E-Mail.",
+    "saveError": "Die Änderung wurde nicht gespeichert. Bitte versuchen Sie es noch einmal."
   }
 }

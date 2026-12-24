@@ -187,15 +187,16 @@ return [
 
     /*
     | M6-S10 (David 2026-11-17 »v ozadju en job, ki bo te maile shranjeval v klaviyo«): website
-    | e-mail contacts are pushed to Klaviyo every hour (EmailContactKlaviyoSync). The private key is
-    | a SECRET (Klaviyo → Settings → API keys, scopes: profiles read/write, lists read/write,
-    | subscriptions write, data privacy write). Without key or list id nothing is sent.
+    | contacts and app parents (M6-S19) go to Klaviyo every hour (EmailContactKlaviyoSync). The private key is
+    | a SECRET (Klaviyo → Settings → API keys, scopes read/write: Profiles, Lists, Segments,
+    | Subscriptions, Data Privacy). Without the key nothing is sent. `list_id` is optional: an existing list to
+    | use for early access instead of the one the sync creates.
     */
     'klaviyo' => [
         'private_key' => env('KLAVIYO_PRIVATE_KEY'),
         'list_id' => env('KLAVIYO_LIST_ID'),
         'base_url' => 'https://a.klaviyo.com',
-        'revision' => '2026-07-15',
+        'revision' => '2026-10-15',
     ],
 
 ];

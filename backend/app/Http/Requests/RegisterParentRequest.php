@@ -101,6 +101,8 @@ class RegisterParentRequest extends FormRequest
             'timezone' => ['sometimes', 'string', 'timezone:all'],
             'accept_terms' => ['required', 'accepted'],
             'device_name' => ['nullable', 'string', 'max:255'],
+            // Optional consent to PetPrep news by e-mail (M6-S19); left out or false = no consent.
+            'news_consent' => ['sometimes', 'nullable', 'boolean'],
             ...$this->acquisitionRules(),
         ];
     }

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\UserResource\Pages;
 
 use App\Filament\Resources\UserResource;
+use App\Models\KlaviyoProfile;
 use App\Models\User;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
@@ -47,6 +48,19 @@ class EditUser extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            // M6-S19: a parent objected to their data in Klaviyo (privacy policy, point 6).
+            Actions\Action::make('stopKlaviyo')
+                ->label(__('admin.klaviyo_stop.label'))
+                ->icon('heroicon-o-no-symbol')
+                ->color('gray')
+                ->visible(fn (User $record): bool => (bool) auth()->user()?->is_superadmin && $record->isParent() && filled($record->email)
+                    && $record->klaviyo_opted_out_at === null)
+                ->requiresConfirmation()
+                ->modalDescription(__('admin.klaviyo_stop.description'))
+                ->action(function (User $record): void {
+                    KlaviyoProfile::exclude($record->email);
+                    $record->refresh();
+                }),
             Actions\Action::make('deleteFamily')
                 ->label('Delete family')
                 ->icon('heroicon-o-trash')

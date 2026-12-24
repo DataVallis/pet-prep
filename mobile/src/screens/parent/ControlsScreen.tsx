@@ -21,6 +21,7 @@ import FamilyParentsCard from '@/components/parent/FamilyParentsCard';
 import JoinFamilyCard, { joinNoticeText, type JoinNotice } from '@/components/parent/JoinFamilyCard';
 import LanguageCard from '@/components/parent/LanguageCard';
 import TimeFormatCard from '@/components/parent/TimeFormatCard';
+import NewsConsentCard from '@/components/parent/NewsConsentCard';
 import NotificationsCard from '@/components/parent/NotificationsCard';
 import HolidayCard from '@/components/parent/HolidayCard';
 import PetControlsCard from '@/components/parent/PetControlsCard';
@@ -106,6 +107,8 @@ export default function ControlsScreen({
         <FamilyTimezoneCard familyZone={family?.timezone ?? null} />
         <QuietHoursCard familyZone={family?.timezone ?? null} perPetZones={(family?.pets ?? []).some((p) => !followsFamily(p))} />
         <NotificationsCard />
+        {/* M6-S19: consent to news by e-mail. */}
+        <NewsConsentCard />
 
         {family && <FamilyParentsCard family={family} />}
         {isEmpty && <JoinFamilyCard onJoined={(joined) => onNotice?.(joined)} />}

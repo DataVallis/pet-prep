@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Models\KlaviyoProfile;
 use App\Services\Klaviyo\KlaviyoClient;
 use App\Services\Klaviyo\KlaviyoException;
 use Illuminate\Bus\Queueable;
@@ -37,6 +38,8 @@ class DeleteKlaviyoProfile implements ShouldBeEncrypted, ShouldQueue
             return;
         }
         $klaviyo->requestDeletion($this->email);
+        // Signed up again since the deletion was asked for: the next sync sends the new sign-up afresh.
+        KlaviyoProfile::where('email', $this->email)->update(['payload_hash' => null, 'lists' => '[]']);
     }
 
     public function failed(?\Throwable $e): void

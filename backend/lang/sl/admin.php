@@ -911,7 +911,7 @@ return [
         'consented_at' => 'Privolitev dana',
         'unsubscribed_at' => 'Odjavljen',
         'provider_synced_at' => 'Poslan ponudniku (Klaviyo)',
-        'not_synced' => 'Še ne (job je v načrtu)',
+        'not_synced' => 'Še ne',
         'from' => 'Od (datum oddaje)',
         'until' => 'Do (datum oddaje)',
         'export_csv' => 'Izvozi CSV (filtrirano)',
@@ -926,7 +926,11 @@ return [
             'newsletter' => 'Novice',
             'early_access' => 'Zgodnji dostop',
         ],
-        'retention_note' => 'Vsi e-naslovi, ki jih obiskovalci pustijo na petprep.si (kalkulator, kviz pasem, obrazec za zgodnji dostop …) s privolitvijo. En e-naslov je en stik; vsaka oddaja je svoja vrstica (vir, namen, stran, del strani, pasma, jezik, UTM). Nič se ne izbriše samodejno: stik izbrišite (skupaj z oddajami) samo, ko oseba to zahteva (in ko se odjavi v Klaviyu). IP-naslov, brskalnik in ime se ne shranjujejo in strežnik ne pošlje ničesar. CSV vsebuje e-naslove: samo za uvoz v Klaviyo; partnerji dobijo samo številke, nikoli naslovov. Pošiljanje v Klaviyo (job) je v načrtu.',
+        'retention_note' => 'Vsi e-naslovi, ki jih obiskovalci pustijo na petprep.si (kalkulator, kviz pasem, obrazec za zgodnji dostop …) s privolitvijo. En e-naslov je en stik; vsaka oddaja je svoja vrstica (vir, namen, stran, del strani, pasma, jezik, UTM). Nič se ne izbriše samodejno: stik izbrišite (skupaj z oddajami) samo, ko oseba to zahteva. IP-naslov, brskalnik in ime se ne shranjujejo in strežnik ne pošlje ničesar. CSV vsebuje e-naslove: samo za uvoz v Klaviyo; partnerji dobijo samo številke, nikoli naslovov. Strežnik stike vsako uro pošlje v Klaviyo, ko je vpisan ključ; odjava v Klaviyu se sem prenese sama.',
+    ],
+    'klaviyo_stop' => [
+        'label' => 'Ne pošiljaj v Klaviyo',
+        'description' => 'V Klaviyu izbriše profil tega starša in naslova tja ne pošlje nikoli več. Račun v aplikaciji ostane. To prekliče samo nova prijava na spletni strani ali nova privolitev v aplikaciji.',
     ],
     'partner_inquiries' => [
         'discord' => [

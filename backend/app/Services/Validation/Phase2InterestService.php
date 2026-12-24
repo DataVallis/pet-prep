@@ -210,6 +210,7 @@ class Phase2InterestService
         EmailSignup::whereKey($signupId)->delete();
         $left = EmailSignup::where('email_contact_id', $contact->id)->count();
         if ($left === 0) {
+            $contact->withdrawnOnly = true;
             $contact->delete();
         } else {
             $contact->update(['signups_count' => $left]);

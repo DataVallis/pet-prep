@@ -9,6 +9,7 @@ use App\Http\Requests\RegisterParentRequest;
 use App\Models\User;
 use App\Models\UserSocialAccount;
 use App\Services\FamilyService;
+use App\Services\NewsConsentService;
 use App\Services\Validation\AcquisitionAnswer;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
@@ -52,13 +53,14 @@ class SocialSignInService
         ?string $requestName,
         string $deviceName,
         ?AcquisitionAnswer $acquisition = null,
+        bool $newsConsent = false,
     ): SocialSignInResult {
         try {
-            return $this->attempt($identity, $termsAccepted, $timezone, $requestName, $deviceName, $acquisition);
+            return $this->attempt($identity, $termsAccepted, $timezone, $requestName, $deviceName, $acquisition, $newsConsent);
         } catch (UniqueConstraintViolationException) {
             // A concurrent first sign-in with the same identity / e-mail won
             // the race; the second pass finds its rows and signs in or links.
-            return $this->attempt($identity, $termsAccepted, $timezone, $requestName, $deviceName, $acquisition);
+            return $this->attempt($identity, $termsAccepted, $timezone, $requestName, $deviceName, $acquisition, $newsConsent);
         }
     }
 
@@ -69,8 +71,9 @@ class SocialSignInService
         ?string $requestName,
         string $deviceName,
         ?AcquisitionAnswer $acquisition,
+        bool $newsConsent,
     ): SocialSignInResult {
-        return DB::transaction(function () use ($identity, $termsAccepted, $timezone, $requestName, $deviceName, $acquisition): SocialSignInResult {
+        return DB::transaction(function () use ($identity, $termsAccepted, $timezone, $requestName, $deviceName, $acquisition, $newsConsent): SocialSignInResult {
             $link = UserSocialAccount::findForIdentity($identity);
 
             if ($link !== null) {
@@ -120,8 +123,8 @@ class SocialSignInService
                 );
             }
 
-            // VALIDATION_PLAN §4.1: the acquisition answer is used only here (a new account).
-            $user = $this->createParent($identity, $timezone, $requestName, $acquisition);
+            // VALIDATION_PLAN §4.1: the acquisition answer (and the news consent, M6-S19) is used only here (a new account).
+            $user = $this->createParent($identity, $timezone, $requestName, $acquisition, $newsConsent);
             $this->link($user, $identity);
 
             return new SocialSignInResult($user, $this->issueToken($user, $deviceName), true);
@@ -138,7 +141,7 @@ class SocialSignInService
         }
     }
 
-    private function createParent(SocialIdentity $identity, string $timezone, ?string $requestName, ?AcquisitionAnswer $acquisition): User
+    private function createParent(SocialIdentity $identity, string $timezone, ?string $requestName, ?AcquisitionAnswer $acquisition, bool $newsConsent): User
     {
         $user = new User;
         $user->forceFill([
@@ -153,7 +156,8 @@ class SocialSignInService
             // Mirror of families.timezone (legacy column, M2-01 bridge).
             'timezone' => $timezone,
             'terms_accepted_at' => now(),
-            'terms_version' => (string) config('legal.terms_version', '2026-12-23'),
+            'terms_version' => (string) config('legal.terms_version', '2026-12-24'),
+            ...NewsConsentService::columns($newsConsent),
         ]);
         if ($acquisition !== null) {
             $user->forceFill($acquisition->columns());
