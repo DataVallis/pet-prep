@@ -9,6 +9,7 @@ import {
   i18n,
   loadSavedLanguage,
   normaliseLanguage,
+  orderLanguages,
   pickDeviceLanguage,
   setLanguage,
   t,
@@ -46,6 +47,11 @@ describe('language resolution', () => {
     expect(pickDeviceLanguage(['de-AT', 'en-GB'])).toBe('de');
     expect(pickDeviceLanguage(['hr-HR', 'fr-FR'])).toBe('en');
     expect(pickDeviceLanguage([])).toBe('en');
+  });
+
+  it('orders the picker: the phone languages first, the rest by their own name', () => {
+    expect(orderLanguages(['sl-SI', 'fr-FR', 'en-GB', 'sl'])).toEqual(['sl', 'en', 'de']);
+    expect(orderLanguages([])).toEqual(['de', 'en', 'sl']);
   });
 
   it('starts in the device language (test device: Slovenian)', () => {
@@ -139,15 +145,23 @@ describe('language switch', () => {
     render(<StartScreen />);
     expect(screen.getByText('Kdo se prijavlja?')).toBeTruthy();
 
+    const button = () => screen.getByTestId('start-language');
+    expect(button().props.accessibilityLabel).toBe('Jezik aplikacije: Slovenščina');
+    expect(screen.queryByTestId('start-language-en')).toBeNull();
+
+    fireEvent.press(button());
+    expect(screen.getByTestId('start-language-sl').props.accessibilityState).toMatchObject({ selected: true });
     await act(async () => {
-      fireEvent.press(screen.getByTestId('language-switch-en'));
+      fireEvent.press(screen.getByTestId('start-language-en'));
     });
+    expect(screen.queryByTestId('start-language-sheet')).toBeNull(); // picking closes the sheet
     expect(screen.getByText("Who's signing in?")).toBeTruthy();
     expect(screen.getByText("I'm a parent")).toBeTruthy();
-    expect(screen.getByTestId('language-switch-en').props.accessibilityState).toEqual({ selected: true });
+    expect(button()).toHaveTextContent('English');
 
+    fireEvent.press(button());
     await act(async () => {
-      fireEvent.press(screen.getByTestId('language-switch-sl'));
+      fireEvent.press(screen.getByTestId('start-language-sl'));
     });
     expect(screen.getByText('Sem starš')).toBeTruthy();
   });

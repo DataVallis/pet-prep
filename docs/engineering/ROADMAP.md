@@ -408,8 +408,9 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 
 ## M6-L — Jeziki aplikacije (David 13. 12. 2026: »Dodaj nemški prevod v aplikacijo«; Avstrija = prvi tuji trg)
 
-- [x] M6-L01 *(13. 12. 2026; pride z gradnjo 4.1.9, na telefonu še ni preverjeno)* Nemščina (`de-AT`) v aplikaciji in na strežniku: vsi zasloni, obvestila, certifikat, izvoz, beseda za brisanje, barve pasem, vprašanja pri veterinarju, oblike predmetov; izbira EN | SL | DE; besedila za trgovine: v obeh trgovinah odobreno z različico 4.2.2 23. 12. 2026
+- [x] M6-L01 *(13. 12. 2026; pride z gradnjo 4.1.9, na telefonu še ni preverjeno)* Nemščina (`de-AT`) v aplikaciji in na strežniku: vsi zasloni, obvestila, certifikat, izvoz, beseda za brisanje, barve pasem, vprašanja pri veterinarju, oblike predmetov; izbira jezika; besedila za trgovine: v obeh trgovinah odobreno z različico 4.2.2 23. 12. 2026
 - [x] M6-L02 *(17. 12. 2026; strežnik z dnevnim deployem, uvoz ob deployu)* Dejstva o pasmah v nemščini: stolpca `title_de` / `why_de` (zunaj vsebinskega hasha — odobritve ostanejo), nemške predloge v generatorju (829 dejstev), ročni prevod 93 dejstev (border collie, maine coon, ragdoll); brez nemščine → angleščina
+- [x] M6-L03 *(24. 12. 2026; samo JS, pride z OTA, na telefonu še ni preverjeno)* Izbira jezika za 15 in več jezikov: en gumb s trenutnim jezikom → drsni seznam (začetni zaslon, otroške nastavitve, »Nadzor«, obrazec certifikata); jeziki telefona so na vrhu
 
 ## M6-N — Januarske izboljšave (David 23. 12. 2026: »kul ja«, isti dan »uredi vse« → gradnja takoj, za stikali)
 

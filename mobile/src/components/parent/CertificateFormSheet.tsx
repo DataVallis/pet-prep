@@ -1,6 +1,6 @@
 /**
  * M2-01d — "Ustvari certifikat" form (CERTIFICATE_SPEC §1): the certificate language
- * (English / Slovenščina), the child's name as printed (default: the nickname) and the
+ * (one row with the chosen language, opens the list in place), the child's name as printed (default: the nickname) and the
  * pet's name (default: its name or breed), a note that no surname is needed, "Ustvari".
  * Opened again from "Uredi in ustvari znova" prefilled with what is printed now. The
  * server is the authority (characters, word filter): its 422 codes appear under the
@@ -10,8 +10,9 @@
 import { useContext, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
-import { X } from 'lucide-react-native';
+import { ChevronDown, ChevronUp, X } from 'lucide-react-native';
 
+import LanguageList from '@/components/language/LanguageList';
 import { Text, TextInput } from '@/components/ui/Text';
 import { FieldLabel, RequiredLegend, requiredA11yLabel } from '@/components/ui/RequiredLabel';
 import { PARENT_COLORS as C } from '@/components/parent/ParentUi';
@@ -27,13 +28,20 @@ import {
   type CertificateFormErrors,
   type CertificateFormValues,
   type CertificateNameField,
+  type CertificateLocale,
   type ParentCertificate,
 } from '@/modules/certificate/certificate';
 import { useGenerateCertificate } from '@/modules/certificate/useCertificate';
+import { LANGUAGE_NAMES, languageOptions } from '@/i18n';
 import { MIN_TOUCH, alpha, fonts, palette, radius, tightTracking } from '@/theme';
 
 /** Room to type past the limit, so "največ 30 znakov" is explained instead of input being cut. */
 const INPUT_MAX_LENGTH = CERTIFICATE_NAME_MAX_LENGTH * 2;
+
+/** The certificate languages in the picker's order (the phone's own first). */
+function certificateLocaleOptions(): CertificateLocale[] {
+  return languageOptions().filter((l): l is CertificateLocale => (CERTIFICATE_LOCALES as readonly string[]).includes(l));
+}
 
 interface CertificateFormSheetProps {
   certificate: ParentCertificate;
@@ -54,6 +62,7 @@ export default function CertificateFormSheet({
 }: CertificateFormSheetProps) {
   const [values, setValues] = useState<CertificateFormValues>(() => certificateFormDefaults(certificate));
   const [errors, setErrors] = useState<CertificateFormErrors>({});
+  const [pickingLocale, setPickingLocale] = useState(false);
   const generate = useGenerateCertificate();
   const busy = generate.isPending;
   const bottomInset = useContext(SafeAreaInsetsContext)?.bottom ?? 0;
@@ -148,24 +157,32 @@ export default function CertificateFormSheet({
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.body}>
           <View style={styles.field}>
             <Text style={styles.label}>{S.language}</Text>
-            <View style={styles.segmented} accessibilityRole="radiogroup">
-              {CERTIFICATE_LOCALES.map((locale) => {
-                const selected = values.locale === locale;
-                return (
-                  <Pressable
-                    key={locale}
-                    onPress={() => setField('locale', locale)}
-                    disabled={busy}
-                    accessibilityRole="radio"
-                    accessibilityState={{ selected, disabled: busy }}
-                    style={({ pressed }) => [styles.segment, selected && styles.segmentSelected, pressed && styles.pressed]}
-                    testID={`${testID}-locale-${locale}`}
-                  >
-                    <Text style={[styles.segmentText, selected && styles.segmentTextSelected]}>{S.languages[locale]}</Text>
-                  </Pressable>
-                );
-              })}
-            </View>
+            <Pressable
+              onPress={() => setPickingLocale((open) => !open)}
+              disabled={busy}
+              style={({ pressed }) => [styles.locale, pressed && styles.pressed]}
+              accessibilityRole="button"
+              accessibilityState={{ expanded: pickingLocale, disabled: busy }}
+              accessibilityLabel={`${S.language}: ${LANGUAGE_NAMES[values.locale]}`}
+              testID={`${testID}-locale`}
+            >
+              <Text style={styles.localeText}>{LANGUAGE_NAMES[values.locale]}</Text>
+              {pickingLocale ? <ChevronUp color={C.muted} size={18} /> : <ChevronDown color={C.muted} size={18} />}
+            </Pressable>
+            {/* In place, not a sheet: this form is already inside a `Modal`. */}
+            {pickingLocale && (
+              <LanguageList
+                languages={certificateLocaleOptions()}
+                value={values.locale}
+                onSelect={(locale) => {
+                  setField('locale', locale);
+                  setPickingLocale(false);
+                }}
+                disabled={busy}
+                label={S.language}
+                testID={`${testID}-locale`}
+              />
+            )}
           </View>
 
           <RequiredLegend />
@@ -224,20 +241,18 @@ const styles = StyleSheet.create({
   close: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
   field: { gap: 6 },
   label: { fontSize: 13, fontWeight: '700', color: C.text },
-  segmented: { flexDirection: 'row', gap: 8 },
-  segment: {
-    flex: 1,
-    minHeight: MIN_TOUCH,
-    borderRadius: radius.button,
-    borderWidth: 1,
-    borderColor: C.border,
-    backgroundColor: C.bg,
+  locale: {
+    height: 50,
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: 12,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: palette.n300,
+    backgroundColor: palette.fog,
+    paddingHorizontal: 14,
   },
-  segmentSelected: { backgroundColor: C.accentSoft, borderColor: C.accentBorder },
-  segmentText: { fontSize: 15, fontWeight: '600', color: C.muted },
-  segmentTextSelected: { color: C.text, fontWeight: '700' },
+  localeText: { flex: 1, fontSize: 16, color: C.text },
   input: {
     height: 50,
     borderRadius: 14,

@@ -24,6 +24,7 @@ import {
   LANGUAGE_TAGS,
   SUPPORTED_LANGUAGES,
   isLanguage,
+  orderLanguages,
   pickDeviceLanguage,
   type Language,
 } from './language';
@@ -33,12 +34,17 @@ export * from './language';
 
 export const i18n = i18next.createInstance();
 
-function deviceLanguage(): Language {
+function deviceTags(): (string | null)[] {
   try {
-    return pickDeviceLanguage(Localization.getLocales().map((l) => l.languageTag ?? l.languageCode));
+    return Localization.getLocales().map((l) => l.languageTag ?? l.languageCode);
   } catch {
-    return DEFAULT_LANGUAGE;
+    return [];
   }
+}
+
+/** The languages of the picker, the phone's own first (`orderLanguages`). */
+export function languageOptions(): Language[] {
+  return orderLanguages(deviceTags());
 }
 
 warnIfPluralRulesMissing();
@@ -46,7 +52,7 @@ warnIfPluralRulesMissing();
 // Synchronous init (bundled resources): `t()` works from the first render on.
 void i18n.use(initReactI18next).init({
   resources,
-  lng: deviceLanguage(),
+  lng: pickDeviceLanguage(deviceTags()),
   fallbackLng: DEFAULT_LANGUAGE,
   supportedLngs: [...SUPPORTED_LANGUAGES],
   ns: [...NAMESPACES],

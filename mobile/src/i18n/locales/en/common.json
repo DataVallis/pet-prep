@@ -2,7 +2,9 @@
   "language": {
     "title": "Language",
     "label": "App language",
-    "hint": "Applies to this device."
+    "hint": "Applies to this device.",
+    "back": "Back",
+    "close": "Close"
   },
   "clock": {
     "am": "AM",

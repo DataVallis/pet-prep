@@ -14,8 +14,8 @@ import { Text } from '@/components/ui/Text';
 import { ChevronRight, KeyRound, ShieldCheck } from 'lucide-react-native';
 
 import BuildLabel from '@/components/BuildLabel';
-import LanguageSwitch from '@/components/LanguageSwitch';
 import { BrandLogo } from '@/components/brand/BrandLogo';
+import LanguageButton from '@/components/language/LanguageButton';
 import ChildPinLoginScreen from '@/screens/ChildPinLoginScreen';
 import ParentLoginScreen from '@/screens/ParentLoginScreen';
 import ParentSignupScreen from '@/screens/ParentSignupScreen';
@@ -31,7 +31,7 @@ type Path = 'choose' | 'parent' | 'signup' | 'child';
 
 export default function StartScreen() {
   const [path, setPath] = useState<Path>('choose');
-  useTranslation(); // hosts the language switch: re-render here, not only via AppNavigator
+  useTranslation(); // hosts the language button: re-render here, not only via AppNavigator
   const topInset = useContext(SafeAreaInsetsContext)?.top ?? 0; // no provider in some tests
 
   if (path === 'parent') {
@@ -45,7 +45,7 @@ export default function StartScreen() {
   return (
     <View style={styles.container} testID="start-screen">
       {/* M1-18: language before anything else — a child may not read the device language. */}
-      <LanguageSwitch compact style={[styles.language, { top: Math.max(topInset, 20) + 8 }]} />
+      <LanguageButton style={[styles.language, { top: Math.max(topInset, 20) + 8 }]} />
       <View style={styles.header}>
         <BrandLogo width={188} tone="light" testID="start-logo" />
         <Text style={styles.slogan}>{S.slogan}</Text>

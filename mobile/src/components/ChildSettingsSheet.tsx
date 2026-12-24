@@ -1,7 +1,9 @@
 /**
  * Child HUD settings sheet (was the language sheet, David 2026-10-12; M5-T11 2026-10-21):
  * - **Jezik / Language** — the app language on this device (pushes follow through
- *   `usePushNotifications`, which re-registers the device in the new language);
+ *   `usePushNotifications`, which re-registers the device in the new language). One row with the
+ *   current language; it swaps this sheet's content for `LanguageList` (David 2026-12-24: 15+
+ *   languages) — not a second `Modal` over this one. Picking or back returns to the settings;
  * - **Prikaz: Video / Slika** (APP_REFINEMENT_SPEC §1) — stored on the child's profile
  *   (`PATCH /api/child/settings`, a parent can set it too); `picture` shows the key image of
  *   the current state and downloads no video (the hint says so).
@@ -24,12 +26,12 @@
  * `PetProfileSheet` (RN `Modal`: Android back button and an accessibility-modal container).
  */
 
-import { useCallback, useContext, useEffect, useMemo, useRef, type ReactNode } from 'react';
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
-import { BookOpen, ChevronRight, CircleQuestionMark, Gift, Home, Images, LogOut, X } from 'lucide-react-native';
+import { BookOpen, ChevronLeft, ChevronRight, CircleQuestionMark, Gift, Globe, Home, Images, LogOut, X } from 'lucide-react-native';
 
-import LanguageSwitch from '@/components/LanguageSwitch';
+import LanguageList from '@/components/language/LanguageList';
 import MediaDisplaySwitch from '@/components/MediaDisplaySwitch';
 import { Text } from '@/components/ui/Text';
 import { useSetMediaDisplay } from '@/hooks/queries/useChildSettings';
@@ -38,7 +40,7 @@ import { appVersionFrom, formatAppVersionLine } from '@/modules/appVersion/appVe
 import { readAppVersionSources } from '@/modules/appVersion/appVersionSource';
 import { wsStatusLine } from '@/modules/hud/wsBadge';
 import type { WebSocketStatus } from '@/store/appStore';
-import { t } from '@/i18n';
+import { LANGUAGE_NAMES, currentLanguage, languageOptions, setLanguage, t, type Language } from '@/i18n';
 import { strings } from '@/i18n/strings';
 import { MIN_TOUCH, alpha, dark, fonts, palette, radius, tightTracking } from '@/theme';
 
@@ -94,6 +96,16 @@ export default function ChildSettingsSheet({
   const versionLine = versionInfo ? formatAppVersionLine(versionInfo, timeZone) : null;
   const connection = wsStatus !== undefined ? wsStatusLine(wsStatus) : null;
 
+  const [picking, setPicking] = useState(false);
+  useEffect(() => {
+    if (!visible) setPicking(false); // reopened sheet starts with the settings
+  }, [visible]);
+  const language = currentLanguage();
+  const chooseLanguage = (next: Language) => {
+    if (next !== language) void setLanguage(next);
+    setPicking(false);
+  };
+
   // A row's action waits until this sheet is dismissed: iOS can't present a modal while another one closes.
   const pending = useRef<(() => void) | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -122,7 +134,7 @@ export default function ChildSettingsSheet({
       visible={visible}
       transparent
       animationType="slide"
-      onRequestClose={onClose}
+      onRequestClose={picking ? () => setPicking(false) : onClose}
       onDismiss={runPending}
       statusBarTranslucent
     >
@@ -134,10 +146,21 @@ export default function ChildSettingsSheet({
           importantForAccessibility="no"
           testID={`${testID}-backdrop`}
         />
-        <View style={[styles.sheet, { paddingBottom: 24 + bottomInset }]} testID={testID} accessibilityViewIsModal>
+        <View style={[styles.sheet, { paddingBottom: picking ? 0 : 24 + bottomInset }]} testID={testID} accessibilityViewIsModal>
           <View style={styles.headerRow}>
+            {picking && (
+              <Pressable
+                onPress={() => setPicking(false)}
+                accessibilityRole="button"
+                accessibilityLabel={t('common:language.back')}
+                style={({ pressed }) => [styles.close, pressed && styles.pressed]}
+                testID="child-language-back"
+              >
+                <ChevronLeft color={palette.white} size={22} />
+              </Pressable>
+            )}
             <Text style={styles.title} accessibilityRole="header">
-              {S.title}
+              {picking ? S.language : S.title}
             </Text>
             <Pressable
               onPress={onClose}
@@ -150,115 +173,133 @@ export default function ChildSettingsSheet({
             </Pressable>
           </View>
 
-          <Text style={styles.section}>{S.language}</Text>
-          <LanguageSwitch tone="dark" testID="child-language" />
-          <Text style={styles.hint}>{t('common:language.hint')}</Text>
-
-          <Text style={styles.section}>{S.display.label}</Text>
-          <MediaDisplaySwitch
-            value={mediaDisplay}
-            onChange={(next) => setDisplay.mutate(next)}
-            label={S.display.label}
-            labels={{ video: S.display.video, picture: S.display.picture }}
-            tone="dark"
-            disabled={setDisplay.isPending}
-            testID="child-media-display"
-          />
-          <Text style={styles.hint} testID="child-media-display-hint">
-            {mediaDisplay === 'picture' ? S.display.hintPicture : S.display.hintVideo}
-          </Text>
-          {setDisplay.isError && (
-            <Text style={styles.error} testID="child-media-display-error" accessibilityLiveRegion="polite">
-              {S.display.error}
-            </Text>
-          )}
-
-          {(album || careGuide || facts || wishes || realPet) && (
-            <View style={styles.rows}>
-              {album && (
+          {picking ? (
+            <>
+              <Text style={styles.hint}>{t('common:language.hint')}</Text>
+              {/* The bottom padding scrolls along, so a long list visibly continues below the edge. */}
+              <ScrollView style={styles.languages} contentContainerStyle={{ paddingBottom: 24 + bottomInset }}>
+                <LanguageList languages={languageOptions()} value={language} onSelect={chooseLanguage} tone="dark" testID="child-language" />
+              </ScrollView>
+            </>
+          ) : (
+            <>
+              <View style={styles.rows}>
                 <SettingsRow
-                  icon={<Images color={palette.mint} size={18} />}
-                  label={album.label}
-                  onPress={() => {
-                    onClose();
-                    album.onOpen();
-                  }}
-                  testID="hud-album-open"
+                  icon={<Globe color={palette.mint} size={18} />}
+                  label={S.language}
+                  value={LANGUAGE_NAMES[language]}
+                  onPress={() => setPicking(true)}
+                  testID="child-language"
                 />
-              )}
-              {careGuide && (
-                <SettingsRow
-                  icon={<CircleQuestionMark color={palette.mint} size={18} />}
-                  label={careGuide.label}
-                  hint={careGuide.hint}
-                  onPress={() => closeThen(careGuide.onOpen)}
-                  testID="hud-care-guide-open"
-                />
-              )}
-              {facts && (
-                <SettingsRow
-                  icon={<BookOpen color={palette.mint} size={18} />}
-                  label={facts.label}
-                  accessibilityLabel={facts.accessibilityLabel}
-                  hint={facts.hint}
-                  unread={facts.unread}
-                  onPress={() => {
-                    onClose();
-                    facts.onOpen();
-                  }}
-                  testID="hud-facts-row"
-                />
-              )}
-              {wishes && (
-                <SettingsRow
-                  icon={<Gift color={palette.mint} size={18} />}
-                  label={wishes.label}
-                  hint={wishes.hint}
-                  onPress={() => closeThen(wishes.onOpen)}
-                  testID="hud-wishes-open"
-                />
-              )}
-              {realPet && (
-                <SettingsRow
-                  icon={<Home color={palette.mint} size={18} />}
-                  label={realPet.label}
-                  hint={realPet.hint}
-                  onPress={() => closeThen(realPet.onOpen)}
-                  testID="hud-real-pet-open"
-                />
-              )}
-            </View>
-          )}
+              </View>
 
-          {exit && (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={exit.label}
-              onPress={() => closeThen(exit.onPress)}
-              style={({ pressed }) => [styles.exit, pressed && styles.pressed]}
-              testID="hud-logout"
-            >
-              <LogOut color={palette.n400} size={16} />
-              <Text style={styles.exitText}>{exit.label}</Text>
-            </Pressable>
-          )}
+              <Text style={styles.section}>{S.display.label}</Text>
+              <MediaDisplaySwitch
+                value={mediaDisplay}
+                onChange={(next) => setDisplay.mutate(next)}
+                label={S.display.label}
+                labels={{ video: S.display.video, picture: S.display.picture }}
+                tone="dark"
+                disabled={setDisplay.isPending}
+                testID="child-media-display"
+              />
+              <Text style={styles.hint} testID="child-media-display-hint">
+                {mediaDisplay === 'picture' ? S.display.hintPicture : S.display.hintVideo}
+              </Text>
+              {setDisplay.isError && (
+                <Text style={styles.error} testID="child-media-display-error" accessibilityLiveRegion="polite">
+                  {S.display.error}
+                </Text>
+              )}
 
-          {connection && (
-            <View style={styles.connection} accessible accessibilityLabel={connection.text} testID="child-ws-status">
-              <View style={[styles.connectionDot, styles[`ws_${connection.tone}`]]} testID={`child-ws-status-${connection.tone}`} />
-              <Text style={styles.version}>{connection.text}</Text>
-            </View>
-          )}
+              {(album || careGuide || facts || wishes || realPet) && (
+                <View style={styles.rows}>
+                  {album && (
+                    <SettingsRow
+                      icon={<Images color={palette.mint} size={18} />}
+                      label={album.label}
+                      onPress={() => {
+                        onClose();
+                        album.onOpen();
+                      }}
+                      testID="hud-album-open"
+                    />
+                  )}
+                  {careGuide && (
+                    <SettingsRow
+                      icon={<CircleQuestionMark color={palette.mint} size={18} />}
+                      label={careGuide.label}
+                      hint={careGuide.hint}
+                      onPress={() => closeThen(careGuide.onOpen)}
+                      testID="hud-care-guide-open"
+                    />
+                  )}
+                  {facts && (
+                    <SettingsRow
+                      icon={<BookOpen color={palette.mint} size={18} />}
+                      label={facts.label}
+                      accessibilityLabel={facts.accessibilityLabel}
+                      hint={facts.hint}
+                      unread={facts.unread}
+                      onPress={() => {
+                        onClose();
+                        facts.onOpen();
+                      }}
+                      testID="hud-facts-row"
+                    />
+                  )}
+                  {wishes && (
+                    <SettingsRow
+                      icon={<Gift color={palette.mint} size={18} />}
+                      label={wishes.label}
+                      hint={wishes.hint}
+                      onPress={() => closeThen(wishes.onOpen)}
+                      testID="hud-wishes-open"
+                    />
+                  )}
+                  {realPet && (
+                    <SettingsRow
+                      icon={<Home color={palette.mint} size={18} />}
+                      label={realPet.label}
+                      hint={realPet.hint}
+                      onPress={() => closeThen(realPet.onOpen)}
+                      testID="hud-real-pet-open"
+                    />
+                  )}
+                </View>
+              )}
 
-          {/* Read-only app version (David 2026-10-29) — no copy, no update button: the child can't act on it. */}
-          {versionLine && (
-            <Text
-              style={styles.version}
-              accessibilityLabel={t('common:appVersion.childA11y', { line: versionLine })}
-              testID="child-app-version"
-            >
-              {versionLine}
-            </Text>
+              {exit && (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={exit.label}
+                  onPress={() => closeThen(exit.onPress)}
+                  style={({ pressed }) => [styles.exit, pressed && styles.pressed]}
+                  testID="hud-logout"
+                >
+                  <LogOut color={palette.n400} size={16} />
+                  <Text style={styles.exitText}>{exit.label}</Text>
+                </Pressable>
+              )}
+
+              {connection && (
+                <View style={styles.connection} accessible accessibilityLabel={connection.text} testID="child-ws-status">
+                  <View style={[styles.connectionDot, styles[`ws_${connection.tone}`]]} testID={`child-ws-status-${connection.tone}`} />
+                  <Text style={styles.version}>{connection.text}</Text>
+                </View>
+              )}
+
+              {/* Read-only app version (David 2026-10-29) — no copy, no update button: the child can't act on it. */}
+              {versionLine && (
+                <Text
+                  style={styles.version}
+                  accessibilityLabel={t('common:appVersion.childA11y', { line: versionLine })}
+                  testID="child-app-version"
+                >
+                  {versionLine}
+                </Text>
+              )}
+            </>
           )}
         </View>
       </View>
@@ -272,17 +313,19 @@ interface SettingsRowProps {
   /** Screen-reader label when it differs from the visible label (e.g. mentions unread facts). */
   accessibilityLabel?: string;
   hint?: string;
+  /** Current value, muted, before the chevron. */
+  value?: string;
   /** Raspberry dot before the chevron. */
   unread?: boolean;
   onPress: () => void;
   testID: string;
 }
 
-function SettingsRow({ icon, label, accessibilityLabel, hint, unread = false, onPress, testID }: SettingsRowProps) {
+function SettingsRow({ icon, label, accessibilityLabel, hint, value, unread = false, onPress, testID }: SettingsRowProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityLabel={accessibilityLabel ?? (value !== undefined ? `${label}: ${value}` : label)}
       accessibilityHint={hint}
       onPress={onPress}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
@@ -292,6 +335,7 @@ function SettingsRow({ icon, label, accessibilityLabel, hint, unread = false, on
       <Text style={styles.rowLabel} numberOfLines={1}>
         {label}
       </Text>
+      {value !== undefined && <Text style={styles.rowValue}>{value}</Text>}
       {unread && <View style={styles.unreadDot} testID={`${testID}-unread`} />}
       <ChevronRight color={alpha(palette.white, 0.5)} size={18} />
     </Pressable>
@@ -301,6 +345,7 @@ function SettingsRow({ icon, label, accessibilityLabel, hint, unread = false, on
 const styles = StyleSheet.create({
   backdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: alpha(palette.black, 0.5) },
   sheet: {
+    maxHeight: '88%',
     paddingHorizontal: 20,
     paddingTop: 16,
     borderTopLeftRadius: radius.sheet,
@@ -321,6 +366,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: alpha(palette.white, 0.1),
   },
+  languages: { flexGrow: 0, flexShrink: 1 },
   hint: { color: palette.n400, fontSize: 13 },
   error: { color: palette.danger, fontSize: 13 },
   rows: {
@@ -341,6 +387,7 @@ const styles = StyleSheet.create({
     backgroundColor: alpha(palette.mint, 0.12),
   },
   rowLabel: { flex: 1, color: palette.white, fontSize: 15, fontWeight: '600' },
+  rowValue: { color: palette.n400, fontSize: 15 },
   // Secondary, quiet exit at the bottom (brand: danger red is for real errors, not for signing out).
   exit: {
     minHeight: MIN_TOUCH,

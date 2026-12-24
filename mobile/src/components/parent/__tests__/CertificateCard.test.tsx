@@ -167,6 +167,10 @@ describe('CertificateFormSheet — create', () => {
     expect(screen.getByText('Certifikat odgovornosti')).toBeTruthy();
     expect(screen.getByTestId(`${FORM}-child_name`).props.value).toBe('Luka');
     expect(screen.getByTestId(`${FORM}-pet_name`).props.value).toBe('Luna');
+    // The language is one row; the list opens in place.
+    expect(screen.getByTestId(`${FORM}-locale`)).toHaveTextContent('Slovenščina');
+    expect(screen.queryByTestId(`${FORM}-locale-en`)).toBeNull();
+    fireEvent.press(screen.getByTestId(`${FORM}-locale`));
     expect(screen.getByTestId(`${FORM}-locale-sl`).props.accessibilityState).toMatchObject({ selected: true });
     expect(screen.getByTestId(`${FORM}-locale-en`).props.accessibilityState).toMatchObject({ selected: false });
     expect(screen.getByTestId(`${FORM}-hint`)).toHaveTextContent('Ime bo izpisano na certifikatu. Priimek ni potreben.');
@@ -188,6 +192,7 @@ describe('CertificateFormSheet — create', () => {
     const { client } = openForm();
     const invalidate = jest.spyOn(client, 'invalidateQueries');
 
+    fireEvent.press(screen.getByTestId(`${FORM}-locale`));
     fireEvent.press(screen.getByTestId(`${FORM}-locale-en`));
     fireEvent.changeText(screen.getByTestId(`${FORM}-pet_name`), '  Lunica ');
     fireEvent.press(screen.getByTestId(`${FORM}-submit`));
@@ -243,7 +248,7 @@ describe('CertificateFormSheet — create', () => {
     expect(screen.getByText('Uredi certifikat')).toBeTruthy();
     expect(screen.getByTestId(`${FORM}-child_name`).props.value).toBe('Luka M.');
     expect(screen.getByTestId(`${FORM}-pet_name`).props.value).toBe('Lunica');
-    expect(screen.getByTestId(`${FORM}-locale-en`).props.accessibilityState).toMatchObject({ selected: true });
+    expect(screen.getByTestId(`${FORM}-locale`)).toHaveTextContent('English');
   });
 
   it('"Prekliči" closes without a request', () => {

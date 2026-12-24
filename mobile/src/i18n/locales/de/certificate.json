@@ -39,11 +39,6 @@
     "title": "Verantwortungszertifikat",
     "editTitle": "Zertifikat bearbeiten",
     "language": "Sprache des Zertifikats",
-    "languages": {
-      "en": "English",
-      "sl": "Slovenščina",
-      "de": "Deutsch"
-    },
     "childName": "Name des Kindes auf dem Zertifikat",
     "petName": "Name des Haustiers",
     "nameHint": "Der Name wird auf das Zertifikat gedruckt. Ein Nachname ist nicht nötig.",
