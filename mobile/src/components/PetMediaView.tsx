@@ -19,7 +19,8 @@
  *   fails the media for 60 s, then one more try, then for good (until the file changes).
  *   Each of those stages is reported once per session to System health (scope `pet-media`,
  *   `modules/petMedia/mediaErrorReport.ts`: what played, local / remote, the player's message,
- *   layer age, signature time left — never the URL).
+ *   layer age, signature time left — never the URL). An expired remote link that is being
+ *   refetched is expected and not reported (2026-12-24, `isHandledExpiry`).
  * - **Stall watchdog (2026-11-27, `modules/petMedia/playbackWatchdog.ts`):** a loop layer that
  *   should play is sampled every second; its `currentTime` standing still for 3 s while
  *   `readyToPlay` → `play()` (paused by iOS) or `replay()`, reported once per label per session
