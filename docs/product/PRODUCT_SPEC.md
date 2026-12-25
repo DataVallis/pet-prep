@@ -397,11 +397,11 @@ Gumb "Kupili smo pravo žival" → aplikacija postane asistent za pravega psa: I
 - S koncem poglavja se števec ustavi.
 
 ### 14.2 Nepričakovane situacije z odločitvijo (M6-N02)
-- Otrok občasno dobi mirno kartico »Nekaj se je zgodilo. Kaj narediš?« s tremi možnimi odgovori (16 situacij za psa, 8 za muco). Izbere, potrdi in takoj vidi pravi odgovor s kratko razlago. Vsaka razlaga ima preverjen vir (`config/situations.php`).
+- Otrok občasno dobi mirno kartico »Nekaj se je zgodilo. Kaj narediš?« s tremi možnimi odgovori (16 situacij za psa, 8 za muco). Izbere, potrdi in takoj vidi pravi odgovor s kratko razlago: pri pravilnem z zeleno kljukico in »Točno tako!«, pri napačnem z »Zdaj veš za naslednjič« in vrstico »Tvoj odgovor: …«. Vsaka razlaga ima preverjen vir (`config/situations.php`).
 - **Pogostost:** prva najprej 4 dni po prihodu ljubljenčka, naslednja najprej 4 dni po zadnjem odgovoru (po uri ljubljenčka). Vsaka enkrat; ko so vse prikazane, se vrnejo samo napačno odgovorjene, dokler niso pravilne.
 - **Brez kazni in brez točk:** ne vpliva na oceno skrbi, stanje ljubljenčka ali rutine. Brez obvestila na telefon. En odgovor, dokončen.
 - Nikoli v tihih urah in nikoli, ko je ljubljenček zaklenjen (veterinar, premor staršev, plačilo, pogodba, konec igre).
-- **Nevarne situacije** (čokolada, grozdje, ksilitol, zdravila, vročina …): pravi odgovor je vedno »povem odraslemu«, aplikacija doda »V resničnem življenju to ne more čakati: takoj povej odraslemu.« Otroku nikoli ne damo navodil za zdravljenje.
+- **Nevarne situacije** (čokolada, grozdje, ksilitol, zdravila, vročina …): pravi odgovor je vedno »povem odraslemu«. Po **napačnem** odgovoru aplikacija doda »V resničnem življenju to ne more čakati: takoj povej odraslemu.« Po pravilnem tega opozorila ni, ker je izgledalo kot popravek (25. 12. 2026). Otroku nikoli ne damo navodil za zdravljenje.
 - Vsak otrok ima svoje situacije. Odgovori so v izvozu podatkov družine in se izbrišejo z otrokom ali ljubljenčkom. Starš jih v aplikaciji zaenkrat ne vidi.
 
 ### 14.3 Varstvo med dopustom (M6-N03)

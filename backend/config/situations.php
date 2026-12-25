@@ -11,7 +11,7 @@
 | Keys are stable ids — never rename or reuse one (pet_situations stores them).
 | `options[0]` is always the right one here; the server shuffles them per child.
 | `urgent` true = dangerous: the right answer is ALWAYS »tell a grown-up / call the vet« and
-| the app adds the line that in real life this can't wait. Never give treatment steps to a child.
+| after a wrong answer the app adds the line that in real life this can't wait. Never give treatment steps to a child.
 | Texts in the app languages (en, sl, de).
 |
 */

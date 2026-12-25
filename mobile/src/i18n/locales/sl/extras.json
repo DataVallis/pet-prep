@@ -23,6 +23,7 @@
     "saving": "Preverjam …",
     "right": "Točno tako!",
     "wrong": "Zdaj veš za naslednjič",
+    "yourAnswer": "Tvoj odgovor: {{answer}}",
     "urgent": "V resničnem življenju to ne more čakati: takoj povej odraslemu.",
     "done": "Razumem",
     "error": "Ni uspelo. Poskusi malo kasneje."
