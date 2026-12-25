@@ -14,6 +14,11 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 **Zakaj je pomembno:** obisk pri veterinarju je za otroka pogosto prvi stik z »zdravnikom za živali«. Tukaj vadi, da je pes pri pregledu prestrašen in da ga pomiri miren glas, ne sila. Brez igel, brez bolečine, brez kastracije.
 **Kako povedati:** 👩 »Otrok se nauči, kaj vzeti s seboj in kako psa pomiriti pri veterinarju.« · 🧒 »Tvoj kuža gre na pregled — pomagaj mu biti pogumen!« · 🤝 veterinarji: dober povod za sodelovanje (»prvi obisk« za otroke). · 🛠 nov posnetek ni bil potreben, zato obisk ne stane nič in nikoli ne čaka.
 *Stanje:* zgrajeno, za stikalom »Poglavja« (privzeto izklopljeno); na telefonu še ni preverjeno.
+## 2026-12-25 — Poglavje 3 ostane mirno
+
+**Kaj:** poglavje 3 »Starost« se vedno konča z »mirno starostjo«: kuža se postara, skrb se prilagodi, na koncu je certifikat in kuža živi naprej. Bolezni in slovesa ni. Možnost »Slovo« smo odstranili iz aplikacije in strežnika.
+**Zakaj je pomembno:** otrok se nauči skrbi za starejšega psa brez žalosti, ki je ne bi mogli odgovorno voditi brez strokovnjakov. Poglavje 3 zato lahko gre v javnost brez dolgega strokovnega pregleda.
+**Kako povedati:** staršem: »Zadnje poglavje je nežno: kuža se postara, a ostane z vami.« Vlagateljem: zadnje poglavje je pripravljeno na prodajo brez dodatnega tveganja za vsebino.
 
 ## 2026-12-25 — Mačka, skledi in nevidna voda
 

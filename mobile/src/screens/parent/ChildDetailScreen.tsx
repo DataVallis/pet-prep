@@ -51,7 +51,6 @@ import PetMediaView from '@/components/PetMediaView';
 import ChallengeBuyButton from '@/components/parent/ChallengeBuyButton';
 import CostCounterCard from '@/components/parent/CostCounterCard';
 import CertificateCard from '@/components/parent/CertificateCard';
-import ChapterEndingCard from '@/components/parent/ChapterEndingCard';
 import ChapterVetCard from '@/components/parent/ChapterVetCard';
 import ChapterOfferCard from '@/components/parent/ChapterOfferCard';
 import LogWalkCard from '@/components/parent/LogWalkCard';
@@ -359,7 +358,6 @@ export default function ChildDetailScreen({
           )}
           {/* M6-C07: how chapter 3 ends — only once the server opened »Slovo« (expert review). */}
           {pet !== null && <ChapterVetCard petId={pet.id} testID="detail-chapter-vet" />}
-          {pet !== null && <ChapterEndingCard petId={pet.id} testID="detail-chapter-ending" />}
           {/* M6-T03: the 7-day trial ended without a purchase — what now + certificate preview. */}
           {pet !== null && trialEnded(pet.plan) && <TrialEndCard petName={pet.name ?? child.name} testID="detail-trial-end" />}
           {/* M5-T12: no pushes yet today (after noon) — parent-only hint (David 2026-10-26). */}

@@ -1,9 +1,7 @@
 /** M6-C06: chapter summary reader, which pets show the offer, start-after-purchase retries. */
 import { ApiError } from '@/api/client';
 import {
-  goodbyeStillPossible,
   offerableNext,
-  showEndingChoice,
   petsWithFinishedChapter,
   readChapterSummary,
   readChildChapterWish,
@@ -24,7 +22,7 @@ const SUMMARY = {
 describe('readChapterSummary / offerableNext', () => {
   it('reads the server summary and offers an available next chapter', () => {
     const s = readChapterSummary(SUMMARY);
-    expect(s).toEqual({ chapter: 1, weeks_total: 12, ended: true, age_frozen: true, next: { chapter: 2, status: 'available', product_id: 'petprep_chapter_2', weeks_total: 8 }, wish: null, reminders_enabled: true, ending: null, vet_checkup: null });
+    expect(s).toEqual({ chapter: 1, weeks_total: 12, ended: true, age_frozen: true, next: { chapter: 2, status: 'available', product_id: 'petprep_chapter_2', weeks_total: 8 }, wish: null, reminders_enabled: true, vet_checkup: null });
     expect(offerableNext(s)?.product_id).toBe('petprep_chapter_2');
   });
 
@@ -111,32 +109,8 @@ describe('M6-C03 readers', () => {
   });
 });
 
-describe('M6-C07 ending choice', () => {
-  const withEnding = (ending: unknown) => readChapterSummary({ ...SUMMARY, chapter: 3, next: null, ending });
-
-  it('reads the ending; an older server or chapter 1 has none', () => {
-    expect(readChapterSummary(SUMMARY)?.ending).toBeNull();
-    expect(withEnding({ choice: 'weird', goodbye_available: true, goodbye_until: null, changeable: true })?.ending).toEqual({
-      choice: 'calm',
-      goodbye_available: true,
-      goodbye_until: null,
-      changeable: true,
-    });
+describe('M6-C07 chapter 3', () => {
+  it('reads the status no_stage_data', () => {
     expect(readChapterSummary({ ...SUMMARY, next: { ...SUMMARY.next, status: 'no_stage_data' } })?.next?.status).toBe('no_stage_data');
-  });
-
-  it('shows the choice only while »Slovo« is open and the chapter is not over', () => {
-    expect(showEndingChoice(withEnding({ choice: 'calm', goodbye_available: false, goodbye_until: null, changeable: true }))).toBe(false);
-    expect(showEndingChoice(withEnding({ choice: 'calm', goodbye_available: true, goodbye_until: null, changeable: false }))).toBe(false);
-    expect(showEndingChoice(withEnding({ choice: 'calm', goodbye_available: true, goodbye_until: null, changeable: true }))).toBe(true);
-    // »Slovo« picked, then closed again: the card stays so the parent can switch back.
-    expect(showEndingChoice(withEnding({ choice: 'goodbye', goodbye_available: false, goodbye_until: null, changeable: true }))).toBe(true);
-  });
-
-  it('»Slovo« only until day 35 of chapter 3', () => {
-    const e = { choice: 'calm' as const, goodbye_available: true, goodbye_until: '2027-04-24T10:00:00+00:00', changeable: true };
-    expect(goodbyeStillPossible(e, new Date('2027-04-24T09:00:00Z'))).toBe(true);
-    expect(goodbyeStillPossible(e, new Date('2027-04-24T11:00:00Z'))).toBe(false);
-    expect(goodbyeStillPossible({ ...e, goodbye_until: null }, new Date('2030-01-01T00:00:00Z'))).toBe(true);
   });
 });

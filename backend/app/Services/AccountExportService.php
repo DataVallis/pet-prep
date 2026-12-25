@@ -504,9 +504,6 @@ class AccountExportService
                 'chapter_reminder_next_at' => $this->iso($pet->chapter_reminder_next_at),
                 'chapter_reminder_declines' => (int) $pet->chapter_reminder_declines,
                 'chapter_reminders_off' => (bool) $pet->chapter_reminders_off,
-                // M6-C07: the parent's choice of how chapter 3 ends.
-                'chapter_ending' => $pet->chapter_ending?->value ?? 'calm',
-                'chapter_ending_set_at' => $this->iso($pet->chapter_ending_set_at),
                 'metrics' => $pet->displayMetrics(),
                 'daily_step_count' => (int) $pet->daily_step_count,
                 // M5-R06-05: the Maine Coon's matted coat (null = not matted).

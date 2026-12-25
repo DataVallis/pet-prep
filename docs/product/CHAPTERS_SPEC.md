@@ -1,6 +1,6 @@
 # Poglavja — poglavje 2 »Najstnik« in poglavje 3 »Starost« (osnutek specifikacije)
 
-> **Status:** *načrt*. Smer potrdil David 5. 12. 2026 (»to mi je pa zelo všeč, poglavja … odlična ideja«; »razdelaj zdaj poglavja 2 in 3«). To je **osnutek za gradnjo**: pravila v §2–§4 so Claudov predlog na podlagi obstoječih pravil igre; David je 5. 12. 2026 odgovoril na vsa vprašanja O1–O7 (§8) — pravila spodaj so po njegovih odgovorih. **Gradnja se je začela 6. 12. 2026** (ROADMAP M6-C): M6-C01 (strežnik — nakup in začetek poglavja 2, staranje se ustavi po poglavju, potrdilo za poglavje 2, stikalo v administraciji, privzeto izklopljeno) je narejen; **M6-C02 (7. 12.):** najstniški ukazi »K nogi«, »Pusti«, »Počakaj« in trma (§3.1) narejeni; **M6-C06 (13. 12.):** zaslon v aplikaciji (vprašanje ob koncu izziva, ponudba, nakup, začetek, certifikat »Najstnik«) narejen; **M6-C03 (13. 12.):** otrokova želja za naslednje poglavje (§2a) narejena; **M6-C05 (25. 12.):** obisk pri veterinarju (§3.4) narejen; za dopust v poglavju 2 (§3.3) ostajata ocena priprave in snidenje. **M6-C07a (20. 12., David: »razvijaj naprej«):** jedro poglavja 3 je zgrajeno za **lastnim stikalom »Poglavje 3«** (privzeto izklopljeno) — nakup in začetek po poglavju 2, časovni preskok (§4.1), 6 tednov, certifikat (§4.5), izbira konca (§4.4; »Slovo« je mogoče izbrati šele, ko admin po strokovnem pregledu vklopi »Slovo«), otrokova želja za poglavje 3. Skrb za starejšega psa (§4.2), bolezen (§4.3), potek slovesa in spominska stran (§4.4 B) ter paket 2 + 3 še niso — čakajo na strokovni pregled (§7) in Davida. Poglavje 2 je ponujeno samo psu, ki je prišel kot mladiček (glej §9.6, potrdil David 7. 12.). Poslovni okvir: [`BUSINESS_MODEL.md`](../business/BUSINESS_MODEL.md) §3a (odgovor na B8). Faza 2 (»Moj pravi ljubljenček«): [`PHASE2_SPEC.md`](PHASE2_SPEC.md).
+> **Status:** *načrt*. Smer potrdil David 5. 12. 2026 (»to mi je pa zelo všeč, poglavja … odlična ideja«; »razdelaj zdaj poglavja 2 in 3«). To je **osnutek za gradnjo**: pravila v §2–§4 so Claudov predlog na podlagi obstoječih pravil igre; David je 5. 12. 2026 odgovoril na vsa vprašanja O1–O7 (§8) — pravila spodaj so po njegovih odgovorih. **Gradnja se je začela 6. 12. 2026** (ROADMAP M6-C): M6-C01 (strežnik — nakup in začetek poglavja 2, staranje se ustavi po poglavju, potrdilo za poglavje 2, stikalo v administraciji, privzeto izklopljeno) je narejen; **M6-C02 (7. 12.):** najstniški ukazi »K nogi«, »Pusti«, »Počakaj« in trma (§3.1) narejeni; **M6-C06 (13. 12.):** zaslon v aplikaciji (vprašanje ob koncu izziva, ponudba, nakup, začetek, certifikat »Najstnik«) narejen; **M6-C03 (13. 12.):** otrokova želja za naslednje poglavje (§2a) narejena; **M6-C05 (25. 12.):** obisk pri veterinarju (§3.4) narejen; za dopust v poglavju 2 (§3.3) ostajata ocena priprave in snidenje. **M6-C07a (20. 12., David: »razvijaj naprej«):** jedro poglavja 3 je zgrajeno za **lastnim stikalom »Poglavje 3«** (privzeto izklopljeno) — nakup in začetek po poglavju 2, časovni preskok (§4.1), 6 tednov, certifikat (§4.5), otrokova želja za poglavje 3. **David 25. 12. 2026: poglavje 3 se vedno konča z »Mirno starostjo« — brez bolezni in brez slovesa** (»»mirno starostjo«. ja«). Izbira konca iz M6-C07a je zato odstranjena (25. 12.). Skrb za starejšega psa (§4.2) in paket 2 + 3 še nista. Poglavje 2 je ponujeno samo psu, ki je prišel kot mladiček (glej §9.6, potrdil David 7. 12.). Poslovni okvir: [`BUSINESS_MODEL.md`](../business/BUSINESS_MODEL.md) §3a (odgovor na B8). Faza 2 (»Moj pravi ljubljenček«): [`PHASE2_SPEC.md`](PHASE2_SPEC.md).
 
 ## 1. Zamisel
 
@@ -71,7 +71,7 @@ Uporabi obstoječi mehanizem **Želje** (SHOP_SPEC: otrok prosi, kupi samo star�
 
 **Cilj za otroka:** »Tvoj ljubljenček je postal star. Potrebuje drugačno skrb — in tvojo nežnost.«
 
-Poglavje 3 je čustveno najmočnejše in ima **najstrožja varovala**. Pred gradnjo ga mora pregledati strokovnjak (otroški psiholog in veterinar) — §7.
+Poglavje 3 je čustveno najmočnejše, zato je mirno: **David 25. 12. 2026: poglavje 3 se vedno konča z »Mirno starostjo« — brez bolezni in brez slovesa** (»»mirno starostjo«. ja«). Pes se postara, skrb se prilagodi, poglavje se konča s certifikatom in pes živi naprej. Brez bolezni in slovesa strokovni pregled pred objavo ni več pogoj (§7).
 
 ### 4.1 Časovni preskok
 - Ob začetku poglavja 3 aplikacija pokaže kratek prehod »Minilo je nekaj let …« in ljubljenček preskoči na starost faze **starejši** po pasmi (npr. mešanček 108 mesecev, PRODUCT_SPEC §4). Prave tedne preskoka ne štejemo nikamor.
@@ -82,29 +82,32 @@ Poglavje 3 je čustveno najmočnejše in ima **najstrožja varovala**. Pred grad
 - Spremenjene potrebe iz virov za fazo starejši (že v pravilih pasem: obroki, gibanje — krajši, pogostejši sprehodi, nižji cilj korakov).
 - Nove naloge: mehkejša postelja / rampa (**brezplačno, del poglavja** — O6, David 5. 12. 2026; ne v Željah), pogostejši odhod ven, mirna igra, pregled pri veterinarju vsakih 14 dni (namesto enkrat).
 
-### 4.3 Bolezen
-- **Scenarij, ne kazen.** Ena bolezen starosti, ki se razvije neodvisno od otrokove skrbi (predlog: artritis ali bolezen ledvic — z virom). Otrok se nauči opaziti znake (počasnejša hoja, manj apetita), obvestiti starša, peljati psa k veterinarju, dajati zdravila ob pravi uri (naloga z oknom kot obrok) in prilagoditi sprehode.
+### 4.3 Bolezen — *odpade (David 25. 12. 2026)*
+Poglavje 3 nima bolezni. Spodnji osnutek ostaja samo kot zapis prvotne zamisli in se ne gradi.
+- ~~**Scenarij, ne kazen.** Ena bolezen starosti, ki se razvije neodvisno od otrokove skrbi (predlog: artritis ali bolezen ledvic — z virom). Otrok se nauči opaziti znake (počasnejša hoja, manj apetita), obvestiti starša, peljati psa k veterinarju, dajati zdravila ob pravi uri (naloga z oknom kot obrok) in prilagoditi sprehode.
 - Dobra skrb **upočasni** potek in izboljša počutje psa; slaba skrb ga ne povzroči in ne pospeši do smrti (game over v poglavju 3 zaradi zanemarjanja = pes gre »k drugi družini, ki bo zanj skrbela«, kot danes zavetišče — nikoli smrt).
-- Ločeno od obstoječe »bolezni« zaradi zanemarjanja (PRODUCT_SPEC — zaklep); ta ostane, kot je.
+- Ločeno od obstoječe »bolezni« zaradi zanemarjanja (PRODUCT_SPEC — zaklep); ta ostane, kot je.~~
+- Game over v poglavju 3 zaradi zanemarjanja ostane kot v drugih poglavjih (pes gre »k drugi družini«, nikoli smrt).
 
-### 4.4 Konec poglavja — izbere starš
-Starš pred nakupom (in kadarkoli do 5. tedna) izbere konec v Nadzoru, s predogledom (*izvedba M6-C07a:* kartica »Kako se konča poglavje 3« v podrobnostih otroka od poglavja 2 naprej, vidna šele, ko je »Slovo« po strokovnem pregledu odprto; do takrat aplikacija slovesa ne omenja in velja »Mirna starost«; »Slovo« do 35. dne poglavja 3, »Mirna starost« do konca):
-- **A — »Mirna starost« (privzeto):** pes ostane star in bolan, a pomirjen; poglavje se konča s certifikatom in pes živi naprej (spomin). Brez smrti.
-- **B — »Slovo«:** pes v zadnjem tednu postaja šibkejši; veterinar se z družino pogovori; zadnji dan otrok preživi s psom (miren posnetek ob postelji, brez trpljenja, brez posega); nato **spominska stran** (fotografije iz vseh poglavij, ime, kaj se je otrok naučil). Varovala:
+### 4.4 Konec poglavja — vedno »Mirna starost« (David 25. 12. 2026)
+Poglavje 3 se konča samo na en način: **»Mirna starost«** — pes je star, a pomirjen; poglavje se konča s certifikatom in pes živi naprej. Brez bolezni, brez smrti. Starš konca ne izbira (kartica izbire konca iz M6-C07a je odstranjena 25. 12.).
+
+Prvotni osnutek druge možnosti (»Slovo«) se **ne gradi**; ostaja samo kot zapis:
+- ~~**B — »Slovo«:** pes v zadnjem tednu postaja šibkejši; veterinar se z družino pogovori; zadnji dan otrok preživi s psom (miren posnetek ob postelji, brez trpljenja, brez posega); nato **spominska stran** (fotografije iz vseh poglavij, ime, kaj se je otrok naučil). Varovala:
   - slovo nikoli ne pride kot presenečenje: otrok tri dni prej dobi nežno napoved (»Tvoj kuža je zelo star. Veterinar pravi, da mu ostaja malo časa.«), starš obvestilo z nasveti za pogovor;
   - **nikoli krivda:** besedilo izrecno pove, da ni nihče kriv; slovo ni posledica otrokove skrbi in se zgodi samo pri izbiri B;
   - brez push obvestila otroku na dan slovesa; starš lahko slovo prestavi ali preklopi na A do zadnjega dne;
-  - spominska stran in posnetki ostanejo; otrok si lahko pozneje izbere novega ljubljenčka (nov izziv, nov nakup — kot po game overu, a z drugačnim besedilom).
-- Smrt **nikoli** v poglavju 1 ali 2 in nikoli kot posledica zanemarjanja.
+  - spominska stran in posnetki ostanejo; otrok si lahko pozneje izbere novega ljubljenčka (nov izziv, nov nakup — kot po game overu, a z drugačnim besedilom).~~
+- Smrt **nikoli** — v nobenem poglavju.
 
 ### 4.5 Certifikat »Skrb za starejšega ljubljenčka«
-- Care Score poglavja ≥ 70. Kartice: Care Score, ljubljenček, trajanje (6 tednov), »zdravila ob pravem času« (delež). Pri koncu B ima certifikat mirnejši dizajn in posvetilo psu (ime).
+- Care Score poglavja ≥ 70. Kartice: Care Score, ljubljenček, trajanje (6 tednov).
 
 ## 5. Mediji in strošek
 
 - Mediji ostanejo **lenobni in skupni**: en set na pasmo + barvo + fazo (in na nov prizor), ustvarjen, ko ga prvi kupec poglavja potrebuje; **čakajo v vrsti od nakupa** (pravilo medijev), ne ob prvi uporabi.
 - **Poglavje 2:** faza »mlad pes« je že narejena med poglavjem 1 (pes jo doseže pri 9 mesecih, ≈ 7. teden). Novi prizori: ponovno snidenje po dopustu, odhod k veterinarju / v čakalnici, »trmasti« ukaz (pes se obrne stran), novi ukazi. *Izvedba:* zgrajeni so samo posnetki novih ukazov (M6-C02); obisk pri veterinarju (M6-C05) nima svojega posnetka (ozadje »ambulanta« bi zahtevalo novo začetno sliko na pasmo + barvo), zato ne stane nič in nikoli ne čaka. Ocena ≈ 3–5 posnetkov Kling na pasmo + barvo ≈ 5–8 $ (po 0,14 $/s, `ai-media-cost`).
-- **Poglavje 3:** set faze »starejši« (≈ 18–20 $ na pasmo + barvo, B8) + prizori bolezni, zdravila, mirne postelje in (samo pri koncu B) slovesa ≈ 4–6 posnetkov ≈ 6–9 $.
+- **Poglavje 3:** set faze »starejši« (≈ 18–20 $ na pasmo + barvo, B8) + prizori nove skrbi (mehka postelja / rampa, mirna igra) ≈ 2–4 posnetki ≈ 3–6 $ (bolezni in slovesa ni — David 25. 12. 2026).
 - **Readiness:** vsak nov prizor dobi vrstico v ARCHITECTURE *Feature readiness*; naloga s posnetkom brez posnetka je onemogočena (»… se še pripravlja«), osnovna skrb nikoli.
 - Prvi kupec pasme + barve »plača« set; vsak naslednji je skoraj čisti dobiček. Pri 19,99 € (≈ 13,9 € neto) poglavje 2 pokrije svoj set že ob prvem nakupu.
 
@@ -117,16 +120,18 @@ Starš pred nakupom (in kadarkoli do 5. tedna) izbere konec v Nadzoru, s predogl
 | Paket 2 + 3 | 29,99 € (namesto 34,98 €) | ≈ 20,90 € | kupljeno ob certifikatu poglavja 1 |
 | Naročniki Faze 2 | popust 30 % ali eno poglavje brezplačno | — | BUSINESS_MODEL §3a: Faza 2 lahko vključi popust, poglavja Faze 2 ne vključujejo |
 
-## 7. Varnost otroka in pregled vsebine (obvezno pred gradnjo)
+## 7. Varnost otroka in pregled vsebine
 
-- **Strokovni pregled** besedil in posnetkov poglavja 3, zapisan v DECISIONS:
+**David 25. 12. 2026:** poglavje 3 nima bolezni ne slovesa, zato **strokovni pregled pred objavo ni več pogoj**. Spodnji pregled je veljal za prvotni osnutek z boleznijo in slovesom; ostaja kot zapis, če bi se kdaj vrnili k tej zamisli. Pravila skrbi za starejšega psa (§4.2) imajo vire kot vsa druga pravila pasem.
+
+- ~~**Strokovni pregled** besedil in posnetkov poglavja 3, zapisan v DECISIONS:~~
   - **otroški psiholog** z izkušnjami z žalovanjem otrok (npr. izgube hišnega ljubljenčka) — ali so bolezen, napoved slovesa in spominska stran primerni za starost 8+, kako naj jih povedo starši;
   - **veterinar** (idealno z izkušnjami v paliativni oskrbi starejših živali) — strokovna pravilnost bolezni starosti, zdravljenja in slovesa;
   - po želji **razvojni / šolski pedagog** — besedila za otroke in vodič za starše.
-- **Javni opis** (spletna stran, trgovine, gradiva) **do pregleda ne omenja bolezni ne slovesa** (David 5. 12. 2026); poglavje 3 se opisuje kot skrb za ljubljenčka v starosti.
+- **Javni opis** (spletna stran, trgovine, gradiva) **ne omenja bolezni ne slovesa** (David 5. 12. 2026; od 25. 12. ju v poglavju 3 sploh ni); poglavje 3 se opisuje kot skrb za ljubljenčka v starosti.
 - Vsa besedila v vseh jezikih aplikacije, naravni prevodi; občutljiva besedila pregleda človek za vsak jezik pred objavo.
-- Za starše: kratek vodič »Kako se z otrokom pogovoriti o starosti in slovesu« (na petprep.si, vseh 15 jezikov).
-- Starostna priporočila: poglavje 3 s koncem B priporočeno za otroke od 8 let (predlog), starš vidi opozorilo.
+- Za starše (po želji): kratek vodič »Kako se z otrokom pogovoriti o starosti ljubljenčka« (na petprep.si, vseh 15 jezikov).
+- ~~Starostna priporočila za konec B~~ — odpade, konca B ni.
 - Nič od tega v trgovinskih opisih ne sme zveneti kot zabava na račun smrti.
 
 ## 8. Odločitve O1–O7 (David, 5. 12. 2026)
@@ -137,15 +142,15 @@ Starš pred nakupom (in kadarkoli do 5. tedna) izbere konec v Nadzoru, s predogl
 | O2 | Kastracija v poglavju 2: izbirna (starš vklopi), privzeto izključena, samo kot pogovor? | **Da**, točno tako; privzeto je obisk za cepljenje in pregled. | **Kastracije sploh ni** (v igri ni mladičkov) |
 | O3 | Cene: 19,99 € / 14,99 € / paket 29,99 €? | **Da** za začetek; preveri v testu pridobivanja (H7). | **Da** |
 | O4 | Certifikat poglavja 2 zahteva tudi mejnik »zna vse najstniške ukaze«? | **Da** — certifikat pove, da se je otrok res naučil nekaj novega. | **Da** |
-| O5 | Poglavje 3 — konec »Slovo« samo kot izbira starša, privzeto »Mirna starost«? | **Da** — nikoli presenečenje, nikoli privzeto. | **Da** |
+| O5 | Poglavje 3 — konec »Slovo« samo kot izbira starša, privzeto »Mirna starost«? | **Da** — nikoli presenečenje, nikoli privzeto. | **Da** (5. 12.); **25. 12. zamenjano:** samo »Mirna starost«, brez slovesa in bolezni |
 | O6 | Rampa / mehka postelja v poglavju 3: brezplačno v poglavju ali iz Želja? | **Brezplačno v poglavju** — kar je potrebno za skrb, se ne prodaja posebej (Želje so samo videz). | **Brezplačno** |
 | O7 | Trajanje 8 in 6 tednov? | **Da**; krajše od poglavja 1, da je nadaljevanje lahka odločitev. | **Da** |
 
 ## 9. Pred gradnjo (definicija pripravljenosti)
 
 1. ~~David odgovori na O1–O7~~ — odgovoril 5. 12. 2026 (§8, DECISIONS).
-2. Viri za puberteto, najstniške ukaze, bolezen starosti → `docs/research/dog-data`, pravila pasem.
-3. Strokovni pregled (§7).
+2. Viri za puberteto, najstniške ukaze, skrb za starejšega psa → `docs/research/dog-data`, pravila pasem.
+3. ~~Strokovni pregled (§7)~~ — ni več pogoj (David 25. 12. 2026: poglavje 3 brez bolezni in slovesa).
 4. API pogodba (backend + mobile hkrati), ROADMAP naloge, FEATURES vrstice.
 5. Spletna stran: poglavja so na strani cen označena kot *v načrtu*, cene niso objavljene, dokler niso dokončne.
 6. **Pes, ki ni prišel kot mladiček** (neodvisni pregled 5. 12. 2026): poglavje 2 govori o najstniku, zato ga strežnik (M6-C01) ponudi samo psu, čigar starost ob prihodu spada v obdobje »mladiček« (`next.status = not_puppy` sicer). **Potrdil David 7. 12. 2026** (»samo mladiček … ja«; novi ljubljenčki itak začnejo kot mladiček — TRIAL_SPEC).
