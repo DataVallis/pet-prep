@@ -60,6 +60,15 @@ export interface ChapterSummary {
   reminders_enabled: boolean;
   /** M6-C05: the vet check-up of chapter 2 (null in other chapters / older servers). */
   vet_checkup: ChapterVetCheckup | null;
+  /** M6-C04: the chapter-2 holiday rating »priprava na dopust« (null in other chapters / older servers). */
+  holiday: ChapterHoliday | null;
+}
+
+export interface ChapterHoliday {
+  status: 'none' | 'planned' | 'prepared' | 'not_prepared';
+  /** The parent can announce a holiday (the switch is on for the family). */
+  available: boolean;
+  starts_on: string | null;
 }
 
 export interface ChapterVetCheckup {
@@ -103,7 +112,16 @@ export function readChapterSummary(raw: unknown): ChapterSummary | null {
     wish: typeof obj(c.wish)?.wished_at === 'string' ? { wished_at: obj(c.wish)?.wished_at as string } : null,
     reminders_enabled: c.reminders_enabled !== false,
     vet_checkup: readVetCheckup(c.vet_checkup),
+    holiday: readHoliday(c.holiday),
   };
+}
+
+function readHoliday(raw: unknown): ChapterHoliday | null {
+  const h = obj(raw);
+  const statuses = ['none', 'planned', 'prepared', 'not_prepared'] as const;
+  const status = statuses.find((s) => s === h?.status);
+  if (h === null || status === undefined) return null;
+  return { status, available: h.available === true, starts_on: typeof h.starts_on === 'string' ? h.starts_on : null };
 }
 
 function readVetCheckup(raw: unknown): ChapterVetCheckup | null {

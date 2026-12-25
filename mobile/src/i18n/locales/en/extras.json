@@ -87,6 +87,13 @@
       "title": "Your pet is with its sitter",
       "body": "It comes home after {{date}}. Enjoy your holiday!",
       "bodyPrepared": "Looking after it: {{sitter}}. It comes home after {{date}}. Enjoy your holiday!"
+    },
+    "chapter": {
+      "title": "Holiday preparation",
+      "none": "No holiday announced yet. Announce one in Controls (week 5 suggested) and your child prepares the care.",
+      "planned": "Announced from {{date}}, your child has not prepared the care yet.",
+      "prepared": "Your child prepared the care.",
+      "notPrepared": "The holiday went by without the care being prepared."
     }
   },
   "vet": {
@@ -186,7 +193,8 @@
       "upcoming": "Your child can do it from {{date}} (vaccination and check-up).",
       "due": "Your child can do it now: get the dog ready, pick the right time and keep it calm during the check-up.",
       "done": "Done: {{count}} of 3 stars.",
-      "missed": "Not done."
+      "missed": "Not done.",
+      "cardTitle": "Chapter 2 tasks"
     }
   }
 }

@@ -222,6 +222,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-25 (thread session, opus, `claude/chapter2-holiday-…`, M6-C04 holiday of chapter 2)
+- `HolidayCareService::chapterSummary()` → `holiday` in the parent chapter summary; app card »Naloge poglavja 2« (`ChapterTasksCard`, replaces `ChapterVetCard`) shows the vet check-up and »priprava na dopust«. No Care Score change. Tests: `VetCheckupTest` (+1), Jest `ChapterTasksCard.test.tsx` (3).
+- Not built (would cost AI media / a new PDF layout): reunion clip, holiday + vet cards on the chapter-2 PDF. Not verified on a phone.
+
 ### 2026-12-25 (thread session, opus, `claude/chapter2-finish-…`, M6-C05 vet check-up of chapter 2)
 - David: »Poglavje 2 … manjka še obisk pri veterinarju … uredi kar manjka«. Built M6-C05: `pet_vet_checkups`, `VetCheckupService`, `GET/POST /api/child/pet/vet-checkup`, `vet_checkup` in the parent chapter summary, app `modules/vetCheckup` (HUD card + overlay) and `ChapterVetCard` (parent). Opens day 22 of chapter 2, refused 60 min after a meal, first answers count → 1–3 stars. No clip of its own (no AI cost, no media gate). Tests: `VetCheckupTest` (7), Jest `vetCheckup.test.tsx` (7).
 - Not verified: on a phone (JS → OTA). Still open for chapter 2: M6-C04 parts (holiday preparation score + reunion), store product `petprep_chapter_2` (§1b.33), terms / privacy before the switch goes on (§1b legal (5)).
