@@ -810,7 +810,7 @@ return [
         'emails' => 'E-pošta', 'events' => 'Dogodki Stripe', 'open_stripe' => 'Odpri v Stripe', 'buyer_orders' => 'Vsa naročila tega kupca',
         'show_code' => 'Pokaži kodo', 'show_code_note' => 'Vsak ogled kode se zabeleži (kdo, kdaj).', 'send_again' => 'Pošlji e-pošto znova',
         'send_again_done' => 'E-pošta je v vrsti.', 'no_email' => 'Naročilo nima e-naslova kupca.', 'change_email' => 'Spremeni e-naslov in pošlji',
-        'new_email' => 'Nov e-naslov', 'products' => ['gift_voucher' => 'Darilni bon', 'promise_kit' => 'Komplet Obljuba', 'trial_ending' => 'Preizkus se izteka', 'trial_ended' => 'Preizkus je končan', 'child_inactive' => 'Nihče ne skrbi za ljubljenčka', 'challenge_finished' => 'Izziv je zaključen'],
+        'new_email' => 'Nov e-naslov', 'products' => ['gift_voucher' => 'Darilni bon', 'promise_kit' => 'Komplet Obljuba', 'email_verification' => 'Potrditev e-naslova', 'password_reset' => 'Pozabljeno geslo', 'trial_ending' => 'Preizkus se izteka', 'trial_ended' => 'Preizkus je končan', 'child_inactive' => 'Nihče ne skrbi za ljubljenčka', 'challenge_finished' => 'Izziv je zaključen'],
         'statuses' => ['pending' => 'v obdelavi', 'paid' => 'plačano', 'refunded' => 'vrnjeno', 'partially_refunded' => 'delno vrnjeno', 'disputed' => 'spor', 'failed' => 'neuspešno'],
         'sold' => 'Prodano', 'revenue' => 'Prihodek (z DDV)', 'price' => 'Cena (z DDV)', 'active' => 'Aktiven', 'synced_at' => 'Osveženo',
         'files' => 'PDF-ji', 'sample_files' => 'PDF-ji vzorca', 'sync' => 'Osveži iz Stripe', 'sync_done' => 'Izdelki so osveženi iz Stripe.',
