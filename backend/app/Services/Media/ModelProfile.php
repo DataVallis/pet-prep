@@ -16,6 +16,9 @@ final class ModelProfile
     /** A vision LLM (quality check, David 2026-10-23): priced per request. */
     public const KIND_VISION = 'vision';
 
+    /** A text LLM (the real pet's assistant, M6-A01): priced per request. */
+    public const KIND_TEXT = 'text';
+
     /**
      * @param  array{unit: string, usd: float, usd_additional?: float}  $pricing
      * @param  array<string, mixed>  $params
@@ -62,8 +65,8 @@ final class ModelProfile
             throw new InvalidArgumentException("Media profile {$kind}.{$key}: pricing needs unit image|megapixel|second|request and usd.");
         }
 
-        if (($kind === self::KIND_VISION) !== ($unit === 'request')) {
-            throw new InvalidArgumentException("Media profile {$kind}.{$key}: vision profiles (and only they) are priced per request.");
+        if (in_array($kind, [self::KIND_VISION, self::KIND_TEXT], true) !== ($unit === 'request')) {
+            throw new InvalidArgumentException("Media profile {$kind}.{$key}: vision and text profiles (and only they) are priced per request.");
         }
 
         if ((float) $pricing['usd'] < 0 || (isset($pricing['usd_additional']) && (! is_numeric($pricing['usd_additional']) || (float) $pricing['usd_additional'] < 0))) {

@@ -13,12 +13,14 @@ use Illuminate\Support\Facades\DB;
 /**
  * Caps on ESTIMATED fal.ai spend (M4-07).
  *
- * Two separate budgets (PR #22 review):
+ * Three separate budgets (PR #22 review):
  *  - production (reference_image, state_video): AI_DAILY_BUDGET_USD / AI_MONTHLY_BUDGET_USD,
  *    counted only over production rows — overridden by the superadmin in
  *    /admin → AI budget (M4-07b, AppSettingsService `ai_budget`);
  *  - AI Lab (lab): AI_LAB_DAILY_USD / AI_LAB_MONTHLY_USD, counted only over lab rows,
- *    so lab runs can never starve new pets' reference images.
+ *    so lab runs can never starve new pets' reference images;
+ *  - the real pet's assistant (assistant, M6-A01): config/assistant.php `budget`, counted only
+ *    over its own rows, so chats and pet media never starve each other.
  *
  * reserve() runs BEFORE every fal call in its own short transaction (never
  * around the HTTP call): it serialises concurrent callers with a PostgreSQL
@@ -127,6 +129,14 @@ class AiSpendGuard
                 : null;
         }
 
+        if ($purpose === AiSpendPurpose::Assistant) {
+            return match (true) {
+                $this->spentAssistant($this->now()->startOfDay()) + $costUsd > (float) config('assistant.budget.daily_usd') + 1e-9 => AiCallFailure::BudgetDaily,
+                $this->spentAssistant($this->now()->startOfMonth()) + $costUsd > (float) config('assistant.budget.monthly_usd') + 1e-9 => AiCallFailure::BudgetMonthly,
+                default => null,
+            };
+        }
+
         if ($this->spentTodayUsd() + $costUsd > $this->dailyCapUsd() + 1e-9) {
             return AiCallFailure::BudgetDaily;
         }
@@ -158,7 +168,7 @@ class AiSpendGuard
             $refusal = $this->refusalFor($cost, $purpose);
 
             if ($refusal !== null) {
-                throw new AiCallException($refusal, $this->describe($refusal, $cost, $profile->key));
+                throw new AiCallException($refusal, $purpose === AiSpendPurpose::Assistant ? 'Assistant budget: '.$refusal->label() : $this->describe($refusal, $cost, $profile->key));
             }
 
             return AiSpendLedger::create([
@@ -229,7 +239,15 @@ class AiSpendGuard
         return round((float) AiSpendLedger::query()->counted()
             ->when($lab,
                 fn (Builder $q) => $q->where('purpose', AiSpendPurpose::Lab->value),
-                fn (Builder $q) => $q->where('purpose', '!=', AiSpendPurpose::Lab->value))
+                fn (Builder $q) => $q->whereNotIn('purpose', [AiSpendPurpose::Lab->value, AiSpendPurpose::Assistant->value]))
+            ->where('created_at', '>=', $localStart->utc())
+            ->sum('cost_usd'), 4);
+    }
+
+    private function spentAssistant(CarbonImmutable $localStart): float
+    {
+        return round((float) AiSpendLedger::query()->counted()
+            ->where('purpose', AiSpendPurpose::Assistant->value)
             ->where('created_at', '>=', $localStart->utc())
             ->sum('cost_usd'), 4);
     }

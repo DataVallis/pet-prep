@@ -16,6 +16,8 @@ enum AppFeature: string
     case HolidayCare = 'holiday_care';
     /** M6-S20: service e-mails to parents (server only, nothing in the app). */
     case LifecycleEmails = 'lifecycle_emails';
+    /** M6-A01: the parent's AI assistant chat in »Moj pravi ljubljenček« (also needs the `real_pet` switch). */
+    case RealPetAssistant = 'real_pet_assistant';
 
     public function label(): string
     {

@@ -19,6 +19,7 @@ use App\Models\User;
 use App\Models\UserSocialAccount;
 use App\Services\Media\PetGrowthService;
 use App\Services\Media\PetMediaService;
+use App\Services\RealPet\Assistant\AssistantService;
 use App\Services\RealPet\RealPetAccess;
 use App\Services\RealPet\RealPetService;
 use App\Services\Validation\Phase2InterestService;
@@ -107,6 +108,7 @@ class AccountExportService
                 'pets' => [],
                 'real_pets' => [],
                 'real_pet_subscription' => null,
+                'real_pet_assistant' => ['messages' => [], 'consents' => []],
                 'wish_purchases' => [],
                 'breed_facts' => $this->breedFacts([$parent->id], []),
                 'scores' => ['children' => [], 'pets' => []],
@@ -118,7 +120,7 @@ class AccountExportService
         $childIds = $members->filter(fn (FamilyMember $m) => $m->role === FamilyRole::Child)->pluck('user_id')->map(fn ($id) => (int) $id)->all();
         $petIds = Pet::where('family_id', $family->id)->orderBy('id')->pluck('id')->map(fn ($id) => (int) $id)->all();
 
-        $this->assertSize($petIds, $parentIds, app(RealPetService::class)->exportRowCount($family));
+        $this->assertSize($petIds, $parentIds, app(RealPetService::class)->exportRowCount($family) + app(AssistantService::class)->exportRowCount($family));
 
         $devices = $this->deviceCounts(array_merge($parentIds, $childIds));
         $push = $this->pushDevices(array_merge($parentIds, $childIds));
@@ -169,6 +171,8 @@ class AccountExportService
             'real_pets' => app(RealPetService::class)->exportFor($family),
             // M6-P05: the family's »Moj pravi ljubljenček« subscription state (null = none).
             'real_pet_subscription' => app(RealPetAccess::class)->exportPayload($family),
+            // M6-A01: the AI assistant's chats and the parents' consents.
+            'real_pet_assistant' => app(AssistantService::class)->exportFor($family, $parentIds),
             // M6-W02 »Želje«: the family's item purchases (store product, when, which pet).
             'wish_purchases' => DB::table('wish_credits')->where('family_id', $family->id)->orderBy('purchased_at')->orderBy('id')
                 ->get(['product_id', 'item_key', 'store', 'purchased_at', 'pet_id', 'assigned_at', 'revoked_at'])

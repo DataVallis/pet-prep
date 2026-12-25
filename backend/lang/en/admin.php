@@ -390,6 +390,10 @@ return [
                 'label' => 'Service e-mails to parents',
                 'help' => 'Our server e-mails the parents when the 7-day trial is about to end, when it ended, when no child cared for the pet for 24 hours, and when the challenge is finished. Only verified addresses, 8:00 to 20:00 family time, with an opt-out link. Nothing changes in the app.',
             ],
+            'real_pet_assistant' => [
+                'label' => 'AI assistant for the real pet (parent)',
+                'help' => 'In »My real pet« the parent asks the AI assistant: an answer with how urgent it is, no diagnosis and no doses. Works only together with the »My real pet« switch and after the parent agrees. Every question costs money (ceiling for all families in ASSISTANT_DAILY_USD and ASSISTANT_MONTHLY_USD).',
+            ],
         ],
         'partner_inquiries_section' => 'Partner inquiries',
         'partner_inquiries_description' => 'The inquiry form on petprep.si/partners. Off: the server answers 503 and stores nothing (the website shows that the form is unavailable). On by default.',

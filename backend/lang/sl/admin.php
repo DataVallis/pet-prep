@@ -389,6 +389,10 @@ return [
                 'label' => 'Sistemski maili staršem',
                 'help' => 'Naš strežnik staršem piše, ko se 7-dnevni preizkus izteka, ko se konča, ko otrok 24 ur ne poskrbi za ljubljenčka in ko je izziv zaključen. Samo na potrjene naslove, med 8. in 20. uro po času družine, s povezavo za odjavo. V aplikaciji se nič ne spremeni.',
             ],
+            'real_pet_assistant' => [
+                'label' => 'AI asistent za pravega ljubljenčka (starš)',
+                'help' => 'Starš v delu »Moj pravi ljubljenček« vpraša AI asistenta: odgovor z oceno nujnosti, brez diagnoz in odmerkov. Deluje samo skupaj s stikalom »Moj pravi ljubljenček« in po privolitvi starša. Vsako vprašanje stane (skupna meja v ASSISTANT_DAILY_USD in ASSISTANT_MONTHLY_USD).',
+            ],
         ],
         'partner_inquiries_section' => 'Povpraševanja partnerjev',
         'partner_inquiries_description' => 'Obrazec za povpraševanje na petprep.si/partnerji. Izklopljeno: strežnik odgovori 503 in ne shrani ničesar (spletna stran pokaže, da obrazec ni na voljo). Privzeto vklopljeno.',

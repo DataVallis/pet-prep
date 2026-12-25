@@ -8,6 +8,16 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-25 — Asistent, ki najprej pogleda, ali je nujno
+
+**Kaj:** na strežniku je zgrajen klepet z AI asistentom za pravega psa ali muco (še izklopljen, v aplikaciji ga še ni). Preden vprašanje sploh pride do AI, ga preveri preprosto pravilo za 11 nujnih znakov v treh jezikih. »Pojedel je čokolado« takoj dobi »pokličite veterinarja«.
+**Zakaj je pomembno:** v sili ne sme odločati model, ki se lahko zmoti ali ne odgovori.
+**Kako povedati:**
+- 👩 *(načrt)* »Vprašate, kar vas skrbi, in izveste, kako nujno je.«
+- 🛠 »Najpomembnejši del našega AI asistenta ni AI.«
+
+---
+
 ## 2026-12-25 — Mačka, skledi in nevidna voda
 
 **Kaj:** slika muce ob skledah na lesenem stojalu je padla 6-krat od 6. Večina slik je bila videti dobra: preverjanje je zahtevalo glavo točno med skledama in v jekleni skledi ni videlo čiste vode. Ena je bila res napačna (muca z dvema glavama). Navodilo in preverjanje sta zdaj jasnejša, z igračo miško pa se muca igra mirneje, ker je miška pri hitrih skokih v videu izginjala.

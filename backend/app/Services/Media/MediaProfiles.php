@@ -14,7 +14,7 @@ class MediaProfiles
     {
         $config = config("media.profiles.{$kind}.{$key}");
 
-        if (! in_array($kind, [ModelProfile::KIND_IMAGE, ModelProfile::KIND_VIDEO, ModelProfile::KIND_VISION], true) || ! is_array($config)) {
+        if (! in_array($kind, [ModelProfile::KIND_IMAGE, ModelProfile::KIND_VIDEO, ModelProfile::KIND_VISION, ModelProfile::KIND_TEXT], true) || ! is_array($config)) {
             throw new InvalidArgumentException("Unknown media profile {$kind}.{$key}.");
         }
 
@@ -181,6 +181,12 @@ class MediaProfiles
         $profile = $this->get(ModelProfile::KIND_VISION, $key);
 
         return $profile->enabled ? $profile : null;
+    }
+
+    /** M6-A01: the text model of the real pet's assistant (config/assistant.php). */
+    public function assistant(): ModelProfile
+    {
+        return $this->get(ModelProfile::KIND_TEXT, (string) config('assistant.profile'));
     }
 
     public function stateVideo(): ModelProfile

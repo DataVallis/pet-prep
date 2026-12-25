@@ -244,6 +244,10 @@ function rgSeed(): array
     $realReminderId = rgInsert('real_pet_reminders', ['real_pet_id' => $realPetId, 'kind' => 'vaccination', 'next_due_on' => $today]);
     rgInsert('real_pet_entries', ['real_pet_id' => $realPetId, 'type' => 'health', 'on_date' => $today, 'reminder_id' => $realReminderId, 'kind' => 'vaccination', 'user_id' => $parent->id]);
     rgInsert('real_pet_subscriptions', ['family_id' => $family->id, 'product_id' => 'petprep_real_pet_monthly', 'expires_at' => $now]);
+    // M6-A01: a question to the AI assistant, the month's counter and the parent's consent.
+    rgInsert('real_pet_assistant_messages', ['real_pet_id' => $realPetId, 'user_id' => $parent->id, 'role' => 'parent', 'status' => 'sent', 'locale' => 'sl']);
+    rgInsert('real_pet_assistant_usage', ['family_id' => $family->id, 'month' => '2026-12', 'messages' => 1]);
+    rgInsert('real_pet_assistant_consents', ['user_id' => $parent->id, 'version' => '2026-12-25', 'accepted_at' => $now]);
     // M6-N03: a planned holiday with a sitter.
     rgInsert('pet_holidays', ['pet_id' => $pet->id, 'created_by' => $parent->id, 'starts_on' => '2027-01-02', 'ends_on' => '2027-01-05']);
     // M6-S20 service e-mail decided for the parent (→ pets, users).

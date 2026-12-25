@@ -96,6 +96,22 @@ Funkcije, ki jih uporabniki pri aplikaciji za pravo žival pričakujejo (osnova 
 
 **P8 Zasebnost.** Podatki pripadajo družini: v izvozu podatkov (`real_pets`) in se izbrišejo z družino. Brez tretjih ponudnikov, brez fotografij v prvi različici (otrokov obraz), otrok v svojem delu vidi samo naloge (brez zdravja, teže in imen drugih).
 
-**P9 Ni v prvi različici (naslednji koraki):** ~~push opomniki staršem za zdravje in nežen opomnik pred prekinitvijo niza~~ (zgrajeno 20. 12. 2026, M6-P04 → P4a), tedenski cilji in značke, kartice za deljenje, prenos navad iz izziva (§1; vrsta in pasma ob »Dobili smo …« se že prenesejo — M6-P06, 20. 12. 2026), AI asistent, ovratnice, veterinarski triage, genetika, partnerji (zavarovanja, hrana).
+**P9 Ni v prvi različici (naslednji koraki):** ~~push opomniki staršem za zdravje in nežen opomnik pred prekinitvijo niza~~ (zgrajeno 20. 12. 2026, M6-P04 → P4a), tedenski cilji in značke, kartice za deljenje, prenos navad iz izziva (§1; vrsta in pasma ob »Dobili smo …« se že prenesejo — M6-P06, 20. 12. 2026), ~~AI asistent~~ (→ §7, klepet na strežniku zgrajen 25. 12. 2026), ovratnice, veterinarski triage, genetika, partnerji (zavarovanja, hrana).
 
 Tehnično: `docs/engineering/ARCHITECTURE.md` §2 (*»Moj pravi ljubljenček« — real pets*) in §3 (`/api/parent/real-pets…`, `/api/child/real-pets…`).
+
+## 7. AI asistent in telefonska receptorka (David 25. 12. 2026)
+
+> David: »začnimo urejat … ta AI asistent bo tudi našo receptorko imel … da lahko uporabniki pokličejo pa se AI oglasi«. Pravila spodaj so Claudova izvedba; David jih lahko spremeni.
+
+**A1 Naročnini (odločil David 25. 12. 2026).** **5,99 €** na mesec: »Moj pravi ljubljenček« s klepetom in opomniki. **10,99 €** na mesec: isto in 10 minut klicev, ko pokliče starš. Dodatnih 10 minut 4,99 €, ne potečejo. Pravilo: po DDV, proviziji trgovine in stroških mora ostati polovica cene tudi pri polni porabi. Klicev AI na mobilne telefone za zdaj ni (predragi), namesto njih obvestilo v aplikaciji. *Načrt: izdelka v trgovinah in telefon še nista zgrajena.*
+
+**A2 Klepet (M6-A01, strežnik zgrajen, izklopljen).** Samo za starše, za vsakega ljubljenčka svoj. Odgovor ima oceno nujnosti: **takoj · danes · v nekaj dneh · opazuj doma · ni zdravstvena težava**. Brez diagnoze, brez zdravil in odmerkov; ob dvomu višja stopnja. Odgovor z odmerkom se zamenja z »o tem odloči veterinar«.
+
+**A3 Nujni znaki.** Težko dihanje, krči, nezavest, zastrupitev, zaužit predmet, napihnjen trebuh, ne more urinirati, huda poškodba, močna krvavitev, vročinski udar in barva dlesni: fiksno pravilo jih prepozna **pred AI** in takoj napoti k veterinarju (z imenom in telefonom, ki ju je starš vpisal). Ne šteje v porabo in dela tudi, ko AI ne. Starš lahko pove, da ni nujno, in dobi odgovor AI.
+
+**A4 Privolitev in podatki.** Pred prvim vprašanjem vsak starš posebej privoli, da gredo podatki o živali in vprašanje ponudniku AI; privolitev lahko kadarkoli prekliče. Ne pošljemo imen ljudi, stikov, podatkov o otroku ali veterinarju. Sporočila so šifrirana, izbrišejo se po 90 dneh ali takoj na zahtevo, so v izvozu podatkov.
+
+**A5 Omejitve.** 100 vprašanj na družino na mesec (mesec družine), eno naenkrat. Neuspel odgovor se ne šteje. Izbris klepeta porabe ne ponastavi. Skupna meja za vse družine 2 $ na dan in 20 $ na mesec.
+
+**A6 Pred vklopom za uporabnike:** preizkus odgovorov s pravim modelom, zaslon v aplikaciji, dopolnjena politika zasebnosti, pravni pregled (meja do veterinarske dejavnosti).
