@@ -23,6 +23,7 @@ use App\Http\Controllers\ChildRecoveryController;
 use App\Http\Controllers\ChildReportController;
 use App\Http\Controllers\ChildSettingsController;
 use App\Http\Controllers\ChildSituationController;
+use App\Http\Controllers\ChildVetCheckupController;
 use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\EmailSignupController;
 use App\Http\Controllers\FalAiWebhookController;
@@ -454,6 +455,8 @@ Route::middleware(['auth:sanctum', 'ability:child', 'throttle:api'])
         Route::get('pet/situation', [ChildSituationController::class, 'show']);
         // M6-N03: the pet's holiday with a sitter.
         Route::get('pet/holiday', [ChildHolidayController::class, 'show']);
+        // M6-C05: the vet check-up of chapter 2 »Najstnik«.
+        Route::get('pet/vet-checkup', [ChildVetCheckupController::class, 'show']);
         // M6-P02 »Moj pravi ljubljenček«: the family's real pets + today's tasks the child ticks.
         Route::get('real-pets', [ChildRealPetController::class, 'index']);
 
@@ -465,6 +468,7 @@ Route::middleware(['auth:sanctum', 'ability:child', 'throttle:api'])
             Route::post('pet/chapter-wish', [ChildChapterWishController::class, 'send']);
             Route::post('pet/situation/answer', [ChildSituationController::class, 'answer']);
             Route::post('pet/holiday/prepare', [ChildHolidayController::class, 'prepare']);
+            Route::post('pet/vet-checkup', [ChildVetCheckupController::class, 'complete']);
             Route::post('pet/chapter-wish/dismiss', [ChildChapterWishController::class, 'dismiss']);
             Route::post('pet/treat', [WishController::class, 'treat']);
             Route::post('pet/feed', [ChildPetController::class, 'feed']);

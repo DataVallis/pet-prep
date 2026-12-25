@@ -88,5 +88,105 @@
       "body": "Nach dem {{date}} kommt es nach Hause. Schönen Urlaub!",
       "bodyPrepared": "Es passen auf: {{sitter}}. Nach dem {{date}} kommt es nach Hause. Schönen Urlaub!"
     }
+  },
+  "vet": {
+    "short": "Zum Tierarzt",
+    "card": "Zeit für die Impfung und den Check-up beim Tierarzt. Mach deinen Hund bereit!",
+    "openHint": "Öffnet die Vorbereitung für den Tierarztbesuch",
+    "title": "Beim Tierarzt",
+    "intro": "Dein Hund wird gewogen, der Tierarzt schaut sich Ohren und Zähne an und impft ihn. Bereite ihn vor, damit der Besuch ruhig bleibt.",
+    "bagTitle": "Was nimmst du mit?",
+    "bag": {
+      "leash": "Leine",
+      "ball": "Ball",
+      "booklet": "Heimtierausweis mit Impfungen",
+      "blanket": "Decke",
+      "treat": "Ein Leckerli für den Mut",
+      "food_bowl": "Futternapf"
+    },
+    "pack": "Einpacken",
+    "bagRight": "Super, die Tasche ist bereit.",
+    "bagWrong": "Fast. Du brauchst die Leine, den Heimtierausweis mit Impfungen und ein Leckerli für den Mut.",
+    "timeTitle": "Wann geht ihr los?",
+    "timeOk": "Dein Hund hat in der letzten Stunde nichts gefressen. Jetzt ist der richtige Zeitpunkt.",
+    "timeWait_one": "Dein Hund hat gerade gefressen. Mit vollem Bauch kann ihm im Auto und bei der Untersuchung übel werden. Geht in {{count}} Minute los.",
+    "timeWait_other": "Dein Hund hat gerade gefressen. Mit vollem Bauch kann ihm im Auto und bei der Untersuchung übel werden. Geht in {{count}} Minuten los.",
+    "go": "Los geht's",
+    "next": "Weiter",
+    "steps": {
+      "waiting": {
+        "q": "Im Wartezimmer sind andere Hunde und eine Katze. Was machst du?",
+        "options": {
+          "let_run": "Ich lasse ihn frei spielen",
+          "sit_close": "Mein Hund sitzt an kurzer Leine neben mir, ich rede ruhig mit ihm",
+          "meet_dogs": "Ich gehe mit ihm die anderen Hunde begrüßen"
+        },
+        "right": "Genau. Neben dir an der Leine bleibt dein Hund ruhig, und die anderen kranken oder ängstlichen Tiere haben ihre Ruhe.",
+        "wrong": "Besser ist es, wenn dein Hund an der Leine neben dir sitzt. Im Wartezimmer sind kranke und ängstliche Tiere."
+      },
+      "scale": {
+        "q": "Der Tierarzt will ihn wiegen. Wie bekommst du ihn auf die Waage?",
+        "options": {
+          "push_on": "Ich schiebe ihn hinauf",
+          "skip": "Ich sage, er muss nicht gewogen werden",
+          "treat_lure": "Ich locke ihn mit einem Leckerli hinauf und lobe ihn"
+        },
+        "right": "Super. Mit einem Leckerli steigt dein Hund von selbst und ohne Angst auf die Waage.",
+        "wrong": "Am einfachsten lockst du ihn mit einem Leckerli auf die Waage und lobst ihn. Das Gewicht zeigt, ob er gesund wächst."
+      },
+      "ears_teeth": {
+        "q": "Der Tierarzt schaut sich Ohren und Zähne an. Dein Hund zappelt ein bisschen. Was machst du?",
+        "options": {
+          "calm_voice": "Ich rede ruhig mit ihm und streichle ihn sanft",
+          "hold_down": "Ich drücke ihn fest, damit er sich nicht bewegt",
+          "scold": "Ich schimpfe mit ihm"
+        },
+        "right": "Genau. Deine ruhige Stimme beruhigt ihn. Wenn er gehalten werden muss, macht und zeigt das der Tierarzt.",
+        "wrong": "Dein Hund zappelt nicht absichtlich, er hat ein bisschen Angst. Rede ruhig mit ihm und streichle ihn sanft."
+      },
+      "vaccine": {
+        "q": "Jetzt bekommt er die Impfung. Das geht schnell vorbei. Wie hilfst du ihm?",
+        "options": {
+          "look_away": "Ich schaue weg und sage nichts",
+          "stroke_treat": "Ich streichle ihn, rede mit ihm und gebe ihm danach ein Leckerli",
+          "leave_room": "Ich gehe aus dem Zimmer"
+        },
+        "right": "Super. Die Impfung schützt ihn vor gefährlichen Krankheiten, und das Leckerli hilft ihm, sich an etwas Schönes zu erinnern.",
+        "wrong": "Dein Hund braucht dich jetzt. Bleib bei ihm, streichle ihn und gib ihm nach der Impfung ein Leckerli."
+      },
+      "home": {
+        "q": "Ihr seid zu Hause. Was braucht dein Hund jetzt?",
+        "options": {
+          "long_run": "Einen langen Lauf im Park",
+          "bath": "Ein Bad",
+          "rest_water": "Ruhe, Wasser und eine Pause in seiner Ecke"
+        },
+        "right": "Genau. Nach einer Impfung kann ein Hund etwas müde sein, darum braucht er Ruhe. Morgen ist er wieder voller Energie.",
+        "wrong": "Nach einer Impfung kann ein Hund müde sein. Heute braucht er Ruhe, Wasser und eine Pause, gespielt wird morgen."
+      }
+    },
+    "send": "Besuch beenden",
+    "resultTitle": "Der Check-up ist vorbei!",
+    "result": {
+      "3": "Dein Hund ist gesund und geimpft. Mit deiner Hilfe war der Besuch ganz ruhig.",
+      "2": "Dein Hund ist gesund und geimpft. Beim nächsten Mal wird es mit deiner Hilfe noch leichter.",
+      "1": "Dein Hund ist gesund und geimpft. Lies zu Hause noch einmal nach, wie du ihm beim Tierarzt hilfst."
+    },
+    "stars_one": "{{count}} von 3 Sternen",
+    "stars_other": "{{count}} von 3 Sternen",
+    "close": "Schließen",
+    "error": "Das hat nicht geklappt. Prüfe die Verbindung und versuche es noch einmal.",
+    "refused": {
+      "pet_away": "Dein Hund kann gerade nicht zum Tierarzt. Versuche es später.",
+      "already_done": "Dieser Check-up ist schon erledigt.",
+      "not_due": "Der Check-up ist gerade nicht dran."
+    },
+    "parent": {
+      "title": "Tierarztbesuch",
+      "upcoming": "Ihr Kind kann ihn ab {{date}} machen (Impfung und Check-up).",
+      "due": "Ihr Kind kann ihn jetzt machen: den Hund vorbereiten, den richtigen Zeitpunkt wählen und ihn bei der Untersuchung beruhigen.",
+      "done": "Erledigt: {{count}} von 3 Sternen.",
+      "missed": "Nicht erledigt."
+    }
   }
 }

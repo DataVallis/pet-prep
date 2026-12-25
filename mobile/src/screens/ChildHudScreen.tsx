@@ -64,6 +64,7 @@ import {
   BookOpen,
   CircleHelp,
   Luggage,
+  Stethoscope,
   HandHeart,
   Gift,
   Hourglass,
@@ -189,6 +190,9 @@ import { useChildChapterWish } from '@/hooks/queries/useChildChapterWish';
 import { useChildHoliday } from '@/hooks/queries/useHoliday';
 import HolidayNote, { showHolidayNote } from '@/modules/holiday/HolidayNote';
 import HolidayOverlay from '@/modules/holiday/HolidayOverlay';
+import { useChildVetCheckup } from '@/hooks/queries/useVetCheckup';
+import VetCheckupNote, { showVetCheckupNote } from '@/modules/vetCheckup/VetCheckupNote';
+import VetCheckupOverlay from '@/modules/vetCheckup/VetCheckupOverlay';
 import { useChildSituation } from '@/hooks/queries/useChildSituation';
 import SituationNote from '@/modules/situations/SituationNote';
 import SituationOverlay from '@/modules/situations/SituationOverlay';
@@ -505,6 +509,10 @@ export default function ChildHudScreen() {
   const holiday = useChildHoliday(view !== undefined && !view.lock.is_locked, false).data ?? null;
   const [holidayOpen, setHolidayOpen] = useState(false);
   const [holidayBackClosed, setHolidayBackClosed] = useState(false);
+  // M6-C05: the vet check-up of chapter 2 »Najstnik« (dogs only; null for every other pet).
+  const vetQuery = useChildVetCheckup(view !== undefined && !view.lock.is_locked);
+  const vetCheckup = vetQuery.data ?? null;
+  const [vetOpen, setVetOpen] = useState(false);
   const reduceMotion = useReduceMotion();
   const play = usePlay();
   // "Mogoče kasneje" lives in the session store (survives the HUD remounting).
@@ -960,7 +968,9 @@ export default function ChildHudScreen() {
     openSituation !== null && !locked && !isWalkModalVisible && !showCleaning && !showTraining && !showAlbum && !showPlay && !showCatGame && !showCareTask && !showSlipper && !showRecovery;
   const showHoliday =
     holidayOpen && holiday?.status === 'planned' && !locked && !isWalkModalVisible && !showCleaning && !showTraining && !showAlbum && !showPlay && !showCatGame && !showCareTask && !showSlipper && !showRecovery && !showSituation;
-  const coveredByOverlay = isWalkModalVisible || showCleaning || showTraining || showAlbum || showPlay || showCatGame || showCareTask || showSlipper || showRecovery || showSituation || showHoliday;
+  const showVet =
+    vetOpen && vetCheckup !== null && !locked && !isWalkModalVisible && !showCleaning && !showTraining && !showAlbum && !showPlay && !showCatGame && !showCareTask && !showSlipper && !showRecovery && !showSituation && !showHoliday;
+  const coveredByOverlay = isWalkModalVisible || showCleaning || showTraining || showAlbum || showPlay || showCatGame || showCareTask || showSlipper || showRecovery || showSituation || showHoliday || showVet;
   // David 2026-10-31 (»Meals today prestaviš dol«): the card sits directly above the dock, outside
   // the top stack — visible also while the stack is collapsed or a mess card is open; not under a
   // lock (the lock screen covers the HUD) or under a full-screen layer (walk, cleaning, games, album).
@@ -1058,6 +1068,25 @@ export default function ChildHudScreen() {
             short: t(holiday.status === 'finished' ? 'extras:holiday.child.shortBack' : 'extras:holiday.child.short'),
             icon: Luggage,
             node: <HolidayNote holiday={holiday} onOpen={() => setHolidayOpen(true)} onClose={() => setHolidayBackClosed(true)} />,
+          },
+        ]
+      : []),
+    ...(showVetCheckupNote(vetCheckup) && !coveredByOverlay
+      ? [
+          {
+            key: 'vet-checkup',
+            priority: STACK_PRIORITY.advice,
+            short: t('extras:vet.short'),
+            icon: Stethoscope,
+            node: (
+              <VetCheckupNote
+                onOpen={() => {
+                  // Fresh »just ate« minute: the child may have fed the dog since the last read.
+                  void vetQuery.refetch();
+                  setVetOpen(true);
+                }}
+              />
+            ),
           },
         ]
       : []),
@@ -1656,6 +1685,8 @@ export default function ChildHudScreen() {
       {showRecovery && <RecoveryOverlay view={view} onClose={() => setRecoveryVisible(false)} />}
       {/* M6-N03: prepare the pet's care before a holiday. */}
       {showHoliday && holiday !== null && <HolidayOverlay holiday={holiday} onClose={() => setHolidayOpen(false)} />}
+      {/* M6-C05: the vet check-up of chapter 2. */}
+      {showVet && vetCheckup !== null && <VetCheckupOverlay checkup={vetCheckup} onClose={() => setVetOpen(false)} />}
       {/* M6-N02: a surprise situation with a decision. */}
       {showSituation && openSituation !== null && <SituationOverlay key={openSituation.id} situation={openSituation} onClose={() => setOpenSituation(null)} />}
       {showPlay && playOverlay !== null && (

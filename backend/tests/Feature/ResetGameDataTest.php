@@ -250,6 +250,8 @@ function rgSeed(): array
     rgInsert('real_pet_assistant_consents', ['user_id' => $parent->id, 'version' => '2026-12-25', 'accepted_at' => $now]);
     // M6-N03: a planned holiday with a sitter.
     rgInsert('pet_holidays', ['pet_id' => $pet->id, 'created_by' => $parent->id, 'starts_on' => '2027-01-02', 'ends_on' => '2027-01-05']);
+    // M6-C05: the vet check-up of chapter 2.
+    rgInsert('pet_vet_checkups', ['pet_id' => $pet->id, 'chapter' => 2, 'child_user_id' => $child->id, 'packed' => '["leash"]', 'answers' => '{}', 'points' => 1, 'stars' => 1, 'completed_at' => $now]);
     // M6-S20 service e-mail decided for the parent (→ pets, users).
     rgInsert('lifecycle_emails', ['user_id' => $parent->id, 'pet_id' => $pet->id, 'kind' => 'trial_ended', 'dedupe_key' => 'trial_ended:1', 'created_at' => $now]);
     // M6-N02: a surprise situation shown to the child.

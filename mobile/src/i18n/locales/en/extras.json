@@ -88,5 +88,105 @@
       "body": "It comes home after {{date}}. Enjoy your holiday!",
       "bodyPrepared": "Looking after it: {{sitter}}. It comes home after {{date}}. Enjoy your holiday!"
     }
+  },
+  "vet": {
+    "short": "Vet visit",
+    "card": "Time for a vaccination and a check-up at the vet. Get your dog ready!",
+    "openHint": "Opens the vet visit preparation",
+    "title": "At the vet",
+    "intro": "Your dog will be weighed, the vet will check its ears and teeth and give it a vaccination. Get it ready so the visit stays calm.",
+    "bagTitle": "What do you take with you?",
+    "bag": {
+      "leash": "Leash",
+      "ball": "Ball",
+      "booklet": "Pet passport with vaccinations",
+      "blanket": "Blanket",
+      "treat": "A treat for courage",
+      "food_bowl": "Food bowl"
+    },
+    "pack": "Pack",
+    "bagRight": "Great, the bag is ready.",
+    "bagWrong": "Almost. You need the leash, the pet passport with vaccinations and a treat for courage.",
+    "timeTitle": "When do you go?",
+    "timeOk": "Your dog has not eaten in the last hour. Now is the right time.",
+    "timeWait_one": "Your dog has just eaten. With a full tummy it can feel sick in the car and at the check-up. Go in {{count}} minute.",
+    "timeWait_other": "Your dog has just eaten. With a full tummy it can feel sick in the car and at the check-up. Go in {{count}} minutes.",
+    "go": "Let's go",
+    "next": "Next",
+    "steps": {
+      "waiting": {
+        "q": "There are other dogs and a cat in the waiting room. What do you do?",
+        "options": {
+          "let_run": "Let it off to play",
+          "sit_close": "My dog sits next to me on a short leash, I talk to it calmly",
+          "meet_dogs": "Take it to greet the other dogs"
+        },
+        "right": "That's right. Next to you on the leash your dog stays calm, and the other sick or scared animals get some peace.",
+        "wrong": "It is better if your dog sits next to you on the leash. There are sick and scared animals in the waiting room."
+      },
+      "scale": {
+        "q": "The vet will weigh it. How do you get it onto the scale?",
+        "options": {
+          "push_on": "Push it on",
+          "skip": "Say it doesn't need weighing",
+          "treat_lure": "Lure it on with a treat and praise it"
+        },
+        "right": "Great. With a treat your dog steps on the scale by itself, without fear.",
+        "wrong": "The easiest way is to lure it on with a treat and praise it. Its weight shows whether it is growing healthily."
+      },
+      "ears_teeth": {
+        "q": "The vet checks its ears and teeth. Your dog wriggles a little. What do you do?",
+        "options": {
+          "calm_voice": "Talk to it calmly and stroke it gently",
+          "hold_down": "Squeeze it hard so it can't move",
+          "scold": "Tell it off"
+        },
+        "right": "That's right. Your calm voice calms it down. If it needs holding, the vet does that and shows how.",
+        "wrong": "Your dog isn't wriggling on purpose, it is a little scared. Talk to it calmly and stroke it gently."
+      },
+      "vaccine": {
+        "q": "Now it gets the vaccine. It's over quickly. How do you help?",
+        "options": {
+          "look_away": "Look away and say nothing",
+          "stroke_treat": "Stroke it, talk to it and give it a treat afterwards",
+          "leave_room": "Leave the room"
+        },
+        "right": "Well done. The vaccine protects it from dangerous diseases, and the treat helps it remember something nice.",
+        "wrong": "Your dog needs you now. Stay with it, stroke it and give it a treat after the vaccination."
+      },
+      "home": {
+        "q": "You are home. What does your dog need now?",
+        "options": {
+          "long_run": "A long run in the park",
+          "bath": "A bath",
+          "rest_water": "Peace, water and a rest in its own corner"
+        },
+        "right": "That's right. After a vaccination a dog can be a little tired, so it needs peace. Tomorrow it will be full of energy again.",
+        "wrong": "After a vaccination a dog can be tired. Today it needs peace, water and rest, play comes tomorrow."
+      }
+    },
+    "send": "Finish the visit",
+    "resultTitle": "The check-up is done!",
+    "result": {
+      "3": "Your dog is healthy and vaccinated. With your help the visit was completely calm.",
+      "2": "Your dog is healthy and vaccinated. Next time your help will make it even easier.",
+      "1": "Your dog is healthy and vaccinated. At home, read again how you can help it at the vet."
+    },
+    "stars_one": "{{count}} of 3 stars",
+    "stars_other": "{{count}} of 3 stars",
+    "close": "Close",
+    "error": "That didn't work. Check your connection and try again.",
+    "refused": {
+      "pet_away": "Your dog can't go to the vet right now. Try later.",
+      "already_done": "This check-up is already done.",
+      "not_due": "The check-up isn't due now."
+    },
+    "parent": {
+      "title": "Vet visit",
+      "upcoming": "Your child can do it from {{date}} (vaccination and check-up).",
+      "due": "Your child can do it now: get the dog ready, pick the right time and keep it calm during the check-up.",
+      "done": "Done: {{count}} of 3 stars.",
+      "missed": "Not done."
+    }
   }
 }
