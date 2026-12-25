@@ -2,7 +2,7 @@
   "note": "What production app users have (store build or OTA update). Written by scripts/record-app-release.mjs — never by hand. The register export marks these breeds in_app; breeds on main but not here are coming_soon.",
   "kind": "ota",
   "version": "4.2.2",
-  "commit": "604f14733f41c06e152696be65edfb6d0ad3dcbb",
+  "commit": "75b4f707a8d2d98489cd5f64ee337333f29920fd",
   "date": "2026-12-25",
   "breeds": [
     "mutt",
