@@ -543,11 +543,12 @@ return [
         | open, never retried — QA PR #1749). Hence max_tokens 2000.
         | PRICE (https://openrouter.ai/google/gemini-3.8-flash, researched 2026-12-03): fal bills per
         | token at the OpenRouter rate — $0.75 / 1M input (images too) + $3.75 / 1M output tokens.
+        | That is an introductory rate: from 2027-01-01 it is the list price, $1.50 / $7.50 (2026-12-25).
         | `usd` is the per-call RESERVATION = the upper bound: ≤ 4 500 input + 2 000 output tokens =
-        | 4 500 × 0.75 / 1M + 2 000 × 3.75 / 1M = $0.010875 → $0.011; the reported usage.cost of every
-        | call is stored with its check (typical: still ≈ $0.0015, clip ≈ $0.005). OpenRouter shows the
-        | rate as 50 % off a list price of $1.50 / $7.50: if the discount ends, the upper bound becomes
-        | ≈ $0.022 and `usd` must be raised. Raise max_tokens only together with `usd`.
+        | 4 500 × 1.50 / 1M + 2 000 × 7.50 / 1M = $0.02175 → $0.022 (set a few days early; it was $0.011
+        | at the introductory rate). The reported usage.cost of every call is stored with its check
+        | (measured at the old rate: still ≈ $0.0015, clip ≈ $0.005; double from 2027-01-01).
+        | Raise max_tokens only together with `usd`.
         */
         'vision' => [
             'openrouter_vision_gemini_flash' => [
@@ -556,8 +557,8 @@ return [
                 'enabled' => filter_var(env('AI_QUALITY_VISION_ENABLED', true), FILTER_VALIDATE_BOOL),
                 'verified' => true,
                 'lab' => false,
-                'source' => 'https://fal.ai/models/openrouter/router/vision/api + https://openrouter.ai/google/gemini-3.8-flash (2026-12-03: per token at $0.75 / 1M in, $3.75 / 1M out — 50 % off list $1.50 / $7.50; replaced google/gemini-2.5-flash, retired on OpenRouter ~2026-12-02)',
-                'pricing' => ['unit' => 'request', 'usd' => 0.011],
+                'source' => 'https://fal.ai/models/openrouter/router/vision/api + https://openrouter.ai/google/gemini-3.8-flash (2026-12-03: per token at $0.75 / 1M in, $3.75 / 1M out; 2026-12-25: list price $1.50 / $7.50 from 2027-01-01; replaced google/gemini-2.5-flash, retired on OpenRouter ~2026-12-02)',
+                'pricing' => ['unit' => 'request', 'usd' => 0.022],
                 'params' => [
                     'model' => env('AI_QUALITY_VISION_MODEL', 'google/gemini-3.8-flash'),
                     'temperature' => 0,

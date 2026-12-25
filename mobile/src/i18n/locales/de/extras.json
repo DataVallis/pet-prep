@@ -87,6 +87,13 @@
       "title": "Dein Tier wird betreut",
       "body": "Nach dem {{date}} kommt es nach Hause. Schönen Urlaub!",
       "bodyPrepared": "Es passen auf: {{sitter}}. Nach dem {{date}} kommt es nach Hause. Schönen Urlaub!"
+    },
+    "chapter": {
+      "title": "Urlaubsvorbereitung",
+      "none": "Noch kein Urlaub angekündigt. Kündigen Sie ihn in der Steuerung an (empfohlen: Woche 5), Ihr Kind bereitet die Betreuung vor.",
+      "planned": "Angekündigt ab {{date}}, Ihr Kind hat die Betreuung noch nicht vorbereitet.",
+      "prepared": "Ihr Kind hat die Betreuung vorbereitet.",
+      "notPrepared": "Der Urlaub ist ohne vorbereitete Betreuung vergangen."
     }
   },
   "vet": {
@@ -186,7 +193,8 @@
       "upcoming": "Ihr Kind kann ihn ab {{date}} machen (Impfung und Check-up).",
       "due": "Ihr Kind kann ihn jetzt machen: den Hund vorbereiten, den richtigen Zeitpunkt wählen und ihn bei der Untersuchung beruhigen.",
       "done": "Erledigt: {{count}} von 3 Sternen.",
-      "missed": "Nicht erledigt."
+      "missed": "Nicht erledigt.",
+      "cardTitle": "Aufgaben in Kapitel 2"
     }
   }
 }

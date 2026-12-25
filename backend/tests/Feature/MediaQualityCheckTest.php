@@ -406,7 +406,7 @@ describe('pipeline: candidate → check → servable / one retry / needs review'
     });
 
     it('budget out for the vision call → the technical result decides, served as »not AI-checked«', function () {
-        // The 5 s video (0.70 $) fits, the 0.011 $ vision reservation does not (Gemini 3.8 Flash, max_tokens 2000, measured 2026-12-03).
+        // The 5 s video (0.70 $) fits, the 0.022 $ vision reservation does not (Gemini 3.8 Flash, max_tokens 2000, measured 2026-12-03).
         config(['media.budget.daily_usd' => 0.702]);
         mqFakeFal(['moving']);
         $pet = mqPet();

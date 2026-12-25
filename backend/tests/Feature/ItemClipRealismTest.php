@@ -520,7 +520,7 @@ describe('media:item-recheck', function () {
         useQualityCheck('shadow');
 
         $this->artisan('media:item-recheck')->assertSuccessful()
-            ->expectsOutputToContain('1 key image(s), 1 clip(s). To check: 2 × ≈ $0.0110 = ≈ $0.0220')
+            ->expectsOutputToContain('1 key image(s), 1 clip(s). To check: 2 × ≈ $0.0220 = ≈ $0.0440')
             ->expectsOutputToContain('Regenerations if they fail (enforce, at most 10 per run): up to 2 ×')
             ->expectsOutputToContain('Dry run');
         expect(ircVision())->toHaveCount(0)->and(ItemMediaQualityCheck::count())->toBe(0);
@@ -1109,7 +1109,7 @@ describe('given-up content heals itself later', function () {
         config(['media.item_media.heal_daily_usd' => 0.0]);
         expect($healer->run())->toBe(['started' => 0, 'waiting' => 0]);
 
-        config(['media.item_media.heal_daily_usd' => 3.0]); // one bed round ≈ 1.9 $
+        config(['media.item_media.heal_daily_usd' => 3.0]); // one bed round ≈ 2.1 $
         expect($healer->run(dryRun: true))->toBe(['started' => 1, 'waiting' => 1])
             ->and($healer->run())->toBe(['started' => 1, 'waiting' => 1])
             ->and($healer->startedTodayUsd())->toBeLessThanOrEqual(3.0);

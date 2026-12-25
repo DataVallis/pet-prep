@@ -3,6 +3,7 @@
 use App\Enums\ActivityType;
 use App\Models\ActivityLog;
 use App\Models\Pet;
+use App\Models\PetHoliday;
 use App\Models\PetVetCheckup;
 use App\Models\User;
 use App\Services\AccountExportService;
@@ -140,4 +141,24 @@ it('is in the GDPR export', function () {
     $export = app(AccountExportService::class)->exportFor($parent->fresh());
     $row = $export['pets'][0]['vet_checkups'][0] ?? null;
     expect($row)->toMatchArray(['chapter' => 2, 'child_id' => $child->id, 'stars' => 3, 'points' => 6]);
+});
+
+it('rates the chapter-2 holiday on the parent chapter card (M6-C04)', function () {
+    [, $child, $pet] = vcFamily();
+    $summary = fn () => app(ChapterService::class)->summary($pet->fresh())['holiday'];
+    expect($summary())->toMatchArray(['status' => 'none', 'starts_on' => null]);
+
+    // A holiday before chapter 2 does not count.
+    PetHoliday::create(['pet_id' => $pet->id, 'starts_on' => '2027-01-02', 'ends_on' => '2027-01-03', 'status' => 'finished']);
+    expect($summary()['status'])->toBe('none');
+
+    $holiday = PetHoliday::create(['pet_id' => $pet->id, 'starts_on' => '2027-02-08', 'ends_on' => '2027-02-10']);
+    expect($summary())->toMatchArray(['status' => 'planned', 'starts_on' => '2027-02-08']);
+    $holiday->update(['status' => 'finished']);
+    expect($summary()['status'])->toBe('not_prepared');
+    $holiday->update(['prepared_at' => now(), 'prepared_by' => $child->id, 'sitter' => 'grandparents']);
+    expect($summary()['status'])->toBe('prepared');
+
+    [, , $first] = vcFamily(1);
+    expect(app(ChapterService::class)->summary($first)['holiday'])->toBeNull();
 });

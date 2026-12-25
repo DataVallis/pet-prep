@@ -17,6 +17,14 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 - 🛠 »Najpomembnejši del našega AI asistenta ni AI.«
 
 ---
+
+## 2026-12-25 — Dopust kot naloga poglavja
+
+**Kaj:** v poglavju 2 starš na kartici »Naloge poglavja 2« vidi, ali je otrok pred dopustom pripravil varstvo (kdo skrbi, torba), poleg zvezdic obiska pri veterinarju.
+**Zakaj je pomembno:** načrtovanje vnaprej je del odgovornosti za psa — kdo bo skrbel zanj, ko družine ni doma.
+**Kako povedati:** 👩 »Vidite, ali je otrok pomislil na psa, preden ste šli na dopust.« · 🛠 isti mehanizem kot dopust v izzivu, brez novih posnetkov.
+*Stanje:* zgrajeno, za stikalom »Poglavja«; na telefonu še ni preverjeno.
+
 ## 2026-12-25 — Najstnik gre k veterinarju
 
 **Kaj:** v poglavju 2 »Najstnik« otrok v 4. tednu pelje kužka na cepljenje in redni pregled. Spakira torbo (povodec, potni list s cepljenji, priboljšek za pogum), počaka, da od obroka mine ura, in pri štirih korakih — čakalnica, tehtnica, ušesa in zobje, cepljenje — ter doma izbere, kako kužka pomiri. Šteje prvi odgovor; napačen samo nauči. Na koncu 1–3 zvezdice, ki jih vidi tudi starš.

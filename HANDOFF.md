@@ -230,6 +230,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 - Not verified: retention at OpenRouter / Google; no real model call was made (fal faked in tests), so answer quality and the 0.01 € per question estimate are open. Debt: deleting the chat during an open answer allows another question at once (still counted); the 20 $ month cap covers fewer than 10 families at full use; the assistant's budget is not in /admin → AI budget and sends no warning; care knowledge base not connected; `usd` of the text profile is a list-price reservation.
 - Next: M6-A02 app screen, M6-A03 paid answer test (needs David's yes), then phone.
 
+### 2026-12-25 (thread session, opus, `claude/chapter2-holiday-…`, M6-C04 holiday of chapter 2)
+- `HolidayCareService::chapterSummary()` → `holiday` in the parent chapter summary; app card »Naloge poglavja 2« (`ChapterTasksCard`, replaces `ChapterVetCard`) shows the vet check-up and »priprava na dopust«. No Care Score change. Tests: `VetCheckupTest` (+1), Jest `ChapterTasksCard.test.tsx` (3).
+- Not built (would cost AI media / a new PDF layout): reunion clip, holiday + vet cards on the chapter-2 PDF. Not verified on a phone.
+
 ### 2026-12-25 (thread session, opus, `claude/chapter2-finish-…`, M6-C05 vet check-up of chapter 2)
 - David: »Poglavje 2 … manjka še obisk pri veterinarju … uredi kar manjka«. Built M6-C05: `pet_vet_checkups`, `VetCheckupService`, `GET/POST /api/child/pet/vet-checkup`, `vet_checkup` in the parent chapter summary, app `modules/vetCheckup` (HUD card + overlay) and `ChapterVetCard` (parent). Opens day 22 of chapter 2, refused 60 min after a meal, first answers count → 1–3 stars. No clip of its own (no AI cost, no media gate). Tests: `VetCheckupTest` (7), Jest `vetCheckup.test.tsx` (7).
 - Not verified: on a phone (JS → OTA). Still open for chapter 2: M6-C04 parts (holiday preparation score + reunion), store product `petprep_chapter_2` (§1b.33), terms / privacy before the switch goes on (§1b legal (5)).
@@ -245,6 +249,8 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 ### 2026-12-25 (thread session, opus, `claude/project-thread-yyu24u`, cat bowls and toy mouse: fix the cause, not only retry)
 - Production after M6-W07: the first later round (cat bowls on a wooden stand, item_media 122) failed 3 more times (6 of 6). Causes: the pose »head between, just above the bowls« hardly fits behind a stand, clear water in steel is almost invisible to the check, one real two-headed picture. New wording + `BOWLS_STILL_RULE` + `BOWLS_POSE_FIRST`; cat toy clips without a pounce (item_media 123: the mouse vanished). Prompt / check wording only: no cost, cap or retry change.
 - Not verified: no new picture or clip was made with the new wording. Next: after the deploy watch 122 / 123 (`/admin → Shop → Item media`); the second round of 122 comes on ≈ 28. 12., 123 waits for its first.
+- Google's price page: Gemini 3.8 Flash (the picture / clip check) goes from $0.75 / $3.75 to $1.50 / $7.50 per 1M tokens on 2027-01-01. The reservation per check is now $0.022 (was $0.011), set a few days early so that no dated switch is needed. Worst case of a later »Želje« round: ≈ 2.1 $ (bowls ≈ 3.6 $), still under the 5 $ a day.
+- #1912 went live on 25. 12. at David's request. Not verified: the first pictures with the new wording.
 
 ### 2026-12-25 (thread session, opus, `claude/project-thread-p27tl3`, waiting fixes merged together, launch freeze lifted)
 - David: »vse mergaj pa daj ven, nemo čakali na 27«. #1903 (M5-T18c), #1905 (M6-W07), #1908 (M6-N02) and #1909 (M6-S20) go to `main` in one PR (merge commit, original commits kept) with one CI run of the combined code, then one production deploy + OTA.
