@@ -3,6 +3,7 @@
 namespace App\Services\Media;
 
 use App\Enums\AiCallFailure;
+use App\Enums\AiSpendPurpose;
 use App\Enums\PetPhaseClip;
 use App\Enums\Species;
 use App\Events\PetUpdated;
@@ -42,6 +43,10 @@ use Throwable;
  *        fail of that retry → »Needs review«: slot `failed` (error_reason quality_failed,
  *        the app uses its fallback like for any failed slot), candidate kept for
  *        »Approve anyway« (approve()).
+ *   Mode `serious` (David 2026-12-24): the same chain, but only for a serious defect
+ *        (seriousDefects(): people / hands, gear, a second / wrong animal, a broken body, a
+ *        frozen clip) and while the day's regenerations fit `serious_daily_usd` and the AI
+ *        budget; everything else is served and recorded like in shadow.
  *   Switch off (/admin → Feature switches »Quality check«) → the candidate is promoted
  *   unchecked at once (the old behaviour) — but with `video_compression` on the clip is
  *   still staged as a candidate (StorePetMedia) and goes through release() → compression.
@@ -61,6 +66,9 @@ class MediaQualityService
 
     /** PetUpdated event type when a clip is withdrawn by the check (needs review / flagged). */
     public const EVENT_FAILED = 'video_quality_failed';
+
+    /** Advisory lock key of the daily cap of mode `serious` (reserveSeriousRetry). */
+    private const SERIOUS_RETRY_LOCK = 20261224;
 
     /** app_setting_changes key of an »Approve anyway«. */
     public const AUDIT_APPROVE = 'media_quality_approve';
@@ -148,12 +156,95 @@ class MediaQualityService
             return $this->release($slot, $candidate, PetMedia::QUALITY_SHADOW_FAILED, $check->reason);
         }
 
+        // David 2026-12-24: only a serious defect is worth a new clip; minor faults are served.
+        $seriousMode = $this->media->qualityCheckMode() === AppSettingsService::QUALITY_SERIOUS;
+        if ($seriousMode && self::seriousDefects($check) === []) {
+            Log::info('MediaQualityService: clip has a minor fault (served, not regenerated)', ['pet_media_id' => $slot->id, 'reason' => $check->reason]);
+
+            return $this->release($slot, $candidate, PetMedia::QUALITY_SHADOW_FAILED, $check->reason);
+        }
+
         // One automatic regeneration per generation chain (never for the retry itself).
         if ((int) $slot->quality_retry_generation === (int) $slot->generation) {
             return $this->markNeedsReview($slot, $candidate, (string) $check->reason) ? 'needs_review' : 'skipped';
         }
 
+        if ($seriousMode && ! $this->reserveSeriousRetry($slot, $check)) {
+            Log::warning('MediaQualityService: serious defect, but no budget for a regeneration (served anyway)', ['pet_media_id' => $slot->id, 'reason' => $check->reason]);
+
+            return $this->release($slot, $candidate, PetMedia::QUALITY_SHADOW_FAILED, $check->reason);
+        }
+
         return $this->autoRetry($slot, $candidate, (string) $check->reason) ? 'retrying' : 'skipped';
+    }
+
+    /**
+     * PURE: what makes a failed check serious (David 2026-12-24) — the vision model's serious
+     * defects, plus `frozen` / `missing_file` of the technical check.
+     *
+     * @return list<string>
+     */
+    public static function seriousDefects(PetMediaQualityCheck $check): array
+    {
+        return [
+            ...self::seriousTechnical((array) ($check->technical['failures'] ?? [])),
+            ...MediaVisionCheck::seriousDefects($check->ai_verdict),
+        ];
+    }
+
+    /**
+     * @param  array<int, mixed>  $failures  MediaClipAnalyzer::evaluate() failures
+     * @return list<string>
+     */
+    private static function seriousTechnical(array $failures): array
+    {
+        $serious = [];
+        foreach ($failures as $failure) {
+            if (str_starts_with((string) $failure, 'frozen')) {
+                $serious[] = 'frozen';
+            } elseif ($failure === 'missing file') {
+                $serious[] = 'missing_file';
+            }
+        }
+
+        return $serious;
+    }
+
+    /**
+     * Mode `serious`: may this check start its one regeneration? Counts its estimated cost against
+     * the day's cap in one locked step (parallel checks never pass the cap together). A check that
+     * already counted (a re-run job) is not counted twice.
+     */
+    private function reserveSeriousRetry(PetMedia $slot, PetMediaQualityCheck $check): bool
+    {
+        $cost = app(FrozenClipRegenerator::class)->costOf($slot);
+        $cap = app(AppSettingsService::class)->qualitySeriousDailyUsd(fresh: true);
+
+        if ($check->retried_at !== null) {
+            return true;
+        }
+
+        if (app(AiSpendGuard::class)->refusalFor($cost, AiSpendPurpose::StateVideo) !== null) {
+            return false;
+        }
+
+        return DB::transaction(function () use ($check, $cost, $cap): bool {
+            DB::select('SELECT pg_advisory_xact_lock(?)', [self::SERIOUS_RETRY_LOCK]);
+
+            if ($this->seriousRetriesTodayUsd() + $cost > $cap + 1e-9) {
+                return false;
+            }
+
+            return $check->update(['retry_cost_usd' => $cost, 'retried_at' => now()]);
+        });
+    }
+
+    /** Estimated cost of the regenerations mode `serious` started this budget day. */
+    public function seriousRetriesTodayUsd(): float
+    {
+        $dayStart = now((string) config('media.budget.timezone', 'UTC'))->startOfDay()->utc();
+
+        return (float) PetMediaQualityCheck::query()->where('retried_at', '>=', $dayStart)->sum('retry_cost_usd');
     }
 
     /**
@@ -320,7 +411,7 @@ class MediaQualityService
      * Check one READY stored clip. Dry run = technical only, nothing written, no paid call.
      * Real run = technical + AI; a failure flags the file (`quality = flagged`, not shown).
      *
-     * @return array{ok: bool|null, technical_ok: bool|null, ai_status: string, reason: string|null, metrics: array<string, mixed>, cost_usd: float}
+     * @return array{ok: bool|null, serious: bool, technical_ok: bool|null, ai_status: string, reason: string|null, metrics: array<string, mixed>, cost_usd: float}
      */
     public function checkStored(PetMedia $row, bool $dryRun): array
     {
@@ -329,13 +420,13 @@ class MediaQualityService
         if ($dryRun) {
             $tech = $this->technical($row, $path, stored: true);
 
-            return ['ok' => $tech['ok'], 'technical_ok' => $tech['ok'], 'ai_status' => PetMediaQualityCheck::AI_NOT_RUN, 'reason' => $tech['reason'], 'metrics' => $tech['metrics'], 'cost_usd' => 0.0];
+            return ['ok' => $tech['ok'], 'serious' => self::seriousTechnical($tech['failures']) !== [], 'technical_ok' => $tech['ok'], 'ai_status' => PetMediaQualityCheck::AI_NOT_RUN, 'reason' => $tech['reason'], 'metrics' => $tech['metrics'], 'cost_usd' => 0.0];
         }
 
         $check = $this->claim($row, PetMediaQualityCheck::TRIGGER_COMMAND);
 
         if ($check === null) {
-            return ['ok' => null, 'technical_ok' => null, 'ai_status' => PetMediaQualityCheck::AI_NOT_RUN, 'reason' => 'busy (another check of this clip is running)', 'metrics' => [], 'cost_usd' => 0.0];
+            return ['ok' => null, 'serious' => false, 'technical_ok' => null, 'ai_status' => PetMediaQualityCheck::AI_NOT_RUN, 'reason' => 'busy (another check of this clip is running)', 'metrics' => [], 'cost_usd' => 0.0];
         }
 
         if ($check->status !== PetMediaQualityCheck::STATUS_DECIDED) {
@@ -345,7 +436,10 @@ class MediaQualityService
 
         $ok = $check->verdict === PetMediaQualityCheck::VERDICT_PASS;
         // QA #363 M1: shadow mode records the would-be verdict, never hides a stored clip.
-        $enforce = $this->media->qualityCheckMode() === AppSettingsService::QUALITY_ENFORCE;
+        // David 2026-12-24: mode `serious` hides a stored clip only for a serious defect.
+        $serious = ! $ok && self::seriousDefects($check) !== [];
+        $mode = $this->media->qualityCheckMode();
+        $enforce = $mode === AppSettingsService::QUALITY_ENFORCE || ($mode === AppSettingsService::QUALITY_SERIOUS && $serious);
         $quality = match (true) {
             ! $ok => $enforce ? PetMedia::QUALITY_FLAGGED : PetMedia::QUALITY_SHADOW_FAILED,
             default => self::passQuality($check),
@@ -364,7 +458,7 @@ class MediaQualityService
             }
         }
 
-        return ['ok' => $ok, 'technical_ok' => $check->technical_ok, 'ai_status' => $check->ai_status, 'reason' => $check->reason, 'metrics' => (array) ($check->technical['metrics'] ?? []), 'cost_usd' => (float) $check->ai_cost_usd];
+        return ['ok' => $ok, 'serious' => $serious, 'technical_ok' => $check->technical_ok, 'ai_status' => $check->ai_status, 'reason' => $check->reason, 'metrics' => (array) ($check->technical['metrics'] ?? []), 'cost_usd' => (float) $check->ai_cost_usd];
     }
 
     /**
@@ -461,14 +555,17 @@ class MediaQualityService
             $ai = ['status' => PetMediaQualityCheck::AI_ERROR, 'verdict' => null, 'reason' => 'the vision call of a dead worker (not repeated)', 'cost_usd' => (float) $check->ai_cost_usd, 'reported_cost_usd' => null];
         } elseif ($check->ai_status !== PetMediaQualityCheck::AI_NOT_RUN) {
             $ai = ['status' => $check->ai_status, 'verdict' => $check->ai_verdict, 'reason' => $check->ai_status === PetMediaQualityCheck::AI_FAILED ? 'AI check: '.($check->ai_verdict['reason'] ?? 'failed the rubric') : null, 'cost_usd' => (float) $check->ai_cost_usd, 'reported_cost_usd' => $check->ai_reported_cost_usd];
-        } elseif ($tech['ok'] === true && $withAi) {
+        } elseif (($tech['ok'] === true || $tech['sheet'] !== null) && $withAi) {
+            // Mode `serious`: a minor technical fault (a jump) must not hide a hand — asked too.
             $ai = $this->aiCheck($slot, $tech['sheet'], $check, $stored);
             // Settle the paid part at once (before the decision) — a crash after this never re-calls.
             $check->update(['ai_status' => $ai['status'], 'ai_verdict' => $ai['verdict'], 'ai_cost_usd' => round((float) $ai['cost_usd'], 4), 'ai_reported_cost_usd' => $ai['reported_cost_usd']]);
         }
 
         $pass = $tech['ok'] !== false && $ai['status'] !== PetMediaQualityCheck::AI_FAILED;
+        $aiSerious = MediaVisionCheck::seriousDefects($ai['verdict']);
         $reason = match (true) {
+            $aiSerious !== [] => (string) $ai['reason'].' [serious: '.implode(', ', $aiSerious).']',
             $tech['ok'] === false => 'Technical check: '.$tech['reason'],
             $ai['status'] === PetMediaQualityCheck::AI_FAILED => (string) $ai['reason'],
             $tech['ok'] === null => 'Not checked: '.($tech['reason'] ?? 'ffmpeg / ffprobe not available'),
@@ -534,7 +631,9 @@ class MediaQualityService
             $sheet = null;
             $sheetPath = null;
 
-            if ($result['ok'] && $check !== null) {
+            $wantsSheet = $result['ok'] || ($this->media->qualityCheckMode() === AppSettingsService::QUALITY_SERIOUS && self::seriousTechnical($result['failures']) === []);
+
+            if ($wantsSheet && $check !== null) {
                 $base = tempnam(sys_get_temp_dir(), MediaDownloader::TEMP_PREFIX);
                 $tmp = $base.'.jpg';
                 if ($this->analyzer->contactSheet($local, (float) ($measured['duration'] ?? $slot->duration_seconds ?? 3), $tmp)) {

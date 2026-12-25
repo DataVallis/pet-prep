@@ -142,6 +142,12 @@ class AppSettingsService
     /** @var list<string> */
     public const QUALITY_CHECK_MODES = [self::QUALITY_OFF, self::QUALITY_SHADOW, self::QUALITY_ENFORCE];
 
+    /** David 2026-12-24: CLIP mode only — regenerate once (daily cap) for a serious defect, serve minor ones. */
+    public const QUALITY_SERIOUS = 'serious';
+
+    /** Modes of the clip check `mode` (the still / stage checks take QUALITY_CHECK_MODES). */
+    public const QUALITY_CLIP_MODES = [self::QUALITY_OFF, self::QUALITY_SHADOW, self::QUALITY_SERIOUS, self::QUALITY_ENFORCE];
+
     /** M5-T15: `{min_usd}` — warn the superadmins when the fal.ai balance drops below it. */
     /**
      * M5-05 (QA #375 B1): app error reports on / off — DEFAULT OFF until the privacy
@@ -967,7 +973,9 @@ class AppSettingsService
      * served at once, the pre-check behaviour), `shadow` (DEFAULT until the thresholds are
      * calibrated on production clips: checks run and record the would-be verdict + metrics,
      * the clip is ALWAYS served, no automatic regeneration, nothing hidden) or `enforce`
-     * (a failed clip is regenerated once, a second failure is hidden — »Needs review«).
+     * (a failed clip is regenerated once, a second failure is hidden — »Needs review«) or
+     * `serious` (David 2026-12-24: like enforce, but only for a serious defect and up to
+     * qualitySeriousDailyUsd() a day; a minor fault is recorded and served like in shadow).
      * `$fresh` reads the row itself (queue workers). No row → env AI_QUALITY_CHECK_MODE.
      */
     public function qualityCheckMode(bool $fresh = false): string
@@ -980,7 +988,7 @@ class AppSettingsService
 
         $mode = $value['mode'] ?? null;
 
-        return in_array($mode, self::QUALITY_CHECK_MODES, true) ? $mode : self::qualityCheckDefault();
+        return in_array($mode, self::QUALITY_CLIP_MODES, true) ? $mode : self::qualityCheckDefault();
     }
 
     /** The check runs at all (shadow or enforce). */
@@ -993,9 +1001,13 @@ class AppSettingsService
      * Save the quality check settings (superadmin), audit them and bust the cache. A null argument
      * keeps the stored value (David 2026-11-04, QA #736 M2 / M3).
      */
-    public function updateQualityCheck(User $actor, string $mode, ?string $stillsMode = null, ?string $petStillsMode = null, ?bool $clipAi = null, ?string $stageMode = null): void
+    public function updateQualityCheck(User $actor, string $mode, ?string $stillsMode = null, ?string $petStillsMode = null, ?bool $clipAi = null, ?string $stageMode = null, ?float $seriousDailyUsd = null): void
     {
-        foreach (array_filter([$mode, $stillsMode, $petStillsMode, $stageMode], fn ($m) => $m !== null) as $value) {
+        if (! in_array($mode, self::QUALITY_CLIP_MODES, true)) {
+            throw new InvalidArgumentException("Unknown quality check mode {$mode}.");
+        }
+
+        foreach (array_filter([$stillsMode, $petStillsMode, $stageMode], fn ($m) => $m !== null) as $value) {
             if (! in_array($value, self::QUALITY_CHECK_MODES, true)) {
                 throw new InvalidArgumentException("Unknown quality check mode {$value}.");
             }
@@ -1007,12 +1019,14 @@ class AppSettingsService
             'pet_stills_mode' => $petStillsMode ?? $this->qualityPetStillsMode(fresh: true),
             'clip_ai' => $clipAi ?? $this->qualityClipAi(fresh: true),
             'stage_mode' => $stageMode ?? $this->qualityStageMode(fresh: true),
+            'serious_daily_usd' => max(0.0, round($seriousDailyUsd ?? $this->qualitySeriousDailyUsd(fresh: true), 2)),
         ], [
             'mode' => self::qualityCheckDefault(),
             'stills_mode' => self::qualityStillsDefault(),
             'pet_stills_mode' => self::qualityPetStillsDefault(),
             'clip_ai' => self::qualityClipAiDefault(),
             'stage_mode' => self::qualityStageDefault(),
+            'serious_daily_usd' => self::qualitySeriousDailyDefault(),
         ]);
     }
 
@@ -1104,12 +1118,28 @@ class AppSettingsService
         return (bool) config('media.quality_check.clip_ai', true);
     }
 
+    /**
+     * David 2026-12-24: the most the clip mode `serious` may spend on automatic regenerations per
+     * budget day (USD, estimated; 0 = never regenerate). No key → env AI_QUALITY_SERIOUS_DAILY_USD.
+     */
+    public function qualitySeriousDailyUsd(bool $fresh = false): float
+    {
+        $value = $this->qualityCheckValue($fresh)['serious_daily_usd'] ?? null;
+
+        return is_numeric($value) ? max(0.0, (float) $value) : self::qualitySeriousDailyDefault();
+    }
+
+    public static function qualitySeriousDailyDefault(): float
+    {
+        return max(0.0, (float) config('media.quality_check.serious_daily_usd', 5.0));
+    }
+
     /** The mode "no row" stands for (env AI_QUALITY_CHECK_MODE, default shadow). */
     public static function qualityCheckDefault(): string
     {
         $mode = (string) config('media.quality_check.mode', self::QUALITY_SHADOW);
 
-        return in_array($mode, self::QUALITY_CHECK_MODES, true) ? $mode : self::QUALITY_SHADOW;
+        return in_array($mode, self::QUALITY_CLIP_MODES, true) ? $mode : self::QUALITY_SHADOW;
     }
 
     /** Equal settings values, ignoring the key order of (nested) arrays. */

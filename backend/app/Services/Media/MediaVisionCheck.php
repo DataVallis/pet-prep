@@ -17,8 +17,10 @@ use Throwable;
  * `media.quality_check.vision_profile`, budget = production, purpose `quality_check`).
  * Frames are of the AI pet only — never a child, a name or any other personal data.
  *
- * Fixed rubric, JSON answer: {anatomy_ok, same_animal, action_done, artifacts, verdict, reason}.
- * Fail = verdict fail OR any of anatomy_ok / same_animal / action_done false OR artifacts true.
+ * Fixed rubric, JSON answer: {anatomy_ok, same_animal, action_done, artifacts, serious, verdict, reason}.
+ * Fail = verdict fail OR any of anatomy_ok / same_animal / action_done false OR artifacts true OR a
+ * serious defect. `serious` (David 2026-12-24, SERIOUS_DEFECTS) names what a child must never see —
+ * the clip mode `serious` regenerates only those (seriousDefects()).
  * Budget out / profile off / an unusable answer → status skipped_budget / disabled / error
  * (the technical result decides; the clip is flagged »not AI-checked«).
  *
@@ -35,6 +37,18 @@ use Throwable;
  */
 class MediaVisionCheck
 {
+    /**
+     * David 2026-12-24: the defects worth paying for a new clip — key => what the model is asked.
+     * Everything else the rubric fails (a late start, a small glitch) is only recorded in mode `serious`.
+     */
+    public const SERIOUS_DEFECTS = [
+        'people' => 'a human or any part of one (a hand, fingers, an arm, a leg, a face) is visible in any frame, also at the edge of the picture',
+        'gear' => 'the {animal} wears a collar, harness, leash, name tag, bandana or clothes in any frame',
+        'second_animal' => 'a second animal is visible in any frame',
+        'wrong_animal' => 'the {animal} is clearly a different animal than in the reference photo (another breed, coat colour or age)',
+        'broken_body' => 'the body is plainly broken at first glance: an extra or missing leg, head or tail, a body part cut off, detached or floating in the air',
+    ];
+
     public const SYSTEM_PROMPT = 'You review short AI-generated video clips of a pet for a children\'s app. '
         .'Be strict about anatomy and realism. Answer with ONE JSON object only, no markdown, no other text.';
 
@@ -489,7 +503,10 @@ class MediaVisionCheck
             .'- action_done: the clip really shows the action with natural movement'.($hasEndImage ? ' and ends in the pose of image 3 by moving into it, not by morphing' : '')
             ."; when the {$animal} should stay asleep and still, only gentle breathing is right — false if it wakes up, opens its eyes, lifts its head, gets up or wags its tail.\n"
             ."- artifacts: true if there are visual glitches (flicker, a second animal, people, hands, text, sudden cuts, objects appearing) or if the {$animal} wears a collar, harness, leash, name tag, bandana or clothes in any frame.\n"
-            .'Answer only: {"anatomy_ok": true|false, "same_animal": true|false, "action_done": true|false, "artifacts": true|false, "verdict": "pass"|"fail", "reason": "<one short sentence>"}';
+            .'- serious: the list of these defects that you clearly see (an empty list if none): '
+            .implode('; ', array_map(fn (string $key, string $what): string => "\"{$key}\" = ".str_replace('{animal}', $animal, $what), array_keys(self::SERIOUS_DEFECTS), self::SERIOUS_DEFECTS))
+            .". A late start, a changed pose, a small flicker, an object that appears or a slightly soft ear or paw is NOT serious.\n"
+            .'Answer only: {"anatomy_ok": true|false, "same_animal": true|false, "action_done": true|false, "artifacts": true|false, "serious": [], "verdict": "pass"|"fail", "reason": "<one short sentence>"}';
     }
 
     /**
@@ -522,6 +539,8 @@ class MediaVisionCheck
             'same_animal' => $json['same_animal'],
             'action_done' => $json['action_done'],
             'artifacts' => $json['artifacts'],
+            // Missing / malformed = none named (never makes the whole paid answer unusable).
+            'serious' => array_values(array_intersect(array_keys(self::SERIOUS_DEFECTS), is_array($json['serious'] ?? null) ? array_filter($json['serious'], is_string(...)) : [])),
             'verdict' => $json['verdict'],
             'reason' => is_string($json['reason'] ?? null) ? mb_substr($json['reason'], 0, 300) : null,
         ];
@@ -530,6 +549,24 @@ class MediaVisionCheck
     /** @param  array<string, mixed>  $verdict */
     public static function fails(array $verdict): bool
     {
-        return $verdict['verdict'] === 'fail' || ! $verdict['anatomy_ok'] || ! $verdict['same_animal'] || ! $verdict['action_done'] || $verdict['artifacts'];
+        return $verdict['verdict'] === 'fail' || ! $verdict['anatomy_ok'] || ! $verdict['same_animal'] || ! $verdict['action_done'] || $verdict['artifacts'] || self::seriousDefects($verdict) !== [];
+    }
+
+    /**
+     * PURE: the serious defects of a clip verdict (keys of SERIOUS_DEFECTS); `same_animal` false
+     * always counts as `wrong_animal`. A verdict from before 2026-12-24 has only the latter.
+     *
+     * @param  array<string, mixed>|null  $verdict
+     * @return list<string>
+     */
+    public static function seriousDefects(?array $verdict): array
+    {
+        $named = is_array($verdict['serious'] ?? null) ? $verdict['serious'] : [];
+
+        if (($verdict['same_animal'] ?? true) === false) {
+            $named[] = 'wrong_animal';
+        }
+
+        return array_values(array_intersect(array_keys(self::SERIOUS_DEFECTS), $named));
     }
 }

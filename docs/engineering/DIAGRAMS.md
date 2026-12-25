@@ -2006,12 +2006,13 @@ flowchart TD
   D --> SW{mode »Quality check«}
   SW -->|off, video_compression off| SV[stored at once — old behaviour]
   SW -->|off, video_compression on| C
-  SW -->|shadow default / enforce| C[candidate_path set<br/>slot running, old storage_path still served]
+  SW -->|shadow default / serious / enforce| C[candidate_path set<br/>slot running, old storage_path still served]
   C --> J[CheckPetMediaQuality]
   J --> CL{claim pet_media_quality_checks<br/>unique media + generation + trigger}
   CL -->|taken / decided| AP[apply the decided verdict only — never a 2nd measure / spend]
   CL -->|ours| T[technical: ffprobe duration · ffmpeg YDIF frozen / jump / tail motion · end-frame SSIM]
   T -->|fail| F
+  T -->|mode serious: only a minor fail| V
   T -->|no ffmpeg| P2[pass, quality unchecked]
   T -->|pass| V{vision profile on + budget?}
   V -->|no| P1[pass, quality passed_technical = not AI-checked]
@@ -2024,6 +2025,12 @@ flowchart TD
   RL -->|yes| CP[CompressPetMediaCandidate → compressed key, or the original on reject / failure — §19] --> PR
   F{mode?}
   F -->|shadow — default until calibrated| SH[promote anyway: quality shadow_failed = »would fail«<br/>shown · no regeneration · listed for calibration] --> RL
+  F -->|serious, David 2026-12-24| SD{serious defect?<br/>people · gear · second / wrong animal · broken body · frozen}
+  SD -->|no| SH
+  SD -->|yes, first fail| CAP{fits serious_daily_usd + AI budget?}
+  CAP -->|no| SH
+  CAP -->|yes| R
+  SD -->|yes, the retry again| NR
   F -->|enforce| F2{generation == quality_retry_generation?}
   F2 -->|no — first fail| R[ONE auto regeneration: generation + 1, quality_retry_generation = it<br/>SubmitPetStateVideo → normal pipeline + budget guard]
   R --> W
@@ -2036,8 +2043,8 @@ flowchart LR
   CMD[media:quality-check --pet --look] --> DRY{--dry-run?}
   DRY -->|yes| TO[technical only · nothing written · no paid call]
   DRY -->|no| FULL[technical + AI · cost printed first]
-  FULL -->|fail, enforce| FL[quality = flagged → not shown]
-  FULL -->|fail, shadow| SF[quality = shadow_failed → still shown]
+  FULL -->|fail, enforce / serious defect in serious| FL[quality = flagged → not shown]
+  FULL -->|fail, shadow / minor in serious — never re-queued in serious| SF[quality = shadow_failed → still shown]
   FL & SF -->|--regenerate: cost + budget pre-check| RG[re-queued ONCE as the chain's retry → a 2nd fail = »Needs review« in enforce]
 ```
 
