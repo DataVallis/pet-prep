@@ -184,6 +184,8 @@ class GameDataResetService
         'pet_play_events',
         // M6-N03 holidays with a sitter (→ pets, users)
         'pet_holidays',
+        // M6-C05 vet check-ups of chapter 2 (→ pets, users)
+        'pet_vet_checkups',
         // M6-N02 surprise situations (→ pets, users)
         'pet_situations',
         'pet_status_periods',

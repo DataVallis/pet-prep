@@ -1934,6 +1934,33 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/child/pet/vet-checkup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The check-up card; `checkup: null` when the pet has none (not a dog in chapter 2).
+         *     `status`: upcoming | due | done | missed. `just_ate_until` = the dog ate less than an hour
+         *     ago — the visit is refused until then
+         * @description GET /api/child/pet/vet-checkup
+         */
+        get: operations["childVetCheckup.show"];
+        put?: never;
+        /**
+         * The visit (first answers count). 422 `not_due` | `already_done` | `pet_away` | `just_ate`
+         *     (with `wait_until`)
+         * @description POST /api/child/pet/vet-checkup
+         */
+        post: operations["childVetCheckup.complete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/devices": {
         parameters: {
             query?: never;
@@ -3477,6 +3504,25 @@ export interface components {
             /** Format: date */
             on_date?: string | null;
             note?: string | null;
+        };
+        /**
+         * CompleteVetCheckupRequest
+         * @description POST /api/child/pet/vet-checkup (M6-C05): the packed bag and one answer per step, all fixed keys.
+         */
+        CompleteVetCheckupRequest: {
+            packed: ("leash" | "ball" | "booklet" | "blanket" | "treat" | "food_bowl")[];
+            answers: {
+                /** @enum {string} */
+                waiting: "let_run" | "sit_close" | "meet_dogs";
+                /** @enum {string} */
+                scale: "push_on" | "skip" | "treat_lure";
+                /** @enum {string} */
+                ears_teeth: "calm_voice" | "hold_down" | "scold";
+                /** @enum {string} */
+                vaccine: "look_away" | "stroke_treat" | "leave_room";
+                /** @enum {string} */
+                home: "long_run" | "bath" | "rest_water";
+            };
         };
         /**
          * ConfirmCareReminderRequest
@@ -6424,6 +6470,13 @@ export interface operations {
                             goodbye_until: null;
                             changeable: boolean;
                         } | null;
+                        /** @description M6-C05: the vet check-up of chapter 2 (null for every other chapter). */
+                        vet_checkup: {
+                            /** @enum {string|null} */
+                            status: "upcoming" | "due" | "missed" | "done" | null;
+                            opens_at: string;
+                            stars: number | null;
+                        } | null;
                     };
                 };
             };
@@ -6491,6 +6544,13 @@ export interface operations {
                                 goodbye_until: null;
                                 changeable: boolean;
                             } | null;
+                            /** @description M6-C05: the vet check-up of chapter 2 (null for every other chapter). */
+                            vet_checkup: {
+                                /** @enum {string|null} */
+                                status: "upcoming" | "due" | "missed" | "done" | null;
+                                opens_at: string;
+                                stars: number | null;
+                            } | null;
                         };
                     } | string;
                 };
@@ -6553,6 +6613,13 @@ export interface operations {
                             goodbye_available: boolean;
                             goodbye_until: null;
                             changeable: boolean;
+                        } | null;
+                        /** @description M6-C05: the vet check-up of chapter 2 (null for every other chapter). */
+                        vet_checkup: {
+                            /** @enum {string|null} */
+                            status: "upcoming" | "due" | "missed" | "done" | null;
+                            opens_at: string;
+                            stars: number | null;
                         } | null;
                     };
                 };
@@ -6617,6 +6684,13 @@ export interface operations {
                             goodbye_available: boolean;
                             goodbye_until: null;
                             changeable: boolean;
+                        } | null;
+                        /** @description M6-C05: the vet check-up of chapter 2 (null for every other chapter). */
+                        vet_checkup: {
+                            /** @enum {string|null} */
+                            status: "upcoming" | "due" | "missed" | "done" | null;
+                            opens_at: string;
+                            stars: number | null;
                         } | null;
                     };
                 };
@@ -6683,6 +6757,13 @@ export interface operations {
                             goodbye_available: boolean;
                             goodbye_until: null;
                             changeable: boolean;
+                        } | null;
+                        /** @description M6-C05: the vet check-up of chapter 2 (null for every other chapter). */
+                        vet_checkup: {
+                            /** @enum {string|null} */
+                            status: "upcoming" | "due" | "missed" | "done" | null;
+                            opens_at: string;
+                            stars: number | null;
                         } | null;
                     } | string;
                 };
@@ -36920,6 +37001,101 @@ export interface operations {
                             explanation: string;
                             urgent: string | boolean;
                             source_url: string;
+                        } | null;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "childVetCheckup.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        checkup: {
+                            /** @enum {string|null} */
+                            status: "upcoming" | "due" | "missed" | "done" | null;
+                            opens_at: string;
+                            just_ate_until: null;
+                            stars: number | null;
+                            bag_options: [
+                                "leash",
+                                "ball",
+                                "booklet",
+                                "blanket",
+                                "treat",
+                                "food_bowl"
+                            ];
+                            /** @description The right answers go to the app: it teaches them after the child's first pick. */
+                            bag: [
+                                "leash",
+                                "booklet",
+                                "treat"
+                            ];
+                            steps: unknown[];
+                        } | null;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "childVetCheckup.complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompleteVetCheckupRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        points: number;
+                        checkup: {
+                            /** @enum {string|null} */
+                            status: "upcoming" | "due" | "missed" | "done" | null;
+                            opens_at: string;
+                            just_ate_until: null;
+                            stars: number | null;
+                            bag_options: [
+                                "leash",
+                                "ball",
+                                "booklet",
+                                "blanket",
+                                "treat",
+                                "food_bowl"
+                            ];
+                            /** @description The right answers go to the app: it teaches them after the child's first pick. */
+                            bag: [
+                                "leash",
+                                "booklet",
+                                "treat"
+                            ];
+                            steps: unknown[];
                         } | null;
                     };
                 };

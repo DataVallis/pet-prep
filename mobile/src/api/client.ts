@@ -289,6 +289,8 @@ export type AnswerSituationResponse = operations['childSituation.answer']['respo
 /** M6-N03: the holiday with a pet-sitter (parent card / child preparation). */
 export type PetHolidayResponse = operations['parentHoliday.show']['responses'][200]['content']['application/json'];
 export type ChildHolidayResponse = operations['childHoliday.show']['responses'][200]['content']['application/json'];
+export type ChildVetCheckupResponse = operations['childVetCheckup.show']['responses'][200]['content']['application/json'];
+export type CompleteVetCheckupResponse = operations['childVetCheckup.complete']['responses'][200]['content']['application/json'];
 
 /** M5-08 H6: what brought the parent to the dashboard (`POST /api/parent/dashboard-opened`). */
 export type DashboardOpenTrigger = NonNullable<components['schemas']['DashboardOpenedRequest']['trigger']>;
@@ -1819,6 +1821,9 @@ export const api = {
     apiRequest<PetHolidayResponse>(`/api/parent/pets/${petId}/holiday`, { method: 'POST', body }),
   cancelPetHoliday: (petId: number) => apiRequest<PetHolidayResponse>(`/api/parent/pets/${petId}/holiday`, { method: 'DELETE' }),
   getChildHoliday: () => apiRequest<ChildHolidayResponse>('/api/child/pet/holiday'),
+  getChildVetCheckup: () => apiRequest<ChildVetCheckupResponse>('/api/child/pet/vet-checkup'),
+  completeChildVetCheckup: (body: { packed: string[]; answers: Record<string, string> }) =>
+    apiRequest<CompleteVetCheckupResponse>('/api/child/pet/vet-checkup', { method: 'POST', body }),
   prepareChildHoliday: (body: { sitter: string; packed: string[] }) =>
     apiRequest<ChildHolidayResponse>('/api/child/pet/holiday/prepare', { method: 'POST', body }),
   /** M6-N02: the child's surprise situation and its one final answer. */

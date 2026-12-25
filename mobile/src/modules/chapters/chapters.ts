@@ -74,6 +74,14 @@ export interface ChapterSummary {
   reminders_enabled: boolean;
   /** M6-C07: the chapter-3 ending choice (null before chapter 2 / older servers). */
   ending: ChapterEndingSummary | null;
+  /** M6-C05: the vet check-up of chapter 2 (null in other chapters / older servers). */
+  vet_checkup: ChapterVetCheckup | null;
+}
+
+export interface ChapterVetCheckup {
+  status: 'upcoming' | 'due' | 'done' | 'missed';
+  opens_at: string;
+  stars: number | null;
 }
 
 type Obj = Record<string, unknown>;
@@ -111,7 +119,16 @@ export function readChapterSummary(raw: unknown): ChapterSummary | null {
     wish: typeof obj(c.wish)?.wished_at === 'string' ? { wished_at: obj(c.wish)?.wished_at as string } : null,
     reminders_enabled: c.reminders_enabled !== false,
     ending: readEnding(c.ending),
+    vet_checkup: readVetCheckup(c.vet_checkup),
   };
+}
+
+function readVetCheckup(raw: unknown): ChapterVetCheckup | null {
+  const v = obj(raw);
+  const statuses = ['upcoming', 'due', 'done', 'missed'] as const;
+  const status = statuses.find((s) => s === v?.status);
+  if (v === null || status === undefined || typeof v.opens_at !== 'string') return null;
+  return { status, opens_at: v.opens_at, stars: typeof v.stars === 'number' && v.stars >= 1 && v.stars <= 3 ? v.stars : null };
 }
 
 function readEnding(raw: unknown): ChapterEndingSummary | null {

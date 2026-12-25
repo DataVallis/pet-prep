@@ -222,6 +222,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-25 (thread session, opus, `claude/chapter2-finish-…`, M6-C05 vet check-up of chapter 2)
+- David: »Poglavje 2 … manjka še obisk pri veterinarju … uredi kar manjka«. Built M6-C05: `pet_vet_checkups`, `VetCheckupService`, `GET/POST /api/child/pet/vet-checkup`, `vet_checkup` in the parent chapter summary, app `modules/vetCheckup` (HUD card + overlay) and `ChapterVetCard` (parent). Opens day 22 of chapter 2, refused 60 min after a meal, first answers count → 1–3 stars. No clip of its own (no AI cost, no media gate). Tests: `VetCheckupTest` (7), Jest `vetCheckup.test.tsx` (7).
+- Not verified: on a phone (JS → OTA). Still open for chapter 2: M6-C04 parts (holiday preparation score + reunion), store product `petprep_chapter_2` (§1b.33), terms / privacy before the switch goes on (§1b legal (5)).
+
 ### 2026-12-25 (thread session, opus, `claude/project-thread-yyu24u`, cat bowls and toy mouse: fix the cause, not only retry)
 - Production after M6-W07: the first later round (cat bowls on a wooden stand, item_media 122) failed 3 more times (6 of 6). Causes: the pose »head between, just above the bowls« hardly fits behind a stand, clear water in steel is almost invisible to the check, one real two-headed picture. New wording + `BOWLS_STILL_RULE` + `BOWLS_POSE_FIRST`; cat toy clips without a pounce (item_media 123: the mouse vanished). Prompt / check wording only: no cost, cap or retry change.
 - Not verified: no new picture or clip was made with the new wording. Next: after the deploy watch 122 / 123 (`/admin → Shop → Item media`); the second round of 122 comes on ≈ 28. 12., 123 waits for its first.
