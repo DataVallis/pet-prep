@@ -350,6 +350,7 @@ Samo za nove pse iz različice aplikacije, ki šolanje zna. **📱 Na telefonu 7
 | Funkcija | Kaj naredi | Za koga | Stanje | Roadmap ID | Od kdaj |
 |---|---|---|---|---|---|
 | Prenos aplikacije s spletne strani | Uradni znački App Store in Google Play v jeziku strani (15 jezikov): v glavi, na vrhu domače strani, v spodnji vrstici in v nogi vsake strani. Telefon vidi samo svojo trgovino, računalnik obe. | starši | ✅ | M6-S21 | 2026-12-24 |
+| Značka Product Hunt na spletni strani | Uradna značka s povezavo na objavo PetPrep na Product Huntu in trenutnim številom glasov, v nogi vsake strani (15 jezikov). Product Hunt o obiskovalcu ne izve ničesar, dokler ne klikne. | starši, vlagatelji | ✅ | M6-S22 | 2026-12-25 |
 | Značka Product Hunt na spletni strani | Značka »Find us on Product Hunt« z živim številom glasov na domači strani in v nogi vsake strani; brskalnik obiskovalca se s Product Huntom poveže šele ob kliku. | starši | ✅ | pet-prep-website #823 | 2026-12-25 |
 | Dvojezična stran (EN, SL) | Domača stran, kako deluje, za starše, po posvojitvi, cenik, pogosta vprašanja, partnerji, vlagatelji, kontakt, zasebnost, pogoji, varnost otrok. Ločen repo in deploy. | starši, partnerji, vlagatelji | ✅ | — | 2026-10-06 |
 | Pripravljena za iskalnike in AI asistente | Strukturirani podatki, zemljevid strani, `llms.txt`. | — | ✅ | — | 2026-10-06 |
