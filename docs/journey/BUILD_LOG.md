@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-25 — Poglavje 3 ostane mirno
+
+**Kaj:** poglavje 3 »Starost« se vedno konča z »mirno starostjo«: kuža se postara, skrb se prilagodi, na koncu je certifikat in kuža živi naprej. Bolezni in slovesa ni. Možnost »Slovo« smo odstranili iz aplikacije in strežnika.
+**Zakaj je pomembno:** otrok se nauči skrbi za starejšega psa brez žalosti, ki je ne bi mogli odgovorno voditi brez strokovnjakov. Poglavje 3 zato lahko gre v javnost brez dolgega strokovnega pregleda.
+**Kako povedati:** staršem: »Zadnje poglavje je nežno: kuža se postara, a ostane z vami.« Vlagateljem: zadnje poglavje je pripravljeno na prodajo brez dodatnega tveganja za vsebino.
+
 ## 2026-12-25 — Mačka, skledi in nevidna voda
 
 **Kaj:** slika muce ob skledah na lesenem stojalu je padla 6-krat od 6. Večina slik je bila videti dobra: preverjanje je zahtevalo glavo točno med skledama in v jekleni skledi ni videlo čiste vode. Ena je bila res napačna (muca z dvema glavama). Navodilo in preverjanje sta zdaj jasnejša, z igračo miško pa se muca igra mirneje, ker je miška pri hitrih skokih v videu izginjala.
