@@ -568,6 +568,32 @@ return [
             ],
         ],
 
+        /*
+        | Text LLM of the real pet's AI assistant (M6-A01). Schema of `openrouter/router` read
+        | 2026-12-25: prompt + model required, system_prompt, temperature, max_tokens, reasoning;
+        | output `output` + `usage`. Same model as the vision check, so `reasoning` must be on and
+        | its tokens count within max_tokens. `usd` = the per-call reservation at the LIST price
+        | ($1.50 / 1M in, $7.50 / 1M out; the 50 % discount is announced to end 2027-01-01):
+        | 6 000 in + 1 500 out = $0.02025 → $0.021.
+        */
+        'text' => [
+            'openrouter_assistant' => [
+                'label' => 'Gemini 3.8 Flash via fal OpenRouter (real pet assistant)',
+                'endpoint' => 'openrouter/router',
+                'enabled' => filter_var(env('ASSISTANT_AI_ENABLED', true), FILTER_VALIDATE_BOOL),
+                'verified' => false,
+                'lab' => false,
+                'source' => 'https://fal.ai/models/openrouter/router/api (2026-12-25)',
+                'pricing' => ['unit' => 'request', 'usd' => 0.021],
+                'params' => [
+                    'model' => env('ASSISTANT_MODEL', 'google/gemini-3.8-flash'),
+                    'temperature' => 0.2,
+                    'max_tokens' => 1500,
+                    'reasoning' => true,
+                ],
+            ],
+        ],
+
         'image' => [
 
             // Pre-M4 default (FalAiService::MODEL_IMAGE), kept for the lab and as a cheap fallback.

@@ -30,6 +30,9 @@ class UpdateRealPetRequest extends FormRequest
             'arrived_on' => ['sometimes', 'nullable', 'date_format:Y-m-d'],
             // M6-P04: the parents' push reminders for this pet (health due today, streak).
             'reminders_enabled' => ['sometimes', 'boolean'],
+            // M6-A01: the pet's own vet (the assistant's emergency answer names it).
+            'vet_name' => ['sometimes', 'nullable', 'string', 'max:80'],
+            'vet_phone' => ['sometimes', 'nullable', 'string', 'max:32', 'regex:/^\+?[0-9][0-9 ()\/.-]{4,}$/'],
         ];
     }
 }

@@ -36,7 +36,7 @@
 
 **Vključeno:** dvojni profil starš–otrok, PIN pairing, samo pes (mešanček brezplačno + plačljive pasme — vse pasme in njihova pravila: `docs/breeds/`, seznam se ustvari samodejno), 4 metrike, koraki iz zdravstvenih API-jev, push obvestila in eskalacija, starševska nadzorna plošča s semaforjem, tihe ure, hard stop, bolezen in game over, AI video psa, IAP prek RevenueCat.
 
-**Izključeno (ne gradimo v MVP):** AR, GPS sledenje in zemljevidi, vremenski API, LLM / vision veterinar, B2B QR kuponi, naročnina Pro skrbnik. *(Mačke: David 2026-10-07 — v obseg skupaj s psi, izbira vrste → pasme (ROADMAP M5-R06); pravila skrbi za mačko potrdil David 2026-10-08 13:47 — §13, *načrt*, še ni zgrajeno.)*
+**Izključeno (ne gradimo v MVP):** AR, GPS sledenje in zemljevidi, vremenski API, vision veterinar (besedilni AI asistent za pravega ljubljenčka: PHASE2_SPEC §7, David 25. 12. 2026), B2B QR kuponi, naročnina Pro skrbnik. *(Mačke: David 2026-10-07 — v obseg skupaj s psi, izbira vrste → pasme (ROADMAP M5-R06); pravila skrbi za mačko potrdil David 2026-10-08 13:47 — §13, *načrt*, še ni zgrajeno.)*
 
 ## 3. Profili in onboarding
 
@@ -356,7 +356,7 @@ Podrobno: [`CERTIFICATE_SPEC.md`](CERTIFICATE_SPEC.md).
 
 ## 12. Faza 2 (po MVP) — Real-World AI asistent
 
-Gumb "Kupili smo pravo žival" → aplikacija postane asistent za pravega psa: IoT ovratnice (Tractive), AI veterinarski triage (vision), rast in prehrana, AI inštruktor (3,99 €/mes), affiliate trgovina, zavarovanja, booking veterinarjev in pasjih šol. Tehnično: LLM + RAG (pgvector). Cilj: LTV iz 3 mesecev na 10–15 let. **Podrobna specifikacija: [`PHASE2_SPEC.md`](PHASE2_SPEC.md)** (David, 4. 10. 2026).
+Gumb "Kupili smo pravo žival" → aplikacija postane asistent za pravega psa: IoT ovratnice (Tractive), AI veterinarski triage (vision), rast in prehrana, AI asistent (5,99 €/mes, s klici 10,99 €/mes), affiliate trgovina, zavarovanja, booking veterinarjev in pasjih šol. Tehnično: LLM + RAG (pgvector). Cilj: LTV iz 3 mesecev na 10–15 let. **Podrobna specifikacija: [`PHASE2_SPEC.md`](PHASE2_SPEC.md)** (David, 4. 10. 2026).
 
 ## 13. Mačka — pravila skrbi (*načrt*, M5-R06)
 

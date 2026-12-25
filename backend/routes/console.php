@@ -240,6 +240,13 @@ Schedule::command('real-pets:remind')
     ->name('real-pets-remind')
     ->description('Push parents the health / streak reminders of their real pets (M6-P04)');
 
+// Nightly (M6-A01): AI assistant messages past the retention (90 days), answers that never arrived.
+Schedule::command('real-pets:prune-assistant')
+    ->dailyAt('02:40')
+    ->withoutOverlapping(30)
+    ->name('real-pets-prune-assistant')
+    ->description('Delete old AI assistant messages of real pets (M6-A01)');
+
 // Every minute (M3-02, PR #35 review): queue held pushes that are due (illness /
 // game over after quiet hours, the daily walk reminder at its earliest time).
 Schedule::command('push:dispatch-scheduled')

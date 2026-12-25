@@ -16,4 +16,7 @@ enum AiSpendPurpose: string
 
     /** M6-W03: AI content of »Želje« items (catalogue pictures, pet-with-item images / clips) — production budget. */
     case ItemMedia = 'item_media';
+
+    /** M6-A01: answers of the real pet's AI assistant — its own budget (config/assistant.php). */
+    case Assistant = 'assistant';
 }

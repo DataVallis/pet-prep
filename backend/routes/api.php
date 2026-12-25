@@ -42,6 +42,7 @@ use App\Http\Controllers\PetQuietHoursController;
 use App\Http\Controllers\PetRestartController;
 use App\Http\Controllers\PetTimezoneController;
 use App\Http\Controllers\QuietHoursController;
+use App\Http\Controllers\RealPetAssistantController;
 use App\Http\Controllers\RealPetController;
 use App\Http\Controllers\RevenueCatWebhookController;
 use App\Http\Controllers\ShopController;
@@ -378,6 +379,12 @@ Route::middleware(['auth:sanctum', 'ability:parent', 'throttle:api'])
         Route::post('real-pets/{realPet}/reminders/{reminder}/done', [RealPetController::class, 'completeReminder']);
         Route::post('real-pets/{realPet}/entries', [RealPetController::class, 'storeEntry']);
         Route::delete('real-pets/{realPet}/entries/{entry}', [RealPetController::class, 'destroyEntry']);
+        // M6-A01 AI assistant chat (PHASE2_SPEC §7), switch `app_features.real_pet_assistant` (default off).
+        Route::get('real-pets/{realPet}/assistant', [RealPetAssistantController::class, 'show']);
+        Route::post('real-pets/{realPet}/assistant/messages', [RealPetAssistantController::class, 'ask'])->middleware('throttle:10,1');
+        Route::delete('real-pets/{realPet}/assistant/messages', [RealPetAssistantController::class, 'clear']);
+        Route::post('real-pet-assistant/consent', [RealPetAssistantController::class, 'consent']);
+        Route::delete('real-pet-assistant/consent', [RealPetAssistantController::class, 'withdraw']);
 
         // M6-W01 / W02 »Želje«: the family's wish list, »Ne zdaj«, and putting a bought item on a pet.
         Route::get('wishes', [WishController::class, 'parentIndex']);

@@ -137,7 +137,10 @@ class RealPetService
         if (array_key_exists('breed_name', $data)) {
             $data['breed_name'] = self::clean($data['breed_name']);
         }
-        $pet->fill(array_intersect_key($data, array_flip(['name', 'breed_slug', 'breed_name', 'birth_date', 'sex', 'arrived_on', 'reminders_enabled'])))->save();
+        foreach (array_intersect(['vet_name', 'vet_phone'], array_keys($data)) as $field) {
+            $data[$field] = self::clean($data[$field]);
+        }
+        $pet->fill(array_intersect_key($data, array_flip(['name', 'breed_slug', 'breed_name', 'birth_date', 'sex', 'arrived_on', 'reminders_enabled', 'vet_name', 'vet_phone'])))->save();
 
         return $pet;
     }
@@ -494,6 +497,8 @@ class RealPetService
             'arrived_on' => $pet->arrived_on?->toDateString(),
             'from_pet_id' => $pet->from_pet_id,
             'reminders_enabled' => (bool) $pet->reminders_enabled,
+            'vet_name' => $pet->vet_name,
+            'vet_phone' => $pet->vet_phone,
         ];
     }
 

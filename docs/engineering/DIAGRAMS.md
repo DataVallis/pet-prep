@@ -2915,3 +2915,22 @@ flowchart LR
   AC -- on, expires_at > now --> P2[subscribed: read + write]
   AC -- on, none / lapsed --> P3[read-only · delete allowed · no reminders]
 ```
+
+## AI assistant of the real pet — one question (M6-A01, 2026-12-25)
+
+```mermaid
+flowchart TD
+  Q[parent: POST …/assistant/messages] --> G{switches on · subscription · own consent?}
+  G -- no --> R[403, nothing stored]
+  G -- yes --> E{emergency word?<br/>fixed rule sl / en / de}
+  E -- yes --> F[fixed answer »call a vet now« + the pet's vet<br/>no AI · not counted]
+  F -->|parent: not an emergency| L
+  E -- no --> L{answer open? month used up?}
+  L -- yes --> R2[422]
+  L -- no --> J[AnswerRealPetQuestion<br/>re-check · own budget]
+  J --> AI[text model: pet record + last exchanges + question<br/>e-mails and phones removed]
+  AI --> V{valid JSON?}
+  V -- no / error / 5 min --> X[failed · given back only if the call was not paid]
+  V -- medicine advice --> M[replaced: only a vet, at least today]
+  V -- ok --> OK[answered + urgency]
+```

@@ -8,6 +8,16 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-25 — Asistent, ki najprej pogleda, ali je nujno
+
+**Kaj:** na strežniku je zgrajen klepet z AI asistentom za pravega psa ali muco (še izklopljen, v aplikaciji ga še ni). Preden vprašanje sploh pride do AI, ga preveri preprosto pravilo za 11 nujnih znakov v treh jezikih. »Pojedel je čokolado« takoj dobi »pokličite veterinarja«.
+**Zakaj je pomembno:** v sili ne sme odločati model, ki se lahko zmoti ali ne odgovori.
+**Kako povedati:**
+- 👩 *(načrt)* »Vprašate, kar vas skrbi, in izveste, kako nujno je.«
+- 🛠 »Najpomembnejši del našega AI asistenta ni AI.«
+
+---
+
 ## 2026-12-25 — Dopust kot naloga poglavja
 
 **Kaj:** v poglavju 2 starš na kartici »Naloge poglavja 2« vidi, ali je otrok pred dopustom pripravil varstvo (kdo skrbi, torba), poleg zvezdic obiska pri veterinarju.
@@ -21,6 +31,8 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 **Zakaj je pomembno:** obisk pri veterinarju je za otroka pogosto prvi stik z »zdravnikom za živali«. Tukaj vadi, da je pes pri pregledu prestrašen in da ga pomiri miren glas, ne sila. Brez igel, brez bolečine, brez kastracije.
 **Kako povedati:** 👩 »Otrok se nauči, kaj vzeti s seboj in kako psa pomiriti pri veterinarju.« · 🧒 »Tvoj kuža gre na pregled — pomagaj mu biti pogumen!« · 🤝 veterinarji: dober povod za sodelovanje (»prvi obisk« za otroke). · 🛠 nov posnetek ni bil potreben, zato obisk ne stane nič in nikoli ne čaka.
 *Stanje:* zgrajeno, za stikalom »Poglavja« (privzeto izklopljeno); na telefonu še ni preverjeno.
+---
+
 ## 2026-12-25 — Poglavje 3 ostane mirno
 
 **Kaj:** poglavje 3 »Starost« se vedno konča z »mirno starostjo«: kuža se postara, skrb se prilagodi, na koncu je certifikat in kuža živi naprej. Bolezni in slovesa ni. Možnost »Slovo« smo odstranili iz aplikacije in strežnika.

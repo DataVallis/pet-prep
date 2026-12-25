@@ -411,6 +411,11 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 - [x] M6-P04 *(20. 12. 2026, strežnik + aplikacija, za stikalom `real_pet`; na telefonu še ni preverjeno)* Push opomniki staršem za zdravje (08–20 na dan roka, čas družine) in nežen opomnik pred prekinitvijo niza (19–21, niz ≥ 2 dni); stikalo »Opomniki na telefon« na ljubljenčka
 - [x] M6-P05 *(20. 12. 2026, strežnik + aplikacija, za stikalom »Zahtevaj naročnino« — privzeto izključeno; QA plačila en krog)* Naročnina: webhook (nakup, podaljšanje, preklic, vračilo, iztek, prenos), dostop `preview / subscribed / lapsed / subscription_required`, po izteku samo branje (privzeto Claude), kartica naročnine v aplikaciji. **Čaka Davida:** izdelka v trgovinah + RevenueCat, cena, pravilo po izteku
 - [x] M6-P06 *(20. 12. 2026, aplikacija — JS, pride z OTA; na telefonu še ni preverjeno)* Prenos iz izziva: »Dobili smo …« ob certifikatu (z M6-C06) predizpolni vrsto in pasmo iz virtualnega ljubljenčka in ga poveže (`from_pet_id`); naloge = privzete za vrsto
+- [x] M6-A01 *(25. 12. 2026, strežnik, za stikalom »AI asistent za pravega ljubljenčka« — privzeto izključeno)* AI asistent, klepet (PHASE2_SPEC §7): nujni znaki pred AI, privolitev, mesečna meja, svoj proračun, izvoz in izbris
+- [ ] M6-A02 AI asistent v aplikaciji (sl / en / de): klepet, privolitev, veterinar ljubljenčka
+- [ ] M6-A03 Preizkus odgovorov s pravim modelom (do 10 $, čaka Davidov da) in povezava z bazo o skrbi
+- [ ] M6-A04 Telefonska receptorka: starš pokliče (nakup številke čaka Davidov da)
+- [ ] M6-A05 Naročnini 5,99 € in 10,99 € ter dodatnih 10 minut 4,99 € (izdelki v trgovinah + minute na strežniku)
 
 ## M6-L — Jeziki aplikacije (David 13. 12. 2026: »Dodaj nemški prevod v aplikacijo«; Avstrija = prvi tuji trg)
 
@@ -449,5 +454,5 @@ Vir: pregled konkurence 23. 12. 2026. Pravila vsake funkcije so v `PRODUCT_SPEC.
 - Faza 2 — **genetika** (David 11. 10. 2026; spec `docs/product/PHASE2_SPEC.md` §Genetika): nakup genskega testa v starševskem delu (najprej affiliate + prek veterinarjev), nalaganje izida in AI izpis z viri (pasme v %, značilnosti, nagnjenosti; neposredne genske najdbe ločeno; brez obljub o alergijah), kartica za veterinarja (PDF / QR) — psi in mačke; dolgoročno **lasten PetPrep test** s partnerskim laboratorijem (samo načrt). Pilot z veterinarjem (priporočilna koda, pregled vsebin).
 - Igra: **»DNK razkritje« za brezplačnega mešančka** (David 11. 10. 2026; načrt, čaka specifikacijo): dogodek, ob katerem otrok odkrije sestavo pasem svojega mešančka in zakaj je pomembna.
 - **Pasemski nagoni (Breed Drives)** (David 11. 10. 2026; **po beti**; spec `docs/product/BREED_DRIVES_SPEC.md`): vsaka pasma ima nagon, ki ga otrok zadovolji s pasemsko mini-igro; nezadovoljen nagon → pasemska pregreha z rokom 2 h, nato lestvica nereda (kot copat, M5-R02). Najprej jack russell (kopanje), border collie (pašnja), beagle (voh). Pred gradnjo: odprta vprašanja v spec §6, viri za nagone; runbook dobi korak »nagon pasme«; register na spletu rubriko »Nagon in kako ga zadovoljiš«.
-- Faza 2 (po jedru M6-P): Real-World AI asistent (LLM + RAG, pgvector), IoT ovratnice — spec `docs/product/PHASE2_SPEC.md`; predpogoj: metrika "% družin, ki po izzivu kupijo psa"
+- Faza 2 (po jedru M6-P): IoT ovratnice, RAG (pgvector) za AI asistenta (asistent sam: M6-A) — spec `docs/product/PHASE2_SPEC.md`; predpogoj: metrika "% družin, ki po izzivu kupijo psa"
 - Mačka

@@ -39,7 +39,7 @@ Odrasli uporabljajo isti izdelek brez spremembe aplikacije: račun starša → d
 - **Odklep pasem** je del 12-tedenskega izziva (49,99 €), ne ločen nakup.
 - **B2B affiliate** (razširjeno v **partnerski priročnik ob certifikatu**, §3a): ob certifikatu QR kupon partnerja (Mr. Pet, Zootic) — npr. 20 % na starter kit; PetPrep dobi CPA provizijo.
 - **Žetoni za AI medije (David, 4. 10. 2026, *načrt*):** osnovni nabor slike + videov ob rojstvu je vključen; za dodatne slike/videe starš kupi paket žetonov (npr. x videov, y slik). Cena paketa mora pokriti strošek modela z maržo (orientacijsko na fal.ai: slika ~0,03–0,05 $, video ~0,05–0,40 $ na sekundo glede na model — preveriti ob izbiri modela).
-- **Faza 2:** AI asistent 3,99 €/mes, affiliate trgovina, zavarovanja (lead gen), **veterinarji (AI prvi stik → preusmeritev na partnerskega veterinarja: lead-i, telemedicina, provizija ali članarina ambulante)**, booking provizije. Podrobno: `docs/product/PHASE2_SPEC.md`.
+- **Faza 2:** AI asistent 5,99 €/mes (klepet) ali 10,99 €/mes (še 10 minut klicev), dodatnih 10 minut 4,99 € (David 25. 12. 2026; pri polni porabi ostane 53 / 52 / 50 % cene po DDV, 15 % provizije in oceni stroškov, davek od dobička ni odštet; 15 % pri Applu velja samo s Small Business Program), affiliate trgovina, zavarovanja (lead gen), **veterinarji (AI prvi stik → preusmeritev na partnerskega veterinarja: lead-i, telemedicina, provizija ali članarina ambulante)**, booking provizije. Podrobno: `docs/product/PHASE2_SPEC.md`.
 
 ## 3a. Poglavja in partnerski priročnik ob certifikatu (smer, David 5. 12. 2026)
 

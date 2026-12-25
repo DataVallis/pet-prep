@@ -24,6 +24,8 @@ use Illuminate\Support\Carbon;
  * @property bool $reminders_enabled M6-P04: the parents' push reminders for this pet (default on)
  * @property Carbon|null $health_push_on M6-P04: the family day the health push was decided for
  * @property Carbon|null $streak_push_on M6-P04: the family day the streak push was decided for
+ * @property string|null $vet_name M6-A01: the pet's own vet (shown in an emergency)
+ * @property string|null $vet_phone
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
@@ -33,7 +35,7 @@ class RealPet extends Model
     protected $attributes = ['reminders_enabled' => true];
 
     /** @var list<string> */
-    protected $fillable = ['family_id', 'species', 'name', 'breed_slug', 'breed_name', 'birth_date', 'sex', 'arrived_on', 'from_pet_id', 'reminders_enabled'];
+    protected $fillable = ['family_id', 'species', 'name', 'breed_slug', 'breed_name', 'birth_date', 'sex', 'arrived_on', 'from_pet_id', 'reminders_enabled', 'vet_name', 'vet_phone'];
 
     /** @return array<string, string> */
     protected function casts(): array

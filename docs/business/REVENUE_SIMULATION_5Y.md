@@ -1,5 +1,7 @@
 # Simulacija prihodkov PetPrep za 5 let (2027–2031)
 
+> *Opomba 25. 12. 2026: simulacija računa s 3,99 € na mesec za Fazo 2; odločeni ceni sta 5,99 € in 10,99 € (PHASE2_SPEC §7). Številke še niso preračunane.*
+
 > **Samo simulacija na predpostavkah — nič ni izmerjeno.** Narejeno 5. 12. 2026 na Davidovo prošnjo, **8. 12. 2026 preračunano za 7-dnevni brezplačni preizkus namesto brezplačnega mešančka** (TRIAL_SPEC; David: »ja«). Cene poglavij 2/3 in Faze 2 so predlogi (CHAPTERS_SPEC §6 O3, PHASE2_SPEC), poglavja in Faza 2 še niso zgrajena. Neto = brez DDV (povprečno 20 %) in provizije trgovine (15 %). Plače, davek od dobička in pravni stroški niso vključeni.
 
 Datoteke: preglednica [`simulation/PetPrep_simulacija_prihodkov_5_let.xlsx`](simulation/PetPrep_simulacija_prihodkov_5_let.xlsx) (zavihek **Predpostavke** — rumene celice se lahko spremenijo, vse ostalo se preračuna), graf [`simulation/PetPrep_simulacija_graf.png`](simulation/PetPrep_simulacija_graf.png), generator [`simulation/build_simulation.py`](simulation/build_simulation.py) (razlage: `simulation/explain.py`). Zavihek **Kako brati** razloži preglednico preprosto (zgodba v treh stavkih, zgradba, en mesec korak za korakom, besednjak, kaj ni vključeno, vprašanja investitorjev); vsaka predpostavka ima stolpec »Kaj to pomeni« in komentar, vrstice Povzetka in glave stolpcev modela imajo komentarje.

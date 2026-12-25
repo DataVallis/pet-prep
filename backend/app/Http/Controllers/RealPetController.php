@@ -15,6 +15,7 @@ use App\Models\RealPetEntry;
 use App\Models\RealPetReminder;
 use App\Models\RealPetTask;
 use App\Models\User;
+use App\Services\RealPet\Assistant\AssistantService;
 use App\Services\RealPet\RealPetAccess;
 use App\Services\RealPet\RealPetService;
 use Illuminate\Http\JsonResponse;
@@ -56,6 +57,8 @@ class RealPetController extends Controller
             // M6-P05: the family's store subscription (null = none) and the products the app may sell.
             'subscription' => $family !== null ? $this->access->subscriptionPayload($family) : null,
             'products' => RealPetAccess::products(),
+            // M6-A01: the AI assistant chat is offered to this family.
+            'assistant' => app(AssistantService::class)->enabledFor($family),
             'limits' => ['pets' => RealPetService::MAX_PETS, 'tasks' => RealPetService::MAX_TASKS, 'reminders' => RealPetService::MAX_REMINDERS],
             'pets' => $family !== null ? $this->realPets->listPayload($family) : [],
         ]);

@@ -2939,6 +2939,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/parent/real-pets/{realPet}/assistant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The chat, the parent's consent and the month's quota. Poll it while the last message is
+         *     `pending`. `source: rule` = the fixed emergency answer
+         * @description GET /api/parent/real-pets/{realPet}/assistant
+         */
+        get: operations["realPetAssistant.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/parent/real-pets/{realPet}/assistant/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask. 403 `assistant_consent_required`, `real_pet_subscription_required`; 422
+         *     `assistant_answer_pending`, `assistant_quota_reached`
+         * @description POST /api/parent/real-pets/{realPet}/assistant/messages
+         */
+        post: operations["realPetAssistant.ask"];
+        /**
+         * Delete the pet's whole chat (cannot be undone; the month's quota is not refilled)
+         * @description DELETE /api/parent/real-pets/{realPet}/assistant/messages
+         */
+        delete: operations["realPetAssistant.clear"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/parent/real-pet-assistant/consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The parent agrees that the pet's record and the questions go to the AI provider. `version` =
+         *     the text they saw (`consent.version` of the chat); another one → 422 `assistant_consent_outdated`
+         * @description POST /api/parent/real-pet-assistant/consent
+         */
+        post: operations["realPetAssistant.consent"];
+        /** DELETE /api/parent/real-pet-assistant/consent */
+        delete: operations["realPetAssistant.withdraw"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/webhooks/revenuecat": {
         parameters: {
             query?: never;
@@ -3346,6 +3414,15 @@ export interface components {
          * @enum {string}
          */
         AppErrorScope: "app" | "child-hud" | "locked-overlay" | "global" | "unhandled-rejection" | "pet-media";
+        /**
+         * AskRealPetAssistantRequest
+         * @description POST /api/parent/real-pets/{realPet}/assistant/messages (M6-A01): the question (2–1000
+         *     characters); `not_emergency` = the parent saw the emergency warning and still wants an answer.
+         */
+        AskRealPetAssistantRequest: {
+            text: string;
+            not_emergency?: boolean;
+        };
         /** BreedCatalogResource */
         BreedCatalogResource: {
             /**
@@ -4350,6 +4427,13 @@ export interface components {
             packed: string[];
         };
         /**
+         * RealPetAssistantConsentRequest
+         * @description POST /api/parent/real-pet-assistant/consent (M6-A01): the version of the text the parent saw.
+         */
+        RealPetAssistantConsentRequest: {
+            version: string;
+        };
+        /**
          * RealPetEntryRequest
          * @description POST /api/parent/real-pets/{realPet}/entries (M6-P02): a log entry — `weight` (weight_grams
          *     1–150 000), `walk` (minutes 1–600) or `health` (kind, optional title, e.g. a vet visit);
@@ -5082,6 +5166,9 @@ export interface components {
             arrived_on?: string | null;
             /** @description M6-P04: the parents' push reminders for this pet (health due today, streak). */
             reminders_enabled?: boolean;
+            /** @description M6-A01: the pet's own vet (the assistant's emergency answer names it). */
+            vet_name?: string | null;
+            vet_phone?: string | null;
         };
         /**
          * UpdateTimeFormatRequest
@@ -40109,6 +40196,8 @@ export interface operations {
                             active: boolean;
                         } | null;
                         products: unknown[];
+                        /** @description M6-A01: the AI assistant chat is offered to this family. */
+                        assistant: string;
                         limits: {
                             /** @constant */
                             pets: 5;
@@ -40506,6 +40595,145 @@ export interface operations {
                 };
             };
             401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "realPetAssistant.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "realPetAssistant.ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AskRealPetAssistantRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "realPetAssistant.clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                realPet: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "realPetAssistant.consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RealPetAssistantConsentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        accepted: boolean;
+                        /** @constant */
+                        version: "2026-12-25";
+                    } | string;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "realPetAssistant.withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        accepted: boolean;
+                        /** @constant */
+                        version: "2026-12-25";
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        message: "Parents only.";
+                        /** @constant */
+                        reason: "forbidden";
+                    };
+                };
+            };
         };
     };
     "revenueCatWebhook.handle": {

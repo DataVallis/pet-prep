@@ -1,6 +1,6 @@
 # PetPrep Faza 2 »Moj pravi ljubljenček« — pravi ljubljenček po izzivu
 
-> **Status:** *načrt* — David, 4. 10. 2026. **Jedro za gradnjo (§6) je od 13. 12. 2026 zgrajeno za stikalom v /admin (privzeto izključeno, M6-P02)** — ni še na voljo uporabnikom. Ni v MVP (CLAUDE.md Scope guard: LLM/vision veterinar, GPS). Ta dokument je vir za roadmap Faze 2, investitorske materiale in partnerske pogovore.
+> **Status:** *načrt* — David, 4. 10. 2026. **Jedro za gradnjo (§6) je od 13. 12. 2026 zgrajeno za stikalom v /admin (privzeto izključeno, M6-P02)** — ni še na voljo uporabnikom. Klepet z AI asistentom (§7) je od 25. 12. 2026 v gradnji, tudi za stikalom. Ni v MVP (CLAUDE.md Scope guard: vision veterinar, GPS). Ta dokument je vir za roadmap Faze 2, investitorske materiale in partnerske pogovore.
 > **Poslovni cilj:** LTV uporabnika iz začetnih 3 mesecev (izziv) na 10–15 let (življenjska doba psa).
 
 ## 1. Tranzicija: iz igre v resnično življenje
@@ -56,7 +56,7 @@ Funkcije, ki jih uporabniki pri aplikaciji za pravo žival pričakujejo (osnova 
 
 ## 3. Monetizacija
 - **Naročnina za pravo žival** (David, 11. 11. in 25. 11. 2026): glavni vir ponavljajočih se prihodkov — dnevna skrb, zdravstveni karton, sprehodi, cilji in več skrbnikov (§2c); brez partnerstva z drugimi aplikacijami za lastnike.
-- **AI naročnina (SaaS):** osnovni tracker podatki brezplačni; "Osebni AI pasji inštruktor" (neomejen chat, analitika obnašanja) npr. **3,99 €/mes**.
+- **AI naročnina (SaaS):** osnovni tracker podatki brezplačni; AI asistent **5,99 €/mes** ali s klici **10,99 €/mes** (odločitev 25. 12. 2026, §7 A1; prvotna zamisel je bila 3,99 €).
 - **In-app affiliate trgovina:** priporočila ob prehodu faz (npr. večja ovratnica) s povezavami do partnerjev (npr. Mr. Pet, 10 % popust, provizija).
 - **Zavarovanja (lead gen):** ponudbe partnerskih zavarovalnic glede na pasmo (npr. predispozicije Border Collieja za težave s kolki).
 - **Veterinarji (lead gen + telemedicina):** AI prvi stik → preusmeritev k partnerskemu veterinarju (klic/chat/naročilo); provizija na lead ali posvet, ali članarina ambulante (glej 2a).
@@ -76,7 +76,7 @@ Funkcije, ki jih uporabniki pri aplikaciji za pravo žival pričakujejo (osnova 
 
 ## 6. Jedro za gradnjo — prva različica (osnutek Claude 13. 12. 2026, David lahko spremeni)
 
-> **Zakaj ta razdelek:** David 13. 12. 2026: »naredi vse kar mamo v planu, brez podvprašanj«. Faza 2 do zdaj ni imela specifikacije za gradnjo, zato je tu **najmanjša uporabna prva različica** iz §2c (funkcije brez LLM, IoT in tretjih ponudnikov — te ostanejo izven MVP, CLAUDE.md Scope guard). Vse je **za stikalom v /admin** (privzeto izključeno); nič ni vidno uporabnikom, dokler ga David ne vklopi. Privzete izbire spodaj so Claudove; David jih lahko spremeni.
+> **Zakaj ta razdelek:** David 13. 12. 2026: »naredi vse kar mamo v planu, brez podvprašanj«. Faza 2 do zdaj ni imela specifikacije za gradnjo, zato je tu **najmanjša uporabna prva različica** iz §2c (funkcije brez LLM, IoT in tretjih ponudnikov; AI asistent je od 25. 12. 2026 v §7). Vse je **za stikalom v /admin** (privzeto izključeno); nič ni vidno uporabnikom, dokler ga David ne vklopi. Privzete izbire spodaj so Claudove; David jih lahko spremeni.
 
 **P1 Vstop.** Starš v aplikaciji vidi vrstico »Moj pravi ljubljenček«, ko je stikalo za njegovo družino vključeno. Gumb »Dobili smo …« odpre obrazec za pravega ljubljenčka. Ob certifikatu (M6-C06, ločen del) vodi isti gumb sem. Lažna vrata (validacijski signali) ostanejo za družine brez stikala.
 
@@ -96,6 +96,22 @@ Funkcije, ki jih uporabniki pri aplikaciji za pravo žival pričakujejo (osnova 
 
 **P8 Zasebnost.** Podatki pripadajo družini: v izvozu podatkov (`real_pets`) in se izbrišejo z družino. Brez tretjih ponudnikov, brez fotografij v prvi različici (otrokov obraz), otrok v svojem delu vidi samo naloge (brez zdravja, teže in imen drugih).
 
-**P9 Ni v prvi različici (naslednji koraki):** ~~push opomniki staršem za zdravje in nežen opomnik pred prekinitvijo niza~~ (zgrajeno 20. 12. 2026, M6-P04 → P4a), tedenski cilji in značke, kartice za deljenje, prenos navad iz izziva (§1; vrsta in pasma ob »Dobili smo …« se že prenesejo — M6-P06, 20. 12. 2026), AI asistent, ovratnice, veterinarski triage, genetika, partnerji (zavarovanja, hrana).
+**P9 Ni v prvi različici (naslednji koraki):** ~~push opomniki staršem za zdravje in nežen opomnik pred prekinitvijo niza~~ (zgrajeno 20. 12. 2026, M6-P04 → P4a), tedenski cilji in značke, kartice za deljenje, prenos navad iz izziva (§1; vrsta in pasma ob »Dobili smo …« se že prenesejo — M6-P06, 20. 12. 2026), ~~AI asistent~~ (→ §7, klepet na strežniku zgrajen 25. 12. 2026), ovratnice, veterinarski triage, genetika, partnerji (zavarovanja, hrana).
 
 Tehnično: `docs/engineering/ARCHITECTURE.md` §2 (*»Moj pravi ljubljenček« — real pets*) in §3 (`/api/parent/real-pets…`, `/api/child/real-pets…`).
+
+## 7. AI asistent in telefonska receptorka (David 25. 12. 2026)
+
+> David: »začnimo urejat … ta AI asistent bo tudi našo receptorko imel … da lahko uporabniki pokličejo pa se AI oglasi«. Pravila spodaj so Claudova izvedba; David jih lahko spremeni.
+
+**A1 Naročnini (odločil David 25. 12. 2026).** **5,99 €** na mesec: »Moj pravi ljubljenček« s klepetom in opomniki. **10,99 €** na mesec: isto in 10 minut klicev, ko pokliče starš. Dodatnih 10 minut 4,99 €, ne potečejo. Pravilo: po DDV, proviziji trgovine in stroških mora ostati polovica cene tudi pri polni porabi. Klicev AI na mobilne telefone za zdaj ni (predragi), namesto njih obvestilo v aplikaciji. *Načrt: izdelka v trgovinah in telefon še nista zgrajena.*
+
+**A2 Klepet (M6-A01, strežnik zgrajen, izklopljen).** Samo za starše, za vsakega ljubljenčka svoj. Odgovor ima oceno nujnosti: **takoj · danes · v nekaj dneh · opazuj doma · ni zdravstvena težava**. Brez diagnoze, brez zdravil in odmerkov; ob dvomu višja stopnja. Odgovor z odmerkom ali z nasvetom, naj žival dobi zdravilo za ljudi, se zamenja z »o tem odloči veterinar«.
+
+**A3 Nujni znaki.** Težko dihanje, krči, nezavest, zastrupitev, zaužit predmet, napihnjen trebuh, ne more urinirati, huda poškodba, močna krvavitev, vročinski udar in barva dlesni: fiksno pravilo jih prepozna **pred AI** in takoj napoti k veterinarju (z imenom in telefonom, ki ju je starš vpisal). Ne šteje v porabo in dela tudi, ko AI ne. Starš lahko pove, da ni nujno, in dobi odgovor AI. AI pri naslednjem vprašanju ve za opozorilo.
+
+**A4 Privolitev in podatki.** Pred prvim vprašanjem vsak starš posebej privoli, da gredo podatki o živali in vprašanje ponudniku AI; privolitev lahko kadarkoli prekliče; ob novem besedilu jo da znova. Sami ne dodamo imen ljudi, stikov, podatkov o otroku ali veterinarju. **Kar starš napiše v vprašanje, naslov ali opombo, pa se pošlje**, brez e-naslovov in telefonskih številk; besedilo privolitve ga zato prosi, naj ne piše imen, in našteje ponudnike (fal, OpenRouter, Google). Pri nas so sporočila šifrirana, izbrišejo se po 90 dneh ali takoj na zahtevo, so v izvozu podatkov. Ponudniku fal naročimo, naj zahtevka ne hrani; hramba pri OpenRouterju in Googlu še ni preverjena.
+
+**A5 Omejitve.** 100 vprašanj na družino na mesec (mesec družine), eno naenkrat. Neuspel odgovor se ne šteje, razen če je bil klic AI že plačan (sicer bi ena družina lahko porabila skupno mejo). Izbris klepeta porabe ne ponastavi. Skupna meja za vse družine 2 $ na dan in 20 $ na mesec.
+
+**A6 Pred vklopom za uporabnike:** preizkus odgovorov s pravim modelom, zaslon v aplikaciji, dopolnjena politika zasebnosti in preverjena hramba pri OpenRouterju in Googlu, višja skupna meja (20 $ zadošča za približno 950 vprašanj, manj kot 10 družin s polno porabo), pravni pregled (meja do veterinarske dejavnosti).
