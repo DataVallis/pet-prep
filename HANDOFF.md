@@ -222,6 +222,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-25 (thread session, opus, `claude/project-thread-yyu24u`, AI check price doubles on 1 January)
+- Google's price page: Gemini 3.8 Flash (the picture / clip check) goes from $0.75 / $3.75 to $1.50 / $7.50 per 1M tokens on 2027-01-01. The reservation per check is now $0.022 (was $0.011), set a few days early so that no dated switch is needed. Worst case of a later »Želje« round: ≈ 2.1 $ (bowls ≈ 3.6 $), still under the 5 $ a day.
+- #1912 (cat bowls, toy mouse) went live on 25. 12. at David's request. Not verified: the first pictures with the new wording.
+
 ### 2026-12-25 (thread session, opus, `claude/project-thread-b66b6y`, M6-S22 Product Hunt badge on the website)
 - Website #823 (live 9:49) put the official badge in the home hero and in every footer; #824 (live 13:43) took it out of the hero by David's choice, because the count was 0. The badge comes from our own `/api/ph-badge` (10 min in memory, fallback `public/badges/product-hunt.svg`). GA event `product_hunt_click`, section `site_footer`. Checked live in SL / EN / DE.
 - Not verified: the GA event in Analytics. No debt.
