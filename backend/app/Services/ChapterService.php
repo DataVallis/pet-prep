@@ -77,6 +77,7 @@ class ChapterService
         private readonly AppSettingsService $settings,
         private readonly LifeStageService $lifeStages,
         private readonly ChallengeCertificateService $certificates,
+        private readonly VetCheckupService $vetCheckups,
     ) {}
 
     /**
@@ -159,7 +160,10 @@ class ChapterService
      * M6-C03: `wish` = the open wish of a child for the next chapter (`{wished_at}`, null when none —
      * never the child's name), `reminders_enabled` = the parent's switch »Opomniki za nova poglavja«.
      *
-     * @return array{chapter: int, weeks_total: int, started_at: string|null, ends_at: string|null, ended: bool, age_frozen: bool, next: array{chapter: int, status: string, product_id: string|null, weeks_total: int}|null, wish: array{wished_at: string}|null, reminders_enabled: bool}
+     * M6-C05: `vet_checkup` = the vet check-up of chapter 2 (`status` upcoming | due | done | missed,
+     * `opens_at`, `stars` 1–3 once done); null in every other chapter.
+     *
+     * @return array{chapter: int, weeks_total: int, started_at: string|null, ends_at: string|null, ended: bool, age_frozen: bool, next: array{chapter: int, status: string, product_id: string|null, weeks_total: int}|null, wish: array{wished_at: string}|null, reminders_enabled: bool, vet_checkup: array{status: 'upcoming'|'due'|'done'|'missed', opens_at: string, stars: int|null}|null}
      */
     public function summary(Pet $pet, ?CarbonInterface $now = null): array
     {
@@ -183,6 +187,8 @@ class ChapterService
             ],
             'wish' => $pet->chapter_wish_at === null ? null : ['wished_at' => CarbonImmutable::instance($pet->chapter_wish_at)->utc()->toIso8601String()],
             'reminders_enabled' => ! $pet->chapter_reminders_off,
+            // M6-C05: the vet check-up of chapter 2 (null for every other chapter).
+            'vet_checkup' => $this->vetCheckups->parentSummary($pet, $now),
         ];
     }
 

@@ -90,5 +90,109 @@
       "body": "Domov pride po {{date}}. Lep dopust!",
       "bodyPrepared": "Skrbi: {{sitter}}. Domov pride po {{date}}. Lep dopust!"
     }
+  },
+  "vet": {
+    "short": "K veterinarju",
+    "card": "Čas je za cepljenje in redni pregled pri veterinarju. Pripravi kužka!",
+    "openHint": "Odpre pripravo na obisk pri veterinarju",
+    "title": "Pri veterinarju",
+    "intro": "Kužka bodo stehtali, veterinar mu bo pogledal ušesa in zobe ter ga cepil. Pripravi ga, da bo obisk miren.",
+    "bagTitle": "Kaj vzameš s seboj?",
+    "bag": {
+      "leash": "Povodec",
+      "ball": "Žogo",
+      "booklet": "Potni list s cepljenji",
+      "blanket": "Odejo",
+      "treat": "Priboljšek za pogum",
+      "food_bowl": "Skledo za hrano"
+    },
+    "pack": "Spakiraj",
+    "bagRight": "Odlično, torba je pripravljena.",
+    "bagWrong": "Skoraj. Potrebuješ povodec, potni list s cepljenji in priboljšek za pogum.",
+    "timeTitle": "Kdaj greste?",
+    "timeOk": "Kuža v zadnji uri ni jedel. Zdaj je pravi čas.",
+    "timeWait_one": "Kuža je pravkar jedel. S polnim trebuhom mu je lahko v avtu in na pregledu slabo. Pojdita čez {{count}} minuto.",
+    "timeWait_two": "Kuža je pravkar jedel. S polnim trebuhom mu je lahko v avtu in na pregledu slabo. Pojdita čez {{count}} minuti.",
+    "timeWait_few": "Kuža je pravkar jedel. S polnim trebuhom mu je lahko v avtu in na pregledu slabo. Pojdita čez {{count}} minute.",
+    "timeWait_other": "Kuža je pravkar jedel. S polnim trebuhom mu je lahko v avtu in na pregledu slabo. Pojdita čez {{count}} minut.",
+    "go": "Gremo",
+    "next": "Naprej",
+    "steps": {
+      "waiting": {
+        "q": "V čakalnici so še drugi psi in mačka. Kaj narediš?",
+        "options": {
+          "let_run": "Spustim ga, naj se razigra",
+          "sit_close": "Kuža sedi ob meni na kratkem povodcu, mirno mu govorim",
+          "meet_dogs": "Peljem ga pozdravit druge pse"
+        },
+        "right": "Tako je. Ob tebi na povodcu je kuža miren, druge bolne ali prestrašene živali pa imajo mir.",
+        "wrong": "Bolje je, da kuža sedi ob tebi na povodcu. V čakalnici so bolne in prestrašene živali."
+      },
+      "scale": {
+        "q": "Veterinar ga bo stehtal. Kako ga spraviš na tehtnico?",
+        "options": {
+          "push_on": "Potisnem ga gor",
+          "skip": "Rečem, naj ga ne tehtajo",
+          "treat_lure": "S priboljškom ga zvabim gor in ga pohvalim"
+        },
+        "right": "Odlično. S priboljškom gre kuža na tehtnico sam in brez strahu.",
+        "wrong": "Najlažje ga s priboljškom zvabiš na tehtnico in ga pohvališ. Teža pove, ali kuža raste zdravo."
+      },
+      "ears_teeth": {
+        "q": "Veterinar mu pregleda ušesa in zobe. Kuža se malo zvija. Kaj narediš?",
+        "options": {
+          "calm_voice": "Mirno mu govorim in ga nežno božam",
+          "hold_down": "Močno ga stisnem, da se ne premika",
+          "scold": "Okregam ga"
+        },
+        "right": "Tako je. Tvoj miren glas ga pomiri. Če ga je treba držati, to naredi in pokaže veterinar.",
+        "wrong": "Kuža se ne zvija nalašč, malo ga je strah. Mirno mu govori in ga nežno božaj."
+      },
+      "vaccine": {
+        "q": "Zdaj dobi cepivo. Hitro je mimo. Kako mu pomagaš?",
+        "options": {
+          "look_away": "Pogledam stran in nič ne rečem",
+          "stroke_treat": "Božam ga, mu govorim in mu potem dam priboljšek",
+          "leave_room": "Grem iz sobe"
+        },
+        "right": "Bravo. Cepivo ga ščiti pred nevarnimi boleznimi, priboljšek pa poskrbi, da si zapomni nekaj lepega.",
+        "wrong": "Kuža te zdaj potrebuje. Bodi ob njem, ga božaj in mu po cepljenju daj priboljšek."
+      },
+      "home": {
+        "q": "Doma sta. Kaj kuža zdaj potrebuje?",
+        "options": {
+          "long_run": "Dolg tek v parku",
+          "bath": "Kopel",
+          "rest_water": "Mir, vodo in počitek v svojem kotičku"
+        },
+        "right": "Tako je. Po cepljenju je kuža lahko malo utrujen, zato potrebuje mir. Jutri bo spet poln energije.",
+        "wrong": "Po cepljenju je kuža lahko utrujen. Danes potrebuje mir, vodo in počitek, igra pride jutri."
+      }
+    },
+    "send": "Končaj obisk",
+    "resultTitle": "Pregled je končan!",
+    "result": {
+      "3": "Kuža je zdrav in cepljen. S tvojo pomočjo je bil obisk čisto miren.",
+      "2": "Kuža je zdrav in cepljen. Naslednjič bo s tvojo pomočjo še lažje.",
+      "1": "Kuža je zdrav in cepljen. Doma še enkrat preberi, kako mu pri veterinarju pomagaš."
+    },
+    "stars_one": "{{count}} od 3 zvezdic",
+    "stars_two": "{{count}} od 3 zvezdic",
+    "stars_few": "{{count}} od 3 zvezdic",
+    "stars_other": "{{count}} od 3 zvezdic",
+    "close": "Zapri",
+    "error": "Ni uspelo. Preveri povezavo in poskusi znova.",
+    "refused": {
+      "pet_away": "Kuža zdaj ne more k veterinarju. Poskusi pozneje.",
+      "already_done": "Ta pregled je že opravljen.",
+      "not_due": "Pregled zdaj ni na vrsti."
+    },
+    "parent": {
+      "title": "Obisk pri veterinarju",
+      "upcoming": "Otrok ga bo lahko opravil od {{date}} naprej (cepljenje in redni pregled).",
+      "due": "Otrok ga lahko opravi zdaj: pripravi kužka, izbere pravi čas in ga pri pregledu pomirja.",
+      "done": "Opravljen: {{count}} od 3 zvezdic.",
+      "missed": "Ni bil opravljen."
+    }
   }
 }
