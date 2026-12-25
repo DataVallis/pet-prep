@@ -998,7 +998,7 @@ flowchart TD
   H -->|budget / balance| BW[wait for the budget · not counted]
   H -->|no_media_generated| VAR[next prompt variant]
   H -->|http / invalid / generation| RT[≤ 2 retries per chain, ≥ 30 min]
-  H -->|nothing left / timed_out| EX[exhausted → item shown without content<br/>+ one Discord alert per run]
+  H -->|nothing left / timed_out| EX[exhausted → item shown without content<br/>+ one Discord alert per run: item, breed, reason, link]
   EX --> SET
   EX -->|M6-W07: 1 day and 3 days later, an owner waits,<br/>worst case fits 5 $ a day| LR[ItemMediaHealer: fresh chain<br/>failed clip check → new key image first]
   LR --> IMG

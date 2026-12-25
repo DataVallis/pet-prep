@@ -4,6 +4,8 @@ use App\Console\Commands\ItemRecheckCommand;
 use App\Enums\LifeStage;
 use App\Enums\Species;
 use App\Events\PetUpdated;
+use App\Filament\Resources\ItemMediaResource;
+use App\Filament\Resources\ItemMediaResource\Pages\ListItemMedia;
 use App\Jobs\SendItemMediaAlert;
 use App\Models\AiSpendLedger;
 use App\Models\AppSettingChange;
@@ -14,6 +16,8 @@ use App\Models\Pet;
 use App\Models\PetItem;
 use App\Models\PetMedia;
 use App\Models\User;
+use App\Services\Alerts\AdminAlert;
+use App\Services\Alerts\DiscordWebhook;
 use App\Services\FalWebhookVerifier;
 use App\Services\Media\FalGateway;
 use App\Services\Media\ItemMediaHealer;
@@ -32,6 +36,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
+use Livewire\Livewire;
 
 /*
 |--------------------------------------------------------------------------
@@ -443,6 +448,55 @@ describe('item clip AI realism check', function () {
             ->and($items->readiness($pet->fresh())['bed'])->toBeTrue()
             ->and($items->payloadFor($pet->fresh()))->not->toHaveKey('bed');
         Queue::assertPushed(SendItemMediaAlert::class, 1);
+    });
+
+    it('the Discord alert names the item, the breed, the reason and links to exactly that row — never the pet or family name (David 2026-12-25)', function () {
+        Queue::fake([SendItemMediaAlert::class]);
+        Cache::forget(ItemMediaService::GIVE_UP_WINDOW_KEY);
+        Cache::forget(ItemMediaService::GIVE_UP_COUNT_KEY);
+        config(['services.discord.alerts_webhook_url' => 'https://discord.example/hook']);
+        ircFakeFal(fn (ItemMedia $row, string $rubric) => $rubric === MediaVisionCheck::RUBRIC_ITEM ? ['item_grounded'] : []);
+        $items = app(ItemMediaService::class);
+        $pet = ircPet('bed', 'dog_bed_round_grey');
+        $pet->forceFill(['name' => 'Skrivnoime'])->save();
+        $items->ensure($pet);
+        ircComplete();
+        $row = ircRow($pet, 'image');
+        expect($row->isExhausted())->toBeTrue();
+
+        $sent = [];
+        $discord = Mockery::mock(DiscordWebhook::class);
+        $discord->shouldReceive('configured')->andReturnTrue();
+        $discord->shouldReceive('send')->andReturnUsing(function (AdminAlert $alert) use (&$sent) {
+            $sent[] = $alert;
+        });
+        (new SendItemMediaAlert)->handle($discord, $items);
+
+        $url = ItemMediaResource::rowUrl($row->id);
+        expect($sent)->toHaveCount(1)
+            ->and($sent[0]->url())->toBe($url)
+            ->and($url)->toStartWith('http')->toContain('/admin/item-media?')
+            ->and($sent[0]->body)->toContain(ItemDesigns::name('dog_bed_round_grey', 'en'))
+            ->toContain('Dobermann')->toContain('pet #'.$pet->id)->toContain('floats above the floor')->toContain("({$url})")
+            ->not->toContain('Skrivnoime')->not->toContain($pet->user->name);
+
+        // Provider failures show their code only: the text can hold a signed URL.
+        $row->forceFill(['error_reason' => 'http_error', 'error' => 'https://v3.fal.media/x?token=abc'])->save();
+        (new SendItemMediaAlert(1, 0, [$row->id]))->handle($discord, $items);
+        expect($sent[1]->body)->toContain('http_error')->not->toContain('token=abc');
+
+        // Remade before the window ended → nothing to say; a job without row numbers still posts its count.
+        $row->forceFill(['exhausted_at' => null])->save();
+        (new SendItemMediaAlert(1, 0, [$row->id]))->handle($discord, $items);
+        expect($sent)->toHaveCount(2);
+        (new SendItemMediaAlert(2, 0))->handle($discord, $items);
+        expect($sent)->toHaveCount(3)->and($sent[2]->title)->toContain('2')->and($sent[2]->url())->toEndWith('/admin/item-media');
+
+        // The link opens a list with only that row.
+        $other = ItemMedia::query()->whereKeyNot($row->id)->firstOrFail();
+        test()->actingAs(User::factory()->create(['role' => 'parent', 'is_superadmin' => true]));
+        Livewire::withQueryParams(['tableFilters' => ['row' => ['id' => $row->id]]])->test(ListItemMedia::class)
+            ->assertCanSeeTableRecords([$row])->assertCanNotSeeTableRecords([$other]);
     });
 
     it('waits for budget before the clip AI check: nothing claimed, paid or shown', function () {
