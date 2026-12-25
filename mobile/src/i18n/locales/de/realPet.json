@@ -117,7 +117,8 @@
     "too_many_reminders": "Bis zu 30 Erinnerungen.",
     "too_many_entries": "Für heute sind das genug Einträge.",
     "title_required": "Geben Sie einen Titel ein.",
-    "subscription_required": "Dafür brauchen Sie ein Abo »Mein echtes Haustier«."
+    "subscription_required": "Dafür brauchen Sie ein Abo »Mein echtes Haustier«.",
+    "phone": "Geben Sie eine Telefonnummer ein, z. B. 01 234 56 78."
   },
   "child": {
     "entry": "Mein echtes Haustier",
@@ -149,5 +150,67 @@
     "terms": "Das Abo verlängert sich automatisch um denselben Zeitraum zum selben Preis, bis Sie es mindestens 24 Stunden vor Ende des Zeitraums kündigen. Kündigen Sie es in den Abo-Einstellungen von App Store oder Google Play.",
     "termsLink": "Nutzungsbedingungen",
     "privacyLink": "Datenschutz"
+  },
+  "vet": {
+    "title": "Tierarzt",
+    "empty": "Tragen Sie Ihre Tierarztpraxis ein, damit Sie sie im Notfall mit einem Tipp anrufen können.",
+    "name": "Name der Praxis",
+    "namePlaceholder": "z. B. Tierarztpraxis",
+    "phone": "Telefon",
+    "add": "Tierarzt hinzufügen",
+    "edit": "Tierarzt bearbeiten",
+    "call": "Anrufen: {{vet}}"
+  },
+  "assistant": {
+    "title": "KI-Assistent",
+    "card": "Fragen Sie zu Gesundheit, Futter oder Verhalten ({{name}}). Sie bekommen eine Antwort und eine Einschätzung, wie dringend es ist.",
+    "open": "Assistenten fragen",
+    "emergencyTitle": "Ist es ein Notfall? Warten Sie nicht auf eine Antwort.",
+    "emergencyBody": "Rufen Sie sofort Ihre Tierarztpraxis oder den nächsten tierärztlichen Notdienst an.",
+    "noVet": "Die Telefonnummer Ihrer Tierarztpraxis können Sie auf der Seite des Haustiers eintragen.",
+    "disclaimer": "Es antwortet eine künstliche Intelligenz. Sie kann sich irren, stellt keine Diagnosen und ersetzt keinen Tierarzt.",
+    "empty": "Beschreiben Sie, was Ihnen auffällt, seit wann, und wie sich {{name}} sonst verhält.",
+    "placeholder": "Frage ({{name}})",
+    "send": "Senden",
+    "quota": "Noch {{left}} von {{limit}} Fragen in diesem Monat",
+    "quotaReached": "Die Fragen für diesen Monat sind aufgebraucht. Neue gibt es am {{date}}. Wenn Sie sich Sorgen machen, rufen Sie Ihre Tierarztpraxis an.",
+    "thinking": "Der Assistent schreibt eine Antwort …",
+    "failed": "Es kam keine Antwort. Wenn Sie sich Sorgen machen, rufen Sie Ihre Tierarztpraxis an.",
+    "askAgain": "Noch einmal fragen",
+    "retry": "Erneut versuchen",
+    "notEmergency": "Kein Notfall, KI trotzdem fragen",
+    "otherParent": "Der andere Elternteil",
+    "byAi": "Antwort der KI",
+    "byRule": "Automatische Warnung",
+    "urgency": {
+      "now": "Sofort zum Tierarzt",
+      "today": "Noch heute zum Tierarzt",
+      "soon": "In den nächsten Tagen zum Tierarzt",
+      "watch": "Zu Hause beobachten",
+      "info": "Kein gesundheitliches Problem"
+    },
+    "consent": {
+      "title": "Bevor Sie fragen",
+      "what": "Damit der Assistent antworten kann, senden wir Ihre Frage, Ihre letzten drei Fragen mit den Antworten und die Daten Ihres Haustiers an KI-Anbieter: Tierart, Name, Rasse, Geschlecht, Geburtsdatum, Gewicht, Gesundheitseinträge und Erinnerungen mit Titeln und Notizen.",
+      "who": "Die Anbieter sind fal, OpenRouter und Google. Sie können die Daten auch außerhalb der EU verarbeiten, zum Beispiel in den USA. Wie lange sie die Daten speichern, regeln ihre eigenen Bedingungen.",
+      "names": "Namen von Personen, Ihre Kontaktdaten und Daten über Ihr Kind fügen wir nicht hinzu. Was Sie selbst in eine Frage, einen Titel oder eine Notiz schreiben, wird aber gesendet; wir entfernen nur E-Mail-Adressen und Telefonnummern. Schreiben Sie deshalb bitte keine Namen von Personen, vor allem nicht von Kindern.",
+      "keep": "Bei uns ist der Chat verschlüsselt und wird nach {{days}} Tagen gelöscht. Die Eltern in Ihrer Familie können ihn sehen, Kinder nicht.",
+      "withdraw": "Ihre Einwilligung ist freiwillig. Sie können sie hier unter »Datenschutz im Chat« jederzeit widerrufen und den Chat löschen.",
+      "accept": "Ich stimme zu"
+    },
+    "privacy": {
+      "title": "Datenschutz im Chat",
+      "body": "Wir löschen Nachrichten nach {{days}} Tagen. Das Löschen des Chats gibt verbrauchte Fragen nicht zurück.",
+      "clear": "Chat löschen",
+      "clearConfirm": "Den gesamten Chat zu diesem Haustier löschen, auch die Fragen des anderen Elternteils? Das kann nicht rückgängig gemacht werden.",
+      "withdraw": "Einwilligung widerrufen"
+    },
+    "errors": {
+      "unavailable": "Der KI-Assistent ist für Ihre Familie nicht eingeschaltet.",
+      "consentRequired": "Bitte stimmen Sie zuerst der Nutzung des Assistenten zu.",
+      "updateApp": "Der Text zur Verwendung Ihrer Daten hat sich geändert. Aktualisieren Sie die App, um den Assistenten zu fragen.",
+      "pending": "Der Assistent beantwortet noch die letzte Frage.",
+      "quota": "Die Fragen für diesen Monat sind aufgebraucht."
+    }
   }
 }

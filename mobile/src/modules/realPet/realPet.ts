@@ -77,6 +77,9 @@ export interface RealPetDetail {
   arrivedOn: string | null;
   /** M6-P04: the parents get push reminders for this pet (health due today, streak). */
   remindersEnabled: boolean;
+  /** M6-A01: the pet's own vet, typed by the parent. */
+  vetName: string | null;
+  vetPhone: string | null;
   today: string;
   tasks: RealPetTask[];
   streakDays: number;
@@ -104,6 +107,8 @@ export interface RealPetList {
   subscription: RealPetSubscription | null;
   /** The store subscription products the server accepts (monthly, yearly). */
   products: string[];
+  /** M6-A01: the AI assistant chat is on for this family (an older server → false). */
+  assistant: boolean;
 }
 
 const ACCESS: readonly RealPetAccess[] = ['preview', 'subscribed', 'lapsed', 'subscription_required'];
@@ -190,9 +195,10 @@ const compact = <T>(items: (T | null)[]): T[] => items.filter((x): x is T => x !
 /** `GET /api/parent/real-pets`. Anything unreadable (older server) → disabled. */
 export function readRealPetList(data: unknown): RealPetList {
   const o = obj(data);
-  if (!o || o.enabled !== true) return { enabled: false, pets: [], access: 'preview', subscription: null, products: [] };
+  if (!o || o.enabled !== true) return { enabled: false, pets: [], access: 'preview', subscription: null, products: [], assistant: false };
   return {
     enabled: true,
+    assistant: o.assistant === true,
     access: ACCESS.includes(o.access as RealPetAccess) ? (o.access as RealPetAccess) : 'preview',
     subscription: subscription(o.subscription),
     products: Array.isArray(o.products) ? o.products.filter((p): p is string => typeof p === 'string' && p !== '') : [],
@@ -225,6 +231,8 @@ export function readRealPetDetail(data: unknown): RealPetDetail | null {
     birthDate: str(p.birth_date),
     arrivedOn: str(p.arrived_on),
     remindersEnabled: p.reminders_enabled !== false,
+    vetName: str(p.vet_name),
+    vetPhone: str(p.vet_phone),
     today: str(p.today) ?? '',
     tasks: compact(list(p.tasks).map(task)),
     streakDays: num(p.streak_days),

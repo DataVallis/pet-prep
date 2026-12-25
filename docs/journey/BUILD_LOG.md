@@ -8,9 +8,18 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-25 — Klepet z asistentom dobi zaslon
+
+**Kaj:** starš v aplikaciji odpre klepet za svojega pravega psa ali muco. Na vrhu je vedno »Je nujno? Ne čakajte na odgovor« z gumbom za klic svojega veterinarja, šele pod njim vprašanja. Vsak odgovor ima oznako, od »Takoj k veterinarju« do »Opazujte doma«. Še izklopljeno za vse.
+**Zakaj je pomembno:** pred prvim vprašanjem starš v celoti vidi, kaj pošljemo in komu, in ga prosimo, naj ne piše imen otrok.
+**Kako povedati:**
+- 👩 *(načrt)* »Asistent vam pove, kako nujno je, in veterinarja pokličete z enim dotikom.«
+
+---
+
 ## 2026-12-25 — Asistent, ki najprej pogleda, ali je nujno
 
-**Kaj:** na strežniku je zgrajen klepet z AI asistentom za pravega psa ali muco (še izklopljen, v aplikaciji ga še ni). Preden vprašanje sploh pride do AI, ga preveri preprosto pravilo za 11 nujnih znakov v treh jezikih. »Pojedel je čokolado« takoj dobi »pokličite veterinarja«.
+**Kaj:** na strežniku je zgrajen klepet z AI asistentom za pravega psa ali muco (še izklopljen). Preden vprašanje sploh pride do AI, ga preveri preprosto pravilo za 11 nujnih znakov v treh jezikih. »Pojedel je čokolado« takoj dobi »pokličite veterinarja«.
 **Zakaj je pomembno:** v sili ne sme odločati model, ki se lahko zmoti ali ne odgovori.
 **Kako povedati:**
 - 👩 *(načrt)* »Vprašate, kar vas skrbi, in izveste, kako nujno je.«
