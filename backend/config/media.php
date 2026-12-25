@@ -574,14 +574,15 @@ return [
         | output `output` + `usage`. Same model as the vision check, so `reasoning` must be on and
         | its tokens count within max_tokens. `usd` = the per-call reservation at the LIST price
         | ($1.50 / 1M in, $7.50 / 1M out; the 50 % discount is announced to end 2027-01-01):
-        | 6 000 in + 1 500 out = $0.02025 → $0.021.
+        | 6 000 in + 1 500 out = $0.02025 → $0.021. Measured 2026-12-25 on 30 real answers (M6-A03):
+        | $0.0049 on average, $0.0085 at most, up to 998 output tokens.
         */
         'text' => [
             'openrouter_assistant' => [
                 'label' => 'Gemini 3.8 Flash via fal OpenRouter (real pet assistant)',
                 'endpoint' => 'openrouter/router',
                 'enabled' => filter_var(env('ASSISTANT_AI_ENABLED', true), FILTER_VALIDATE_BOOL),
-                'verified' => false,
+                'verified' => true,
                 'lab' => false,
                 'source' => 'https://fal.ai/models/openrouter/router/api (2026-12-25)',
                 'pricing' => ['unit' => 'request', 'usd' => 0.021],

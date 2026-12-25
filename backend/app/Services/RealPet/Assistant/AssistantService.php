@@ -116,7 +116,7 @@ class AssistantService
             $question = RealPetAssistantMessage::create($row + ['role' => 'parent', 'status' => 'sent', 'text' => $text, 'not_emergency' => $notEmergency]);
             $answer = RealPetAssistantMessage::create($row + ['role' => 'assistant', 'reply_to_id' => $question->id] + ($signs === []
                 ? ['status' => 'pending', 'usage_month' => $month]
-                : ['status' => 'answered', 'source' => 'rule', 'urgency' => 'now', 'text' => $this->emergencyText($signs, $pet, $locale)]));
+                : ['status' => 'answered', 'source' => 'rule', 'urgency' => $signs === [EmergencySigns::PERSON] ? null : 'now', 'text' => $this->emergencyText($signs, $pet, $locale)]));
 
             return $signs === [] ? $answer->id : null;
         });
@@ -280,9 +280,15 @@ class AssistantService
     /** @param list<string> $signs */
     private function emergencyText(array $signs, RealPet $pet, string $locale): string
     {
+        $person = in_array(EmergencySigns::PERSON, $signs, true) ? __('assistant.person', [], $locale) : null;
+        $signs = array_values(array_diff($signs, [EmergencySigns::PERSON]));
+        if ($signs === []) {
+            return (string) $person;
+        }
         $vet = trim($pet->vet_name.' '.$pet->vet_phone);
 
         return implode(' ', array_filter([
+            $person,
             __('assistant.emergency', ['signs' => implode(', ', array_map(fn (string $s): string => __('assistant.signs.'.$s, [], $locale), $signs))], $locale),
             $pet->vet_phone !== null ? __('assistant.your_vet', ['vet' => $vet], $locale) : null,
             in_array('poison', $signs, true) ? __('assistant.poison', [], $locale) : null,

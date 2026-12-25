@@ -413,7 +413,8 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 - [x] M6-P06 *(20. 12. 2026, aplikacija — JS, pride z OTA; na telefonu še ni preverjeno)* Prenos iz izziva: »Dobili smo …« ob certifikatu (z M6-C06) predizpolni vrsto in pasmo iz virtualnega ljubljenčka in ga poveže (`from_pet_id`); naloge = privzete za vrsto
 - [x] M6-A01 *(25. 12. 2026, strežnik, za stikalom »AI asistent za pravega ljubljenčka« — privzeto izključeno)* AI asistent, klepet (PHASE2_SPEC §7): nujni znaki pred AI, privolitev, mesečna meja, svoj proračun, izvoz in izbris
 - [x] M6-A02 *(25. 12. 2026, aplikacija — JS, pride z OTA; za istim stikalom, na telefonu še ni preverjeno)* AI asistent v aplikaciji (sl / en / de): klepet, privolitev, veterinar ljubljenčka
-- [ ] M6-A03 Preizkus odgovorov s pravim modelom (do 10 $, čaka Davidov da) in povezava z bazo o skrbi
+- [x] M6-A03 *(25. 12. 2026, David odobril do 10 $, porabljeno 0,15 $)* Preizkus odgovorov s pravim modelom: 30 vprašanj v sl / en / de; popravki nujnih znakov, filtra zdravil in ugriza človeka
+- [ ] M6-A03b Povezava asistenta z bazo o skrbi
 - [ ] M6-A04 Telefonska receptorka: starš pokliče (nakup številke čaka Davidov da)
 - [ ] M6-A05 Naročnini 5,99 € in 10,99 € ter dodatnih 10 minut 4,99 € (izdelki v trgovinah + minute na strežniku)
 
