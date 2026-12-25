@@ -24,7 +24,7 @@ const SUMMARY = {
 describe('readChapterSummary / offerableNext', () => {
   it('reads the server summary and offers an available next chapter', () => {
     const s = readChapterSummary(SUMMARY);
-    expect(s).toEqual({ chapter: 1, weeks_total: 12, ended: true, age_frozen: true, next: { chapter: 2, status: 'available', product_id: 'petprep_chapter_2', weeks_total: 8 }, wish: null, reminders_enabled: true, ending: null, vet_checkup: null });
+    expect(s).toEqual({ chapter: 1, weeks_total: 12, ended: true, age_frozen: true, next: { chapter: 2, status: 'available', product_id: 'petprep_chapter_2', weeks_total: 8 }, wish: null, reminders_enabled: true, ending: null, vet_checkup: null, holiday: null });
     expect(offerableNext(s)?.product_id).toBe('petprep_chapter_2');
   });
 

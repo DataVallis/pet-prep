@@ -82,6 +82,7 @@ class ChapterService
         private readonly LifeStageService $lifeStages,
         private readonly ChallengeCertificateService $certificates,
         private readonly VetCheckupService $vetCheckups,
+        private readonly HolidayCareService $holidays,
     ) {}
 
     /**
@@ -167,9 +168,10 @@ class ChapterService
      * never the child's name), `reminders_enabled` = the parent's switch »Opomniki za nova poglavja«.
      *
      * M6-C05: `vet_checkup` = the vet check-up of chapter 2 (`status` upcoming | due | done | missed,
-     * `opens_at`, `stars` 1–3 once done); null in every other chapter.
+     * `opens_at`, `stars` 1–3 once done); null in every other chapter. M6-C04: `holiday` = the
+     * chapter-2 holiday rating (HolidayCareService::chapterSummary()).
      *
-     * @return array{chapter: int, weeks_total: int, started_at: string|null, ends_at: string|null, ended: bool, age_frozen: bool, next: array{chapter: int, status: string, product_id: string|null, weeks_total: int}|null, wish: array{wished_at: string}|null, reminders_enabled: bool, ending: array{choice: 'calm'|'goodbye', goodbye_available: bool, goodbye_until: string|null, changeable: bool}|null, vet_checkup: array{status: 'upcoming'|'due'|'done'|'missed', opens_at: string, stars: int|null}|null}
+     * @return array{chapter: int, weeks_total: int, started_at: string|null, ends_at: string|null, ended: bool, age_frozen: bool, next: array{chapter: int, status: string, product_id: string|null, weeks_total: int}|null, wish: array{wished_at: string}|null, reminders_enabled: bool, ending: array{choice: 'calm'|'goodbye', goodbye_available: bool, goodbye_until: string|null, changeable: bool}|null, vet_checkup: array{status: 'upcoming'|'due'|'done'|'missed', opens_at: string, stars: int|null}|null, holiday: array{status: 'none'|'planned'|'prepared'|'not_prepared', available: bool, starts_on: string|null}|null}
      */
     public function summary(Pet $pet, ?CarbonInterface $now = null): array
     {
@@ -196,6 +198,8 @@ class ChapterService
             'ending' => $this->endingSummary($pet, $now),
             // M6-C05: the vet check-up of chapter 2 (null for every other chapter).
             'vet_checkup' => $this->vetCheckups->parentSummary($pet, $now),
+            // M6-C04: the holiday of chapter 2 — »priprava na dopust« (null for every other chapter).
+            'holiday' => $this->holidays->chapterSummary($pet),
         ];
     }
 

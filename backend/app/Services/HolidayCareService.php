@@ -276,6 +276,34 @@ class HolidayCareService
     }
 
     /**
+     * M6-C04 (CHAPTERS_SPEC §3.3): the holiday of chapter 2 on the parent's chapter card — one
+     * rating »priprava na dopust«. `none` = no holiday in this chapter yet (`available` = the parent
+     * can announce one: the switch is on for the family), `planned` = announced, the care not yet
+     * prepared, `prepared` = the child prepared the care (also once it ran), `not_prepared` = it ran
+     * without preparation. Null for every pet that is not a dog in chapter 2. Never touches the
+     * Care Score: holiday days are hard-stop days.
+     *
+     * @return array{status: 'none'|'planned'|'prepared'|'not_prepared', available: bool, starts_on: string|null}|null
+     */
+    public function chapterSummary(Pet $pet): ?array
+    {
+        if ($pet->chapterNumber() !== 2 || $pet->speciesValue()->value !== 'dog' || $pet->chapter_started_at === null) {
+            return null;
+        }
+        $from = $pet->localDate(CarbonImmutable::instance($pet->chapter_started_at));
+        $holiday = PetHoliday::where('pet_id', $pet->id)->where('status', '!=', HolidayStatus::Cancelled)
+            ->where('starts_on', '>=', $from)->orderByDesc('starts_on')->first();
+        $status = match (true) {
+            $holiday === null => 'none',
+            $holiday->prepared_at !== null => 'prepared',
+            $holiday->status === HolidayStatus::Planned => 'planned',
+            default => 'not_prepared',
+        };
+
+        return ['status' => $status, 'available' => $this->availableFor($pet), 'starts_on' => $holiday?->starts_on];
+    }
+
+    /**
      * The child's card: the planned / running holiday, or one that ended today or yesterday (welcome back).
      *
      * @return array{starts_on: string, ends_on: string, status: 'planned'|'active'|'finished', sitter: 'grandparents'|'neighbour'|'friend'|'pet_hotel'|null, prepared: bool, bag: list<'food'|'bowls'|'leash'|'bed'|'toy'|'vet_number'|'litter'|'carrier'>}|null
