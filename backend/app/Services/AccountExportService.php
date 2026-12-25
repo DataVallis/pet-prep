@@ -108,7 +108,7 @@ class AccountExportService
                 'pets' => [],
                 'real_pets' => [],
                 'real_pet_subscription' => null,
-                'real_pet_assistant' => ['messages' => [], 'consents' => []],
+                'real_pet_assistant' => app(AssistantService::class)->exportFor(null, [$parent->id]),
                 'wish_purchases' => [],
                 'breed_facts' => $this->breedFacts([$parent->id], []),
                 'scores' => ['children' => [], 'pets' => []],

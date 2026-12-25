@@ -2928,9 +2928,9 @@ flowchart TD
   E -- no --> L{answer open? month used up?}
   L -- yes --> R2[422]
   L -- no --> J[AnswerRealPetQuestion<br/>re-check · own budget]
-  J --> AI[text model: pet record + question<br/>no names, contacts, child data]
+  J --> AI[text model: pet record + last exchanges + question<br/>e-mails and phones removed]
   AI --> V{valid JSON?}
-  V -- no / error / 5 min --> X[failed · question given back]
-  V -- medicine amount --> M[replaced: only a vet, at least today]
+  V -- no / error / 5 min --> X[failed · given back only if the call was not paid]
+  V -- medicine advice --> M[replaced: only a vet, at least today]
   V -- ok --> OK[answered + urgency]
 ```

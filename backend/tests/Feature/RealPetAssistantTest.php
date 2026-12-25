@@ -18,6 +18,7 @@ use App\Services\Media\AiSpendGuard;
 use App\Services\RealPet\Assistant\AssistantPrompt;
 use App\Services\RealPet\Assistant\AssistantService;
 use App\Services\RealPet\Assistant\EmergencySigns;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Request;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Carbon;
@@ -94,7 +95,7 @@ describe('access', function () {
         [$parent, , $pet, $child] = raFamily(on: false, consent: false);
         getJson("/api/parent/real-pets/{$pet->id}/assistant")->assertForbidden()->assertJson(['reason' => 'assistant_unavailable']);
         raAsk($pet)->assertForbidden()->assertJson(['reason' => 'assistant_unavailable']);
-        postJson('/api/parent/real-pet-assistant/consent')->assertForbidden();
+        postJson('/api/parent/real-pet-assistant/consent', ['version' => AssistantService::CONSENT_VERSION])->assertForbidden();
         getJson('/api/parent/real-pets')->assertOk()->assertJson(['assistant' => false]);
 
         raSwitch('everyone');
@@ -117,8 +118,11 @@ describe('access', function () {
         raAsk($pet)->assertForbidden()->assertJson(['reason' => 'assistant_consent_required']);
         expect(RealPetAssistantMessage::count())->toBe(0);
 
-        postJson('/api/parent/real-pet-assistant/consent')->assertOk()->assertJson(['accepted' => true]);
-        postJson('/api/parent/real-pet-assistant/consent')->assertOk();
+        postJson('/api/parent/real-pet-assistant/consent')->assertStatus(422);
+        postJson('/api/parent/real-pet-assistant/consent', ['version' => '2026-01-01'])->assertStatus(422)->assertJson(['reason' => 'assistant_consent_outdated']);
+        expect(RealPetAssistantConsent::count())->toBe(0);
+        postJson('/api/parent/real-pet-assistant/consent', ['version' => AssistantService::CONSENT_VERSION])->assertOk()->assertJson(['accepted' => true]);
+        postJson('/api/parent/real-pet-assistant/consent', ['version' => AssistantService::CONSENT_VERSION])->assertOk();
         expect(RealPetAssistantConsent::count())->toBe(1);
         getJson("/api/parent/real-pets/{$pet->id}/assistant")->assertJson(['consent' => ['accepted' => true]]);
 
@@ -161,12 +165,32 @@ describe('answer', function () {
         });
     });
 
-    it('gives the question back when the AI fails or breaks the format', function (string $output, int $status) {
+    it('gives the question back only when the failed call cost nothing', function (string $output, int $status, int $used) {
         [, $family, $pet] = raFamily();
         raFal($output, $status);
         raAsk($pet)->assertCreated()->assertJsonPath('messages.1.status', 'failed')->assertJsonPath('messages.1.text', null);
-        expect(raUsed($family))->toBe(0);
-    })->with([['Just text', 200], ['{"urgency":"maybe","answer":"x"}', 200], ['', 500]]);
+        expect(raUsed($family))->toBe($used);
+    })->with([['Just text', 200, 1], ['{"urgency":"maybe","answer":"x"}', 200, 1], ['', 500, 0]]);
+
+    it('counts a call whose answer got lost on the way', function () {
+        [, $family, $pet] = raFamily();
+        Http::fake(fn () => throw new ConnectionException('cURL error 28: Operation timed out after 45000 milliseconds'));
+        raAsk($pet)->assertCreated()->assertJsonPath('messages.1.status', 'failed');
+        expect(raUsed($family))->toBe(1);
+    });
+
+    it('tells the AI about an emergency from the message before, without the vet', function () {
+        [, , $pet] = raFamily();
+        $pet->update(['vet_name' => 'Ambulanta Taca', 'vet_phone' => '+386 41 555 666']);
+        raFal();
+        raAsk($pet, 'Pojedel je čokolado')->assertJsonPath('messages.1.source', 'rule');
+        raAsk($pet, 'Zdaj je precej nemiren, je to normalno?')->assertJsonPath('messages.3.source', 'ai');
+        Http::assertSent(function (Request $r) {
+            expect($r['prompt'])->toContain('Pojedel je čokolado')->toContain('EMERGENCY WARNING by the app (poison)')->not->toContain('Taca');
+
+            return $r->hasHeader('X-Fal-Store-IO', '0');
+        });
+    });
 
     it('replaces an answer with a dose', function () {
         [, , $pet] = raFamily();
@@ -273,6 +297,17 @@ describe('emergency', function () {
         ['Močno krvavi iz tačke', 'bleeding'], ['Bruha kri', 'bleeding'], ['The wound won\'t stop bleeding', 'bleeding'], ['Er blutet stark', 'bleeding'],
         ['Mislim, da ima vročinski udar', 'heatstroke'], ['He has heatstroke', 'heatstroke'], ['Hitzschlag?', 'heatstroke'],
         ['Ima blede dlesni', 'gum_colour'], ['His gums are pale', 'gum_colour'], ['Das Zahnfleisch ist blass', 'gum_colour'],
+        // Independent review of PR #1916.
+        ['Diha težko', 'breathing'], ['Zelo težko in hitro diha', 'breathing'], ['Er bekommt kaum Luft', 'breathing'], ['Labored breathing', 'breathing'], ['Er hat Atemprobleme', 'breathing'], ['Sie röchelt', 'breathing'], ['Pes hrope', 'breathing'],
+        ['Maček že dva dni ni lulal', 'cannot_pee'], ['Že od včeraj ni uriniral', 'cannot_pee'], ['Maček se napenja v stranišču', 'cannot_pee'], ['Cat straining in the litter box', 'cannot_pee'], ['No urine since yesterday', 'cannot_pee'],
+        ['Dal sem mu ibuprofen', 'poison'], ['Dala sem mu lekadol', 'poison'], ['I gave him ibuprofen', 'poison'], ['Ich habe ihm Ibuprofen gegeben', 'poison'], ['Mačka je obgrizla lilijo', 'poison'], ['She nibbled a lily', 'poison'], ['Sie hat an einer Lilie geknabbert', 'poison'], ['He got into the chocolate', 'poison'], ['Er hat Xylit erwischt', 'poison'], ['Pojedel je polžomor', 'poison'], ['Našel in pojedel je vabo za miši', 'poison'], ['Polizal je hladilno tekočino', 'poison'],
+        ['He ate a sock', 'swallowed_object'], ['Er hat eine Socke gefressen', 'swallowed_object'], ['Pojedel je kost in bruha', 'swallowed_object'],
+        ['Hoče bruhati, pa ne more', 'bloated_belly'], ['Trying to vomit but nothing comes up', 'bloated_belly'], ['He is dry heaving', 'bloated_belly'], ['Er will erbrechen, aber es kommt nichts', 'bloated_belly'], ['Er würgt', 'bloated_belly'],
+        ['Er ist umgekippt', 'collapse'], ['Er ist kollabiert', 'collapse'], ['He will not wake up', 'collapse'], ['Ne more vstati', 'collapse'],
+        ['V blatu je kri', 'bleeding'], ['Blut im Stuhl', 'bleeding'], ['He is throwing up blood', 'bleeding'], ['Bloody diarrhea', 'bleeding'], ['Blutiger Durchfall', 'bleeding'], ['Lula kri', 'bleeding'],
+        ['Pregrel se je', 'heatstroke'],
+        ['His gums look very pale', 'gum_colour'],
+        ['Von einer Schlange gebissen', 'injury'], ['A snake bit him', 'injury'], ['A car hit him', 'injury'], ['Pičil ga je gad', 'injury'], ['Modras ga je ugriznil', 'injury'], ['Bitten by a viper', 'injury'],
     ]);
 
     it('stays quiet for ordinary questions', function (string $text) {
@@ -280,6 +315,8 @@ describe('emergency', function () {
     })->with([
         'Kako pogosto naj krtačim psa?', 'Kdaj je naslednje cepljenje?', 'Kakšna krtača je dobra?', 'Koliko hrane naj dobi mladiček?', 'Ali ga lahko peljem v službo?',
         'How often should I brush him?', 'When is the next vaccination?', 'Which gift can I buy for my dog?', 'Wie oft soll ich sie bürsten?', 'Wann ist die nächste Impfung?',
+        'Should I repeat the medicine next month?', 'He is not pee trained yet', 'Ima trdo dlako, kako naj jo negujem?', 'Belo in črno dlako puli', 'Kaj naj dela na avtobusu?', 'Kako ga navadim na voziček?', 'Do treats help with training?',
+        'Kupil sem mu novo igračo', 'Je dobil cepivo proti steklini?', 'Bekommt er genug Futter?', 'Gegen Zecken: was hilft?', 'Kako dolgo naj spi mladiček?', 'Can he eat carrots?', 'Rad lovi žogo, je to dobro zanj?',
     ]);
 });
 
@@ -294,12 +331,26 @@ it('exports the chat and goes with the pet and the account', function () {
     expect(RealPetAssistantMessage::count())->toBe(0);
 });
 
-it('spots doses and leaves dates alone', function () {
-    expect(AssistantPrompt::hasDose('Dajte 5 mg na kilogram'))->toBeTrue()->and(AssistantPrompt::hasDose('Dajte pol tablete'))->toBeTrue()
-        ->and(AssistantPrompt::hasDose('Give half a tablet'))->toBeTrue()->and(AssistantPrompt::hasDose('Tehta 12 kg, krtačite 2-krat na teden.'))->toBeFalse()
-        ->and(AssistantPrompt::redact('14. 12. 2026 in 2026-12-14'))->toBe('14. 12. 2026 in 2026-12-14')
-        ->and(AssistantPrompt::redact('+386 41 123 456'))->toBe('[phone]');
-});
+it('spots medicine advice', function (string $answer) {
+    expect(AssistantPrompt::breaksMedicineRule($answer))->toBeTrue();
+})->with([
+    'Dajte 5 mg na kilogram', 'Dajte pol tablete', 'Give half a tablet', 'Dajte mu dve tableti', 'Two tablets a day', 'Zwei Tabletten täglich', 'Give a quarter tablet', 'Dajte četrt tablete',
+    'Dajte 1 ml sirupa', 'Dajte 0,5 g zdravila', 'Kanite 5 kapljic v uho', 'Dajte mu paracetamol.', 'Give him ibuprofen', 'Geben Sie ihm Aspirin',
+]);
+
+it('lets ordinary advice through', function (string $answer) {
+    expect(AssistantPrompt::breaksMedicineRule($answer))->toBeFalse();
+})->with([
+    'Tehta 12 kg, krtačite 2-krat na teden.', 'Dajte mu 200 g briketov na dan.', 'Na dan popije okoli 50 ml vode na kilogram.', 'Nikoli mu ne dajte ibuprofena.', 'Never give him paracetamol.', 'Paracetamol ist für Katzen giftig.',
+    'O zdravilih odloči veterinar. Vsak dan naj hodi 2 uri.',
+]);
+
+it('removes contacts and leaves dates alone', function (string $text, string $clean) {
+    expect(AssistantPrompt::redact($text))->toBe($clean);
+})->with([
+    ['14. 12. 2026 in 2026-12-14', '14. 12. 2026 in 2026-12-14'], ['Cepljen 2026-12-01 10:00', 'Cepljen 2026-12-01 10:00'], ['1.12.2026 5 kg', '1.12.2026 5 kg'],
+    ['+386 41 123 456', '[phone]'], ['Kliči 041/123-456 ali a.b@c.si', 'Kliči [phone] ali [e-mail]'],
+]);
 
 function raSwitch(string $mode): void
 {

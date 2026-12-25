@@ -90,6 +90,8 @@ This document describes all environment variables used by the PetPrep production
 | `AI_MONTHLY_BUDGET_USD` | Optional | No | Cap on estimated fal.ai spend per month — default only, overridden in `/admin → AI budget` (M4-07b) | `50` |
 | `ASSISTANT_DAILY_USD` / `ASSISTANT_MONTHLY_USD` | Optional | No | Own cap of the real pet's AI assistant for all families together (M6-A01), apart from the media budget; over it questions are given back unanswered. `0` = no AI answers | `2` / `20` |
 | `ASSISTANT_MONTHLY_MESSAGES` / `ASSISTANT_RETENTION_DAYS` | Optional | No | Questions per family and month / days until messages are deleted (M6-A01) | `100` / `90` |
+| `ASSISTANT_AI_ENABLED` | Optional | No | `false` stops the assistant's AI calls (the fixed emergency rule keeps working) | `true` |
+| `ASSISTANT_PROFILE` / `ASSISTANT_MODEL` | Optional | No | Text profile from `config/media.php` (`profiles.text`) and its OpenRouter model id | `openrouter_assistant` / `google/gemini-3.8-flash` |
 | `AI_BUDGET_TIMEZONE` | Optional | No | Day / month boundary for the caps (operations clock) | `UTC` |
 | `AI_REFERENCE_IMAGE_PROFILE` | Optional | No | Image profile from `config/media.php` for new pets' reference image (David 2026-10-05: Nano Banana Pro). **Remove the line** from an old `/opt/petprep/.env` that still says `flux_schnell` — an unknown key falls back to the default with an error log; the deploy preflight warns about non-default values | `nano_banana_pro` |
 | `AI_STATE_VIDEO_PROFILE` | Optional | No | Video profile for the pet state videos (M4-03; David 2026-10-05: Kling 3.0 Pro, 5 s, no audio). `kling_v16_legacy` no longer exists (falls back to the default + error log) | `kling_v3_pro` |

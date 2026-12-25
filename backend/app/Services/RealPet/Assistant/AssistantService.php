@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\Log;
  *  - No question leaves the server without the parent's own running consent (CONSENT_VERSION).
  *  - Emergency words get a fixed answer at once: no AI, no cost, not counted.
  *  - One question at a time per pet; `monthly_messages` per family and family month; a failed
- *    answer is given back. The counter is its own row, so deleting the chat never refills it.
+ *    answer is given back unless its AI call was paid. The counter is its own row, so deleting the chat never refills it.
  *  - The AI call runs in a queued job against its own budget (AiSpendPurpose::Assistant).
  */
 class AssistantService
@@ -61,8 +61,16 @@ class AssistantService
         return RealPetAssistantConsent::where('user_id', $parent->id)->where('version', self::CONSENT_VERSION)->whereNull('revoked_at')->exists();
     }
 
-    public function giveConsent(User $parent): void
+    /**
+     * @param  string  $version  of the text the parent saw
+     *
+     * @throws RealPetException another version is current now
+     */
+    public function giveConsent(User $parent, string $version = self::CONSENT_VERSION): void
     {
+        if ($version !== self::CONSENT_VERSION) {
+            throw new RealPetException('assistant_consent_outdated', 'The consent text has changed. Show the current one.');
+        }
         DB::transaction(function () use ($parent): void {
             User::whereKey($parent->id)->lockForUpdate()->first();
             if (! $this->hasConsent($parent)) {
@@ -131,7 +139,7 @@ class AssistantService
 
         // The switch, the subscription or the consent may have changed since the question.
         if ($answer->question === null || $parent === null || ! $this->enabledFor($family) || ! $this->access->canWrite($family) || ! $this->hasConsent($parent)) {
-            $this->fail($answer, 'not_allowed');
+            $this->fail($answer, 'not_allowed', giveBack: true);
 
             return;
         }
@@ -145,7 +153,8 @@ class AssistantService
         } catch (AiCallException $e) {
             // Never the question or the answer in a log.
             Log::warning('Real pet assistant: no answer', ['reason' => $e->reason->value]);
-            $this->fail($answer, $e->reason->value);
+            // Sent but the answer got lost: the call is paid, so it counts (else one family could drain the shared budget).
+            $this->fail($answer, $e->reason->value, giveBack: ! $e->outcomeUnknown);
 
             return;
         }
@@ -153,12 +162,12 @@ class AssistantService
         $result = AssistantPrompt::parse(is_string($call['body']['output'] ?? null) ? $call['body']['output'] : '');
         if ($result === null) {
             Log::warning('Real pet assistant: the answer was not the agreed JSON');
-            $this->fail($answer, 'invalid_response');
+            $this->fail($answer, 'invalid_response', giveBack: false);
 
             return;
         }
-        if (AssistantPrompt::hasDose($result['answer'])) {
-            Log::warning('Real pet assistant: an answer with a medicine amount was replaced');
+        if (AssistantPrompt::breaksMedicineRule($result['answer'])) {
+            Log::warning('Real pet assistant: an answer with medicine advice was replaced');
             $result = [
                 'urgency' => in_array($result['urgency'], ['now', 'today'], true) ? $result['urgency'] : 'today',
                 'answer' => __('assistant.medicine', [], $answer->locale),
@@ -171,13 +180,13 @@ class AssistantService
         ]);
     }
 
-    /** Fail an answer once and give the question back to the family's month. */
-    public function fail(RealPetAssistantMessage $answer, string $reason): void
+    /** Fail an answer once; the question goes back to the family's month only when the AI call cost nothing. */
+    public function fail(RealPetAssistantMessage $answer, string $reason, bool $giveBack): void
     {
-        DB::transaction(function () use ($answer, $reason): void {
+        DB::transaction(function () use ($answer, $reason, $giveBack): void {
             $failed = RealPetAssistantMessage::whereKey($answer->id)->whereIn('status', ['pending', 'running'])
                 ->update(['status' => 'failed', 'failure' => mb_substr($reason, 0, 32), 'updated_at' => now()]);
-            if ($failed === 1 && $answer->usage_month !== null) {
+            if ($failed === 1 && $giveBack && $answer->usage_month !== null) {
                 DB::table('real_pet_assistant_usage')->where('family_id', $answer->realPet->family_id)
                     ->where('month', $answer->usage_month)->where('messages', '>', 0)->decrement('messages');
             }
@@ -188,8 +197,9 @@ class AssistantService
     {
         RealPetAssistantMessage::with('realPet')->whereIn('status', ['pending', 'running'])
             ->when($petId !== null, fn ($q) => $q->where('real_pet_id', $petId))
-            ->where('created_at', '<', now()->subMinutes(self::STALE_MINUTES))
-            ->limit(500)->get()->each(fn (RealPetAssistantMessage $m) => $this->fail($m, 'timed_out'));
+            // updated_at = asked (pending) or claimed (running: the call may be paid, so it counts).
+            ->where('updated_at', '<', now()->subMinutes(self::STALE_MINUTES))
+            ->limit(500)->get()->each(fn (RealPetAssistantMessage $m) => $this->fail($m, 'timed_out', giveBack: $m->status === 'pending'));
     }
 
     /** Delete the pet's whole chat; the month's counter stays. An answer on its way is dropped. */
@@ -238,13 +248,14 @@ class AssistantService
     /**
      * Data export (GDPR art. 15 / 20): the family's chats and its parents' consents.
      *
+     * @param  Family|null  $family  null = a parent without a family: only their own messages
      * @param  list<int>  $parentIds
      * @return array{messages: list<array<string, mixed>>, consents: list<array<string, mixed>>}
      */
-    public function exportFor(Family $family, array $parentIds): array
+    public function exportFor(?Family $family, array $parentIds): array
     {
         return [
-            'messages' => $this->familyMessages($family)->orderBy('id')->get()->map(fn (RealPetAssistantMessage $m): array => [
+            'messages' => ($family === null ? RealPetAssistantMessage::whereIn('user_id', $parentIds) : $this->familyMessages($family))->orderBy('id')->get()->map(fn (RealPetAssistantMessage $m): array => [
                 'real_pet_id' => $m->real_pet_id, 'user_id' => $m->user_id, 'role' => $m->role, 'status' => $m->status, 'text' => $m->text,
                 'urgency' => $m->urgency, 'source' => $m->source, 'created_at' => $m->created_at?->toIso8601String(),
             ])->values()->all(),

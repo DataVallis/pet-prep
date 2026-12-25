@@ -2993,7 +2993,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * The parent agrees that the pet's record and the questions go to the AI provider
+         * The parent agrees that the pet's record and the questions go to the AI provider. `version` =
+         *     the text they saw (`consent.version` of the chat); another one → 422 `assistant_consent_outdated`
          * @description POST /api/parent/real-pet-assistant/consent
          */
         post: operations["realPetAssistant.consent"];
@@ -4417,6 +4418,13 @@ export interface components {
         PrepareHolidayRequest: {
             sitter: components["schemas"]["HolidaySitter"];
             packed: string[];
+        };
+        /**
+         * RealPetAssistantConsentRequest
+         * @description POST /api/parent/real-pet-assistant/consent (M6-A01): the version of the text the parent saw.
+         */
+        RealPetAssistantConsentRequest: {
+            version: string;
         };
         /**
          * RealPetEntryRequest
@@ -40604,7 +40612,11 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RealPetAssistantConsentRequest"];
+            };
+        };
         responses: {
             200: {
                 headers: {
@@ -40615,28 +40627,12 @@ export interface operations {
                         accepted: boolean;
                         /** @constant */
                         version: "2026-12-25";
-                    };
+                    } | string;
                 };
             };
             401: components["responses"]["AuthenticationException"];
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        /** @constant */
-                        message: "The AI assistant is not available for your family yet.";
-                        /** @constant */
-                        reason: "assistant_unavailable";
-                    } | {
-                        /** @constant */
-                        message: "Parents only.";
-                        /** @constant */
-                        reason: "forbidden";
-                    };
-                };
-            };
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
         };
     };
     "realPetAssistant.withdraw": {

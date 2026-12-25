@@ -10,7 +10,7 @@ use Throwable;
 
 /**
  * The AI answer to a parent's question about the real pet (M6-A01). One try: a call costs money,
- * and a failed answer gives the question back, so the parent simply asks again.
+ * so the parent asks again (an unpaid failure gives the question back).
  */
 class AnswerRealPetQuestion implements ShouldQueue
 {
@@ -34,7 +34,7 @@ class AnswerRealPetQuestion implements ShouldQueue
     {
         $answer = RealPetAssistantMessage::with('realPet')->find($this->answerId);
         if ($answer !== null) {
-            app(AssistantService::class)->fail($answer, 'error');
+            app(AssistantService::class)->fail($answer, 'error', giveBack: $answer->status === 'pending');
         }
     }
 }

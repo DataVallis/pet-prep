@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Exceptions\RealPetException;
 use App\Http\Requests\AskRealPetAssistantRequest;
+use App\Http\Requests\RealPetAssistantConsentRequest;
 use App\Models\Family;
 use App\Models\RealPet;
 use App\Models\User;
@@ -75,11 +76,12 @@ class RealPetAssistantController extends Controller
     }
 
     /**
-     * The parent agrees that the pet's record and the questions go to the AI provider.
+     * The parent agrees that the pet's record and the questions go to the AI provider. `version` =
+     * the text they saw (`consent.version` of the chat); another one → 422 `assistant_consent_outdated`.
      *
      * POST /api/parent/real-pet-assistant/consent
      */
-    public function consent(Request $request): JsonResponse
+    public function consent(RealPetAssistantConsentRequest $request): JsonResponse
     {
         $parent = $this->parent($request);
         if ($parent === null) {
@@ -88,7 +90,11 @@ class RealPetAssistantController extends Controller
         if (! $this->assistant->enabledFor($this->family($parent))) {
             return self::unavailable();
         }
-        $this->assistant->giveConsent($parent);
+        try {
+            $this->assistant->giveConsent($parent, (string) $request->validated('version'));
+        } catch (RealPetException $e) {
+            return response()->json($e->body(), $e->status);
+        }
 
         return response()->json(['accepted' => true, 'version' => AssistantService::CONSENT_VERSION]);
     }

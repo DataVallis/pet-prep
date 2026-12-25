@@ -71,7 +71,9 @@ class FalGateway
         $started = hrtime(true);
 
         try {
-            $response = $this->http()->timeout($timeoutSeconds)->post(self::SYNC_BASE_URL.'/'.$profile->endpoint, $input);
+            // M6-A01: fal keeps inputs and outputs for 90 days by default; a parent's question must not stay there.
+            $http = $purpose === AiSpendPurpose::Assistant ? $this->http()->withHeaders(['X-Fal-Store-IO' => '0']) : $this->http();
+            $response = $http->timeout($timeoutSeconds)->post(self::SYNC_BASE_URL.'/'.$profile->endpoint, $input);
         } catch (Throwable $e) {
             throw $this->transportFailure($e, $entry, $profile);
         }
