@@ -1041,6 +1041,7 @@ describe('treats wait for their clip', function () {
 
     it('QA #1139 M1: a second buyer on a given-up look chain gets ONE fresh chain — and a second give-up alerts again', function () {
         Queue::fake([SendItemMediaAlert::class]);
+        config(['media.item_media.heal_daily_usd' => 0]); // later rounds (ItemMediaHealer) off: the purchase path alone
         $look = imLook();
         [$parent, $child, $pet] = imFamily($look);
         imRedeem($parent, $pet, 'petprep_wish_treats_10')->assertOk();
@@ -1053,7 +1054,7 @@ describe('treats wait for their clip', function () {
         // Alerts about the treat row (the catalogue pictures of this test time out on their own).
         $treatAlerts = fn () => Queue::pushed(SendItemMediaAlert::class, fn ($job) => $job->locked === 1)->count();
         expect($row->fresh()->exhausted_at)->not->toBeNull()->and(imFalSubmits('image'))->toHaveCount(2)->and($treatAlerts())->toBe(1);
-        // The scheduler alone never touches a given-up chain.
+        // With the later rounds off the scheduler alone never touches a given-up chain.
         $this->travel(1)->days();
         artisan('media:item-media')->assertSuccessful();
         expect(imFalSubmits('image'))->toHaveCount(2);
@@ -1172,12 +1173,12 @@ describe('treats wait for their clip', function () {
             ->and($posts()[0])->toContain('1 pet(s)')->toContain('more than 2 h')
             ->and($posts()[0])->not->toContain((string) $parent->email)->not->toContain('secret-token');
 
-        // QA #1139 m3: with locked rows the give-up alert asks for action and never says »no admin action needed«.
+        // QA #1139 m3: with locked rows the give-up alert says what stays locked and never says »no admin action needed«.
         app()->call([new SendItemMediaAlert(3, 1), 'handle']);
         app()->call([new SendItemMediaAlert(2, 0), 'handle']);
-        expect($posts()[1])->toContain('ACTION NEEDED for 1 of them')->toContain('The other 2 belong to durable items')
+        expect($posts()[1])->toContain('1 of them belong to treats')->toContain('again automatically 1 and 3 days later')->toContain('The other 2 belong to durable items')
             ->and($posts()[1])->not->toContain('no admin action needed')
-            ->and($posts()[2])->toContain('no admin action needed')->not->toContain('ACTION NEEDED');
+            ->and($posts()[2])->toContain('no admin action needed')->not->toContain('belong to treats');
     });
 
     it('QA #1139 m6: an empty pack is not regenerated at a new stage and does not count as locked; a new pack brings it back', function () {

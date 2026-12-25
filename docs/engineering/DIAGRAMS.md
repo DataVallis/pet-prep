@@ -1000,6 +1000,9 @@ flowchart TD
   H -->|http / invalid / generation| RT[≤ 2 retries per chain, ≥ 30 min]
   H -->|nothing left / timed_out| EX[exhausted → item shown without content<br/>+ one Discord alert per run]
   EX --> SET
+  EX -->|M6-W07: 1 day and 3 days later, an owner waits,<br/>worst case fits 5 $ a day| LR[ItemMediaHealer: fresh chain<br/>failed clip check → new key image first]
+  LR --> IMG
+  LR -->|clip alone: other bowls clip fine / image approved / not a check failure| CLIP
 ```
 
 ## 6. Data model (core)
@@ -2104,7 +2107,7 @@ flowchart TD
   CA -->|pass| SHOWN[stored · shown · settle]
   CA -->|fail: object floats / pasted / too small, retries left| RK[key image flagged + regenerated<br/>clip pending, quality_retries + 1] --> K
   CA -->|fail: anatomy / motion / artefacts, retries left| RC[new clip from the same key image<br/>calmer variant per try: bed 0 → 1 »perfectly still« → 2 most static] --> CC
-  CA -->|fail, no retries left · bed / bowls / toys| GU[given up AT ONCE 2026-11-19: last passed key image shown as the picture, no clip<br/>media_ready true · one counting Discord alert per 15 min · no review wait]
+  CA -->|fail, no retries left · bed / bowls / toys| GU[given up AT ONCE 2026-11-19: last passed key image shown as the picture, no clip<br/>media_ready true · one counting Discord alert per 15 min · no review wait<br/>2026-12-24: later rounds after 1 and 3 days, ItemMediaHealer]
   CA -->|fail, no retries left · treats| NR[»Needs review« → heal after 30 min: treats stay locked]
   CMD[media:item-recheck — dry run unless --run] --> SEL[READY key images + clips never decided by the current rubric]
   SEL --> RCH{vision check, trigger recheck}

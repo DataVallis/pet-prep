@@ -259,6 +259,8 @@ function rgSeed(): array
     $itemImageId = rgInsert('item_media', ['scope' => 'pet', 'pet_id' => $pet->id, 'item_key' => 'treats', 'design' => 'dog_treats', 'kind' => 'image', 'status' => 'pending']);
     // David 2026-11-04: the still check of an item file (→ item_media).
     rgInsert('item_media_quality_checks', ['item_media_id' => $itemImageId, 'generation' => 1, 'trigger' => 'pipeline', 'status' => 'decided', 'ai_status' => 'passed', 'ai_cost_usd' => 0.003, 'verdict' => 'pass']);
+    // David 2026-12-24: a later round of a given-up item file (→ item_media).
+    rgInsert('item_media_heal_rounds', ['key_image_id' => $itemImageId, 'kind' => 'image', 'source_path' => 'x.jpg', 'estimated_cost_usd' => 2.55, 'created_at' => $now]);
     rgInsert('item_media_notices', ['pet_id' => $pet->id, 'item_key' => 'treats', 'design' => 'dog_treats', 'life_stage' => '', 'outcome' => 'no_media', 'created_at' => $now]);
     // M2-01d: a finished challenge (certificate row) goes with the game data.
     rgInsert('challenge_certificates', [

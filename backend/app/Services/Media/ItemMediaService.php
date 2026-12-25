@@ -17,6 +17,7 @@ use App\Jobs\SendTreatsWaitingAlert;
 use App\Jobs\StoreItemMedia;
 use App\Models\AiSpendLedger;
 use App\Models\ItemMedia;
+use App\Models\ItemMediaHealRound;
 use App\Models\ItemMediaNotice;
 use App\Models\Pet;
 use App\Models\PetItem;
@@ -75,7 +76,8 @@ use Illuminate\Support\Facades\URL;
  * click is ever needed for a durable item; /admin can Regenerate a row or »Generate missing« for
  * a pet. ACTION items (treats — {@see ACTION_ITEMS}, David 2026-11-15) are the exception: their
  * action is disabled until the clip exists ({@see actionReady()}), so an exhausted treat chain
- * keeps »Priboljšek« locked (the treats stay on the pet) until the admin regenerates it.
+ * keeps »Priboljšek« locked (the treats stay on the pet) until a later round
+ * (ItemMediaHealer, David 2026-12-24: 1 and 3 days later, daily cap) or the admin regenerates it.
  *
  * Quality check (David 2026-11-04, StillQualityService): a downloaded catalogue picture / key
  * image (stills mode on) or clip (clip mode on) is a CANDIDATE (`candidate_path`) until its check
@@ -97,7 +99,7 @@ class ItemMediaService
      * clip does not exist yet is disabled (»se pripravlja«) — never usable without its animation.
      * Such an item is never »shown without its content« once the recovery gave up: it stays
      * WAITING (the action stays locked, the bought treats stay on the pet) until its clip is there
-     * — the next automatic chain (a new picture / stage) or the admin's Regenerate / »Approve
+     * — the next automatic chain (a new picture / stage), a later round (ItemMediaHealer) or the admin's Regenerate / »Approve
      * anyway« after the Discord alert. Durable items have no action of their own (bed, bowls, toys
      * only dress a scene that works without them), so they keep the fallback.
      */
@@ -905,6 +907,23 @@ class ItemMediaService
         return [$breedKey, $traits, (int) ($dna['seed'] ?? $pet->id), $image, $pet->id];
     }
 
+    /** A later round (ItemMediaHealer) was started for this key image / clip and its current animal picture. */
+    public function inHealRound(ItemMedia $row): bool
+    {
+        $image = $row->isClip() ? $this->siblingImage($row) : $row;
+
+        return $image !== null && ! $image->isPicture() && ItemMediaHealRound::of($image)->exists();
+    }
+
+    /**
+     * May this chain make one more file after a failed check? In a later round the provider retries
+     * (`auto_retries`) count too: the round was reserved for 1 + maxRetries() generations per file.
+     */
+    public function hasTriesLeft(ItemMedia $row): bool
+    {
+        return $row->quality_retries + ($this->inHealRound($row) ? $row->auto_retries : 0) < StillQualityService::maxRetries();
+    }
+
     /** The key image row of a clip row (its start frame), null when missing. */
     public function keyImageOf(ItemMedia $clip): ?ItemMedia
     {
@@ -930,7 +949,9 @@ class ItemMediaService
     {
         $image = $this->siblingImage($clip);
         if ($image === null || ! $image->isReady() || ! $image->isShown() || $image->quality === PetMedia::QUALITY_APPROVED
-            || (! $freshChain && $image->quality_retries >= StillQualityService::maxRetries())) {
+            || (! $freshChain && $image->quality_retries >= StillQualityService::maxRetries())
+            // A later round keeps the picture it has: only the clip is tried again (QA #1905).
+            || (! $freshChain && $this->inHealRound($clip))) {
             return false;
         }
 
@@ -1002,6 +1023,31 @@ class ItemMediaService
             $state = $this->statesFor($pet)[$row->item_key] ?? null;
             if ($state !== null && $state['content_key'] === $row->design
                 && in_array($row->id, [$state['image']?->id, $state['clip']?->id, $state['drink_clip']?->id], true)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Is this given-up key image / clip what an active owner's pet lacks NOW (its current picture and
+     * design; an ACTION item only while it is in use)? ItemMediaHealer spends only on those.
+     */
+    public function givenUpForAnOwner(ItemMedia $row): bool
+    {
+        foreach ($this->petsOf($row) as $pet) {
+            if ($pet->is_game_over || ! $this->actionInUse($pet, (string) $row->item_key)) {
+                continue;
+            }
+            $state = $this->statesFor($pet)[$row->item_key] ?? null;
+            if ($state === null || $state['content_key'] !== $row->design) {
+                continue;
+            }
+            // A given-up drinking clip never changes the item's outcome, so it is not `given_up_row`.
+            $drinkMissing = $row->isDrinkClip() && $row->isExhausted() && $this->clipsEnabled()
+                && $state['image'] !== null && $state['drink_clip'] === null && $row->target_path === $state['image']->storage_path;
+            if ($state['given_up_row']?->id === $row->id || $drinkMissing) {
                 return true;
             }
         }
@@ -1332,7 +1378,7 @@ class ItemMediaService
     }
 
     /**
-     * David 2026-11-19 (»ne naslednji dan ne poskusi ponovno«): a DURABLE item's key image / clip (bed,
+     * David 2026-11-19 (a later round follows since 2026-12-24 — ItemMediaHealer): a DURABLE item's key image / clip (bed,
      * bowls, toys — not treats, not catalogue pictures) whose candidate failed its check after every
      * automatic try. No »Needs review« wait, no admin step: the chain is given up AT ONCE (exhausted +
      * alerted, candidate kept for an optional »Approve anyway«), so statesFor() makes the item a
@@ -1702,6 +1748,12 @@ class ItemMediaService
 
                     if ($row->completed_at !== null && $row->completed_at->gt($dueBefore)) {
                         continue; // too early for the next try
+                    }
+
+                    if (! $row->isPicture() && $this->inHealRound($row) && ! $this->hasTriesLeft($row)) {
+                        $exhausted[] = $row; // the round's reserved tries are used up
+
+                        continue;
                     }
 
                     $noMedia = is_string($row->error) && str_contains($row->error, PetMedia::FAL_NO_MEDIA_GENERATED);

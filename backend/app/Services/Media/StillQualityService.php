@@ -637,7 +637,7 @@ class StillQualityService
             return $this->items->promoteCandidate($fresh, $candidate, PetMedia::QUALITY_SHADOW_FAILED, $check->reason) ? 'promoted' : 'skipped';
         }
 
-        if ($fresh->quality_retries < self::maxRetries()) {
+        if ($this->items->hasTriesLeft($fresh)) {
             // David 2026-11-19: the clip check found the OBJECT wrong (floating / pasted / too small) —
             // that comes from its start frame: the key image is regenerated, the clip follows it.
             if ($fresh->isClip() && self::placementFailed($check) && $this->items->regenerateKeyImageOf($fresh, $candidate, (string) $check->reason)) {

@@ -242,6 +242,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 - Independent QA (separate thread): no blockers; its major finding fixed (a fal error in the retry gave a clip a second quality regeneration).
 - Debt: if the retry itself fails at fal, a brand new slot has no clip until the next retry (as in enforce). A clip served because the cap was reached is not remade later by itself (button or `media:quality-check --recheck --regenerate`). Next: merge after 27. 12. (launch freeze), deploy, §1b.41.
 
+### 2026-12-24 (thread session, opus, `claude/project-thread-yyu24u`, M6-W07 failed »Želje« media heal themselves)
+- David does not want to repair failed item pictures / clips by hand for ~140 breeds. New `ItemMediaHealer` in `media:item-media`: given-up content gets a fresh round after 1 and 3 days (new key image first when a clip failed its check), worst case ≤ 5 $ a day (`AI_ITEM_HEAL_DAILY_USD`), treats included. Replaces the 2026-11-19 and 2026-11-15 »no later retry« rules. PR #1903 covers pet clips only; the two do not share a cap.
+- David confirmed on the card (»Da, popravlja naj sam«, 24. 12.). Merge after 27. 12. and after one QA round (AI cost).
+- Not verified: how often a later round succeeds in production. With the 5 $ cap 1 or 2 items a day get a round (worst case ≈ 1.9 $, bowls ≈ 3.3 $). QA round done 24. 12.: a round could lose a working picture and pass its reserved cost, both fixed with tests.
+
 ### 2026-12-24 (thread session, opus, `claude/project-thread-dqbvjj`, M6-S21 visible store badges on the website)
 - David hardly noticed where to download the app. Website PR #822: official App Store / Google Play badges (15 languages, `public/badges/`) in the header, home hero (smaller headline, badges on the first screen), bottom bar and at the top of every page's footer. Files come from npm `@rewilok/app-store-badges` 0.1.3; a new language needs both.
 - David topped up fal.ai (249.88 $) and set the AI budget caps to 150 / 700 $. Apple approved the German texts of all 7 in-app purchases (David's e-mail, 24 December).
