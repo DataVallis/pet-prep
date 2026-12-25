@@ -1412,7 +1412,7 @@ class ItemMediaService
             ]) === 1;
 
         if ($done) {
-            self::countGiveUp();
+            self::countGiveUp($row);
             foreach ($this->petsOf($row) as $pet) {
                 $this->settle($pet);
             }
@@ -1424,15 +1424,19 @@ class ItemMediaService
     /** Cache keys + window of the aggregated durable-item give-up alert (like StillQualityService::countAlert). */
     public const GIVE_UP_COUNT_KEY = 'item-media-give-up:count';
 
+    public const GIVE_UP_ROW_KEY = 'item-media-give-up:row:';
+
     public const GIVE_UP_WINDOW_KEY = 'item-media-give-up:window';
 
     public const GIVE_UP_WINDOW_MINUTES = 15;
 
     /** Count one given-up durable item row; the first of a window queues ONE SendItemMediaAlert for its end. */
-    public static function countGiveUp(): void
+    public static function countGiveUp(ItemMedia $row): void
     {
         Cache::add(self::GIVE_UP_COUNT_KEY, 0, now()->addDay());
-        Cache::increment(self::GIVE_UP_COUNT_KEY);
+        $n = (int) Cache::increment(self::GIVE_UP_COUNT_KEY);
+        // The increment is atomic, so every row of the window has its own key (the alert names them).
+        Cache::put(self::GIVE_UP_ROW_KEY.$n, $row->id, now()->addDay());
 
         if (Cache::add(self::GIVE_UP_WINDOW_KEY, true, now()->addMinutes(self::GIVE_UP_WINDOW_MINUTES + 5))) {
             SendItemMediaAlert::dispatch()->delay(now()->addMinutes(self::GIVE_UP_WINDOW_MINUTES));
@@ -1445,6 +1449,21 @@ class ItemMediaService
         Cache::forget(self::GIVE_UP_WINDOW_KEY);
 
         return (int) Cache::pull(self::GIVE_UP_COUNT_KEY, 0);
+    }
+
+    /**
+     * The rows of the window whose count was just taken.
+     *
+     * @return list<int>
+     */
+    public static function takeGiveUpRows(int $count): array
+    {
+        $ids = [];
+        for ($n = 1; $n <= $count; $n++) {
+            $ids[] = (int) Cache::pull(self::GIVE_UP_ROW_KEY.$n, 0);
+        }
+
+        return array_values(array_unique(array_filter($ids)));
     }
 
     /** Record the verdict of a stored file (media:still-check); an approved file stays approved. */
@@ -1714,7 +1733,7 @@ class ItemMediaService
      *  - `no_media_generated` → the next prompt variant (≥ RETRY_AFTER minutes later), none left → exhausted;
      *  - http_error / invalid_response / generation_failed → ≤ MAX_AUTO_RETRIES per chain, then exhausted;
      *  - anything else (timed_out, …) → exhausted.
-     * Exhausted rows get ONE Discord alert per run (counts only); their pets are told (fallback) —
+     * Exhausted rows get ONE Discord alert per run (item, breed, reason, link — no names); their pets are told (fallback) —
      * except ACTION items (treats, David 2026-11-15): those stay locked (»se pripravlja«) and the
      * alert says how many need the admin's Regenerate.
      *
@@ -1781,16 +1800,20 @@ class ItemMediaService
 
         if (! $dryRun && $exhausted !== []) {
             $marked = 0;
+            $markedIds = [];
             $locked = 0; // rows of ACTION items: their action stays disabled until an admin regenerates
             foreach ($exhausted as $row) {
                 $done = ItemMedia::query()->whereKey($row->id)->where('status', ItemMedia::STATUS_FAILED)->whereNull('exhausted_at')
                     ->update(['exhausted_at' => now(), 'alerted_at' => now()]);
                 $marked += $done;
+                if ($done === 1) {
+                    $markedIds[] = (int) $row->id;
+                }
                 $locked += $done === 1 && $this->locksAnAction($row) ? 1 : 0;
             }
             if ($marked > 0) {
                 Log::warning('ItemMediaService: item media recovery exhausted — durable items shown without their content, action items (treats) stay locked', ['count' => $marked, 'locked' => $locked]);
-                SendItemMediaAlert::dispatch($marked, $locked);
+                SendItemMediaAlert::dispatch($marked, $locked, $markedIds);
             }
             foreach ($exhausted as $row) {
                 if ($row->isPicture()) {

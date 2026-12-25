@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Services\Media\ItemMediaService;
 use App\Services\Media\MediaProfiles;
 use App\Services\Media\StillQualityService;
+use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -70,10 +71,21 @@ class ItemMediaResource extends Resource
         ItemMedia::KIND_DRINK_CLIP => 'drinking clip (bowls)',
     ];
 
+    /** The list showing only this row (absolute; works outside a request, e.g. in a queued alert). */
+    public static function rowUrl(int $id): string
+    {
+        return self::getUrl('index', ['tableFilters' => ['row' => ['id' => $id]]], panel: 'admin');
+    }
+
     public static function table(Table $table): Table
     {
         return self::configure($table)
             ->filters([
+                // David 2026-12-25: the Discord alert links to exactly one row (rowUrl()).
+                Tables\Filters\Filter::make('row')
+                    ->form([TextInput::make('id')->label('Row number')->numeric()])
+                    ->query(fn ($query, array $data) => $query->when(filled($data['id'] ?? null), fn ($q) => $q->whereKey((int) $data['id'])))
+                    ->indicateUsing(fn (array $data): ?string => filled($data['id'] ?? null) ? 'Row '.(int) $data['id'] : null),
                 Tables\Filters\SelectFilter::make('scope')->options([
                     ItemMedia::SCOPE_CATALOGUE => 'Catalogue picture',
                     ItemMedia::SCOPE_LOOK => 'Shared look',
