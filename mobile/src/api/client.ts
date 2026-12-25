@@ -1806,9 +1806,6 @@ export const api = {
   /** M6-C03: the switch »Opomniki za nova poglavja« (answers the chapter card). */
   setChapterReminders: (petId: number, enabled: boolean) =>
     apiRequest<ChapterSummaryResponse>(`/api/parent/pets/${petId}/chapters/reminders`, { method: 'PUT', body: { enabled } }),
-  /** M6-C07: how chapter 3 »Starost« ends — `calm` (»Mirna starost«) or `goodbye` (»Slovo«); answers the chapter card. */
-  setChapterEnding: (petId: number, ending: 'calm' | 'goodbye') =>
-    apiRequest<ChapterSummaryResponse>(`/api/parent/pets/${petId}/chapters/ending`, { method: 'PUT', body: { ending } }),
   /** M6-C03: the child's card for the next chapter (`status` ask | wished | none). */
   getChildChapterWish: () => apiRequest<ChildChapterWishResponse>('/api/child/pet/chapter-wish'),
   sendChapterWish: () => apiRequest<SendChapterWishResponse>('/api/child/pet/chapter-wish', { method: 'POST' }),

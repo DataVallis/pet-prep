@@ -53,17 +53,17 @@ Izziv postane zgodba v poglavjih; vsako poglavje je samostojen enkraten nakup za
 |---|---|---|
 | **1 — Mladiček** | Današnji 12-tedenski izziv (nespremenjen). | 49,99 € |
 | **2 — »Najstnik«** (8 tednov) | Nov izziv s svojim koncem in **novim certifikatom**: puberteta, trma, šolanje, prvo dopustovanje z varstvom (kdo skrbi za psa, ko družina odpotuje), obisk pri veterinarju. | ~19,99 €, enkratno |
-| **3 — »Starost«** (6 tednov) | Pes se stara, pride bolezen, otrok se nauči tudi slovesa (slovo samo, če ga izbere starš). | predlog 14,99 €; paket 2 + 3 29,99 € |
+| **3 — »Starost«** (6 tednov) | Pes se postara, skrb se prilagodi; konec je vedno »mirna starost« — brez bolezni in slovesa (David 25. 12. 2026). | predlog 14,99 €; paket 2 + 3 29,99 € |
 
 **Podrobna specifikacija (osnutek, 5. 12. 2026): [`CHAPTERS_SPEC.md`](../product/CHAPTERS_SPEC.md)** — pravila, certifikati, mediji, varovala in odprta vprašanja O1–O7 s priporočili.
 
 **Previdnost (David: »treba je biti previden«):**
 - **Poglavje 2 — kastracije ni** (David 5. 12. 2026, O2: v igri ni mladičkov, zato nima pomena); obisk pri veterinarju je cepljenje in pregled.
-- **Poglavje 3 — bolezen in slovo** je čustveno močno: oblikovati zelo previdno (varnost otroka, strokovni pregled vsebine — npr. otroški psiholog / veterinar), **starš ima nadzor** (vklop, predogled, možnost izpustiti slovo), nobenega presenečenja otroka in nobene krivde (slovo ni kazen za slabo skrb). Pravila igre za smrt v izzivu (PRODUCT_SPEC) ostanejo ločena.
+- **Poglavje 3 — mirna starost:** David je 25. 12. 2026 odločil, da poglavje 3 nima bolezni ne slovesa; pes živi naprej. Zato strokovni pregled vsebine ni več pogoj za objavo. Pravila igre za konec izziva (PRODUCT_SPEC) ostanejo ločena.
 
-**Povezava z AI mediji:** mediji se že danes ustvarjajo lenobno, enkrat na pasmo + barvo + življenjsko fazo, ko jo prvi ljubljenček doseže (B8). Plačano poglavje financira medije svoje faze in svojih novih prizorov (dopust, veterinar, bolezen …). Po koncu poglavja se ljubljenček ne stara v novo fazo, dokler ni kupljeno naslednje poglavje (David 5. 12. 2026, O1); otrok lahko staršu pošlje željo (CHAPTERS_SPEC §2a).
+**Povezava z AI mediji:** mediji se že danes ustvarjajo lenobno, enkrat na pasmo + barvo + življenjsko fazo, ko jo prvi ljubljenček doseže (B8). Plačano poglavje financira medije svoje faze in svojih novih prizorov (dopust, veterinar, skrb za starejšega psa …). Po koncu poglavja se ljubljenček ne stara v novo fazo, dokler ni kupljeno naslednje poglavje (David 5. 12. 2026, O1); otrok lahko staršu pošlje željo (CHAPTERS_SPEC §2a).
 
-**Pred gradnjo:** specifikacija poglavja 2 (pravila, certifikat, mediji, cena, obnašanje pri brezplačnem mešančku), Davidove odločitve o občutljivih temah; za poglavje 3 posebej še strokovni pregled vsebine. Velja splošno pravilo medijev (PRODUCT_SPEC §10.1).
+**Pred gradnjo:** specifikacija poglavja 2 (pravila, certifikat, mediji, cena, obnašanje pri brezplačnem mešančku), Davidove odločitve o občutljivih temah; za poglavje 3 strokovni pregled ni več potreben (brez bolezni in slovesa, David 25. 12. 2026). Velja splošno pravilo medijev (PRODUCT_SPEC §10.1).
 
 ### Poglavja in Faza 2 skupaj (*načrt*, David 5. 12. 2026: »toppp ja«)
 

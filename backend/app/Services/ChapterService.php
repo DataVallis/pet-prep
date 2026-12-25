@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Enums\ChallengeCreditRevokeReason;
-use App\Enums\ChapterEnding;
 use App\Enums\LifeStage;
 use App\Enums\PetPlan;
 use App\Events\PetUpdated;
@@ -56,14 +55,11 @@ class ChapterService
     public const CHAPTER_DAYS = [1 => 84, 2 => 56, 3 => 42];
 
     /**
-     * The last chapter there is (M6-C07: chapter 3 »Starost«). Chapter 3 has its own admin switch
-     * (`chapter_3`, AppSettingsService::chapterThreeEnabledForFamily) because it goes public only
-     * after the expert review (§7).
+     * The last chapter there is (M6-C07: chapter 3 »Starost«, which always ends in »Mirna starost« —
+     * no illness, no goodbye; David 2026-12-25). Chapter 3 has its own admin switch (`chapter_3`,
+     * AppSettingsService::chapterThreeEnabledForFamily).
      */
     public const LAST_BUYABLE_CHAPTER = 3;
-
-    /** Days into chapter 3 until which the parent may still switch the ending to »Slovo« (§4.4: »do 5. tedna«). */
-    public const GOODBYE_CHOICE_DAYS = 35;
 
     /**
      * The age freeze comes this long after a chapter's end on the absolute clock, so the last
@@ -160,12 +156,10 @@ class ChapterService
      * game_over | refunded | last_chapter | no_stage_data (chapter 3: the breed has no senior stage
      * data) | unavailable (switch off for this family — chapter 3 has its own switch).
      *
-     * M6-C07: `ending` = the parent's choice of how chapter 3 ends (endingSummary()).
-     *
      * M6-C03: `wish` = the open wish of a child for the next chapter (`{wished_at}`, null when none —
      * never the child's name), `reminders_enabled` = the parent's switch »Opomniki za nova poglavja«.
      *
-     * @return array{chapter: int, weeks_total: int, started_at: string|null, ends_at: string|null, ended: bool, age_frozen: bool, next: array{chapter: int, status: string, product_id: string|null, weeks_total: int}|null, wish: array{wished_at: string}|null, reminders_enabled: bool, ending: array{choice: 'calm'|'goodbye', goodbye_available: bool, goodbye_until: string|null, changeable: bool}|null}
+     * @return array{chapter: int, weeks_total: int, started_at: string|null, ends_at: string|null, ended: bool, age_frozen: bool, next: array{chapter: int, status: string, product_id: string|null, weeks_total: int}|null, wish: array{wished_at: string}|null, reminders_enabled: bool}
      */
     public function summary(Pet $pet, ?CarbonInterface $now = null): array
     {
@@ -189,90 +183,7 @@ class ChapterService
             ],
             'wish' => $pet->chapter_wish_at === null ? null : ['wished_at' => CarbonImmutable::instance($pet->chapter_wish_at)->utc()->toIso8601String()],
             'reminders_enabled' => ! $pet->chapter_reminders_off,
-            'ending' => $this->endingSummary($pet, $now),
         ];
-    }
-
-    /**
-     * M6-C07 (§4.4): the parent's ending choice of chapter 3 — shown once chapter 2 runs or later
-     * (null before, and for a pet chapter 3 is not for). `goodbye_available` = the ending »Slovo«
-     * may be picked at all (expert review, admin switch); `goodbye_until` = the last instant it can
-     * still be picked (day 35 of chapter 3; null before chapter 3 starts); `changeable` = false
-     * once chapter 3 is over.
-     *
-     * @return array{choice: 'calm'|'goodbye', goodbye_available: bool, goodbye_until: string|null, changeable: bool}|null
-     */
-    public function endingSummary(Pet $pet, ?CarbonInterface $now = null): ?array
-    {
-        if ($pet->chapterNumber() < 2 || ! $pet->isDog()) {
-            return null;
-        }
-        // QA #1865: only a family chapter 3 is open for (or a pet already in it) ever hears of the
-        // ending — the »Slovo« flag alone must never reach other chapter-2 families.
-        $family = $pet->relationLoaded('family') ? $pet->family : Family::find($pet->family_id);
-        if ($pet->chapterNumber() !== 3 && ! $this->settings->chapterThreeEnabledForFamily($family)) {
-            return null;
-        }
-        $now = CarbonImmutable::instance($now ?? now())->utc();
-        $until = $this->goodbyeChoiceUntil($pet);
-        $endsAt = $pet->chapterNumber() === 3 ? $pet->chapterEndAt() : null;
-
-        return [
-            'choice' => ($pet->chapter_ending ?? ChapterEnding::Calm)->value,
-            'goodbye_available' => $this->settings->chapterThreeGoodbyeEnabled(),
-            'goodbye_until' => $until?->toIso8601String(),
-            'changeable' => ! ($endsAt !== null && $endsAt->lessThanOrEqualTo($now)) && $pet->chapter_revoked_at === null,
-        ];
-    }
-
-    /** The last instant the ending »Slovo« can still be picked (null = chapter 3 not started yet). */
-    private function goodbyeChoiceUntil(Pet $pet): ?CarbonImmutable
-    {
-        if ($pet->chapterNumber() !== 3 || $pet->chapter_started_at === null) {
-            return null;
-        }
-
-        return CarbonImmutable::instance($pet->chapter_started_at)->utc()->addDays(self::GOODBYE_CHOICE_DAYS);
-    }
-
-    /**
-     * M6-C07 (§4.4, O5): the parent picks how chapter 3 ends. »Mirna starost« (calm) can always be
-     * picked until the chapter is over (the parent may switch back »do zadnjega dne«); »Slovo«
-     * (goodbye) only while the expert review allows it (admin switch) and until day 35 of chapter 3.
-     *
-     * @throws ChapterException not_available (a pet chapter 3 is not for), goodbye_unavailable,
-     *                          goodbye_too_late, chapter_over (all 422)
-     */
-    public function chooseEnding(Pet $pet, User $parent, ChapterEnding $ending, ?CarbonInterface $now = null): Pet
-    {
-        $now = CarbonImmutable::instance($now ?? now())->startOfSecond()->utc();
-
-        return DB::transaction(function () use ($pet, $parent, $ending, $now): Pet {
-            $locked = Pet::whereKey($pet->id)->lockForUpdate()->firstOrFail();
-            $summary = $this->endingSummary($locked, $now);
-            if ($summary === null) {
-                throw new ChapterException('not_available', 'The ending can be chosen once chapter 2 has started.');
-            }
-            if (! $summary['changeable']) {
-                throw new ChapterException('chapter_over', 'Chapter 3 is over; its ending can no longer change.');
-            }
-            if ($ending === ChapterEnding::Goodbye && $locked->chapter_ending !== ChapterEnding::Goodbye) {
-                if (! $summary['goodbye_available']) {
-                    throw new ChapterException('goodbye_unavailable', 'The ending »Slovo« cannot be chosen yet.');
-                }
-                $until = $this->goodbyeChoiceUntil($locked);
-                if ($until !== null && $now->greaterThan($until)) {
-                    throw new ChapterException('goodbye_too_late', 'The ending »Slovo« can be chosen only until week 5 of chapter 3.');
-                }
-            }
-
-            if ($locked->chapter_ending !== $ending) {
-                $locked->forceFill(['chapter_ending' => $ending, 'chapter_ending_set_at' => $now])->save();
-                Log::info('Chapter 3 ending chosen', ['pet_id' => $locked->id, 'ending' => $ending->value, 'parent_id' => $parent->id]);
-            }
-
-            return $locked;
-        });
     }
 
     /**
