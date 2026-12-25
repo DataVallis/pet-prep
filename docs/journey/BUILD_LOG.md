@@ -8,6 +8,7 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-25 — Asistent, ki najprej pogleda, ali je nujno
 
 **Kaj:** na strežniku je zgrajen klepet z AI asistentom za pravega psa ali muco (še izklopljen, v aplikaciji ga še ni). Preden vprašanje sploh pride do AI, ga preveri preprosto pravilo za 11 nujnih znakov v treh jezikih. »Pojedel je čokolado« takoj dobi »pokličite veterinarja«.
@@ -17,6 +18,13 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 - 🛠 »Najpomembnejši del našega AI asistenta ni AI.«
 
 ---
+=======
+## 2026-12-25 — Poglavje 3 ostane mirno
+
+**Kaj:** poglavje 3 »Starost« se vedno konča z »mirno starostjo«: kuža se postara, skrb se prilagodi, na koncu je certifikat in kuža živi naprej. Bolezni in slovesa ni. Možnost »Slovo« smo odstranili iz aplikacije in strežnika.
+**Zakaj je pomembno:** otrok se nauči skrbi za starejšega psa brez žalosti, ki je ne bi mogli odgovorno voditi brez strokovnjakov. Poglavje 3 zato lahko gre v javnost brez dolgega strokovnega pregleda.
+**Kako povedati:** staršem: »Zadnje poglavje je nežno: kuža se postara, a ostane z vami.« Vlagateljem: zadnje poglavje je pripravljeno na prodajo brez dodatnega tveganja za vsebino.
+>>>>>>> origin/main
 
 ## 2026-12-25 — Mačka, skledi in nevidna voda
 

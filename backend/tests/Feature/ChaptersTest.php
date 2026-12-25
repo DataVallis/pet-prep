@@ -3,7 +3,6 @@
 use App\Enums\CareRefusal;
 use App\Enums\CertificateOutcome;
 use App\Enums\CertificateReason;
-use App\Enums\ChapterEnding;
 use App\Enums\ChaptersMode;
 use App\Enums\LifeStage;
 use App\Enums\PetPhaseClip;
@@ -43,6 +42,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Random\Engine\Xoshiro256StarStar;
@@ -688,9 +688,9 @@ describe('M6-C03 — the child\'s wish for the next chapter', function () {
 const CHAP3_START = '2027-03-20 10:00:00';
 const CHAP3_END = '2027-05-01 10:00:00';
 
-function chapThreeSwitch(string $mode = 'everyone', bool $goodbye = false): void
+function chapThreeSwitch(string $mode = 'everyone'): void
 {
-    DB::table('app_settings')->updateOrInsert(['key' => AppSettingsService::CHAPTER_THREE_KEY], ['value' => json_encode(['mode' => $mode, 'test_parent_ids' => [], 'goodbye' => $goodbye]), 'created_at' => now(), 'updated_at' => now()]);
+    DB::table('app_settings')->updateOrInsert(['key' => AppSettingsService::CHAPTER_THREE_KEY], ['value' => json_encode(['mode' => $mode, 'test_parent_ids' => []]), 'created_at' => now(), 'updated_at' => now()]);
     Cache::flush();
 }
 
@@ -717,10 +717,10 @@ function chapFinishChapterTwo(): array
 }
 
 /** Chapter 3 started at CHAP3_START. */
-function chapStartChapterThree(bool $goodbye = false): array
+function chapStartChapterThree(): array
 {
     [$parent, $child, $pet] = chapFinishChapterTwo();
-    chapThreeSwitch(goodbye: $goodbye);
+    chapThreeSwitch();
     chapAt(CHAP3_START);
     chapBuy($parent, 'tx-ch3', 'petprep_chapter_3');
     app(ChapterService::class)->start($pet->fresh(), $parent, 'petprep_chapter_3', 'tx-ch3');
@@ -736,7 +736,7 @@ describe('M6-C07 — chapter 3 »Starost«', function () {
         expect($chapters->offerStatus($pet->fresh()))->toBe('unavailable');
 
         chapThreeSwitch('test_families');
-        app(AppSettingsService::class)->updateChapterThree(User::factory()->parent()->create(), ChaptersMode::TestFamilies, [$parent->id], false);
+        app(AppSettingsService::class)->updateChapterThree(User::factory()->parent()->create(), ChaptersMode::TestFamilies, [$parent->id]);
         Cache::flush();
         expect($chapters->offerStatus($pet->fresh()))->toBe('available');
 
@@ -748,10 +748,7 @@ describe('M6-C07 — chapter 3 »Starost«', function () {
             ->assertJsonPath('next.status', 'available')
             ->assertJsonPath('next.product_id', 'petprep_chapter_3')
             ->assertJsonPath('next.weeks_total', 6)
-            ->assertJsonPath('ending.choice', 'calm')
-            ->assertJsonPath('ending.goodbye_available', false)
-            ->assertJsonPath('ending.goodbye_until', null)
-            ->assertJsonPath('ending.changeable', true);
+            ->assertJsonMissingPath('ending');
     });
 
     it('starts with a time skip to the senior stage and queues its media at the purchase', function () {
@@ -768,8 +765,7 @@ describe('M6-C07 — chapter 3 »Starost«', function () {
             ->assertJsonPath('status', 'started')
             ->assertJsonPath('chapter.chapter', 3)
             ->assertJsonPath('chapter.weeks_total', 6)
-            ->assertJsonPath('chapter.next', null)
-            ->assertJsonPath('chapter.ending.goodbye_until', '2027-04-24T10:00:00+00:00');
+            ->assertJsonPath('chapter.next', null);
 
         $pet = $pet->fresh();
         expect($pet->chapter)->toBe(3)
@@ -820,53 +816,16 @@ describe('M6-C07 — chapter 3 »Starost«', function () {
         }
     });
 
-    it('lets the parent choose the ending: »Slovo« only once the review opened it and until week 5', function () {
-        [$parent, , $pet] = chapFamily();
-        actingAsRole($parent);
-        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'calm'])
-            ->assertStatus(422)->assertJsonPath('reason', 'not_available');
-        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'sad'])->assertStatus(422);
-
-        [$parent, , $pet] = chapStartChapterThree();
-        app('auth')->forgetGuards();
-        actingAsRole($parent);
-        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'goodbye'])
-            ->assertStatus(422)->assertJsonPath('reason', 'goodbye_unavailable');
-
-        chapThreeSwitch(goodbye: true);
-        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'goodbye'])
-            ->assertOk()->assertJsonPath('ending.choice', 'goodbye')->assertJsonPath('ending.goodbye_available', true);
-        expect($pet->fresh()->chapter_ending)->toBe(ChapterEnding::Goodbye);
-
-        // Back to »Mirna starost« at any time until the end; »Slovo« again only until day 35.
-        chapAt('2027-04-25 10:00:00');
-        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'calm'])->assertOk()->assertJsonPath('ending.choice', 'calm');
-        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'goodbye'])
-            ->assertStatus(422)->assertJsonPath('reason', 'goodbye_too_late');
-
-        chapAt('2027-05-02 10:00:00');
-        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'calm'])
-            ->assertStatus(422)->assertJsonPath('reason', 'chapter_over');
-
-        app('auth')->forgetGuards();
-        actingAsRole(User::factory()->parent()->create());
-        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'calm'])->assertNotFound();
-    });
-
-    it('the »Slovo« flag reaches only families chapter 3 is open for', function () {
+    it('always ends in »Mirna starost«: no ending choice, an old »Slovo« flag is ignored', function () {
+        // David 2026-12-25: no illness, no goodbye — the M6-C07a ending choice is gone.
         [$parent, , $pet] = chapFinishChapterTwo();
-        $tester = User::factory()->parent()->create();
-        app(AppSettingsService::class)->updateChapterThree($tester, ChaptersMode::TestFamilies, [$tester->id], true);
+        DB::table('app_settings')->updateOrInsert(['key' => AppSettingsService::CHAPTER_THREE_KEY], ['value' => json_encode(['mode' => 'everyone', 'test_parent_ids' => [], 'goodbye' => true]), 'created_at' => now(), 'updated_at' => now()]);
         Cache::flush();
-        chapAt('2027-03-10 10:00:00');
-        expect(app(ChapterService::class)->summary($pet->fresh())['ending'])->toBeNull();
+        expect(app(AppSettingsService::class)->storedChapterThree(fresh: true))->toBe(['mode' => ChaptersMode::Everyone, 'test_parent_ids' => []])
+            ->and(app(ChapterService::class)->summary($pet->fresh()))->not->toHaveKey('ending')
+            ->and(Schema::hasColumn('pets', 'chapter_ending'))->toBeFalse();
         actingAsRole($parent);
-        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'goodbye'])
-            ->assertStatus(422)->assertJsonPath('reason', 'not_available');
-
-        app(AppSettingsService::class)->updateChapterThree($tester, ChaptersMode::TestFamilies, [$tester->id, $parent->id], true);
-        Cache::flush();
-        expect(app(ChapterService::class)->summary($pet->fresh())['ending']['goodbye_available'])->toBeTrue();
+        putJson("/api/parent/pets/{$pet->id}/chapters/ending", ['ending' => 'goodbye'])->assertNotFound();
     });
 
     it('names chapter 3 in the parent\'s wish push', function () {
@@ -875,19 +834,19 @@ describe('M6-C07 — chapter 3 »Starost«', function () {
             ->and(PushCopy::body(PushType::ChapterWish, null, PushNotification::AUDIENCE_PARENT, 'en'))->toContain('Teenager');
     });
 
-    it('the admin saves the chapter-3 switch with »Slovo« and audits it', function () {
+    it('the admin saves the chapter-3 switch and audits it', function () {
         $admin = User::factory()->create(['role' => 'parent', 'is_superadmin' => true]);
         $tester = User::factory()->parent()->create();
         $this->actingAs($admin);
 
         Livewire\Livewire::test(FeatureSwitches::class)
-            ->assertFormSet(['chapter_three_mode' => 'off', 'chapter_three_goodbye' => false])
-            ->fillForm(['chapter_three_mode' => 'test_families', 'chapter_three_test_parent_ids' => [(string) $tester->id], 'chapter_three_goodbye' => true])
+            ->assertFormSet(['chapter_three_mode' => 'off'])
+            ->fillForm(['chapter_three_mode' => 'test_families', 'chapter_three_test_parent_ids' => [(string) $tester->id]])
             ->call('save')
             ->assertHasNoFormErrors();
 
         expect(app(AppSettingsService::class)->storedChapterThree(fresh: true))
-            ->toBe(['mode' => ChaptersMode::TestFamilies, 'test_parent_ids' => [$tester->id], 'goodbye' => true])
+            ->toBe(['mode' => ChaptersMode::TestFamilies, 'test_parent_ids' => [$tester->id]])
             ->and(AppSettingChange::where('key', AppSettingsService::CHAPTER_THREE_KEY)->count())->toBe(1);
         $this->get('/admin/feature-switches')->assertOk()->assertSee('Chapter 3');
     });

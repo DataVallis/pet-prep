@@ -107,7 +107,6 @@ class FeatureSwitches extends Page implements HasForms
             'chapters_test_parent_ids' => array_map('strval', $settings->storedChapters(fresh: true)['test_parent_ids']),
             'chapter_three_mode' => $settings->storedChapterThree(fresh: true)['mode']->value,
             'chapter_three_test_parent_ids' => array_map('strval', $settings->storedChapterThree(fresh: true)['test_parent_ids']),
-            'chapter_three_goodbye' => $settings->storedChapterThree(fresh: true)['goodbye'],
             'real_pet_mode' => $settings->storedRealPet(fresh: true)['mode']->value,
             'real_pet_test_parent_ids' => array_map('strval', $settings->storedRealPet(fresh: true)['test_parent_ids']),
             'real_pet_subscription_required' => $settings->storedRealPet(fresh: true)['subscription_required'],
@@ -193,8 +192,8 @@ class FeatureSwitches extends Page implements HasForms
                             ->hiddenLabel()
                             ->content(new HtmlString(__('admin.features.chapters_help'))),
                     ]),
-                // M6-C07 (CHAPTERS_SPEC §4): chapter 3 »Starost« — offer + start, its own switch (expert
-                // review §7 first), default off; `goodbye` = the ending »Slovo« may be picked.
+                // M6-C07 (CHAPTERS_SPEC §4): chapter 3 »Starost« — offer + start, its own switch,
+                // default off. It always ends in »Mirna starost« (no goodbye, David 2026-12-25).
                 Section::make(__('admin.features.chapter_three_section'))
                     ->description(__('admin.features.chapter_three_description'))
                     ->schema([
@@ -212,9 +211,6 @@ class FeatureSwitches extends Page implements HasForms
                             ->getOptionLabelsUsing(fn (array $values): array => self::parentLabels($values))
                             ->required(fn (Get $get): bool => $get('chapter_three_mode') === ChaptersMode::TestFamilies->value)
                             ->helperText(__('admin.features.test_parents_help')),
-                        Toggle::make('chapter_three_goodbye')
-                            ->label(__('admin.features.chapter_three_goodbye'))
-                            ->helperText(__('admin.features.chapter_three_goodbye_help')),
                         Placeholder::make('chapter_three_help')
                             ->hiddenLabel()
                             ->content(new HtmlString(__('admin.features.chapter_three_help'))),
@@ -443,7 +439,6 @@ class FeatureSwitches extends Page implements HasForms
         $chapterThreeIds = array_values($data['chapter_three_test_parent_ids'] ?? []);
         $newChapterThreeIds = array_values(array_unique(array_map('intval', $chapterThreeIds)));
         sort($newChapterThreeIds);
-        $chapterThreeGoodbye = (bool) ($data['chapter_three_goodbye'] ?? false);
         $storedChapterThree = $settings->storedChapterThree(fresh: true);
         $realPetMode = RealPetMode::tryFrom((string) ($data['real_pet_mode'] ?? '')) ?? RealPetMode::Off;
         /** @var list<int|string> $realPetIds */
@@ -505,8 +500,8 @@ class FeatureSwitches extends Page implements HasForms
             if ($chaptersMode !== $storedChapters['mode'] || $newChaptersIds !== $storedChapters['test_parent_ids']) {
                 $settings->updateChapters($this->admin(), $chaptersMode, $chaptersIds);
             }
-            if ($chapterThreeMode !== $storedChapterThree['mode'] || $newChapterThreeIds !== $storedChapterThree['test_parent_ids'] || $chapterThreeGoodbye !== $storedChapterThree['goodbye']) {
-                $settings->updateChapterThree($this->admin(), $chapterThreeMode, $chapterThreeIds, $chapterThreeGoodbye);
+            if ($chapterThreeMode !== $storedChapterThree['mode'] || $newChapterThreeIds !== $storedChapterThree['test_parent_ids']) {
+                $settings->updateChapterThree($this->admin(), $chapterThreeMode, $chapterThreeIds);
             }
             if ($realPetMode !== $storedRealPet['mode'] || $newRealPetIds !== $storedRealPet['test_parent_ids']
                 || $realPetPaywall !== $storedRealPet['subscription_required']) {
