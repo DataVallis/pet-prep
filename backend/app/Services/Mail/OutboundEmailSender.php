@@ -189,8 +189,9 @@ class OutboundEmailSender
                     $headers->addTextHeader('List-Unsubscribe-Post', 'List-Unsubscribe=One-Click');
                 }
                 // The logo travels inside the e-mail (cid), so it shows even where remote images are blocked.
+                // On a mint plate: Apple Mail turns the white card dark but leaves images as they are.
                 $logoUrl = (string) config('shop.branding.logo_url');
-                $logoFile = resource_path('email/petprep-wordmark-320.png');
+                $logoFile = resource_path('email/petprep-logo-plate-552.png');
                 if ($logoUrl !== '' && str_contains($html, $logoUrl) && is_file($logoFile)) {
                     $cid = $m->embedData((string) file_get_contents($logoFile), 'petprep.png', 'image/png');
                     $m->getSymfonyMessage()->html(str_replace($logoUrl, $cid, $html));

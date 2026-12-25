@@ -221,6 +221,12 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-25 (thread session, opus, `claude/project-thread-tsffgf`, M6-S20 first real service e-mail)
+- First e-mail (`child_inactive`, Suki) reached David through Apple's relay. Correct: last care 23. 12. 15:01, minus 12 h at the vet, sent at 8:10 (window from 8:00). It was English because the parent's stored phone language was most likely wrong (cause fixed in #1906, live after this e-mail went out).
+- Fixed: the logo of every e-mail (service, account, shop) was graphite on dark in a dark-mode inbox, now on a mint plate; `/admin` → E-pošta names the kinds `email_verification` and `password_reset` (test E10 covers every kind).
+- Known: the embedded logo makes Apple Mail show a paper clip; kept (David 17. 11.: the logo must always show). Not verified: the new logo on a phone; the language of the next e-mail.
+- Next: David switches »Sistemski maili staršem« to *Vsi* (§1b.40).
+
 ### 2026-12-24 (thread session, opus, `claude/project-thread-tmic1a`, fix: false alert for an expired video link)
 - **Report (David):** two `PetMediaError` alerts from iOS 4.2.2 at 17:23–17:24. **1) `state:idle src=remote stage=refetch link=-53m` (403):** the app came back with a payload older than the link's 60–90 min, the view refetches a fresh link by itself; no `cooldown` report followed. This expected step is no longer reported (`isHandledExpiry`); a fresh link that fails too still is. Playback itself is unchanged. JS only → next OTA.
 - **2) `state:hungry src=local stage=stalled player=paused`:** iOS paused the loop, the stall watchdog called `play()` after 3 s. One case in 7 days, cause unknown, nothing changed. **Not verified:** either case on a device. Next: look again if `stalled` repeats.

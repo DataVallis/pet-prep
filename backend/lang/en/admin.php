@@ -801,7 +801,7 @@ return [
         'emails' => 'E-mails', 'events' => 'Stripe events', 'open_stripe' => 'Open in Stripe', 'buyer_orders' => 'All orders of this buyer',
         'show_code' => 'Show code', 'show_code_note' => 'Every look at a code is logged (who, when).', 'send_again' => 'Send the e-mail again',
         'send_again_done' => 'The e-mail is queued.', 'no_email' => 'The order has no buyer e-mail.', 'change_email' => 'Change e-mail and send',
-        'new_email' => 'New e-mail address', 'products' => ['gift_voucher' => 'Gift voucher', 'promise_kit' => 'Promise kit', 'trial_ending' => 'Trial ending', 'trial_ended' => 'Trial ended', 'child_inactive' => 'Nobody cared for the pet', 'challenge_finished' => 'Challenge finished'],
+        'new_email' => 'New e-mail address', 'products' => ['gift_voucher' => 'Gift voucher', 'promise_kit' => 'Promise kit', 'email_verification' => 'E-mail confirmation', 'password_reset' => 'Forgotten password', 'trial_ending' => 'Trial ending', 'trial_ended' => 'Trial ended', 'child_inactive' => 'Nobody cared for the pet', 'challenge_finished' => 'Challenge finished'],
         'statuses' => ['pending' => 'pending', 'paid' => 'paid', 'refunded' => 'refunded', 'partially_refunded' => 'partially refunded', 'disputed' => 'disputed', 'failed' => 'failed'],
         'sold' => 'Sold', 'revenue' => 'Revenue (VAT incl.)', 'price' => 'Price (VAT incl.)', 'active' => 'Active', 'synced_at' => 'Synced',
         'files' => 'PDF files', 'sample_files' => 'Sample PDFs', 'sync' => 'Refresh from Stripe', 'sync_done' => 'Products refreshed from Stripe.',
