@@ -6431,6 +6431,13 @@ export interface operations {
                             opens_at: string;
                             stars: number | null;
                         } | null;
+                        /** @description M6-C04: the holiday of chapter 2 — »priprava na dopust« (null for every other chapter). */
+                        holiday: {
+                            /** @enum {string} */
+                            status: "none" | "prepared" | "planned" | "not_prepared";
+                            available: boolean;
+                            starts_on: string | null;
+                        } | null;
                     };
                 };
             };
@@ -6498,6 +6505,13 @@ export interface operations {
                                 opens_at: string;
                                 stars: number | null;
                             } | null;
+                            /** @description M6-C04: the holiday of chapter 2 — »priprava na dopust« (null for every other chapter). */
+                            holiday: {
+                                /** @enum {string} */
+                                status: "none" | "prepared" | "planned" | "not_prepared";
+                                available: boolean;
+                                starts_on: string | null;
+                            } | null;
                         };
                     } | string;
                 };
@@ -6560,6 +6574,13 @@ export interface operations {
                             status: "upcoming" | "due" | "missed" | "done" | null;
                             opens_at: string;
                             stars: number | null;
+                        } | null;
+                        /** @description M6-C04: the holiday of chapter 2 — »priprava na dopust« (null for every other chapter). */
+                        holiday: {
+                            /** @enum {string} */
+                            status: "none" | "prepared" | "planned" | "not_prepared";
+                            available: boolean;
+                            starts_on: string | null;
                         } | null;
                     };
                 };
@@ -6624,6 +6645,13 @@ export interface operations {
                             status: "upcoming" | "due" | "missed" | "done" | null;
                             opens_at: string;
                             stars: number | null;
+                        } | null;
+                        /** @description M6-C04: the holiday of chapter 2 — »priprava na dopust« (null for every other chapter). */
+                        holiday: {
+                            /** @enum {string} */
+                            status: "none" | "prepared" | "planned" | "not_prepared";
+                            available: boolean;
+                            starts_on: string | null;
                         } | null;
                     };
                 };

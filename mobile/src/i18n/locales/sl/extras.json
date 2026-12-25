@@ -89,6 +89,13 @@
       "title": "Ljubljenček je na varstvu",
       "body": "Domov pride po {{date}}. Lep dopust!",
       "bodyPrepared": "Skrbi: {{sitter}}. Domov pride po {{date}}. Lep dopust!"
+    },
+    "chapter": {
+      "title": "Priprava na dopust",
+      "none": "Dopust še ni napovedan. Napovejte ga v Nadzoru (priporočamo 5. teden), otrok pa pripravi varstvo.",
+      "planned": "Napovedan od {{date}}, otrok varstva še ni pripravil.",
+      "prepared": "Otrok je pripravil varstvo.",
+      "notPrepared": "Dopust je minil brez priprave varstva."
     }
   },
   "vet": {
@@ -192,7 +199,8 @@
       "upcoming": "Otrok ga bo lahko opravil od {{date}} naprej (cepljenje in redni pregled).",
       "due": "Otrok ga lahko opravi zdaj: pripravi kužka, izbere pravi čas in ga pri pregledu pomirja.",
       "done": "Opravljen: {{count}} od 3 zvezdic.",
-      "missed": "Ni bil opravljen."
+      "missed": "Ni bil opravljen.",
+      "cardTitle": "Naloge poglavja 2"
     }
   }
 }
