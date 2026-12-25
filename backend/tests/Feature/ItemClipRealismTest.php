@@ -806,12 +806,12 @@ describe('bowls drinking clip check', function () {
 
         expect($sheets)->toHaveCount(2)
             // 2026-11-20: both start from the neutral pose; each fails only for the wrong action over the clip.
-            ->and($drinkCall['prompt'])->toContain('with its head between the two bowls, then lowering it into the bowl with clear water')->not->toContain('eating from the food bowl')
+            ->and($drinkCall['prompt'])->toContain('with its head lowered toward the two bowls, then lowering it into the bowl with clear water')->not->toContain('eating from the food bowl')
             ->toContain('the first frame is the neutral start pose at the bowls')
             ->toContain('action_done is false only if the dog eats kibble or puts its head into the bowl with kibble, or never drinks from the bowl with water')
             ->and($drinkCall['image_urls'][1])->toContain("/api/media/items/{$image->id}")
             ->and($eatCall['prompt'])->toContain('eating from the food bowl')->toContain('the first frame is the neutral start pose at the bowls')
-            ->toContain('with its head between the two bowls, then lowering it into the bowl with kibble') // QA #1459 m4: itemEatScene()
+            ->toContain('with its head lowered toward the two bowls, then lowering it into the bowl with kibble') // QA #1459 m4: itemEatScene()
             ->toContain('action_done is false only if the dog drinks or puts its head into the bowl with water, or never eats from the bowl with kibble')
             ->and($eatCall['image_urls'][1])->toContain("/api/media/items/{$image->id}")
             ->and(ItemMediaQualityCheck::where('item_media_id', $drink->id)->sole()->rubric)->toBe(MediaVisionCheck::RUBRIC_ITEM_CLIP)
@@ -841,24 +841,56 @@ describe('bowls drinking clip check', function () {
 /* ───────── Bowls: neutral start pose + stage-relative size (production evidence 2026-11-20) ───────── */
 
 describe('bowls neutral pose and puppy size', function () {
-    it('the bowls key image is a neutral pose both clips start from: head between the bowls, mouth closed, kibble and clear water visible', function () {
+    it('the bowls key image is a neutral pose both clips start from: head lowered toward the bowls, mouth closed, kibble and clear water visible', function () {
         $prompts = app(PetAppearancePrompt::class);
         $desc = (string) ItemDesigns::description('dog_bowls_blue_ceramic');
 
         foreach ([0, 1, 2] as $variant) {
             $p = $prompts->itemImagePrompt('dobermann', 'bowls', $desc, [], LifeStage::Puppy, true, $variant, null);
-            expect($p)->toContain('its head lowered between the two bowls, just above them, mouth closed — not eating or drinking yet')
-                ->toContain('the food bowl is visibly filled with dry kibble and the water bowl is visibly filled with clear water')
-                ->toContain('a shiny water surface with a soft reflection')
+            expect($p)->toContain('its head lowered toward the two bowls, its muzzle just above or just behind them, mouth closed — not eating or drinking yet')
+                ->toContain('the food bowl is visibly filled with dry kibble and the water bowl is filled almost to the rim with clear water')
+                ->toContain('a visible water line around the edge and a bright soft reflection')
                 ->not->toContain('eating from the food bowl')
-                ->toContain('Each bowl stands flat on the floor with its whole base touching it'); // #1417 / #1429 realism kept
+                ->toContain('Each bowl — or the stand that holds the bowls — stands flat on the floor with its whole base touching it'); // #1417 / #1429 realism kept
         }
 
         // The key image check judges the same neutral scene (scene_ok: water visible, not eating).
         $scene = PetAppearancePrompt::itemScene('bowls', Species::Dog, $desc, null, LifeStage::Puppy);
-        expect($scene)->toContain('mouth closed — not eating or drinking yet')->toContain('visibly filled with clear water')
+        expect($scene)->toContain('mouth closed — not eating or drinking yet')->toContain('filled almost to the rim with clear water')
             ->and(strtolower(PetAppearancePrompt::itemScene('bowls', Species::Cat, 'two white bowls', null, LifeStage::Puppy)))
             ->toContain('visibly filled with cat food')->toContain('this kitten')->not->toMatch('/\bdog\b/');
+    });
+
+    it('2026-12-25: the bowls key image check accepts a lowered head behind a stand and hardly visible water; the last retry leads with what failed', function () {
+        $prompts = app(PetAppearancePrompt::class);
+        $desc = (string) ItemDesigns::description('cat_bowls_steel_wood');
+        $scene = PetAppearancePrompt::itemScene('bowls', Species::Cat, $desc, null, LifeStage::Young);
+        expect($scene)->toContain('whether it is above, between or just behind them')
+            ->toContain('wrong only if the cat holds its head upright')
+            ->toContain('any water line, reflection or sheen counts as water')
+            ->toContain('plainly dry')
+            ->and(PetAppearancePrompt::itemScene('bed', Species::Cat, 'a bed'))->not->toContain('counts as water');
+
+        $traits = ['coat_color' => 'grey tabby'];
+        $last = $prompts->itemImagePrompt('domestic_cat', 'bowls', $desc, $traits, LifeStage::Young, true, 2);
+        expect($last)->toStartWith('Most important: the cat has only ONE head, and it is lowered toward the bowls')
+            ->toContain('the stand that holds the bowls')
+            ->not->toContain('counts as water') // the check's rule, never the picture's
+            ->and($prompts->itemImagePrompt('domestic_cat', 'bed', 'a bed', $traits, LifeStage::Young, true, 2))->toStartWith(PetAppearancePrompt::CONTACT_FIRST);
+    });
+
+    it('2026-12-25: a cat toy clip taps softly and keeps the whole toy in view; dogs unchanged', function () {
+        $prompts = app(PetAppearancePrompt::class);
+        $desc = (string) ItemDesigns::description('cat_mouse_grey_plush');
+        foreach ([0, 1, 2] as $variant) {
+            expect($prompts->itemClipPrompt('domestic_cat', 'toy_1', $desc, ['coat_color' => 'grey tabby'], LifeStage::Young, $variant))
+                ->toContain('tapping it softly with one front paw')->toContain(PetAppearancePrompt::CAT_TOY_STAYS)->not->toContain('pounce');
+        }
+        expect(PetAppearancePrompt::itemClipIntent('toy_1', Species::Cat))->toContain('tapping it softly')->not->toContain('pounce')
+            ->and($prompts->itemClipNegativePrompt(Species::Cat, 'toy_1'))->toContain(PetAppearancePrompt::CAT_TOY_NEGATIVE)
+            ->and($prompts->itemClipNegativePrompt(Species::Dog, 'toy_1'))->not->toContain('toy disappearing')
+            ->and($prompts->itemClipNegativePrompt(Species::Cat, 'treats'))->not->toContain('toy disappearing')
+            ->and($prompts->itemClipPrompt('dobermann', 'toy_1', 'a rope', [], null, 0))->toContain('tugging and shaking it')->not->toContain(PetAppearancePrompt::CAT_TOY_STAYS);
     });
 
     it('drink / eat clips start from the neutral pose and escalate per retry; each names the bowl by its content', function () {
@@ -870,15 +902,15 @@ describe('bowls neutral pose and puppy size', function () {
         foreach ([$d0, $d1, $d2] as $d) {
             expect($d)->toContain('drinks only from the bowl with water; it never eats, never touches or sniffs the bowl with kibble');
         }
-        expect($d0)->toContain('starting with its head between the two bowls, then lowering its head into the bowl with clear water')
-            ->and($d1)->toContain('from its head between the two bowls, lowering its head into the bowl with clear water')
+        expect($d0)->toContain('starting with its head lowered toward the two bowls, then lowering its head into the bowl with clear water')
+            ->and($d1)->toContain('from its head lowered toward the two bowls, lowering its head into the bowl with clear water')
             ->and($d2)->toContain('it turns its head to the bowl with clear water — not the bowl with kibble — lowers its muzzle into the water and laps it')
             ->toContain('Its body and legs do not move');
         foreach ([$e0, $e1, $e2] as $e) {
             expect($e)->toContain('It eats only from the bowl with kibble; it never drinks and never puts its head in the bowl with water')->not->toContain('drinking');
         }
-        expect($e0)->toContain('starting with its head between the two bowls, then lowering its head into the bowl with kibble')
-            ->and($e1)->toContain('from its head between the two bowls, lowering its head into the bowl with kibble')
+        expect($e0)->toContain('starting with its head lowered toward the two bowls, then lowering its head into the bowl with kibble')
+            ->and($e1)->toContain('from its head lowered toward the two bowls, lowering its head into the bowl with kibble')
             ->and($e2)->toContain('it turns its head to the bowl with kibble — not the bowl with water — lowers its muzzle into it and eats')
             ->and(PetAppearancePrompt::itemEatScene(Species::Cat, 'two white bowls', null, LifeStage::Puppy))->toContain('then lowering it into the bowl with cat food')->toContain('this kitten')
             ->and($prompts->itemDrinkClipNegativePrompt(Species::Dog))->toContain('eating kibble')->toContain('head in the food bowl')->toContain('touching the food bowl')

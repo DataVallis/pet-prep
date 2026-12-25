@@ -1266,7 +1266,7 @@ describe('bowls drinking clip', function () {
             ->and([$drink->scope, $drink->pet_look_id, $drink->life_stage, $drink->design])->toBe(['look', $look->id, 'young', 'dog_bowls_steel_stand'])
             ->and($drinkBody['prompt'])->toContain(PetAppearancePrompt::DRINK_MOTION)
             // 2026-11-20: from the neutral key image pose into the bowl WITH WATER, never the food bowl.
-            ->toContain('starting with its head between the two bowls')->toContain('it never eats, never touches or sniffs the bowl with kibble')->toContain('calm dog motion')
+            ->toContain('starting with its head lowered toward the two bowls')->toContain('it never eats, never touches or sniffs the bowl with kibble')->toContain('calm dog motion')
             ->and($drinkBody['negative_prompt'])->toContain('eating kibble')->toContain('touching the food bowl')->toContain('walking away')->toContain('camera movement')
             ->and($eatBody['prompt'])->toContain('lowering its head into the bowl with kibble and eating from the food bowl')->toContain('it never drinks')->not->toContain('drinking')
             ->and($eatBody['negative_prompt'])->toContain('drinking water')->toContain('head in the water bowl')

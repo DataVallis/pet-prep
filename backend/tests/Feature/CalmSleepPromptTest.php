@@ -86,7 +86,7 @@ it('the sleep negative prompt names waking, head lifting, tail and camera moveme
             ->toContain('jerky movement')->toContain('sudden motion')->toContain('getting up')->toContain('camera movement')
             ->not->toContain('still image')->not->toContain('frozen frame')
             ->and($prompts->itemClipNegativePrompt($species, 'bed'))->toBe($neg)
-            ->and($prompts->itemClipNegativePrompt($species, 'toy_1'))->toBe($prompts->loopNegativePrompt($species))
+            ->and($prompts->itemClipNegativePrompt($species, 'toy_1'))->toBe($prompts->loopNegativePrompt($species).($species === Species::Cat ? ', '.PetAppearancePrompt::CAT_TOY_NEGATIVE : '')) // 2026-12-25
             ->and($prompts->loopNegativePrompt($species))->toContain('frozen frame');
     }
 });
@@ -114,7 +114,7 @@ it('the bed / bowls key image: floor contact along the whole base, same softness
         ->and($v2)->toStartWith('Most important: the object stands ON the floor of this room like a real object');
 
     $bowls = $prompts->itemImagePrompt('mutt', 'bowls', 'two steel bowls', [], null, false, 0);
-    expect($bowls)->toContain('Each bowl stands flat on the floor with its whole base touching it')->toContain('never sharper than the floor around them');
+    expect($bowls)->toContain('Each bowl — or the stand that holds the bowls — stands flat on the floor with its whole base touching it')->toContain('never sharper than the floor around them');
 
     // Toys / treats: no contact sentence, variant 2 = variant 1.
     expect($prompts->itemImagePrompt('mutt', 'toy_1', 'a rope toy', [], null, false, 2))->toBe($prompts->itemImagePrompt('mutt', 'toy_1', 'a rope toy', [], null, false, 1))

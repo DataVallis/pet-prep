@@ -775,12 +775,29 @@ class PetAppearancePrompt
         .'a soft contact shadow lies under the entire base, darkest right where it meets the floor; the bed has the same depth of field, '
         .'softness and grain as the room — never sharper than the floor around it; no bright outline or halo around it.';
 
-    public const BOWLS_CONTACT = 'Each bowl stands flat on the floor with its whole base touching it; a soft contact shadow lies under each entire base, '
+    public const BOWLS_CONTACT = 'Each bowl — or the stand that holds the bowls — stands flat on the floor with its whole base touching it; a soft contact shadow lies under each entire base, '
         .'darkest right where it meets the floor; the bowls have the same depth of field, softness and grain as the room — never sharper '
         .'than the floor around them; no bright outline or halo around them.';
 
-    /** Variant 2 of a bed / bowls key image (the last automatic retry): the floor contact first, stated as the rule. */
+    /** Variant 2 of a bed key image (the last automatic retry; bowls: BOWLS_POSE_FIRST): the floor contact first, stated as the rule. */
     public const CONTACT_FIRST = 'Most important: the object stands ON the floor of this room like a real object — never above it, never touching it at only one point, never pasted on top of the photo.';
+
+    /**
+     * 2026-12-25 (production, cat bowls on a stand: 6 of 6 key images refused — an upright or a second
+     * head, »the water bowl appears empty«; the floor contact was always right): the last automatic
+     * retry of a bowls key image leads with what really failed — the moved head and the water.
+     * `%1$s` = dog | cat.
+     */
+    public const BOWLS_POSE_FIRST = 'Most important: the %1$s has only ONE head, and it is lowered toward the bowls — its old upright head is gone completely; both bowls are full, the water almost up to the rim.';
+
+    /**
+     * 2026-12-25: what the bowls KEY IMAGE check may not fail — with a stand in front of it the animal's
+     * head is naturally just behind the bowls, and clear water in a steel bowl is hard to see. An
+     * upright head, a second head or a plainly dry bowl still fail. `%1$s` = dog | cat.
+     */
+    public const BOWLS_STILL_RULE = 'For scene_ok: a head lowered toward the bowls is right whether it is above, between or just behind them (do not measure the exact spot); '
+        .'it is wrong only if the %1$s holds its head upright, looks away from the bowls or already eats or drinks. '
+        .'Clear still water is hard to see in a metal or white bowl: any water line, reflection or sheen counts as water; the water bowl is wrong only if it is plainly dry or missing';
 
     /** With the catalogue picture as 2nd reference: take its design only, never its photo. */
     public const ITEM_REFERENCE_DESIGN_ONLY = 'Use the second reference image only for the object\'s design (shape, colours, materials, details); '
@@ -859,8 +876,9 @@ class PetAppearancePrompt
         // David 2026-12-08: only the worn item (the collar) itself may be worn — NO_GEAR is dropped there.
         $prompt = match (true) {
             $variant === 0 => 'The same '.$noun.' as in the first reference image ('.$subject.'), now '.$action.'. '.$anatomy.' '.$integration.' '.self::ITEM_KEEP.' '.self::ITEM_STYLE,
-            // David 2026-11-19: the last retry of a bed / bowls key image leads with the floor contact.
-            $variant >= 2 && $contact !== '' => self::CONTACT_FIRST.' A realistic photograph, taken in one shot, of the same '.$noun.' as in the first reference image ('.$subject.') in the same room: the '.$noun.' is '.$action.'. '
+            // David 2026-11-19: the last retry of a bed key image leads with the floor contact;
+            // 2026-12-25: of a bowls key image with the lowered single head and the water.
+            $variant >= 2 && $contact !== '' => ($itemKey === 'bowls' ? sprintf(self::BOWLS_POSE_FIRST, $noun) : self::CONTACT_FIRST).' A realistic photograph, taken in one shot, of the same '.$noun.' as in the first reference image ('.$subject.') in the same room: the '.$noun.' is '.$action.'. '
                 .$anatomy.' '.$integration.' '.self::ITEM_KEEP.' '.self::ITEM_STYLE,
             default => 'A realistic photograph of the same '.$noun.' as in the first reference image ('.$subject.') in the same room: the '.$noun.' is '.$action.'. '
                 .$anatomy.' '.$integration.' '.self::ITEM_KEEP.' '.self::ITEM_STYLE,
@@ -933,7 +951,7 @@ class PetAppearancePrompt
      *
      * David 2026-11-19: the object stays a real object on the floor of the room — same size, place,
      * light and focus as in the start image (both variants).
-     * 2026-11-20: the bowls clip starts from the NEUTRAL key image pose (head between the bowls,
+     * 2026-11-20: the bowls clip starts from the NEUTRAL key image pose (head lowered toward the bowls,
      * mouth closed) and lowers into the FOOD bowl (itemMotion()); never into the water bowl.
      *
      * @param  array<string, string>  $traits
@@ -964,12 +982,16 @@ class PetAppearancePrompt
             $only = 'It eats only from the bowl with '.$food.'; it never drinks and never puts its head in the bowl with water.';
 
             return match (true) {
-                $variant === 0 => 'The same '.$subject.' as in the image, starting with its head between the two bowls, then '.$motion.'. '.$only.' The bowls stay exactly as in the image ('.$description.'). '.$grounded.' '.$note.' '.$style,
-                $variant === 1 => 'A realistic video of the same '.$subject.' as in the start image: from its head between the two bowls, '.$motion.'. '.$only.' '.$grounded.' '.$note.' '.$style,
+                $variant === 0 => 'The same '.$subject.' as in the image, starting with its head lowered toward the two bowls, then '.$motion.'. '.$only.' The bowls stay exactly as in the image ('.$description.'). '.$grounded.' '.$note.' '.$style,
+                $variant === 1 => 'A realistic video of the same '.$subject.' as in the start image: from its head lowered toward the two bowls, '.$motion.'. '.$only.' '.$grounded.' '.$note.' '.$style,
                 default => 'A realistic video of the same '.$subject.' as in the start image, standing still at the bowls: it turns its head to the bowl with '.$food
                     .' — not the bowl with water — lowers its muzzle into it and eats, chewing with clearly visible jaw movement, then lifts its head and licks its lips. '
                     .$only.' Its body and legs do not move. '.$grounded.' '.$style,
             };
+        }
+
+        if ($species === Species::Cat && self::isToy($itemKey)) {
+            $grounded .= ' '.self::CAT_TOY_STAYS;
         }
 
         $prompt = $variant === 0
@@ -987,9 +1009,21 @@ class PetAppearancePrompt
             'bed' => $this->sleepNegativePrompt($species),
             // 2026-11-20: the eating clip never drinks (drinking is its own clip).
             'bowls' => $this->loopNegativePrompt($species).', '.self::EAT_NEGATIVE,
+            'toy_1', 'toy_2' => $this->loopNegativePrompt($species).($species === Species::Cat ? ', '.self::CAT_TOY_NEGATIVE : ''),
             // David 2026-12-08: »collar« is negative everywhere except in the collar's own clip.
             default => self::isWorn($itemKey) ? self::withoutGear($this->loopNegativePrompt($species)) : $this->loopNegativePrompt($species),
         };
+    }
+
+    /** 2026-12-25: a cat's toy (often tiny, with a string) stays whole and in view for the whole clip. */
+    public const CAT_TOY_STAYS = 'The whole toy, with every part of it (tail, string, feathers), stays visible in every frame; the paw only touches it lightly and never covers, throws or drags it away.';
+
+    /** 2026-12-25: added to the loop negative prompt of a cat's toy clips. */
+    public const CAT_TOY_NEGATIVE = 'pouncing, jumping, toy disappearing, toy hidden under the paw, toy flying away, toy jumping to another place, toy losing its tail or string, second toy';
+
+    private static function isToy(string $itemKey): bool
+    {
+        return in_array($itemKey, ['toy_1', 'toy_2'], true);
     }
 
     /** 2026-11-20: added to the loop negative prompt of the bowls' EATING clip. */
@@ -1004,7 +1038,7 @@ class PetAppearancePrompt
     /**
      * David 2026-11-20: what the animal does in the bowls' DRINKING clip (David's wording; the start of
      * the clip check's intent). Since the production fix of the same day the clip starts from the
-     * NEUTRAL key image (head between the bowls, mouth closed), so it first lowers its head into the
+     * NEUTRAL key image (head lowered toward the bowls, mouth closed), so it first lowers its head into the
      * bowl WITH WATER.
      */
     public const DRINK_MOTION = 'lowering its head into the bowl with clear water and drinking water from it: lapping the water with its tongue, small calm head movements, staying in the same spot';
@@ -1016,7 +1050,7 @@ class PetAppearancePrompt
      * check rule of both bowls clips — the first frame is the neutral start pose, the action is
      * judged over the whole clip. `%1$s` = the animal, `%2$s` = what it must do, `%3$s` = the fail.
      */
-    public const BOWLS_CHECK_RULE = 'the first frame is the neutral start pose at the bowls (the %1$s\'s head between or just above the two bowls, mouth closed, not eating or drinking yet) — that is right, never a fail by itself; '
+    public const BOWLS_CHECK_RULE = 'the first frame is the neutral start pose at the bowls (the %1$s\'s head lowered toward the two bowls, above or just behind them, mouth closed, not eating or drinking yet) — that is right, never a fail by itself; '
         .'judge the action over the whole clip: action_done is false only if the %1$s %3$s, or never %2$s';
 
     /** The drinking clip is calm: LOOP_STYLE with calm instead of lively motion. */
@@ -1038,7 +1072,7 @@ class PetAppearancePrompt
      * in the same spot. Played once after an accepted »Voda«. Variants escalate per check retry like
      * the other item clips (ItemMedia::checkVariant()).
      * 2026-11-20 (production: Kling kept EATING — the old key image showed the head in the kibble):
-     * the start frame is now the neutral pose (head between the bowls, mouth closed); the animal
+     * the start frame is now the neutral pose (head lowered toward the bowls, mouth closed); the animal
      * lowers its head into »the bowl with clear water« (named by its content, not by a side — the
      * key image's composition is not fixed) and never touches the food bowl.
      *
@@ -1057,8 +1091,8 @@ class PetAppearancePrompt
         $note = 'The lapping and the small head movements are clearly visible and natural, never a still image.';
 
         return match (true) {
-            $variant === 0 => 'The same '.$subject.' as in the image, starting with its head between the two bowls, then '.$motion.'. '.$only.' The bowls stay exactly as in the image ('.$description.'). '.$grounded.' '.$note.' '.$style,
-            $variant === 1 => 'A realistic video of the same '.$subject.' as in the start image: from its head between the two bowls, '.$motion.'. '.$only.' '.$grounded.' '.$note.' '.$style,
+            $variant === 0 => 'The same '.$subject.' as in the image, starting with its head lowered toward the two bowls, then '.$motion.'. '.$only.' The bowls stay exactly as in the image ('.$description.'). '.$grounded.' '.$note.' '.$style,
+            $variant === 1 => 'A realistic video of the same '.$subject.' as in the start image: from its head lowered toward the two bowls, '.$motion.'. '.$only.' '.$grounded.' '.$note.' '.$style,
             default => 'A realistic, calm video of the same '.$subject.' as in the start image, standing still at the bowls: it turns its head to the bowl with clear water — not the bowl with '.$food
                 .' — lowers its muzzle into the water and laps it with its tongue, small calm head movements. '.$only.' Its body and legs do not move. '.$grounded.' '.$style,
         };
@@ -1095,7 +1129,7 @@ class PetAppearancePrompt
     {
         $noun = $species === Species::Cat ? 'cat' : 'dog';
 
-        return 'starting at '.$description.' with its head between the two bowls, then lowering it into the bowl with clear water. '.self::itemSize('bowls', $noun, $size, $stage, $species);
+        return 'starting at '.$description.' with its head lowered toward the two bowls, then lowering it into the bowl with clear water. '.self::itemSize('bowls', $noun, $size, $stage, $species);
     }
 
     /**
@@ -1108,7 +1142,7 @@ class PetAppearancePrompt
     {
         $noun = $species === Species::Cat ? 'cat' : 'dog';
 
-        return 'starting at '.$description.' with its head between the two bowls, then lowering it into the bowl with '.self::foodOf($species).'. '.self::itemSize('bowls', $noun, $size, $stage, $species);
+        return 'starting at '.$description.' with its head lowered toward the two bowls, then lowering it into the bowl with '.self::foodOf($species).'. '.self::itemSize('bowls', $noun, $size, $stage, $species);
     }
 
     /**
@@ -1139,7 +1173,8 @@ class PetAppearancePrompt
     {
         $noun = $species === Species::Cat ? 'cat' : 'dog';
 
-        return self::itemPose($itemKey, $species, $description).'. '.self::itemSize($itemKey, $noun, $size, $stage, $species);
+        return self::itemPose($itemKey, $species, $description).'. '.self::itemSize($itemKey, $noun, $size, $stage, $species)
+            .($itemKey === 'bowls' ? ' '.sprintf(self::BOWLS_STILL_RULE, $noun) : '');
     }
 
     /** What the animal does with the item in its key image. */
@@ -1151,10 +1186,11 @@ class PetAppearancePrompt
             'bed' => $cat ? 'curled up asleep in '.$object.', eyes closed, relaxed' : 'lying curled up asleep in '.$object.', eyes closed, relaxed',
             // 2026-11-20 (production: Kling kept eating in the DRINKING clip, its check saw kibble in
             // frame 1 and a water bowl without visible water): a NEUTRAL pose both bowls clips start
-            // from — not eating or drinking yet, both bowls visibly filled.
-            'bowls' => 'standing right at '.$object.', its head lowered between the two bowls, just above them, mouth closed — not eating or drinking yet; '
-                .'the food bowl is visibly filled with '.($cat ? 'cat food' : 'dry kibble').' and the water bowl is visibly filled with clear water '
-                .'(a shiny water surface with a soft reflection — clearly water, never an empty-looking bowl)',
+            // from — not eating or drinking yet, both bowls visibly filled. 2026-12-25: »lowered toward
+            // the bowls« instead of »between, just above« (impossible behind a raised stand).
+            'bowls' => 'standing right at '.$object.', its head lowered toward the two bowls, its muzzle just above or just behind them, mouth closed — not eating or drinking yet; '
+                .'the food bowl is visibly filled with '.($cat ? 'cat food' : 'dry kibble').' and the water bowl is filled almost to the rim with clear water '
+                .'(a visible water line around the edge and a bright soft reflection of the window on the water surface — clearly water, never an empty-looking bowl)',
             // M6-W06 (David 2026-12-06): the collar replaces the IDLE scene — a calm, alert sitting pose.
             'collar' => 'sitting calmly on the floor facing the camera, relaxed and alert, wearing '.$object.' around its neck, the collar clearly visible at the front of its neck',
             'treats' => $cat ? 'crouched on the floor, sniffing and nibbling '.$object.' lying in front of its front paws' : 'sitting on the floor, holding '.$object.' gently in its mouth',
@@ -1188,8 +1224,10 @@ class PetAppearancePrompt
             'bowls' => 'lowering its head into the bowl with '.self::foodOf($species).' and eating from the food bowl: chewing with clearly visible jaw movement, then lifting its head and licking its lips contentedly',
             'collar' => 'sitting calmly in the same spot wearing its collar: breathing, looking around with small head turns, blinking, ears moving'.($cat ? ', the tail tip flicking gently' : ', a gentle tail wag'),
             'treats' => 'eating the treat: picking it up, chewing it with clearly visible jaw movement, then licking its lips happily',
+            // 2026-12-25 (production: a small toy mouse vanished, »teleported« or lost its string tail in
+            // 5 clips): no pounce and no fast batting — the paw must not cover or throw the toy.
             default => $cat
-                ? 'playing with the toy: batting it with its front paws, a quick playful pounce, then settling back into its crouch'
+                ? 'playing with the toy: tapping it softly with one front paw a few times while staying in its crouch, its eyes on the toy, the whole toy in view in the same spot'
                 : 'playing with the toy: tugging and shaking it playfully, tail wagging, staying in the same spot on the floor',
         };
     }

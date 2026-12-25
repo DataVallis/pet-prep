@@ -222,6 +222,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-25 (thread session, opus, `claude/project-thread-yyu24u`, cat bowls and toy mouse: fix the cause, not only retry)
+- Production after M6-W07: the first later round (cat bowls on a wooden stand, item_media 122) failed 3 more times (6 of 6). Causes: the pose »head between, just above the bowls« hardly fits behind a stand, clear water in steel is almost invisible to the check, one real two-headed picture. New wording + `BOWLS_STILL_RULE` + `BOWLS_POSE_FIRST`; cat toy clips without a pounce (item_media 123: the mouse vanished). Prompt / check wording only: no cost, cap or retry change.
+- Not verified: no new picture or clip was made with the new wording. Next: after the deploy watch 122 / 123 (`/admin → Shop → Item media`); the second round of 122 comes on ≈ 28. 12., 123 waits for its first.
+
 ### 2026-12-25 (thread session, opus, `claude/project-thread-p27tl3`, waiting fixes merged together, launch freeze lifted)
 - David: »vse mergaj pa daj ven, nemo čakali na 27«. #1903 (M5-T18c), #1905 (M6-W07), #1908 (M6-N02) and #1909 (M6-S20) go to `main` in one PR (merge commit, original commits kept) with one CI run of the combined code, then one production deploy + OTA.
 - Conflicts were only in docs (HANDOFF, BUILD_LOG, DECISIONS). The QA fixes of #1903 and #1905 were read again in the diff; no second QA round.
