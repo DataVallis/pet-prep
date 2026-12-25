@@ -117,7 +117,8 @@
     "too_many_reminders": "Up to 30 reminders.",
     "too_many_entries": "That's enough entries for today.",
     "title_required": "Enter a title.",
-    "subscription_required": "This needs a »My real pet« subscription."
+    "subscription_required": "This needs a »My real pet« subscription.",
+    "phone": "Enter a phone number, e.g. +44 20 7946 0000."
   },
   "child": {
     "entry": "My real pet",
@@ -149,5 +150,67 @@
     "terms": "The subscription renews automatically for the same period at the same price until you cancel it at least 24 hours before the period ends. Cancel it in your App Store or Google Play subscription settings.",
     "termsLink": "Terms of use",
     "privacyLink": "Privacy"
+  },
+  "vet": {
+    "title": "Vet",
+    "empty": "Add your vet so you can call them with one tap in an emergency.",
+    "name": "Name of the practice or vet",
+    "namePlaceholder": "e.g. Animal clinic",
+    "phone": "Phone",
+    "add": "Add your vet",
+    "edit": "Edit vet",
+    "call": "Call: {{vet}}"
+  },
+  "assistant": {
+    "title": "AI assistant",
+    "card": "Ask about health, food or behaviour ({{name}}). You get an answer and how urgent it is.",
+    "open": "Ask the assistant",
+    "emergencyTitle": "Is it an emergency? Don't wait for an answer.",
+    "emergencyBody": "Call your vet or the nearest emergency clinic right away.",
+    "noVet": "You can add your vet's phone number on the pet's page.",
+    "disclaimer": "Answers come from artificial intelligence. It can be wrong, it makes no diagnoses and does not replace a vet.",
+    "empty": "Describe what you see, since when, and how {{name}} is behaving otherwise.",
+    "placeholder": "Question ({{name}})",
+    "send": "Send",
+    "quota": "{{left}} of {{limit}} questions left this month",
+    "quotaReached": "This month's questions are used up. You get new ones on {{date}}. If you are worried, call your vet.",
+    "thinking": "The assistant is writing an answer …",
+    "failed": "There was no answer. If you are worried, call your vet.",
+    "askAgain": "Ask again",
+    "retry": "Try again",
+    "notEmergency": "Not an emergency, ask the AI anyway",
+    "otherParent": "The other parent",
+    "byAi": "AI answer",
+    "byRule": "Automatic warning",
+    "urgency": {
+      "now": "To the vet now",
+      "today": "To the vet today",
+      "soon": "To the vet in the next few days",
+      "watch": "Watch at home",
+      "info": "Not a health problem"
+    },
+    "consent": {
+      "title": "Before you ask",
+      "what": "To get an answer, we send AI providers your question, your last three questions with their answers, and the pet's record: species, name, breed, sex, date of birth, weight, health entries and reminders with their titles and notes.",
+      "who": "The providers are fal, OpenRouter and Google. They may process the data outside the EU too, for example in the USA. How long they keep it is set by their own terms.",
+      "names": "We do not add people's names, your contact details or anything about your child. But whatever you type in a question, title or note is sent; we only remove e-mail addresses and phone numbers. So please don't type people's names, especially not children's.",
+      "keep": "On our side the chat is encrypted and deleted after {{days}} days. The parents in your family can see it, children can't.",
+      "withdraw": "Your consent is voluntary. You can withdraw it and delete the chat here at any time, under »Chat privacy«.",
+      "accept": "I agree"
+    },
+    "privacy": {
+      "title": "Chat privacy",
+      "body": "We delete messages after {{days}} days. Deleting the chat does not give used questions back.",
+      "clear": "Delete chat",
+      "clearConfirm": "Delete the whole chat for this pet, including the other parent's questions? This cannot be undone.",
+      "withdraw": "Withdraw consent"
+    },
+    "errors": {
+      "unavailable": "The AI assistant is not switched on for your family.",
+      "consentRequired": "Please agree to the use of the assistant first.",
+      "updateApp": "The text about how your data is used has changed. Update the app to ask the assistant.",
+      "pending": "The assistant is still answering the last question.",
+      "quota": "This month's questions are used up."
+    }
   }
 }

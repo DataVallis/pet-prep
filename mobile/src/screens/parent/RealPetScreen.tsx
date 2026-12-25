@@ -8,7 +8,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, BackHandler, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
-import { Check, ChevronLeft, Plus, X } from 'lucide-react-native';
+import { Check, ChevronLeft, Phone, Plus, X } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 
 import { api } from '@/api/client';
@@ -27,6 +27,7 @@ import {
 import { purchaseOutcomeMessage, restoreOutcomeMessage, restorePurchases, type RestoreOutcome } from '@/modules/purchases';
 import { useQueryClient } from '@tanstack/react-query';
 import { privacyUrl, termsUrl } from '@/modules/auth/signup';
+import { isVetPhone, telUrl } from '@/modules/realPet/assistant';
 import {
   canWriteRealPet,
   errorText,
@@ -49,16 +50,19 @@ import {
   type RealPetSpecies,
   type ReminderKind,
 } from '@/modules/realPet/realPet';
+import RealPetAssistantScreen from '@/screens/parent/RealPetAssistantScreen';
 import { t } from '@/i18n';
 import { fonts, light, MIN_TOUCH, palette, radius, tightTracking } from '@/theme';
 
-type FormError = RealPetError | 'name' | 'date' | 'number';
-const message = (e: FormError) => (e === 'name' || e === 'date' || e === 'number' ? t(`realPet:errors.${e}`) : errorText(e));
+type FormError = RealPetError | 'name' | 'date' | 'number' | 'phone';
+const message = (e: FormError) => (e === 'name' || e === 'date' || e === 'number' || e === 'phone' ? t(`realPet:errors.${e}`) : errorText(e));
 
 /** `prefill` (M6-P06): opened from »Dobili smo …« at the certificate — the form starts from that virtual pet. */
 export default function RealPetScreen({ onBack, prefill = null }: { onBack: () => void; prefill?: RealPetPrefill | null }) {
+  /** M6-A02: the pet whose AI assistant chat is open. */
+  const [chatWith, setChatWith] = useState<number | null>(null);
   const backRef = useRef(onBack);
-  backRef.current = onBack;
+  backRef.current = chatWith === null ? onBack : () => setChatWith(null);
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       backRef.current();
@@ -76,6 +80,9 @@ export default function RealPetScreen({ onBack, prefill = null }: { onBack: () =
   const prefillDone = prefill !== null && list.some((p) => p.fromPetId === prefill.fromPetId);
   const prefillOpen = prefill !== null && !prefillDone && !dismissedPrefill;
   const current = list.find((p) => p.id === selected) ?? list[0] ?? null;
+
+  const chatPet = pets.data?.assistant ? list.find((p) => p.id === chatWith) : undefined;
+  if (chatPet) return <RealPetAssistantScreen petId={chatPet.id} petName={chatPet.name} canAsk={canWriteRealPet(pets.data)} onBack={() => setChatWith(null)} />;
 
   let body: React.ReactNode;
   if (pets.isLoading) body = <ActivityIndicator color={C.accent} style={styles.loading} />;
@@ -121,7 +128,14 @@ export default function RealPetScreen({ onBack, prefill = null }: { onBack: () =
             <Plus color={C.accent} size={16} />
           </Pressable>
         </View>
-        {current && <RealPetDetailView id={current.id} onDeleted={() => setSelected(null)} />}
+        {current && pets.data.assistant && (
+          <View style={styles.card} testID="real-pet-assistant">
+            <Text style={styles.sectionTitle}>{t('realPet:assistant.title')}</Text>
+            <Text style={styles.muted}>{t('realPet:assistant.card', { name: current.name })}</Text>
+            <PrimaryButton label={t('realPet:assistant.open')} onPress={() => setChatWith(current.id)} testID="real-pet-assistant-open" />
+          </View>
+        )}
+        {current && <RealPetDetailView key={current.id} id={current.id} onDeleted={() => setSelected(null)} />}
       </>
     );
 
@@ -241,6 +255,7 @@ function RealPetDetailView({ id, onDeleted }: { id: number; onDeleted: () => voi
     <View style={styles.sections} testID={`real-pet-detail-${pet.id}`}>
       <TodaySection pet={pet} />
       <HealthSection pet={pet} />
+      <VetSection pet={pet} />
       <WeightSection pet={pet} />
       <WalksSection pet={pet} />
       <PushSection pet={pet} />
@@ -447,6 +462,71 @@ function HealthSection({ pet }: { pet: RealPetDetail }) {
       )}
       {error && <ErrorText text={message(error)} />}
       <Text style={styles.small}>{t('realPet:health.note')}</Text>
+    </View>
+  );
+}
+
+/** M6-A02: the pet's own vet — called from here and from the assistant's emergency answer. */
+function VetSection({ pet }: { pet: RealPetDetail }) {
+  const save = useRealPetWrite((body: { vet_name: string | null; vet_phone: string | null }) => api.updateRealPet(pet.id, body));
+  const reduceMotion = useReduceMotion();
+  const [editing, setEditing] = useState(false);
+  const [name, setName] = useState(pet.vetName ?? '');
+  const [phone, setPhone] = useState(pet.vetPhone ?? '');
+  const [error, setError] = useState<FormError | null>(null);
+  const url = telUrl(pet.vetPhone);
+  const label = t(pet.vetName || pet.vetPhone ? 'realPet:vet.edit' : 'realPet:vet.add');
+  const submit = async () => {
+    if (!isVetPhone(phone)) return setError('phone');
+    setError(null);
+    try {
+      await save.mutateAsync({ vet_name: name.trim() || null, vet_phone: phone.trim() || null });
+      setEditing(false);
+    } catch (err) {
+      setError(mapRealPetError(err));
+    }
+  };
+  return (
+    <View style={styles.card} testID="real-pet-vet">
+      <Text style={styles.sectionTitle}>{t('realPet:vet.title')}</Text>
+      {pet.vetName || pet.vetPhone ? (
+        <Text style={styles.taskText} testID="real-pet-vet-current">
+          {[pet.vetName, pet.vetPhone].filter(Boolean).join(' · ')}
+        </Text>
+      ) : (
+        <Text style={styles.muted}>{t('realPet:vet.empty')}</Text>
+      )}
+      {url && (
+        <Pressable
+          style={({ pressed }) => [styles.secondary, styles.call, pressed && styles.pressed]}
+          onPress={() => void Linking.openURL(url).catch(() => undefined)}
+          accessibilityRole="button"
+          testID="real-pet-vet-call"
+        >
+          <Phone color={C.accent} size={16} />
+          <Text style={styles.secondaryText}>{t('realPet:vet.call', { vet: pet.vetName ?? pet.vetPhone })}</Text>
+        </Pressable>
+      )}
+      <ExpandRow
+        label={label}
+        accessibilityLabel={label}
+        expanded={editing}
+        onToggle={() => {
+          animateDisclosure(reduceMotion);
+          setName(pet.vetName ?? '');
+          setPhone(pet.vetPhone ?? '');
+          setEditing((v) => !v);
+        }}
+        testID="real-pet-vet-edit"
+      />
+      {editing && (
+        <View style={styles.sections}>
+          <Field label={t('realPet:vet.name')} value={name} onChange={setName} placeholder={t('realPet:vet.namePlaceholder')} maxLength={80} testID="real-pet-vet-name" />
+          <Field label={t('realPet:vet.phone')} value={phone} onChange={setPhone} keyboard="phone-pad" maxLength={32} testID="real-pet-vet-phone" />
+          <PrimaryButton label={t('realPet:add.save')} onPress={() => void submit()} busy={save.isPending} testID="real-pet-vet-save" />
+        </View>
+      )}
+      {error && <ErrorText text={message(error)} />}
     </View>
   );
 }
@@ -687,7 +767,7 @@ function DeleteSection({ pet, onDeleted }: { pet: RealPetDetail; onDeleted: () =
   );
 }
 
-function Field(props: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; maxLength: number; testID: string }) {
+function Field(props: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; maxLength: number; keyboard?: 'default' | 'phone-pad'; testID: string }) {
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{props.label}</Text>
@@ -698,6 +778,7 @@ function Field(props: { label: string; value: string; onChange: (v: string) => v
         placeholder={props.placeholder}
         placeholderTextColor={light.inkFaint}
         accessibilityLabel={props.label}
+        keyboardType={props.keyboard ?? 'default'}
         maxLength={props.maxLength}
         testID={props.testID}
       />
@@ -823,6 +904,7 @@ const styles = StyleSheet.create({
   danger: { backgroundColor: C.red },
   primaryText: { color: C.card, fontSize: 15, fontWeight: '700' },
   secondary: { minHeight: MIN_TOUCH, borderRadius: radius.button, borderWidth: 1, borderColor: C.border, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
+  call: { flexDirection: 'row', gap: 8 },
   secondaryText: { color: C.accent, fontSize: 15, fontWeight: '600' },
   error: { color: C.red, fontSize: 13, fontWeight: '600' },
   disabled: { opacity: 0.6 },

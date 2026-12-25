@@ -1597,8 +1597,8 @@ export const api = {
   getRealPet: (id: number) => apiRequest<unknown>(`/api/parent/real-pets/${id}`),
   /** POST /api/parent/real-pets → 201 `{pet}`. */
   createRealPet: (body: RealPetCreateBody) => apiRequest<unknown>('/api/parent/real-pets', { method: 'POST', body: { ...body } }),
-  /** PATCH /api/parent/real-pets/{id} — only the sent fields change (M6-P04: `reminders_enabled`); answers `{pet}`. */
-  updateRealPet: (id: number, body: { reminders_enabled?: boolean }) =>
+  /** PATCH /api/parent/real-pets/{id} — only the sent fields change (M6-P04: `reminders_enabled`, M6-A01: the pet's vet); answers `{pet}`. */
+  updateRealPet: (id: number, body: { reminders_enabled?: boolean; vet_name?: string | null; vet_phone?: string | null }) =>
     apiRequest<unknown>(`/api/parent/real-pets/${id}`, { method: 'PATCH', body: { ...body } }),
   /** DELETE /api/parent/real-pets/{id} — everything recorded goes with it. */
   deleteRealPet: (id: number) => apiRequest<unknown>(`/api/parent/real-pets/${id}`, { method: 'DELETE' }),
@@ -1617,6 +1617,15 @@ export const api = {
   addRealPetEntry: (id: number, body: RealPetEntryBody) =>
     apiRequest<unknown>(`/api/parent/real-pets/${id}/entries`, { method: 'POST', body: { ...body } }),
   deleteRealPetEntry: (id: number, entryId: number) => apiRequest<unknown>(`/api/parent/real-pets/${id}/entries/${entryId}`, { method: 'DELETE' }),
+  // M6-A01 AI assistant chat (parents only) — read through `modules/realPet/assistant.ts`.
+  getRealPetAssistant: (id: number) => apiRequest<unknown>(`/api/parent/real-pets/${id}/assistant`),
+  /** 201 = the chat with the new question. `not_emergency` = asked again after the fixed emergency answer. */
+  askRealPetAssistant: (id: number, body: { text: string; not_emergency: boolean }) =>
+    apiRequest<unknown>(`/api/parent/real-pets/${id}/assistant/messages`, { method: 'POST', body: { ...body } }),
+  clearRealPetAssistant: (id: number) => apiRequest<unknown>(`/api/parent/real-pets/${id}/assistant/messages`, { method: 'DELETE' }),
+  /** `version` = the consent text the parent saw. */
+  giveAssistantConsent: (version: string) => apiRequest<unknown>('/api/parent/real-pet-assistant/consent', { method: 'POST', body: { version } }),
+  withdrawAssistantConsent: () => apiRequest<unknown>('/api/parent/real-pet-assistant/consent', { method: 'DELETE' }),
   /** GET /api/child/real-pets — the child's view (today's tasks only). */
   getChildRealPets: () => apiRequest<unknown>('/api/child/real-pets'),
   /** The child ticks / unticks today's task (403 `not_your_check` for someone else's tick); answers the child view. */

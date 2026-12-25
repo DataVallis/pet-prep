@@ -17,8 +17,8 @@ import {
 
 describe('realPet readers', () => {
   it('reads the list and treats anything unreadable as off', () => {
-    expect(readRealPetList(undefined)).toEqual({ enabled: false, pets: [], access: 'preview', subscription: null, products: [] });
-    expect(readRealPetList({ enabled: false, pets: [{ id: 1 }] })).toEqual({ enabled: false, pets: [], access: 'preview', subscription: null, products: [] });
+    expect(readRealPetList(undefined)).toEqual({ enabled: false, pets: [], access: 'preview', subscription: null, products: [], assistant: false });
+    expect(readRealPetList({ enabled: false, assistant: true, pets: [{ id: 1 }] })).toEqual({ enabled: false, pets: [], access: 'preview', subscription: null, products: [], assistant: false });
     const list = readRealPetList({ enabled: true, pets: [{ id: 3, species: 'cat', name: 'Mici', tasks_total: 5, tasks_done_today: 2, streak_days: 4, reminders_due: 1 }, { nope: true }] });
     expect(list.pets).toEqual([{ id: 3, species: 'cat', name: 'Mici', breedName: null, fromPetId: null, tasksTotal: 5, tasksDoneToday: 2, streakDays: 4, remindersDue: 1 }]);
   });
