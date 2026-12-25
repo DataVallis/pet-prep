@@ -134,21 +134,6 @@
       "result": {
         "started": "Poglavje 3 se je začelo. Kuža je zdaj starejši — njegova nova podoba bo pripravljena v nekaj minutah."
       }
-    },
-    "ending": {
-      "title": "Kako se konča poglavje 3",
-      "intro": "Izberete lahko, kako se zgodba konča. Otrok o tem ne odloča; izbiro lahko spremenite.",
-      "calm": {
-        "title": "Mirna starost (priporočeno)",
-        "body": "Kuža ostane star in pomirjen. Poglavje se konča s certifikatom, kuža živi naprej."
-      },
-      "goodbye": {
-        "title": "Slovo",
-        "body": "V zadnjem tednu se družina od kužka nežno poslovi. Otrok je tri dni prej obveščen, nihče ni kriv. Priporočeno za otroke od 8 let."
-      },
-      "until": "»Slovo« lahko izberete do konca 5. tedna poglavja 3, »Mirno starost« kadar koli do konca.",
-      "tooLate": "»Slova« ni več mogoče izbrati. »Mirno starost« lahko izberete do konca poglavja.",
-      "error": "Izbire ni bilo mogoče shraniti. Poskusite znova."
     }
   }
 }

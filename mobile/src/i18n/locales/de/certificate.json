@@ -134,21 +134,6 @@
       "result": {
         "started": "Kapitel 3 hat begonnen. Der Hund ist jetzt älter – sein neues Aussehen ist in ein paar Minuten bereit."
       }
-    },
-    "ending": {
-      "title": "Wie Kapitel 3 endet",
-      "intro": "Sie können wählen, wie die Geschichte endet. Ihr Kind entscheidet das nicht; Sie können Ihre Wahl ändern.",
-      "calm": {
-        "title": "Ruhiges Alter (empfohlen)",
-        "body": "Der Hund bleibt alt und ruhig. Das Kapitel endet mit einem Zertifikat, der Hund lebt weiter."
-      },
-      "goodbye": {
-        "title": "Abschied",
-        "body": "In der letzten Woche verabschiedet sich die Familie sanft vom Hund. Ihr Kind erfährt es drei Tage vorher, und niemand ist schuld. Empfohlen für Kinder ab 8 Jahren."
-      },
-      "until": "„Abschied“ können Sie bis zum Ende der 5. Woche von Kapitel 3 wählen, „Ruhiges Alter“ jederzeit bis zum Ende.",
-      "tooLate": "„Abschied“ kann nicht mehr gewählt werden. „Ruhiges Alter“ können Sie bis zum Ende des Kapitels wählen.",
-      "error": "Ihre Wahl konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
     }
   }
 }

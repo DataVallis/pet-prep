@@ -358,7 +358,6 @@ Route::middleware(['auth:sanctum', 'ability:parent', 'throttle:api'])
         Route::post('pets/{pet}/chapters/wish/decline', [ChapterController::class, 'declineWish']);
         Route::put('pets/{pet}/chapters/reminders', [ChapterController::class, 'reminders']);
         // M6-C07: how chapter 3 »Starost« ends (»Mirna starost« / »Slovo«).
-        Route::put('pets/{pet}/chapters/ending', [ChapterController::class, 'ending']);
 
         // M6-P02 »Moj pravi ljubljenček« (PHASE2_SPEC §6): the family's real pet — profile, daily
         // tasks, health reminders, weight / walk / health log. Admin switch `real_pet` (default off).

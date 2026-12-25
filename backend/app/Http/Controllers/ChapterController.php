@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Exceptions\ChapterException;
-use App\Http\Requests\ChapterEndingRequest;
 use App\Http\Requests\ChapterRemindersRequest;
 use App\Http\Requests\StartChapterRequest;
 use App\Models\Pet;
@@ -34,8 +33,7 @@ class ChapterController extends Controller
      *
      * `next.status`: `available` | `not_finished` | `not_puppy` | `not_dog` | `not_challenge` |
      * `legacy` | `game_over` | `refunded` | `last_chapter` | `no_stage_data` | `unavailable` (not
-     * offered to this family yet — admin switch; chapter 3 has its own). `ending` (M6-C07) = how
-     * chapter 3 ends (null before chapter 2). `age_frozen` = the dog stopped ageing (O1: the chapter is over
+     * offered to this family yet — admin switch; chapter 3 has its own). `age_frozen` = the dog stopped ageing (O1: the chapter is over
      * and the next one is not bought).
      *
      * GET /api/parent/pets/{pet}/chapters
@@ -112,33 +110,6 @@ class ChapterController extends Controller
         }
 
         return response()->json($this->chapters->summary($this->wishes->setReminders($target, $request->enabled())));
-    }
-
-    /**
-     * M6-C07 (CHAPTERS_SPEC §4.4, O5): how chapter 3 »Starost« ends — `calm` (»Mirna starost«,
-     * default, the dog lives on) or `goodbye` (»Slovo«). Can be set from chapter 2 on (before the
-     * purchase). 422 `goodbye_unavailable` (the ending »Slovo« is not open yet — expert review),
-     * `goodbye_too_late` (after week 5 of chapter 3), `chapter_over`, `not_available` (before
-     * chapter 2 or not a dog). Switching back to `calm` works until the last day.
-     *
-     * PUT /api/parent/pets/{pet}/chapters/ending
-     */
-    public function ending(ChapterEndingRequest $request, string $pet): JsonResponse
-    {
-        $target = $this->target($request, $pet);
-        if ($target === null) {
-            return response()->json(['message' => 'No such pet in your family.', 'reason' => 'pet_not_found'], 404);
-        }
-
-        /** @var User $parent */
-        $parent = $request->user();
-        try {
-            $updated = $this->chapters->chooseEnding($target, $parent, $request->ending());
-        } catch (ChapterException $e) {
-            return response()->json($e->body(), $e->status);
-        }
-
-        return response()->json($this->chapters->summary($updated));
     }
 
     private function target(Request $request, string $pet): ?Pet

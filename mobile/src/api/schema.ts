@@ -767,8 +767,7 @@ export interface paths {
          * The pet's current chapter and whether the next one can be started
          * @description `next.status`: `available` | `not_finished` | `not_puppy` | `not_dog` | `not_challenge` |
          *     `legacy` | `game_over` | `refunded` | `last_chapter` | `no_stage_data` | `unavailable` (not
-         *     offered to this family yet — admin switch; chapter 3 has its own). `ending` (M6-C07) = how
-         *     chapter 3 ends (null before chapter 2). `age_frozen` = the dog stopped ageing (O1: the chapter is over
+         *     offered to this family yet — admin switch; chapter 3 has its own). `age_frozen` = the dog stopped ageing (O1: the chapter is over
          *     and the next one is not bought).
          *
          *     GET /api/parent/pets/{pet}/chapters
@@ -842,30 +841,6 @@ export interface paths {
          * @description PUT /api/parent/pets/{pet}/chapters/reminders
          */
         put: operations["chapter.reminders"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/parent/pets/{pet}/chapters/ending": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /**
-         * M6-C07 (CHAPTERS_SPEC §4.4, O5): how chapter 3 »Starost« ends — `calm` (»Mirna starost«,
-         *     default, the dog lives on) or `goodbye` (»Slovo«). Can be set from chapter 2 on (before the
-         *     purchase). 422 `goodbye_unavailable` (the ending »Slovo« is not open yet — expert review),
-         *     `goodbye_too_late` (after week 5 of chapter 3), `chapter_over`, `not_available` (before
-         *     chapter 2 or not a dog). Switching back to `calm` works until the last day
-         * @description PUT /api/parent/pets/{pet}/chapters/ending
-         */
-        put: operations["chapter.ending"];
         post?: never;
         delete?: never;
         options?: never;
@@ -3428,20 +3403,6 @@ export interface components {
          * @enum {string}
          */
         ChallengePaidSource: "purchase" | "grandfathered" | "admin";
-        /**
-         * ChapterEnding
-         * @description How chapter 3 »Starost« ends (CHAPTERS_SPEC §4.4, David 2026-12-05 O5) — the parent's choice. Mirrored in the DB CHECK `pets_chapter_ending_check`. - Calm (»Mirna starost«, default): the dog stays old and calm, the chapter ends with a    certificate and the dog lives on. No death, ever.  - Goodbye (»Slovo«): only when the parent picks it, never as a surprise, never as a result of    the child's care — selectable only once the expert review (§7) turned on `chapter_3.goodbye`.
-         * @enum {string}
-         */
-        ChapterEnding: "calm" | "goodbye";
-        /**
-         * ChapterEndingRequest
-         * @description PUT /api/parent/pets/{pet}/chapters/ending (M6-C07, CHAPTERS_SPEC §4.4): how chapter 3 ends,
-         *     `calm` (»Mirna starost«) or `goodbye` (»Slovo«). Parents only; the pet's family is checked in the controller (404).
-         */
-        ChapterEndingRequest: {
-            ending: components["schemas"]["ChapterEnding"];
-        };
         /**
          * ChapterRemindersRequest
          * @description PUT /api/parent/pets/{pet}/chapters/reminders (M6-C03, CHAPTERS_SPEC §2a): the parent's switch
@@ -6417,13 +6378,6 @@ export interface operations {
                             wished_at: string;
                         } | null;
                         reminders_enabled: boolean;
-                        ending: {
-                            /** @enum {string} */
-                            choice: "calm" | "goodbye";
-                            goodbye_available: boolean;
-                            goodbye_until: null;
-                            changeable: boolean;
-                        } | null;
                     };
                 };
             };
@@ -6484,13 +6438,6 @@ export interface operations {
                                 wished_at: string;
                             } | null;
                             reminders_enabled: boolean;
-                            ending: {
-                                /** @enum {string} */
-                                choice: "calm" | "goodbye";
-                                goodbye_available: boolean;
-                                goodbye_until: null;
-                                changeable: boolean;
-                            } | null;
                         };
                     } | string;
                 };
@@ -6547,13 +6494,6 @@ export interface operations {
                             wished_at: string;
                         } | null;
                         reminders_enabled: boolean;
-                        ending: {
-                            /** @enum {string} */
-                            choice: "calm" | "goodbye";
-                            goodbye_available: boolean;
-                            goodbye_until: null;
-                            changeable: boolean;
-                        } | null;
                     };
                 };
             };
@@ -6611,80 +6551,7 @@ export interface operations {
                             wished_at: string;
                         } | null;
                         reminders_enabled: boolean;
-                        ending: {
-                            /** @enum {string} */
-                            choice: "calm" | "goodbye";
-                            goodbye_available: boolean;
-                            goodbye_until: null;
-                            changeable: boolean;
-                        } | null;
                     };
-                };
-            };
-            401: components["responses"]["AuthenticationException"];
-            403: components["responses"]["AuthorizationException"];
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        /** @constant */
-                        message: "No such pet in your family.";
-                        /** @constant */
-                        reason: "pet_not_found";
-                    };
-                };
-            };
-            422: components["responses"]["ValidationException"];
-        };
-    };
-    "chapter.ending": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                pet: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ChapterEndingRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        chapter: number;
-                        weeks_total: number;
-                        started_at: string | null;
-                        ends_at: null;
-                        ended: boolean;
-                        age_frozen: boolean;
-                        next: {
-                            chapter: number;
-                            /** @enum {string} */
-                            status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
-                            product_id: string | null;
-                            weeks_total: number;
-                        } | null;
-                        wish: {
-                            wished_at: string;
-                        } | null;
-                        reminders_enabled: boolean;
-                        ending: {
-                            /** @enum {string} */
-                            choice: "calm" | "goodbye";
-                            goodbye_available: boolean;
-                            goodbye_until: null;
-                            changeable: boolean;
-                        } | null;
-                    } | string;
                 };
             };
             401: components["responses"]["AuthenticationException"];
