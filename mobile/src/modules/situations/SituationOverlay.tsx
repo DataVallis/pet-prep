@@ -1,12 +1,14 @@
 /**
  * M6-N02 (PRODUCT_SPEC §14.2) — one surprise situation: the question, the options, then the
  * verdict with a short explanation. One answer, final; a wrong one is never shaming and costs
- * nothing. A dangerous one always adds that in real life a grown-up is needed right away.
+ * nothing. A right one shows a check mark. A wrong one shows what was picked and, when dangerous,
+ * adds that in real life a grown-up is needed right away (on a right answer that line looked like a
+ * correction, and the right option already says it).
  */
 
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { CircleHelp } from 'lucide-react-native';
+import { CircleCheck, CircleHelp } from 'lucide-react-native';
 
 import { Text } from '@/components/ui/Text';
 import { useAnswerSituation } from '@/hooks/queries/useChildSituation';
@@ -23,6 +25,7 @@ export interface SituationOverlayProps {
 export default function SituationOverlay({ situation, onClose }: SituationOverlayProps) {
   const answer = useAnswerSituation();
   const result = answer.data;
+  const picked = answer.variables === undefined ? undefined : situation.options[answer.variables.option];
 
   return (
     <CatOverlayFrame title={t('extras:situation.title')} icon={<CircleHelp color={palette.mint} size={22} />} onClose={onClose} testID="situation">
@@ -35,15 +38,23 @@ export default function SituationOverlay({ situation, onClose }: SituationOverla
         </View>
       ) : result !== undefined ? (
         <ScrollView contentContainerStyle={gameStyles.content} testID={result.correct ? 'situation-right' : 'situation-wrong'}>
-          <Text style={styles.question} accessibilityLiveRegion="polite">
-            {t(result.correct ? 'extras:situation.right' : 'extras:situation.wrong')}
-          </Text>
+          <View style={styles.verdict}>
+            {result.correct && <CircleCheck color={palette.mint} size={32} testID="situation-check" />}
+            <Text style={[styles.question, styles.verdictText, result.correct && gameStyles.doneText]} accessibilityLiveRegion="polite">
+              {t(result.correct ? 'extras:situation.right' : 'extras:situation.wrong')}
+            </Text>
+          </View>
           <Text style={gameStyles.body}>{situation.question}</Text>
+          {!result.correct && picked !== undefined && (
+            <Text style={gameStyles.body} testID="situation-your-answer">
+              {t('extras:situation.yourAnswer', { answer: picked })}
+            </Text>
+          )}
           <Text style={[gameStyles.bodyStrong, gameStyles.doneText]} testID="situation-right-option">
             {situation.options[result.right_option] ?? ''}
           </Text>
           <Text style={gameStyles.body}>{result.explanation}</Text>
-          {result.urgent && (
+          {result.urgent && !result.correct && (
             <Text style={gameStyles.note} testID="situation-urgent">
               {t('extras:situation.urgent')}
             </Text>
@@ -82,6 +93,8 @@ function Options({ situation, onPick }: { situation: Situation; onPick: (option:
 
 const styles = StyleSheet.create({
   question: { color: palette.white, fontSize: 19, fontWeight: '800', lineHeight: 26 },
+  verdict: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  verdictText: { flexShrink: 1 },
   option: {
     minHeight: MIN_TOUCH,
     justifyContent: 'center',

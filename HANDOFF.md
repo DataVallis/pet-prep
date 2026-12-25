@@ -221,6 +221,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-25 (thread session, opus, `claude/project-thread-8mjhiy`, M6-N02 clearer result of a surprise situation)
+- **Report (David):** in English »Call a grown-up« (`dog_paw`) looked marked as wrong; a Slovenian tester who picked »pull it out« was told the grown-up is right. **Read in code:** one grading for all languages, the right option is the same, the shuffle is mapped back; no grading bug found. Likely cause (assumption): the yellow »tell a grown-up straight away« line also showed after a right answer.
+- **Change (app only):** right = green check mark, no yellow line; wrong = »Tvoj odgovor: …« added, yellow line stays when dangerous. JS only → next OTA.
+- **Not verified:** what David's stored answer was (`pet_situations` is visible only in the account export), the screen on a phone. Next: if his export says `correct: false`, look further.
+
 ### 2026-12-24 (thread session, opus, `claude/project-thread-tmic1a`, fix: false alert for an expired video link)
 - **Report (David):** two `PetMediaError` alerts from iOS 4.2.2 at 17:23–17:24. **1) `state:idle src=remote stage=refetch link=-53m` (403):** the app came back with a payload older than the link's 60–90 min, the view refetches a fresh link by itself; no `cooldown` report followed. This expected step is no longer reported (`isHandledExpiry`); a fresh link that fails too still is. Playback itself is unchanged. JS only → next OTA.
 - **2) `state:hungry src=local stage=stalled player=paused`:** iOS paused the loop, the stall watchdog called `play()` after 3 s. One case in 7 days, cause unknown, nothing changed. **Not verified:** either case on a device. Next: look again if `stalled` repeats.
