@@ -127,7 +127,7 @@ Prvotni osnutek druge možnosti (»Slovo«) se **ne gradi**; ostaja samo kot zap
   - **otroški psiholog** z izkušnjami z žalovanjem otrok (npr. izgube hišnega ljubljenčka) — ali so bolezen, napoved slovesa in spominska stran primerni za starost 8+, kako naj jih povedo starši;
   - **veterinar** (idealno z izkušnjami v paliativni oskrbi starejših živali) — strokovna pravilnost bolezni starosti, zdravljenja in slovesa;
   - po želji **razvojni / šolski pedagog** — besedila za otroke in vodič za starše.
-- **Javni opis** (spletna stran, trgovine, gradiva) **do pregleda ne omenja bolezni ne slovesa** (David 5. 12. 2026); poglavje 3 se opisuje kot skrb za ljubljenčka v starosti.
+- **Javni opis** (spletna stran, trgovine, gradiva) **ne omenja bolezni ne slovesa** (David 5. 12. 2026; od 25. 12. ju v poglavju 3 sploh ni); poglavje 3 se opisuje kot skrb za ljubljenčka v starosti.
 - Vsa besedila v vseh jezikih aplikacije, naravni prevodi; občutljiva besedila pregleda človek za vsak jezik pred objavo.
 - Za starše (po želji): kratek vodič »Kako se z otrokom pogovoriti o starosti ljubljenčka« (na petprep.si, vseh 15 jezikov).
 - ~~Starostna priporočila za konec B~~ — odpade, konca B ni.
