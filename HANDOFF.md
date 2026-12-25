@@ -222,6 +222,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-25 (thread session, opus, `claude/project-thread-b66b6y`, M6-S22 Product Hunt badge on the website)
+- Website #823 (live 9:49) put the official badge in the home hero and in every footer; #824 (live 13:43) took it out of the hero by David's choice, because the count was 0. The badge comes from our own `/api/ph-badge` (10 min in memory, fallback `public/badges/product-hunt.svg`). GA event `product_hunt_click`, section `site_footer`. Checked live in SL / EN / DE.
+- Not verified: the GA event in Analytics. No debt.
+
 ### 2026-12-25 (thread session, opus, `claude/project-thread-yyu24u`, cat bowls and toy mouse: fix the cause, not only retry)
 - Production after M6-W07: the first later round (cat bowls on a wooden stand, item_media 122) failed 3 more times (6 of 6). Causes: the pose »head between, just above the bowls« hardly fits behind a stand, clear water in steel is almost invisible to the check, one real two-headed picture. New wording + `BOWLS_STILL_RULE` + `BOWLS_POSE_FIRST`; cat toy clips without a pounce (item_media 123: the mouse vanished). Prompt / check wording only: no cost, cap or retry change.
 - Not verified: no new picture or clip was made with the new wording. Next: after the deploy watch 122 / 123 (`/admin → Shop → Item media`); the second round of 122 comes on ≈ 28. 12., 123 waits for its first.
