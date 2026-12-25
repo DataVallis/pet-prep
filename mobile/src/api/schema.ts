@@ -4243,8 +4243,6 @@ export interface components {
             /** Format: date-time */
             age_frozen_at: string | null;
             age_resumed_from_months: number | null;
-            chapter_ending: string;
-            chapter_ending_set_at: string | null;
         };
         /**
          * PetOrigin
