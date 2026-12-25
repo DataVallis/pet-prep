@@ -8,6 +8,15 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-25 — Mačka, skledi in nevidna voda
+
+**Kaj:** slika muce ob skledah na lesenem stojalu je padla 6-krat od 6. Večina slik je bila videti dobra: preverjanje je zahtevalo glavo točno med skledama in v jekleni skledi ni videlo čiste vode. Ena je bila res napačna (muca z dvema glavama). Navodilo in preverjanje sta zdaj jasnejša, z igračo miško pa se muca igra mirneje, ker je miška pri hitrih skokih v videu izginjala.
+**Zakaj je pomembno:** ponavljanje istega poskusa stane, popravljen vzrok pomaga vsem mucam in kužkom.
+**Kako povedati:**
+- 🛠 »Včasih se ne moti slikar, ampak kritik.«
+
+---
+
 ## 2026-12-24 — Slab video se popravi sam
 
 **Kaj:** v videu »lačen« enega od kužkov je skledo postavila človeška roka. Preverjanje jo je opazilo, a samo zapisalo. Zdaj zna strežnik ob hudi napaki (roka, ovratnica, druga žival, pokvarjeno telo, zamrznjena slika) video enkrat narediti znova, vsega skupaj za največ 5 $ na dan. Drobne napake samo zapiše. Zaenkrat za stikalom, ki ga vklopi David.
