@@ -8,6 +8,12 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-25 — Najstnik gre k veterinarju
+
+**Kaj:** v poglavju 2 »Najstnik« otrok v 4. tednu pelje kužka na cepljenje in redni pregled. Spakira torbo (povodec, potni list s cepljenji, priboljšek za pogum), počaka, da od obroka mine ura, in pri štirih korakih — čakalnica, tehtnica, ušesa in zobje, cepljenje — ter doma izbere, kako kužka pomiri. Šteje prvi odgovor; napačen samo nauči. Na koncu 1–3 zvezdice, ki jih vidi tudi starš.
+**Zakaj je pomembno:** obisk pri veterinarju je za otroka pogosto prvi stik z »zdravnikom za živali«. Tukaj vadi, da je pes pri pregledu prestrašen in da ga pomiri miren glas, ne sila. Brez igel, brez bolečine, brez kastracije.
+**Kako povedati:** 👩 »Otrok se nauči, kaj vzeti s seboj in kako psa pomiriti pri veterinarju.« · 🧒 »Tvoj kuža gre na pregled — pomagaj mu biti pogumen!« · 🤝 veterinarji: dober povod za sodelovanje (»prvi obisk« za otroke). · 🛠 nov posnetek ni bil potreben, zato obisk ne stane nič in nikoli ne čaka.
+*Stanje:* zgrajeno, za stikalom »Poglavja« (privzeto izklopljeno); na telefonu še ni preverjeno.
 ## 2026-12-25 — Poglavje 3 ostane mirno
 
 **Kaj:** poglavje 3 »Starost« se vedno konča z »mirno starostjo«: kuža se postara, skrb se prilagodi, na koncu je certifikat in kuža živi naprej. Bolezni in slovesa ni. Možnost »Slovo« smo odstranili iz aplikacije in strežnika.
