@@ -4,6 +4,7 @@
 return [
     'emergency' => 'To je lahko nujno (:signs). Takoj pokličite svojega veterinarja ali najbližjo dežurno ambulanto in ne čakajte na odgovor asistenta.',
     'your_vet' => 'Vaš veterinar: :vet.',
+    'person' => 'Najprej poskrbite za človeka: ugriz, ki je predrl kožo, naj še danes pogleda zdravnik, v sili pokličite 112. Žival in otroka do takrat ločite.',
     'poison' => 'Ne izzivajte bruhanja, razen če vam to naroči veterinar. Embalažo ali ostanke vzemite s seboj.',
     'medicine' => 'O zdravilih in odmerkih lahko odloči samo veterinar, ki žival pozna. Pokličite ga še danes, opišite težavo in mu povejte, koliko žival tehta in katera zdravila že dobiva.',
     'signs' => [

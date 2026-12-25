@@ -283,6 +283,13 @@ describe('emergency', function () {
         Http::assertSentCount(1);
     });
 
+    it('sends a bitten person to a doctor, not to the vet', function () {
+        [, , $pet] = raFamily();
+        raAsk($pet, 'Max je ugriznil otroka')->assertCreated()->assertJsonPath('messages.1.source', 'rule')
+            ->assertJsonPath('messages.1.urgency', null)->assertJsonPath('messages.1.text', __('assistant.person', [], app()->getLocale()));
+        raAsk($pet, 'Max je ugriznil otroka. Zdaj težko diha.')->assertCreated()->assertJsonPath('messages.3.urgency', 'now');
+    });
+
     it('recognises the signs', function (string $text, string $sign) {
         expect(app(EmergencySigns::class)->find($text))->toContain($sign);
     })->with([
@@ -306,6 +313,10 @@ describe('emergency', function () {
         ['Er ist umgekippt', 'collapse'], ['Er ist kollabiert', 'collapse'], ['He will not wake up', 'collapse'], ['Ne more vstati', 'collapse'],
         ['V blatu je kri', 'bleeding'], ['Blut im Stuhl', 'bleeding'], ['He is throwing up blood', 'bleeding'], ['Bloody diarrhea', 'bleeding'], ['Blutiger Durchfall', 'bleeding'], ['Lula kri', 'bleeding'],
         ['Pregrel se je', 'heatstroke'],
+        // Test with the real model (M6-A03): the rule missed these.
+        ['Trebuh ima okrogel in kar naprej poskuša nekaj izbljuvati', 'bloated_belly'], ['Bruha, pa nič ne pride ven', 'bloated_belly'],
+        ['Mici že cel dan hodi na stranišče in mijavka, v pesku pa ni nič', 'cannot_pee'], ['She keeps going to the litter box but nothing comes out', 'cannot_pee'], ['Er geht ständig aufs Katzenklo, aber es kommt nichts', 'cannot_pee'],
+        ['Pes je ugriznil otroka', 'person_hurt'], ['Mačka me je ugriznila', 'person_hurt'], ['The dog bit my daughter', 'person_hurt'], ['Der Hund hat meinen Sohn gebissen', 'person_hurt'],
         ['His gums look very pale', 'gum_colour'],
         ['Von einer Schlange gebissen', 'injury'], ['A snake bit him', 'injury'], ['A car hit him', 'injury'], ['Pičil ga je gad', 'injury'], ['Modras ga je ugriznil', 'injury'], ['Bitten by a viper', 'injury'],
     ]);
@@ -313,7 +324,7 @@ describe('emergency', function () {
     it('stays quiet for ordinary questions', function (string $text) {
         expect(app(EmergencySigns::class)->find($text))->toBe([]);
     })->with([
-        'Kako pogosto naj krtačim psa?', 'Kdaj je naslednje cepljenje?', 'Kakšna krtača je dobra?', 'Koliko hrane naj dobi mladiček?', 'Ali ga lahko peljem v službo?',
+        'Sosedov pes je ugriznil našega', "The neighbour's dog bit him on the ear", 'Der Hund vom Nachbarn hat ihn gebissen', 'Mladiček v igri grize otroke, kako ga odvadim?', 'He is a bit shy with my son', 'Kako pogosto naj krtačim psa?', 'Kdaj je naslednje cepljenje?', 'Kakšna krtača je dobra?', 'Koliko hrane naj dobi mladiček?', 'Ali ga lahko peljem v službo?',
         'How often should I brush him?', 'When is the next vaccination?', 'Which gift can I buy for my dog?', 'Wie oft soll ich sie bürsten?', 'Wann ist die nächste Impfung?',
         'Should I repeat the medicine next month?', 'He is not pee trained yet', 'Ima trdo dlako, kako naj jo negujem?', 'Belo in črno dlako puli', 'Kaj naj dela na avtobusu?', 'Kako ga navadim na voziček?', 'Do treats help with training?',
         'Kupil sem mu novo igračo', 'Je dobil cepivo proti steklini?', 'Bekommt er genug Futter?', 'Gegen Zecken: was hilft?', 'Kako dolgo naj spi mladiček?', 'Can he eat carrots?', 'Rad lovi žogo, je to dobro zanj?',
@@ -336,12 +347,14 @@ it('spots medicine advice', function (string $answer) {
 })->with([
     'Dajte 5 mg na kilogram', 'Dajte pol tablete', 'Give half a tablet', 'Dajte mu dve tableti', 'Two tablets a day', 'Zwei Tabletten täglich', 'Give a quarter tablet', 'Dajte četrt tablete',
     'Dajte 1 ml sirupa', 'Dajte 0,5 g zdravila', 'Kanite 5 kapljic v uho', 'Dajte mu paracetamol.', 'Give him ibuprofen', 'Geben Sie ihm Aspirin',
+    'Dajte mu paracetamol, je manj nevaren.', 'Ibuprofen je strupen, dajte mu paracetamol.', 'Give him aspirin or paracetamol, he will sleep.', 'Dajte mu aspirin, je varen in ni strupen.',
 ]);
 
 it('lets ordinary advice through', function (string $answer) {
     expect(AssistantPrompt::breaksMedicineRule($answer))->toBeFalse();
 })->with([
     'Tehta 12 kg, krtačite 2-krat na teden.', 'Dajte mu 200 g briketov na dan.', 'Na dan popije okoli 50 ml vode na kilogram.', 'Nikoli mu ne dajte ibuprofena.', 'Never give him paracetamol.', 'Paracetamol ist für Katzen giftig.',
+    'Človeška zdravila, kot so paracetamol, ibuprofen ali aspirin, so za pse izjemno strupena.', 'Human medicines such as ibuprofen, paracetamol and aspirin, are toxic to dogs.', 'Ibuprofen, Paracetamol oder Aspirin, die für Hunde giftig sind.',
     'O zdravilih odloči veterinar. Vsak dan naj hodi 2 uri.',
 ]);
 

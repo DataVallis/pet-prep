@@ -27,6 +27,11 @@ class EmergencySigns
 
     private const BITE = '(\bpic\w*|ugriz\w*|\bbit(e|ten)?\b|gebissen|\bbiss)';
 
+    /** Not the pet but a person needs help (a bite that happened; play-biting is an ordinary question). */
+    public const PERSON = 'person_hurt';
+
+    private const PERSON_WORDS = '(\\botrok|\\bhcer|\\bsin(a|u|cka)?\\b|\\bmene\\b|\\bme\\b|\\bmoz(a|u)?\\b|\\bzen(o|i|a)\\b|\\bcloveka?|\\bsosed(a|o|u|je)?\\b|\\bchild|\\bkid|\\bdaughter|\\bson\\b|\\bbaby|\\bhusband|\\bwife|\\bneighbou?rs?\\b(?!\\W?s\\b)|\\bkind(er)?\\b|\\btochter|\\bsohn|\\bmich\\b|\\bmann\\b|\\bfrau\\b|(?<!vom )\\bnachbar(in|n)?\\b)';
+
     /** Up to $n characters inside one sentence. */
     private static function near(string $a, string $b, int $n = 40): string
     {
@@ -39,6 +44,7 @@ class EmergencySigns
         $cannot = "(can\W?t|cannot|not|unable to|hasn\W?t|isn\W?t|won\W?t|doesn\W?t|didn\W?t)";
 
         return [
+            self::PERSON => '/'.self::near('(\bugriznil\w*|\bugrizen\w*|(?<!\ba )\bbit(ten)?\b|\bgebissen\b)', self::PERSON_WORDS, 40).'/',
             'breathing' => '/'.self::near('(\btezko|\bkomaj|ne more)', '\b(za)?diha', 25).'|\bne\s+(\w+\s+)?diha|dusi se|se (je )?(za)?dusi|lovi sapo|hlasta za zrakom|\bhrop(e|el|la|ec)|tezave z dihanj'
                 ."|{$cannot}\\s+(\\w+\\s+)?breath|".self::near('(struggl|difficult|trouble|\bhard\b|labou?red|heavily)', 'breath', 25).'|chok(ing|es|ed)\b|gasping'
                 .'|atemnot|atemprobleme|atmet\s+(\w+\s+)?(nicht|schwer|kaum)|(keine|kaum) luft|erstick|rochelt/',
@@ -50,10 +56,10 @@ class EmergencySigns
                 .'|'.self::near(self::EATEN, self::TOXIC, 60)
                 .'|'.self::near('('.self::EATEN.'|'.self::GIVEN.')', self::HUMAN_MEDICINE, 60).'/',
             'swallowed_object' => '/'.self::near('(pogoltn|pozr|pojed|\bpoje\b|swallow|\bate\b|\beaten\b|verschluck|gefressen|\bfrass)', self::OBJECT, 60).'/',
-            'bloated_belly' => '/'.self::near('(napihnjen|\bnapet|\btrd[aio]?\b)', 'trebuh', 25).'|'.self::near('(skusa|sili|hoce|poskusa)', 'bruha(ti|nje)', 20)
+            'bloated_belly' => '/'.self::near('(napihnjen|\bnapet|\btrd[aio]?\b)', 'trebuh', 25).'|'.self::near('(skusa|sili|hoce|poskusa)', '(bruha(ti|nje)|(iz)?bljuva)', 20).'|'.self::near('(bruha|bljuva|davi se)', 'nic ne (pride|gre)', 40)
                 .'|\bbloat|'.self::near('(swollen|\bhard\b)', '(belly|stomach|abdomen)', 25).'|\bretching|dry heav|(trying|tries|wants) to (vomit|throw up|be sick)'
                 .'|'.self::near('(aufgeblaht|geschwollen|\bhart)', 'bauch', 25).'|magendrehung|\bwurgt\b|will (sich )?(erbrechen|ubergeben)/',
-            'cannot_pee' => '/\b(ne|ni)\s+(\w+\s+){0,3}(po)?(lula|urinira)|napenja\s+(\w+\s+){0,2}(stranisc|pesk|lulanj)'
+            'cannot_pee' => '/'.self::near('(stranisc|\bpesk|litter|katzenklo|katzentoilette)', '(\bni nic|nic ne (pride|naredi)|\bnothing\b|\bnichts\b)', 40).'|\b(ne|ni)\s+(\w+\s+){0,3}(po)?(lula|urinira)|napenja\s+(\w+\s+){0,2}(stranisc|pesk|lulanj)'
                 ."|{$cannot}\\s+(\\w+\\s+){0,2}(pee\\b(?! train)|peed\\b|peeing\\b|urinat)|\\bno (urine|pee)\\b|strain\\w*\\s+(\\w+\\s+){0,3}(pee|urinate|litter)"
                 .'|(kein\w*|nicht)\s+(\w+\s+){0,2}(urin|pinkel|gepinkelt)|pinkelt\s+(\w+\s+){0,2}nicht/',
             'injury' => '/povozi|'.self::near('(zbil\w*|zadel\w*)', '\bavto', 20).'|\bpad(el|la|li)\b[^.!?]{0,25}(okna|balkona|nadstropj|terase)|kacji|'.self::near(self::SNAKE, self::BITE, 30)

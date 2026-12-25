@@ -8,6 +8,15 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-25 — Asistent opravi prvi izpit
+
+**Kaj:** AI asistentu smo postavili 30 izmišljenih vprašanj v treh jezikih, od »koliko briketov na dan« do »noge mu odpovedujejo«. V vseh 30 primerih je nujnost ocenil ustrezno ali strožje, nikoli ni predlagal odmerka ali zdravila za ljudi. Odgovor stane pol centa. Ocenili smo jih sami, ne veterinar.
+
+**Zakaj je pomembno:** preizkus je našel tudi naše napake. Pravilo za nujne znake ni razumelo »poskuša nekaj izbljuvati, pa nič ne pride ven«, in nihče ni pomislil na vprašanje »pes je ugriznil otroka«. Zdaj asistent najprej pošlje človeka k zdravniku.
+
+- 🛠 »Najbolj koristna vprašanja so bila tista, na katera je pravilo molčalo.«
+- 👩 *(načrt)* »Na vprašanje o ugrizu asistent najprej poskrbi za otroka.«
+
 ## 2026-12-25 — Klepet z asistentom dobi zaslon
 
 **Kaj:** starš v aplikaciji odpre klepet za svojega pravega psa ali muco. Na vrhu je vedno »Je nujno? Ne čakajte na odgovor« z gumbom za klic svojega veterinarja, šele pod njim vprašanja. Vsak odgovor ima oznako, od »Takoj k veterinarju« do »Opazujte doma«. Še izklopljeno za vse.
