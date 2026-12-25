@@ -72,12 +72,18 @@ class QualityCheckMediaCommand extends Command
 
         $table = [];
         $failed = collect();
+        $mode = $settings->qualityCheckMode(fresh: true);
+        // David 2026-12-24: mode `serious` regenerates only serious defects.
+        $onlySerious = $mode === AppSettingsService::QUALITY_SERIOUS;
+        $minor = 0;
         $cost = 0.0;
 
         foreach ($rows as $row) {
             $result = $quality->checkStored($row, $dryRun);
             $cost += $result['cost_usd'];
-            if ($result['ok'] === false) {
+            if ($result['ok'] === false && $onlySerious && ! $result['serious']) {
+                $minor++;
+            } elseif ($result['ok'] === false) {
                 $failed->push($row);
             }
             $table[] = [
@@ -88,7 +94,7 @@ class QualityCheckMediaCommand extends Command
                 rtrim(rtrim(number_format((float) ($row->stored_duration_seconds ?? $row->duration_seconds), 1), '0'), '.').' s',
                 match ($result['ok']) {
                     true => 'pass',
-                    false => 'FAIL',
+                    false => $onlySerious && ! $result['serious'] ? 'minor' : 'FAIL',
                     null => 'unchecked',
                 },
                 $result['ai_status'],
@@ -97,10 +103,13 @@ class QualityCheckMediaCommand extends Command
         }
 
         $this->table(['Media', 'Owner', 'Kind', 'State', 'Length', 'Result', 'AI', 'Reason'], $table);
-        $enforce = $settings->qualityCheckMode(fresh: true) === AppSettingsService::QUALITY_ENFORCE;
+        $enforce = $mode === AppSettingsService::QUALITY_ENFORCE || $onlySerious;
         $this->info(sprintf('%d passed, %d failed%s. AI cost (estimated): $%.4f.',
-            $rows->count() - $failed->count(), $failed->count(),
+            $rows->count() - $failed->count() - $minor, $failed->count(),
             $dryRun ? ' (technical only)' : ($enforce ? ' — failed clips are flagged and not shown' : ' — shadow mode: failed clips are marked »would fail« and still shown'), $cost));
+        if ($minor > 0) {
+            $this->line("{$minor} clip(s) with only a minor fault: recorded, still shown, not regenerated (mode serious).");
+        }
 
         $queued = 0;
         if ($this->option('regenerate')) {

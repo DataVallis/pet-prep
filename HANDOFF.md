@@ -150,6 +150,7 @@
 38. **Javni začetek 25. 12. 2026 (iPhone + Android):** iOS in Android 4.2.2 sta javna ✅, petprep.si z gumboma obeh trgovin je objavljen ✅ (24. 12., pet-prep-website #813), Product Hunt je nastavljen za 25. 12. ob 9:01 ✅, DSA trgovec ✅. **Ostane zate:** en pravi nakup izziva (49,99 €) v aplikaciji iz trgovine. (fal.ai dopolnjen, 24. 12. 249,88 $; proračun 150 / 700 $ nastavljen ✅.) E-pošte čakalni listi ne pošiljamo.
 39. **Manjše funkcije (M6-N), ko jih boš hotel preizkusiti:** `/admin` → **Funkcije** → razdelek **Manjše funkcije aplikacije**: pri funkciji izberi *Testne družine*, spodaj dodaj svoj starševski račun, *Shrani* (velja v približno minuti). Ko ti ustreza, izberi *Vsi*. Zdaj na voljo: števec stroškov (starš → otrok → kartica »Koliko bi stal pravi pes«); nepričakovane situacije (otrokov zaslon → kartica »Nekaj se je zgodilo. Kaj narediš?«; pokaže se najprej 4 dni po prihodu ljubljenčka, nikoli v tihih urah); varstvo med dopustom (starš → Nadzor → kartica »Dopust«, nato otrok → kartica »Pripravi varstvo!«).
 40. **Sistemski maili staršem (M6-S20), po deployu** (pred vklopom mora biti objavljena nova politika zasebnosti, spletna stran PR #821): 1. **Apple skriti naslovi:** [developer.apple.com](https://developer.apple.com/account/resources/services/configure) (ekipa s.p.) → *Certificates, Identifiers & Profiles → Services → Sign in with Apple for Email Communication → Configure* → »+« → domena `petprep.si` in naslov `curio@petprep.si`; brez tega Apple zavrne mail staršem, ki so skrili naslov. 2. `/admin` → **Funkcije → Manjše funkcije aplikacije → »Sistemski maili staršem«**: *Testne družine* + tvoj račun → *Shrani*. 3. Ko mail vidiš v svojem nabiralniku in ti ustreza, izberi *Vsi*. Poslano: `/admin` → **E-pošta**.
+41. **Slabi videi naj se popravijo sami (M5-T18c), po deployu 25. 12.:** 1. `/admin` → **Funkcije** → razdelek **Preverjanje kakovosti posnetkov** → izberi *Popravi samo hude napake*; polje »največ na dan« pusti na 5 $ → *Shrani*. 2. Roka pri havancu: `/admin` → **AI mediji → Skupni videzi** → havanec (`/admin/pet-looks/3`) → **Ponovno ustvari en posnetek** → izberi posnetek `hungry` z opombo o roki → potrdi (≈ 0,70 $).
 
 - **Prenos iOS aplikacije na s.p. — SPREJET 21. 12. (ekipa `48KD9937DT`; runbook `docs/engineering/IOS_APP_TRANSFER.md`):** A, B, C1 (push ključ), C4 (podpisovanje) in ključ za oddajo ✅. **C3** ✅ 21. 12. (~22:03): nov ključ `2Z676BNQ7L`, strežnik na novi ekipi, `apple:transfer-complete` → `Migrated: 1`; stari `.env` je na strežniku kot `/opt/petprep/.env.before-apple-transfer` (izbriši, ko vse deluje). C2 RevenueCat ✅, App Privacy ✅ (13 vrst, runbook E), **C6 ✅: 4.2.1 (46) odobrena 22. 12.**, preizkušena na Davidovem telefonu. Odprto za Davida (runbook D): 1. developer.apple.com, stara ekipa Data Vallis → *Keys* → prekliči stari APNs ključ in ključ za prijavo z Apple `Z8WR3WL68G`, vendar samo, če ju ne uporablja druga aplikacija. 2. Na strežniku `rm /opt/petprep/.env.before-apple-transfer`. 3. App Store Connect → *App Information* → *Age Ratings*: vprašanji *Location Sharing* in *Dating* (rok 15. 1. 2027). 4. Android gradnja 4.2.1 (do takrat Android ne dobi OTA; v Google Play samo zadnja alineja opisa novosti). 5. E-poštni viri za »Hide My Email« (`petprep.si`, `curio@petprep.si`), če še niso potrjeni.
 
@@ -176,7 +177,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 1. **Device verification is the gap:** games v2, M6-U01–U03 (sandbox), per-pet quiet hours + wheel picker + 12 / 24 h and colour photos were verified by David on 2026-12-05 (OTA 4.1.8). Still unverified on a phone: litter change gestures, voucher redeem sign-in, bowls drinking clip, »Treba počistiti«, M5-T features, i18n (Hermes plurals, Android channel names).
 2. **Item media quality on production:** bowls composition (which side the water bowl is) is not fixed — prompts name the bowl by content (#1461); Kling takes no seed, only the prompt changes per try (#1429); the item realism check (#1417) has no measured pass rate yet — watch »retrying« / »needs review« in `/admin → Shop → Item media`.
-3. **Quality check (M5-T18)** for clips and pet key images still in **shadow** until David calibrates (§1b.19); item pictures enforce.
+3. **Quality check (M5-T18)** for clips and pet key images still in **shadow** until David calibrates (§1b.19) — for clips the mode »Fix only serious defects« (M5-T18c, §1b.41) is ready to switch on; item pictures enforce.
 4. **`mobile/src/api/schema.ts`:** CI »API types« is the gate; local Scramble differs (hand patch in #1453). A full regeneration weakened the `plan` block because `PetPlanPayload::toArray()` uses a conditional spread (#1136) — check whether it was fixed before the next full regeneration.
 5. **E-mail store (M6-S09):** migration `down()` is lossy (take a `pg_dump` before any rollback); Klaviyo sync (M6-S10, M6-S19) needs `KLAVIYO_PRIVATE_KEY`, never ran against the live Klaviyo API; website shop buyers are not synced; `signups_count` of migrated contacts can exceed their signup rows.
 6. **Shop minors (QA 17. 11.):** `async_payment_failed` before `completed` leaves an order `pending`; a game-data reset keeps vouchers but deletes their credits; a price change during an open checkout only raises a Discord alert.
@@ -213,13 +214,30 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 4. **Real payments in both stores (VALIDATION_PLAN §4.2, M6-W02, M3-07):** David's store submission (§1b.3) and wish products (§1b.9); then app error reports ON (§1b.4) and Wave 1 (30 families in Slovenia).
 5. **M6-S09 live mode (§1b.23)** → first real website sales; Klaviyo sync of everyone who agreed to news (M6-S19) needs the key (§1b.0).
 6. **Before the beta (M5-06, M5-05, §1b.6, .8):** legal review + Kids / Families check, delete dev test accounts, external uptime check.
-7. **Quality-check calibration (M5-T18, §1b.19):** after real production clips, switch pet images and clips from shadow to enforce.
+7. **Quality-check calibration (M5-T18, §1b.19):** after real production clips, switch pet images from shadow to enforce; clips to »Fix only serious defects« (§1b.41), not enforce (it would remake about half of them).
 8. **M4-05 object storage:** switched 2026-12-08; mirror done (same project, known risk); left: phone check, then `--prune-local` after ≥ 1 week (§1b.1); docs PR to tick ROADMAP M6-K rows that already ship.
 9. **January improvements (ROADMAP M6-N01–N05):** cost counter, surprise situations, holiday pet-sitter, certificate as a shareable picture, parent-only store rating prompt — David 23. 12.: build all now, each behind its own switch (default off). N01–N03 done (no store build); open: N04, N05 (need a store build).
 
 ## 6. Session log
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
+
+### 2026-12-25 (thread session, opus, `claude/project-thread-p27tl3`, waiting fixes merged together, launch freeze lifted)
+- David: »vse mergaj pa daj ven, nemo čakali na 27«. #1903 (M5-T18c), #1905 (M6-W07), #1908 (M6-N02) and #1909 (M6-S20) go to `main` in one PR (merge commit, original commits kept) with one CI run of the combined code, then one production deploy + OTA.
+- Conflicts were only in docs (HANDOFF, BUILD_LOG, DECISIONS). The QA fixes of #1903 and #1905 were read again in the diff; no second QA round.
+- Not merged: #1894 (M6-N04 / N05, native modules) — it changes the app runtime and would stop OTA for 4.2.2; goes with the January store build.
+- Next: David's switch and the Havanese clip (§1b.41).
+
+### 2026-12-25 (thread session, opus, `claude/project-thread-8mjhiy`, M6-N02 clearer result of a surprise situation)
+- **Report (David):** in English »Call a grown-up« (`dog_paw`) looked marked as wrong; a Slovenian tester who picked »pull it out« was told the grown-up is right. **Read in code:** one grading for all languages, the right option is the same, the shuffle is mapped back; no grading bug found. Likely cause (assumption): the yellow »tell a grown-up straight away« line also showed after a right answer.
+- **Change (app only):** right = green check mark, no yellow line; wrong = »Tvoj odgovor: …« added, yellow line stays when dangerous. JS only → next OTA.
+- **Not verified:** what David's stored answer was (`pet_situations` is visible only in the account export), the screen on a phone. Next: if his export says `correct: false`, look further.
+
+### 2026-12-25 (thread session, opus, `claude/project-thread-tsffgf`, M6-S20 first real service e-mail)
+- First e-mail (`child_inactive`, Suki) reached David through Apple's relay. Correct: last care 23. 12. 15:01, minus 12 h at the vet, sent at 8:10 (window from 8:00). It was English because the parent's stored phone language was most likely wrong (cause fixed in #1906, live after this e-mail went out).
+- Fixed: the logo of every e-mail (service, account, shop) was graphite on dark in a dark-mode inbox, now on a mint plate; `/admin` → E-pošta names the kinds `email_verification` and `password_reset` (test E10 covers every kind).
+- Known: the embedded logo makes Apple Mail show a paper clip; kept (David 17. 11.: the logo must always show). Not verified: the new logo on a phone; the language of the next e-mail.
+- Next: David switches »Sistemski maili staršem« to *Vsi* (§1b.40).
 
 ### 2026-12-24 (thread session, opus, `claude/project-thread-tmic1a`, fix: false alert for an expired video link)
 - **Report (David):** two `PetMediaError` alerts from iOS 4.2.2 at 17:23–17:24. **1) `state:idle src=remote stage=refetch link=-53m` (403):** the app came back with a payload older than the link's 60–90 min, the view refetches a fresh link by itself; no `cooldown` report followed. This expected step is no longer reported (`isHandledExpiry`); a fresh link that fails too still is. Playback itself is unchanged. JS only → next OTA.
@@ -229,6 +247,18 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 - **Report (David):** an English push while the app is Slovenian. **Found in code:** `POST /api/devices` stored the language only on the row of the profile signed in at that moment; the other profiles on the same phone kept the old one. **Fix (server only):** a stated `locale` / `hour12` now goes to every row of that Expo token. Existing wrong rows heal at the next app start after the deploy; no migration.
 - **Not verified:** that the reported phone is this case (the admin MCP shows no device language). Checked and ruled out: missing Slovenian push texts. Next: David confirms after the deploy.
 
+### 2026-12-24 (thread session, opus, `claude/project-thread-uz5ie8`, M5-T18c fix only serious clip defects)
+- David does not want to watch hundreds of clips and finds »only recorded« too little. New clip check mode `serious`: people / hands, gear, second or wrong animal, broken body, frozen clip → one automatic regeneration, daily cap 5 $ (panel), second serious defect hidden; minor faults recorded and shown. Default stays shadow. Also »Regenerate one clip« for a shared look.
+- Checked on production media: pet_media 444 (look 3, Havanese young, `hungry`) really shows a human hand (~1.0–1.4 s); it stays until §1b.41 step 2.
+- Checked: Pest `MediaQualityCheckTest`, `AdminSharedLooksTest`, `StillQualityCheckTest`, `StageImageAgeingTest`, `FrozenClipsTest`; the new rubric on 3 real production clips (Gemini 3.8 Flash, ≈ 0.05 $): hand → `people`; slipper that appears → none; lies down late → none. Not verified: a real regeneration in production, the admin screens in a browser.
+- Independent QA (separate thread): no blockers; its major finding fixed (a fal error in the retry gave a clip a second quality regeneration).
+- Debt: if the retry itself fails at fal, a brand new slot has no clip until the next retry (as in enforce). A clip served because the cap was reached is not remade later by itself (button or `media:quality-check --recheck --regenerate`). Next: §1b.41 after the deploy of 25. 12.
+
+### 2026-12-24 (thread session, opus, `claude/project-thread-yyu24u`, M6-W07 failed »Želje« media heal themselves)
+- David does not want to repair failed item pictures / clips by hand for ~140 breeds. New `ItemMediaHealer` in `media:item-media`: given-up content gets a fresh round after 1 and 3 days (new key image first when a clip failed its check), worst case ≤ 5 $ a day (`AI_ITEM_HEAL_DAILY_USD`), treats included. Replaces the 2026-11-19 and 2026-11-15 »no later retry« rules. PR #1903 covers pet clips only; the two do not share a cap.
+- David confirmed on the card (»Da, popravlja naj sam«, 24. 12.). 
+- Not verified: how often a later round succeeds in production. With the 5 $ cap 1 or 2 items a day get a round (worst case ≈ 1.9 $, bowls ≈ 3.3 $). QA round done 24. 12.: a round could lose a working picture and pass its reserved cost, both fixed with tests.
+
 ### 2026-12-24 (thread session, opus, `claude/project-thread-dqbvjj`, M6-S21 visible store badges on the website)
 - David hardly noticed where to download the app. Website PR #822: official App Store / Google Play badges (15 languages, `public/badges/`) in the header, home hero (smaller headline, badges on the first screen), bottom bar and at the top of every page's footer. Files come from npm `@rewilok/app-store-badges` 0.1.3; a new language needs both.
 - David topped up fal.ai (249.88 $) and set the AI budget caps to 150 / 700 $. Apple approved the German texts of all 7 in-app purchases (David's e-mail, 24 December).
@@ -237,7 +267,7 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 ### 2026-12-24 (thread session, opus, `claude/project-thread-dqbvjj`, website live with store buttons)
 - David picked »Da, objavi stran« on a card: website PR #813 merged and deployed (`launchState: "live"`): App Store and Google Play buttons on every page, a phone shows only its own store. Rollback: revert the PR and run the website deploy.
 - Google Play page is public since 24. 12. morning (David). Server check 11:00: no new errors, one new family registered by Google, all its media ready (shared look).
-- Open: fal.ai balance −0.12 $, AI budget caps 50 / 300 $, 0 live purchases (§1b.38). No merges until 27. 12. except urgent fixes. Next: reports on 25. 12. morning and evening.
+- Open: fal.ai balance −0.12 $, AI budget caps 50 / 300 $, 0 live purchases (§1b.38). (Merge freeze until 27. 12. lifted by David on 25. 12.) Next: reports on 25. 12. morning and evening.
 
 ### 2026-12-24 (thread session, opus, `claude/project-thread-j963vo`, M6-S19 all e-mails to Klaviyo)
 - David: the sync makes lists / language segments itself, no mail to people who signed up days ago; later the same day: only people who agreed to news (Klaviyo costs per profile), system e-mails go from our own server (separate thread), and a consent box in the app. Built: `KlaviyoAudience` = website consents + `users.news_consent_at`; box at sign-up (e-mail, Google, Apple), switch in Nadzor (`NewsConsentCard`, SL / EN / DE), silent historical import, objection button on the user; `terms_version` 2026-12-24 (same date as the privacy policy on the website, #821).

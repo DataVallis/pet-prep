@@ -16,6 +16,7 @@ use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
@@ -94,6 +95,7 @@ class FeatureSwitches extends Page implements HasForms
             'quality_pet_stills' => $settings->qualityPetStillsMode(),
             'quality_stage' => $settings->qualityStageMode(),
             'quality_clip_ai' => $settings->qualityClipAi(),
+            'quality_serious_daily_usd' => $settings->qualitySeriousDailyUsd(),
             'app_error_reports' => $settings->appErrorReports(),
             'video_compression' => $settings->videoCompression(fresh: true),
             'gift_vouchers' => $settings->giftVouchers(fresh: true),
@@ -306,9 +308,16 @@ class FeatureSwitches extends Page implements HasForms
                             ->options([
                                 AppSettingsService::QUALITY_OFF => __('admin.features.quality_check_off'),
                                 AppSettingsService::QUALITY_SHADOW => __('admin.features.quality_check_shadow'),
+                                AppSettingsService::QUALITY_SERIOUS => __('admin.features.quality_check_serious'),
                                 AppSettingsService::QUALITY_ENFORCE => __('admin.features.quality_check_enforce'),
                             ])
-                            ->in(AppSettingsService::QUALITY_CHECK_MODES)
+                            ->in(AppSettingsService::QUALITY_CLIP_MODES)
+                            ->required(),
+                        // David 2026-12-24: the daily cap of the automatic regenerations of mode »serious«.
+                        TextInput::make('quality_serious_daily_usd')
+                            ->label(__('admin.features.quality_serious_daily_usd'))
+                            ->helperText(__('admin.features.quality_serious_daily_usd_help'))
+                            ->numeric()->minValue(0)->maxValue(100)->prefix('$')
                             ->required(),
                         // QA #736 M3: the clip check's paid AI call (default on — shadow calibration).
                         Toggle::make('quality_clip_ai')
@@ -410,6 +419,7 @@ class FeatureSwitches extends Page implements HasForms
         $qualityStills = (string) ($data['quality_stills'] ?? AppSettingsService::qualityStillsDefault());
         $qualityPetStills = (string) ($data['quality_pet_stills'] ?? AppSettingsService::qualityPetStillsDefault());
         $qualityClipAi = (bool) ($data['quality_clip_ai'] ?? AppSettingsService::qualityClipAiDefault());
+        $qualitySeriousUsd = round((float) ($data['quality_serious_daily_usd'] ?? AppSettingsService::qualitySeriousDailyDefault()), 2);
         $qualityStage = (string) ($data['quality_stage'] ?? AppSettingsService::qualityStageDefault());
         $appErrors = (bool) ($data['app_error_reports'] ?? false);
         $compression = (bool) ($data['video_compression'] ?? false);
@@ -471,8 +481,8 @@ class FeatureSwitches extends Page implements HasForms
             }
             if ($qualityCheck !== $settings->qualityCheckMode(fresh: true) || $qualityStills !== $settings->qualityStillsMode(fresh: true)
                 || $qualityPetStills !== $settings->qualityPetStillsMode(fresh: true) || $qualityClipAi !== $settings->qualityClipAi(fresh: true)
-                || $qualityStage !== $settings->qualityStageMode(fresh: true)) {
-                $settings->updateQualityCheck($this->admin(), $qualityCheck, $qualityStills, $qualityPetStills, $qualityClipAi, $qualityStage);
+                || $qualityStage !== $settings->qualityStageMode(fresh: true) || $qualitySeriousUsd !== round($settings->qualitySeriousDailyUsd(fresh: true), 2)) {
+                $settings->updateQualityCheck($this->admin(), $qualityCheck, $qualityStills, $qualityPetStills, $qualityClipAi, $qualityStage, $qualitySeriousUsd);
             }
             if ($appErrors !== $settings->appErrorReports(fresh: true)) {
                 $settings->updateAppErrorReports($this->admin(), $appErrors);

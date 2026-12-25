@@ -1,6 +1,6 @@
 /**
  * M6-N02 — the surprise situation on the child HUD: card → question → one final answer → the
- * explanation (with the »tell a grown-up« line when dangerous); nothing without one or under a lock.
+ * explanation (with the »tell a grown-up« line when dangerous and answered wrong); nothing without one or under a lock.
  */
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
@@ -62,18 +62,22 @@ it('a tap only selects; the confirmed answer is sent once and explained', async 
   expect(screen.getByTestId('situation-right-option').props.children).toBe('Povem odraslemu');
   expect(screen.getByText('Čokolada je strupena.')).toBeTruthy();
   expect(screen.getByTestId('situation-urgent')).toBeTruthy();
+  expect(screen.getByTestId('situation-your-answer')).toHaveTextContent(/Počakam/);
+  expect(screen.queryByTestId('situation-check')).toBeNull();
 
   fireEvent.press(screen.getByTestId('situation-done'));
   await waitFor(() => expect(screen.queryByTestId('situation')).toBeNull());
   expect(screen.queryByTestId('hud-situation')).toBeNull();
 });
 
-it('a right answer to a harmless situation has no urgent line', async () => {
-  answer.mockResolvedValue({ result: { correct: true, right_option: 2, explanation: 'Tako je.', urgent: false, source_url: 'https://example.org' } });
+it('a right answer shows a check mark and no warning, also when dangerous', async () => {
+  answer.mockResolvedValue({ result: { correct: true, right_option: 2, explanation: 'Tako je.', urgent: true, source_url: 'https://example.org' } });
   await openCard();
   fireEvent.press(screen.getByTestId('situation-option-2'));
   fireEvent.press(screen.getByTestId('situation-confirm'));
   await screen.findByTestId('situation-right');
+  expect(screen.getByTestId('situation-check')).toBeTruthy();
+  expect(screen.queryByTestId('situation-your-answer')).toBeNull();
   expect(screen.queryByTestId('situation-urgent')).toBeNull();
 });
 

@@ -24,6 +24,7 @@ class ViewPetLook extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
+            PetLookResource::regenerateClipAction(Actions\Action::make('regenerateClip')),
             PetLookResource::regenerateAction(Actions\Action::make('regenerate')),
         ];
     }

@@ -8,6 +8,22 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-24 — Slab video se popravi sam
+
+**Kaj:** v videu »lačen« enega od kužkov je skledo postavila človeška roka. Preverjanje jo je opazilo, a samo zapisalo. Zdaj zna strežnik ob hudi napaki (roka, ovratnica, druga žival, pokvarjeno telo, zamrznjena slika) video enkrat narediti znova, vsega skupaj za največ 5 $ na dan. Drobne napake samo zapiše. Zaenkrat za stikalom, ki ga vklopi David.
+**Zakaj je pomembno:** otrok vidi samo svojega kužka, nihče pa ne pregleduje na stotine videov na roke.
+**Kako povedati:**
+- 🛠 »AI pregleda delo drugega AI-ja in popravi samo tisto, kar je res narobe.«
+- 💼 »Kakovost se preverja sama, strošek ima zgornjo mejo.«
+
+## 2026-12-24 — Ko AI trikrat zgreši, poskusi še jutri
+
+**Kaj:** AI včasih naredi mačko z dvema glavama ali miško, ki sredi videa izgine. Takih datotek ne pokažemo. Od 46 datotek za »Želje« so 4 padle trikrat zapored in so obstale. Zdaj strežnik čez dan in čez tri dni sam naredi novo sliko in iz nje nov video, z dnevno omejitvijo stroška.
+**Zakaj je pomembno:** pri 140 pasmah tega nihče ne more popravljati na roke.
+**Kako povedati:**
+- 👩 »Slabega videa ne pokažemo. Počakamo na dobrega.«
+- 🛠 »Napake AI so naključne, zato pomaga nov poskus z novo začetno sliko.«
+
 ## 2026-12-24 — Vsi stiki na enem mestu, brez enega samega odvečnega maila
 
 **Kaj:** v Klaviyo gredo samo ljudje, ki želijo novice: s spletne strani ali iz aplikacije, kjer je ob registraciji nova neobvezna kljukica in v Nadzoru stikalo. Strežnik sam naredi sezname in skupine po jeziku, živali in fazi. Prenos je tih, nihče ne dobi pozdravnega maila za nazaj. Ključ je vpisan, prvi prenos steče po objavi 24. 12.

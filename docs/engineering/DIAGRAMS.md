@@ -1000,6 +1000,9 @@ flowchart TD
   H -->|http / invalid / generation| RT[≤ 2 retries per chain, ≥ 30 min]
   H -->|nothing left / timed_out| EX[exhausted → item shown without content<br/>+ one Discord alert per run]
   EX --> SET
+  EX -->|M6-W07: 1 day and 3 days later, an owner waits,<br/>worst case fits 5 $ a day| LR[ItemMediaHealer: fresh chain<br/>failed clip check → new key image first]
+  LR --> IMG
+  LR -->|clip alone: other bowls clip fine / image approved / not a check failure| CLIP
 ```
 
 ## 6. Data model (core)
@@ -2006,12 +2009,13 @@ flowchart TD
   D --> SW{mode »Quality check«}
   SW -->|off, video_compression off| SV[stored at once — old behaviour]
   SW -->|off, video_compression on| C
-  SW -->|shadow default / enforce| C[candidate_path set<br/>slot running, old storage_path still served]
+  SW -->|shadow default / serious / enforce| C[candidate_path set<br/>slot running, old storage_path still served]
   C --> J[CheckPetMediaQuality]
   J --> CL{claim pet_media_quality_checks<br/>unique media + generation + trigger}
   CL -->|taken / decided| AP[apply the decided verdict only — never a 2nd measure / spend]
   CL -->|ours| T[technical: ffprobe duration · ffmpeg YDIF frozen / jump / tail motion · end-frame SSIM]
   T -->|fail| F
+  T -->|mode serious: only a minor fail| V
   T -->|no ffmpeg| P2[pass, quality unchecked]
   T -->|pass| V{vision profile on + budget?}
   V -->|no| P1[pass, quality passed_technical = not AI-checked]
@@ -2024,6 +2028,12 @@ flowchart TD
   RL -->|yes| CP[CompressPetMediaCandidate → compressed key, or the original on reject / failure — §19] --> PR
   F{mode?}
   F -->|shadow — default until calibrated| SH[promote anyway: quality shadow_failed = »would fail«<br/>shown · no regeneration · listed for calibration] --> RL
+  F -->|serious, David 2026-12-24| SD{serious defect?<br/>people · gear · second / wrong animal · broken body · frozen}
+  SD -->|no| SH
+  SD -->|yes, first fail| CAP{fits serious_daily_usd + AI budget?}
+  CAP -->|no| SH
+  CAP -->|yes| R
+  SD -->|yes, the retry again| NR
   F -->|enforce| F2{generation == quality_retry_generation?}
   F2 -->|no — first fail| R[ONE auto regeneration: generation + 1, quality_retry_generation = it<br/>SubmitPetStateVideo → normal pipeline + budget guard]
   R --> W
@@ -2036,8 +2046,8 @@ flowchart LR
   CMD[media:quality-check --pet --look] --> DRY{--dry-run?}
   DRY -->|yes| TO[technical only · nothing written · no paid call]
   DRY -->|no| FULL[technical + AI · cost printed first]
-  FULL -->|fail, enforce| FL[quality = flagged → not shown]
-  FULL -->|fail, shadow| SF[quality = shadow_failed → still shown]
+  FULL -->|fail, enforce / serious defect in serious| FL[quality = flagged → not shown]
+  FULL -->|fail, shadow / minor in serious — never re-queued in serious| SF[quality = shadow_failed → still shown]
   FL & SF -->|--regenerate: cost + budget pre-check| RG[re-queued ONCE as the chain's retry → a 2nd fail = »Needs review« in enforce]
 ```
 
@@ -2097,7 +2107,7 @@ flowchart TD
   CA -->|pass| SHOWN[stored · shown · settle]
   CA -->|fail: object floats / pasted / too small, retries left| RK[key image flagged + regenerated<br/>clip pending, quality_retries + 1] --> K
   CA -->|fail: anatomy / motion / artefacts, retries left| RC[new clip from the same key image<br/>calmer variant per try: bed 0 → 1 »perfectly still« → 2 most static] --> CC
-  CA -->|fail, no retries left · bed / bowls / toys| GU[given up AT ONCE 2026-11-19: last passed key image shown as the picture, no clip<br/>media_ready true · one counting Discord alert per 15 min · no review wait]
+  CA -->|fail, no retries left · bed / bowls / toys| GU[given up AT ONCE 2026-11-19: last passed key image shown as the picture, no clip<br/>media_ready true · one counting Discord alert per 15 min · no review wait<br/>2026-12-24: later rounds after 1 and 3 days, ItemMediaHealer]
   CA -->|fail, no retries left · treats| NR[»Needs review« → heal after 30 min: treats stay locked]
   CMD[media:item-recheck — dry run unless --run] --> SEL[READY key images + clips never decided by the current rubric]
   SEL --> RCH{vision check, trigger recheck}

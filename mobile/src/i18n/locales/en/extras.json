@@ -21,6 +21,7 @@
     "saving": "Checking …",
     "right": "Exactly right!",
     "wrong": "Now you know for next time",
+    "yourAnswer": "Your answer: {{answer}}",
     "urgent": "In real life this can’t wait: tell a grown-up straight away.",
     "done": "Got it",
     "error": "That didn’t work. Try again a little later."

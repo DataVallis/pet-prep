@@ -293,7 +293,7 @@ Pragovi se primerjajo s prikazano (zaokroženo) vrednostjo.
 | Postelja, skledi, igrači (»Želje«) | svoja vsebina v prizoru | nimajo svojega gumba — prizor (spanje, hranjenje, igra) deluje kot brez stvari; v katalogu piše »Na poti …« |
 | **Osnovna skrb: hranjenje, voda, čiščenje, ven / sprehod** (tudi čiščenje po luži, grizenju in praskanju) | nima svoje animacije | **nikoli ni zaklenjena** zaradi manjkajočih medijev — ljubljenček ne sme trpeti zaradi nas (*potrdil David 15. 11. 2026*). »Ena skrb naenkrat« (M5-T20, §8) **ni vrata za medije**: gumbi so le do 5 s zaposleni, ko se posnetek skled res predvaja; brez posnetka ni čakanja |
 
-Izjeme: ljubljenček, ki AI medijev sploh ne dobi (izklopljeni, narisan prizor), ni nikoli zaklenjen zaradi njih; izklopljeno stikalo za posnetke ne zaklene funkcije. Ob neuspehu funkcija ostane zaklenjena, sistem poskuša znova sam; pri priboljških po izčrpanih poskusih skrbnik dobi opozorilo in jih odklene ročno (*potrdil David 15. 11. 2026: »naj ostane ročno odklepanje«*). Ob prehodu v novo življenjsko obdobje so priboljški spet nekaj minut »v pripravi«, dokler posnetek novega obdobja ni shranjen (*potrdil David 15. 11. 2026*). Celoten pregled vseh dejanj otroka: `docs/engineering/ARCHITECTURE.md` → *Feature readiness — the general media rule*.
+Izjeme: ljubljenček, ki AI medijev sploh ne dobi (izklopljeni, narisan prizor), ni nikoli zaklenjen zaradi njih; izklopljeno stikalo za posnetke ne zaklene funkcije. Ob neuspehu funkcija ostane zaklenjena, sistem poskuša znova sam; pri priboljških po izčrpanih poskusih skrbnik dobi opozorilo, strežnik pa čez 1 in čez 3 dni sam poskusi znova (M6-W07, 24. 12. 2026, prej samo ročno); skrbnik jih lahko prej odklene ročno. Ob prehodu v novo življenjsko obdobje so priboljški spet nekaj minut »v pripravi«, dokler posnetek novega obdobja ni shranjen (*potrdil David 15. 11. 2026*). Celoten pregled vseh dejanj otroka: `docs/engineering/ARCHITECTURE.md` → *Feature readiness — the general media rule*.
 
 ## 11. Ocenjevanje in certifikat
 
@@ -397,11 +397,11 @@ Gumb "Kupili smo pravo žival" → aplikacija postane asistent za pravega psa: I
 - S koncem poglavja se števec ustavi.
 
 ### 14.2 Nepričakovane situacije z odločitvijo (M6-N02)
-- Otrok občasno dobi mirno kartico »Nekaj se je zgodilo. Kaj narediš?« s tremi možnimi odgovori (16 situacij za psa, 8 za muco). Izbere, potrdi in takoj vidi pravi odgovor s kratko razlago. Vsaka razlaga ima preverjen vir (`config/situations.php`).
+- Otrok občasno dobi mirno kartico »Nekaj se je zgodilo. Kaj narediš?« s tremi možnimi odgovori (16 situacij za psa, 8 za muco). Izbere, potrdi in takoj vidi pravi odgovor s kratko razlago: pri pravilnem z zeleno kljukico in »Točno tako!«, pri napačnem z »Zdaj veš za naslednjič« in vrstico »Tvoj odgovor: …«. Vsaka razlaga ima preverjen vir (`config/situations.php`).
 - **Pogostost:** prva najprej 4 dni po prihodu ljubljenčka, naslednja najprej 4 dni po zadnjem odgovoru (po uri ljubljenčka). Vsaka enkrat; ko so vse prikazane, se vrnejo samo napačno odgovorjene, dokler niso pravilne.
 - **Brez kazni in brez točk:** ne vpliva na oceno skrbi, stanje ljubljenčka ali rutine. Brez obvestila na telefon. En odgovor, dokončen.
 - Nikoli v tihih urah in nikoli, ko je ljubljenček zaklenjen (veterinar, premor staršev, plačilo, pogodba, konec igre).
-- **Nevarne situacije** (čokolada, grozdje, ksilitol, zdravila, vročina …): pravi odgovor je vedno »povem odraslemu«, aplikacija doda »V resničnem življenju to ne more čakati: takoj povej odraslemu.« Otroku nikoli ne damo navodil za zdravljenje.
+- **Nevarne situacije** (čokolada, grozdje, ksilitol, zdravila, vročina …): pravi odgovor je vedno »povem odraslemu«. Po **napačnem** odgovoru aplikacija doda »V resničnem življenju to ne more čakati: takoj povej odraslemu.« Po pravilnem tega opozorila ni, ker je izgledalo kot popravek (25. 12. 2026). Otroku nikoli ne damo navodil za zdravljenje.
 - Vsak otrok ima svoje situacije. Odgovori so v izvozu podatkov družine in se izbrišejo z otrokom ali ljubljenčkom. Starš jih v aplikaciji zaenkrat ne vidi.
 
 ### 14.3 Varstvo med dopustom (M6-N03)

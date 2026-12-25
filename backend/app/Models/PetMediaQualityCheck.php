@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * One automatic quality check of one clip generation (David 2026-10-23,
@@ -25,6 +26,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $verdict
  * @property string|null $reason
  * @property string|null $sheet_path
+ * @property float|null $retry_cost_usd estimated cost of the automatic regeneration this check started
+ * @property Carbon|null $retried_at
  */
 class PetMediaQualityCheck extends Model
 {
@@ -68,7 +71,7 @@ class PetMediaQualityCheck extends Model
     protected $fillable = [
         'pet_media_id', 'generation', 'trigger', 'status', 'technical', 'technical_ok',
         'ai_status', 'ai_verdict', 'ai_cost_usd', 'ai_reported_cost_usd', 'verdict', 'reason',
-        'sheet_path', 'decided_at',
+        'sheet_path', 'decided_at', 'retry_cost_usd', 'retried_at',
     ];
 
     /** @return array<string, string> */
@@ -82,6 +85,8 @@ class PetMediaQualityCheck extends Model
             'ai_cost_usd' => 'float',
             'ai_reported_cost_usd' => 'float',
             'decided_at' => 'datetime',
+            'retry_cost_usd' => 'float',
+            'retried_at' => 'datetime',
         ];
     }
 

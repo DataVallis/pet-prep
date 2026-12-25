@@ -637,7 +637,7 @@ class StillQualityService
             return $this->items->promoteCandidate($fresh, $candidate, PetMedia::QUALITY_SHADOW_FAILED, $check->reason) ? 'promoted' : 'skipped';
         }
 
-        if ($fresh->quality_retries < self::maxRetries()) {
+        if ($this->items->hasTriesLeft($fresh)) {
             // David 2026-11-19: the clip check found the OBJECT wrong (floating / pasted / too small) —
             // that comes from its start frame: the key image is regenerated, the clip follows it.
             if ($fresh->isClip() && self::placementFailed($check) && $this->items->regenerateKeyImageOf($fresh, $candidate, (string) $check->reason)) {
@@ -776,8 +776,12 @@ class StillQualityService
      */
     public function itemClipModes(): array
     {
+        // David 2026-12-24: the clip mode `serious` is about pet clips — item clips have their own
+        // enforcing AI check, their technical part stays recorded only (as in shadow).
+        $technical = $this->settings->qualityCheckMode(fresh: true);
+
         return [
-            'technical' => $this->settings->qualityCheckMode(fresh: true),
+            'technical' => $technical === AppSettingsService::QUALITY_SERIOUS ? AppSettingsService::QUALITY_SHADOW : $technical,
             'ai' => $this->settings->qualityClipAi(fresh: true) ? $this->stillsMode() : AppSettingsService::QUALITY_OFF,
         ];
     }

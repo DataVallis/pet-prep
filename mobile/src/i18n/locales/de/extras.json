@@ -21,6 +21,7 @@
     "saving": "Wird geprüft …",
     "right": "Genau richtig!",
     "wrong": "Jetzt weißt du es fürs nächste Mal",
+    "yourAnswer": "Deine Antwort: {{answer}}",
     "urgent": "Im echten Leben kann das nicht warten: Sag sofort einem Erwachsenen Bescheid.",
     "done": "Verstanden",
     "error": "Das hat nicht geklappt. Versuch es etwas später noch einmal."

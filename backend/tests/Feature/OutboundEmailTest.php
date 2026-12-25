@@ -1,5 +1,7 @@
 <?php
 
+use App\Enums\AuthCodePurpose;
+use App\Enums\LifecycleEmailKind;
 use App\Jobs\SendShopAlert;
 use App\Models\OutboundEmail;
 use App\Services\Mail\OutboundEmailSender;
@@ -176,4 +178,13 @@ it('E9: a kit order\'s e-mail carries the kit PDF in the buyer\'s language; the 
         ->and($files[0]->getFilename())->toBe('petprep-promise-kit-de.pdf')
         ->and($files[0]->getBody())->toBe('%PDF-1.4 kit de')
         ->and($message->getHtmlBody())->toContain('Haben Sie eine Frage?')->not->toContain('Code verloren');
+});
+
+it('E10: every e-mail kind has a name in the admin list', function () {
+    $kinds = [...array_keys((array) config('shop.products')), ...array_column(AuthCodePurpose::cases(), 'value'), ...array_column(LifecycleEmailKind::cases(), 'value')];
+    foreach (['en', 'sl'] as $locale) {
+        foreach ($kinds as $kind) {
+            expect(trans()->hasForLocale('admin.shop_admin.products.'.$kind, $locale))->toBeTrue("$locale: $kind");
+        }
+    }
 });

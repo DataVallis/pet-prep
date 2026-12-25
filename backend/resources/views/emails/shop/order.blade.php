@@ -17,7 +17,7 @@
 <tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border-radius:20px;">
 <tr><td style="padding:28px 32px 8px 32px;">
-    <img src="{{ $logoUrl }}" width="160" alt="PetPrep" style="display:block;border:0;width:160px;height:auto;">
+    <img src="{{ $logoUrl }}" width="184" alt="PetPrep" style="display:block;border:0;width:184px;height:auto;">
 </td></tr>
 <tr><td style="padding:16px 32px 0 32px;font-size:16px;line-height:24px;">
     <p style="margin:0 0 12px 0;">{{ $t('hello') }}</p>
