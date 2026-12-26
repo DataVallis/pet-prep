@@ -419,7 +419,7 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
 - [x] M6-A03 *(25. 12. 2026, David odobril do 10 $, porabljeno 0,15 $)* Preizkus odgovorov s pravim modelom: 30 vprašanj v sl / en / de; popravki nujnih znakov, filtra zdravil in ugriza človeka
 - [x] M6-A03b *(26. 12. 2026, strežnik, za istim stikalom)* Povezava asistenta z bazo o skrbi (PHASE2_SPEC §7 A7): 284 vnosov o hrani + splošna nega; preizkus s pravim modelom še ni narejen
 - [ ] M6-A04 Telefonska receptorka: starš pokliče (nakup številke čaka Davidov da)
-- [ ] M6-A05 Naročnini 5,99 € in 10,99 € ter dodatnih 10 minut 4,99 € (izdelki v trgovinah + minute na strežniku) — *26. 12. 2026: naročnini `petprep_real_pet_monthly` / `petprep_real_pet_calls_monthly` narejeni v obeh trgovinah in RevenueCat (prodaja izključena, Google paketa osnutek), strežnik in aplikacija sprejmeta Googlov `id:monthly`; manjkajo minute in izdelek +10 minut*
+- [ ] M6-A05 Naročnini 5,99 € in 10,99 € ter dodatnih 10 minut 4,99 € (izdelki v trgovinah + minute na strežniku) — *26. 12. 2026: naročnini `petprep_real_pet_monthly` / `petprep_real_pet_calls_monthly` narejeni v obeh trgovinah in RevenueCat (prodaja izključena, Google paketa osnutek), strežnik in aplikacija sprejmeta Googlov `id:monthly`*. **Minute na strežniku narejene 26. 12. 2026** (PHASE2_SPEC §7 A8). Manjka izdelek `petprep_real_pet_minutes_10` v trgovinah in prikaz minut v aplikaciji (z M6-A04)
 
 ## M6-L — Jeziki aplikacije (David 13. 12. 2026: »Dodaj nemški prevod v aplikacijo«; Avstrija = prvi tuji trg)
 

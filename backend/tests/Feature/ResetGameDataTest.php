@@ -244,6 +244,9 @@ function rgSeed(): array
     $realReminderId = rgInsert('real_pet_reminders', ['real_pet_id' => $realPetId, 'kind' => 'vaccination', 'next_due_on' => $today]);
     rgInsert('real_pet_entries', ['real_pet_id' => $realPetId, 'type' => 'health', 'on_date' => $today, 'reminder_id' => $realReminderId, 'kind' => 'vaccination', 'user_id' => $parent->id]);
     rgInsert('real_pet_subscriptions', ['family_id' => $family->id, 'product_id' => 'petprep_real_pet_monthly', 'expires_at' => $now]);
+    // M6-A05: call minutes and a call.
+    rgInsert('real_pet_call_grants', ['family_id' => $family->id, 'kind' => 'bought', 'product_id' => 'petprep_real_pet_minutes_10', 'transaction_id' => 'rg-1', 'seconds' => 600]);
+    rgInsert('real_pet_calls', ['family_id' => $family->id, 'external_id' => 'rg-1', 'max_seconds' => 600, 'started_at' => $now]);
     // M6-A01: a question to the AI assistant, the month's counter and the parent's consent.
     rgInsert('real_pet_assistant_messages', ['real_pet_id' => $realPetId, 'user_id' => $parent->id, 'role' => 'parent', 'status' => 'sent', 'locale' => 'sl']);
     rgInsert('real_pet_assistant_usage', ['family_id' => $family->id, 'month' => '2026-12', 'messages' => 1]);

@@ -40230,6 +40230,12 @@ export interface operations {
                         products: unknown[];
                         /** @description M6-A01: the AI assistant chat is offered to this family. */
                         assistant: string;
+                        /** @description M6-A05: call minutes left (included until the period ends, bought never expire). */
+                        calls: {
+                            included_seconds: number;
+                            included_until: string | null;
+                            bought_seconds: number;
+                        } | null;
                         limits: {
                             /** @constant */
                             pets: 5;

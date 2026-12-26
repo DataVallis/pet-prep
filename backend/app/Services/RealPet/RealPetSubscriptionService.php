@@ -47,7 +47,7 @@ class RealPetSubscriptionService
             return PurchaseEventOutcome::Recorded;
         }
 
-        $refund = $type === 'REFUND' || ($type === 'CANCELLATION' && strtoupper((string) ($event['cancel_reason'] ?? '')) === 'CUSTOMER_SUPPORT');
+        $refund = self::isRefund($event, $type);
         $ending = $type === 'EXPIRATION' || ($type === 'CANCELLATION' && ! $refund);
         if ($ending && $row !== null && $this->otherSubscription($row, $event, $expires)) {
             Log::info('RealPetSubscription: ending event of another / replaced subscription ignored', ['family_id' => $family->id, 'type' => $type]);
@@ -90,6 +90,14 @@ class RealPetSubscriptionService
         }
 
         return $outcome;
+    }
+
+    /**
+     * @param  array<string, mixed>  $event
+     */
+    public static function isRefund(array $event, string $type): bool
+    {
+        return $type === 'REFUND' || ($type === 'CANCELLATION' && strtoupper((string) ($event['cancel_reason'] ?? '')) === 'CUSTOMER_SUPPORT');
     }
 
     /**
