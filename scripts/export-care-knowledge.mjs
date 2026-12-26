@@ -5,6 +5,7 @@
  *
  * Reads  docs/research/care/foods/<species>/<slug>.json + sources-<species>.md
  * Writes docs/research/care-knowledge.json (stable, sorted)
+ *        backend/resources/data/assistant-foods.json (M6-A03b: the small copy the AI assistant reads)
  *
  * Only locales whose `verification[L].verified_hash` equals the current content hash are
  * published; a food with no verified locale is left out. Quotes are NOT exported (the site
@@ -22,6 +23,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CARE = join(ROOT, 'docs/research/care');
 const OUT = join(ROOT, 'docs/research/care-knowledge.json');
+export const ASSISTANT_OUT = join(ROOT, 'backend/resources/data/assistant-foods.json');
+/** Languages of the app: a parent names the food in one of them. */
+const ASSISTANT_LOCALES = ['sl', 'en', 'de'];
 
 export const LEVELS = ['toxic', 'dangerous', 'not_recommended', 'small_amounts'];
 const KEYS = ['slug', 'species', 'name', 'question', 'url_slug', 'level', 'answer', 'why', 'signs', 'what_to_do', 'serving',
@@ -178,6 +182,15 @@ export function build({ species, sources, foods }) {
   return { errors, data: { schema_version: 1, generator: 'scripts/export-care-knowledge.mjs', levels: LEVELS, species, foods: out, sources: src, vets: v.vets } };
 }
 
+/** The assistant's copy: the names to find a food by, the published English facts for the model. */
+export function buildAssistant(data) {
+  return data.foods.filter((f) => f.locales.includes('en')).map((f) => ({
+    slug: f.slug, species: f.species, level: f.level,
+    names: ASSISTANT_LOCALES.filter((L) => f.name[L]).map((L) => f.name[L]),
+    answer: f.answer.en, what_to_do: f.what_to_do.en, serving: f.serving?.en ?? null,
+  }));
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   if (args[0] === '--hashes') {
@@ -191,6 +204,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   const { errors, data } = build(load());
   if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-  if (args[0] !== '--check') writeFileSync(OUT, `${JSON.stringify(data, null, 2)}\n`);
+  if (args[0] !== '--check') {
+    writeFileSync(OUT, `${JSON.stringify(data, null, 2)}\n`);
+    writeFileSync(ASSISTANT_OUT, `${JSON.stringify(buildAssistant(data), null, 1)}\n`);
+  }
   console.log(`care-knowledge: ${data.foods.length} published food entries, ${data.sources.length} sources, ${data.vets.length} vets${args[0] === '--check' ? ' (check only)' : ''}`);
 }

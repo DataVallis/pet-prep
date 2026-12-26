@@ -225,6 +225,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-26 (thread session, opus, `claude/project-thread-cahue7`, M6-A03b AI assistant answers from our care base)
+- New: the chat adds up to 4 fitting foods of our care base and up to 3 everyday-care facts to a question (`CareKnowledge`, word search in sl / en / de). `scripts/export-care-knowledge.mjs` now also writes `backend/resources/data/assistant-foods.json` — commit both files after a food change. Switches stay off.
+- Tests: every food is found by its own published question in all three languages (10 misses allowed for new foods). Not verified: answers of the real model with the base (paid, needs David's yes).
+- Next: M6-A05 call minutes on the server, then M6-A04 phone (number needs David's yes).
+
 ### 2026-12-26 (thread session, opus, `claude/real-pet-store-ids-…`, store products for chapters 2 / 3 and the real-pet subscriptions)
 - David (cited by the coordinator): »daj tu se ti v browser prijavim v play, appstore in revcat, da urediš«. In his desktop app's built-in browser (he signed in) Claude created: `petprep_chapter_2` (19,99 €) and `petprep_chapter_3` (14,99 €) — Google ACTIVE, App Store consumables 6852427465 / 6852428224 (Prepare for Submission); subscriptions `petprep_real_pet_monthly` (5,99 €) and `petprep_real_pet_calls_monthly` (10,99 €) — App Store group 22761213 (6852430179 / 6852429173), Google base plan `monthly` left as DRAFT (no sale before Apple's Small Business Program); all eight imported into RevenueCat (no entitlements, as the other products).
 - Code (PR, this branch): `REVENUECAT_REAL_PET_PRODUCTS` default → monthly + calls_monthly (yearly dropped, David 25. 12.); the webhook accepts Google's `id:base_plan` product id (`RealPetAccess::isProduct`); the app asked the store for NON_SUBSCRIPTION products, so Android would never list the subscriptions → `fetchSubscriptionProducts` (SUBSCRIPTION category) + `storeProductMatches`. Tests: Pest RealPetSubscriptionTest, Jest purchases + RealPetScreen.

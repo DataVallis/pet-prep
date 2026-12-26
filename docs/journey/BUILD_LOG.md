@@ -8,6 +8,15 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-26 — Asistent bere iz naše baze, ne iz spomina
+
+**Kaj:** ko starš vpraša »Ali sme jesti sir?«, strežnik k vprašanju doda naš preverjeni vnos o siru. Baza ima 284 vnosov o hrani za pse in muce ter dejstva o obrokih, vodi, spanju in šolanju. Še izklopljeno; s pravim modelom še ni preizkušeno.
+**Zakaj je pomembno:** baza, ki smo jo zgradili za spletno stran, zdaj dela tudi v asistentu. Česar v njej ni, asistent pove naravnost.
+**Kako povedati:**
+- 🛠 »»Pes je med sprehodom šepal« ni vprašanje o medu. Tudi to je bilo treba naučiti.«
+
+---
+
 ## 2026-12-25 — Asistent opravi prvi izpit
 
 **Kaj:** AI asistentu smo postavili 30 izmišljenih vprašanj v treh jezikih, od »koliko briketov na dan« do »noge mu odpovedujejo«. V vseh 30 primerih je nujnost ocenil ustrezno ali strožje, nikoli ni predlagal odmerka ali zdravila za ljudi. Odgovor stane pol centa. Ocenili smo jih sami, ne veterinar.
