@@ -766,7 +766,7 @@ export interface paths {
         /**
          * The pet's current chapter and whether the next one can be started
          * @description `next.status`: `available` | `not_finished` | `not_puppy` | `not_dog` | `not_challenge` |
-         *     `legacy` | `game_over` | `refunded` | `last_chapter` | `no_stage_data` | `unavailable` (not
+         *     `legacy` | `game_over` | `story_finished` | `refunded` | `last_chapter` | `no_stage_data` | `unavailable` (not
          *     offered to this family yet — admin switch; chapter 3 has its own). `age_frozen` = the dog stopped ageing (O1: the chapter is over
          *     and the next one is not bought).
          *
@@ -3133,6 +3133,77 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/parent/pets/{pet}/story": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The story of a pet: stored pictures and clips, finished chapters with their certificates,
+         *     walks (dog) or wand games (cat) and the days together. `story` is null unless `status` is
+         *     `available` or `finished` (in the memories). `unstarted_chapters` = chapters the family paid
+         *     for that can no longer be started with this pet once the story is finished
+         * @description GET /api/parent/pets/{pet}/story
+         */
+        get: operations["story.show"];
+        /**
+         * Choose the path: `real_pet` | `keep_practising` | `enough` (can be changed later) or
+         *     `finished` — final, needs `confirmed: true`: the pet moves to the memories and never comes
+         *     back; pictures, clips and certificates stay. 422 `not_available` (the chapter is not over for
+         *     every child, switch off …) / `confirmation_required`; 409 `story_finished`
+         * @description PUT /api/parent/pets/{pet}/story
+         */
+        put: operations["story.choose"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/parent/pets/{pet}/story/opened": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The screen opened by itself after the last chapter; it will not do that again
+         * @description POST /api/parent/pets/{pet}/story/opened
+         */
+        post: operations["story.opened"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/child/stories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The child's stories: the pets in their memories and, once its chapter is over, the pet they
+         *     care for now. Empty list when there is none. Only the child's own certificates; no scores
+         * @description GET /api/child/stories
+         */
+        get: operations["story.child"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/webhooks/stripe": {
         parameters: {
             query?: never;
@@ -3532,6 +3603,16 @@ export interface components {
              *     needs `species_cat` (else 422 app_update_required).
              */
             features?: string[] | null;
+        };
+        /**
+         * ChooseStoryPathRequest
+         * @description PUT /api/parent/pets/{pet}/story (M6-C08, CHAPTERS_SPEC §4a.3): the path the parent chose.
+         *     `confirmed` = the parent confirmed the final path (needed for `finished` only). Parents only;
+         *     the pet's family is checked in the controller (404).
+         */
+        ChooseStoryPathRequest: {
+            path: components["schemas"]["StoryPath"];
+            confirmed?: boolean;
         };
         /**
          * CompleteRealPetReminderRequest
@@ -4980,6 +5061,18 @@ export interface components {
             stage?: "adult" | "puppy" | null;
             website?: string | null;
         };
+        /**
+         * StoryPath
+         * @description What the parent chose on the closing screen »Vajina zgodba« (M6-C08, CHAPTERS_SPEC §4a.3). Mirrored by the DB check `pets_story_path_check`.
+         *     | |
+         *     |---|
+         *     | `real_pet` <br/> 1. »Dobili smo pravega ljubljenčka«: the pet stays to visit, no reminders. |
+         *     | `keep_practising` <br/> 2. »Še vadimo«: everything stays as it is. |
+         *     | `enough` <br/> 3. »Zaenkrat je dovolj«: the pet stays, no reminders. |
+         *     | `finished` <br/> 4. »Zaključimo zgodbo«: final — the pet moves to the memories, there is no way back. |
+         * @enum {string}
+         */
+        StoryPath: "real_pet" | "keep_practising" | "enough" | "finished";
         /**
          * SyncStepsRequest
          * @description POST /api/child/pet/steps (M1-04 / M1-07): today's cumulative step count
@@ -6509,7 +6602,7 @@ export interface operations {
                         next: {
                             chapter: number;
                             /** @enum {string} */
-                            status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
+                            status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "story_finished" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
                             product_id: string | null;
                             bundle_product_id: string | null;
                             paid: boolean;
@@ -6587,7 +6680,7 @@ export interface operations {
                             next: {
                                 chapter: number;
                                 /** @enum {string} */
-                                status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
+                                status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "story_finished" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
                                 product_id: string | null;
                                 bundle_product_id: string | null;
                                 paid: boolean;
@@ -6661,7 +6754,7 @@ export interface operations {
                         next: {
                             chapter: number;
                             /** @enum {string} */
-                            status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
+                            status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "story_finished" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
                             product_id: string | null;
                             bundle_product_id: string | null;
                             paid: boolean;
@@ -6736,7 +6829,7 @@ export interface operations {
                         next: {
                             chapter: number;
                             /** @enum {string} */
-                            status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
+                            status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "story_finished" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
                             product_id: string | null;
                             bundle_product_id: string | null;
                             paid: boolean;
@@ -8117,6 +8210,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -9320,6 +9418,11 @@ export interface operations {
                         };
                         /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                         recovery: string;
+                        /**
+                         * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                         *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                         */
+                        story: string;
                     };
                 };
             };
@@ -10446,6 +10549,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -11570,6 +11678,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -12694,6 +12807,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -13818,6 +13936,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -14942,6 +15065,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -16070,6 +16198,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -17198,6 +17331,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -18326,6 +18464,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -19454,6 +19597,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -20582,6 +20730,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -21706,6 +21859,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -22830,6 +22988,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -23958,6 +24121,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -25082,6 +25250,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -26210,6 +26383,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -27334,6 +27512,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -28462,6 +28645,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -29590,6 +29778,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -30718,6 +30911,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -31846,6 +32044,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -32974,6 +33177,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -34602,6 +34810,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -35731,6 +35944,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -36860,6 +37078,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -38420,6 +38643,18 @@ export interface operations {
                                     source: string;
                                     source_url: string;
                                 } | null;
+                                /**
+                                 * @description M6-C08 »Vajina zgodba«: can the closing screen open (`auto_open` = by itself, once,
+                                 *     after the last chapter), the chosen path; `finished` = the pet is in the memories.
+                                 */
+                                story: {
+                                    /** @enum {string} */
+                                    status: "unavailable" | "not_challenge" | "game_over" | "available" | "not_finished" | "finished";
+                                    auto_open: boolean;
+                                    /** @enum {string|null} */
+                                    path: "real_pet" | "keep_practising" | "enough" | "finished" | null;
+                                    path_at: string | null;
+                                };
                                 traffic_light: {
                                     /** @constant */
                                     color: "yellow";
@@ -39113,6 +39348,18 @@ export interface operations {
                                     source: string;
                                     source_url: string;
                                 } | null;
+                                /**
+                                 * @description M6-C08 »Vajina zgodba«: can the closing screen open (`auto_open` = by itself, once,
+                                 *     after the last chapter), the chosen path; `finished` = the pet is in the memories.
+                                 */
+                                story: {
+                                    /** @enum {string} */
+                                    status: "unavailable" | "not_challenge" | "game_over" | "available" | "not_finished" | "finished";
+                                    auto_open: boolean;
+                                    /** @enum {string|null} */
+                                    path: "real_pet" | "keep_practising" | "enough" | "finished" | null;
+                                    path_at: string | null;
+                                };
                                 traffic_light: {
                                     /** @constant */
                                     color: "yellow";
@@ -40970,6 +41217,655 @@ export interface operations {
             };
         };
     };
+    "story.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pet: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        status: "unavailable" | "not_challenge" | "game_over" | "available" | "not_finished" | "finished";
+                        auto_open: boolean;
+                        /** @enum {string|null} */
+                        path: "real_pet" | "keep_practising" | "enough" | "finished" | null;
+                        path_at: string | null;
+                        unstarted_chapters: number[];
+                        story: {
+                            pet: {
+                                id: number;
+                                name: string | null;
+                                /** @enum {string} */
+                                breed_type: "mutt" | "border_collie" | "labrador_retriever" | "golden_retriever" | "french_bulldog" | "german_shepherd" | "cavalier_king_charles_spaniel" | "beagle" | "standard_poodle" | "dachshund" | "australian_shepherd" | "havanese" | "west_highland_white_terrier" | "bernese_mountain_dog" | "siberian_husky" | "rottweiler" | "bulldog" | "german_shorthaired_pointer" | "yorkshire_terrier" | "cane_corso" | "pembroke_welsh_corgi" | "dobermann" | "boxer" | "miniature_schnauzer" | "shih_tzu" | "great_dane" | "pomeranian" | "boston_terrier" | "miniature_american_shepherd" | "chihuahua" | "english_springer_spaniel" | "shetland_sheepdog" | "brittany" | "american_cocker_spaniel" | "belgian_malinois" | "basset_hound" | "hungarian_vizsla" | "english_cocker_spaniel" | "maltese" | "pug" | "rough_collie" | "mastiff" | "shiba_inu" | "rhodesian_ridgeback" | "papillon" | "portuguese_water_dog" | "bichon_frise" | "newfoundland" | "dalmatian" | "australian_cattle_dog" | "whippet" | "wirehaired_pointing_griffon" | "chesapeake_bay_retriever" | "samoyed" | "scottish_terrier" | "weimaraner" | "italian_greyhound" | "giant_schnauzer" | "bloodhound" | "akita" | "cardigan_welsh_corgi" | "german_wirehaired_pointer" | "saint_bernard" | "staffordshire_bull_terrier" | "airedale_terrier" | "russell_terrier" | "bullmastiff" | "chinese_crested" | "nova_scotia_duck_tolling_retriever" | "cairn_terrier" | "bull_terrier" | "miniature_pinscher" | "pyrenean_mountain_dog" | "soft_coated_wheaten_terrier" | "irish_wolfhound" | "american_staffordshire_terrier" | "lagotto_romagnolo" | "alaskan_malamute" | "basenji" | "rat_terrier" | "greater_swiss_mountain_dog" | "shar_pei" | "brussels_griffon" | "irish_setter" | "anatolian_shepherd_dog" | "pekingese" | "chow_chow" | "old_english_sheepdog" | "keeshond" | "standard_schnauzer" | "coton_de_tulear" | "english_setter" | "lhasa_apso" | "dogue_de_bordeaux" | "flat_coated_retriever" | "border_terrier" | "leonberger" | "beauceron" | "bouvier_des_flandres" | "borzoi" | "japanese_chin" | "norwich_terrier" | "miniature_bull_terrier" | "schipperke" | "belgian_tervuren" | "toy_fox_terrier" | "gordon_setter" | "afghan_hound" | "australian_silky_terrier" | "parson_russell_terrier" | "wire_fox_terrier" | "manchester_terrier" | "tibetan_terrier" | "greyhound" | "xoloitzcuintli" | "spinone_italiano" | "pointer" | "mudi" | "welsh_terrier" | "norwegian_elkhound" | "american_hairless_terrier" | "tibetan_spaniel" | "black_russian_terrier" | "neapolitan_mastiff" | "finnish_lapphund" | "norfolk_terrier" | "belgian_sheepdog" | "bracco_italiano" | "german_pinscher" | "bedlington_terrier" | "kerry_blue_terrier" | "irish_terrier" | "bluetick_coonhound" | "welsh_springer_spaniel" | "smooth_fox_terrier" | "bearded_collie" | "saluki" | "barbet" | "icelandic_sheepdog" | "domestic_cat" | "maine_coon" | "british_shorthair" | "ragdoll" | "siberian_cat" | "norwegian_forest_cat" | "bengal";
+                                /** @enum {string} */
+                                species: "dog" | "cat";
+                            };
+                            in_memories: boolean;
+                            finished_at: string | null;
+                            started_at: string | null;
+                            /** @description Local days together, the first one included. */
+                            days: number;
+                            children_count: number;
+                            chapters: {
+                                chapter: number;
+                                weeks_total: number;
+                                certificates: {
+                                    id: number;
+                                    child_id: number | null;
+                                    child_nickname: string;
+                                    generated: boolean;
+                                    pdf_url: string | null;
+                                }[];
+                            }[];
+                            /** @description Dog: days on which the walk goal was reached; cat: finished wand games. */
+                            walks: number | null;
+                            games: number | null;
+                            growth: ({
+                                generation: string;
+                                /** @description A legacy pet has no life stages (its slot may still carry one from a backfill). */
+                                life_stage: string | null;
+                                age_months: number | null;
+                                taken_at: string | null;
+                                is_current: boolean;
+                                image_url: string;
+                            } | {
+                                generation: number;
+                                /** @description A legacy pet has no life stages (its slot may still carry one from a backfill). */
+                                life_stage: string | null;
+                                age_months: number | null;
+                                taken_at: string | null;
+                                is_current: boolean;
+                                image_url: string;
+                            })[];
+                            media: {
+                                /**
+                                 * @description pending: reference image not stored yet · failed: no image (budget, fal error) ·
+                                 *     disabled: AI media off · partial: image stored, some videos missing · ready: all stored.
+                                 * @enum {string}
+                                 */
+                                status: "disabled" | "pending" | "failed" | "partial" | "ready";
+                                /** @description Signed URL of our stored reference image (null until stored). */
+                                reference_image_url: string | null;
+                                /**
+                                 * @description Signed URL per stored state video, keyed by pet state (idle, sleeping, …).
+                                 *     Frugal clips (2026-10-30): a 3 s sleeping / low_energy / sick loop is served as its
+                                 *     seamless server-made ping-pong (~6 s) once made — loop it as usual.
+                                 *     Always a JSON object ({} when empty).
+                                 */
+                                videos: {
+                                    [key: string]: string;
+                                };
+                                /** @description Video for the current pet_state, falling back to idle; null if none is stored. */
+                                current_video_url: string | null;
+                                /**
+                                 * @description Video states this pet is entitled to (basic: idle + sleeping; full: all six +
+                                 *     M5-R02 behaviour videos accident (non-legacy puppy) / chewing (non-legacy dog);
+                                 *     M5-R06-07: a cat's full set has scratching (non-legacy cat), never accident / chewing).
+                                 */
+                                states: ("idle" | "sleeping" | "low_energy" | "hungry" | "sick" | "playing" | "accident" | "chewing" | "scratching")[];
+                                /** @description When the URLs above stop working (ISO 8601); fetch the state again before. */
+                                expires_at: string | null;
+                                /**
+                                 * @description M5-T08: signed URL of the stored KEY IMAGE per state (the pose the state's
+                                 *     loop starts in). Never `idle` — the reference image is the idle pose.
+                                 *     Shown while a state's clip is missing and in picture mode (M5-T11). Always an object.
+                                 */
+                                keyframes: {
+                                    [key: string]: string;
+                                };
+                                /**
+                                 * @description M5-T08: signed URL per stored TRANSITION clip, keyed `<from>_to_<to>`
+                                 *     (idle_to_sleeping, sleeping_to_idle). Played once on that state change,
+                                 *     then the target state's loop. Frugal clips (2026-10-30): sleeping_to_idle may be
+                                 *     idle_to_sleeping reversed on the server (missing until made). Always an object.
+                                 */
+                                transitions: {
+                                    [key: string]: string;
+                                };
+                                /**
+                                 * @description M5-T08: states whose stored video is a loop made from its key image (loop the
+                                 *     native way; since 2026-10-23 start frame only, the seam may differ slightly).
+                                 */
+                                loops: string[];
+                                /**
+                                 * @description M5-T08: this pet's media follow the state rules — a missing clip shows the state's
+                                 *     key image (or the still reference image), never a clip of another state (§0 rule 1).
+                                 *     false = the older set (substitute clips sick → sleeping → idle).
+                                 */
+                                state_media: boolean;
+                                /**
+                                 * @description M5-T09 / T10: signed URL of each stored POSE image a school / game phase clip
+                                 *     starts or ends in (sit, come, place, door, empty = the room without the dog;
+                                 *     cat: crouch, catch). The standing pose is the reference image. Shown while a
+                                 *     phase clip is missing and in picture mode. Always an object.
+                                 */
+                                poses: {
+                                    [key: string]: string;
+                                };
+                                /**
+                                 * @description M5-T09 / T10: signed URL of each stored PHASE clip (3 s; school performing 5 s since 2026-10-23 — `phase_seconds`), played once and held on
+                                 *     its last frame — school `school_<command>_<attention|performing|success>`, dog
+                                 *     ball `ball_<waiting|running|fetching>`, cat wand `wand_<stalking|pouncing|catching>`.
+                                 *     School smooth playback (David 2026-10-28): plus clips DERIVED on the server with ffmpeg
+                                 *     (0 $ AI cost) once made — `school_<command>_attention_loop` / `school_<command>_success_loop`
+                                 *     (ping-pong, seamless loop: play looped) and `school_<command>_release` (performing reversed,
+                                 *     pose → standing, ≤ 2.5 s, played once). Missing until the server made them (fallbacks:
+                                 *     SCHOOL_SMOOTH_PLAYBACK.md §C). Games phase 1 (GAMES_SPEC §8.2, 2026-10-30):
+                                 *     `ball_waiting_loop` — `ball_waiting` ping-pong at full size (seamless loop: play looped;
+                                 *     missing = loop `ball_waiting`). Games phase 2 (GAMES_SPEC §8.2): `wand_crouch_loop` — the
+                                 *     ping-pong of the last 1 s of `wand_stalking` (crouched; seamless loop between pounces;
+                                 *     missing = hold the `crouch` pose). Always an object.
+                                 */
+                                phases: {
+                                    [key: string]: string;
+                                };
+                                /**
+                                 * @description David 2026-10-23: length in seconds of each stored phase clip in `phases` — school
+                                 *     PERFORMING clips are 5 s since then, every other phase clip (and performing clips
+                                 *     made before) 3 s. The app times the school from it (the performing clip ends at
+                                 *     the obey moment). Missing key (older server) = 3. Also the real length of every derived
+                                 *     school clip (`*_attention_loop`, `*_success_loop`, `*_release`) and of `ball_waiting_loop` / `wand_crouch_loop`.
+                                 *     Always an object.
+                                 */
+                                phase_seconds: {
+                                    [key: string]: number;
+                                };
+                                /**
+                                 * @description M5-T09 / T10: the phase clip groups this pet's set has (switch-independent, like
+                                 *     `state_media`). For a listed group the app shows the phase clip — or, while it is
+                                 *     missing, the phase's pose image — never a state clip instead (§0 rule 1).
+                                 *     David 2026-11-02 (simple mode): a group whose automatic clip recovery is exhausted
+                                 *     is left out until all its clips are shown — the app then plays its stage without
+                                 *     phase clips (state loops), and the activity is ready.
+                                 */
+                                phase_groups: ("school" | "ball" | "wand")[];
+                                /**
+                                 * @description Games phase 1 (GAMES_SPEC §8.4, 2026-10-30): facts the server measured (ffmpeg, 0 $)
+                                 *     from a stored phase clip. `ball_running.exit_side` = the side the dog leaves the
+                                 *     frame on (`left` | `right`; `center` = unclear → the ball flies into the distance);
+                                 *     a superadmin may have corrected it. Missing key = not measured yet → treat as
+                                 *     `center`. Always an object.
+                                 */
+                                phase_meta: {
+                                    ball_running?: {
+                                        /** @enum {string} */
+                                        exit_side: "left" | "right" | "center";
+                                    };
+                                };
+                                /**
+                                 * @description M6-W03 »Želje« (SHOP_SPEC §4 / §5): the AI content of each item the pet owns, for its
+                                 *     CURRENT picture (life stage) — present only while that content is shown (missing
+                                 *     while it is made, for a pet without AI media, and when the item is shown without
+                                 *     content). `image` = the pet with its item (key image), `video` = the clip made from
+                                 *     it (null when only the picture could be made), `video_seconds` = its length,
+                                 *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
+                                 *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
+                                 *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
+                                 *     `drink_video_seconds` its length — null until it is stored and passed its check, or
+                                 *     when it gave up (then nothing extra is played). It never changes `media_ready`.
+                                 *     Signed URLs like every media URL (expire with `expires_at`). Always an object.
+                                 */
+                                items: {
+                                    bed?: {
+                                        image: string | null;
+                                        video: string | null;
+                                        video_seconds: number | null;
+                                        loop: boolean;
+                                    };
+                                    bowls?: {
+                                        image: string | null;
+                                        video: string | null;
+                                        video_seconds: number | null;
+                                        loop: boolean;
+                                        drink_video: string | null;
+                                        drink_video_seconds: number | null;
+                                    };
+                                    toy_1?: {
+                                        image: string | null;
+                                        video: string | null;
+                                        video_seconds: number | null;
+                                        loop: boolean;
+                                    };
+                                    toy_2?: {
+                                        image: string | null;
+                                        video: string | null;
+                                        video_seconds: number | null;
+                                        loop: boolean;
+                                    };
+                                    collar?: {
+                                        image: string | null;
+                                        video: string | null;
+                                        video_seconds: number | null;
+                                        loop: boolean;
+                                    };
+                                    treats?: {
+                                        image: string | null;
+                                        video: string | null;
+                                        video_seconds: number | null;
+                                        loop: boolean;
+                                    };
+                                };
+                                /**
+                                 * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                 *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                 *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                 *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                 *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                 *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                 */
+                                fallback_image_url: string | null;
+                            };
+                            expires_at: string;
+                        } | null;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        message: "No such pet in your family.";
+                        /** @constant */
+                        reason: "pet_not_found";
+                    };
+                };
+            };
+        };
+    };
+    "story.choose": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pet: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChooseStoryPathRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        status: "unavailable" | "not_challenge" | "game_over" | "available" | "not_finished" | "finished";
+                        auto_open: boolean;
+                        /** @enum {string|null} */
+                        path: "real_pet" | "keep_practising" | "enough" | "finished" | null;
+                        path_at: string | null;
+                        unstarted_chapters: number[];
+                        story: {
+                            pet: {
+                                id: number;
+                                name: string | null;
+                                /** @enum {string} */
+                                breed_type: "mutt" | "border_collie" | "labrador_retriever" | "golden_retriever" | "french_bulldog" | "german_shepherd" | "cavalier_king_charles_spaniel" | "beagle" | "standard_poodle" | "dachshund" | "australian_shepherd" | "havanese" | "west_highland_white_terrier" | "bernese_mountain_dog" | "siberian_husky" | "rottweiler" | "bulldog" | "german_shorthaired_pointer" | "yorkshire_terrier" | "cane_corso" | "pembroke_welsh_corgi" | "dobermann" | "boxer" | "miniature_schnauzer" | "shih_tzu" | "great_dane" | "pomeranian" | "boston_terrier" | "miniature_american_shepherd" | "chihuahua" | "english_springer_spaniel" | "shetland_sheepdog" | "brittany" | "american_cocker_spaniel" | "belgian_malinois" | "basset_hound" | "hungarian_vizsla" | "english_cocker_spaniel" | "maltese" | "pug" | "rough_collie" | "mastiff" | "shiba_inu" | "rhodesian_ridgeback" | "papillon" | "portuguese_water_dog" | "bichon_frise" | "newfoundland" | "dalmatian" | "australian_cattle_dog" | "whippet" | "wirehaired_pointing_griffon" | "chesapeake_bay_retriever" | "samoyed" | "scottish_terrier" | "weimaraner" | "italian_greyhound" | "giant_schnauzer" | "bloodhound" | "akita" | "cardigan_welsh_corgi" | "german_wirehaired_pointer" | "saint_bernard" | "staffordshire_bull_terrier" | "airedale_terrier" | "russell_terrier" | "bullmastiff" | "chinese_crested" | "nova_scotia_duck_tolling_retriever" | "cairn_terrier" | "bull_terrier" | "miniature_pinscher" | "pyrenean_mountain_dog" | "soft_coated_wheaten_terrier" | "irish_wolfhound" | "american_staffordshire_terrier" | "lagotto_romagnolo" | "alaskan_malamute" | "basenji" | "rat_terrier" | "greater_swiss_mountain_dog" | "shar_pei" | "brussels_griffon" | "irish_setter" | "anatolian_shepherd_dog" | "pekingese" | "chow_chow" | "old_english_sheepdog" | "keeshond" | "standard_schnauzer" | "coton_de_tulear" | "english_setter" | "lhasa_apso" | "dogue_de_bordeaux" | "flat_coated_retriever" | "border_terrier" | "leonberger" | "beauceron" | "bouvier_des_flandres" | "borzoi" | "japanese_chin" | "norwich_terrier" | "miniature_bull_terrier" | "schipperke" | "belgian_tervuren" | "toy_fox_terrier" | "gordon_setter" | "afghan_hound" | "australian_silky_terrier" | "parson_russell_terrier" | "wire_fox_terrier" | "manchester_terrier" | "tibetan_terrier" | "greyhound" | "xoloitzcuintli" | "spinone_italiano" | "pointer" | "mudi" | "welsh_terrier" | "norwegian_elkhound" | "american_hairless_terrier" | "tibetan_spaniel" | "black_russian_terrier" | "neapolitan_mastiff" | "finnish_lapphund" | "norfolk_terrier" | "belgian_sheepdog" | "bracco_italiano" | "german_pinscher" | "bedlington_terrier" | "kerry_blue_terrier" | "irish_terrier" | "bluetick_coonhound" | "welsh_springer_spaniel" | "smooth_fox_terrier" | "bearded_collie" | "saluki" | "barbet" | "icelandic_sheepdog" | "domestic_cat" | "maine_coon" | "british_shorthair" | "ragdoll" | "siberian_cat" | "norwegian_forest_cat" | "bengal";
+                                /** @enum {string} */
+                                species: "dog" | "cat";
+                            };
+                            in_memories: boolean;
+                            finished_at: string | null;
+                            started_at: string | null;
+                            /** @description Local days together, the first one included. */
+                            days: number;
+                            children_count: number;
+                            chapters: {
+                                chapter: number;
+                                weeks_total: number;
+                                certificates: {
+                                    id: number;
+                                    child_id: number | null;
+                                    child_nickname: string;
+                                    generated: boolean;
+                                    pdf_url: string | null;
+                                }[];
+                            }[];
+                            /** @description Dog: days on which the walk goal was reached; cat: finished wand games. */
+                            walks: number | null;
+                            games: number | null;
+                            growth: ({
+                                generation: string;
+                                /** @description A legacy pet has no life stages (its slot may still carry one from a backfill). */
+                                life_stage: string | null;
+                                age_months: number | null;
+                                taken_at: string | null;
+                                is_current: boolean;
+                                image_url: string;
+                            } | {
+                                generation: number;
+                                /** @description A legacy pet has no life stages (its slot may still carry one from a backfill). */
+                                life_stage: string | null;
+                                age_months: number | null;
+                                taken_at: string | null;
+                                is_current: boolean;
+                                image_url: string;
+                            })[];
+                            media: {
+                                /**
+                                 * @description pending: reference image not stored yet · failed: no image (budget, fal error) ·
+                                 *     disabled: AI media off · partial: image stored, some videos missing · ready: all stored.
+                                 * @enum {string}
+                                 */
+                                status: "disabled" | "pending" | "failed" | "partial" | "ready";
+                                /** @description Signed URL of our stored reference image (null until stored). */
+                                reference_image_url: string | null;
+                                /**
+                                 * @description Signed URL per stored state video, keyed by pet state (idle, sleeping, …).
+                                 *     Frugal clips (2026-10-30): a 3 s sleeping / low_energy / sick loop is served as its
+                                 *     seamless server-made ping-pong (~6 s) once made — loop it as usual.
+                                 *     Always a JSON object ({} when empty).
+                                 */
+                                videos: {
+                                    [key: string]: string;
+                                };
+                                /** @description Video for the current pet_state, falling back to idle; null if none is stored. */
+                                current_video_url: string | null;
+                                /**
+                                 * @description Video states this pet is entitled to (basic: idle + sleeping; full: all six +
+                                 *     M5-R02 behaviour videos accident (non-legacy puppy) / chewing (non-legacy dog);
+                                 *     M5-R06-07: a cat's full set has scratching (non-legacy cat), never accident / chewing).
+                                 */
+                                states: ("idle" | "sleeping" | "low_energy" | "hungry" | "sick" | "playing" | "accident" | "chewing" | "scratching")[];
+                                /** @description When the URLs above stop working (ISO 8601); fetch the state again before. */
+                                expires_at: string | null;
+                                /**
+                                 * @description M5-T08: signed URL of the stored KEY IMAGE per state (the pose the state's
+                                 *     loop starts in). Never `idle` — the reference image is the idle pose.
+                                 *     Shown while a state's clip is missing and in picture mode (M5-T11). Always an object.
+                                 */
+                                keyframes: {
+                                    [key: string]: string;
+                                };
+                                /**
+                                 * @description M5-T08: signed URL per stored TRANSITION clip, keyed `<from>_to_<to>`
+                                 *     (idle_to_sleeping, sleeping_to_idle). Played once on that state change,
+                                 *     then the target state's loop. Frugal clips (2026-10-30): sleeping_to_idle may be
+                                 *     idle_to_sleeping reversed on the server (missing until made). Always an object.
+                                 */
+                                transitions: {
+                                    [key: string]: string;
+                                };
+                                /**
+                                 * @description M5-T08: states whose stored video is a loop made from its key image (loop the
+                                 *     native way; since 2026-10-23 start frame only, the seam may differ slightly).
+                                 */
+                                loops: string[];
+                                /**
+                                 * @description M5-T08: this pet's media follow the state rules — a missing clip shows the state's
+                                 *     key image (or the still reference image), never a clip of another state (§0 rule 1).
+                                 *     false = the older set (substitute clips sick → sleeping → idle).
+                                 */
+                                state_media: boolean;
+                                /**
+                                 * @description M5-T09 / T10: signed URL of each stored POSE image a school / game phase clip
+                                 *     starts or ends in (sit, come, place, door, empty = the room without the dog;
+                                 *     cat: crouch, catch). The standing pose is the reference image. Shown while a
+                                 *     phase clip is missing and in picture mode. Always an object.
+                                 */
+                                poses: {
+                                    [key: string]: string;
+                                };
+                                /**
+                                 * @description M5-T09 / T10: signed URL of each stored PHASE clip (3 s; school performing 5 s since 2026-10-23 — `phase_seconds`), played once and held on
+                                 *     its last frame — school `school_<command>_<attention|performing|success>`, dog
+                                 *     ball `ball_<waiting|running|fetching>`, cat wand `wand_<stalking|pouncing|catching>`.
+                                 *     School smooth playback (David 2026-10-28): plus clips DERIVED on the server with ffmpeg
+                                 *     (0 $ AI cost) once made — `school_<command>_attention_loop` / `school_<command>_success_loop`
+                                 *     (ping-pong, seamless loop: play looped) and `school_<command>_release` (performing reversed,
+                                 *     pose → standing, ≤ 2.5 s, played once). Missing until the server made them (fallbacks:
+                                 *     SCHOOL_SMOOTH_PLAYBACK.md §C). Games phase 1 (GAMES_SPEC §8.2, 2026-10-30):
+                                 *     `ball_waiting_loop` — `ball_waiting` ping-pong at full size (seamless loop: play looped;
+                                 *     missing = loop `ball_waiting`). Games phase 2 (GAMES_SPEC §8.2): `wand_crouch_loop` — the
+                                 *     ping-pong of the last 1 s of `wand_stalking` (crouched; seamless loop between pounces;
+                                 *     missing = hold the `crouch` pose). Always an object.
+                                 */
+                                phases: {
+                                    [key: string]: string;
+                                };
+                                /**
+                                 * @description David 2026-10-23: length in seconds of each stored phase clip in `phases` — school
+                                 *     PERFORMING clips are 5 s since then, every other phase clip (and performing clips
+                                 *     made before) 3 s. The app times the school from it (the performing clip ends at
+                                 *     the obey moment). Missing key (older server) = 3. Also the real length of every derived
+                                 *     school clip (`*_attention_loop`, `*_success_loop`, `*_release`) and of `ball_waiting_loop` / `wand_crouch_loop`.
+                                 *     Always an object.
+                                 */
+                                phase_seconds: {
+                                    [key: string]: number;
+                                };
+                                /**
+                                 * @description M5-T09 / T10: the phase clip groups this pet's set has (switch-independent, like
+                                 *     `state_media`). For a listed group the app shows the phase clip — or, while it is
+                                 *     missing, the phase's pose image — never a state clip instead (§0 rule 1).
+                                 *     David 2026-11-02 (simple mode): a group whose automatic clip recovery is exhausted
+                                 *     is left out until all its clips are shown — the app then plays its stage without
+                                 *     phase clips (state loops), and the activity is ready.
+                                 */
+                                phase_groups: ("school" | "ball" | "wand")[];
+                                /**
+                                 * @description Games phase 1 (GAMES_SPEC §8.4, 2026-10-30): facts the server measured (ffmpeg, 0 $)
+                                 *     from a stored phase clip. `ball_running.exit_side` = the side the dog leaves the
+                                 *     frame on (`left` | `right`; `center` = unclear → the ball flies into the distance);
+                                 *     a superadmin may have corrected it. Missing key = not measured yet → treat as
+                                 *     `center`. Always an object.
+                                 */
+                                phase_meta: {
+                                    ball_running?: {
+                                        /** @enum {string} */
+                                        exit_side: "left" | "right" | "center";
+                                    };
+                                };
+                                /**
+                                 * @description M6-W03 »Želje« (SHOP_SPEC §4 / §5): the AI content of each item the pet owns, for its
+                                 *     CURRENT picture (life stage) — present only while that content is shown (missing
+                                 *     while it is made, for a pet without AI media, and when the item is shown without
+                                 *     content). `image` = the pet with its item (key image), `video` = the clip made from
+                                 *     it (null when only the picture could be made), `video_seconds` = its length,
+                                 *     `loop` = play it looped (bed, toys, collar — M6-W06, replaces the idle scene) or once (bowls, treats). The OWNED design.
+                                 *     Bowls only (David 2026-11-20): `drink_video` = the DRINKING clip from the same key image
+                                 *     (played once after an accepted »Voda«; `video` = eating, after »Hrana«) and
+                                 *     `drink_video_seconds` its length — null until it is stored and passed its check, or
+                                 *     when it gave up (then nothing extra is played). It never changes `media_ready`.
+                                 *     Signed URLs like every media URL (expire with `expires_at`). Always an object.
+                                 */
+                                items: {
+                                    bed?: {
+                                        image: string | null;
+                                        video: string | null;
+                                        video_seconds: number | null;
+                                        loop: boolean;
+                                    };
+                                    bowls?: {
+                                        image: string | null;
+                                        video: string | null;
+                                        video_seconds: number | null;
+                                        loop: boolean;
+                                        drink_video: string | null;
+                                        drink_video_seconds: number | null;
+                                    };
+                                    toy_1?: {
+                                        image: string | null;
+                                        video: string | null;
+                                        video_seconds: number | null;
+                                        loop: boolean;
+                                    };
+                                    toy_2?: {
+                                        image: string | null;
+                                        video: string | null;
+                                        video_seconds: number | null;
+                                        loop: boolean;
+                                    };
+                                    collar?: {
+                                        image: string | null;
+                                        video: string | null;
+                                        video_seconds: number | null;
+                                        loop: boolean;
+                                    };
+                                    treats?: {
+                                        image: string | null;
+                                        video: string | null;
+                                        video_seconds: number | null;
+                                        loop: boolean;
+                                    };
+                                };
+                                /**
+                                 * @description M4-06 (David 2026-12-06): while `reference_image_url` is null (pending / failed /
+                                 *     disabled), the public AI photo of the pet's breed in its coat colour — the same
+                                 *     picture as the colour picker (GET /api/breeds colours[].image_url). Show it instead
+                                 *     of the placeholder; the pet's own picture replaces it once stored. Not signed, never
+                                 *     expires. Null when the pet has its own picture, for free breeds, legacy pets without a
+                                 *     colour and colours without a photo. Never unlocks anything (media readiness unchanged).
+                                 */
+                                fallback_image_url: string | null;
+                            };
+                            expires_at: string;
+                        } | null;
+                    } | string;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        message: "No such pet in your family.";
+                        /** @constant */
+                        reason: "pet_not_found";
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "story.opened": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pet: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        status: "unavailable" | "not_challenge" | "game_over" | "available" | "not_finished" | "finished";
+                        auto_open: boolean;
+                        /** @enum {string|null} */
+                        path: "real_pet" | "keep_practising" | "enough" | "finished" | null;
+                        path_at: string | null;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        message: "No such pet in your family.";
+                        /** @constant */
+                        reason: "pet_not_found";
+                    };
+                };
+            };
+        };
+    };
+    "story.child": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        stories: {
+                            pet: {
+                                id: number;
+                                name: string | null;
+                                breed_type: string;
+                                /** @enum {string} */
+                                species: "dog" | "cat";
+                            };
+                            in_memories: boolean;
+                            finished_at: string | null;
+                            started_at: string | null;
+                            days: number;
+                            children_count: number;
+                            chapters: {
+                                chapter: number;
+                                weeks_total: number;
+                                certificates: {
+                                    id: number;
+                                    child_id: number | null;
+                                    child_nickname: string | null;
+                                    generated: boolean;
+                                    pdf_url: string | null;
+                                }[];
+                            }[];
+                            walks: number | null;
+                            games: number | null;
+                            growth: {
+                                generation: number;
+                                /** @enum {string|null} */
+                                life_stage: "puppy" | "young" | "adult" | "senior" | null;
+                                age_months: number | null;
+                                taken_at: string | null;
+                                is_current: boolean;
+                                image_url: string;
+                            }[];
+                            media: {
+                                [key: string]: unknown;
+                            };
+                            expires_at: string | null;
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
     "stripeWebhook.handle": {
         parameters: {
             query?: never;
@@ -42501,6 +43397,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };
@@ -43607,6 +44508,11 @@ export interface operations {
                             };
                             /** @description M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running. */
                             recovery: string;
+                            /**
+                             * @description M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+                             *     them instead of the lock), how many memories this child has, no phone reminders any more.
+                             */
+                            story: string;
                         };
                     };
                 };

@@ -52,6 +52,8 @@ import ChallengeBuyButton from '@/components/parent/ChallengeBuyButton';
 import CostCounterCard from '@/components/parent/CostCounterCard';
 import CertificateCard from '@/components/parent/CertificateCard';
 import ChapterTasksCard from '@/components/parent/ChapterTasksCard';
+import StoryEntryCard, { MemoriesCard } from '@/components/parent/StoryEntryCard';
+import { memoriesOfChild } from '@/modules/story/story';
 import ChapterOfferCard from '@/components/parent/ChapterOfferCard';
 import LogWalkCard from '@/components/parent/LogWalkCard';
 import NoPushesHint from '@/components/parent/NoPushesHint';
@@ -143,6 +145,8 @@ interface ChildDetailScreenProps {
   focusLogWalk?: boolean;
   /** M5-R09d: »O pasmi« → the parent's breed guide (only a pedigree pet with approved facts). */
   onOpenBreedGuide?: (petId: number) => void;
+  /** M6-C08: opens »Vajina zgodba« of the child's pet, or a finished story from the memories. */
+  onOpenStory?: (petId: number) => void;
 }
 
 /** 12500 → "12.500" (sl) / "12,500" (en) — `common:format.thousands` (M1-18). */
@@ -256,6 +260,7 @@ export default function ChildDetailScreen({
   onUpgradeChallenge,
   focusLogWalk = false,
   onOpenBreedGuide,
+  onOpenStory,
 }: ChildDetailScreenProps) {
   const [days, setDays] = useState<ReportDays>(7);
   const report = useChildReport(child.id, days);
@@ -319,7 +324,7 @@ export default function ChildDetailScreen({
     autoScrolled.current = true;
     scrollToLogWalk();
   }, [focusLogWalk, logWalkY, scrollToLogWalk]);
-  const showLogWalk = child.adapted_mode && pet !== null && !isCat;
+  const showLogWalk = child.adapted_mode && pet !== null && !isCat && pet.story.status !== 'finished';
   const showNoPushes = showLogWalk && noPushesHintDue(child, pet, petZone);
 
   return (
@@ -356,6 +361,9 @@ export default function ChildDetailScreen({
           {pet !== null && child.certificate !== null && child.certificate.pet_id === pet.id && (
             <ChapterOfferCard petId={pet.id} petName={pet.name ?? child.name} mode="detail" testID="detail-chapter-offer" />
           )}
+          {/* M6-C08 (§4a.1): »Zaključi zgodbo« once the chapter is over; later the chosen path / the memories. */}
+          {onOpenStory && <StoryEntryCard pet={pet} onOpen={onOpenStory} testID="detail-story" />}
+          {onOpenStory && <MemoriesCard pets={memoriesOfChild(family.pets, child.id, pet?.id ?? null)} onOpen={onOpenStory} testID="detail-memories" />}
           {/* M6-C07: how chapter 3 ends — only once the server opened »Slovo« (expert review). */}
           {pet !== null && <ChapterTasksCard petId={pet.id} testID="detail-chapter-tasks" />}
           {/* M6-T03: the 7-day trial ended without a purchase — what now + certificate preview. */}

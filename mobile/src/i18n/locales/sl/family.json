@@ -117,7 +117,8 @@
     "awaiting_contract": "Kuža čaka na podpis pogodbe",
     "inactive": "Kuža ni aktiven",
     "hard_stopped": "Igra je ustavljena (hard stop)",
-    "ill": "Kuža je pri veterinarju"
+    "ill": "Kuža je pri veterinarju",
+    "in_memories": "Zgodba je zaključena, kuža je med spomini"
   },
   "breeds": {
     "mutt": "Mešanček",

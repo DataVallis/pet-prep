@@ -1,7 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react-native';
 
 /** Rows of the HUD settings sheet (»Ali si vedel?« since David 2026-11-28). */
-export type HudSettingsRowId = 'hud-album-open' | 'hud-care-guide-open' | 'hud-facts-row' | 'hud-wishes-open' | 'hud-logout';
+export type HudSettingsRowId = 'hud-album-open' | 'hud-care-guide-open' | 'hud-facts-row' | 'hud-wishes-open' | 'hud-story-open' | 'hud-logout';
 
 /**
  * David 2026-10-23: album, »?« (care guide) and the exit live in the HUD settings sheet —

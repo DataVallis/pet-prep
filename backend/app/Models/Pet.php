@@ -14,6 +14,7 @@ use App\Enums\PetPlan;
 use App\Enums\PetStateEnum;
 use App\Enums\PetStatusPeriodKind;
 use App\Enums\Species;
+use App\Enums\StoryPath;
 use App\Jobs\DeleteCertificateFiles;
 use App\Jobs\DeletePetMediaFiles;
 use App\Services\ChapterService;
@@ -331,6 +332,10 @@ class Pet extends Model
         'chapter_reminder_next_at',
         'chapter_reminder_declines',
         'chapter_reminders_off',
+        // M6-C08 (the apps get GET …/story and the child state's `story` instead).
+        'story_path',
+        'story_path_at',
+        'story_opened_at',
         'age_before_skip_months',
         'previous_chapter_started_at',
         'previous_age_resumed_from_months',
@@ -410,6 +415,10 @@ class Pet extends Model
             'chapter_reminder_next_at' => 'datetime',
             'chapter_reminder_declines' => 'integer',
             'chapter_reminders_off' => 'boolean',
+            // M6-C08 (CHAPTERS_SPEC §4a): the closing screen's chosen path; `finished` = in the memories, final.
+            'story_path' => StoryPath::class,
+            'story_path_at' => 'datetime',
+            'story_opened_at' => 'datetime',
             'age_before_skip_months' => 'integer',
             'previous_chapter_started_at' => 'datetime',
             'previous_age_resumed_from_months' => 'integer',
@@ -940,6 +949,12 @@ class Pet extends Model
     public function chapterNumber(): int
     {
         return max(1, (int) ($this->chapter ?? 1));
+    }
+
+    /** M6-C08: the parent finished the story — the pet is in the memories (final, never active again). */
+    public function isInMemories(): bool
+    {
+        return $this->story_path === StoryPath::Finished;
     }
 
     /** Program days of the current chapter (84 / 56 / 42). */

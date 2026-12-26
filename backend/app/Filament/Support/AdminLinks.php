@@ -68,6 +68,7 @@ final class AdminLinks
     {
         $state = match (true) {
             (bool) $pet->is_game_over => ' ✝',
+            $pet->isInMemories() => ' ('.__('admin.families.in_memories').')',
             ! $pet->is_active => ' ('.__('admin.families.inactive').')',
             default => '',
         };

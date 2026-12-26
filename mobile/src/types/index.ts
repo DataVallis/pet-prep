@@ -81,6 +81,8 @@ export interface Pet {
    * cat, a dog whose apps declared `dog_grooming`. Missing on older payloads (→ no dog brushing line).
    */
   grooming_enabled?: boolean;
+  /** M6-C08: the story is finished, the pet is in the child's memories (`GET /api/user` only). */
+  in_memories?: boolean;
 }
 
 /**

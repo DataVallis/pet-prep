@@ -291,6 +291,8 @@ export function makeChildState(
     wishes: undefined as unknown as ChildPetState['wishes'],
     // M6-V02: no recovery running (Scramble types the block as a string).
     recovery: null as unknown as ChildPetState['recovery'],
+    // M6-C08: absent by default (like an older server) — no »Vajina zgodba«, no memories.
+    story: null as unknown as ChildPetState['story'],
   };
 }
 
@@ -704,6 +706,8 @@ export function makeFamilyPet(overrides: Partial<FamilyPetFixture> = {}): Family
     care_reminders: [],
     // M6-N01: the cost counter is switched off.
     costs: null,
+    // M6-C08: the closing screen is switched off.
+    story: { status: 'unavailable', auto_open: false, path: null, path_at: null },
     traffic_light: { color: 'green', reasons: [] },
     care_score: { score: null, done: 0, expected: 0, illnesses: 0, illness_points_back: 0, since: '2026-10-01T08:00:00+00:00' },
     today: {
@@ -960,6 +964,35 @@ export function makeTwoStageGrowth(expiresAt: string | null = '2026-10-04T10:00:
     ],
     expiresAt,
   );
+}
+
+// ── M6-C08 »Vajina zgodba« ──
+
+/** One story as the server sends it (`GET /api/parent/pets/{pet}/story` `story`, `GET /api/child/stories`). */
+export function makeStory(overrides: Record<string, unknown> = {}) {
+  const growth = makeTwoStageGrowth(null);
+  return {
+    pet: { id: 7, name: 'Luna', breed_type: 'border_collie', species: 'dog' },
+    in_memories: false,
+    finished_at: null,
+    started_at: '2026-10-05T10:00:00+02:00',
+    days: 87,
+    children_count: 1,
+    chapters: [
+      { chapter: 1, weeks_total: 12, certificates: [{ id: 31, child_id: 2, child_nickname: 'Maja', generated: true, pdf_url: 'https://api.petprep.si/c/31.pdf?s=1' }] },
+    ],
+    walks: 52,
+    games: null,
+    growth: growth.growth,
+    media: makeMedia({ status: 'ready', reference_image_url: 'https://api.petprep.si/api/media/1?expires=1&v=img&signature=a' }),
+    expires_at: null,
+    ...overrides,
+  };
+}
+
+/** `GET /api/parent/pets/{pet}/story`. */
+export function makeStoryPage(overrides: Record<string, unknown> = {}) {
+  return { status: 'available', auto_open: false, path: null, path_at: null, unstarted_chapters: [], story: makeStory(), ...overrides };
 }
 
 // ── M5-R06-08a cat care (raw payloads as the backend sends them) ──

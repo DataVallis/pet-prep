@@ -32,7 +32,7 @@ class ChapterController extends Controller
      * The pet's current chapter and whether the next one can be started.
      *
      * `next.status`: `available` | `not_finished` | `not_puppy` | `not_dog` | `not_challenge` |
-     * `legacy` | `game_over` | `refunded` | `last_chapter` | `no_stage_data` | `unavailable` (not
+     * `legacy` | `game_over` | `story_finished` | `refunded` | `last_chapter` | `no_stage_data` | `unavailable` (not
      * offered to this family yet — admin switch; chapter 3 has its own). `age_frozen` = the dog stopped ageing (O1: the chapter is over
      * and the next one is not bought).
      *

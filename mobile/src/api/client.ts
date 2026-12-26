@@ -280,6 +280,9 @@ export type RedeemPetItemResponse = operations['wish.redeem']['responses'][200][
 /** M6-C06: `GET /api/parent/pets/{pet}/chapters` 200 — read through `readChapterSummary`. */
 export type ChapterSummaryResponse = operations['chapter.show']['responses'][200]['content']['application/json'];
 export type StartChapterResponse = operations['chapter.start']['responses'][200]['content']['application/json'];
+/** M6-C08 »Vajina zgodba« — read through `modules/story/story.ts`. */
+export type PetStoryResponse = operations['story.show']['responses'][200]['content']['application/json'];
+export type ChildStoriesResponse = operations['story.child']['responses'][200]['content']['application/json'];
 /** M6-C03: `GET /api/child/pet/chapter-wish` 200 — the child's card »new adventure« (never a price). */
 export type ChildChapterWishResponse = operations['childChapterWish.show']['responses'][200]['content']['application/json'];
 export type SendChapterWishResponse = operations['childChapterWish.send']['responses'][200]['content']['application/json'];
@@ -1811,6 +1814,15 @@ export const api = {
 
   /** GET /api/parent/pets/{pet}/chapters (M6-C06) — the pet's chapter and whether the next one can be bought. */
   getPetChapters: (petId: number) => apiRequest<ChapterSummaryResponse>(`/api/parent/pets/${petId}/chapters`),
+  /** M6-C08: the pet's story (pictures, chapters, certificates) and the chosen path. */
+  getPetStory: (petId: number) => apiRequest<PetStoryResponse>(`/api/parent/pets/${petId}/story`),
+  /** M6-C08: choose the path; `finished` is final and needs `confirmed: true`. */
+  chooseStoryPath: (petId: number, body: components['schemas']['ChooseStoryPathRequest']) =>
+    apiRequest<PetStoryResponse>(`/api/parent/pets/${petId}/story`, { method: 'PUT', body: { ...body } }),
+  /** M6-C08: the screen opened by itself after the last chapter — it does so only once. */
+  markStoryOpened: (petId: number) => apiRequest<unknown>(`/api/parent/pets/${petId}/story/opened`, { method: 'POST' }),
+  /** M6-C08: the child's stories — the memories and the current pet once its chapter is over. */
+  getChildStories: () => apiRequest<ChildStoriesResponse>('/api/child/stories'),
   /** M6-C03: the parent's »Ne zdaj« on the child's chapter wish (answers the chapter card). */
   declineChapterWish: (petId: number) =>
     apiRequest<ChapterSummaryResponse>(`/api/parent/pets/${petId}/chapters/wish/decline`, { method: 'POST' }),

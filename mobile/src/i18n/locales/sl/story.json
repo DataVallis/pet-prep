@@ -1,0 +1,119 @@
+{
+  "title": "Vajina zgodba",
+  "titleMany": "Vaša zgodba",
+  "back": "Nazaj",
+  "loading": "Nalagam zgodbo …",
+  "error": "Zgodbe ni bilo mogoče naložiti. Preverite povezavo in poskusite znova.",
+  "retry": "Poskusi znova",
+  "unavailable": "Zgodba zdaj ni na voljo. Odprete jo lahko, ko je poglavje končano.",
+  "view": {
+    "days_one": "{{count}} dan skupaj",
+    "days_two": "{{count}} dneva skupaj",
+    "days_few": "{{count}} dnevi skupaj",
+    "days_other": "{{count}} dni skupaj",
+    "walks_one": "{{count}} opravljen sprehod",
+    "walks_two": "{{count}} opravljena sprehoda",
+    "walks_few": "{{count}} opravljeni sprehodi",
+    "walks_other": "{{count}} opravljenih sprehodov",
+    "games_one": "{{count}} igra s peresom",
+    "games_two": "{{count}} igri s peresom",
+    "games_few": "{{count}} igre s peresom",
+    "games_other": "{{count}} iger s peresom",
+    "since": "Skupaj od {{from}}",
+    "period": "Skupaj od {{from}} do {{to}}",
+    "chapters": "Končana poglavja",
+    "chapter1": "Poglavje 1: 12-tedenski izziv",
+    "chapter2": "Poglavje 2: »Najstnik«",
+    "chapter3": "Poglavje 3: »Starost«",
+    "certificateOf": "Certifikat: {{name}}",
+    "openCertificate": "Odpri",
+    "openCertificateA11y": "Odpri certifikat: {{name}}",
+    "openError": "Certifikata ni bilo mogoče odpreti. Poskusite znova.",
+    "certificateToCreate": "Certifikat lahko ustvarite v podrobnostih otroka.",
+    "album": "Vse slike in videi"
+  },
+  "paths": {
+    "title": "Kako želite naprej?",
+    "shared": "Za tega ljubljenčka skrbi več otrok ({{names}}). Vaša izbira velja za vse.",
+    "changeable": "Prve tri izbire lahko pozneje spremenite v podrobnostih otroka.",
+    "chosen": "Vaša izbira",
+    "real_pet": {
+      "title": "Dobili smo pravega ljubljenčka",
+      "body": "Virtualni ljubljenček ostane v aplikaciji in ga otrok lahko obišče. Opomnikov ne pošiljamo več."
+    },
+    "keep_practising": {
+      "title": "Še vadimo",
+      "body": "Vse ostane, kot je, tudi opomniki. Lahko začnete naslednje poglavje ali nov izziv s sorojencem."
+    },
+    "enough": {
+      "title": "Zaenkrat je dovolj",
+      "body": "Ljubljenček ostane v aplikaciji in ga otrok lahko obišče. Opomnikov ne pošiljamo več."
+    },
+    "finished": {
+      "title": "Zaključimo zgodbo",
+      "body": "Ljubljenček gre med »Spomine«. Slike, videi in certifikati ostanejo. Te izbire ni mogoče spremeniti."
+    }
+  },
+  "done": {
+    "real_pet": "Čestitamo za novega člana družine!",
+    "openRealPet": "Odpri »Moj pravi ljubljenček«",
+    "keep_practising": "Odlično, vadite naprej.",
+    "nextChapter": "Poglej naslednje poglavje",
+    "addChild": "Dodaj otroka",
+    "onePet": "Otrok ima lahko hkrati enega ljubljenčka. Če želite, da začne z novim, najprej zaključite to zgodbo.",
+    "enough": "Shranjeno. Ko boste želeli nadaljevati, spremenite izbiro tukaj."
+  },
+  "finish": {
+    "title": "Zaključimo zgodbo?",
+    "talk": "Predlagamo, da se najprej pogovorite z otrokom. Povejte mu, da je zgodba končana ter da slike in videi ostanejo med »Spomini«.",
+    "talkMany": "Predlagamo, da se najprej pogovorite z otroki. Povejte jim, da je zgodba končana ter da slike in videi ostanejo med »Spomini«.",
+    "leavesHome": "Ljubljenčka ne bo več na začetnem zaslonu, skrb zanj se konča.",
+    "keeps": "Slike, videi in certifikati ostanejo med »Spomini«.",
+    "final": "Te odločitve ni mogoče spremeniti.",
+    "shared": "Zgodba se zaključi za vse otroke: {{names}}.",
+    "unstarted_one": "Plačano poglavje {{chapters}} se še ni začelo. S tem ljubljenčkom ga ne boste mogli več začeti.",
+    "unstarted_two": "Plačani poglavji {{chapters}} se še nista začeli. S tem ljubljenčkom ju ne boste mogli več začeti.",
+    "unstarted_few": "Plačana poglavja {{chapters}} se še niso začela. S tem ljubljenčkom jih ne boste mogli več začeti.",
+    "unstarted_other": "Plačana poglavja {{chapters}} se še niso začela. S tem ljubljenčkom jih ne boste mogli več začeti.",
+    "understand": "Razumem, da odločitve ni mogoče spremeniti.",
+    "confirm": "Zaključi zgodbo",
+    "cancel": "Ne še"
+  },
+  "errors": {
+    "offline": "Ni povezave. Izbira ni shranjena, poskusite znova.",
+    "not_available": "Zgodbe zdaj ni mogoče zaključiti. Osvežite pregled in poskusite znova.",
+    "story_finished": "Ta zgodba je že zaključena.",
+    "server": "Izbire ni bilo mogoče shraniti. Poskusite znova."
+  },
+  "entry": {
+    "title": "Vajina zgodba",
+    "body": "Poglavje je končano. Oglejte si zgodbo od začetka do danes in izberite, kako naprej.",
+    "button": "Zaključi zgodbo",
+    "chosen": "Vaša izbira: {{path}}. Lahko jo spremenite.",
+    "openButton": "Odpri zgodbo"
+  },
+  "memories": {
+    "title": "Spomini",
+    "finished": "Zgodba je zaključena",
+    "finishedBody": "Slike, videi in certifikati ostanejo med »Spomini«.",
+    "open": "Odpri spomine",
+    "openA11y": "Odpri spomine: {{pet}}",
+    "newPet": "Nov ljubljenček za: {{name}}"
+  },
+  "child": {
+    "memories": "Spomini",
+    "entry": "Vajina zgodba",
+    "entryHint": "Slike in videi od začetka do danes",
+    "memoriesHint": "Zgodbe, ki so zaključene",
+    "finishedTitle": "Zgodba je zaključena. Bravo!",
+    "finishedBody": "Slike in videe svojega kužka najdeš med Spomini.",
+    "all": "Vsi spomini",
+    "empty": "Tukaj še ni zgodb.",
+    "error": "Zgodbe ni bilo mogoče naložiti. Preveri internet in poskusi znova.",
+    "retry": "Poskusi znova",
+    "openStory": "Odpri zgodbo: {{pet}}",
+    "openError": "Certifikata ni bilo mogoče odpreti. Poskusi znova.",
+    "certificateToCreate": "Certifikat ti bo pripravil starš.",
+    "close": "Zapri"
+  }
+}

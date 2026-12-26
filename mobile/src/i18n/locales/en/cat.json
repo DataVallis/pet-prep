@@ -538,7 +538,8 @@
         "game_over": "Game over — the cat was taken away",
         "awaiting_contract": "The cat is waiting for the contract to be signed",
         "inactive": "The cat is not active",
-        "ill": "The cat is at the vet"
+        "ill": "The cat is at the vet",
+        "in_memories": "Story finished, the cat is in the memories"
       },
       "children": {
         "deleteErrors": {
@@ -658,6 +659,11 @@
       "parent": {
         "bundleA11y": "Buy the welcome pack (basket, bowls and plush mouse) for {{pet}} for {{price}}",
         "bundleContents": "Pack for {{pet}}: basket, bowls and plush mouse"
+      }
+    },
+    "story": {
+      "child": {
+        "finishedBody": "You can find the pictures and videos of your cat in Memories."
       }
     }
   },

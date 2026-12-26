@@ -236,6 +236,16 @@ enum PushType: string
         return $this === self::WalkReminder || $this === self::PlayReminder;
     }
 
+    /**
+     * Asks someone to do something for the pet. M6-C08: stopped once the parent chose »pravi
+     * ljubljenček« / »dovolj« on the closing screen (StoryService::remindersStopped). News
+     * (certificate, birthday, a ready item …) still comes.
+     */
+    public function isReminder(): bool
+    {
+        return $this->asksChildToAct() || in_array($this, [self::ParentAlarm, self::CareReminder, self::MedicineDue, self::ChapterWish], true);
+    }
+
     /** Android notification channel (created by the app, M3-02). */
     public function androidChannel(): string
     {

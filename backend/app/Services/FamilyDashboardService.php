@@ -74,6 +74,7 @@ class FamilyDashboardService
         private readonly SocialisationService $socialisation,
         private readonly CareTaskService $careTasks,
         private readonly AppSettingsService $settings,
+        private readonly StoryService $stories,
     ) {}
 
     private const CHILD_ACTIONS = [
@@ -371,6 +372,9 @@ class FamilyDashboardService
                     // M6-N01: what a real dog of this size would have cost since the pet arrived
                     // (estimate). Null = switched off, a cat, an unborn pet. Never in the child state.
                     'costs' => $showCosts ? PetCostPayload::for($pet)?->toArray() : null,
+                    // M6-C08 »Vajina zgodba«: can the closing screen open (`auto_open` = by itself, once,
+                    // after the last chapter), the chosen path; `finished` = the pet is in the memories.
+                    'story' => $this->stories->brief($pet),
                 ], $this->scores->petSummary($board, $pet));
             })->values()->all(),
         ];

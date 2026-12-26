@@ -109,7 +109,8 @@
     "awaiting_contract": "Der Hund wartet auf die Unterschrift des Vertrags",
     "inactive": "Der Hund ist nicht aktiv",
     "hard_stopped": "Spiel pausiert (harter Stopp)",
-    "ill": "Der Hund ist beim Tierarzt"
+    "ill": "Der Hund ist beim Tierarzt",
+    "in_memories": "Geschichte abgeschlossen, der Hund ist in den Erinnerungen"
   },
   "breeds": {
     "mutt": "Mischling",

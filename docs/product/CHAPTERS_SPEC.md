@@ -106,9 +106,9 @@ Prvotni osnutek druge možnosti (»Slovo«) se **ne gradi**; ostaja samo kot zap
 ### 4.5 Certifikat »Skrb za starejšega ljubljenčka«
 - Care Score poglavja ≥ 70. Kartice: Care Score, ljubljenček, trajanje (6 tednov).
 
-## 4a. Zaključek zgodbe — zaslon »Vajina zgodba« (*načrt*, M6-C08)
+## 4a. Zaključek zgodbe — zaslon »Vajina zgodba« (M6-C08, zgrajeno 26. 12. 2026, izklopljeno)
 
-> **David 26. 12. 2026:** zaslon gre v načrt (»ja daj to v načrt ja«), z dodano četrto možnostjo (»da zaključijo«). Pomen četrte je isti dan potrdil: »ostane spomin.. nič ga ne vračamo... starš se z otrokom pogovori in ga dajo v spomin in konec«, slike in videi ostanejo na ogled. Vse, kar je spodaj označeno s *(predlog)*, David še ni potrdil. Zaslon še ni zgrajen; zaščita po koncu (§4a.4, pravilo 3) je zgrajena.
+> **David 26. 12. 2026:** zaslon gre v načrt (»ja daj to v načrt ja«), z dodano četrto možnostjo (»da zaključijo«). Pomen četrte je isti dan potrdil: »ostane spomin.. nič ga ne vračamo... starš se z otrokom pogovori in ga dajo v spomin in konec«, slike in videi ostanejo na ogled. Vse, kar je spodaj označeno s *(predlog)*, David še ni potrdil, zgrajeno pa je tako, kot piše. Zaslon je zgrajen za stikalom »Zaključni zaslon »Vajina zgodba««, privzeto izklopljeno; na telefonu še ni preverjen.
 
 **Zakaj:** poglavje ima certifikat, po njem pa nalog preprosto zmanjka. Družina mora začutiti, da je nekaj dokončala, starš pa jasno izbrati, kako naprej.
 
@@ -144,7 +144,15 @@ Razlika med 3 in 4: pri 3 je ljubljenček še vedno tu, pri 4 je zgodba dokončn
 7. Vsa besedila v vseh jezikih aplikacije, tudi v različici za enega starša ali več otrok (naslov »Vajina zgodba« predpostavlja otroka in ljubljenčka).
 
 ### 4a.5 Gradnja
-Strežnik in aplikacija, za lastnim stikalom, privzeto izklopljeno; naloge M6-C08a–c v ROADMAP. Novega izdelka v trgovinah ne potrebuje. Cena za drugega ljubljenčka (29,99 €) je samo ideja in ni del te naloge (BUSINESS_MODEL §7, B11).
+Zgrajeno 26. 12. 2026 (M6-C08a–c), za lastnim stikalom `story_closing`, privzeto izklopljeno. Podrobnosti gradnje:
+- **Pot 2, drugi ljubljenček:** otrok ima lahko naenkrat samo enega aktivnega ljubljenčka. Naslednje poglavje in izziv za brata ali sestro gresta takoj; drug ljubljenček za istega otroka šele, ko se sedanja zgodba zaključi (pot 4). Zaslon to pove.
+- **Opomniki pri poteh 1 in 3:** ustavijo se potisna obvestila, ki od koga zahtevajo dejanje, in lokalni opomniki za obroke; novice (certifikat, rojstni dan) še pridejo. Če na skupnem ljubljenčku kateremu otroku izziv še teče ali se začne novo poglavje, opomniki spet delujejo.
+- **Vračilo poglavja:** zgodbo je mogoče zaključiti, vrnjeno poglavje v njej ni prikazano, zaslon se ne odpre sam.
+- **Pot 4 in stikalo:** že zaključene zgodbe in »Spomini« ostanejo vidni tudi, če se stikalo izklopi. Vrnitev ljubljenčka zavrne tudi baza.
+- **Otrok v »Spominih«** nima zaklenjenega zaslona, ampak vidi slike, videe in svoj certifikat (PDF odpre starš); ko starš začne novega ljubljenčka, se vrne običajen zaslon, »Spomini« ostanejo v nastavitvah.
+- **Sprehodi** so dnevi z doseženim ciljem hoje; pri muci so to končane igre s peresom.
+
+ Novega izdelka v trgovinah ne potrebuje. Cena za drugega ljubljenčka (29,99 €) je samo ideja in ni del te naloge (BUSINESS_MODEL §7, B11).
 
 ## 5. Mediji in strošek
 

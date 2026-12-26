@@ -1,0 +1,111 @@
+{
+  "title": "Eure Geschichte",
+  "titleMany": "Eure Geschichte",
+  "back": "Zurück",
+  "loading": "Geschichte wird geladen …",
+  "error": "Die Geschichte konnte nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es noch einmal.",
+  "retry": "Nochmal versuchen",
+  "unavailable": "Die Geschichte ist gerade nicht verfügbar. Sie können sie öffnen, sobald das Kapitel vorbei ist.",
+  "view": {
+    "days_one": "{{count}} gemeinsamer Tag",
+    "days_other": "{{count}} gemeinsame Tage",
+    "walks_one": "{{count}} geschaffter Spaziergang",
+    "walks_other": "{{count}} geschaffte Spaziergänge",
+    "games_one": "{{count}} Spiel mit der Federangel",
+    "games_other": "{{count}} Spiele mit der Federangel",
+    "since": "Zusammen seit {{from}}",
+    "period": "Zusammen von {{from}} bis {{to}}",
+    "chapters": "Abgeschlossene Kapitel",
+    "chapter1": "Kapitel 1: die 12-Wochen-Challenge",
+    "chapter2": "Kapitel 2: „Teenager“",
+    "chapter3": "Kapitel 3: „Alter“",
+    "certificateOf": "Zertifikat: {{name}}",
+    "openCertificate": "Öffnen",
+    "openCertificateA11y": "Zertifikat öffnen: {{name}}",
+    "openError": "Das Zertifikat konnte nicht geöffnet werden. Versuchen Sie es noch einmal.",
+    "certificateToCreate": "Sie können das Zertifikat in den Details des Kindes erstellen.",
+    "album": "Alle Bilder und Videos"
+  },
+  "paths": {
+    "title": "Wie möchten Sie weitermachen?",
+    "shared": "Mehrere Kinder kümmern sich um dieses Haustier ({{names}}). Ihre Wahl gilt für alle.",
+    "changeable": "Die ersten drei Möglichkeiten können Sie später in den Details des Kindes ändern.",
+    "chosen": "Ihre Wahl",
+    "real_pet": {
+      "title": "Wir haben ein echtes Haustier",
+      "body": "Das virtuelle Haustier bleibt in der App und Ihr Kind kann es besuchen. Wir schicken keine Erinnerungen mehr."
+    },
+    "keep_practising": {
+      "title": "Wir üben weiter",
+      "body": "Alles bleibt, wie es ist, auch die Erinnerungen. Sie können das nächste Kapitel oder eine neue Challenge mit einem Geschwisterkind beginnen."
+    },
+    "enough": {
+      "title": "Es reicht fürs Erste",
+      "body": "Das Haustier bleibt in der App und Ihr Kind kann es besuchen. Wir schicken keine Erinnerungen mehr."
+    },
+    "finished": {
+      "title": "Wir schließen die Geschichte ab",
+      "body": "Das Haustier kommt zu den „Erinnerungen“. Bilder, Videos und Zertifikate bleiben. Diese Wahl lässt sich nicht ändern."
+    }
+  },
+  "done": {
+    "real_pet": "Herzlichen Glückwunsch zum neuen Familienmitglied!",
+    "openRealPet": "„Mein echtes Haustier“ öffnen",
+    "keep_practising": "Super, üben Sie weiter.",
+    "nextChapter": "Nächstes Kapitel ansehen",
+    "addChild": "Kind hinzufügen",
+    "onePet": "Ein Kind kann immer nur ein Haustier haben. Wenn Ihr Kind mit einem neuen beginnen soll, schließen Sie zuerst diese Geschichte ab.",
+    "enough": "Gespeichert. Wenn Sie weitermachen möchten, ändern Sie Ihre Wahl hier."
+  },
+  "finish": {
+    "title": "Geschichte abschließen?",
+    "talk": "Wir empfehlen, zuerst mit Ihrem Kind zu sprechen. Sagen Sie ihm, dass die Geschichte fertig ist und die Bilder und Videos in den „Erinnerungen“ bleiben.",
+    "talkMany": "Wir empfehlen, zuerst mit Ihren Kindern zu sprechen. Sagen Sie ihnen, dass die Geschichte fertig ist und die Bilder und Videos in den „Erinnerungen“ bleiben.",
+    "leavesHome": "Das Haustier ist nicht mehr auf dem Startbildschirm und die Pflege endet.",
+    "keeps": "Bilder, Videos und Zertifikate bleiben in den „Erinnerungen“.",
+    "final": "Diese Entscheidung lässt sich nicht ändern.",
+    "shared": "Die Geschichte endet für alle Kinder: {{names}}.",
+    "unstarted_one": "Kapitel {{chapters}} ist bezahlt, hat aber noch nicht begonnen. Mit diesem Haustier können Sie es dann nicht mehr starten.",
+    "unstarted_other": "Die Kapitel {{chapters}} sind bezahlt, haben aber noch nicht begonnen. Mit diesem Haustier können Sie sie dann nicht mehr starten.",
+    "understand": "Ich verstehe, dass sich diese Entscheidung nicht ändern lässt.",
+    "confirm": "Geschichte abschließen",
+    "cancel": "Noch nicht"
+  },
+  "errors": {
+    "offline": "Keine Verbindung. Ihre Wahl wurde nicht gespeichert, versuchen Sie es noch einmal.",
+    "not_available": "Die Geschichte kann gerade nicht abgeschlossen werden. Aktualisieren Sie die Übersicht und versuchen Sie es noch einmal.",
+    "story_finished": "Diese Geschichte ist bereits abgeschlossen.",
+    "server": "Ihre Wahl konnte nicht gespeichert werden. Versuchen Sie es noch einmal."
+  },
+  "entry": {
+    "title": "Eure Geschichte",
+    "body": "Das Kapitel ist vorbei. Sehen Sie sich die Geschichte vom Anfang bis heute an und wählen Sie, wie es weitergeht.",
+    "button": "Geschichte abschließen",
+    "chosen": "Ihre Wahl: {{path}}. Sie können sie ändern.",
+    "openButton": "Geschichte öffnen"
+  },
+  "memories": {
+    "title": "Erinnerungen",
+    "finished": "Die Geschichte ist abgeschlossen",
+    "finishedBody": "Bilder, Videos und Zertifikate bleiben in den „Erinnerungen“.",
+    "open": "Erinnerungen öffnen",
+    "openA11y": "Erinnerungen öffnen: {{pet}}",
+    "newPet": "Neues Haustier für: {{name}}"
+  },
+  "child": {
+    "memories": "Erinnerungen",
+    "entry": "Eure Geschichte",
+    "entryHint": "Bilder und Videos vom Anfang bis heute",
+    "memoriesHint": "Abgeschlossene Geschichten",
+    "finishedTitle": "Die Geschichte ist fertig. Bravo!",
+    "finishedBody": "Die Bilder und Videos von deinem Hund findest du in den Erinnerungen.",
+    "all": "Alle Erinnerungen",
+    "empty": "Hier gibt es noch keine Geschichten.",
+    "error": "Die Geschichte konnte nicht geladen werden. Prüf das Internet und versuch es noch einmal.",
+    "retry": "Nochmal versuchen",
+    "openStory": "Geschichte öffnen: {{pet}}",
+    "openError": "Das Zertifikat konnte nicht geöffnet werden. Versuch es noch einmal.",
+    "certificateToCreate": "Deine Eltern machen dein Zertifikat fertig.",
+    "close": "Schließen"
+  }
+}

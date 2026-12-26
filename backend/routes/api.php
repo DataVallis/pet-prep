@@ -46,6 +46,7 @@ use App\Http\Controllers\RealPetAssistantController;
 use App\Http\Controllers\RealPetController;
 use App\Http\Controllers\RevenueCatWebhookController;
 use App\Http\Controllers\ShopController;
+use App\Http\Controllers\StoryController;
 use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\SummaryLeadController;
 use App\Http\Controllers\TimeFormatController;
@@ -359,6 +360,10 @@ Route::middleware(['auth:sanctum', 'ability:parent', 'throttle:api'])
         // M6-C03: the parent's »Ne zdaj« on the child's chapter wish + the reminders switch.
         Route::post('pets/{pet}/chapters/wish/decline', [ChapterController::class, 'declineWish']);
         Route::put('pets/{pet}/chapters/reminders', [ChapterController::class, 'reminders']);
+        // M6-C08 (CHAPTERS_SPEC §4a): the closing screen »Vajina zgodba« and its four paths.
+        Route::get('pets/{pet}/story', [StoryController::class, 'show']);
+        Route::put('pets/{pet}/story', [StoryController::class, 'choose']);
+        Route::post('pets/{pet}/story/opened', [StoryController::class, 'opened']);
         // M6-C07: how chapter 3 »Starost« ends (»Mirna starost« / »Slovo«).
 
         // M6-P02 »Moj pravi ljubljenček« (PHASE2_SPEC §6): the family's real pet — profile, daily
@@ -449,6 +454,8 @@ Route::middleware(['auth:sanctum', 'ability:child', 'throttle:api'])
 
         // M6-W01 »Želje«: the child's wish catalogue for their pet.
         Route::get('wishes', [WishController::class, 'childIndex']);
+        // M6-C08 »Vajina zgodba«: the finished pet's story + the memories.
+        Route::get('stories', [StoryController::class, 'child']);
         // M6-C03: the card »new adventure« (wish for the next chapter).
         Route::get('pet/chapter-wish', [ChildChapterWishController::class, 'show']);
         // M6-N02: a surprise situation with a decision (no game effect).

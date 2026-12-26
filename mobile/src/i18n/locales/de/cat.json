@@ -538,7 +538,8 @@
         "game_over": "Spiel vorbei — die Katze wurde weggenommen",
         "awaiting_contract": "Die Katze wartet auf die Unterschrift des Vertrags",
         "inactive": "Die Katze ist nicht aktiv",
-        "ill": "Die Katze ist beim Tierarzt"
+        "ill": "Die Katze ist beim Tierarzt",
+        "in_memories": "Geschichte abgeschlossen, die Katze ist in den Erinnerungen"
       },
       "children": {
         "deleteErrors": {
@@ -658,6 +659,11 @@
       "parent": {
         "bundleA11y": "Willkommenspaket (Korb, Näpfe und Plüschmaus) für {{pet}} um {{price}} kaufen",
         "bundleContents": "Paket für {{pet}}: Korb, Näpfe und Plüschmaus"
+      }
+    },
+    "story": {
+      "child": {
+        "finishedBody": "Die Bilder und Videos von deiner Katze findest du in den Erinnerungen."
       }
     }
   },

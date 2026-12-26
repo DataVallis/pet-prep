@@ -391,6 +391,10 @@ return [
                 'label' => 'AI asistent za pravega ljubljenčka (starš)',
                 'help' => 'Starš v delu »Moj pravi ljubljenček« vpraša AI asistenta: odgovor z oceno nujnosti, brez diagnoz in odmerkov. Deluje samo skupaj s stikalom »Moj pravi ljubljenček« in po privolitvi starša. Vsako vprašanje stane (skupna meja v ASSISTANT_DAILY_USD in ASSISTANT_MONTHLY_USD).',
             ],
+            'story_closing' => [
+                'label' => 'Zaključni zaslon »Vajina zgodba« (starš in otrok)',
+                'help' => 'Po koncu poglavja starš odpre zgodbo ljubljenčka (slike, certifikati, sprehodi) in izbere, kako naprej: pravi ljubljenček, še vadimo, dovolj ali zaključek. Zaključek je dokončen: ljubljenček gre med spomine. Ne ustvari novih slik. Izklop že shranjenih spominov ne skrije.',
+            ],
         ],
         'partner_inquiries_section' => 'Povpraševanja partnerjev',
         'partner_inquiries_description' => 'Obrazec za povpraševanje na petprep.si/partnerji. Izklopljeno: strežnik odgovori 503 in ne shrani ničesar (spletna stran pokaže, da obrazec ni na voljo). Privzeto vklopljeno.',
@@ -1063,6 +1067,7 @@ return [
         'last_activity' => 'Zadnja skrb',
         'created' => 'Pridružen',
         'internal' => 'Test',
+        'in_memories' => 'v spominih',
         'inactive' => 'neaktiven',
         'child_profile' => 'Otroški profil (brez e-pošte)',
         'overview' => 'Pregled',

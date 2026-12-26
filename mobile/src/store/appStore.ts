@@ -50,6 +50,8 @@ export interface LockDetails {
   timezone: string | null;
   /** M2-01d: this child's 12-week challenge has ended (a game-over pet shows a kind line). */
   challengeFinished?: boolean;
+  /** M6-C08: the pet is in the memories — the child sees them instead of the lock. */
+  inMemories?: boolean;
 }
 
 /**
@@ -297,7 +299,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       pairingStatus: sessionPet ? 'paired' : 'unpaired',
       pairingError: null,
       lockState: lockStateFromPet(sessionPet),
-      lockDetails: { until: sessionPet?.illness_until ?? null, timezone: familyTimezone ?? null },
+      lockDetails: { until: sessionPet?.illness_until ?? null, timezone: familyTimezone ?? null, inMemories: sessionPet?.in_memories === true },
       bootStatus: 'ready',
     });
   },
