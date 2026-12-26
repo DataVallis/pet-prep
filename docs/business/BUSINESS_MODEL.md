@@ -75,6 +75,8 @@ V aplikaciji sta **dva ločena dela**, ne preklop:
 - »Dobili smo pravega psa« → odpre se Faza 2; virtualni ljubljenček ostane kot spomin.
 - »Še ne« / »še nismo pripravljeni« → ponudi se poglavje 2, da otrok vadi naprej.
 
+**Na koncu zgodbe** (*načrt*, David 26. 12. 2026) zaslon »Vajina zgodba« ponudi štiri poti: pravi ljubljenček, še vadimo, zaenkrat je dovolj, zaključimo zgodbo — [`CHAPTERS_SPEC.md`](../product/CHAPTERS_SPEC.md) §4a.
+
 **Fazo 2 se da kupiti samostojno, kadarkoli** (David 5. 12. 2026), tudi brez 12-tedenskega izziva — torej tudi za družine, ki psa že imajo.
 
 Družina ima lahko **oboje hkrati** (npr. pravi pes, mlajši bratec še vadi z virtualnim) — dva zavihka. Naročnina na Fazo 2 lahko vključuje popust na poglavja ali eno brezplačno; **poglavja Faze 2 ne vključujejo** (igra za otroka in orodje za starše sta različni stvari za različne ljudi).
@@ -195,6 +197,9 @@ Tehnično (RevenueCat, **odločeno 7. 10. 2026, P1**): produkt **consumable** `p
 | B5 | Garancija 100 € | Obdržati v copyju, pogoje pravno preveriti |
 | B6 | Mr. Pet partnerstvo | Pogovor po prvih 50 certifikatih |
 | B8 | **Prihodek na družino in strošek AI po koncu izziva** *(odprto za debato, David 5. 12. 2026: »zaenkrat naj ostane tako kot je«)*. (1) Ljubljenček po 84 dneh živi in se stara naprej, zato sčasoma doseže naslednje življenjske faze; vsak set medijev (≈ 18–20 $ na fazo pri psu: 11 slik + 93 s Kling 3.0 Pro po 0,14 $/s, fal cena 5. 12. 2026) se naredi enkrat na pasmo + barvo + fazo, ko ga prvi ljubljenček doseže → zgornja meja ≈ 75–80 $ na pasmo + barvo za vse 4 faze, ne glede na število kupcev. (2) David: zaslužek na družino je verjetno premajhen (100 družin ≈ 5.000 € bruto pri 49,99 €). | Ne spreminjati zdaj. **Predlagani odgovor (David 5. 12. 2026): poglavja + partnerski priročnik ob certifikatu, §3a** (smer; spec `CHAPTERS_SPEC.md`; **jedro poglavja 2 na strežniku zgrajeno 6. 12. 2026, M6-C01** — staranje se po koncu poglavja ustavi, aplikacija še ne). Ob ponovni debati pretehtati še: ustavitev staranja / novih faz po koncu izziva, plačljivo nadaljevanje po 12 tednih (naročnina ali paket), višjo ceno izziva, več želja (Želje) in Fazo 2 (§12 PRODUCT_SPEC). |
+| B9 | **Enkratni paket »Vse v enem«, 99 €** (David 26. 12. 2026: »meni to ustreza ja«). Ta potrditev velja za **prvo različico**: vsa tri poglavja in 12 mesecev »Moj pravi ljubljenček« s klepetom, en ljubljenček, brez klicev, enkraten nakup brez samodejnega podaljšanja. Ocena: 99 € → ≈ 69 € po DDV 22 % in 15 % provizije. | **Novejši predlog, David nanj še ni odgovoril:** tri poglavja + **6 mesecev** »Moj pravi ljubljenček«, ki začnejo teči šele, ko družina dobi pravega ljubljenčka. Razlog: poglavja skupaj trajajo 26 tednov in posamično (49,99 € + paket 29,99 €) stanejo 79,98 €, zato bi družina brez pravega ljubljenčka pri prvi različici plačala več za nekaj, česar ne uporablja. Ne graditi pred odgovorom. |
+| B10 | **Višje mesečno plačilo** (Davidova zamisel 26. 12. 2026: okoli 30–50 € na mesec) | Samo ideja. Predlog: 19,99 € na mesec brez vezave kot poznejši preizkus. **Pogoj (David 26. 12. 2026): vsak način plačila mora delovati povsod po svetu, v App Store in Google Play.** Zato obroki z 12-mesečno vezavo odpadejo (Google jih ponuja samo v Braziliji, Franciji, Italiji in Španiji). |
+| B11 | **Drugi ljubljenček ali izziv za brata oziroma sestro za 29,99 €** namesto 49,99 € | Samo ideja, David je še ni potrdil. Predlog: odločitev, ko prve družine končajo izziv (konec marca 2027) in vidimo, koliko jih želi naprej. |
 | ~~B7~~ | ~~Non-consumable + strežniški trial vs. naročnina z IAP trialom~~ | **Rešeno 7. 10. 2026 (P1):** consumable na psa + strežniški trial (trial odstranjen 8. 10. 2026, P11) |
 
 ## 8. Prihodnji materiali (orkestrator lahko pripravi)
