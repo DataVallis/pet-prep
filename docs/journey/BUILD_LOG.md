@@ -8,6 +8,15 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-26 — Vse cene na enem mestu
+
+**Kaj:** cenik na petprep.si v 15 jezikih zdaj poleg 12-tedenskega izziva (49,99 €) pokaže tudi, kar prihaja: poglavji 2 in 3 (19,99 € in 14,99 €, skupaj 29,99 €) ter »Moj pravi ljubljenček« (5,99 € ali 10,99 € na mesec). Vse je označeno »prihaja«, ker še ni v prodaji.
+**Zakaj je pomembno:** družina vidi celo pot od priprave do pravega ljubljenčka in njeno ceno, vlagatelj pa celoten poslovni model.
+- 👩 Starši: »Izziv kupite enkrat. Naslednja poglavja bodo prav tako enkraten nakup, naročnina bo samo za pravega ljubljenčka.«
+- 💼 Investitorji: dva vira po izzivu — enkratna poglavja in mesečna naročnina.
+
+---
+
 ## 2026-12-26 — Poglavje 3 »Starost« je celo
 
 **Kaj:** zadnji trije kosi poglavja 3: otrok starejšega psa trikrat pelje k veterinarju (vsaka dva tedna, koraki prilagojeni starejšemu psu — nežno dvigni na tehtnico, mirno govori med pregledom sklepov, doma mehka postelja), ob začetku poglavja vidi kartico »Minilo je nekaj let …«, starš pa lahko že ob poglavju 2 kupi paket 2 + 3 za 29,99 € namesto 34,98 €. Vse je za stikalom in izklopljeno, dokler David ne vklopi.

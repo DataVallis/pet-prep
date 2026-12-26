@@ -226,6 +226,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-26 (thread session, opus, `claude/project-thread-48kmvr`, M6-S25 prices and all packages on the website)
+- pet-prep-website #830: /pricing (15 languages) shows chapters 2 and 3, their bundle, both »Moj pravi ljubljenček« subscriptions and the 10-minute top-up, all marked »prihaja« with a note that they are not on sale; the old »prices not final / no price yet« texts are gone (pricing, the page about the real pet, /investors, llms.txt). The 99 € package is not published (content not confirmed).
+- Not verified: translations were written by Claude, not checked by native speakers. Next: when the chapters or subscriptions go on sale, remove the »prihaja« labels and notes on the website, and add the subscriptions to the terms.
+
 ### 2026-12-26 (thread session, opus, `claude/project-thread-3cbwpx`, M6-C09 no illness or shelter after the end)
 - David: »takoj popravi ja«. New `ChapterService::careFinished()` (pet clock and every child's own end over, or chapter refunded); used by `EscalationService` (no illness, game over, critical alert, parent alarm; soft reminder stays), `PetDecayService` (neglect clocks held at null, no `sick` state), `DailyWalkService` (no walk illness), `LifecycleEmailService` (no »shelter soon« e-mail). No migration, no app change, no switch. Also: the fourth path of M6-C08 is final (docs).
 - Tests: `FinishedChapterCareTest` (8) + the 36 test files around the game loop, chapters, certificates and lifecycle e-mails, run locally.
