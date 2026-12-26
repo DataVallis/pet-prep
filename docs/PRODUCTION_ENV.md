@@ -53,6 +53,8 @@ This document describes all environment variables used by the PetPrep production
 | `SESSION_SECURE_COOKIE` | Set by compose | No | Session cookie only over HTTPS (security fix 2026-12-05, AUDIT-2026-11-25 §1.2). `compose.production.yaml` sets `true` for every PHP container; override only for a test server without TLS | `true` |
 | `ADMIN_TWO_FACTOR` | Optional | No | Every superadmin must pass a TOTP code for `/admin` (M0-16). Never `false` in production — it exists for the test suite | `true` |
 | `ADMIN_MCP_ENABLED` | Optional | No | Admin MCP server `POST /mcp` (M5-11, `docs/engineering/ADMIN_MCP.md`). `false` = 404 for everyone (kill switch); tokens are created in /admin → MCP access | `true` |
+| `GOOGLE_ANALYTICS_PROPERTY_ID` | Optional (M5-13) | No | Numeric GA4 property ID of petprep.si (not `G-…`) for the admin MCP tools `web_analytics_*`. Steps: `docs/engineering/ADMIN_MCP.md`, »Google Analytics« | `123456789` |
+| `GOOGLE_ANALYTICS_CREDENTIALS` | Optional (M5-13) | **Yes** | JSON key of the Google service account (Viewer on that property only) as **base64 on one line**: `base64 -i key.json \| tr -d '\n'`. Empty → the tools answer »not configured« | base64 string |
 | `SUPERADMIN_EMAIL` / `SUPERADMIN_PASSWORD` | Optional | **Yes** (password) | Only for a first `db:seed` on an empty database: `SuperadminSeeder` creates this superadmin if it does not exist. Without both, nothing is created in production; an existing account is never changed. Remove the password from `.env` after the first seed | — |
 
 ---

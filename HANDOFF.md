@@ -153,6 +153,7 @@
 39. **Manjše funkcije (M6-N01–N03):** ✅ David jih je 25. 12. ob 12:33 vklopil za *Vse* (števec stroškov, nepričakovane situacije, varstvo med dopustom). Izklop: `/admin` → **Funkcije** → **Manjše funkcije aplikacije**.
 40. **Sistemski maili staršem (M6-S20):** ✅ Apple skriti naslovi urejeni 24. 12., prvi mail prispel, od 25. 12. ob 12:33 vklopljeno za *Vse*. Poslano: `/admin` → **E-pošta**.
 41. **Slabi videi naj se popravijo sami (M5-T18c):** ✅ 25. 12. ob 13:12 vklopljeno *Popravi samo hude napake* (največ 5 $ na dan), havančev posnetek `hungry` narejen znova ob 13:16, roke ni več. Ostane drobna opomba (skleda se pojavi nenadoma in je polna), ki se samo zapiše.
+42. **Google Analytics za Clauda (M5-13, 26. 12.):** po korakih v `docs/engineering/ADMIN_MCP.md` → »Google Analytics«: Google Cloud → vklopi *Google Analytics Data API* → servisni račun `petprep-analytics` in ključ JSON → v Analyticsu mu dodaj vlogo **Ogledovalec** → z ukazom iz navodil zapiši `GOOGLE_ANALYTICS_PROPERTY_ID` in `GOOGLE_ANALYTICS_CREDENTIALS` na strežnik. Ključa ne lepi v klepet. Začne veljati z naslednjo produkcijsko objavo.
 
 - **Prenos iOS aplikacije na s.p. — SPREJET 21. 12. (ekipa `48KD9937DT`; runbook `docs/engineering/IOS_APP_TRANSFER.md`):** A, B, C1 (push ključ), C4 (podpisovanje) in ključ za oddajo ✅. **C3** ✅ 21. 12. (~22:03): nov ključ `2Z676BNQ7L`, strežnik na novi ekipi, `apple:transfer-complete` → `Migrated: 1`; stari `.env` je na strežniku kot `/opt/petprep/.env.before-apple-transfer` (izbriši, ko vse deluje). C2 RevenueCat ✅, App Privacy ✅ (13 vrst, runbook E), **C6 ✅: 4.2.1 (46) odobrena 22. 12.**, preizkušena na Davidovem telefonu. Odprto za Davida (runbook D): 1. developer.apple.com, stara ekipa Data Vallis → *Keys* → prekliči stari APNs ključ in ključ za prijavo z Apple `Z8WR3WL68G`, vendar samo, če ju ne uporablja druga aplikacija. 2. Na strežniku `rm /opt/petprep/.env.before-apple-transfer`. 3. App Store Connect → *App Information* → *Age Ratings*: vprašanji *Location Sharing* in *Dating* (rok 15. 1. 2027). 4. Android gradnja 4.2.1 (do takrat Android ne dobi OTA; v Google Play samo zadnja alineja opisa novosti). 5. E-poštni viri za »Hide My Email« (`petprep.si`, `curio@petprep.si`), če še niso potrjeni.
 
@@ -223,6 +224,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 ## 6. Session log
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
+
+### 2026-12-26 (thread session, opus, `claude/project-thread-2mds49`, M5-13 Google Analytics in the admin MCP)
+- New read-only tools `web_analytics_report` and `web_analytics_realtime` (GA4 Data API, service account, totals only). Tests `AdminMcpWebAnalyticsTest` + `AdminMcpTest` green locally. Supermetrics is connected in claude.ai but has no licence, so it returns no data.
+- Not verified: a real answer from Google (no key yet; Google faked in tests). Waits for David: §1b.42.
+- Next: after the key is on the server, check visits from GB, IE, CA, AU, NZ and `store_click`.
 
 ### 2026-12-25 (thread session, opus, `claude/project-thread-cahue7`, M6-A03 answers of the AI assistant tested with the real model)
 - David approved up to 10 $; 30 invented questions (sl / en / de) in two rounds cost 0.15 $: 0.005 $ per answer, at most 0.0085 $ (the plan assumed 0.01 €). Urgency was right or higher in all 30, no dose, no human medicine. Judged by Claude, not by a vet.
