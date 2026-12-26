@@ -125,6 +125,9 @@ class GameDataResetService
         // families, users, pets)
         // M6-P05: the family's store subscription state (→ families).
         'real_pet_subscriptions',
+        // M6-A05: call minutes and calls (→ families)
+        'real_pet_call_grants',
+        'real_pet_calls',
         // M6-A01 AI assistant (messages → real_pets, users; usage → families; consents → users)
         'real_pet_assistant_messages',
         'real_pet_assistant_usage',

@@ -16,6 +16,7 @@ use App\Models\RealPetReminder;
 use App\Models\RealPetTask;
 use App\Models\User;
 use App\Services\RealPet\Assistant\AssistantService;
+use App\Services\RealPet\CallMinutesService;
 use App\Services\RealPet\RealPetAccess;
 use App\Services\RealPet\RealPetService;
 use Illuminate\Http\JsonResponse;
@@ -37,6 +38,7 @@ class RealPetController extends Controller
     public function __construct(
         private readonly RealPetService $realPets,
         private readonly RealPetAccess $access,
+        private readonly CallMinutesService $callMinutes,
     ) {}
 
     /**
@@ -59,6 +61,8 @@ class RealPetController extends Controller
             'products' => RealPetAccess::products(),
             // M6-A01: the AI assistant chat is offered to this family.
             'assistant' => app(AssistantService::class)->enabledFor($family),
+            // M6-A05: call minutes left (included until the period ends, bought never expire).
+            'calls' => $family !== null ? $this->callMinutes->balance($family) : null,
             'limits' => ['pets' => RealPetService::MAX_PETS, 'tasks' => RealPetService::MAX_TASKS, 'reminders' => RealPetService::MAX_REMINDERS],
             'pets' => $family !== null ? $this->realPets->listPayload($family) : [],
         ]);
