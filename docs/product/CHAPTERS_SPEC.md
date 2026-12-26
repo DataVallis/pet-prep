@@ -20,7 +20,7 @@ Izziv postane **zgodba istega ljubljenčka v poglavjih**. Vsako poglavje je samo
 
 1. **Isti ljubljenček.** Poglavje se kupi za ljubljenčka, ki je **končal prejšnje poglavje** (84 / 56 dni minilo, ne game over). Ni pomembno, ali je dobil certifikat ali poročilo (Care Score < 70) — otrok, ki ni dosegel praga, lahko vadi naprej. Ime, videz, starost in naučeni ukazi ostanejo.
 2. **Kdo kupi:** samo starš, v starševski aplikaciji (App Store / Google Play, consumable kot izziv). Otrok cen nikoli ne vidi. Skupni ljubljenček = en nakup za vse otroke, ki zanj skrbijo (kot poglavje 1).
-3. **Ponudba poglavja 2 pride ob certifikatu** z vprašanjem staršu (BUSINESS_MODEL §3a): »Dobili smo pravega psa« → Faza 2, virtualni ostane kot spomin; »Še ne« / »Še nismo pripravljeni« → ponudba poglavja 2. Brez ponavljajočega se pritiska: ena kartica na pregledu in eno obvestilo staršu, nikoli otroku, nikoli v tihih urah (kot opomnik nadgradnje, M6-U02).
+3. **Ponudba poglavja 2 pride ob certifikatu** z vprašanjem staršu (BUSINESS_MODEL §3a): »Dobili smo pravega psa« → Faza 2, virtualni ostane kot spomin; »Še ne« / »Še nismo pripravljeni« → ponudba poglavja 2. Brez ponavljajočega se pritiska: ena kartica na pregledu in eno obvestilo staršu, nikoli otroku, nikoli v tihih urah (kot opomnik nadgradnje, M6-U02). Zaključek zgodbe s štirimi potmi: §4a (*načrt*).
 4. **Osnovna skrb je enaka kot v poglavju 1** in je nikoli ne zaklenemo zaradi manjkajočih medijev (CLAUDE.md, PRODUCT_SPEC §10.1). Nove posebnosti poglavja (dopust, veterinar, naloge starosti) so dodatne naloge s svojimi pravili.
 5. **Care Score** poglavja se šteje od začetka poglavja (kot pri nadgradnji brezplačnega ljubljenčka) z istim pragom 70 za certifikat; prejšnja poglavja ostanejo v zgodovini, ločeno označena.
 6. **Med poglavji (O1, David 5. 12. 2026):** ljubljenček po koncu poglavja živi naprej z osnovno skrbjo, a se **ne stara v novo življenjsko fazo**, dokler starš ne kupi naslednjega poglavja (odgovor na B8: ni novih medijev brez prihodka). Prikazana starost obstane; kar je kupljeno, ostane. Otrok lahko staršu pošlje željo za naslednje poglavje — §2a.
@@ -93,7 +93,7 @@ Poglavje 3 nima bolezni. Spodnji osnutek ostaja samo kot zapis prvotne zamisli i
 - Game over v poglavju 3 zaradi zanemarjanja ostane kot v drugih poglavjih (pes gre »k drugi družini«, nikoli smrt).
 
 ### 4.4 Konec poglavja — vedno »Mirna starost« (David 25. 12. 2026)
-Poglavje 3 se konča samo na en način: **»Mirna starost«** — pes je star, a pomirjen; poglavje se konča s certifikatom in pes živi naprej. Brez bolezni, brez smrti. Starš konca ne izbira (kartica izbire konca iz M6-C07a je odstranjena 25. 12.).
+Poglavje 3 se konča samo na en način: **»Mirna starost«** — pes je star, a pomirjen; poglavje se konča s certifikatom in pes živi naprej. Brez bolezni, brez smrti. Starš konca ne izbira (kartica izbire konca iz M6-C07a je odstranjena 25. 12.). Kako gre družina naprej, izbere na zaslonu »Vajina zgodba« (§4a, *načrt*).
 
 Prvotni osnutek druge možnosti (»Slovo«) se **ne gradi**; ostaja samo kot zapis:
 - ~~**B — »Slovo«:** pes v zadnjem tednu postaja šibkejši; veterinar se z družino pogovori; zadnji dan otrok preživi s psom (miren posnetek ob postelji, brez trpljenja, brez posega); nato **spominska stran** (fotografije iz vseh poglavij, ime, kaj se je otrok naučil). Varovala:
@@ -105,6 +105,46 @@ Prvotni osnutek druge možnosti (»Slovo«) se **ne gradi**; ostaja samo kot zap
 
 ### 4.5 Certifikat »Skrb za starejšega ljubljenčka«
 - Care Score poglavja ≥ 70. Kartice: Care Score, ljubljenček, trajanje (6 tednov).
+
+## 4a. Zaključek zgodbe — zaslon »Vajina zgodba« (*načrt*, M6-C08)
+
+> **David 26. 12. 2026:** zaslon gre v načrt (»ja daj to v načrt ja«), z dodano četrto možnostjo (»da zaključijo«). Kaj točno četrta možnost naredi, je Claudovo branje. Vse, kar je spodaj označeno s *(predlog)*, David še ni potrdil. Nič od tega še ni zgrajeno.
+
+**Zakaj:** poglavje ima certifikat, po njem pa nalog preprosto zmanjka. Družina mora začutiti, da je nekaj dokončala, starš pa jasno izbrati, kako naprej.
+
+### 4a.1 Kdaj in komu
+- **Po zadnjem poglavju** (danes poglavje 3) se staršu odpre sam, enkrat, ko imajo vsi otroci certifikat ali poročilo; pozneje ostane dosegljiv v podrobnostih otroka.
+- *(predlog)* **Po poglavju 1 ali 2** se ne odpre sam. Tam ostane obstoječa kartica (§2.3, M6-C06), v podrobnostih otroka pa je še »Zaključi zgodbo«. To velja tudi za muce in pse, ki poglavij 2 in 3 nimajo.
+- Sredi poglavja in po game overu ga ni.
+- Zgodbo vidita starš in otrok, **pot izbere samo starš**. Pri skupnem ljubljenčku velja ena izbira za vse otroke; zaslon to staršu pove pred potrditvijo.
+
+### 4a.2 Kaj pokaže
+- Slike istega ljubljenčka skozi obdobja, ki jih je dosegel (album rasti, M5-R04), certifikati vseh končanih poglavij, število sprehodov in skupni čas.
+- Samo podatki in slike, ki jih že imamo: **brez novih AI slik in videov**, brez novih podatkov o otroku. Manjkajoča slika se izpusti in ne ustavi zaslona.
+- Poglavje brez certifikata otroku ni prikazano kot neuspeh; ocene ne vidi (kot danes, CERTIFICATE_SPEC).
+
+### 4a.3 Štiri poti
+
+| Pot | Kaj se zgodi | Ljubljenček |
+|---|---|---|
+| **1. Dobili smo pravega ljubljenčka** | Odpre se »Moj pravi ljubljenček« (PHASE2_SPEC), če je družini na voljo; vrsta in pasma sta predizpolnjeni (M6-P06). | Ostane kot spomin, otrok ga lahko obišče. Opomniki se ustavijo. |
+| **2. Še vadimo** | Nov izziv z drugim ljubljenčkom ali za brata oziroma sestro; po poglavju 1 ali 2 tudi naslednje poglavje, če je na voljo. | Ostane, kot je. |
+| **3. Zaenkrat je dovolj** | Nič novega. | Ostane na otrokovem zaslonu, otrok se lahko še igra in zanj skrbi. Opomniki se ustavijo. |
+| **4. Zaključimo zgodbo** *(predlog pomena)* | Po dodatni potrditvi se ljubljenček premakne med »Zaključene zgodbe«. | Ni več na otrokovem glavnem zaslonu in zanj ni treba skrbeti. Slike, certifikati in zgodba ostanejo na ogled. **Starš ga lahko kadarkoli brezplačno vrne**, v stanju, v katerem je bil. |
+
+Razlika med 3 in 4: pri 3 je ljubljenček še vedno tu, pri 4 je zgodba zaprta in shranjena.
+
+### 4a.4 Pravila
+1. **Nikoli slovo.** Četrta pot ne pomeni smrti, bolezni ali oddaje (David 25. 12. 2026: samo »mirna starost«). Besedila ne uporabljajo »slovo«, »adijo«, »počiva« ali »odšel je«. Del aplikacije se zato imenuje »Zaključene zgodbe« in ne »V spomin«. Primer za otroka: »Zgodba je zaključena. Bravo! Kužka in vse slike najdeš med zaključenimi zgodbami.«
+2. **Nobena pot ničesar ne izbriše.** Izbris ljubljenčka ostane ločen, kot danes.
+3. *(predlog)* **Po poteh 1, 3 in 4 ljubljenček ne more zboleti ali pristati v zavetišču.** Danes se potrebe in stopnje opozoril po koncu poglavja računajo naprej (`PetDecayService` in `EscalationService` konca poglavja ne preverjata), zato bi izklop samih opomnikov družino pripeljal do game overa. Pot 4 potrebe ustavi v celoti; pri 1 in 3 lahko padejo, vendar brez bolezni in game overa. To mora biti zgrajeno **skupaj** z izklopom opomnikov, ne pozneje.
+4. Izbira ni dokončna: starš jo lahko spremeni v podrobnostih otroka. Izbira poti ustavi tudi želje za naslednje poglavje (§2a).
+5. Že plačano, a nezačeto poglavje (paket 2 + 3) ob zaključku ne propade; zaslon na to opozori.
+6. Starš ne dobi ponavljajočih se ponudb, otrok cen in izbire ne vidi.
+7. Vsa besedila v vseh jezikih aplikacije, tudi v različici za enega starša ali več otrok (naslov »Vajina zgodba« predpostavlja otroka in ljubljenčka).
+
+### 4a.5 Gradnja
+Strežnik in aplikacija, za lastnim stikalom, privzeto izklopljeno; naloge M6-C08a–c v ROADMAP. Novega izdelka v trgovinah ne potrebuje. Cena za drugega ljubljenčka (29,99 €) je samo ideja in ni del te naloge (BUSINESS_MODEL §7, B11).
 
 ## 5. Mediji in strošek
 
