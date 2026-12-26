@@ -136,6 +136,12 @@ class PetDecayService
         return ['processed' => $processed, 'updated' => $updated, 'failed' => $failed];
     }
 
+    /** Resolved lazily (no constructor cycle). */
+    private function chapters(): ChapterService
+    {
+        return app(ChapterService::class);
+    }
+
     private function guard(): PetLoopGuard
     {
         return app(PetLoopGuard::class);
@@ -254,6 +260,7 @@ class PetDecayService
             $shown['energy_level'],
             $shown['hygiene_level'],
             $isQuiet,
+            $shown['hygiene_level'] <= 0 && $this->chapters()->careFinished($pet, $now),
         );
     }
 
@@ -501,11 +508,24 @@ class PetDecayService
         $shownEnergy = Pet::displayValue($newEnergy);
         $shownHygiene = Pet::displayValue($newHygiene);
 
+        // M6-C09 (David 2026-12-26): after the end of the challenge / chapter the neglect clocks
+        // never run, so nothing old is held against the pet when the next chapter starts, and a
+        // walk illness still planned from the last day is dropped.
+        $finished = $this->chapters()->careFinished($pet, $now);
+        if ($finished && $pet->walk_illness_due_at !== null) {
+            PetDailyWalk::where('pet_id', $pet->id)
+                ->where('illness_due_at', $pet->walk_illness_due_at)
+                ->update(['illness_skipped_at' => $now]);
+            $pet->walk_illness_due_at = null;
+        }
+
         // Track when metrics first show 0 % (not energy: daily walk rule)
-        $zeroUpdates = $this->trackZeroMetrics($pet, $shownHunger, $shownThirst, $shownHygiene);
+        $zeroUpdates = $finished
+            ? ['hunger_zero_since' => null, 'thirst_zero_since' => null, 'hygiene_zero_since' => null, 'energy_zero_since' => null]
+            : $this->trackZeroMetrics($pet, $shownHunger, $shownThirst, $shownHygiene);
 
         // Determine the appropriate pet state from the displayed metrics
-        $newPetState = $this->determinePetState($shownHunger, $shownThirst, $shownEnergy, $shownHygiene, $isQuiet);
+        $newPetState = $this->determinePetState($shownHunger, $shownThirst, $shownEnergy, $shownHygiene, $isQuiet, $finished);
 
         $newMetrics = [
             'hunger_level' => $newHunger,
@@ -648,11 +668,12 @@ class PetDecayService
     /**
      * Determine the appropriate PetStateEnum from the displayed (rounded) metrics.
      */
-    private function determinePetState(int $hunger, int $thirst, int $energy, int $hygiene, bool $isQuiet): PetStateEnum
+    private function determinePetState(int $hunger, int $thirst, int $energy, int $hygiene, bool $isQuiet, bool $finished = false): PetStateEnum
     {
         // Sick takes priority. Energy 0 % is "not walked yet today", not
         // sickness (daily walk rule) — it shows as low energy below.
-        if ($hygiene <= 0) {
+        // M6-C09: a pet that finished its challenge / chapter never looks sick.
+        if ($hygiene <= 0 && ! $finished) {
             return PetStateEnum::Sick;
         }
 
@@ -672,7 +693,7 @@ class PetDecayService
         }
 
         // High energy = playing
-        if ($energy >= 80 && $hunger >= 60) {
+        if ($energy >= 80 && $hunger >= 60 && $hygiene > 0) {
             return PetStateEnum::Playing;
         }
 
