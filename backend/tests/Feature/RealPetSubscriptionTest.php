@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Services\AccountExportService;
 use App\Services\AppSettingsService;
 use App\Services\FamilyService;
+use App\Services\RealPet\RealPetAccess;
 use App\Services\RealPet\RealPetPushService;
 use App\Services\RealPet\RealPetService;
 use Illuminate\Routing\Middleware\ThrottleRequests;
@@ -41,7 +42,7 @@ beforeEach(function () {
     config([
         'services.revenuecat.webhook_secret' => RPS_SECRET,
         'services.revenuecat.accept_sandbox' => false,
-        'services.revenuecat.real_pet_products' => ['petprep_real_pet_monthly', 'petprep_real_pet_yearly'],
+        'services.revenuecat.real_pet_products' => ['petprep_real_pet_monthly', 'petprep_real_pet_calls_monthly'],
     ]);
 });
 
@@ -94,7 +95,7 @@ describe('gate off (default)', function () {
         rpsAs($parent);
 
         getJson('/api/parent/real-pets')->assertOk()
-            ->assertJson(['enabled' => true, 'access' => 'preview', 'subscription' => null, 'products' => ['petprep_real_pet_monthly', 'petprep_real_pet_yearly']]);
+            ->assertJson(['enabled' => true, 'access' => 'preview', 'subscription' => null, 'products' => ['petprep_real_pet_monthly', 'petprep_real_pet_calls_monthly']]);
         postJson("/api/parent/real-pets/{$pet->id}/entries", ['type' => 'walk', 'minutes' => 20])->assertCreated();
         expect(app(AppSettingsService::class)->storedRealPet(fresh: true)['subscription_required'])->toBeFalse();
     });
@@ -167,6 +168,15 @@ describe('gate on', function () {
         getJson('/api/parent/real-pets')->assertOk()
             ->assertJsonPath('access', 'subscribed')
             ->assertJsonPath('subscription.product_id', 'petprep_real_pet_monthly:monthly');
+
+        // the calls tier in its Google form goes to the subscription service (same transaction → ends it), not challenge refunds
+        expect(rpsEvent($parent, 'EXPIRATION', '2027-01-14 09:00:00', ['product_id' => 'petprep_real_pet_calls_monthly:monthly', 'store' => 'PLAY_STORE']))->toBe('revoked');
+        expect(RealPetAccess::baseProduct('petprep_real_pet_calls_monthly:monthly'))->toBe('petprep_real_pet_calls_monthly');
+    });
+
+    it('M6-A05: the default products are the two monthly store subscriptions', function () {
+        expect(data_get(require base_path('config/services.php'), 'revenuecat.real_pet_products'))
+            ->toBe(['petprep_real_pet_monthly', 'petprep_real_pet_calls_monthly']);
     });
 
     it('lapses at the expiry even without an EXPIRATION event', function () {
@@ -202,7 +212,7 @@ describe('gate on', function () {
     it('PRODUCT_CHANGE is recorded only — the next renewal carries the new product', function () {
         [$parent, , $family] = rpsFamily();
         rpsEvent($parent, 'INITIAL_PURCHASE', '2027-01-14 09:00:00');
-        expect(rpsEvent($parent, 'PRODUCT_CHANGE', '2027-01-14 09:00:00', ['new_product_id' => 'petprep_real_pet_yearly']))->toBe('recorded');
+        expect(rpsEvent($parent, 'PRODUCT_CHANGE', '2027-01-14 09:00:00', ['new_product_id' => 'petprep_real_pet_calls_monthly']))->toBe('recorded');
         expect(RealPetSubscription::where('family_id', $family->id)->first())
             ->product_id->toBe('petprep_real_pet_monthly')
             ->expires_at->toDateTimeString()->toBe('2027-01-14 09:00:00');
@@ -210,7 +220,7 @@ describe('gate on', function () {
 
     it('an EXPIRATION of a replaced plan or another subscription never locks a paying family', function () {
         [$parent, , $family] = rpsFamily();
-        rpsEvent($parent, 'INITIAL_PURCHASE', '2027-12-14 09:00:00', ['product_id' => 'petprep_real_pet_yearly']);
+        rpsEvent($parent, 'INITIAL_PURCHASE', '2027-12-14 09:00:00', ['product_id' => 'petprep_real_pet_calls_monthly']);
         Carbon::setTestNow(Carbon::parse('2026-12-14 10:00:00', 'UTC'));
         // the replaced monthly plan ends (earlier expiry), then another parent's subscription (other transaction)
         expect(rpsEvent($parent, 'EXPIRATION', '2026-12-14 09:30:00'))->toBe('recorded');

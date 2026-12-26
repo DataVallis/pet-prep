@@ -78,7 +78,8 @@ return [
             ->mapWithKeys(fn (array $p): array => [$p[0] => (int) $p[1]])
             ->all(),
         // M6-P05 »Moj pravi ljubljenček« (PHASE2_SPEC §6 P7): the store SUBSCRIPTION products,
-        // comma-separated (monthly, yearly). Placeholders until David creates them in the stores.
+        // comma-separated: monthly assistant, monthly assistant + calls (created in the stores
+        // 2026-12-26). Google sends `id:base_plan` — see RealPetAccess::isProduct / baseProduct.
         'real_pet_products' => array_values(array_filter(array_map('trim', explode(',', (string) env('REVENUECAT_REAL_PET_PRODUCTS', 'petprep_real_pet_monthly,petprep_real_pet_calls_monthly'))))),
         // M6-W02 »Želje« store products: `product_id:item_key` pairs, comma-separated.
         // A purchase of one of them = one wish credit (WishCreditService). Item keys:

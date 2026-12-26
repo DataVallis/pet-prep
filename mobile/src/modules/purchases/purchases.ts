@@ -309,6 +309,8 @@ export class PurchasesUnavailableError extends Error {
 
 /** RevenueCat product of the 12-week challenge (PAYMENTS_SPEC P1, consumable). */
 export const CHALLENGE_PRODUCT_ID = 'petprep_challenge_12w';
+/** M6-A05: every »Moj pravi ljubljenček« subscription id starts with this. */
+const REAL_PET_PRODUCT_PREFIX = 'petprep_real_pet_';
 
 /** The challenge package of the current offering (by product id; null when the store doesn't offer it). */
 export function challengePackage(offerings: PurchasesOfferings | undefined | null): PurchasesPackage | null {
@@ -492,7 +494,10 @@ export async function restorePurchases(): Promise<RestoreOutcome> {
   // QA #416 m12: only challenge transactions count — wish items (M6-W05) are consumables the
   // server tracks per pet; a past bed purchase must not read as a restored challenge.
   const challengeTx = (info.nonSubscriptionTransactions ?? []).filter((tx) => tx.productIdentifier === CHALLENGE_PRODUCT_ID).length;
-  return { status: activeEntitlementIds(info).length > 0 || challengeTx > 0 ? 'restored' : 'nothing' };
+  // M6-A05: a running »Moj pravi ljubljenček« subscription (no entitlement in RevenueCat; Google
+  // reports `id:base_plan`) also counts as restored.
+  const realPetSub = (info.activeSubscriptions ?? []).some((id) => id.startsWith(REAL_PET_PRODUCT_PREFIX));
+  return { status: activeEntitlementIds(info).length > 0 || challengeTx > 0 || realPetSub ? 'restored' : 'nothing' };
 }
 
 /** Test hook: back to a fresh app run. */

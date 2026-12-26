@@ -415,6 +415,11 @@ describe('restorePurchases', () => {
     await expect(restorePurchases()).resolves.toEqual({ status: 'restored' });
   });
 
+  it('M6-A05: a running real-pet subscription (Google id:base_plan) counts as restored', async () => {
+    sdk.restorePurchases.mockResolvedValueOnce({ ...makeCustomerInfo(), activeSubscriptions: ['petprep_real_pet_monthly:monthly'] });
+    await expect(restorePurchases()).resolves.toEqual({ status: 'restored' });
+  });
+
   it('maps errors (a cancel-like error is a store problem)', async () => {
     sdk.restorePurchases.mockRejectedValueOnce(makePurchasesError(PURCHASES_ERROR_CODE.NETWORK_ERROR));
     await expect(restorePurchases()).resolves.toEqual({ status: 'network' });

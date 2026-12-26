@@ -101,6 +101,12 @@ class RealPetAccess
         }
 
         return in_array($productId, self::products(), true)
-            || in_array(explode(':', $productId, 2)[0], self::products(), true);
+            || in_array(self::baseProduct($productId), self::products(), true);
+    }
+
+    /** The store product id without Google's `:base_plan` suffix (`petprep_real_pet_monthly:monthly` → `petprep_real_pet_monthly`). */
+    public static function baseProduct(string $productId): string
+    {
+        return explode(':', $productId, 2)[0];
     }
 }
