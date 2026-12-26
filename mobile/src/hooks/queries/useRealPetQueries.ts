@@ -7,7 +7,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { api } from '@/api/client';
-import { fetchStoreProducts, purchaseStoreProduct, usePurchasesStatus, type PurchaseFailure } from '@/modules/purchases';
+import { fetchSubscriptionProducts, purchaseStoreProduct, storeProductMatches, usePurchasesStatus, type PurchaseFailure } from '@/modules/purchases';
 import { readChildRealPets, readRealPetDetail, readRealPetList, type RealPetDetail } from '@/modules/realPet/realPet';
 
 export const realPetsKey = ['parent', 'realPets'] as const;
@@ -66,14 +66,15 @@ export function useChildRealPetTick() {
 /**
  * M6-P05: the store products of the »Moj pravi ljubljenček« subscription (localized prices).
  * A product missing from the store answer is not offered (»Nakup trenutno ni mogoč« when none).
+ * Subscription category; Google's `id:base_plan` identifiers match the plain id.
  */
 export function useRealPetSubscriptionProducts(productIds: readonly string[]) {
   const status = usePurchasesStatus();
   return useQuery({
     queryKey: ['parent', 'realPetProducts', ...productIds],
     queryFn: async () => {
-      const products = await fetchStoreProducts(productIds);
-      return productIds.map((id) => products.find((p) => p.identifier === id)).filter((p): p is NonNullable<typeof p> => p !== undefined);
+      const products = await fetchSubscriptionProducts(productIds);
+      return productIds.map((id) => products.find((p) => storeProductMatches(p, id))).filter((p): p is NonNullable<typeof p> => p !== undefined);
     },
     enabled: status !== 'disabled' && productIds.length > 0,
     staleTime: 5 * 60_000,

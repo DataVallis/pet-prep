@@ -90,8 +90,23 @@ class RealPetAccess
         return array_values(array_filter((array) config('services.revenuecat.real_pet_products', []), 'is_string'));
     }
 
+    /**
+     * M6-A05: Google Play subscriptions reach RevenueCat as `<subscription_id>:<base_plan_id>`
+     * (e.g. `petprep_real_pet_monthly:monthly`), so the part before `:` counts too.
+     */
     public static function isProduct(?string $productId): bool
     {
-        return $productId !== null && in_array($productId, self::products(), true);
+        if ($productId === null || $productId === '') {
+            return false;
+        }
+
+        return in_array($productId, self::products(), true)
+            || in_array(self::baseProduct($productId), self::products(), true);
+    }
+
+    /** The store product id without Google's `:base_plan` suffix (`petprep_real_pet_monthly:monthly` → `petprep_real_pet_monthly`). */
+    public static function baseProduct(string $productId): string
+    {
+        return explode(':', $productId, 2)[0];
     }
 }
