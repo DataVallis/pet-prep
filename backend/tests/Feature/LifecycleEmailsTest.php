@@ -167,6 +167,14 @@ it('writes when no child cared for the pet for 24 h, once per silence and at mos
     expect(leRun())->toBe(['child_inactive' => 1]);
 });
 
+it('does not warn about the shelter once the challenge is over (M6-C09)', function () {
+    [, $child, $pet] = leFamily();
+    DB::table('pets')->where('id', $pet->id)->update(['born_at' => now()->subDays(90)]);
+    DB::table('pet_caretakers')->where('pet_id', $pet->id)->update(['started_at' => now()->subDays(90)]);
+    leCare($child, $pet->fresh(), now()->subHours(30));
+    expect(leRun()['child_inactive'] ?? 0)->toBe(0);
+});
+
 it('does not count pauses as silence and skips paused, sick, finished and long-abandoned pets', function () {
     [, $child, $pet] = leFamily();
     leCare($child, $pet, now()->subHours(40));

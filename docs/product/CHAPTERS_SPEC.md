@@ -108,7 +108,7 @@ Prvotni osnutek druge možnosti (»Slovo«) se **ne gradi**; ostaja samo kot zap
 
 ## 4a. Zaključek zgodbe — zaslon »Vajina zgodba« (*načrt*, M6-C08)
 
-> **David 26. 12. 2026:** zaslon gre v načrt (»ja daj to v načrt ja«), z dodano četrto možnostjo (»da zaključijo«). Kaj točno četrta možnost naredi, je Claudovo branje. Vse, kar je spodaj označeno s *(predlog)*, David še ni potrdil. Nič od tega še ni zgrajeno.
+> **David 26. 12. 2026:** zaslon gre v načrt (»ja daj to v načrt ja«), z dodano četrto možnostjo (»da zaključijo«). Pomen četrte je isti dan potrdil: »ostane spomin.. nič ga ne vračamo... starš se z otrokom pogovori in ga dajo v spomin in konec«, slike in videi ostanejo na ogled. Vse, kar je spodaj označeno s *(predlog)*, David še ni potrdil. Zaslon še ni zgrajen; zaščita po koncu (§4a.4, pravilo 3) je zgrajena.
 
 **Zakaj:** poglavje ima certifikat, po njem pa nalog preprosto zmanjka. Družina mora začutiti, da je nekaj dokončala, starš pa jasno izbrati, kako naprej.
 
@@ -130,16 +130,16 @@ Prvotni osnutek druge možnosti (»Slovo«) se **ne gradi**; ostaja samo kot zap
 | **1. Dobili smo pravega ljubljenčka** | Odpre se »Moj pravi ljubljenček« (PHASE2_SPEC), če je družini na voljo; vrsta in pasma sta predizpolnjeni (M6-P06). | Ostane kot spomin, otrok ga lahko obišče. Opomniki se ustavijo. |
 | **2. Še vadimo** | Nov izziv z drugim ljubljenčkom ali za brata oziroma sestro; po poglavju 1 ali 2 tudi naslednje poglavje, če je na voljo. | Ostane, kot je. |
 | **3. Zaenkrat je dovolj** | Nič novega. | Ostane na otrokovem zaslonu, otrok se lahko še igra in zanj skrbi. Opomniki se ustavijo. |
-| **4. Zaključimo zgodbo** *(predlog pomena)* | Po dodatni potrditvi se ljubljenček premakne med »Zaključene zgodbe«. | Ni več na otrokovem glavnem zaslonu in zanj ni treba skrbeti. Slike, certifikati in zgodba ostanejo na ogled. **Starš ga lahko kadarkoli brezplačno vrne**, v stanju, v katerem je bil. |
+| **4. Zaključimo zgodbo** | Zaslon staršu predlaga, naj se najprej pogovori z otrokom. Po dodatni potrditvi gre ljubljenček med »Spomine«. | Ni več na otrokovem glavnem zaslonu in zanj ni treba skrbeti. **Slike, videi, certifikati in zgodba ostanejo na ogled** staršu in otroku. **Odločitev je dokončna: ljubljenčka ni mogoče vrniti v igro.** |
 
-Razlika med 3 in 4: pri 3 je ljubljenček še vedno tu, pri 4 je zgodba zaprta in shranjena.
+Razlika med 3 in 4: pri 3 je ljubljenček še vedno tu, pri 4 je zgodba dokončno zaprta in ostane spomin.
 
 ### 4a.4 Pravila
-1. **Nikoli slovo.** Četrta pot ne pomeni smrti, bolezni ali oddaje (David 25. 12. 2026: samo »mirna starost«). Besedila ne uporabljajo »slovo«, »adijo«, »počiva« ali »odšel je«. Del aplikacije se zato imenuje »Zaključene zgodbe« in ne »V spomin«. Primer za otroka: »Zgodba je zaključena. Bravo! Kužka in vse slike najdeš med zaključenimi zgodbami.«
-2. **Nobena pot ničesar ne izbriše.** Izbris ljubljenčka ostane ločen, kot danes.
-3. *(predlog)* **Po poteh 1, 3 in 4 ljubljenček ne more zboleti ali pristati v zavetišču.** Danes se potrebe in stopnje opozoril po koncu poglavja računajo naprej (`PetDecayService` in `EscalationService` konca poglavja ne preverjata), zato bi izklop samih opomnikov družino pripeljal do game overa. Pot 4 potrebe ustavi v celoti; pri 1 in 3 lahko padejo, vendar brez bolezni in game overa. To mora biti zgrajeno **skupaj** z izklopom opomnikov, ne pozneje.
-4. Izbira ni dokončna: starš jo lahko spremeni v podrobnostih otroka. Izbira poti ustavi tudi želje za naslednje poglavje (§2a).
-5. Že plačano, a nezačeto poglavje (paket 2 + 3) ob zaključku ne propade; zaslon na to opozori.
+1. **Nikoli slovo.** Četrta pot ne pomeni smrti, bolezni ali oddaje (David 25. 12. 2026: samo »mirna starost«). Besedila ne uporabljajo »slovo«, »adijo«, »počiva« ali »odšel je«. Primer za otroka: »Zgodba je zaključena. Bravo! Slike in videe svojega kužka najdeš med Spomini.«
+2. **Nobena pot ničesar ne izbriše**, tudi četrta ne: shranjene slike in videi ostanejo. Izbris ljubljenčka ostane ločen, kot danes.
+3. **Po koncu izziva ali poglavja ljubljenček ne more zboleti ali pristati v zavetišču** (David 26. 12. 2026: »takoj popravi ja«) — zgrajeno (M6-C09), velja ne glede na izbrano pot in tudi brez tega zaslona; pravila v PRODUCT_SPEC §7. Pot 4 potrebe ustavi v celoti.
+4. Poti 1, 2 in 3 lahko starš pozneje spremeni v podrobnostih otroka. **Pot 4 je dokončna**, kar zaslon jasno pove pred potrditvijo. Izbira poti ustavi tudi želje za naslednje poglavje (§2a).
+5. Že plačano, a nezačeto poglavje (paket 2 + 3) ob zaključku ne propade, vendar ga s tem ljubljenčkom ni več mogoče začeti; zaslon na to pred potrditvijo opozori.
 6. Starš ne dobi ponavljajočih se ponudb, otrok cen in izbire ne vidi.
 7. Vsa besedila v vseh jezikih aplikacije, tudi v različici za enega starša ali več otrok (naslov »Vajina zgodba« predpostavlja otroka in ljubljenčka).
 

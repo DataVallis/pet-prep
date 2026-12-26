@@ -324,6 +324,44 @@ class ChapterService
     }
 
     /**
+     * M6-C09 (David 2026-12-26, PRODUCT_SPEC §7): the pet has finished its challenge / chapter and
+     * waits — from now on it can no longer fall ill or go to the shelter; the child may still feed
+     * it and play. True once the chapter is over on the pet's own clock AND for every active
+     * caretaker child who started it (a child who joined later still has their full challenge with
+     * the normal rules), or when a refund stopped a chapter ≥ 2. Unlike chapterFinished() it does
+     * not wait for the certificate rows: they need the end day closed, the protection starts at
+     * the end itself. Starting the next chapter (or a new child) brings the normal rules back.
+     */
+    public function careFinished(Pet $pet, ?CarbonInterface $now = null): bool
+    {
+        if ($pet->plan !== PetPlan::Challenge || $pet->born_at === null || $pet->is_game_over) {
+            return false;
+        }
+        if ($pet->chapter_revoked_at !== null) {
+            return true;
+        }
+        $now = CarbonImmutable::instance($now ?? now())->utc();
+        $end = $pet->chapterEndAt();
+        if ($end === null || $end->greaterThan($now)) {
+            return false; // almost every pet: no query below
+        }
+
+        $contracts = PetContract::where('pet_id', $pet->id)->get(['pet_id', 'user_id', 'signed_at']);
+        foreach (PetCaretaker::where('pet_id', $pet->id)->whereNull('ended_at')->whereNotNull('user_id')->get() as $c) {
+            $start = $this->certificates->startOf($pet, $c, $contracts);
+            if ($start === null) {
+                continue; // has not signed the contract: nothing started for this child yet
+            }
+            $childEnd = $this->certificates->completionAt($pet, $start);
+            if ($childEnd === null || $childEnd->greaterThan($now)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
      * Start the next chapter for a pet with the family's purchase (parent).
      *
      * @return array{status: 'started'|'already_started', pet: Pet}

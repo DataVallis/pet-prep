@@ -34,7 +34,7 @@ use Illuminate\Support\Facades\Log;
  * vet at 19:00, the goal can't be walked any more, so the dog must not fall
  * ill again the next morning) — or when more than one midnight passed since
  * the last close (the finished day is not "yesterday", e.g. after a long
- * scheduler outage). A recovery day is still recorded (steps, goal,
+ * scheduler outage), nor once the challenge / chapter is finished (M6-C09). A recovery day is still recorded (steps, goal,
  * achieved) as usual, only without `illness_due_at`.
  *
  * Cats (M5-R06-04, CAT_SPEC Q1 / Q2): no steps, no walk row and never a walk
@@ -109,7 +109,8 @@ class DailyWalkService
         $recoveryDay = $this->wasAtVetOn($pet, $closedDate, $timezone);
 
         $illnessAt = null;
-        if ($allowIllness && ! $birthDay && ! $recoveryDay && $closedDate === $yesterday && $noWalk) {
+        if ($allowIllness && ! $birthDay && ! $recoveryDay && $closedDate === $yesterday && $noWalk
+            && ! app(ChapterService::class)->careFinished($pet, $now)) { // M6-C09: never ill after the end
             $midnight = Carbon::parse($today, $timezone)->startOfDay()->utc();
             $illnessAt = $this->endOfQuietStretch($pet->quietHours(), $midnight);
         }

@@ -40,6 +40,8 @@ use Throwable;
  *       (Pet::recoverFromIllnessIfDue: hygiene 100 %, clocks restart);
  *       push to parents + caretakers
  *
+ *   Neither happens after the challenge / chapter is over (M6-C09, ChapterService::careFinished).
+ *
  *   Game Over / Virtual Shelter Protocol: hunger, thirst or hygiene at 0% for
  *     24 continuous hours → Lock pet session, is_active = false, notify parent
  *
@@ -190,19 +192,23 @@ class EscalationService
         // (recovery); a stale frozen_at: shift *_zero_since.
         $pet->thawIfDue();
 
+        // M6-C09 (David 2026-12-26): once the challenge / chapter is over the pet can no
+        // longer fall ill or go to the shelter; of the ladder only the soft reminder stays.
+        $finished = app(ChapterService::class)->careFinished($pet);
+
         // Check for game over first (highest priority)
-        if ($this->checkGameOver($pet)) {
+        if (! $finished && $this->checkGameOver($pet)) {
             return true;
         }
 
         // Check for illness state
-        if ($this->checkIllness($pet)) {
+        if (! $finished && $this->checkIllness($pet)) {
             return true;
         }
 
         // Check 3-tier escalation matrix (hunger / thirst / hygiene only)
         $isQuiet = $pet->quietHours()?->isQuietNow() ?? false;
-        $escalated = $this->checkEscalationMatrix($pet);
+        $escalated = $this->checkEscalationMatrix($pet, $finished);
 
         // Energy = the daily walk, outside the ladder (PR #35 re-review): a
         // separate, at most daily walk reminder; no level, no log row, no
@@ -234,9 +240,11 @@ class EscalationService
     /**
      * Check and trigger the appropriate escalation tier based on metric levels.
      *
+     * @param  bool  $finished  M6-C09: the challenge / chapter is over — only phase 1 (the soft
+     *                          reminder), no critical alert (»or it will get sick«) and no parent alarm.
      * @return bool True if an escalation was triggered or changed.
      */
-    private function checkEscalationMatrix(Pet $pet): bool
+    private function checkEscalationMatrix(Pet $pet, bool $finished = false): bool
     {
         // Thresholds compare the value the child sees (rounded half up,
         // Pet::displayMetric): 30.4 shows 30 % → phase 1 (decision 2026-10-03).
@@ -246,7 +254,7 @@ class EscalationService
         $currentLevel = $pet->escalation_level;
 
         // Phase 3: 0% for >1 hour — Parent WebSocket alarm
-        $zeroMetric = $this->metricAtZeroForHours($pet, self::PARENT_INTERVENTION_HOURS);
+        $zeroMetric = $finished ? null : $this->metricAtZeroForHours($pet, self::PARENT_INTERVENTION_HOURS);
         if ($zeroMetric !== null) {
             if ($currentLevel < 3) {
                 $this->triggerPhase3ParentAlarm($pet, $zeroMetric);
@@ -263,7 +271,7 @@ class EscalationService
         // every metric is back above 30 %. No push for a step down; a new
         // 0 % > 1 h later is a new phase-3 alarm.
         if ($currentLevel >= 3) {
-            $level = self::phaseFor($lowestMetric);
+            $level = min(self::phaseFor($lowestMetric), $finished ? 1 : 2);
             $pet->update(['escalation_level' => $level]);
             PetUpdated::afterCommit($pet, 'escalation_reset');
             Log::info('EscalationService: phase 3 ended — ladder stepped down', [
@@ -275,7 +283,7 @@ class EscalationService
         }
 
         // Phase 2: Critical Alert at 10%
-        if ($lowestMetric <= self::CRITICAL_ALERT_THRESHOLD) {
+        if (! $finished && $lowestMetric <= self::CRITICAL_ALERT_THRESHOLD) {
             if ($currentLevel < 2) {
                 $this->triggerPhase2CriticalAlert($pet, $this->lowestMetricKey($pet));
 

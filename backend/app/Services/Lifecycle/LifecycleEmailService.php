@@ -17,6 +17,7 @@ use App\Models\Pet;
 use App\Models\PetStatusPeriod;
 use App\Models\User;
 use App\Services\AppSettingsService;
+use App\Services\ChapterService;
 use App\Services\UpgradeReminderService;
 use App\Support\EmailDomain;
 use Carbon\CarbonImmutable;
@@ -128,6 +129,7 @@ class LifecycleEmailService
             LifecycleEmailKind::TrialEnding => $pet->inRunningTrial() && $pet->is_active && ! $pet->is_game_over,
             LifecycleEmailKind::TrialEnded => $pet->challenge_paid_at === null && $pet->is_active && ! $pet->is_game_over,
             LifecycleEmailKind::ChildInactive => $pet->is_active && ! $pet->is_game_over && ! $pet->isFrozen()
+                && ! app(ChapterService::class)->careFinished($pet)
                 && $this->silentHours($pet, CarbonImmutable::now()) >= self::INACTIVE_HOURS,
             LifecycleEmailKind::ChallengeFinished => true,
         };
@@ -238,6 +240,9 @@ class LifecycleEmailService
     {
         if ($pet->isFrozen()) {
             return 0; // at the vet: the child cannot act now
+        }
+        if (app(ChapterService::class)->careFinished($pet, $now)) {
+            return 0; // M6-C09: the challenge / chapter is over, the pet cannot go to the shelter any more
         }
         $hours = $this->silentHours($pet, $now);
         if ($hours < self::INACTIVE_HOURS || $hours >= self::INACTIVE_MAX_HOURS) {

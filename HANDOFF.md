@@ -220,16 +220,21 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 7. **Quality-check calibration (M5-T18, §1b.19):** after real production clips, switch pet images from shadow to enforce; clips are on »Fix only serious defects« since 2026-12-25 (§1b.41), do not use enforce (it would remake about half of them).
 8. **M4-05 object storage:** switched 2026-12-08; mirror done (same project, known risk); left: phone check, then `--prune-local` after ≥ 1 week (§1b.1); docs PR to tick ROADMAP M6-K rows that already ship.
 9. **January improvements (ROADMAP M6-N01–N05):** cost counter, surprise situations, holiday pet-sitter, certificate as a shareable picture, parent-only store rating prompt — David 23. 12.: build all now, each behind its own switch (default off). N01–N03 done (no store build); open: N04, N05 (need a store build).
-10. **Closing screen »Vajina zgodba« (M6-C08, CHAPTERS_SPEC §4a):** planned 2026-12-26, not started. Before building, David confirms what the fourth path »Zaključimo zgodbo« does. The package »Vse v enem« (BUSINESS_MODEL §7 B9) waits for his answer on the contents.
+10. **Closing screen »Vajina zgodba« (M6-C08, CHAPTERS_SPEC §4a):** planned 2026-12-26, not started; David confirmed the fourth path (final, pet goes to »Spomini«, pictures and videos stay viewable, no way back). The package »Vse v enem« (BUSINESS_MODEL §7 B9) waits for his answer on the contents.
 
 ## 6. Session log
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-26 (thread session, opus, `claude/project-thread-3cbwpx`, M6-C09 no illness or shelter after the end)
+- David: »takoj popravi ja«. New `ChapterService::careFinished()` (pet clock and every child's own end over, or chapter refunded); used by `EscalationService` (no illness, game over, critical alert, parent alarm; soft reminder stays), `PetDecayService` (neglect clocks held at null, no `sick` state), `DailyWalkService` (no walk illness), `LifecycleEmailService` (no »shelter soon« e-mail). No migration, no app change, no switch. Also: the fourth path of M6-C08 is final (docs).
+- Tests: `FinishedChapterCareTest` (8) + the 36 test files around the game loop, chapters, certificates and lifecycle e-mails, run locally.
+- Not verified: production (goes out with the next daily deploy; first real challenge ends 2027-01-06) and a phone. An illness that started before the end still runs out its 12 h. Next: check Suki (#8) after 6 January.
+
 ### 2026-12-26 (thread session, opus, `claude/project-thread-3cbwpx`, docs only — M6-C08 closing screen planned, payment ideas recorded)
 - David: put the closing screen »Vajina zgodba« in the plan, with a fourth option to finish the story, and document today's talk. Written: CHAPTERS_SPEC §4a, ROADMAP M6-C08a–c, BUSINESS_MODEL §7 B9–B11 (99 € package, higher monthly price, second pet — marked what is decided and what is only an idea), DECISIONS, FEATURES.
 - Found while planning: needs and escalation keep running after a chapter ends (`PetDecayService`, `EscalationService` have no chapter-end check), so a family that stops playing after the certificate can still end in game over. Today's behaviour, not changed; the rule for it is a proposal in §4a.4.
-- Not verified / open: David has not confirmed the meaning of the fourth path nor the *(predlog)* rules. Next: his answer, then M6-C08a.
+- Not verified / open: the *(predlog)* rules (the fourth path was confirmed later the same day, see the entry above). Next: M6-C08a when David asks for it.
 
 ### 2026-12-26 (thread session, opus, `claude/store-bundle-minutes-…`, store products for the chapters 2 + 3 bundle and the 10-minute top-up)
 - David said »uredi ja«. Created in his desktop app's built-in browser (he signed in): `petprep_chapters_2_3` 29,99 € (Apple 6852456541) and `petprep_real_pet_minutes_10` 4,99 € (Apple 6852457438), both consumable, 174 countries, EN/SL/DE. Google Play: both ACTIVE, purchase option `buy`, prices entered before VAT (24,58 / 4,09 €; Slovenia shows 29,99 / 4,99 €). RevenueCat: both imported for App Store and Play, no entitlements. Docs only in this PR.
