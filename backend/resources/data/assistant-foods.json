@@ -1,0 +1,3694 @@
+[
+ {
+  "slug": "alcohol",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Alkohol",
+   "Alcohol",
+   "Alkohol"
+  ],
+  "answer": "No. Even a tiny amount of alcohol can be extremely toxic to cats, and cats are especially sensitive to it. Keep drinks, foods made with alcohol and products like hand sanitiser away from your cat, and call your vet if your cat swallows any.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away. Note what your cat swallowed, how much and when, and keep the bottle or packaging. Don't wait for signs to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "almonds",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Mandlji",
+   "Almonds",
+   "Mandeln"
+  ],
+  "answer": "No, almonds are best kept away from cats. Sweet almonds aren't considered toxic, but they are high in oils and fats and can make a cat unwell, with stomach upset or vomiting.",
+  "what_to_do": "If your cat ate almonds, contact your vet for advice, especially if she ate a lot or seems unwell. Note what she ate, how much and when. If they were bitter almonds, contact your vet straight away.",
+  "serving": null
+ },
+ {
+  "slug": "apple-seeds",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Jabolčne pečke",
+   "Apple seeds",
+   "Apfelkerne"
+  ],
+  "answer": "No. Apple seeds should not be given to cats: they contain cyanide, and seeds and cores can cause choking or a gut blockage. Poisoning mainly matters when many seeds are eaten, so call your vet if your cat ate many seeds or chewed apple stems or leaves.",
+  "what_to_do": "Contact your vet or a pet poison helpline as soon as possible if your cat ate many apple seeds, chewed apple stems or leaves, or shows any of these signs.",
+  "serving": null
+ },
+ {
+  "slug": "apples",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Jabolka",
+   "Apples",
+   "Äpfel"
+  ],
+  "answer": "Yes, a small piece of apple is fine now and then, as long as you remove the core, seeds and stem first. Cats are meat eaters and don't need fruit, so apple is only an occasional extra.",
+  "what_to_do": "Offer a small piece first. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet. If your cat chewed apple seeds, stems or leaves, contact your vet or a pet poison helpline as soon as possible.",
+  "serving": "Apple flesh only, raw or cooked, with the core, seeds and stem removed; a small piece now and then, counted in your cat's daily food."
+ },
+ {
+  "slug": "apricots",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Marelice",
+   "Apricots",
+   "Aprikosen"
+  ],
+  "answer": "No, it's best not to. The ASPCA lists the apricot plant as toxic to cats: its stems, leaves and seeds (the stone) contain cyanide. Don't offer apricots to your cat, keep stones and plant parts out of reach, and call your vet if your cat chews any.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away if your cat chewed a stone, stem or leaves. Note what was eaten, how much and when. Don't wait for signs to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "avocado",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Avokado",
+   "Avocado",
+   "Avocado"
+  ],
+  "answer": "It's best not to. Avocado is high in fat and contains a toxin called persin, and Cats Protection says eating a lot of it can cause health problems in cats. Avocado is mainly dangerous to birds, horses and some other animals, but it's still not a good food for cats.",
+  "what_to_do": "If your cat ate avocado, contact your vet for advice, especially if a lot was eaten or your cat seems unwell. Note how much your cat ate and when.",
+  "serving": null
+ },
+ {
+  "slug": "bananas",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Banane",
+   "Bananas",
+   "Bananen"
+  ],
+  "answer": "Yes, a small piece of banana is fine as an occasional treat. The ASPCA lists banana as non-toxic to cats, but cats are meat eaters and don't need fruit, so keep it to a tiny extra.",
+  "what_to_do": "Offer a small piece first. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A small piece now and then, counted in your cat's daily food."
+ },
+ {
+  "slug": "basil",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Bazilika",
+   "Basil",
+   "Basilikum"
+  ],
+  "answer": "Yes, a small nibble of plain basil now and then is fine. The ASPCA lists basil, including sweet and Thai basil, as non-toxic to cats. Cats don't need it, though, and any plant may cause vomiting or an upset stomach.",
+  "what_to_do": "Basil is non-toxic to cats, but like any plant it may cause vomiting or an upset stomach. Keep it to an occasional, bite-sized nibble.",
+  "serving": "Only a small, bite-sized nibble of a plain basil leaf, as an occasional treat."
+ },
+ {
+  "slug": "beef",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Govedina",
+   "Beef",
+   "Rindfleisch"
+  ],
+  "answer": "Yes, a little plain, well-cooked beef is fine as an occasional treat. Cut off the fat, remove all bones and add no seasoning. Raw beef is not recommended.",
+  "what_to_do": "Offer a small piece first. If your cat gets vomiting or diarrhoea afterwards, stop and ask your vet. If your cat swallowed a cooked bone, call your vet.",
+  "serving": "Well cooked, plain, lean, boneless and unseasoned; a few small pieces now and then."
+ },
+ {
+  "slug": "beetroot",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Rdeča pesa",
+   "Beetroot",
+   "Rote Bete"
+  ],
+  "answer": "Yes, a small plain piece of beetroot is fine as an occasional treat. The ASPCA lists beets, including beetroot, as non-toxic to cats. Keep the big leaves away, though: the ASPCA notes that large mature leaves contain oxalic acid.",
+  "what_to_do": "Start with a small piece. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A small, bite-sized piece of plain beetroot with no butter, salt or seasoning. Keep the large leaves away from your cat."
+ },
+ {
+  "slug": "blueberries",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Borovnice",
+   "Blueberries",
+   "Heidelbeeren"
+  ],
+  "answer": "Yes, a few blueberries are fine as an occasional treat. A university vet hospital lists them among healthy human-food treats for cats and dogs, but cats are meat eaters and don't need fruit, so keep it to a small extra.",
+  "what_to_do": "Offer just a little first. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A few berries now and then, counted in your cat's daily food."
+ },
+ {
+  "slug": "bread",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Kruh (pečen)",
+   "Bread (baked)",
+   "Brot (gebacken)"
+  ],
+  "answer": "Yes, a small piece of plain, fully baked bread is fine as an occasional treat. The ASPCA says baked bread is safe as an occasional treat as long as it is not raisin bread. Raw, rising dough is different and must be kept away from cats.",
+  "what_to_do": "Offer only a small piece now and then. If your cat has eaten raw or rising dough rather than baked bread, contact your vet straight away and don't wait for symptoms to appear.",
+  "serving": "A small piece of plain, fully baked bread. Never raisin bread and never raw dough."
+ },
+ {
+  "slug": "broccoli",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Brokoli",
+   "Broccoli",
+   "Brokkoli"
+  ],
+  "answer": "Yes, a small piece of plain broccoli is fine as an occasional treat. Cats Protection lists broccoli among vegetables you can feed your cat, the ASPCA suggests broccoli florets for cats, and the RSPCA advises boiled or steamed.",
+  "what_to_do": "Start with a small piece. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A small floret, boiled or steamed, with no butter, salt or seasoning."
+ },
+ {
+  "slug": "broth",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Mesna juha in osnova",
+   "Broth and stock",
+   "Brühe und Fond"
+  ],
+  "answer": "Yes, a little plain broth is fine. Vets suggest a small amount of low-sodium chicken broth with no added spices to flavour a cat's water. Broth or stock cubes made for people can be very salty and may contain onion or garlic, which are toxic to cats.",
+  "what_to_do": "If your cat drank broth or stock that contains onion or garlic, contact your vet as soon as possible.",
+  "serving": "Only plain, low-sodium broth with no onion, garlic or added spices, a little mixed into your cat's water. The safest homemade broth is unseasoned meat boiled in plain water. Skip stock cubes."
+ },
+ {
+  "slug": "brussels-sprouts",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Brstični ohrovt",
+   "Brussels sprouts",
+   "Rosenkohl"
+  ],
+  "answer": "Yes, a small piece of plain Brussels sprout, cooked until soft, is fine as an occasional treat. The RSPCA lists Brussels sprouts among foods suitable for cats in moderation. Cats don't need vegetables, so keep it a tiny extra.",
+  "what_to_do": "Start with a small piece. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A small piece, cooked until soft, with no butter, salt or seasoning."
+ },
+ {
+  "slug": "butter",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Maslo",
+   "Butter",
+   "Butter"
+  ],
+  "answer": "No, butter is best avoided. It is a fatty dairy food: cat-care guides list fatty foods among things never to feed cats, dairy products can upset a cat's stomach, and their fat adds weight.",
+  "what_to_do": "If your cat ate butter, watch for vomiting or diarrhoea and contact your vet for advice if she seems unwell or ate a lot.",
+  "serving": null
+ },
+ {
+  "slug": "cabbage",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Zelje",
+   "Cabbage",
+   "Kohl"
+  ],
+  "answer": "Yes, a small piece of plain cooked cabbage is fine as an occasional treat. The RSPCA lists cooked red or green cabbage among foods suitable for cats in moderation. Cats don't need vegetables, so keep it a tiny extra.",
+  "what_to_do": "Start with a small piece. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A small piece of cooked red or green cabbage, with no butter, salt or seasoning."
+ },
+ {
+  "slug": "cake",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Torte in kolači",
+   "Cake",
+   "Kuchen"
+  ],
+  "answer": "No, cake is not for cats. It is sugary, which is unhealthy for cats, and many cakes, especially Christmas and fruit cakes, contain dried fruit or chocolate, which are harmful to cats. The RSPCA warns that Christmas cakes are dangerous for cats.",
+  "what_to_do": "If your cat ate cake with dried fruit or chocolate in it, contact your vet straight away. Don't wait for signs to appear, and don't try to make your cat sick at home. After a lick of plain sponge, watch for an upset stomach.",
+  "serving": null
+ },
+ {
+  "slug": "candy",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Bonboni in sladkarije",
+   "Candy and sweets",
+   "Süßigkeiten und Bonbons"
+  ],
+  "answer": "No, candy is not for cats and is not safe for them. Many sweets contain chocolate or raisins, which are harmful to cats, and swallowed wrappers can upset or block the gut. Cats can't taste sweetness anyway, so sweets give them nothing good.",
+  "what_to_do": "If your cat got into candy or a wrapper, contact your vet or a pet poison helpline for guidance. Call about any chocolate, even a little. Don't wait for signs to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "cantaloupe",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Kantalupa",
+   "Cantaloupe",
+   "Cantaloupe-Melone"
+  ],
+  "answer": "Yes, a small piece of cantaloupe is fine as an occasional treat. The ASPCA lists cantaloupe as non-toxic to cats, but cats are meat eaters and don't need fruit, and any plant can upset the stomach, so keep it to a tiny extra.",
+  "what_to_do": "Offer a small piece first. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A small piece now and then, counted in your cat's daily food."
+ },
+ {
+  "slug": "carrots",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Korenje",
+   "Carrots",
+   "Karotten"
+  ],
+  "answer": "Yes, a small piece of plain carrot is fine as an occasional treat. Cats Protection lists carrots among vegetables you can feed your cat. Cook it until soft, or chop raw carrot into small chunks to prevent choking.",
+  "what_to_do": "Start with a small piece. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "Steamed or boiled until soft, or raw only in small chunks. No butter, salt or seasoning."
+ },
+ {
+  "slug": "cat-grass",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Mačja trava",
+   "Cat grass",
+   "Katzengras"
+  ],
+  "answer": "Yes, cat grass is safe for cats in moderation. Cats Protection says grass is safe for cats to eat unless it is contaminated with herbicides or pesticides. Cats can't digest large amounts, though, so eating a lot may make them throw up.",
+  "what_to_do": "Some vomiting after eating grass is common. If your cat is vomiting frequently, or vomits and also seems off their food, take them to the vet.",
+  "serving": "Offer a pot of cat grass indoors or outdoors, free of herbicides and pesticides, and let your cat choose whether to eat it. When the grass wilts or turns yellow, pull out the dying shoots."
+ },
+ {
+  "slug": "catnip",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Mačja meta",
+   "Catnip",
+   "Katzenminze"
+  ],
+  "answer": "Not as a snack. Sniffing catnip is harmless for cats, but the ASPCA lists catnip as toxic to cats because eating it can cause vomiting and diarrhoea. Let your cat enjoy the smell rather than eat the plant.",
+  "what_to_do": "If your cat has eaten catnip and is vomiting or has diarrhoea, contact your vet.",
+  "serving": null
+ },
+ {
+  "slug": "cauliflower",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Cvetača",
+   "Cauliflower",
+   "Blumenkohl"
+  ],
+  "answer": "Yes, a small piece of plain cooked cauliflower is fine as an occasional treat. The RSPCA lists cauliflower, cooked and cut into small pieces, among foods suitable for cats and dogs in moderation.",
+  "what_to_do": "Start with a small piece. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "Cooked and cut into small pieces, with no butter, salt or seasoning."
+ },
+ {
+  "slug": "celery",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Zelena",
+   "Celery",
+   "Stangensellerie"
+  ],
+  "answer": "It's best not to offer celery. International Cat Care warns that contact with the leaves of food plants such as celery may cause blistering or itching of a cat's mouth and gums, and any plant can upset a cat's stomach. Cats don't need vegetables.",
+  "what_to_do": "If your cat chewed celery and seems unwell, for example vomits or has an itchy mouth, call your vet for advice. Don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "cheese",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Sir",
+   "Cheese",
+   "Käse"
+  ],
+  "answer": "No, cheese is best avoided. It isn't toxic, but many cats are lactose intolerant, so it can upset their stomach. It is also high in fat and salt and doesn't give cats the nutrients they need.",
+  "what_to_do": "If your cat ate a little cheese, there's no need to rush to the vet. Keep an eye on them. If they become unwell or act differently, call your vet and tell them how much cheese your cat ate.",
+  "serving": null
+ },
+ {
+  "slug": "cherries",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Češnje",
+   "Cherries",
+   "Kirschen"
+  ],
+  "answer": "No, it's best not to. The ASPCA lists the cherry plant as toxic to cats: its stems, leaves and seeds (the stone) contain cyanide. Don't offer cherries to your cat, keep stones and plant parts out of reach, and call your vet if your cat chews any.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away if your cat chewed a stone, stem or leaves. Note what was eaten, how much and when. Don't wait for signs to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "chili-peppers",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Čili papričice",
+   "Chilli peppers",
+   "Chilischoten"
+  ],
+  "answer": "No, don't share chilli peppers or other spicy food with your cat. VCA Animal Hospitals says spicy foods may not be toxic to cats, but they are certain to cause stomach upset.",
+  "what_to_do": "If your cat ate chilli or spicy food and then vomits or has an upset stomach, contact your vet for advice. Don't try to make your cat sick without asking the vet.",
+  "serving": null
+ },
+ {
+  "slug": "chives",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Drobnjak",
+   "Chives",
+   "Schnittlauch"
+  ],
+  "answer": "No. Chives belong to the onion family and are poisonous to cats, fresh, cooked or dried. They can damage red blood cells and cause anaemia. Call your vet if your cat eats any, and keep potted chives out of reach.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away, even if your cat seems well — signs of anaemia can take several days to show. Note what your cat ate (raw, cooked, powder or a dish containing it), how much and when. Don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "chocolate",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Čokolada",
+   "Chocolate",
+   "Schokolade"
+  ],
+  "answer": "No. Chocolate is toxic to cats. It contains theobromine and caffeine, which cats handle poorly, and the darker and more bitter the chocolate, the more dangerous it is. If your cat eats any, call your vet straight away.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away, even if your cat seems fine. Note what kind of chocolate your cat ate, how much and when, and keep the wrapper. Don't wait for signs to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "cinnamon",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Cimet",
+   "Cinnamon",
+   "Zimt"
+  ],
+  "answer": "It's best not to. The ASPCA lists cinnamon as non-toxic to cats, but any plant material may cause vomiting and stomach upset, and cats don't need it. Cinnamon oil is different: it is toxic to cats.",
+  "what_to_do": "If your cat ate a little cinnamon, watch for vomiting or an upset stomach. If your cat licked or ate cinnamon oil, contact your vet straight away; don't wait for signs to appear.",
+  "serving": null
+ },
+ {
+  "slug": "cocoa-powder",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Kakav v prahu",
+   "Cocoa powder",
+   "Kakaopulver"
+  ],
+  "answer": "No. Cocoa powder is especially toxic to cats because it contains an extremely high concentration of cocoa solids, which carry theobromine. If your cat eats any, keep the packaging and call your vet immediately.",
+  "what_to_do": "Keep the packaging and call your vet immediately. Don't wait for symptoms to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "coffee",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Kava",
+   "Coffee",
+   "Kaffee"
+  ],
+  "answer": "No. Coffee contains caffeine, and cats are more sensitive to caffeine than people. Unused coffee grounds and beans can cause serious poisoning. Keep coffee out of reach and call your vet if your cat eats or drinks any.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away. Note what your cat swallowed (drink, grounds, beans, tea bag or tablets), how much and when. Don't wait for signs to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "cooked-bones",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Kuhane kosti",
+   "Cooked bones",
+   "Gekochte Knochen"
+  ],
+  "answer": "No. Cooked bones, such as chicken or turkey bones, can splinter and cause choking, internal injuries or blockages in cats. Always take meat off the bone before sharing, and get rid of carcasses where your cat can't reach them.",
+  "what_to_do": "Contact your vet right away if your cat swallowed a cooked bone, even if she seems fine. Note what kind of bone it was and when. Don't wait to see what happens, and don't try to make your cat sick at home.",
+  "serving": "If you share plain cooked chicken or turkey, give only boneless meat."
+ },
+ {
+  "slug": "cooked-chicken",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Kuhan piščanec",
+   "Cooked chicken",
+   "Gegartes Hähnchen"
+  ],
+  "answer": "Yes, plain cooked chicken is fine as an occasional treat for cats. Boil it, remove all bones and skin, and add no seasoning. Count it as part of your cat's daily food, not a replacement for it.",
+  "what_to_do": "Offer a small piece first. If your cat gets vomiting or diarrhoea afterwards, stop and ask your vet. If your cat swallowed a cooked chicken bone, call your vet.",
+  "serving": "Boiled or steamed, plain, with no bones, skin or seasoning; small pieces within the daily food allowance."
+ },
+ {
+  "slug": "cooked-eggs",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Kuhana jajca",
+   "Cooked eggs",
+   "Gekochte Eier"
+  ],
+  "answer": "Yes, in small amounts. A little fully cooked, plain egg is fine as an occasional treat. Eggs are a common protein in cat food, but they should only be given in moderation and never raw.",
+  "what_to_do": "Offer a small piece first. If your cat gets vomiting or diarrhoea afterwards, stop and ask your vet before trying again.",
+  "serving": "Fully cooked and plain, with nothing added; a small piece as an occasional treat."
+ },
+ {
+  "slug": "corn",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Koruza (zrna sladke koruze)",
+   "Corn (sweetcorn kernels)",
+   "Mais (Maiskörner)"
+  ],
+  "answer": "Yes, a few plain corn kernels are fine as an occasional treat if your cat is keen. Cats Protection names corn among the few vegetables you can feed a cat. Serve it with no butter, salt or seasoning.",
+  "what_to_do": "Start with a few kernels. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A few plain cooked corn kernels with no butter, salt or seasoning, in bite-sized pieces."
+ },
+ {
+  "slug": "cow-milk-kittens",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Kravje mleko za mladičke",
+   "Cow's milk for kittens",
+   "Kuhmilch für Kätzchen"
+  ],
+  "answer": "No. Kittens should drink their mother's milk, and a kitten that needs bottle-feeding should only get substitute kitten milk. Cats Protection says never to give cow's milk, as kittens find it difficult to digest. Once weaned, kittens only need water.",
+  "what_to_do": "Stop the cow's milk and ask your vet which kitten milk to use. Contact your vet straight away if a young kitten has diarrhoea, seems weak, loses weight or isn't thriving, because a kitten's condition can get worse quickly.",
+  "serving": null
+ },
+ {
+  "slug": "cranberries",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Brusnice",
+   "Cranberries",
+   "Cranberrys"
+  ],
+  "answer": "Yes, a few cranberries are fine as an occasional treat. Pet Poison Helpline calls cranberries pet safe, raw or processed, but dried cranberries, juice, sauce and jelly often have added sugar or sweeteners, so check the label for xylitol or grape ingredients first.",
+  "what_to_do": "Offer just a little first. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A few berries now and then, counted in your cat's daily food. For dried cranberries, juice, sauce or jelly, check the label first for xylitol or grape ingredients."
+ },
+ {
+  "slug": "cucumber",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Kumare",
+   "Cucumber",
+   "Gurke"
+  ],
+  "answer": "Yes, a small piece of plain cucumber is fine as an occasional treat. The ASPCA lists cucumber as non-toxic to cats, but cats don't need vegetables and any plant material can upset the stomach, so keep it to a tiny extra.",
+  "what_to_do": "Start with a small piece. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A small plain piece now and then, counted in your cat's daily food."
+ },
+ {
+  "slug": "deli-meat",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Mesni narezek",
+   "Deli meat",
+   "Aufschnitt"
+  ],
+  "answer": "It's best not to. Deli and lunch meat is usually high in salt and may contain seasonings, preservatives or nitrates that can upset a cat's stomach. RSPCA Australia advises avoiding cooked manufactured meats for cats. Plain cooked meat without spices is a better choice.",
+  "what_to_do": "If your cat ate deli meat seasoned with onion or garlic, contact your vet as soon as possible. If she has a stomach upset afterwards, call your vet for advice.",
+  "serving": null
+ },
+ {
+  "slug": "dog-food",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Pasja hrana",
+   "Dog food",
+   "Hundefutter"
+  ],
+  "answer": "Not as their food. A morsel or two of dog food won't hurt most healthy cats, but you should not feed your dog's food to your cat. Dog food doesn't meet a cat's nutritional needs – for example, it doesn't contain enough taurine for a cat.",
+  "what_to_do": "A nibble from the dog's bowl is usually fine for a healthy cat. Feed each pet from its own bowl in separate areas of the home. A cat that eats only dog food can become ill within hours, days or weeks – contact your vet if you are worried.",
+  "serving": null
+ },
+ {
+  "slug": "dried-fruit",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Suho sadje",
+   "Dried fruit",
+   "Trockenfrüchte"
+  ],
+  "answer": "No, keep dried fruit away from cats. Raisins, sultanas and currants are highly toxic to pets, raisins and currants can cause kidney failure in cats, and sugar is unhealthy for cats. Watch out for cakes and mince pies too, and call your vet if your cat eats any.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away. Note what your cat ate (which dried fruit or which food containing it), how much and when, and keep the packaging. Don't wait for signs to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "energy-drinks",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Energijske pijače",
+   "Energy drinks",
+   "Energydrinks"
+  ],
+  "answer": "No. Energy drinks often contain a lot of caffeine, and cats are more sensitive to caffeine than people. Never let your cat drink from a can or glass, and call your vet if your cat swallows any.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away. Note what your cat drank, how much and when. Don't wait for signs to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "fatty-meat",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Mastno meso",
+   "Fatty meat",
+   "Fettes Fleisch"
+  ],
+  "answer": "It's best not to. Fatty meat and poultry skin can upset a cat's digestion and, in sensitive cats, may even lead to pancreatitis. If you share meat, give a little plain, lean, cooked meat with no skin, bones or seasoning.",
+  "what_to_do": "If your cat ate a lot of fatty food, or is vomiting, has diarrhoea or seems in pain afterwards, contact your vet for advice.",
+  "serving": "Only plain, cooked, lean meat as an occasional treat: no skin, fat, bones or seasoning."
+ },
+ {
+  "slug": "fish-oil",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Ribje olje",
+   "Fish oil",
+   "Fischöl"
+  ],
+  "answer": "Only if your vet recommends it. Fish oil is a supplement used widely in cats, but it may not be appropriate for every pet and can have side effects. Always talk to your vet before giving fish oil or any other supplement.",
+  "what_to_do": "Talk to your vet before giving fish oil, and tell them about any vitamins or supplements your cat already gets. If serious signs appear, stop the fish oil and contact your vet immediately.",
+  "serving": null
+ },
+ {
+  "slug": "fruit-pits",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Koščice sadja",
+   "Fruit pits and stones",
+   "Obstkerne"
+  ],
+  "answer": "No. Keep the pits, stones and seeds of stone fruit away from cats. The ASPCA lists cherry, peach, plum and apricot plants as toxic to cats because their seeds, stems and leaves contain cyanide. Call your vet if your cat chews or swallows one.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away if your cat chewed or swallowed a pit, stone or seed. Note what was eaten, how much and when. Don't wait for signs to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "garlic",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Česen",
+   "Garlic",
+   "Knoblauch"
+  ],
+  "answer": "No. Garlic is toxic to cats and is the most toxic member of the onion family for them. Raw, cooked, dried and powdered garlic can all damage red blood cells and cause anaemia. Call your vet if your cat eats any.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away, even if your cat seems well — signs of anaemia can take several days to show. Note what your cat ate (raw, cooked, powder or a dish containing it), how much and when. Don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "ginger",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Ingver",
+   "Ginger",
+   "Ingwer"
+  ],
+  "answer": "It's best not to give your cat ginger unless your vet suggests it. Ginger root is used as an herbal supplement in cats, mainly against nausea and vomiting, but natural does not mean safe: it can cause a mild stomach upset.",
+  "what_to_do": "If your cat nibbled a little ginger, watch for vomiting or an upset stomach. If you see signs of an allergic reaction, such as irregular breathing, a rash or a swollen face, contact your vet immediately. Don't give ginger as a remedy without asking your vet first.",
+  "serving": null
+ },
+ {
+  "slug": "goat-milk",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Kozje mleko",
+   "Goat's milk",
+   "Ziegenmilch"
+  ],
+  "answer": "It's best not to. Vets list goat's milk, like cow's milk, among the drinks that cause tummy trouble in lactose-intolerant cats, and most cats are lactose intolerant. Cat charities advise avoiding any type of milk – your cat only needs water.",
+  "what_to_do": "Stop the goat's milk and offer fresh water. If your cat gets diarrhoea after dairy, feed small, bland, frequent meals, and speak to your vet if your cat refuses to eat – severe cases may need veterinary attention.",
+  "serving": null
+ },
+ {
+  "slug": "grapefruit",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Grenivka",
+   "Grapefruit",
+   "Grapefruit"
+  ],
+  "answer": "No, it's best not to. The ASPCA lists the grapefruit plant as toxic to cats because of its essential oils and psoralens. The fruit flesh is edible, but the peel and plant parts can cause problems, and citrus fruits are bad for cats, so keep grapefruit for people.",
+  "what_to_do": "If your cat ate peel, leaves or other plant parts, or shows signs such as vomiting or diarrhoea, contact your vet or a pet poison helpline as soon as possible. Note what was eaten and when.",
+  "serving": null
+ },
+ {
+  "slug": "grapes",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Grozdje",
+   "Grapes",
+   "Weintrauben"
+  ],
+  "answer": "No. Grapes are on the list of foods toxic to cats, and eating them can cause kidney failure. Avoid them completely, even small amounts, and call your vet if your cat eats any.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away. Note how many grapes your cat ate and when. Don't wait for signs to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "gravy",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Mesna omaka",
+   "Gravy",
+   "Bratensoße"
+  ],
+  "answer": "No, gravy made for people is not for cats. It is usually salty and often contains onion, garlic and seasoning, and onion and garlic are toxic to cats. Gravy can also be high in fat. Keep it off your cat's plate.",
+  "what_to_do": "If your cat ate gravy that may contain onion or garlic, contact your vet as soon as possible. If you think she ate other leftovers too, tell your vet what she ate.",
+  "serving": null
+ },
+ {
+  "slug": "green-beans",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Stročji fižol",
+   "Green beans",
+   "Grüne Bohnen"
+  ],
+  "answer": "Yes, a small piece of plain green bean is fine as an occasional treat. The ASPCA says green beans can be a great green snack for a dog or cat, and Cats Protection suggests steamed or boiled green beans with no butter, salt or seasoning.",
+  "what_to_do": "Start with a small piece. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A small piece, steamed or boiled, with no butter, salt or seasoning."
+ },
+ {
+  "slug": "ham",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Šunka",
+   "Ham",
+   "Schinken"
+  ],
+  "answer": "It's best not to. Ham is fatty and high in salt, which can upset a cat's digestion and raise the risk of pancreatitis. Ham cooked with onion or garlic is toxic to cats. A University of Georgia vet recommends avoiding ham altogether.",
+  "what_to_do": "If your cat ate ham seasoned with onion or garlic, contact your vet right away. If she ate a lot of plain ham, or is vomiting or has diarrhoea, call your vet for advice.",
+  "serving": null
+ },
+ {
+  "slug": "herbs-parsley",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Peteršilj",
+   "Parsley",
+   "Petersilie"
+  ],
+  "answer": "No, don't give your cat parsley. The ASPCA lists parsley as toxic to cats: it can make the skin sensitive to sunlight and cause sunburn or skin inflammation, although large amounts are needed for this effect. If your cat has eaten some, contact your vet.",
+  "what_to_do": "If your cat has eaten parsley, contact your vet straight away. Don't wait for symptoms to appear.",
+  "serving": null
+ },
+ {
+  "slug": "honeydew",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Medena melona",
+   "Honeydew melon",
+   "Honigmelone"
+  ],
+  "answer": "Yes, a small piece of honeydew melon is fine as an occasional treat. The ASPCA lists honeydew as non-toxic to cats, but cats are meat eaters and don't need fruit, and any plant can upset the stomach, so keep it to a tiny extra.",
+  "what_to_do": "Offer only a small piece. Any plant material can cause vomiting or stomach upset in cats.",
+  "serving": "A small piece of the fruit now and then, counted in your cat's daily food."
+ },
+ {
+  "slug": "hot-dogs",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Hrenovke",
+   "Hot dogs",
+   "Hot Dogs"
+  ],
+  "answer": "It's best not to. Hot dogs are a processed meat, usually packed with extra salt and spices, and some added seasonings may even be toxic to cats. RSPCA Australia advises avoiding sausages and cooked manufactured meats for cats.",
+  "what_to_do": "If your cat ate a hot dog that may contain onion or garlic, contact your vet as soon as possible. If she has a stomach upset or diarrhoea afterwards, call your vet for advice.",
+  "serving": null
+ },
+ {
+  "slug": "hummus",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Humus",
+   "Hummus",
+   "Hummus"
+  ],
+  "answer": "No, hummus is not for cats. It is usually made with garlic, and garlic is toxic to cats even when cooked. VCA vets also warn that creamy dips left on plates can cause stomach upset. Keep the dip bowl out of your cat's reach.",
+  "what_to_do": "If your cat has eaten hummus with garlic, contact your vet as soon as possible, even if your cat seems fine, because signs of anaemia can take a few days to appear.",
+  "serving": null
+ },
+ {
+  "slug": "ice-cream",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Sladoled",
+   "Ice cream",
+   "Eis"
+  ],
+  "answer": "No, ice cream is not a good treat for cats. It is made with milk and cream, which can upset a cat's stomach, and it adds fat and sugar that cats don't need.",
+  "what_to_do": "If your cat ate ice cream, watch for diarrhoea or vomiting and contact your vet for advice if she seems unwell. If the ice cream contained chocolate, contact your vet straight away.",
+  "serving": null
+ },
+ {
+  "slug": "lactose-free-milk",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Mleko brez laktoze in mleko za mačke",
+   "Lactose-free milk and cat milk",
+   "Laktosefreie Milch und Katzenmilch"
+  ],
+  "answer": "It's best not to. Lactose-free milk and special cat milk are less likely to upset a cat's stomach, but they contain a lot of calories and lack the nutrients a cat needs. Cats Protection advises avoiding any type of milk; water is all cats need.",
+  "what_to_do": "Offer fresh water instead. If you ever give cat milk as a rare treat, keep its extra calories in mind, but don't cut back your cat's complete food for it, as your cat could then get fewer vital vitamins and nutrients.",
+  "serving": null
+ },
+ {
+  "slug": "lamb",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Jagnjetina",
+   "Lamb",
+   "Lammfleisch"
+  ],
+  "answer": "Yes, a little plain, well-cooked lamb is fine as an occasional treat. Cut off the fat, remove all bones and add no seasoning. Raw lamb is not recommended.",
+  "what_to_do": "Offer a small piece first. If your cat gets vomiting or diarrhoea afterwards, stop and ask your vet. If your cat swallowed a cooked bone, call your vet.",
+  "serving": "Well cooked, plain, lean, boneless and unseasoned; a few small pieces now and then."
+ },
+ {
+  "slug": "leek",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Por",
+   "Leek",
+   "Lauch"
+  ],
+  "answer": "No. Leek is in the same family as onion and garlic and is poisonous to cats, raw or cooked. It can damage red blood cells and cause anaemia. Call your vet if your cat eats any.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away, even if your cat seems well — signs of anaemia can take several days to show. Note what your cat ate (raw, cooked, powder or a dish containing it), how much and when. Don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "lemons",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Limone",
+   "Lemons",
+   "Zitronen"
+  ],
+  "answer": "No, it's best not to. The ASPCA lists the lemon plant as toxic to cats because of its essential oils and psoralens. The fruit flesh is edible, but the peel and plant parts can cause problems, and citrus fruits are bad for cats, so keep lemons for people.",
+  "what_to_do": "If your cat ate peel, leaves or other plant parts, or shows signs such as vomiting or diarrhoea, contact your vet or a pet poison helpline as soon as possible. Note what was eaten and when.",
+  "serving": null
+ },
+ {
+  "slug": "limes",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Limete",
+   "Limes",
+   "Limetten"
+  ],
+  "answer": "No, it's best not to. The ASPCA lists the lime plant as toxic to cats because of its essential oils and psoralens. The fruit flesh is edible, but the peel and plant parts can cause problems, and citrus fruits are bad for cats, so keep limes for people.",
+  "what_to_do": "If your cat ate peel, leaves or other plant parts, or shows signs such as vomiting or diarrhoea, contact your vet or a pet poison helpline as soon as possible. Note what was eaten and when.",
+  "serving": null
+ },
+ {
+  "slug": "liver",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Jetra",
+   "Liver",
+   "Leber"
+  ],
+  "answer": "Not as a home treat. Liver is very rich in vitamin A, and cats fed raw liver or a diet high in liver can develop vitamin A poisoning. Liver in a complete, balanced cat food is fine.",
+  "what_to_do": "Vitamin A poisoning usually builds up over weeks to months, so don't feed liver regularly at home. If your cat has been eating a lot of liver and you notice a rough coat, weight loss, weakness or painful movement, talk to your vet.",
+  "serving": null
+ },
+ {
+  "slug": "macadamia-nuts",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Makadamije",
+   "Macadamia nuts",
+   "Macadamianüsse"
+  ],
+  "answer": "No. Macadamia nuts are very fatty, and VCA says they are also toxic and can cause illness in cats. Keep them out of your cat's reach and contact your vet if your cat eats any.",
+  "what_to_do": "Contact your vet straight away if your cat ate macadamia nuts. Note how many she ate and when, and keep the packaging. Don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "mandarins",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Mandarine",
+   "Mandarins",
+   "Mandarinen"
+  ],
+  "answer": "No, it's best not to. Mandarins are citrus fruits, and Cats Protection says eating citrus fruits is bad for cats. The ASPCA lists the orange plant as toxic to cats, mainly because of the peel and plant parts, so keep mandarins for people.",
+  "what_to_do": "If your cat shows signs such as vomiting or diarrhoea after eating mandarin, contact your vet as soon as possible. Note what was eaten and when.",
+  "serving": null
+ },
+ {
+  "slug": "marshmallows",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Penasti bonboni (marshmallow)",
+   "Marshmallows",
+   "Marshmallows"
+  ],
+  "answer": "No, cats shouldn't eat marshmallows. They offer cats no nutritional benefit, excess sugar can be a concern for cats, and marshmallow treats may contain chocolate, which is toxic to cats.",
+  "what_to_do": "If your cat got into marshmallows or a marshmallow treat, contact your vet or a pet poison helpline for guidance. If the treat contained chocolate, contact your vet straight away.",
+  "serving": null
+ },
+ {
+  "slug": "milk",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Mleko",
+   "Milk",
+   "Milch"
+  ],
+  "answer": "It's best not to. Most adult cats are lactose intolerant, so cow's milk can cause vomiting, diarrhoea and stomach pain. Cats get no benefit from milk; fresh water is all they need to drink.",
+  "what_to_do": "If your cat drank milk and has vomiting or diarrhoea that doesn't settle, or seems unwell, contact your vet for advice.",
+  "serving": "If you want to offer milk, choose a milk made for cats (usually low-lactose or lactose-free) and count its calories in your cat's daily food."
+ },
+ {
+  "slug": "mint",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Meta (vrtna meta)",
+   "Mint (garden mint)",
+   "Minze (Gartenminze)"
+  ],
+  "answer": "No, don't give your cat mint. The ASPCA lists garden mint as toxic to cats because of its essential oils; eating a lot of it can cause vomiting and diarrhoea. If your cat has eaten some, contact your vet.",
+  "what_to_do": "If your cat has eaten mint, contact your vet straight away. Don't wait for symptoms to appear.",
+  "serving": null
+ },
+ {
+  "slug": "mushrooms-store",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Kupljene gobe",
+   "Store-bought mushrooms",
+   "Pilze aus dem Laden"
+  ],
+  "answer": "It's best not to share mushrooms with your cat. Pet Poison Helpline says some mushrooms are safe for cats but urges caution, and cats don't need anything beyond a complete cat food. Never give mushrooms cooked with garlic or onion.",
+  "what_to_do": "If you are not sure the mushroom came from a shop, treat it as toxic and take your cat to the vet straight away. If your cat eats a mushroom and then vomits or has diarrhoea, seek veterinary care straight away.",
+  "serving": null
+ },
+ {
+  "slug": "nut-butters",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Maslo iz oreščkov (mandljevo, orehovo …)",
+   "Nut butters (almond, walnut …)",
+   "Nussmus (Mandel, Walnuss …)"
+  ],
+  "answer": "It's best not to. Nut butters are made from nuts, and nuts contain high amounts of oils and fats that can make a cat unwell, with vomiting or diarrhoea. Never give macadamia nut butter: macadamia nuts are toxic to cats.",
+  "what_to_do": "If your cat ate macadamia nut butter, or seems unwell after eating any nut butter, book an urgent appointment with your vet.",
+  "serving": null
+ },
+ {
+  "slug": "nutmeg",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Muškatni orešček",
+   "Nutmeg",
+   "Muskatnuss"
+  ],
+  "answer": "It's best not to give cats nutmeg. The small amount used in recipes is very unlikely to cause serious harm, though it may cause a mild stomach upset. A very large amount of nutmeg can be toxic.",
+  "what_to_do": "If your cat ate food with a little nutmeg, watch for a mild stomach upset. If she ate a large amount of nutmeg, contact your vet straight away. Don't wait for signs to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "onion",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Čebula",
+   "Onion",
+   "Zwiebel"
+  ],
+  "answer": "No. Onion is toxic to cats in every form — raw, cooked, dried or powdered. It can damage red blood cells and cause anaemia, and cats are the most sensitive species. Call your vet if your cat eats any.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away, even if your cat seems well — signs of anaemia can take several days to show. Note what your cat ate (raw, cooked, powder or a dish containing it), how much and when. Don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "oranges",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Pomaranče",
+   "Oranges",
+   "Orangen"
+  ],
+  "answer": "No, it's best not to. The ASPCA lists the orange plant as toxic to cats because of its essential oils and psoralens. The fruit flesh is edible, but the peel and plant parts can cause problems, and citrus fruits are bad for cats, so keep oranges for people.",
+  "what_to_do": "If your cat ate peel, leaves or other plant parts, or shows signs such as vomiting or diarrhoea, contact your vet or a pet poison helpline as soon as possible. Note what was eaten and when.",
+  "serving": null
+ },
+ {
+  "slug": "peaches",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Breskve",
+   "Peaches",
+   "Pfirsiche"
+  ],
+  "answer": "No, it's best not to. The ASPCA lists the peach plant as toxic to cats: its stems, leaves and seeds (the stone) contain cyanide. Don't offer peaches to your cat, keep stones and plant parts out of reach, and call your vet if your cat chews any.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away if your cat chewed a stone, stem or leaves. Note what was eaten, how much and when. Don't wait for signs to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "peanut-butter",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Arašidovo maslo",
+   "Peanut butter",
+   "Erdnussbutter"
+  ],
+  "answer": "It's best not to make it a habit. Some vets say natural peanut butter can be an occasional treat, but it must never contain xylitol, and Cats Protection advises sticking to cat treats instead of human foods.",
+  "what_to_do": "A lick of plain peanut butter is unlikely to be serious; watch for vomiting or diarrhoea. If the peanut butter contains xylitol, contact your vet or a pet poison helpline right away, note how much was eaten, and don't wait for signs.",
+  "serving": "If your vet is happy with it: natural peanut butter only, with no xylitol or preservatives, as a rare lick, not a habit."
+ },
+ {
+  "slug": "peas",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Grah",
+   "Peas",
+   "Erbsen"
+  ],
+  "answer": "Yes, a few plain peas are fine as an occasional treat. Cats Protection and the ASPCA both name peas as a vegetable you can offer a cat, and the RSPCA says cats should only have a small amount as a treat.",
+  "what_to_do": "Start with a small piece. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A few plain peas, steamed or boiled, with no butter, salt or seasoning."
+ },
+ {
+  "slug": "pizza",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Pica",
+   "Pizza",
+   "Pizza"
+  ],
+  "answer": "No, pizza is not a good idea for cats. VCA vets warn that leftovers such as pizza can cause stomach upset in cats and advise against sharing fatty foods with your cat. Offer a cat treat instead.",
+  "what_to_do": "If your cat has eaten pizza, contact your vet for advice. Don't wait for symptoms to appear.",
+  "serving": null
+ },
+ {
+  "slug": "plums",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Slive",
+   "Plums",
+   "Pflaumen"
+  ],
+  "answer": "No, it's best not to. The ASPCA lists the plum plant as toxic to cats: its stems, leaves and seeds (the stone) contain cyanide. Don't offer plums to your cat, keep stones and plant parts out of reach, and call your vet if your cat chews any.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away if your cat chewed a stone, stem or leaves. Note what was eaten, how much and when. Don't wait for signs to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "popcorn",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Pokovka (navadna)",
+   "Popcorn (plain)",
+   "Popcorn (ungewürzt)"
+  ],
+  "answer": "Yes, a few pieces of plain popcorn are fine as an occasional treat. Pet Poison Helpline lists popcorn among foods safe for cats and dogs, as long as you hold the butter and salt. Buttered or salted popcorn is not for cats.",
+  "what_to_do": "Offer just a few plain pieces. If your cat has eaten a lot of salty popcorn and is vomiting, has diarrhoea, seems very thirsty or unusually tired, contact your vet.",
+  "serving": "A few pieces of plain popcorn with no butter or salt."
+ },
+ {
+  "slug": "pork",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Svinjina",
+   "Pork",
+   "Schweinefleisch"
+  ],
+  "answer": "Yes, a little plain, well-cooked pork is fine as an occasional treat. Cut off the fat, remove all bones and add no seasoning. Raw pork is not recommended.",
+  "what_to_do": "Offer a small piece first. If your cat gets vomiting or diarrhoea afterwards, stop and ask your vet. If your cat swallowed a cooked bone, call your vet.",
+  "serving": "Well cooked, plain, lean, boneless and unseasoned; a few small pieces now and then."
+ },
+ {
+  "slug": "potatoes-cooked",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Kuhan krompir",
+   "Cooked potatoes",
+   "Gekochte Kartoffeln"
+  ],
+  "answer": "Yes, a little plain cooked potato is fine as an occasional treat. The RSPCA lists potatoes as suitable for cats in moderation if they are mashed or boiled with no butter or cheese. Leave out the skin, salt and seasoning.",
+  "what_to_do": "Start with a small taste. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "Plain boiled or mashed potato, peeled, with no butter, cheese, cream, garlic, salt or seasoning. Never raw or green potato."
+ },
+ {
+  "slug": "potatoes-raw",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Surov krompir",
+   "Raw potatoes",
+   "Rohe Kartoffeln"
+  ],
+  "answer": "No, don't give your cat raw potato. The RSPCA lists potato as suitable for cats only when mashed or boiled with no butter or cheese, and the ASPCA says raw potatoes may be problematic for pets. If your cat eats raw potato, contact your vet.",
+  "what_to_do": "If your cat has eaten raw potato or potato skin, contact your vet for advice right away. Note what was eaten and when. Don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "pumpkin",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Buča",
+   "Pumpkin",
+   "Kürbis"
+  ],
+  "answer": "Yes, a little plain cooked pumpkin is fine as an occasional treat. Pet Poison Helpline calls pumpkin safe for dogs and cats, but VCA notes that pumpkin and its seeds can upset a cat's stomach in large amounts, so skip the seeds and rind.",
+  "what_to_do": "Start with a small piece. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A small piece of plain cooked pumpkin, or plain canned pumpkin puree with pumpkin as the only ingredient. No seeds, no rind, no salt or seasoning."
+ },
+ {
+  "slug": "raisins",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Rozine",
+   "Raisins",
+   "Rosinen"
+  ],
+  "answer": "No. Raisins, like grapes and currants, are on the list of foods toxic to cats and can cause kidney failure. Watch out for cakes, mince pies and other baked goods that contain them, and call your vet if your cat eats any.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away. Note what your cat ate (raisins or a food containing them), how much and when, and keep the packaging. Don't wait for signs to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "raw-bones",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Surove kosti",
+   "Raw bones",
+   "Rohe Knochen"
+  ],
+  "answer": "It's best not to. Cats Protection advises avoiding raw bones because they increase the risk of choking or a blockage in the stomach. Bones can also injure a cat's gut, and raw meat may carry harmful bacteria and parasites.",
+  "what_to_do": "Contact your vet right away if your cat swallowed a bone or is choking or vomiting. Note what kind of bone it was and when. Don't wait to see what happens, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "raw-eggs",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Surova jajca",
+   "Raw eggs",
+   "Rohe Eier"
+  ],
+  "answer": "No, don't give cats raw eggs. Raw eggs may carry harmful bacteria such as Salmonella, which can make both cats and people ill, and raw egg white contains a protein that can block a vitamin.",
+  "what_to_do": "If your cat licked a little raw egg, watch for vomiting, diarrhoea, fever or not eating, and call your vet if any appear. Wash your hands and any surfaces the egg touched.",
+  "serving": null
+ },
+ {
+  "slug": "raw-fish",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Surova riba",
+   "Raw fish",
+   "Roher Fisch"
+  ],
+  "answer": "No, raw fish is not a good idea for cats. It may carry harmful bacteria and parasites, and some raw fish contains thiaminase, an enzyme that destroys vitamin B1. Fish for cats should be properly cooked, with bones removed.",
+  "what_to_do": "If your cat ate a little raw fish, watch for vomiting, diarrhoea, fever or not eating, and call your vet if any appear. Raw fish should not become a regular food.",
+  "serving": "If you share fish: properly cooked, plain, with all bones removed, a few pieces at a time."
+ },
+ {
+  "slug": "raw-meat",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Surovo meso",
+   "Raw meat",
+   "Rohes Fleisch"
+  ],
+  "answer": "No, raw meat is not recommended for cats. Even though wild cats eat raw prey, raw meat can carry germs such as Salmonella, Listeria and E. coli, and parasites such as Toxoplasma, which can make cats and people ill.",
+  "what_to_do": "If your cat ate a bit of raw meat, watch for vomiting, diarrhoea, fever, not eating or tiredness, and call your vet if any appear. Wash your hands and clean surfaces and bowls well.",
+  "serving": null
+ },
+ {
+  "slug": "raw-yeast-dough",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Surovo kvašeno testo",
+   "Raw yeast dough",
+   "Roher Hefeteig"
+  ],
+  "answer": "No. Raw yeast dough is dangerous for cats in two ways: it can keep expanding in the stomach and cause a blockage, and the yeast makes alcohol, which is toxic to cats. Keep rising dough out of reach and call your vet if your cat eats any.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away. Note how much dough your cat ate and when. Don't wait for signs to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "rhubarb",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Rabarbara",
+   "Rhubarb",
+   "Rhabarber"
+  ],
+  "answer": "No. The ASPCA lists rhubarb as toxic to cats because it contains soluble calcium oxalates. The leaves and roots are the most toxic parts. Don't share rhubarb with your cat, and call your vet if your cat chews any.",
+  "what_to_do": "If your cat chewed any part of a rhubarb plant, especially the leaves or roots, contact your vet or a pet poison helpline right away. Note what was eaten and when. Don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "rice",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Riž (kuhan)",
+   "Rice (cooked)",
+   "Reis (gekocht)"
+  ],
+  "answer": "Yes, a little plain cooked rice is fine for cats now and then. Blue Cross even suggests bulking out a short supply of cat food with cooked rice. But rice can't replace cat food: cats need meat every day.",
+  "what_to_do": "Keep rice a small extra next to cat food. Ask your vet before giving rice to a cat with an upset stomach, as cats don't need carbohydrate in a bland diet.",
+  "serving": "A little plain cooked rice with no added salt, as a small extra next to cat food."
+ },
+ {
+  "slug": "salmon",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Losos",
+   "Salmon",
+   "Lachs"
+  ],
+  "answer": "Yes, a little cooked salmon is fine as an occasional treat. Serve it plain, with no bones or seasoning, and keep it small. Fish shouldn't replace a cat's complete food.",
+  "what_to_do": "Offer a small piece first. If your cat gets vomiting or diarrhoea afterwards, stop and ask your vet. Remove any bones you find.",
+  "serving": "Cooked, plain, boneless and unseasoned, or tinned in spring water; a few small pieces now and then."
+ },
+ {
+  "slug": "salt",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Sol",
+   "Salt",
+   "Salz"
+  ],
+  "answer": "No, not as a food or treat. A cat's digestive system is not designed to handle large amounts of salt, and too much can cause salt poisoning. Keep table salt, rock salt and very salty foods away from your cat, and call your vet if she eats a lot.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away if your cat ate salt or a very salty food or licked rock salt. Note what she ate, how much and when. Don't wait for signs to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "sardines",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Sardine",
+   "Sardines",
+   "Sardinen"
+  ],
+  "answer": "Yes, as an occasional treat. Tinned sardines in spring water can be offered now and then, watching out for bones. They shouldn't become the main part of a cat's diet.",
+  "what_to_do": "Offer a small piece first. If your cat gets vomiting or diarrhoea afterwards, stop and ask your vet.",
+  "serving": "Tinned in spring water, with bones removed; a few pieces now and then."
+ },
+ {
+  "slug": "sausages",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Klobase",
+   "Sausages",
+   "Würstchen"
+  ],
+  "answer": "It's best not to. Sausages are processed, fatty and usually high in salt, and many contain preservatives, spices, onion or garlic that can be harmful to cats. RSPCA Australia advises avoiding sausages for cats because they can contain sulphite preservatives.",
+  "what_to_do": "If your cat ate sausage that may contain onion or garlic, contact your vet as soon as possible. If she ate plain sausage and then has a stomach upset or diarrhoea, call your vet for advice.",
+  "serving": null
+ },
+ {
+  "slug": "soda",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Gazirane pijače",
+   "Soda (soft drinks)",
+   "Softdrinks"
+  ],
+  "answer": "No. Many sodas contain caffeine, and cats are more sensitive to caffeine than people. One or two licks is unlikely to cause poisoning, but if your cat drank more, call your vet. Your cat only needs to drink water.",
+  "what_to_do": "If your cat drank soda, call your vet or a pet poison helpline as soon as you realise. One or two licks is unlikely to cause poisoning in most pets.",
+  "serving": null
+ },
+ {
+  "slug": "spinach",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Špinača",
+   "Spinach",
+   "Spinat"
+  ],
+  "answer": "Yes, a small bit of plain spinach is fine as an occasional treat. Cats Protection lists spinach among the few vegetables you can feed your cat, if they're keen. Cats don't need vegetables, so keep it a tiny extra.",
+  "what_to_do": "Start with a small piece. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A small bit, steamed or boiled, with no butter, salt or seasoning."
+ },
+ {
+  "slug": "sports-drinks",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Športni napitki",
+   "Sports drinks",
+   "Sportgetränke"
+  ],
+  "answer": "No. Energy or sports drinks often contain a lot of caffeine, and cats are more sensitive to caffeine than people. No other drink is a substitute for water – it's the only drink your cat needs.",
+  "what_to_do": "If your cat drank a sports drink with caffeine, call your vet or a pet poison helpline as soon as you realise. Signs can start within a few hours.",
+  "serving": null
+ },
+ {
+  "slug": "strawberries",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Jagode",
+   "Strawberries",
+   "Erdbeeren"
+  ],
+  "answer": "Yes, a small piece of strawberry is fine as an occasional treat. The ASPCA lists strawberry as non-toxic to cats, but cats are meat eaters and don't need fruit, so keep it to a tiny extra.",
+  "what_to_do": "Offer a small piece first. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A small piece now and then, counted in your cat's daily food."
+ },
+ {
+  "slug": "sugar",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Sladkor",
+   "Sugar",
+   "Zucker"
+  ],
+  "answer": "It's best not to. Sugar isn't toxic to cats, but it's unhealthy for them and offers no nutritional value. Cats can't even taste sweetness. A lick of something sweet is no emergency, but regular sugary treats can lead to weight gain, diabetes and dental disease.",
+  "what_to_do": "If your cat just licked something sweet, there's no need to rush to the vet. If she ate a lot of a sugary food, or the food contained chocolate, contact your vet straight away.",
+  "serving": null
+ },
+ {
+  "slug": "sweet-potato",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Sladki krompir",
+   "Sweet potato",
+   "Süßkartoffel"
+  ],
+  "answer": "Sweet potato is not toxic to cats: the ASPCA lists the sweet potato plant as non-toxic to them. Cats don't need vegetables, though, and any plant material can cause vomiting or stomach upset, so keep it a tiny, occasional extra.",
+  "what_to_do": "Start with a small piece. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A small plain piece now and then, with no butter, salt or seasoning."
+ },
+ {
+  "slug": "tea",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Čaj",
+   "Tea",
+   "Tee"
+  ],
+  "answer": "No. Many teas contain caffeine, and cats are more sensitive to caffeine than people. Tea bags are especially risky. Don't share your tea, and call your vet if your cat chews a tea bag or drinks caffeinated tea.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away. Note what your cat swallowed (drink, grounds, beans, tea bag or tablets), how much and when. Don't wait for signs to appear, and don't try to make your cat sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "tomato-plant",
+  "species": "cat",
+  "level": "dangerous",
+  "names": [
+   "Paradižnikova rastlina (listi, stebla, zeleni paradižniki)",
+   "Tomato plant (leaves, stems, green tomatoes)",
+   "Tomatenpflanze (Blätter, Stängel, grüne Tomaten)"
+  ],
+  "answer": "No. The ASPCA lists the tomato plant as toxic to cats because it contains solanine; only the ripe fruit is non-toxic. Keep leaves, stems and green tomatoes away from your cat, and call your vet if your cat chews any.",
+  "what_to_do": "If your cat chewed tomato leaves, stems or green tomatoes, contact your vet right away. Note what was eaten and when. Don't try to make your cat sick without asking the vet.",
+  "serving": null
+ },
+ {
+  "slug": "tomatoes",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Paradižnik",
+   "Tomatoes",
+   "Tomaten"
+  ],
+  "answer": "It's best not to give your cat tomatoes. The ASPCA says the ripe fruit is non-toxic to cats, but Agriculture Victoria lists tomatoes among human foods to avoid feeding cats. The tomato plant itself is toxic to cats, so keep it out of reach.",
+  "what_to_do": "If your cat ate tomato and then vomits or seems unwell, contact your vet. If your cat chewed the leaves, stems or green tomatoes, contact your vet right away. Don't try to make your cat sick without asking the vet.",
+  "serving": null
+ },
+ {
+  "slug": "tuna",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Tuna",
+   "Tuna",
+   "Thunfisch"
+  ],
+  "answer": "Not regularly. A small amount of tuna may not cause harm, but tinned tuna for people lacks nutrients cats need, can be high in salt and mercury, and some vets advise against it even as a treat. It is never a complete diet.",
+  "what_to_do": "A bite of tuna is unlikely to be a problem. Don't make it a habit or a main meal. If your cat seems unwell after eating tuna, or eats a lot of it often, talk to your vet.",
+  "serving": "If at all: tinned in spring water with no added salt, a little, rarely, and never instead of cat food."
+ },
+ {
+  "slug": "turkey",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Puran",
+   "Turkey",
+   "Putenfleisch"
+  ],
+  "answer": "Yes, a little plain cooked turkey is fine as an occasional treat. Remove bones and skin and skip seasoning, stuffing and gravy. Turkey on its own isn't a complete diet.",
+  "what_to_do": "Offer a small piece first. If your cat gets vomiting or diarrhoea afterwards, stop and ask your vet. If your cat ate turkey bones, stuffing or gravy with onion or garlic, call your vet straight away.",
+  "serving": "Plain cooked meat with no bones, skin or seasoning; a small amount, counted in the daily food."
+ },
+ {
+  "slug": "turmeric",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Kurkuma",
+   "Turmeric",
+   "Kurkuma"
+  ],
+  "answer": "It's best not to give your cat turmeric. Studies on feeding turmeric to cats are scarce, and cats have an unusually low capacity for glucuronidation, which researchers say increases the risk of turmeric toxicity in cats.",
+  "what_to_do": "If your cat licked a little turmeric, watch for vomiting or an upset stomach. If your cat has eaten something she shouldn't have, contact your vet straight away; don't wait for signs, and don't try to make her sick at home.",
+  "serving": null
+ },
+ {
+  "slug": "vanilla",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Vanilijev ekstrakt",
+   "Vanilla extract",
+   "Vanilleextrakt"
+  ],
+  "answer": "No, keep vanilla extract away from your cat. Vanilla extract is mostly made from alcohol, and cats are especially sensitive to alcohol. It can cause vomiting, diarrhoea, a drunken gait and even coma or death. Call your vet right away if your cat drinks any.",
+  "what_to_do": "Call your vet or a pet poison helpline immediately. Don't wait for signs to appear, and don't try to make your cat sick at home unless your vet tells you to.",
+  "serving": null
+ },
+ {
+  "slug": "walnuts",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Orehi",
+   "Walnuts",
+   "Walnüsse"
+  ],
+  "answer": "No, walnuts are best kept away from cats. They contain a lot of oils and fats, which can make a cat unwell and may cause vomiting or diarrhoea.",
+  "what_to_do": "If your cat ate walnuts, contact your vet for advice, especially if she ate a lot or seems unwell. Note what she ate, how much and when.",
+  "serving": null
+ },
+ {
+  "slug": "water",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Voda",
+   "Water",
+   "Wasser"
+  ],
+  "answer": "Water. Plain, fresh water is the best drink for adult cats, and your cat should have it available at all times and be able to drink as much as it wants. Cats don't need anything else to drink.",
+  "what_to_do": "If you are worried your cat is dehydrated, for example it seems lethargic or weak, has a poor appetite or dry gums, contact a vet promptly.",
+  "serving": "Keep fresh water where your cat can easily reach it and replace it at least once a day. Several bowls around the home, cleaned regularly and placed away from the food bowl, help, and some cats drink more from a water fountain."
+ },
+ {
+  "slug": "watermelon",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Lubenica",
+   "Watermelon",
+   "Wassermelone"
+  ],
+  "answer": "Yes, a small piece of watermelon is fine as an occasional treat. A university vet hospital lists it among healthy human-food treats for cats and dogs, but cats are meat eaters and don't need fruit, so keep it to a small extra.",
+  "what_to_do": "Offer a small piece first. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A small piece now and then, counted in your cat's daily food."
+ },
+ {
+  "slug": "wild-mushrooms",
+  "species": "cat",
+  "level": "toxic",
+  "names": [
+   "Divje gobe",
+   "Wild mushrooms",
+   "Wildpilze"
+  ],
+  "answer": "Yes. Pet Poison Helpline advises treating every mushroom not bought for people to eat as toxic to cats, because many poisonous mushrooms look the same as harmless ones. If your cat eats a mushroom found outside, take your cat to the vet straight away.",
+  "what_to_do": "Take your cat to your vet immediately, even before any signs appear. If you can do it safely, bring a sample of the mushroom so a specialist can identify it. Don't try to make your cat sick without asking the vet.",
+  "serving": null
+ },
+ {
+  "slug": "yogurt",
+  "species": "cat",
+  "level": "not_recommended",
+  "names": [
+   "Jogurt",
+   "Yogurt",
+   "Joghurt"
+  ],
+  "answer": "No, yogurt is best avoided. It is a dairy product, and adult cats have little of the enzyme that digests milk sugar, so dairy can cause diarrhoea or an upset stomach. Veterinary guides advise against feeding cats dairy products.",
+  "what_to_do": "If your cat ate yogurt, watch for diarrhoea, vomiting or a change in behaviour, and contact your vet for advice if she seems unwell.",
+  "serving": null
+ },
+ {
+  "slug": "zucchini",
+  "species": "cat",
+  "level": "small_amounts",
+  "names": [
+   "Bučke",
+   "Zucchini",
+   "Zucchini"
+  ],
+  "answer": "Yes, a small plain piece of zucchini is fine as an occasional treat. The ASPCA lists zucchini squash as non-toxic to cats. Keep the plant's leaves away, though: International Cat Care says contact with them can irritate a cat's mouth.",
+  "what_to_do": "Start with a small piece. If your cat vomits or gets an upset stomach afterwards, stop and ask your vet.",
+  "serving": "A small plain piece of the zucchini itself, with no butter, salt or seasoning. Keep the plant's leaves away from your cat."
+ },
+ {
+  "slug": "alcohol",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Alkohol",
+   "Alcohol",
+   "Alkohol"
+  ],
+  "answer": "No. Alcohol is toxic to dogs. Drinks and foods containing alcohol can cause vomiting, wobbliness, breathing problems and tremors. Alcohol is absorbed quickly, and signs usually begin within 15–90 minutes, so act fast.",
+  "what_to_do": "Contact your vet or a pet poison helpline immediately. Note what your dog drank or ate and roughly how much. Don't wait for signs: alcohol acts fast, and early treatment is key.",
+  "serving": null
+ },
+ {
+  "slug": "almonds",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Mandlji",
+   "Almonds",
+   "Mandeln"
+  ],
+  "answer": "No, it is best not to. Almonds are not as dangerous as macadamia nuts, but they are fatty and can cause vomiting, diarrhoea and possibly pancreatitis. Whole almonds can also get stuck, especially in small dogs.",
+  "what_to_do": "One or two almonds are usually no cause for panic: watch your dog for vomiting, diarrhoea or belly pain. Call your vet if your dog ate a lot of almonds or flavoured almonds, seems to be choking, or shows any of these signs.",
+  "serving": null
+ },
+ {
+  "slug": "apple-seeds",
+  "species": "dog",
+  "level": "dangerous",
+  "names": [
+   "Jabolčne pečke",
+   "Apple seeds",
+   "Apfelkerne"
+  ],
+  "answer": "No, apple seeds should be avoided. They contain cyanide, and the core and stem around them could choke your dog. A small number of seeds is unlikely to cause harm, but remove the seeds and core before sharing apple.",
+  "what_to_do": "If your dog eats an apple core or seeds, watch for signs of digestive trouble or blockage, and contact a vet if your dog has problems.",
+  "serving": null
+ },
+ {
+  "slug": "apples",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Jabolka",
+   "Apples",
+   "Äpfel"
+  ],
+  "answer": "Yes, in moderation. Apples are a safe, nutritious treat for dogs, but remove the seeds, core and stem first, because the seeds contain cyanide and the core and stem could choke your dog.",
+  "what_to_do": "If your dog eats an apple core or seeds, watch for signs of digestive trouble or blockage. If your dog has problems, stop giving apples and contact a vet.",
+  "serving": "Wash and scrub the apple, remove the seeds, core and stem, and cut it into slices or small cubes; in moderation, not a whole apple."
+ },
+ {
+  "slug": "apricots",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Marelice",
+   "Apricots",
+   "Aprikosen"
+  ],
+  "answer": "Not recommended. The apricot plant is listed as toxic to dogs: its stems, leaves and seeds contain cyanide, especially as they wilt. Never let your dog chew apricot stones, leaves or stems.",
+  "what_to_do": "If your dog chewed or swallowed apricot stones, leaves or stems, contact your vet for advice right away. Note what was eaten and roughly how much.",
+  "serving": null
+ },
+ {
+  "slug": "asparagus",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Beluši",
+   "Asparagus",
+   "Spargel"
+  ],
+  "answer": "Yes, asparagus isn't toxic to dogs. Cooked asparagus is the better choice because it is easier to chew. Serve it plain, boiled or steamed, and keep dogs away from the asparagus fern.",
+  "what_to_do": "If your dog has vomiting, gas or diarrhoea after raw asparagus, try lightly cooking it next time. Eating the asparagus fern can cause vomiting, diarrhoea and severe abdominal pain, so keep your dog away from the plant.",
+  "serving": "Cooked by simply boiling or steaming, with no butter or oil. If you serve it raw, chop it into small, bite-sized pieces."
+ },
+ {
+  "slug": "avocado",
+  "species": "dog",
+  "level": "dangerous",
+  "names": [
+   "Avokado",
+   "Avocado",
+   "Avocado"
+  ],
+  "answer": "No, it's safer to keep avocado away from dogs. Some vets say the flesh is not toxic, but the skin, pit and leaves contain persin, and the large pit can choke a dog or block its gut. Avocado is also very fatty, which can lead to pancreatitis.",
+  "what_to_do": "If your dog chewed or swallowed an avocado pit, contact your vet right away and don't wait for signs. If it ate guacamole, call your vet or a pet poison helpline too, because guacamole usually contains onion and garlic. Note what and how much was eaten.",
+  "serving": null
+ },
+ {
+  "slug": "bacon",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Slanina",
+   "Bacon",
+   "Speck"
+  ],
+  "answer": "Not recommended. Bacon is not toxic, but it is a fatty table food that can cause vomiting and diarrhoea or trigger pancreatitis, which can be severe. When in doubt, don't share table food with your dog.",
+  "what_to_do": "If your dog ate a lot of fatty food, or shows vomiting, tummy pain or tiredness in the following days, contact your vet. Note what was eaten and roughly how much. Signs of pancreatitis can be delayed by a few days.",
+  "serving": null
+ },
+ {
+  "slug": "baking-soda",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Soda bikarbona",
+   "Baking soda",
+   "Natron"
+  ],
+  "answer": "No, baking soda is bad for dogs because of its high sodium content. Even small amounts can be harmful, especially to smaller dogs. If your dog ate baking soda, call a vet right away, even if the signs seem mild.",
+  "what_to_do": "Call a vet right away, even if the signs seem mild. Don't give your dog any medicine unless your vet tells you to.",
+  "serving": null
+ },
+ {
+  "slug": "bananas",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Banane",
+   "Bananas",
+   "Bananen"
+  ],
+  "answer": "Yes, as an occasional treat. Bananas are high in potassium, vitamin B6 and vitamin C, but they are high in sugar, so they are best kept as a treat rather than part of your dog's daily diet. Always remove the peel.",
+  "what_to_do": "A banana peel could cause stomach discomfort or, in some cases, an intestinal blockage, so always remove it. If you are unsure how much banana suits your dog's size, age or health, ask your vet.",
+  "serving": "Peeled, in bite-sized pieces, mashed into food or frozen; as an occasional treat."
+ },
+ {
+  "slug": "basil",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Bazilika",
+   "Basil",
+   "Basilikum"
+  ],
+  "answer": "Yes, in small quantities. The ASPCA lists basil as non-toxic to dogs, and it is one of the herbs you can grow in a dog-friendly garden and add to your dog's meals or treats in small quantities.",
+  "what_to_do": "Basil is non-toxic to dogs. Just keep any basil you add to meals or treats to small quantities.",
+  "serving": "Add a little to your dog's meals or mix it into treats in small quantities."
+ },
+ {
+  "slug": "beans",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Fižol",
+   "Beans",
+   "Bohnen"
+  ],
+  "answer": "Yes, as a treat. Dogs can eat many kinds of beans, such as black, kidney, pinto, lima and navy beans, if they have been soaked and then cooked. Beans may give your dog some gas. Baked beans in sauce are not a good idea.",
+  "what_to_do": "If your dog ate some baked beans, a small amount is unlikely to cause much harm. Watch your dog for 24 hours and contact your vet for advice if you notice concerning signs such as an upset stomach or diarrhoea.",
+  "serving": "Soaked first and then cooked, without sauce, as an occasional treat."
+ },
+ {
+  "slug": "beef",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Govedina",
+   "Beef",
+   "Rindfleisch"
+  ],
+  "answer": "Yes, plain cooked beef with the fat trimmed can be a healthy source of protein. Leave out salt, spices and toppings such as onion and garlic, never give cooked bones, and avoid raw beef, which can carry bacteria.",
+  "what_to_do": "If your dog ate fatty or seasoned beef, watch for vomiting, diarrhoea or belly pain and call your vet if they appear. If it ate cooked bones or food with onion or garlic, call your vet straight away.",
+  "serving": "Plain, unseasoned, fully cooked beef, fat trimmed, boneless, in bite-sized pieces."
+ },
+ {
+  "slug": "beetroot",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Rdeča pesa",
+   "Beetroot",
+   "Rote Bete"
+  ],
+  "answer": "Yes, beetroot is fine for dogs when served fresh and in moderation, as an occasional treat. It is high in sugar and oxalic acid, so keep portions small, and check with your vet first if your dog is prone to kidney stones.",
+  "what_to_do": "Beetroot can turn your dog's urine dark pink or red, so don't panic. If the colour doesn't go away after a day, something else may be going on, such as a urinary tract infection or stones, so talk to your vet.",
+  "serving": "Fresh, scrubbed clean and peeled, raw or cooked, grated or cut into small bite-sized pieces. Canned beets only with no salt and no other additives."
+ },
+ {
+  "slug": "blackberries",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Robide",
+   "Blackberries",
+   "Brombeeren"
+  ],
+  "answer": "Yes, in moderation. Blackberries contain lots of vitamins and nutrients and are lower in sugar and calories than some other fruits. Wash them first, and avoid frozen berries, which usually have added sugar or xylitol.",
+  "what_to_do": "If your dog has a reaction after eating blackberries, call your vet immediately.",
+  "serving": "Washed, plain fresh blackberries; no frozen berries, which usually have added sugar or xylitol; only wild berries you are sure are blackberries."
+ },
+ {
+  "slug": "blueberries",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Borovnice",
+   "Blueberries",
+   "Heidelbeeren"
+  ],
+  "answer": "Yes, in moderation. Blueberries are low in calories and provide fibre, vitamin C and antioxidants, but they should be an occasional treat rather than a big part of your dog's diet.",
+  "what_to_do": "Start with a small amount and observe your dog. If you are unsure whether blueberries are right for your dog, ask your vet.",
+  "serving": "Washed thoroughly, fresh or frozen; cut in halves for very small dogs; as an occasional treat."
+ },
+ {
+  "slug": "bone-broth",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Kostna juha",
+   "Bone broth",
+   "Knochenbrühe"
+  ],
+  "answer": "Yes, plain bone broth made with dog-safe ingredients is fine. It is mild and easy on sensitive stomachs. Strain out every bone before serving, remove the fat layer, and skip broths with onions, garlic or salt.",
+  "what_to_do": "If your dog had broth that contains onions, garlic or a lot of salt, see our onion, garlic and salt pages. If your dog swallowed a cooked bone, see our cooked bones page. Bone broth won't fix joint problems on its own, so talk to your vet about them.",
+  "serving": "Use only natural, dog-safe ingredients, with no onions, garlic or salt. After cooking, refrigerate the broth, remove the hardened layer of fat from the top and strain out every bone. Serve it on its own or mixed into dry food."
+ },
+ {
+  "slug": "bread",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Kruh",
+   "Bread",
+   "Brot"
+  ],
+  "answer": "Yes, in small amounts. Plain, fully baked white or wheat bread is generally safe for dogs without a wheat allergy, but it offers no real benefit and is high in calories. Never give raisin bread, garlic bread or raw dough.",
+  "what_to_do": "Plain bread usually doesn't upset a dog's stomach. If you give bread or baked goods regularly, check the ingredients. If your dog eats raw bread dough, call your vet straight away; the same goes for bread with raisins or garlic.",
+  "serving": "Only very small pieces of plain, fully baked white or wheat bread, now and then. No raisins, garlic, xylitol or other ingredients toxic to dogs."
+ },
+ {
+  "slug": "broccoli",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Brokoli",
+   "Broccoli",
+   "Brokkoli"
+  ],
+  "answer": "Yes, in small amounts as an occasional treat, raw or cooked, with no seasonings or oils. Cut it into bite-size pieces: the florets can irritate the stomach, and tough stalks can block the oesophagus, especially in small dogs.",
+  "what_to_do": "Watch how your dog reacts to broccoli and make sure there is no bad reaction before giving more.",
+  "serving": "Plain, raw or preferably cooked, with no seasonings or oils, cut into bite-size chunks. Only small amounts as an occasional treat."
+ },
+ {
+  "slug": "broth",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Juha in jušna osnova",
+   "Broth and stock",
+   "Brühe und Fond"
+  ],
+  "answer": "Yes, a little low-sodium broth is fine. Vets sometimes suggest adding a bit of low-sodium chicken, vegetable or beef broth to a dog's food for flavour. Skip stock cubes, which are very salty, and broths made with onions, garlic or added salt.",
+  "what_to_do": "If your dog had broth made with onions or garlic, contact your vet as soon as possible.",
+  "serving": "Choose a plain, low-sodium broth without onion or garlic, and add just a bit to your dog's food for flavour. If you make broth at home, remove the hardened layer of fat once it has cooled, and never give your dog the cooked bones."
+ },
+ {
+  "slug": "brussels-sprouts",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Brstični ohrovt",
+   "Brussels sprouts",
+   "Rosenkohl"
+  ],
+  "answer": "Yes, with a few precautions. Plain cooked Brussels sprouts are fine for dogs in small amounts, but too many can cause lots of gas, stomach upset and diarrhoea. Don't serve them raw: they are too hard for dogs to digest.",
+  "what_to_do": "Give only a little and don't overfeed. If your dog has dietary issues or allergies, talk to your vet first before offering Brussels sprouts.",
+  "serving": "Washed, with most of the stem cut off and the leaves left on, and cooked (steaming keeps the most nutrients). Plain, without herbs or spices, in small amounts."
+ },
+ {
+  "slug": "butter",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Maslo",
+   "Butter",
+   "Butter"
+  ],
+  "answer": "No, it is best not to. Butter is not poisonous, but it is very fatty, and fatty foods can upset a dog's stomach and may trigger pancreatitis, a painful inflammation. Food you share, such as eggs or mashed potato, is best prepared without butter.",
+  "what_to_do": "If your dog ate a lot of butter, or shows vomiting, belly pain, diarrhoea or low energy in the next few days, call your vet as soon as possible.",
+  "serving": null
+ },
+ {
+  "slug": "cabbage",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Zelje",
+   "Cabbage",
+   "Kohl"
+  ],
+  "answer": "Yes, in small amounts. All kinds of cabbage are fine for dogs, but cabbage makes a lot of gas, so introduce it slowly. Boiled or steamed cabbage is less likely to upset the stomach than raw cabbage.",
+  "what_to_do": "Watch your dog closely after the first taste of cabbage. If your dog tends to have a lot of gas or is prone to bloat, ask your vet before giving cabbage.",
+  "serving": "Washed, with the stem and core removed, boiled or steamed, and diced into small pieces. Unseasoned: no butter, onion or garlic. Small amounts only."
+ },
+ {
+  "slug": "cake",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Torta",
+   "Cake",
+   "Kuchen"
+  ],
+  "answer": "No, it is best not to share cake with your dog. Its high sugar and fat are bad for a dog's health, and chocolate cake, cakes with raisins and cakes sweetened with xylitol are toxic to dogs.",
+  "what_to_do": "If the cake contained chocolate, raisins or xylitol, contact your vet or a pet poison helpline and seek veterinary care at once. If your dog shows signs of poisoning, get veterinary care immediately.",
+  "serving": null
+ },
+ {
+  "slug": "candy",
+  "species": "dog",
+  "level": "dangerous",
+  "names": [
+   "Sladkarije",
+   "Candy",
+   "Süßigkeiten und Bonbons"
+  ],
+  "answer": "No. Candy is not safe for dogs. Its sugar can upset a dog's stomach, and some candy contains chocolate, xylitol or raisins, which are toxic to dogs. Swallowed wrappers can also cause blockages.",
+  "what_to_do": "Move the remaining candy out of reach and gather the wrappers: they help you work out what your dog ate and roughly how much. Check the labels for chocolate, xylitol (also listed as birch sugar) and raisins, then call your vet or a pet poison helpline right away, even if your dog seems fine.",
+  "serving": null
+ },
+ {
+  "slug": "cantaloupe",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Melona kantalupa",
+   "Cantaloupe",
+   "Cantaloupe-Melone"
+  ],
+  "answer": "Yes, in moderation. Cantaloupe is low in calories and a good source of water and fibre, but it is high in sugar, so share it sparingly, especially with dogs who are overweight or diabetic. Do not give the rind or seeds.",
+  "what_to_do": "If you have questions or concerns about feeding your dog cantaloupe, for example if your dog is diabetic, ask your vet.",
+  "serving": "Only the flesh, without the rind and seeds; as an occasional treat."
+ },
+ {
+  "slug": "carrots",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Korenje",
+   "Carrots",
+   "Karotten"
+  ],
+  "answer": "Yes. Carrots are safe for dogs and make a healthy, low-calorie snack, raw or cooked. Cut them into bite-size chunks first to prevent choking.",
+  "what_to_do": "Talk to your vet about how many carrots suit your dog each day.",
+  "serving": "Wash and/or peel the carrots, then cut whole carrots and even carrot sticks into bite-size chunks. Raw and cooked carrots are both fine."
+ },
+ {
+  "slug": "cashews",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Indijski oreščki",
+   "Cashews",
+   "Cashewnüsse"
+  ],
+  "answer": "Yes, a few plain cashews as an occasional treat are generally safe: shelled, unsalted and unseasoned. They are high in fat, so too many can cause tummy upset or pancreatitis. Avoid mixed nuts, which may contain toxic macadamia nuts.",
+  "what_to_do": "Watch for vomiting, diarrhoea, swelling, itching or hives and call your vet if they appear. If your dog ate a large amount, salted nuts or a mix that may contain macadamia nuts, call your vet straight away.",
+  "serving": "Only a few plain cashews, shelled and unsalted, never from a mixed-nut bag."
+ },
+ {
+  "slug": "cat-food",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Mačja hrana",
+   "Cat food",
+   "Katzenfutter"
+  ],
+  "answer": "Not regularly. A dog that sneaks some of the cat's food now and then probably won't be harmed, but it shouldn't become a habit. Cat food is much higher in meat-based protein and doesn't have the right balance of nutrients for dogs.",
+  "what_to_do": "If your dog shows signs of tummy discomfort after eating cat food, call your vet. Signs of pancreatitis, such as a hunched back with tummy pain, vomiting, weakness or fever, need immediate veterinary care.",
+  "serving": null
+ },
+ {
+  "slug": "cauliflower",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Cvetača",
+   "Cauliflower",
+   "Blumenkohl"
+  ],
+  "answer": "Yes, as an occasional treat. Cauliflower is safe for dogs when served properly: cooked plainly, without seasonings, and chopped into bite-size pieces. Large portions may cause gas, bloating and diarrhoea.",
+  "what_to_do": "Give raw cauliflower slowly, in small pieces. Large portions may cause gas, bloating and diarrhoea, and some dogs can be sensitive to it.",
+  "serving": "Steam or boil it plainly, with no salt, oil, butter, garlic or onion, and chop it into bite-size chunks. Boil or steam the tough stems. An occasional treat, not a daily snack."
+ },
+ {
+  "slug": "celery",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Zelena",
+   "Celery",
+   "Stangensellerie"
+  ],
+  "answer": "Yes, celery is generally safe for dogs as an occasional treat. Wash it and always cut it into bite-size pieces, because celery can be a choking hazard, especially for small dogs.",
+  "what_to_do": "Introduce celery slowly and watch your dog for digestive upset or other changes after the first taste.",
+  "serving": "Washed, raw is fine, always cut into bite-size pieces. A small treat, not a meal."
+ },
+ {
+  "slug": "cereal",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Žitni kosmiči",
+   "Breakfast cereal",
+   "Frühstückscerealien"
+  ],
+  "answer": "Some, in moderation. Dogs Trust lists Weetabix Original (not its chocolate varieties) among foods dogs can usually have in moderation. Avoid chocolate cereals and any cereal or granola with raisins, which put dogs at risk of kidney failure.",
+  "what_to_do": "Check the ingredients for raisins, other dried fruit and chocolate. If you think your dog ate cereal with raisins or chocolate, contact your vet right away, even if it was only a small amount. Ask your vet before offering a food your dog hasn't tried.",
+  "serving": "Only in moderation, for example Weetabix Original. No chocolate, raisins or other dried fruit."
+ },
+ {
+  "slug": "cheese",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Sir",
+   "Cheese",
+   "Käse"
+  ],
+  "answer": "Not as a regular treat. Some vet sources allow small bits of plain, lower-fat cheese, but cheese is fatty, many dogs digest dairy poorly, and some cheeses contain onion, garlic or chives. Blue cheeses are a particular worry.",
+  "what_to_do": "A small plain piece usually needs nothing more than watching for tummy upset. Call your vet if your dog ate a lot of cheese, ate blue cheese or cheese with onion, garlic or chives, or shows vomiting, belly pain or tremors.",
+  "serving": "If you share at all: a tiny piece of plain, lower-fat cheese such as mozzarella or cottage cheese, never flavoured or blue cheese."
+ },
+ {
+  "slug": "cherries",
+  "species": "dog",
+  "level": "dangerous",
+  "names": [
+   "Češnje",
+   "Cherries",
+   "Kirschen"
+  ],
+  "answer": "No, cherries are best avoided. The ripe flesh is not the toxic part, but the pits, stems and leaves contain compounds that can release cyanide, and pits can block a dog's intestines. Pet Poison Helpline says the risk outweighs any benefit.",
+  "what_to_do": "If your dog ate cherry pits, stems or leaves, or a lot of cherries, contact your vet or a pet poison helpline right away. Note roughly how many were eaten and whether pits were chewed. Don't wait for signs.",
+  "serving": null
+ },
+ {
+  "slug": "chickpeas",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Čičerika",
+   "Chickpeas",
+   "Kichererbsen"
+  ],
+  "answer": "Yes, in moderation, if they are thoroughly cooked. Freshly cooked chickpeas (garbanzo beans) can be a treat for dogs. Dry chickpeas are a choking hazard, canned ones are usually salty, and hummus is not safe for dogs.",
+  "what_to_do": "Introduce cooked chickpeas slowly. If you use canned chickpeas, choose a low-sodium kind and rinse them well to remove as much salt as possible.",
+  "serving": "Soaked and thoroughly cooked until soft, in moderation; canned only low-sodium and well rinsed."
+ },
+ {
+  "slug": "chili-peppers",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Pekoča paprika (čili)",
+   "Chili peppers",
+   "Chilischoten"
+  ],
+  "answer": "No, never give your dog spicy peppers such as jalapeños or chili peppers. Hot peppers are irritants: they cause a burning feeling in the mouth and, in larger amounts, can cause vomiting and diarrhoea.",
+  "what_to_do": "Keep spicy peppers and dishes with them out of your dog's reach. The burning effect of capsaicin is usually short-lived and can be eased by rinsing the mouth with water.",
+  "serving": null
+ },
+ {
+  "slug": "chips",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Čips",
+   "Potato chips (crisps)",
+   "Kartoffelchips"
+  ],
+  "answer": "Not recommended. A few potato chips are unlikely to cause salt poisoning, but chips are salty and excessive salty food is not good for dogs, especially those with heart problems. Onion- or garlic-flavoured chips add a further risk, because onion and garlic are toxic to dogs.",
+  "what_to_do": "If your dog ate a lot of chips, especially onion- or garlic-flavoured ones, contact your vet or a pet poison helpline. Note the flavour and roughly how much was eaten.",
+  "serving": null
+ },
+ {
+  "slug": "chives",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Drobnjak",
+   "Chives",
+   "Schnittlauch"
+  ],
+  "answer": "No. Chives belong to the allium family, like onion and garlic, and are toxic to dogs. Raw, cooked and dried chives can all damage red blood cells, and signs often take a few days to appear.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away. Note what was eaten (chives) and roughly how much. Don't wait for signs: damage to the blood usually shows only a few days later.",
+  "serving": null
+ },
+ {
+  "slug": "chocolate",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Čokolada",
+   "Chocolate",
+   "Schokolade"
+  ],
+  "answer": "No. Chocolate is toxic to dogs, even in quite small amounts. It contains theobromine and caffeine, and the darker the chocolate, the greater the risk. Baking chocolate and cocoa powder are the most dangerous; white chocolate has the least of these substances.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away, even if your dog ate only a little. Note what kind of chocolate it was and how much was eaten. Don't wait for signs, because they can take hours to appear.",
+  "serving": null
+ },
+ {
+  "slug": "cinnamon",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Cimet",
+   "Cinnamon",
+   "Zimt"
+  ],
+  "answer": "Cinnamon is not toxic to dogs, but it isn't recommended as a regular treat. A little in baked goods won't hurt, but cinnamon sticks, powder and large amounts can irritate the mouth and stomach, and cinnamon essential oil is riskier.",
+  "what_to_do": "If your dog eats a large amount of cinnamon, you don't need to panic, but do call your vet.",
+  "serving": "If you share a baked treat with cinnamon: only a small piece, rarely, and never one sweetened with xylitol."
+ },
+ {
+  "slug": "cocoa-powder",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Kakav v prahu",
+   "Cocoa powder",
+   "Kakaopulver"
+  ],
+  "answer": "No, cocoa powder is toxic to dogs. It is even more dangerous than dark chocolate, because baking chocolate and cocoa powder have the highest amounts of the harmful substances. If your dog ate cocoa powder, speak to your vet straight away.",
+  "what_to_do": "If your dog ate cocoa powder, note how much and speak to your vet or a pet poison line straight away.",
+  "serving": null
+ },
+ {
+  "slug": "coconut-oil",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Kokosovo olje",
+   "Coconut oil",
+   "Kokosöl"
+  ],
+  "answer": "Not recommended as a regular addition. A small lick is unlikely to cause harm, but coconut oil is mostly saturated fat: it can cause upset stomach, greasy stools and diarrhoea, and long-term feeding can lead to weight gain and even pancreatitis. Talk to your vet first.",
+  "what_to_do": "If your dog licked a little coconut oil, it likely won't cause much harm. Before giving coconut oil to eat or putting it on the skin, discuss it with your vet.",
+  "serving": null
+ },
+ {
+  "slug": "coconut-water",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Kokosova voda",
+   "Coconut water",
+   "Kokoswasser"
+  ],
+  "answer": "Yes, as an occasional treat. A vet quoted by the AKC says coconut water is safe for dogs but should be a treat, not a substitute for regular water. Choose pure coconut water with no added sugars or preservatives, and offer it in moderation.",
+  "what_to_do": "Stop the coconut water if your dog gets an upset stomach or diarrhoea. Coconut is high in potassium, so be cautious with it if your dog has kidney disease or an electrolyte problem.",
+  "serving": "Pure, unsweetened coconut water only, with no added sugar, preservatives or xylitol, offered in moderation as a treat and never instead of fresh water."
+ },
+ {
+  "slug": "coconut",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Kokos",
+   "Coconut",
+   "Kokosnuss"
+  ],
+  "answer": "Yes, in small amounts. Unsweetened coconut flesh is safe for dogs in moderation, but never give the husk or shell. Coconut is high in fat and contains oils that can cause stomach upset and diarrhoea.",
+  "what_to_do": "Ask your vet before adding coconut to your dog's diet, especially if your dog has had pancreatitis.",
+  "serving": "Unsweetened flesh only, in small amounts, without husk or shell. Coconut milk only unsweetened and free of xylitol; coconut water only as a treat, never instead of water."
+ },
+ {
+  "slug": "coffee",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Kava",
+   "Coffee",
+   "Kaffee"
+  ],
+  "answer": "No. Coffee contains caffeine, which is toxic to dogs; dogs are more sensitive to it than people. A lick or two is unlikely to cause poisoning, but coffee grounds and beans can cause serious toxicity. Chocolate-covered coffee beans are a double threat.",
+  "what_to_do": "Contact your vet or a pet poison helpline as soon as you realise your dog has had caffeine. Note what it was (drink, grounds, beans, tea bags) and roughly how much. Don't wait for signs: early treatment matters.",
+  "serving": null
+ },
+ {
+  "slug": "cooked-bones",
+  "species": "dog",
+  "level": "dangerous",
+  "names": [
+   "Kuhane kosti",
+   "Cooked bones",
+   "Gekochte Knochen"
+  ],
+  "answer": "No. Never give a dog cooked bones. Cooked bones splinter into sharp shards that can cut the mouth, cause choking or block the gut. Cooked poultry bones are especially brittle and can turn into a veterinary emergency.",
+  "what_to_do": "Contact your vet right away if your dog has eaten cooked bones, even if it seems fine. Note what kind of bone it was and roughly how much was eaten. Don't wait for signs of a blockage.",
+  "serving": null
+ },
+ {
+  "slug": "cooked-chicken",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Kuhan piščanec",
+   "Cooked chicken",
+   "Gegartes Hähnchen"
+  ],
+  "answer": "Yes. Plain, unseasoned cooked chicken, taken off the bone, can be served to a dog on its own. Never give cooked chicken bones, which splinter easily, and skip seasoned, fatty or raw chicken.",
+  "what_to_do": "If your dog swallowed cooked chicken bones, call your vet for advice and don't try to make your dog sick. Call straight away if you see choking, vomiting or signs of tummy pain.",
+  "serving": "Plain cooked chicken (breast is leanest), no seasoning, fully cooked, taken off the bone, in small pieces."
+ },
+ {
+  "slug": "cooked-eggs",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Kuhana jajca",
+   "Cooked eggs",
+   "Gekochte Eier"
+  ],
+  "answer": "Yes. Fully cooked eggs are safe and nutritious for dogs in moderation, as long as they are plain: no oil, butter, salt or seasonings. Hard-boiled or scrambled eggs work well. Too many can lead to weight gain.",
+  "what_to_do": "If your dog ate eggs cooked with butter, salt or seasonings, or a lot of eggs, watch for tummy upset and call your vet if vomiting or diarrhoea is severe or doesn't stop.",
+  "serving": "Fully cooked (hard-boiled or scrambled), plain, without oil, butter, salt, seasonings or other additives; as an occasional treat."
+ },
+ {
+  "slug": "cookies",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Piškoti",
+   "Cookies",
+   "Kekse"
+  ],
+  "answer": "No, it is best not to. Cookies can contain a lot of sugar, which can upset a dog's stomach, and some contain chocolate, raisins or xylitol, which are toxic to dogs. Give treats made for dogs instead.",
+  "what_to_do": "If the cookie contained chocolate, raisins or xylitol, or your dog shows signs of poisoning, get help right away and take your dog to a vet so they can assess and treat it.",
+  "serving": "Instead of people cookies: treats and cookies made especially for dogs, after checking with your vet."
+ },
+ {
+  "slug": "corn-cob",
+  "species": "dog",
+  "level": "dangerous",
+  "names": [
+   "Koruzni storž",
+   "Corn cob",
+   "Maiskolben"
+  ],
+  "answer": "No. Never give a dog corn on the cob. Dogs may swallow pieces or even the whole cob, which can cause choking or a serious intestinal blockage that may need emergency treatment. Plain corn kernels off the cob are a different matter.",
+  "what_to_do": "Contact your vet right away if your dog swallowed a corn cob or part of one, even if it seems fine. Note when it happened and roughly how much was eaten. Don't wait for signs of a blockage.",
+  "serving": null
+ },
+ {
+  "slug": "corn",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Koruzna zrna",
+   "Corn kernels",
+   "Maiskörner"
+  ],
+  "answer": "Yes, dogs can safely eat plain corn kernels removed from the cob, in small amounts as an occasional treat. Skip butter, salt and seasonings, and never give your dog corn on the cob.",
+  "what_to_do": "Offer only plain kernels, cut off the cob, now and then. Before offering corn, make sure your dog doesn't have a corn allergy. Keep corn cobs well out of reach.",
+  "serving": "Plain sweet corn kernels, removed from the cob. No butter, salt or seasonings."
+ },
+ {
+  "slug": "cranberries",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Brusnice",
+   "Cranberries",
+   "Cranberrys"
+  ],
+  "answer": "Yes, in small quantities. Plain fresh, cooked or dried cranberries are not toxic to dogs, but too many can upset the stomach. Avoid cranberry sauce and dried fruit mixes, which may contain sugar, raisins or other harmful ingredients.",
+  "what_to_do": "Feed cranberries in moderation and under the guidance of a vet. Grapes and raisins are very toxic to dogs, so avoid cranberry mixes that contain raisins.",
+  "serving": "Plain fresh, cooked or dried cranberries without added sugar and without raisins; in small quantities."
+ },
+ {
+  "slug": "cucumber",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Kumare",
+   "Cucumber",
+   "Gurke"
+  ],
+  "answer": "Yes. Cucumbers are perfectly safe for dogs and make a low-calorie, crunchy snack. Serve them plain, washed and cut into small pieces, introduce them gradually, and never give pickles.",
+  "what_to_do": "Introduce cucumber gradually and watch your dog when trying something new. Feeding too much, or introducing it too quickly, can cause a mild upset stomach.",
+  "serving": "Wash thoroughly and slice into small, manageable pieces suited to your dog's size and chewing habits; don't give a whole cucumber. Plain cucumbers only."
+ },
+ {
+  "slug": "dates",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Datlji",
+   "Dates",
+   "Datteln"
+  ],
+  "answer": "Yes, dogs can eat dates in moderation, as an occasional treat. Always remove the pit first, because it is a choking hazard, and give small pieces rather than the whole fruit. Dates are high in sugar and fibre, so too many can upset the stomach.",
+  "what_to_do": "Ask your vet before you start giving dates. After your dog has eaten some, watch for vomiting, diarrhoea or constipation.",
+  "serving": "Pit removed, cut into small pieces, as an occasional treat only."
+ },
+ {
+  "slug": "dried-fruit",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Suho sadje",
+   "Dried fruit",
+   "Trockenfrüchte"
+  ],
+  "answer": "It depends on the fruit, and mixes are risky. Raisins, sultanas and currants are dried grapes and are poisonous to dogs, even in very small amounts. Other dried fruits, like figs and peaches, can be high in sugar, and dried dates still contain a pit.",
+  "what_to_do": "If your dog ate raisins, sultanas, currants or a dried fruit mix that may contain them, contact your vet immediately. Don't wait for signs.",
+  "serving": null
+ },
+ {
+  "slug": "edamame",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Edamame",
+   "Edamame",
+   "Edamame"
+  ],
+  "answer": "Yes, in moderation. Plain edamame beans aren't toxic to dogs, and a few fresh beans as a treat won't harm most dogs. Leave out the tough pods, which are a choking hazard, and never share edamame cooked with salt, spices, soy sauce or oil.",
+  "what_to_do": "Because soy is a common allergy, offer only a very small amount at first to test for an allergy. Signs of an allergic reaction, such as itching, coat loss or ear infections, might not appear straight away. Soy can also cause gas or diarrhoea.",
+  "serving": "Plain and fresh beans only, taken out of the pod, with no salt, spices, soy sauce or oil. A few beans as an occasional treat; moderation is key."
+ },
+ {
+  "slug": "eggplant",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Jajčevec",
+   "Eggplant (aubergine)",
+   "Aubergine"
+  ],
+  "answer": "Yes, eggplant is safe for dogs when served in moderation. Remove the stem, wash, peel and cook it, then cut it into tiny, bite-sized pieces. Never give a whole eggplant, and remember that too much can cause digestive upset.",
+  "what_to_do": "Start with a small piece of peeled, cooked eggplant. If your dog develops diarrhoea, vomiting, an upset stomach, abdominal pain, low energy or needs the bathroom more often after eating eggplant, contact your veterinarian.",
+  "serving": "Remove the stem, wash thoroughly to remove pesticides, peel the skin, cut into small, bite-sized pieces and cook before serving. Never an entire eggplant."
+ },
+ {
+  "slug": "energy-drinks",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Energijske pijače",
+   "Energy drinks",
+   "Energydrinks"
+  ],
+  "answer": "No. Energy drinks often contain a lot of caffeine, which is toxic to dogs. Caffeine overstimulates the heart and nervous system, and dogs are more sensitive to it than people. Even lapping up a spilled energy drink can be a problem.",
+  "what_to_do": "Contact your vet or a pet poison helpline as soon as you realise your dog has had caffeine. Note what it was (drink, shot, pouch or tablet) and roughly how much. Don't wait for signs: early treatment matters.",
+  "serving": null
+ },
+ {
+  "slug": "fatty-meat",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Mastno meso",
+   "Fatty meat",
+   "Fettes Fleisch"
+  ],
+  "answer": "Not recommended. Fatty meat, poultry skin and gristle are not toxic, but they can cause vomiting and diarrhoea or trigger pancreatitis, a painful and sometimes severe inflammation. Some breeds, such as Miniature Schnauzers, are more prone to it.",
+  "what_to_do": "If your dog ate a lot of fatty food, or shows vomiting, tummy pain or tiredness in the following days, contact your vet. Note what was eaten and roughly how much. Signs of pancreatitis can be delayed by a few days.",
+  "serving": "If you share meat, choose plain, lean, cooked meat without skin, fat or seasoning, and no bones."
+ },
+ {
+  "slug": "figs",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Fige",
+   "Figs",
+   "Feigen"
+  ],
+  "answer": "Yes, fresh figs are generally safe for dogs when prepared properly, but only as an occasional treat. Offer just the soft inside, in small pieces, and never let your dog eat fig leaves, bark or branches. Dried figs are too sugary.",
+  "what_to_do": "If your dog eats any part of the fig plant, get veterinary care right away. If your dog eats several figs and its symptoms don't improve, or it starts to vomit, contact your vet.",
+  "serving": "Only the soft inside of a fresh fig, with all plant material removed, cut into small pieces. Start with a tiny piece and watch for stomach upset or an allergic reaction."
+ },
+ {
+  "slug": "fish-oil",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Ribje olje",
+   "Fish oil",
+   "Fischöl"
+  ],
+  "answer": "Only if your vet recommends it. Fish oil is a supplement, not a snack, and vets advise always talking to your veterinarian before giving your dog any supplements. It can cause side effects such as diarrhoea, vomiting, gas and fishy breath.",
+  "what_to_do": "Talk to your vet before starting fish oil or any other supplement. If your dog has a serious reaction, stop giving fish oil and contact your vet immediately. Keep the container out of reach of children and pets.",
+  "serving": null
+ },
+ {
+  "slug": "french-fries",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Pomfrit",
+   "French fries",
+   "Pommes frites"
+  ],
+  "answer": "Not recommended. French fries are far too high in calories for dogs and can lead to obesity, and too much salty food is not good for them. A dropped fry is unlikely to cause salt poisoning, and plain cooked potato is fine in small amounts instead.",
+  "what_to_do": "A fry or two usually needs nothing more than fresh drinking water. If you think your dog has eaten too much salty food, contact your vet straight away.",
+  "serving": null
+ },
+ {
+  "slug": "fruit-pits",
+  "species": "dog",
+  "level": "dangerous",
+  "names": [
+   "Koščice sadja",
+   "Fruit pits and stones",
+   "Obstkerne"
+  ],
+  "answer": "No. Pits and stones of fruits like cherries, peaches and nectarines should never be given to dogs. They can break teeth, cause choking or block the gut, and they contain a small amount of cyanide. Always remove pits and seeds before sharing fruit.",
+  "what_to_do": "Call your vet right away if your dog breaks open a pit. If your dog swallowed a pit and shows any of these signs, call your vet.",
+  "serving": null
+ },
+ {
+  "slug": "garlic",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Česen",
+   "Garlic",
+   "Knoblauch"
+  ],
+  "answer": "No. Garlic is toxic to dogs and is about 3 to 5 times more toxic than onion. Raw, cooked, dried and powdered garlic can all damage red blood cells and cause anaemia. Signs often appear only a few days after eating it.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away. Note what was eaten (garlic) and roughly how much. Don't wait for signs: damage to the blood usually shows only a few days later.",
+  "serving": null
+ },
+ {
+  "slug": "ginger",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Ingver",
+   "Ginger",
+   "Ingwer"
+  ],
+  "answer": "Yes, in small amounts ginger is safe for dogs. Give it only in moderation, because large amounts can cause gas and nausea. Skip ginger biscuits and pickled ginger.",
+  "what_to_do": "If you want to add ginger to your dog's diet as a health measure, talk to your vet first, especially if your dog takes medication.",
+  "serving": "Fresh, powdered ginger and ginger juice are all fine in small amounts. Peel fresh ginger thoroughly and mince it finely. Don't give ginger biscuits (high in sugar, sometimes macadamia nuts) or pickled ginger (salt, sometimes xylitol)."
+ },
+ {
+  "slug": "goat-milk",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Kozje mleko",
+   "Goat's milk",
+   "Ziegenmilch"
+  ],
+  "answer": "Only a little, now and then. Goat's milk can be an occasional reward, but it has almost as much lactose as cow's milk and can still upset a dog's stomach. Dogs on a good, balanced diet don't need it. Don't give raw goat's milk.",
+  "what_to_do": "Stop the goat's milk if your dog gets loose stools, gas, vomiting, tummy pain or diarrhoea, and make sure fresh water is always available. Before adding goat's milk to your dog's diet, discuss it with your vet first.",
+  "serving": "Never raw. Offer it only as an occasional reward, never instead of fresh water or a balanced dog food."
+ },
+ {
+  "slug": "grapefruit",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Grenivka",
+   "Grapefruit",
+   "Grapefruit"
+  ],
+  "answer": "No, it's best not to feed grapefruit to dogs. The flesh isn't toxic, but its high citric acid can upset a dog's stomach, and the skin and rind are toxic to dogs because of their essential oils.",
+  "what_to_do": "If your dog ate grapefruit skin or rind, call your vet or an emergency vet clinic right away. If it ate a large amount of the flesh, contact your vet too.",
+  "serving": null
+ },
+ {
+  "slug": "grapes",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Grozdje",
+   "Grapes",
+   "Weintrauben"
+  ],
+  "answer": "No. Dogs should never eat grapes. Grapes can cause kidney failure in dogs, and even a small amount can make a dog seriously ill. There is no way to predict which dogs will be affected, so any grape is a reason to call the vet.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away, even if your dog ate only one or two grapes. Note how many were eaten and when. Don't wait for signs: the sooner a dog is treated, the better the outlook.",
+  "serving": null
+ },
+ {
+  "slug": "gravy",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Mesna omaka",
+   "Gravy",
+   "Bratensoße"
+  ],
+  "answer": "No, it's best to keep gravy away from dogs. Gravy is a fatty food that can upset a dog's stomach and can lead to pancreatitis. Gravy made from stock cubes is high in salt, and onion gravy contains onion, which dogs should not eat.",
+  "what_to_do": "If your dog ate gravy or other fatty food and shows vomiting, tummy pain or tiredness in the following days, contact your vet. Signs can be delayed by a few days. If the gravy contained onions or garlic, contact your vet promptly.",
+  "serving": null
+ },
+ {
+  "slug": "green-beans",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Stročji fižol",
+   "Green beans",
+   "Grüne Bohnen"
+  ],
+  "answer": "Yes. Plain green beans, raw or cooked, are safe for most dogs in moderation and make a low-calorie treat. Never give green beans with added salt, butter, garlic or other seasonings.",
+  "what_to_do": "Ask your vet before giving your dog green beans. Never give green beans cooked with garlic or garlic salt.",
+  "serving": "Serve them raw, or boiled in water or steamed, but keep them plain. Avoid canned green beans and any prepared with butter, garlic, garlic salt or other seasonings."
+ },
+ {
+  "slug": "gum",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Žvečilni gumi",
+   "Chewing gum",
+   "Kaugummi"
+  ],
+  "answer": "No. Chewing gum is not for dogs. Sugar-free gum almost always contains xylitol, which is as dangerous to dogs as chocolate: it can cause a rapid drop in blood sugar, seizures and liver failure. If your dog eats gum, take it to the vet immediately.",
+  "what_to_do": "Take your dog to the vet immediately and call a pet poison helpline for advice. Don't give your dog anything by mouth unless your vet tells you to.",
+  "serving": null
+ },
+ {
+  "slug": "ham",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Šunka",
+   "Ham",
+   "Schinken"
+  ],
+  "answer": "Not recommended. Ham isn't toxic to dogs, but it is high in fat and sodium. Store-bought ham contains a lot of salt, and too much fat can lead to pancreatitis and other digestive upsets. A healthier dog treat is the better choice.",
+  "what_to_do": "If your dog ate a lot of fatty food, or shows vomiting, tummy pain or tiredness in the following days, contact your vet. Note what was eaten and roughly how much. Signs of pancreatitis can be delayed by a few days.",
+  "serving": null
+ },
+ {
+  "slug": "hazelnuts",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Lešniki",
+   "Hazelnuts",
+   "Haselnüsse"
+  ],
+  "answer": "No, it is best not to. Hazelnuts aren't toxic, but their very hard shells can cause choking and blockages, and like other nuts they are high in fat, which can upset a dog's stomach and may lead to pancreatitis.",
+  "what_to_do": "After a nut or two, watch for vomiting, diarrhoea or belly pain. Call your vet if your dog swallowed shells, ate a lot of nuts or nuts that were mouldy, seems to be choking, or shows any of these signs.",
+  "serving": null
+ },
+ {
+  "slug": "herbs-parsley",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Peteršilj",
+   "Parsley",
+   "Petersilie"
+  ],
+  "answer": "Only a small sprinkle of curly parsley, occasionally. The ASPCA lists parsley as toxic to dogs, because large amounts can make the skin sensitive to sunlight. Curly parsley is the safest option; spring parsley can be toxic, and Italian parsley can be toxic in large quantities.",
+  "what_to_do": "If you give your dog parsley, monitor them closely for any unusual symptoms. If symptoms appear or get worse, contact your veterinarian promptly.",
+  "serving": "If at all, only a small sprinkle of curly parsley as a garnish, given occasionally. Never large amounts."
+ },
+ {
+  "slug": "honey",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Med",
+   "Honey",
+   "Honig"
+  ],
+  "answer": "Yes, in small amounts. Honey is generally fine for healthy adult dogs in small quantities, but it is mostly sugar, so there is little reason to give it regularly. Don't give raw honey to puppies or dogs with weak immune systems, or any honey to diabetic dogs.",
+  "what_to_do": "Small amounts of honey are generally fine for a healthy adult dog. If your dog has a health condition such as diabetes, or you are unsure how much is okay, talk to your vet.",
+  "serving": "A little now and then, for healthy adult dogs only; less is more, especially for small breeds. Ask your vet how much is okay, and consider brushing your dog's teeth afterwards."
+ },
+ {
+  "slug": "honeydew",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Medena melona",
+   "Honeydew melon",
+   "Honigmelone"
+  ],
+  "answer": "Yes, sparingly. Honeydew is not toxic to dogs, but it is high in sugar, so give only a little as an occasional treat, and ask your vet first if your dog has diabetes. Remove the rind and seeds.",
+  "what_to_do": "Talk to your vet before adding honeydew to your dog's diet, especially if your dog has diabetes.",
+  "serving": "Only the flesh, without the rind and seeds, cut into small cubes; it can also be pureed and frozen as a treat."
+ },
+ {
+  "slug": "hot-dogs",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Hrenovke",
+   "Hot dogs",
+   "Hot Dogs"
+  ],
+  "answer": "No, hot dogs aren't a good choice for dogs. They are very salty and often contain sodium nitrate and seasonings such as garlic and onion powder, which can be toxic to dogs. Hot dogs can also be a choking hazard.",
+  "what_to_do": "After eating a hot dog, your dog may get a tummy ache or diarrhoea, which should pass within a day. Call your vet if the diarrhoea doesn't stop or your dog is vomiting as well, as this can lead to serious dehydration.",
+  "serving": null
+ },
+ {
+  "slug": "ice-cream",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Sladoled",
+   "Ice cream",
+   "Eis"
+  ],
+  "answer": "No, it is best not to. Ice cream is full of lactose, fat and sugar, which can upset a dog's tummy, and some flavours contain chocolate or the sweetener xylitol, which are toxic to dogs.",
+  "what_to_do": "A lick of plain vanilla ice cream usually only needs watching for tummy upset. If the ice cream contained chocolate or xylitol, contact your vet or a pet poison helpline right away, note what and how much was eaten, and don't wait for signs.",
+  "serving": "Instead of ice cream: a little frozen plain fat-free yogurt, if your dog tolerates it."
+ },
+ {
+  "slug": "juice",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Sadni sok",
+   "Fruit juice",
+   "Fruchtsaft"
+  ],
+  "answer": "It's best not to. Whole fruit is a better snack than juice. Orange juice, for example, isn't toxic but has concentrated sugars and none of the fruit's fibre. Lemon juice is high in citric acid, which is toxic to dogs, and sugar-free drinks may contain xylitol.",
+  "what_to_do": "Offer fresh water instead and watch your dog for any signs of digestive upset. If the drink was sugar-free or may contain xylitol, see our xylitol page straight away. If your dog had grape juice, see our grapes page.",
+  "serving": null
+ },
+ {
+  "slug": "kale",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Listnati ohrovt",
+   "Kale",
+   "Grünkohl"
+  ],
+  "answer": "Better not as a regular treat. A little kale now and then is unlikely to harm most dogs, but some vets caution against it: kale contains calcium oxalate, linked to kidney and bladder stones, and isothiocyanates, which can irritate the stomach.",
+  "what_to_do": "If your dog ate kale, watch closely for tummy upset or signs of kidney and bladder stones. Contact your vet if you notice vomiting, diarrhoea, difficulty urinating or any change in urination habits.",
+  "serving": null
+ },
+ {
+  "slug": "kefir",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Kefir",
+   "Kefir",
+   "Kefir"
+  ],
+  "answer": "Only a little, and ask your vet first. The AKC lists yogurt or kefir with live cultures among the foods a vet may suggest to boost beneficial bacteria, but many dogs have trouble digesting lactose. Never give kefir with xylitol or other artificial sweeteners.",
+  "what_to_do": "As with yogurt, offer a small amount at first and see how your dog reacts. If your dog gets loose stools, gas, vomiting or diarrhoea, stop the kefir. Ask your vet whether probiotic foods suit your dog.",
+  "serving": "Choose plain kefir and read the label carefully to avoid all artificial sweeteners, especially xylitol. Start with a small amount."
+ },
+ {
+  "slug": "ketchup",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Kečap",
+   "Ketchup",
+   "Ketchup"
+  ],
+  "answer": "No, it's best not to share ketchup with your dog. Ketchup itself is not toxic, but it usually contains garlic and onions, sugar and salt, and sometimes xylitol, which is toxic to dogs.",
+  "what_to_do": "Some ketchup contains xylitol, which is toxic to dogs. If your dog ate ketchup with xylitol, follow the advice on our xylitol page.",
+  "serving": null
+ },
+ {
+  "slug": "kiwi",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Kivi",
+   "Kiwi",
+   "Kiwi"
+  ],
+  "answer": "Yes, dogs can have small amounts of kiwi as an occasional treat. Peel it and cut it into small pieces or slices, and never give a whole kiwi, because it can be a choking hazard.",
+  "what_to_do": "Feed only a little at a time. Too much kiwi can cause digestive issues such as diarrhoea, and kiwi should never replace a complete and balanced dog food.",
+  "serving": "Peeled and cut into small pieces or slices; a little at a time, as an occasional treat."
+ },
+ {
+  "slug": "lactose-free-milk",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Mleko brez laktoze",
+   "Lactose-free milk",
+   "Laktosefreie Milch"
+  ],
+  "answer": "Only a little, and it isn't needed. Some dogs may tolerate small amounts of lactose-free milk, but dogs on a good, balanced diet don't need it, and it can still upset the stomach of dogs allergic to milk protein.",
+  "what_to_do": "If your dog gets diarrhoea, vomiting, gas or bloating after milk and it doesn't go away, contact your vet.",
+  "serving": "Start with a small amount, ideally a lactose-free milk made for dogs, and watch for tummy upset."
+ },
+ {
+  "slug": "lamb",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Jagnjetina",
+   "Lamb",
+   "Lammfleisch"
+  ],
+  "answer": "Yes, a little plain cooked lamb meat with no bones is fine for a healthy dog without a food allergy. Never give cooked lamb bones, which become brittle and splinter, and avoid fatty or salty pieces and onion gravy.",
+  "what_to_do": "If your dog ate fatty lamb scraps, watch for vomiting, diarrhoea or belly pain and call your vet if they appear. If it ate cooked bones or lamb with onion gravy, call your vet straight away and don't try to make your dog sick.",
+  "serving": "A little plain cooked lamb meat, no bones, no fatty or salty bits, no gravy."
+ },
+ {
+  "slug": "leek",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Por",
+   "Leek",
+   "Lauch"
+  ],
+  "answer": "No. Leek is an allium, like onion and garlic, and it is toxic to dogs. All parts of the plant are harmful, even when cooked or dried. It can damage red blood cells, and signs often take a few days to appear.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away. Note what was eaten (leek) and roughly how much. Don't wait for signs: damage to the blood usually shows only a few days later.",
+  "serving": null
+ },
+ {
+  "slug": "lemons",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Limone",
+   "Lemons",
+   "Zitronen"
+  ],
+  "answer": "No, lemons are not something to feed your dog. The flesh isn't toxic, but lemon juice is very acidic and the rind contains psoralen, which is toxic to dogs. If your dog ate a whole lemon or a rind, contact your vet right away.",
+  "what_to_do": "If your dog has eaten a whole lemon or a rind, contact your vet right away. Keep lemonade and lemon sweets away from your dog too, because of the sugar.",
+  "serving": null
+ },
+ {
+  "slug": "lentils",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Leča",
+   "Lentils",
+   "Linsen"
+  ],
+  "answer": "Yes, if they are cooked. Lentils are a pulse, like beans, and dogs can have legumes that have been soaked first and then cooked. Some dogs find legumes hard to digest, so introduce cooked lentils slowly.",
+  "what_to_do": "Start with a little well-cooked lentil and introduce it slowly, because some dogs have trouble digesting legumes.",
+  "serving": "Well cooked (dried lentils soaked first, then cooked), introduced slowly."
+ },
+ {
+  "slug": "lettuce",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Zelena solata",
+   "Lettuce",
+   "Kopfsalat"
+  ],
+  "answer": "Yes, plain lettuce is generally safe for dogs in moderation. Romaine, iceberg and arugula are non-toxic. Wash it well and chop it up, and don't share your leftover salad, which often contains onions.",
+  "what_to_do": "Keep it to a plain piece now and then: too much can cause diarrhoea. Don't share leftover salad, as salads often include onions, which are toxic to dogs.",
+  "serving": "A plain, thoroughly washed piece from time to time, chopped up rather than as a whole leaf. Never from a mixed salad."
+ },
+ {
+  "slug": "limes",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Limete",
+   "Limes",
+   "Limetten"
+  ],
+  "answer": "No, it's best not to feed limes to dogs. The fruit itself is not toxic, but lime rinds and their oils are dangerous for dogs, and the acid can upset the stomach. Most dogs dislike the taste and smell anyway.",
+  "what_to_do": "If your dog ate a lot of limes, watch for these signs and contact your vet right away. Throw away rinds where your dog can't reach them, and don't encourage it to play with fallen limes.",
+  "serving": null
+ },
+ {
+  "slug": "liver",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Jetra",
+   "Liver",
+   "Leber"
+  ],
+  "answer": "Not as a regular food, and not raw. Vitamin A poisoning in pets most often happens when they are fed raw liver or vitamin A-rich supplements, and raw liver carries the germ risks of all raw meat. Ask your vet before adding liver to your dog's diet.",
+  "what_to_do": "If your dog ate a large amount of liver at once, or has been fed liver often and has a poor coat or dry skin, call your vet. A balanced commercial diet or a vet-formulated home diet avoids the problem.",
+  "serving": null
+ },
+ {
+  "slug": "macadamia-nuts",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Makadamijini oreščki",
+   "Macadamia nuts",
+   "Macadamianüsse"
+  ],
+  "answer": "No. Macadamia nuts are toxic to dogs, and dogs are the only species known to get ill from them. Even a small amount can cause weakness, vomiting, trembling and a high temperature. Their high fat content can also trigger pancreatitis.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away. Note how many nuts were eaten, and whether they were coated in chocolate or mixed with other foods. Don't wait for signs.",
+  "serving": null
+ },
+ {
+  "slug": "mandarins",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Mandarine",
+   "Mandarins",
+   "Mandarinen"
+  ],
+  "answer": "Yes, mandarins aren't toxic to dogs and can be given in small amounts, much like oranges. Remove the peel and any seeds first, and keep portions small, because mandarins contain natural sugars.",
+  "what_to_do": "Don't give your dog the peel: as with oranges, it is hard to digest and can raise the risk of a blockage in the gut, which in some cases needs veterinary help.",
+  "serving": "Peeled, without seeds, in small pieces; small portions as an occasional treat."
+ },
+ {
+  "slug": "mango",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Mango",
+   "Mango",
+   "Mango"
+  ],
+  "answer": "Yes, dogs can eat mango in moderation, as long as it is properly prepared: peel it and remove the pit. Mango is high in sugar, so keep it an occasional treat, especially for dogs who struggle with their weight.",
+  "what_to_do": "If you have questions or concerns about feeding your dog mango, ask your vet.",
+  "serving": "Peeled, with the pit removed, cut into small pieces; as an occasional treat."
+ },
+ {
+  "slug": "marshmallows",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Penasti bonboni (marshmallow)",
+   "Marshmallows",
+   "Marshmallows"
+  ],
+  "answer": "No. Not all marshmallows are toxic to dogs, but they are not good for them: they are made from sugar, corn syrup and gelatin and have little or no nutritional value. Some contain xylitol, which is toxic to dogs.",
+  "what_to_do": "Call your vet right away if your dog ate several marshmallows, or any marshmallow that may contain xylitol.",
+  "serving": "Instead of marshmallows: good-quality dog treats or healthier snacks such as carrots, green vegetables or blueberries."
+ },
+ {
+  "slug": "milk",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Mleko",
+   "Milk",
+   "Milch"
+  ],
+  "answer": "Yes, but only a little. Milk is a safe treat in small quantities, but many dogs are lactose intolerant and get diarrhoea, gas or vomiting from it. Milk is also high in fat and natural sugars.",
+  "what_to_do": "If your dog gets loose stools, gas, vomiting or tummy pain after milk, stop giving it. Contact your vet if you are worried.",
+  "serving": "Only a small amount of plain milk now and then, and none if your dog's tummy reacts."
+ },
+ {
+  "slug": "mint",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Meta",
+   "Mint",
+   "Minze"
+  ],
+  "answer": "No, mint is best kept away from dogs. The ASPCA lists garden mint as toxic to dogs because of its essential oils, which can cause vomiting and diarrhoea when a lot is eaten. Mint gum, candy and toothpaste can also be dangerous, as they may contain xylitol.",
+  "what_to_do": "If your dog ate a mint product such as gum, candy or toothpaste that may contain xylitol, seek veterinary care right away. In a poisoning emergency, contact your vet or a pet poison helpline.",
+  "serving": null
+ },
+ {
+  "slug": "mushrooms-store",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Kupljene gobe",
+   "Store-bought mushrooms",
+   "Pilze aus dem Laden"
+  ],
+  "answer": "Plain mushrooms sold in large grocery stores may be generally safe for dogs. Still, dogs don't need mushrooms, and dishes with mushrooms are best avoided, so a carrot stick or a slice of apple is a better treat.",
+  "what_to_do": "If you do share, give only plain store-bought mushrooms. Never let your dog eat mushrooms found outside; if that happens, contact your vet, an animal poison centre or an emergency vet hospital immediately.",
+  "serving": "Plain only, from a large grocery store. No oil, butter, seasoning, garlic or onion, and no mushroom dishes."
+ },
+ {
+  "slug": "mustard",
+  "species": "dog",
+  "level": "dangerous",
+  "names": [
+   "Gorčica",
+   "Mustard",
+   "Senf"
+  ],
+  "answer": "No, you should never give your dog mustard. Mustard seeds contain compounds that can inflame a dog's stomach and intestines, and mustard can cause vomiting. A small lick off your plate is unlikely to cause a problem, but a large amount could be serious.",
+  "what_to_do": "A small lick is unlikely to cause a problem. If your dog ate a lot of mustard, or you notice signs such as vomiting, drooling or tummy pain, contact your vet as soon as possible.",
+  "serving": null
+ },
+ {
+  "slug": "nut-butters",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Oreščkova masla",
+   "Nut butters",
+   "Nussmus"
+  ],
+  "answer": "Almond butter, yes, in small amounts, if it contains no xylitol. Many almond butters contain salt and sweeteners like xylitol, which is toxic to dogs, so always check the label. Not all nuts are safe: macadamia nuts are very toxic to dogs.",
+  "what_to_do": "If you think your dog ate a nut butter containing xylitol, call your vet, an emergency clinic or an animal poison control centre right away.",
+  "serving": "A small amount of almond butter whose label lists no xylitol; as an occasional treat."
+ },
+ {
+  "slug": "nutmeg",
+  "species": "dog",
+  "level": "dangerous",
+  "names": [
+   "Muškatni orešček",
+   "Nutmeg",
+   "Muskatnuss"
+  ],
+  "answer": "No, keep nutmeg away from your dog. It contains a toxin called myristicin. The small amount used in baked goods is generally safe, but a large amount of nutmeg can cause hallucinations, disorientation and a fast heart rate.",
+  "what_to_do": "A little nutmeg in a baked treat is very unlikely to cause serious problems. If your dog ate a large amount of nutmeg by accident, call your vet for advice.",
+  "serving": null
+ },
+ {
+  "slug": "oatmeal",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Ovseni kosmiči",
+   "Oatmeal",
+   "Haferbrei"
+  ],
+  "answer": "Yes, in small amounts. Plain oatmeal, cooked with water rather than milk, is fine for dogs. Never give flavoured or instant oatmeal, and leave out salt, butter, chocolate and raisins.",
+  "what_to_do": "Introduce it gradually and watch how your dog handles it. If your dog seems to react badly, contact your vet straight away.",
+  "serving": "Plain, cooked oatmeal made with water, not milk, and not too much at once. Not raw, not instant, and no sugar, salt, butter, chocolate, raisins or flavourings."
+ },
+ {
+  "slug": "olives",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Olive",
+   "Olives",
+   "Oliven"
+  ],
+  "answer": "Yes, in moderation, if they are plain, unsalted and pitted. Olives aren't toxic to dogs, but the pits can cause choking or a blockage, and canned or pickled olives often contain too much sodium.",
+  "what_to_do": "If your dog eats a lot of olives, especially with the pits, contact your vet for advice.",
+  "serving": "Only plain, unsalted, pitted olives, in small quantities. Avoid canned or pickled olives and olives with garlic, seasonings, oils or alcohol."
+ },
+ {
+  "slug": "onion",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Čebula",
+   "Onion",
+   "Zwiebeln"
+  ],
+  "answer": "No. Onion is toxic to dogs in every form: raw, cooked, dried or powdered. It damages red blood cells and can cause anaemia, with signs often appearing only days later. Powders and soup mixes count too.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away. Note what was eaten (onion) and roughly how much. Don't wait for signs: damage to the blood usually shows only a few days later.",
+  "serving": null
+ },
+ {
+  "slug": "oranges",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Pomaranče",
+   "Oranges",
+   "Orangen"
+  ],
+  "answer": "Yes, dogs can eat the flesh of an orange in limited amounts, without the peel and seeds. Oranges are high in natural sugar, so keep them an occasional treat; many dogs dislike the strong citrus smell anyway.",
+  "what_to_do": "Don't give your dog the peel: it is hard to digest and can raise the risk of a blockage in the gut, which in some cases needs veterinary help.",
+  "serving": "Only the flesh, without the peel and seeds, cut into small pieces; as an occasional treat."
+ },
+ {
+  "slug": "papaya",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Papaja",
+   "Papaya",
+   "Papaya"
+  ],
+  "answer": "Yes, dogs can eat small amounts of fresh papaya, as long as the seeds and the skin are removed first. Papaya is naturally high in sugar, so keep it an occasional treat.",
+  "what_to_do": "Talk to your vet before adding papaya to your dog's diet, especially if your dog has a health condition such as diabetes.",
+  "serving": "Fresh, not dried: cut in half, scoop out the seeds, remove the skin and cut the flesh into small, bite-sized cubes."
+ },
+ {
+  "slug": "pasta",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Testenine",
+   "Pasta",
+   "Pasta"
+  ],
+  "answer": "Yes, plain cooked pasta is fine in small amounts, and vets even use it in a bland diet when a dog is sick. Skip the sauce: onion and garlic are common in cooking and are toxic to dogs, even cooked.",
+  "what_to_do": "Plain pasta usually needs nothing more. If your dog ate pasta with a sauce that may contain onion or garlic, don't wait to see — contact your vet. Ask your vet before offering a food your dog hasn't tried.",
+  "serving": "Plain cooked pasta or noodles, in moderation, with no sauce, onion, garlic or seasoning."
+ },
+ {
+  "slug": "peaches",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Breskve",
+   "Peaches",
+   "Pfirsiche"
+  ],
+  "answer": "Not recommended. Some vets allow fresh peach flesh in small cubes with the stem and pit removed, but the pit is a real danger: it can cause choking or a gut blockage and contains a form of cyanide.",
+  "what_to_do": "If your dog swallowed or chewed a peach pit, contact your vet for advice right away. Note when it happened and how many pits were eaten.",
+  "serving": "Fresh flesh only, in small cubes, with the stem and pit removed. Skip canned and dried peaches."
+ },
+ {
+  "slug": "peanut-butter",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Arašidovo maslo",
+   "Peanut butter",
+   "Erdnussbutter"
+  ],
+  "answer": "Yes, in small amounts, if it contains no xylitol. Most peanut butter is safe for dogs, but some brands use xylitol, a sweetener that is toxic to dogs, so always check the label. Unsalted peanut butter is best.",
+  "what_to_do": "If the peanut butter contained xylitol, contact your vet, an emergency clinic or a pet poison helpline right away, note how much was eaten, and don't wait for signs.",
+  "serving": "A small amount of unsalted peanut butter whose label lists no xylitol; as a treat, not a daily food."
+ },
+ {
+  "slug": "peanuts",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Arašidi",
+   "Peanuts",
+   "Erdnüsse"
+  ],
+  "answer": "Yes, a few plain peanuts now and then: unsalted, unflavoured, dry-roasted or raw, with the shells removed. Salted, honey-roasted or flavoured peanuts are not suitable, and peanuts are fatty, so keep it to a few.",
+  "what_to_do": "If your dog ate a lot of peanuts, salted peanuts or shells, watch for vomiting, diarrhoea or belly pain, and call your vet if these appear or your dog seems to be choking.",
+  "serving": "Only a few, plain: dry-roasted or raw, unsalted, unseasoned, uncoated, shells removed — not every day."
+ },
+ {
+  "slug": "pears",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Hruške",
+   "Pears",
+   "Birnen"
+  ],
+  "answer": "Yes, dogs can eat pears in moderation. Remove the core and seeds, cut the fruit into bite-sized pieces and skip canned pears in sugary syrup. Too many pears can upset a dog's stomach.",
+  "what_to_do": "The first time you give pears, watch for signs of stomach upset, and contact your vet if you have any concerns.",
+  "serving": "Fresh, ripe pear without the core and seeds, cut into bite-sized pieces; watch your dog while it eats. As an occasional snack."
+ },
+ {
+  "slug": "peas",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Grah",
+   "Peas",
+   "Erbsen"
+  ],
+  "answer": "Yes, as an occasional treat. Green peas, including snow peas, sugar snap peas and garden peas, are not toxic to dogs. Give them fresh or frozen, but not canned, because canned peas usually contain a lot of added sodium.",
+  "what_to_do": "As with any new food, watch your dog for reactions such as diarrhoea or vomiting.",
+  "serving": "Fresh, frozen or thawed peas only, never canned. Always shell garden peas, and be careful with pods, which can cause choking."
+ },
+ {
+  "slug": "pecans",
+  "species": "dog",
+  "level": "dangerous",
+  "names": [
+   "Pekan orehi",
+   "Pecans",
+   "Pekannüsse"
+  ],
+  "answer": "No. Pecans aren't good for dogs: even a small number can make a dog very sick. They contain juglone, can carry toxic mould, are fatty, and their hard shells can cause choking or blockages. Call your vet if your dog eats any.",
+  "what_to_do": "Contact your vet right away, even if your dog ate only a few pecans. Note how many were eaten and whether they were old or mouldy, and don't wait for signs.",
+  "serving": null
+ },
+ {
+  "slug": "peppers",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Paprika",
+   "Bell peppers",
+   "Paprika"
+  ],
+  "answer": "Yes, bell peppers are safe for most dogs in moderation. They are non-toxic, and green, yellow, orange and red peppers are all fine when served plain. Remove the seeds and stem, and never give spicy peppers.",
+  "what_to_do": "Introduce bell pepper gradually so you can see whether it agrees with your dog's digestion, and don't overdo it. Never give peppers mixed with onions or garlic, as those are toxic to dogs.",
+  "serving": "Plain, raw or cooked, with the seeds and stem removed. Steaming or pureeing makes it easier to eat. No salt, seasonings or other ingredients."
+ },
+ {
+  "slug": "persimmon",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Kaki",
+   "Persimmon",
+   "Kaki"
+  ],
+  "answer": "Yes, in limited amounts. Persimmon flesh is safe for dogs, but remove the seeds first: they can cause choking and a bowel blockage, especially in small dogs. Persimmon can have a laxative effect and may cause diarrhoea and vomiting.",
+  "what_to_do": "If your dog shows vomiting, belly pain, dehydration or loss of appetite after eating persimmon, get veterinary help right away.",
+  "serving": "Rinse the fruit, remove the seeds and cut it into small, bite-sized slices. In moderation only."
+ },
+ {
+  "slug": "pineapple",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Ananas",
+   "Pineapple",
+   "Ananas"
+  ],
+  "answer": "Yes, raw pineapple in small amounts is a good snack for dogs, as long as the spiny skin, the crown and the hard core are removed. Avoid canned pineapple, because the syrup has too much sugar.",
+  "what_to_do": "If your dog gets diarrhoea or an upset stomach after eating pineapple, pineapple may not be the right snack for it.",
+  "serving": "Fresh and peeled, without the crown and core, cut into bite-sized pieces; frozen pieces of fresh pineapple make a summer treat."
+ },
+ {
+  "slug": "pistachios",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Pistacije",
+   "Pistachios",
+   "Pistazien"
+  ],
+  "answer": "No, it is best to avoid them. Pistachios are not toxic in themselves, but they are fatty and usually salty, can upset the stomach or lead to pancreatitis, and nuts or shells can cause choking. They can also grow harmful mould.",
+  "what_to_do": "If your dog ate a few pistachios, watch for vomiting, diarrhoea or belly pain. Call your vet if your dog ate a lot of them or their shells, seems to be choking, or shows weakness, tiredness or any of these signs.",
+  "serving": null
+ },
+ {
+  "slug": "pizza",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Pica",
+   "Pizza",
+   "Pizza"
+  ],
+  "answer": "No, it's best not to share pizza. It can upset a dog's stomach and even lead to pancreatitis, toppings can contain garlic or onion, which damage red blood cells, and the crust is far too high in calories. Raw pizza dough is risky too.",
+  "what_to_do": "If your dog got into pizza, contact your vet. If the toppings may have contained garlic or onion, don't wait to see. If your dog ate raw pizza dough, contact your vet too.",
+  "serving": null
+ },
+ {
+  "slug": "plums",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Slive",
+   "Plums",
+   "Pflaumen"
+  ],
+  "answer": "Not recommended. A little plum flesh with the pit removed is not the main worry, but plum pits are toxic to dogs and can cause choking or an intestinal blockage. The stems, leaves and seeds of the plum plant contain cyanide.",
+  "what_to_do": "If your dog ate a plum pit, contact your vet right away. Note when it happened and how many pits were eaten.",
+  "serving": "If you share any, give only a little fresh flesh with the pit and stem removed. Skip prunes. Check with your vet first."
+ },
+ {
+  "slug": "pomegranate",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Granatno jabolko",
+   "Pomegranate",
+   "Granatapfel"
+  ],
+  "answer": "Not recommended. Pomegranates aren't toxic to dogs, but that doesn't make the fruit safe: the seeds can cause stomach trouble and a digestive tract blockage, and pieces of rind and stem can cause an obstruction. It's safer not to give fresh pomegranate.",
+  "what_to_do": "If your dog gets into pomegranate seeds, contact your vet right away.",
+  "serving": null
+ },
+ {
+  "slug": "popcorn",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Pokovka",
+   "Popcorn",
+   "Popcorn"
+  ],
+  "answer": "Yes, plain air-popped popcorn is generally safe for dogs in small amounts as an occasional treat. Skip butter, salt, oil and flavourings, and keep unpopped kernels away from your dog.",
+  "what_to_do": "A few dropped pieces of buttered popcorn probably won't cause harm. Call your vet if your dog eats a large amount or shows vomiting, diarrhoea or lethargy afterwards.",
+  "serving": "Plain, air-popped pieces only, now and then. No butter, salt, oil, caramel or candy coating, cheese or seasoning, and no unpopped kernels."
+ },
+ {
+  "slug": "pork",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Svinjina",
+   "Pork",
+   "Schweinefleisch"
+  ],
+  "answer": "Not as a regular treat. Some vet sources allow a little plain, fully cooked lean pork, but pork is fatty and hard for dogs to digest, and fatty foods can trigger pancreatitis. Raw pork, cooked bones, ham and bacon are not suitable.",
+  "what_to_do": "If your dog ate fatty or seasoned pork, watch for vomiting, diarrhoea or belly pain over the next few days and call your vet as soon as possible if they appear. If it ate raw pork, cooked bones or food with onion or garlic, call your vet straight away.",
+  "serving": "If you share at all: a small piece of plain, fully cooked lean pork, fat trimmed, boneless, unseasoned."
+ },
+ {
+  "slug": "potatoes-cooked",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Kuhan krompir",
+   "Cooked potatoes",
+   "Gekochte Kartoffeln"
+  ],
+  "answer": "Yes, dogs can eat cooked potatoes in moderation when they are served plain. Boiled or baked potato without butter, milk, salt or seasonings is fine in small amounts, as long as it is soft and not green.",
+  "what_to_do": "Keep cooked potato as an occasional treat in small amounts. Never give raw potato or potato with green spots, and skip potato dishes made with butter, milk, salt or spices.",
+  "serving": "Plain boiled or baked, cooked until soft enough to mash so your dog doesn't choke. No butter, milk, salt or seasonings. Skins are okay if they are not green."
+ },
+ {
+  "slug": "potatoes-raw",
+  "species": "dog",
+  "level": "dangerous",
+  "names": [
+   "Surov krompir",
+   "Raw potatoes",
+   "Rohe Kartoffeln"
+  ],
+  "answer": "No, don't give your dog raw potatoes. Raw and green potatoes are unsafe and potentially toxic because they contain solanine, a natural toxin. Plain, well-cooked potato is different and is fine in moderation.",
+  "what_to_do": "If your dog ate raw or green potato, contact your vet or a pet poison helpline. What to do next depends on your dog's size, how much was eaten and whether there are symptoms. If your dog is vomiting, has diarrhoea, seems lethargic or weak, see a vet immediately.",
+  "serving": null
+ },
+ {
+  "slug": "pumpkin",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Buča",
+   "Pumpkin",
+   "Kürbis"
+  ],
+  "answer": "Yes, plain cooked pumpkin is a healthy food for dogs. Choose fresh cooked pumpkin or plain canned pumpkin puree, never pumpkin pie filling, and don't share uncooked rinds.",
+  "what_to_do": "As with any new food, ask your vet before adding pumpkin to your dog's routine.",
+  "serving": "Fresh, cooked, plain and peeled, or plain canned pumpkin puree, without added sugar, spices or artificial flavours. No pie filling and no raw rind."
+ },
+ {
+  "slug": "quinoa",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Kvinoja",
+   "Quinoa",
+   "Quinoa"
+  ],
+  "answer": "Generally yes. Plain cooked quinoa is safe for dogs in small amounts. Don't share quinoa from your own plate, because it is often cooked with salt, garlic or onion, which can be harmful to dogs.",
+  "what_to_do": "If your dog has never had quinoa, start with a small amount. If it causes vomiting, diarrhoea or constipation, don't give it again. Check with your vet before adding any new food.",
+  "serving": "Rinsed, then cooked plain, without salt, garlic, onion or other seasoning; a small amount at first."
+ },
+ {
+  "slug": "radish",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Redkvice",
+   "Radishes",
+   "Radieschen"
+  ],
+  "answer": "Yes, but only in small amounts. In moderation, radishes are safe for dogs, though some dogs find the taste off-putting. Remove the greens, wash, peel and chop the radish into small pieces, and serve it plain. Horseradish and wild radishes are not for dogs.",
+  "what_to_do": "As always, before adding a new ingredient to your dog's diet, it's best to first consult your veterinarian. Some dogs find the flavour off-putting and won't want to eat radishes.",
+  "serving": "Discard the greens, then wash and peel the radish and chop it into small pieces. Only plain radishes that have not been seasoned with spices, in small amounts."
+ },
+ {
+  "slug": "raisins",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Rozine",
+   "Raisins",
+   "Rosinen"
+  ],
+  "answer": "No. Raisins are dried grapes, and dogs should never eat them. They can cause kidney failure, and even a small amount can make a dog seriously ill. There is no way to predict which dogs will be affected.",
+  "what_to_do": "Contact your vet or a pet poison helpline right away, even if only a few raisins were eaten. Note roughly how many were eaten. Don't wait for signs: the sooner treatment starts, the better.",
+  "serving": null
+ },
+ {
+  "slug": "raspberries",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Maline",
+   "Raspberries",
+   "Himbeeren"
+  ],
+  "answer": "Yes, in moderation. Raspberries can be a healthy occasional treat and are relatively low in sugar and calories, but they contain naturally occurring xylitol, so give them only in moderation. Fresh or frozen raspberries are best.",
+  "what_to_do": "Give raspberries only in moderation, because overfeeding may upset digestion. Owners of diabetic dogs should ask their vet before giving any new treats.",
+  "serving": "Plain fresh or frozen raspberries, never sweetened products; as an occasional treat."
+ },
+ {
+  "slug": "raw-bones",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Surove kosti",
+   "Raw bones",
+   "Rohe Knochen"
+  ],
+  "answer": "Only after talking to your vet. Cooked bones splinter, but raw bones carry risks too: they can break teeth, cause choking or block the gut, and raw meat on them may carry bacteria such as Salmonella. Some vets allow them under supervision; others advise against bones.",
+  "what_to_do": "If your dog swallowed a large piece of bone, or shows any of these signs, contact your vet right away. Note the kind and size of the bone.",
+  "serving": "Ask your vet first. If they agree, choose a bone larger than your dog's muzzle so it can't be swallowed whole, avoid very hard bones, and always supervise chewing."
+ },
+ {
+  "slug": "raw-eggs",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Surova jajca",
+   "Raw eggs",
+   "Rohe Eier"
+  ],
+  "answer": "No, it is best not to. Raw eggs can carry bacteria such as Salmonella, which can harm dogs and the people around them, and raw egg white can interfere with a vitamin. Cook eggs fully before sharing them.",
+  "what_to_do": "If your dog licked up a raw egg, watch for vomiting, diarrhoea or low energy over the next days and call your vet if vomiting or diarrhoea is severe or doesn't stop. Wash your hands and clean up well.",
+  "serving": "Cook the egg fully (hard-boiled or scrambled), plain, without oil, butter, salt or seasonings."
+ },
+ {
+  "slug": "raw-fish",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Surove ribe",
+   "Raw fish",
+   "Roher Fisch"
+  ],
+  "answer": "It is not recommended. Raw fish can carry bacteria such as Salmonella and Listeria, as well as parasites, and its small bones are a hazard. In the Pacific Northwest of the USA, raw salmon or trout can cause salmon poisoning disease. Cook fish plain and remove the bones.",
+  "what_to_do": "Watch for vomiting, diarrhoea or low energy and call your vet if they are severe or don't stop. If your dog ate raw salmon or trout from the Pacific Northwest, call your vet promptly and mention it — signs can take up to a week to appear.",
+  "serving": "Only fully cooked fish (baked, steamed or grilled), plain, with all bones removed."
+ },
+ {
+  "slug": "raw-meat",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Surovo meso",
+   "Raw meat",
+   "Rohes Fleisch"
+  ],
+  "answer": "It is not recommended. Raw meat often carries bacteria such as Salmonella, Listeria and E. coli, which can make dogs ill and spread to people in the home, even when the dog looks healthy. Veterinary bodies such as the AVMA discourage raw feeding.",
+  "what_to_do": "If your dog grabbed some raw meat, watch for vomiting, diarrhoea or low energy and call your vet if these are severe or don't stop. Wash your hands, bowls and surfaces thoroughly. Talk to your vet before changing your dog's diet.",
+  "serving": "Share meat only fully cooked, plain and boneless."
+ },
+ {
+  "slug": "raw-yeast-dough",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Surovo kvašeno testo",
+   "Raw yeast dough",
+   "Roher Hefeteig"
+  ],
+  "answer": "No. Raw, unbaked yeast dough is dangerous for dogs. It keeps rising in the warm stomach, causing bloating that can lead to a twisted stomach. The yeast also makes alcohol, which can cause alcohol poisoning. The danger is the unbaked dough.",
+  "what_to_do": "Contact your vet right away. Note roughly how much dough was eaten and when. Don't wait for signs: a swelling stomach and alcohol poisoning both need prompt care.",
+  "serving": null
+ },
+ {
+  "slug": "rhubarb",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Rabarbara",
+   "Rhubarb",
+   "Rhabarber"
+  ],
+  "answer": "No. Keep rhubarb away from dogs. Rhubarb is listed as toxic to dogs, and its leaves contain soluble oxalates in dangerous concentrations. Eating it can cause vomiting, drooling, trembling, low blood calcium and kidney injury.",
+  "what_to_do": "If your dog ate rhubarb, especially the leaves, contact your vet or a pet poison helpline right away.",
+  "serving": null
+ },
+ {
+  "slug": "rice",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Riž",
+   "Rice",
+   "Reis"
+  ],
+  "answer": "Yes. Plain cooked rice is fine for most dogs in small amounts, and vets use it in a bland diet after a tummy upset. Boil it in water without seasonings or spices, and keep portions modest, because too many carbs can lead to weight gain.",
+  "what_to_do": "As with any new food, ask your vet first and start slowly. If your dog is diabetic, give only a little white rice, and not on a regular basis.",
+  "serving": "Plain rice boiled in water, with no seasonings or spices, as a small part of a meal."
+ },
+ {
+  "slug": "salmon",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Losos",
+   "Salmon",
+   "Lachs"
+  ],
+  "answer": "Yes, if it is fully cooked, plain and boneless. Cooked salmon is a good source of protein and omega-3 fats. Raw or undercooked salmon is not safe, and smoked salmon is too salty, so keep those away from your dog.",
+  "what_to_do": "If your dog ate raw salmon, especially from the Pacific Northwest of the USA, call your vet and mention it; watch for fever, weakness, loss of appetite, vomiting or diarrhoea. If your dog swallowed bones and is choking, call your vet straight away.",
+  "serving": "Fully cooked (baked, steamed or grilled), plain, no seasoning, oils or sauces, boneless fillet; never raw or smoked."
+ },
+ {
+  "slug": "salt",
+  "species": "dog",
+  "level": "dangerous",
+  "names": [
+   "Sol",
+   "Salt",
+   "Salz"
+  ],
+  "answer": "No, not in large amounts. Salty food in moderation should not cause salt poisoning, but eating a lot of salt, for example from homemade salt dough, play dough or lots of sea water, can. Signs include vomiting, strong thirst, tremors and seizures.",
+  "what_to_do": "If your dog ate a lot of salt, salt dough or play dough, or drank a lot of sea water, contact your vet or a pet poison helpline right away. Note what and how much was eaten. Don't wait for signs, and never give salt to make a dog vomit.",
+  "serving": null
+ },
+ {
+  "slug": "salty-snacks",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Slani prigrizki",
+   "Salty snacks",
+   "Salzige Snacks"
+  ],
+  "answer": "Not recommended. A few salty snacks are unlikely to cause salt poisoning in a healthy dog with fresh water, but salty foods are generally not good for dogs, especially those with heart disease. Eating a lot can cause thirst, vomiting and worse.",
+  "what_to_do": "If your dog ate a large amount of salty snacks, contact your vet or a pet poison helpline. Note what and how much was eaten. Fresh water should always be available.",
+  "serving": "Better not to share. If you give people food, serve it plain, without salt or seasoning."
+ },
+ {
+  "slug": "sardines",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Sardine",
+   "Sardines",
+   "Sardinen"
+  ],
+  "answer": "Yes, in moderation. Canned sardines packed in water, unsalted and unseasoned, are a suitable fish treat, and their tiny bones are soft and edible after canning. Fresh sardines must be fully cooked. Avoid salty, seasoned or raw fish.",
+  "what_to_do": "If your dog ate salty or seasoned sardines or raw fish, watch for vomiting, diarrhoea or low energy and call your vet if these are severe or don't stop.",
+  "serving": "Canned in water, unsalted and unseasoned; or fresh sardines fully cooked (steamed, baked or poached) and plain; in moderation."
+ },
+ {
+  "slug": "sausages",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Klobase",
+   "Sausages",
+   "Würstchen"
+  ],
+  "answer": "No, it's best not to give your dog sausages. Sausage is high in fat and salt and often contains seasonings like garlic and onion. Too much fat or salt can lead to painful health problems such as pancreatitis.",
+  "what_to_do": "If your dog ate some sausage, watch them and call your vet for advice. Contact your vet if your dog vomits, has tummy pain or seems tired in the following days, because signs after a fatty meal can be delayed.",
+  "serving": null
+ },
+ {
+  "slug": "seaweed",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Morske alge (nori)",
+   "Seaweed (nori)",
+   "Algen (Nori)"
+  ],
+  "answer": "Some types, in moderation. Plain nori or seaweed sheets without added salt, garlic or seasonings are fine in small amounts. Wild beach seaweed is different: it can contain too much salt and dried strands can expand in the stomach, so consult a vet right away if your dog eats it.",
+  "what_to_do": "Keep an eye on your dog at the beach so they don't eat wild seaweed. If your dog does eat seaweed on the beach, consult a veterinarian right away; it can cause vomiting, diarrhoea, weakness and lethargy.",
+  "serving": "Only plain, unseasoned seaweed in small amounts, such as prepackaged nori sheets. Read the ingredients list to make sure there are no added seasonings, salt or garlic."
+ },
+ {
+  "slug": "seeds-sunflower",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Sončnična semena",
+   "Sunflower seeds",
+   "Sonnenblumenkerne"
+  ],
+  "answer": "Yes, as an occasional snack, if they are shelled and unsalted. Give only plain raw or toasted sunflower seeds, never the shells, which are a choking hazard and can't be digested. Too many seeds can upset your dog's stomach.",
+  "what_to_do": "Give only shelled, unsalted seeds, and talk to your vet before adding sunflower seeds to your dog's diet.",
+  "serving": "Shelled, plain (unsalted) raw or toasted seeds, now and then in moderate amounts."
+ },
+ {
+  "slug": "shrimp",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Kozice",
+   "Shrimp",
+   "Garnelen"
+  ],
+  "answer": "Yes, a few pieces of plain, fully cooked shrimp are fine for dogs. Remove the shell, head, legs and tail first. Raw shrimp can carry harmful germs, and fried, breaded or seasoned shrimp are not suitable.",
+  "what_to_do": "Stop giving shrimp if your dog shows tummy discomfort or seems unwell, and call your vet if signs get worse. Also call your vet if your dog swallowed shells and seems to be choking.",
+  "serving": "A few pieces, fully cooked (steamed is best), plain, with shell, head, legs and tail removed; not fried, breaded or seasoned."
+ },
+ {
+  "slug": "soda",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Gazirane pijače",
+   "Soda (soft drinks)",
+   "Softdrinks"
+  ],
+  "answer": "No. Dogs should not drink soda. It is high in sugar and caffeine, has no nutritional value for dogs, and the caffeine can cause signs of poisoning. One or two licks are unlikely to cause poisoning, but keep soda out of your dog's reach.",
+  "what_to_do": "If your dog drank soda, watch for symptoms. If they drank a large amount, contact your vet or a pet poison helpline straight away so your dog can get the right treatment. If the soda was sugar-free, see our xylitol page.",
+  "serving": null
+ },
+ {
+  "slug": "soy-sauce",
+  "species": "dog",
+  "level": "dangerous",
+  "names": [
+   "Sojina omaka",
+   "Soy sauce",
+   "Sojasoße"
+  ],
+  "answer": "No, don't give your dog soy sauce. Dogs can get salt poisoning from eating too much table salt or soy sauce, and edamame seasoned with soy sauce isn't good for dogs either.",
+  "what_to_do": "If you think your dog has had too much soy sauce, contact your vet or a pet poison line immediately. Make sure your dog has fresh water to drink.",
+  "serving": null
+ },
+ {
+  "slug": "spinach",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Špinača",
+   "Spinach",
+   "Spinat"
+  ],
+  "answer": "Dogs can eat spinach, but it isn't one of the best vegetables to share with them. It is high in oxalic acid, which blocks calcium absorption and can lead to kidney damage. A dog would have to eat a lot to be harmed, but another vegetable is a better choice.",
+  "what_to_do": "Always ask your vet before adding spinach to your dog's diet, even as a snack. If your dog is prone to kidney or bladder stones, avoid spinach.",
+  "serving": "Only if your vet agrees and your dog's kidneys are healthy: small amounts, infrequently, steamed, with no spices, herbs, salt, oil, onion or garlic."
+ },
+ {
+  "slug": "sports-drinks",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Športni napitki",
+   "Sports drinks",
+   "Sportgetränke"
+  ],
+  "answer": "No, dogs should not drink sports drinks like Gatorade. A tiny sip isn't strictly toxic, but they contain too much sodium and sugar, which can upset a dog's stomach and worsen dehydration. Sugar-free versions may contain xylitol, which is highly toxic.",
+  "what_to_do": "Give fresh water instead. If you notice signs of dehydration, offer a small amount of cool water, not all at once, so your dog doesn't drink too quickly and vomit. If your dog is dehydrated, vomiting or has diarrhoea, call your vet. If the drink was sugar-free, see our xylitol page.",
+  "serving": null
+ },
+ {
+  "slug": "star-fruit",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Karambola",
+   "Star fruit",
+   "Sternfrucht (Karambole)"
+  ],
+  "answer": "No. Keep star fruit away from dogs. Sour star fruit contains soluble oxalate in dangerous concentrations, which can cause vomiting, drooling, weakness, trembling, low blood calcium and kidney injury.",
+  "what_to_do": "Remove any remaining star fruit and contact your vet or a pet poison helpline right away, especially if your dog has kidney problems. Signs can appear within a few hours.",
+  "serving": null
+ },
+ {
+  "slug": "strawberries",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Jagode",
+   "Strawberries",
+   "Erdbeeren"
+  ],
+  "answer": "Yes, in moderation. Strawberries are full of antioxidants, fibre and vitamin C, but they contain natural sugar, and too many at once can cause loose stools or diarrhoea. Wash them, remove the stems and leaves, and cut them small.",
+  "what_to_do": "If you notice anything different after your dog eats strawberries, stop giving them and check with your vet.",
+  "serving": "Washed thoroughly, stems and leaves removed, cut into small pieces, or mashed for small dogs; fresh or frozen, never in syrup or canned."
+ },
+ {
+  "slug": "sugar",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Sladkor",
+   "Sugar",
+   "Zucker"
+  ],
+  "answer": "No, it is best not to give your dog sugar. A little sugar isn't toxic to dogs, but it offers no nutritional benefit and can cause stomach upset. Sugar-free products are no safer: they may contain xylitol, which is toxic to dogs.",
+  "what_to_do": "Plain sugary sweets often cause mild stomach upset or no signs at all. If your dog ate a lot of sugary food, call your vet or a pet poison helpline right away, even if your dog seems fine. If it ate something sugar-free that may contain xylitol, call your vet immediately.",
+  "serving": null
+ },
+ {
+  "slug": "sweet-potato",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Sladki krompir",
+   "Sweet potato",
+   "Süßkartoffel"
+  ],
+  "answer": "Yes, in small amounts, cooked and peeled. Soft boiled or steamed sweet potato is fine as a treat, but never give raw sweet potato: it is hard to chew, can upset the stomach and may cause an intestinal blockage.",
+  "what_to_do": "Ask your vet before changing your dog's diet, then start with a small amount to see how your dog reacts.",
+  "serving": "Boiled or steamed until soft, with the skin removed, in small amounts. Never raw, and never the main part of the diet."
+ },
+ {
+  "slug": "tea",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Čaj",
+   "Tea",
+   "Tee"
+  ],
+  "answer": "No, caffeinated tea is not for dogs. Tea contains caffeine, which is toxic to dogs. A small taste is unlikely to harm, but larger amounts can be dangerous, especially for small dogs, and eaten tea bags can cause serious poisoning.",
+  "what_to_do": "Contact your vet or a pet poison helpline as soon as you realise your dog has had caffeine. Note what it was (drink, grounds, beans, tea bags) and roughly how much. Don't wait for signs: early treatment matters.",
+  "serving": null
+ },
+ {
+  "slug": "tofu",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Tofu",
+   "Tofu",
+   "Tofu"
+  ],
+  "answer": "Yes, in moderation. Tofu is not toxic to dogs and can be an occasional snack, but it shouldn't be a main part of your dog's diet. Give only plain, unsalted, fully cooked tofu, and avoid it if your dog has a soy allergy.",
+  "what_to_do": "If your dog has a soy allergy or sensitivity, don't give tofu. Talk to your vet before changing your dog's diet, especially if your dog has had digestive problems.",
+  "serving": "Plain and unsalted, not flavoured, with no onion or garlic. Make sure it is fully cooked and has cooled. Give small amounts as an occasional snack."
+ },
+ {
+  "slug": "tomato-plant",
+  "species": "dog",
+  "level": "dangerous",
+  "names": [
+   "Paradižnikova rastlina in zelen paradižnik",
+   "Tomato plant and green tomatoes",
+   "Tomatenpflanze und grüne Tomaten"
+  ],
+  "answer": "No. The green parts of the tomato plant, including unripe tomatoes, leaves, stems, vines and flowers, are toxic to dogs. Your dog should never eat the leaves and stems and should avoid young, green tomatoes.",
+  "what_to_do": "If your dog ate parts of the tomato plant or green tomatoes, call your vet or a pet poison helpline for guidance. If your dog is already showing symptoms, contact your vet; it is important to get them checked as soon as possible.",
+  "serving": null
+ },
+ {
+  "slug": "tomatoes",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Paradižnik",
+   "Tomatoes",
+   "Tomaten"
+  ],
+  "answer": "Yes, ripe red tomatoes are not toxic to dogs and can be an occasional treat in small amounts. Green, unripe tomatoes and the green parts of the plant are a different story and should be avoided.",
+  "what_to_do": "Start with small amounts to see how your dog reacts, and only give tomato in moderation under supervision. If you think your dog ate a large amount of tomatoes or the tomato plant itself, call your vet for guidance.",
+  "serving": "Ripe, red and plain only. Remove all the green parts and dice the flesh; cut cherry tomatoes into small pieces. Never tomatoes seasoned with salt, garlic, onion or other additions."
+ },
+ {
+  "slug": "tuna",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Tuna",
+   "Tuna",
+   "Thunfisch"
+  ],
+  "answer": "Yes, occasionally and in small amounts. Tuna isn't toxic to dogs, but it is high in mercury, so it shouldn't be a regular food. Choose cooked tuna or 'light' (skipjack) canned tuna packed only in water, without added salt or oil.",
+  "what_to_do": "A stolen bite of tuna is nothing to panic about. If your dog has been eating tuna regularly and shows signs such as tremors, loss of coordination, vomiting blood or bloody diarrhoea, take them to the vet immediately.",
+  "serving": "Occasionally, a small amount of cooked tuna or 'light' (skipjack) canned tuna in water only, no salt or oil; avoid albacore, yellowfin and 'white' tuna."
+ },
+ {
+  "slug": "turkey",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Puran",
+   "Turkey",
+   "Putenfleisch"
+  ],
+  "answer": "Yes, a little plain cooked turkey meat is safe for most dogs. Remove the skin, excess fat and all bones first. Turkey cooked with seasoning, onion or garlic, and onion gravy or stuffing, are not for dogs.",
+  "what_to_do": "If your dog ate turkey skin, fatty scraps or seasoned meat, watch for vomiting, diarrhoea or belly pain over the next few days and call your vet if they appear. If it ate bones or food with onion or garlic, call your vet straight away.",
+  "serving": "Plain cooked turkey meat, ideally white meat, with no skin, excess fat or bones, no seasoning; a small amount."
+ },
+ {
+  "slug": "turmeric",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Kurkuma",
+   "Turmeric",
+   "Kurkuma"
+  ],
+  "answer": "It's best not to give your dog turmeric without asking your vet. Small amounts are considered safe, but in high amounts turmeric can act as a blood thinner and cause stomach upset, and there is little research on its risks.",
+  "what_to_do": "Talk to your vet before giving your dog turmeric or any other supplement, especially if your dog takes medication. Turmeric should not be used as a routine treatment for any health condition.",
+  "serving": null
+ },
+ {
+  "slug": "vanilla",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Vanilijev ekstrakt",
+   "Vanilla extract",
+   "Vanilleextrakt"
+  ],
+  "answer": "No, keep vanilla extract away from your dog. Vanilla extract is mostly made from alcohol, and alcohol can easily cause vomiting, diarrhoea and a drunken walk in dogs. If your dog drank some, contact your vet straight away.",
+  "what_to_do": "If your dog drank vanilla extract, note how much and contact your vet or a pet poison line right away. A dog showing signs should be seen by a vet as soon as possible.",
+  "serving": null
+ },
+ {
+  "slug": "walnuts",
+  "species": "dog",
+  "level": "not_recommended",
+  "names": [
+   "Orehi",
+   "Walnuts",
+   "Walnüsse"
+  ],
+  "answer": "No, it is best not to. A walnut or two is unlikely to cause harm, but walnuts are fatty and can be a choking hazard. Mouldy walnuts, such as old ones fallen in the garden, and black walnuts are much more dangerous.",
+  "what_to_do": "After a walnut or two, watch for vomiting or diarrhoea. If your dog ate a black walnut or mouldy walnuts, contact your vet right away and don't wait for signs; also call if tremors, seizures or choking appear.",
+  "serving": null
+ },
+ {
+  "slug": "water",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Voda",
+   "Water",
+   "Wasser"
+  ],
+  "answer": "Yes. Dogs need fresh, clean drinking water available at all times. Wash the water bowl often, and remember that dogs may need more water in hot weather or when they exercise more. Never restrict your dog's water.",
+  "what_to_do": "If you think your dog is drinking or peeing more than normal, contact your vet. If your dog shows signs of dehydration, take them to the vet immediately.",
+  "serving": "Fresh, clean water in a frequently washed bowl, available all the time, including outdoors, in hot weather and at the beach."
+ },
+ {
+  "slug": "watermelon",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Lubenica",
+   "Watermelon",
+   "Wassermelone"
+  ],
+  "answer": "Yes, if you prepare it correctly. Watermelon is a low-calorie fruit with a high water content, but remove all seeds and the rind first, because both can cause digestive upset or an intestinal blockage.",
+  "what_to_do": "The first time, give a small amount and watch for digestive upset. Contact your vet if your dog shows symptoms after eating watermelon.",
+  "serving": "Bite-sized pieces with all seeds and the rind removed; seedless pieces can also be frozen as a cooling treat."
+ },
+ {
+  "slug": "wild-mushrooms",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Gobe iz narave",
+   "Wild mushrooms",
+   "Wildpilze"
+  ],
+  "answer": "No. Treat every mushroom your dog finds outside as toxic. Toxic and non-toxic mushrooms are hard to tell apart, and the toxic ones are extremely dangerous. If your dog ate a wild mushroom, contact your vet immediately.",
+  "what_to_do": "Contact your vet, an animal poison centre or an emergency vet hospital immediately, even before any signs appear. If you can, bring a sample of the mushroom, wrapped in a damp paper towel in a paper bag, to help the vet.",
+  "serving": null
+ },
+ {
+  "slug": "xylitol",
+  "species": "dog",
+  "level": "toxic",
+  "names": [
+   "Ksilitol",
+   "Xylitol",
+   "Xylit"
+  ],
+  "answer": "No. Xylitol, a sugar-free sweetener, is toxic to dogs. Even small amounts can cause a dangerous drop in blood sugar, seizures and liver failure. It is found in sugar-free gum, sweets, baked goods, toothpaste and supplements.",
+  "what_to_do": "Contact your vet or a pet poison helpline as soon as you realise your dog ate something with xylitol. Note the product and how much was eaten. Don't wait for signs, and don't give anything by mouth unless your vet tells you to.",
+  "serving": null
+ },
+ {
+  "slug": "yogurt",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Jogurt",
+   "Yogurt",
+   "Joghurt"
+  ],
+  "answer": "Yes, in small amounts, if it is plain and unsweetened and your dog tolerates dairy. Some dogs get tummy upset from lactose. Never give yogurt with xylitol or other sweeteners, or with added sugar.",
+  "what_to_do": "Start with a small amount and watch for gas, diarrhoea or vomiting; stop if they appear. If the yogurt contained xylitol, contact your vet or a pet poison helpline right away.",
+  "serving": "Plain yogurt with no added sweeteners, ideally Greek-style; check the label for sugar and xylitol."
+ },
+ {
+  "slug": "zucchini",
+  "species": "dog",
+  "level": "small_amounts",
+  "names": [
+   "Bučke",
+   "Zucchini",
+   "Zucchini"
+  ],
+  "answer": "Yes, zucchini is perfectly safe for dogs. Plain raw, steamed or cooked zucchini is fine in moderation. Chop it into small pieces, as large pieces can be a choking hazard, and skip oil, salt and seasonings.",
+  "what_to_do": "Keep zucchini to small amounts: feeding a dog a large amount of anything can lead to digestive upset. Never give a whole zucchini.",
+  "serving": "Plain, raw, steamed or cooked, chopped into small pieces; steam it for dogs that have difficulty chewing. No oil, salt, seasonings, garlic or onion."
+ }
+]

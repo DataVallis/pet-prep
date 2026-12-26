@@ -1,7 +1,7 @@
 # Care knowledge — sourced content (M6-K)
 
 Plan: `docs/product/CARE_KNOWLEDGE_SPEC.md`. **Content lives here in git**; `scripts/export-care-knowledge.mjs`
-builds `docs/research/care-knowledge.json`, which the website (`DataVallis/pet-prep-website`) syncs like the
+builds `backend/resources/data/assistant-foods.json` (names sl / en / de + English facts for the AI assistant, M6-A03b) and `docs/research/care-knowledge.json`, which the website (`DataVallis/pet-prep-website`) syncs like the
 breed register. The app import (M6-K3) comes later and will read the same files.
 
 Rules (same as breed facts, stricter for health):

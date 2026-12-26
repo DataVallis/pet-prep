@@ -42,11 +42,11 @@ hash from `node scripts/export-care-knowledge.mjs --hashes <file>` **after** its
 ## 4. Export, test, PR, merge
 
 ```bash
-node scripts/export-care-knowledge.mjs          # writes docs/research/care-knowledge.json
+node scripts/export-care-knowledge.mjs          # writes docs/research/care-knowledge.json + backend/resources/data/assistant-foods.json (commit both)
 node --test scripts/tests/export-care-knowledge.test.mjs
 ```
 Tick the queue lines (`[d]` / `[c]` / `[x]`). Docs: this run touches only `docs/research/care/**`,
-`docs/research/care-knowledge.json` and `FOOD_QUEUE.md` — never the shared docs (DECISIONS, HANDOFF …),
+`docs/research/care-knowledge.json`, `backend/resources/data/assistant-foods.json` and `FOOD_QUEUE.md` — never the shared docs (DECISIONS, HANDOFF …),
 like unattended breed runs. PR `feat(care): foods <first>…<last> [M6-K4]`, wait for `CI OK`, merge
 (squash). The website picks the export up within an hour (`care-sync.yml`) and shows it after its next daily deploy (03:47 Europe/Ljubljana, up to ~1 day; DEPLOYMENT.md D32) — no website PR, no deploy.
 
