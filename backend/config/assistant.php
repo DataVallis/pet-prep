@@ -11,6 +11,9 @@ return [
     // Messages older than this are deleted every night.
     'retention_days' => (int) env('ASSISTANT_RETENTION_DAYS', 90),
 
+    // The longest single call with the phone receptionist (M6-A05).
+    'max_call_seconds' => (int) env('ASSISTANT_MAX_CALL_SECONDS', 600),
+
     'profile' => env('ASSISTANT_PROFILE', 'openrouter_assistant'),
 
     // Its own ceiling for ALL families together, apart from the pet-media budget. Over it: no

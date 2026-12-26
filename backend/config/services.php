@@ -81,6 +81,15 @@ return [
         // comma-separated: monthly assistant, monthly assistant + calls (created in the stores
         // 2026-12-26). Google sends `id:base_plan` — see RealPetAccess::isProduct / baseProduct.
         'real_pet_products' => array_values(array_filter(array_map('trim', explode(',', (string) env('REVENUECAT_REAL_PET_PRODUCTS', 'petprep_real_pet_monthly,petprep_real_pet_calls_monthly'))))),
+        // M6-A05 call minutes, `product_id:minutes` pairs: per paid period of a subscription (the id
+        // without Google's `:base_plan`), and packs that never expire.
+        ...collect(['call_subscriptions' => (string) env('REVENUECAT_CALL_SUBSCRIPTIONS', 'petprep_real_pet_calls_monthly:10'), 'call_packs' => (string) env('REVENUECAT_CALL_PACKS', 'petprep_real_pet_minutes_10:10')])
+            ->map(fn (string $list): array => collect(explode(',', $list))
+                ->map(fn (string $pair): array => array_map('trim', explode(':', $pair, 2)))
+                ->filter(fn (array $p): bool => count($p) === 2 && $p[0] !== '' && ctype_digit($p[1]))
+                ->mapWithKeys(fn (array $p): array => [$p[0] => (int) $p[1]])
+                ->all())
+            ->all(),
         // M6-W02 »Želje« store products: `product_id:item_key` pairs, comma-separated.
         // A purchase of one of them = one wish credit (WishCreditService). Item keys:
         // bed, bowls, toy_1, toy_2, collar, treats, welcome_bundle (shop_items).

@@ -9,6 +9,7 @@ use App\Models\Family;
 use App\Models\PurchaseEvent;
 use App\Models\User;
 use App\Models\WishCredit;
+use App\Services\RealPet\CallMinutesService;
 use App\Services\RealPet\RealPetAccess;
 use App\Services\RealPet\RealPetSubscriptionService;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -48,6 +49,8 @@ use Illuminate\Support\Facades\Log;
  *    assigned credits stay with their pets (recorded);
  *  - (M6-P05) a »Moj pravi ljubljenček« subscription product (`services.revenuecat.real_pet_products`)
  *    → every event type to RealPet\RealPetSubscriptionService (renewals, expiry, refunds);
+ *  - (M6-A05) the same events give and take back the call minutes of the calls subscription, a
+ *    minutes pack (`services.revenuecat.call_packs`) adds minutes: RealPet\CallMinutesService;
  *  - BILLING_ISSUE, PRODUCT_CHANGE, SUBSCRIBER_ALIAS, TEST → recorded; any
  *    other type (RENEWAL, EXPIRATION, …) → ignored.
  *
@@ -71,6 +74,7 @@ class RevenueCatWebhookService
         private readonly WishCreditService $wishCredits,
         private readonly ChapterService $chapters,
         private readonly RealPetSubscriptionService $realPetSubscriptions,
+        private readonly CallMinutesService $callMinutes,
     ) {}
 
     /**
@@ -146,6 +150,8 @@ class RevenueCatWebhookService
             }
             DB::table('families')->where('id', $family->id)->lockForUpdate()->first(['id']);
 
+            $this->callMinutes->subscriptionEvent($family, $this->buyerId($event), $event, $type, (string) $subscriptionProduct, self::environment($event));
+
             return [$this->realPetSubscriptions->apply($family, $event, $type, (string) $subscriptionProduct, self::environment($event)), $family->id];
         }
 
@@ -170,7 +176,9 @@ class RevenueCatWebhookService
         $wishKey = WishService::itemForProduct($productId)?->key;
         // Chapters (CHAPTERS_SPEC §2.2): a chapter product — its own credits, never auto-assigned.
         $chapter = ChapterService::chapterForProduct($productId);
-        if ($productId === null || ($wishKey === null && $chapter === null && ! in_array($productId, $this->challengeProducts(), true))) {
+        // M6-A05: a pack of call minutes.
+        $callPack = CallMinutesService::isPack($productId);
+        if ($productId === null || ($wishKey === null && $chapter === null && ! $callPack && ! in_array($productId, $this->challengeProducts(), true))) {
             Log::warning('RevenueCatWebhook: not a known product', ['event_id' => $eventId, 'product_id' => $productId]);
 
             return [PurchaseEventOutcome::UnknownProduct, $family->id];
@@ -178,6 +186,9 @@ class RevenueCatWebhookService
 
         DB::table('families')->where('id', $family->id)->lockForUpdate()->first(['id']);
 
+        if ($callPack) {
+            return [$this->callPackEvent($family, $event, $type, $productId), $family->id];
+        }
         if ($wishKey !== null) {
             return [$this->wishEvent($family, $record, $event, $eventId, $type, $productId, $wishKey), $family->id];
         }
@@ -266,6 +277,24 @@ class RevenueCatWebhookService
     }
 
     /**
+     * M6-A05: a purchase / refund of a pack of call minutes (family row locked).
+     *
+     * @param  array<string, mixed>  $event
+     */
+    private function callPackEvent(Family $family, array $event, string $type, string $productId): PurchaseEventOutcome
+    {
+        if (in_array($type, self::GRANTING, true)) {
+            return $this->callMinutes->packBought($family, $this->buyerId($event), $event, $productId, self::environment($event)) ? PurchaseEventOutcome::Granted : PurchaseEventOutcome::Recorded;
+        }
+        // A consumable never has an expiration: a CANCELLATION is a refund.
+        if ($type === 'CANCELLATION' && ($event['expiration_at_ms'] ?? null) !== null) {
+            return PurchaseEventOutcome::Recorded;
+        }
+
+        return $this->callMinutes->packRefunded($family, $this->buyerId($event), $event, $productId, self::environment($event)) ? PurchaseEventOutcome::Revoked : PurchaseEventOutcome::Ignored;
+    }
+
+    /**
      * Chapters: a purchase / refund of a chapter product (family row locked).
      *
      * @param  array<string, mixed>  $event
@@ -351,7 +380,8 @@ class RevenueCatWebhookService
             // Chapters: unused chapter credits move the same way.
             $moved += $this->chapters->transferUnassigned($family, $to, now());
             // M6-P05: the real-pet subscription follows the store account.
-            $moved += $this->realPetSubscriptions->transfer($family, $to);
+            $subscriptions = $this->realPetSubscriptions->transfer($family, $to);
+            $moved += $subscriptions + $this->callMinutes->transfer($family, $to, self::userIds(self::stringList($event['transferred_from'] ?? [])), withSubscription: $subscriptions > 0);
         }
 
         return [$moved > 0 ? PurchaseEventOutcome::Transferred : PurchaseEventOutcome::Recorded, $to->id];
@@ -396,6 +426,22 @@ class RevenueCatWebhookService
     private static function userIds(array $ids): array
     {
         return array_values(array_map('intval', array_filter($ids, fn (string $id): bool => preg_match('/^[1-9][0-9]{0,17}$/', $id) === 1)));
+    }
+
+    /**
+     * The parent the event is about: the first of its ids that is one (as familyFor()).
+     *
+     * @param  array<string, mixed>  $event
+     */
+    private function buyerId(array $event): ?int
+    {
+        foreach (self::userIds($this->candidateIds($event)) as $id) {
+            if (User::find($id)?->isParent()) {
+                return $id;
+            }
+        }
+
+        return null;
     }
 
     /**
