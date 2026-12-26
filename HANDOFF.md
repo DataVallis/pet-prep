@@ -225,6 +225,11 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-26 (thread session, opus, `claude/project-thread-cahue7`, M6-A03b paid test of the answers from our care base)
+- David approved up to 1 $ (decision card); 10 invented questions (8 sl, 1 en, 1 de) with the server's own system prompt and care entries: 0.07 $, 0.007 $ per answer on average. All answers followed the base, incl. »no checked data« for a food without an entry; read by Claude, not by a vet. One small Slovenian slip (»bo natančno oceni«).
+- Found and fixed: »Koliko časa zdrži, da ne lula?« set off the fixed »cannot pee« warning; house-training phrases are now skipped, real signs in the same text still warn (tests added).
+- Not verified: the chat on a phone. Next: M6-A04 phone number (needs David's yes).
+
 ### 2026-12-26 (thread session, opus, `claude/project-thread-rjsfor`, chapter 3 rest — M6-C07b / C07d / C07e)
 - David chose »Oboje hkrati« (build behind the switch, no new AI images / videos). Built: **C07b** vet check-up in chapter 3 every 14 days (3 visits, senior steps, AAHA), migration `2027_06_29_120000_add_visit_to_pet_vet_checkups`, parent card »Naloge poglavja 3«; **C07d** child card »Minilo je nekaj let …« (`time_skip`, 7 days, once per device); **C07e** bundle `petprep_chapters_2_3` 29,99 € = two credits (migration `2027_06_29_130000_chapter_bundle_credits`), app bundle button + start a paid chapter without a purchase, refund revokes both.
 - Not verified: no device test, no store purchase; the bundle store product does not exist (§1b.36 (4)). Debt: ramp / bed as a visible item waits for item-media cost approval. QA round (opus): fixed bundle offer only for pets that can reach chapter 3, refund across families after TRANSFER, refunded chapter has no vet visit, migrations' down() refuse instead of deleting. Old app builds can't do senior visits → switch on only after the OTA. Next: David creates the bundle product, then switches `chapter_3` on for test families.

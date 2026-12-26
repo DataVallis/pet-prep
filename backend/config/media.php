@@ -576,6 +576,8 @@ return [
         | ($1.50 / 1M in, $7.50 / 1M out; the 50 % discount is announced to end 2027-01-01):
         | 6 000 in + 1 500 out = $0.02025 → $0.021. Measured 2026-12-25 on 30 real answers (M6-A03):
         | $0.0049 on average, $0.0085 at most, up to 998 output tokens.
+        | With the care base (2026-12-26, 10 answers, M6-A03b): $0.0070 on average, $0.0087 at most, up to
+        | 1 017 output tokens; these already count at the list price.
         */
         'text' => [
             'openrouter_assistant' => [
