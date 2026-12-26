@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build, load, contentHash, validate, parseSources } from '../export-care-knowledge.mjs';
+import { build, buildAssistant, ASSISTANT_OUT, load, contentHash, validate, parseSources } from '../export-care-knowledge.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -19,6 +19,11 @@ test('committed export is up to date', () => {
   assert.ok(existsSync(out), 'run: node scripts/export-care-knowledge.mjs');
   const { data } = build(load());
   assert.equal(readFileSync(out, 'utf8'), `${JSON.stringify(data, null, 2)}\n`, 'run: node scripts/export-care-knowledge.mjs');
+});
+
+test('the AI assistant copy is up to date', () => {
+  const { data } = build(load());
+  assert.equal(readFileSync(ASSISTANT_OUT, 'utf8'), `${JSON.stringify(buildAssistant(data), null, 1)}\n`, 'run: node scripts/export-care-knowledge.mjs');
 });
 
 test('quotes are never exported', () => {
