@@ -21,6 +21,10 @@ return new class extends Migration
 
     public function down(): void
     {
+        // Bundle purchases hold two credits per event / transaction — the old keys cannot hold them.
+        if (DB::table('chapter_credits')->select('purchase_event_id')->groupBy('purchase_event_id')->havingRaw('COUNT(*) > 1')->exists()) {
+            throw new RuntimeException('chapter_credits holds bundle purchases (two credits per purchase) — the old unique keys cannot be restored.');
+        }
         DB::statement('DROP INDEX IF EXISTS chapter_credits_one_per_transaction');
         DB::statement('CREATE UNIQUE INDEX chapter_credits_one_per_transaction ON chapter_credits (transaction_id) WHERE transaction_id IS NOT NULL AND revoked_at IS NULL');
         DB::statement('DROP INDEX IF EXISTS chapter_credits_event_chapter_unique');

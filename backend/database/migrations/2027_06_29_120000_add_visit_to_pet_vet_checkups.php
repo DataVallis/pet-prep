@@ -26,8 +26,10 @@ return new class extends Migration
 
     public function down(): void
     {
-        // Only the first visit of each chapter fits the old key.
-        DB::table('pet_vet_checkups')->where('visit', '>', 1)->delete();
+        // Only the first visit of each chapter fits the old key; never delete a child's visits silently.
+        if (DB::table('pet_vet_checkups')->where('visit', '>', 1)->exists()) {
+            throw new RuntimeException('pet_vet_checkups holds later visits (chapter 3) — rolling back would lose them; remove them deliberately first.');
+        }
         DB::statement('ALTER TABLE pet_vet_checkups DROP CONSTRAINT IF EXISTS pet_vet_checkups_visit_check');
         Schema::table('pet_vet_checkups', function (Blueprint $table) {
             $table->dropUnique(['pet_id', 'chapter', 'visit']);

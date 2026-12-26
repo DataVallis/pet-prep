@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\ChallengeCreditRevokeReason;
 use App\Enums\LifeStage;
 use App\Enums\PetPlan;
+use App\Enums\Species;
 use App\Events\PetUpdated;
 use App\Exceptions\ChapterException;
 use App\Jobs\RegeneratePetStageMedia;
@@ -242,8 +243,16 @@ class ChapterService
             return null;
         }
         $family = $pet->relationLoaded('family') ? $pet->family : Family::find($pet->family_id);
+        // Sell chapter 3 inside the bundle only to a pet that can ever start it (§4.1 time skip)
+        // and never twice: a family with an unused chapter-3 credit buys chapter 2 alone.
+        if (! $this->settings->chapterThreeEnabledForFamily($family)
+            || $pet->speciesValue() !== Species::Dog
+            || $this->seniorStartMonths($pet) === null
+            || ChapterCredit::where('family_id', $pet->family_id)->where('chapter', 3)->available()->exists()) {
+            return null;
+        }
 
-        return $this->settings->chapterThreeEnabledForFamily($family) ? $bundle : null;
+        return $bundle;
     }
 
     /**
@@ -464,10 +473,12 @@ class ChapterService
      */
     public function revokeForRefund(Family $family, ?string $productId, ?string $transactionId, string $eventId, CarbonInterface $now): ?ChapterCredit
     {
-        $query = ChapterCredit::where('family_id', $family->id)->unrevoked();
+        // A store transaction is unique: revoke all its credits, also those a TRANSFER moved to
+        // another family (a bundle's unused chapter 3 can live in another family than chapter 2).
         if ($transactionId !== null) {
-            $query->where('transaction_id', $transactionId)->orderBy('chapter');
+            $query = ChapterCredit::where('transaction_id', $transactionId)->unrevoked()->orderBy('chapter');
         } else {
+            $query = ChapterCredit::where('family_id', $family->id)->unrevoked();
             $query->when($productId !== null, fn ($q) => $q->where('product_id', $productId))
                 ->orderByRaw('assigned_at IS NOT NULL')
                 ->orderByDesc('purchased_at')
@@ -476,7 +487,7 @@ class ChapterService
         $peeks = $transactionId !== null ? $query->get() : $query->limit(1)->get();
         if ($productId !== null && $transactionId === null && ($first = $peeks->first()) !== null && $first->transaction_id !== null) {
             // A bundle refund without a transaction id: the other chapters of the same purchase too.
-            $peeks = ChapterCredit::where('family_id', $family->id)->unrevoked()->where('transaction_id', $first->transaction_id)->orderBy('chapter')->get();
+            $peeks = ChapterCredit::unrevoked()->where('transaction_id', $first->transaction_id)->orderBy('chapter')->get();
         }
 
         $revoked = null;

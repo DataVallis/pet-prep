@@ -106,7 +106,8 @@ class VetCheckupService
     /** The pet has vet check-ups in its current chapter (a started dog in chapter 2 or 3). */
     private function applies(Pet $pet): bool
     {
-        return in_array($pet->chapterNumber(), self::CHAPTERS, true) && $pet->speciesValue() === Species::Dog && $pet->chapter_started_at !== null;
+        return in_array($pet->chapterNumber(), self::CHAPTERS, true) && $pet->speciesValue() === Species::Dog && $pet->chapter_started_at !== null
+            && $pet->chapter_revoked_at === null; // a refunded chapter ends at once
     }
 
     /** The visit that is open at $now (1-based; 0 = none opened yet). */

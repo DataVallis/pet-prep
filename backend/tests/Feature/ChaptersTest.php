@@ -35,6 +35,7 @@ use App\Services\Push\ExpoPushClient;
 use App\Services\Push\PushCopy;
 use App\Services\TrainingPayload;
 use App\Services\TrainingService;
+use App\Services\VetCheckupService;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -911,7 +912,53 @@ describe('M6-C07e — the chapters 2 + 3 bundle', function () {
             'purchased_at_ms' => Carbon::now()->getTimestampMs(), 'expiration_at_ms' => null, 'event_timestamp_ms' => Carbon::now()->getTimestampMs(),
         ]], ['Authorization' => 'Bearer '.CHAP_RC_SECRET])->assertOk();
         expect(ChapterCredit::whereNotNull('revoked_at')->count())->toBe(2)
+            ->and($pet->fresh()->chapter_revoked_at)->not->toBeNull()
+            // A refunded chapter ends at once: no more senior vet visits.
+            ->and(app(VetCheckupService::class)->status($pet->fresh()))->toBeNull();
+    });
+
+    it('revokes the whole bundle on a refund without a transaction id, chapter 3 unused', function () {
+        config(['services.revenuecat.chapter_products' => ['petprep_chapter_2' => 2, 'petprep_chapter_3' => 3], 'services.revenuecat.chapter_bundles' => ['petprep_chapters_2_3' => [2, 3]]]);
+        chapSwitch();
+        chapThreeSwitch();
+        [$parent, , $pet] = chapFinishChapterOne();
+        chapAt('2027-01-10 10:00:00');
+        chapBuy($parent, 'tx-b2', 'petprep_chapters_2_3');
+        app(ChapterService::class)->start($pet->fresh(), $parent, 'petprep_chapters_2_3', 'tx-b2');
+
+        app(ChapterService::class)->revokeForRefund($parent->family, 'petprep_chapters_2_3', null, 'evt-refund', now());
+
+        expect(ChapterCredit::whereNull('revoked_at')->count())->toBe(0)
             ->and($pet->fresh()->chapter_revoked_at)->not->toBeNull();
+    });
+
+    it('revokes a bundle credit that a TRANSFER moved to another family', function () {
+        config(['services.revenuecat.chapter_products' => ['petprep_chapter_2' => 2, 'petprep_chapter_3' => 3], 'services.revenuecat.chapter_bundles' => ['petprep_chapters_2_3' => [2, 3]]]);
+        chapSwitch();
+        chapThreeSwitch();
+        [$parent, , $pet] = chapFinishChapterOne();
+        [$other] = chapFinishChapterOne();
+        chapAt('2027-01-10 10:00:00');
+        chapBuy($parent, 'tx-b3', 'petprep_chapters_2_3');
+        $chapters = app(ChapterService::class);
+        $chapters->start($pet->fresh(), $parent, 'petprep_chapters_2_3', 'tx-b3');
+        // The unused chapter-3 credit moves with a restore on another account.
+        expect($chapters->transferUnassigned($parent->family, $other->family, now()))->toBe(1);
+
+        $chapters->revokeForRefund($parent->family, 'petprep_chapters_2_3', 'tx-b3', 'evt-refund-3', now());
+
+        expect(ChapterCredit::where('transaction_id', 'tx-b3')->whereNull('revoked_at')->count())->toBe(0);
+    });
+
+    it('does not offer the bundle to a family that already holds an unused chapter-3 credit', function () {
+        config(['services.revenuecat.chapter_products' => ['petprep_chapter_2' => 2, 'petprep_chapter_3' => 3], 'services.revenuecat.chapter_bundles' => ['petprep_chapters_2_3' => [2, 3]]]);
+        chapSwitch();
+        chapThreeSwitch();
+        [$parent, , $pet] = chapFinishChapterOne();
+        chapAt('2027-01-10 10:00:00');
+        chapBuy($parent, 'tx-c3', 'petprep_chapter_3');
+
+        expect(app(ChapterService::class)->summary($pet->fresh())['next']['bundle_product_id'])->toBeNull();
     });
 
     it('maps products to the chapters they pay for', function () {
