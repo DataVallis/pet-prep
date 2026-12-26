@@ -230,6 +230,12 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 - Not verified: a real answer from Google (no key yet; Google faked in tests). Waits for David: §1b.42.
 - Next: after the key is on the server, check visits from GB, IE, CA, AU, NZ and `store_click`.
 
+### 2026-12-26 (thread session, opus, `claude/project-thread-2mds49`, M6-S23 cookie banner)
+- pet-prep-website #827 (open, waits for David's look at the before / after picture): compact banner on phones, store button right after the headline; visitors from the USA (browser time zone) get no banner, with opt-out, Global Privacy Control and no Google / Meta on the pages for children. Privacy policy in 15 languages. Rules: website `README.md`, *Cookies and analytics*.
+- One privacy review (opus): 1 blocker + 3 major, fixed and re-run in Chromium. Not verified: real Safari / Firefox, a lawyer's view of the US rules.
+- Debt: GA4's own settings (automatic detection of user-provided data, Google signals) should be checked in Google Analytics, more so with US tags on by default.
+- Next: after David's yes merge #827, then mark M6-S23 done and the FEATURES row live.
+
 ### 2026-12-25 (thread session, opus, `claude/project-thread-cahue7`, M6-A03 answers of the AI assistant tested with the real model)
 - David approved up to 10 $; 30 invented questions (sl / en / de) in two rounds cost 0.15 $: 0.005 $ per answer, at most 0.0085 $ (the plan assumed 0.01 €). Urgency was right or higher in all 30, no dose, no human medicine. Judged by Claude, not by a vet.
 - Fixed with tests: the fixed rule missed a bloated belly and a blocked cat in plain words; a good warning »paracetamol, ibuprofen or aspirin are toxic« was replaced by the generic text; a pet that bit a person now gets »doctor first« (`person_hurt`, no vet label). Prompt: no amount of poison is harmless, no certainty about an unseen pet, a hurt person needs a doctor. The second round ran with the new prompt; the 16 questions of the first round were not repeated with it.
