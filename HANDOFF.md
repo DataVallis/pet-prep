@@ -225,6 +225,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-26 (thread session, opus, `claude/project-thread-fj1l3k`, M6-S24 memorial for Toja on the About page)
+- pet-prep-website #828: new content block `memorial` (letter + photos, `wide` = 4:3) below the founder letter, 15 languages, LIVE after David's »Da, objavi«. Photos are WebP without EXIF; the T-shirt print in the shared photo was removed.
+- Not verified: translations by native speakers. No debt, no next step.
+
 ### 2026-12-26 (thread session, opus, `claude/project-thread-2mds49`, M5-13 Google Analytics in the admin MCP)
 - New read-only tools `web_analytics_report` and `web_analytics_realtime` (GA4 Data API, service account, totals only). Tests `AdminMcpWebAnalyticsTest` + `AdminMcpTest` green locally. Supermetrics is connected in claude.ai but has no licence, so it returns no data.
 - #1923 merged. David put the key on the server; server deployed on his »Da, objavi zdaj« (run 51939644280, green); the service account is a Viewer in GA4 (through the API, the form has a Google bug, see ADMIN_MCP.md). Not verified yet: a real answer from Google through the two tools.
