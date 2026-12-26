@@ -30,7 +30,7 @@ jest.mock('@/modules/purchases', () => {
   return {
     ...actual,
     usePurchasesStatus: () => 'ready',
-    fetchStoreProducts: jest.fn(),
+    fetchSubscriptionProducts: jest.fn(),
     purchaseStoreProduct: jest.fn(),
     restorePurchases: jest.fn(),
   };
@@ -176,14 +176,16 @@ describe('RealPetScreen', () => {
     m.getRealPets
       .mockResolvedValueOnce(locked)
       .mockResolvedValue({ ...locked, access: 'subscribed', subscription: { product_id: 'petprep_real_pet_monthly', expires_at: '2027-01-14T09:00:00+00:00', will_renew: true, active: true } });
-    purchases.fetchStoreProducts.mockResolvedValue([{ identifier: 'petprep_real_pet_monthly', title: 'Mesečno', priceString: '2,99 €' }]);
+    // Google answers with `<subscription_id>:<base_plan_id>` — it still matches the server's plain id (M6-A05).
+    purchases.fetchSubscriptionProducts.mockResolvedValue([{ identifier: 'petprep_real_pet_monthly:monthly', title: 'Mesečno', priceString: '5,99 €' }]);
     purchases.purchaseStoreProduct.mockResolvedValue({ status: 'success', transactionId: 'tx', productId: 'petprep_real_pet_monthly' });
     renderWithQuery(<RealPetScreen onBack={jest.fn()} />);
     await flush();
 
     expect(screen.getByTestId('real-pet-subscription')).toBeTruthy();
     expect(screen.queryByTestId('real-pet-intro')).toBeNull();
-    fireEvent.press(screen.getByTestId('real-pet-subscribe-petprep_real_pet_monthly'));
+    expect(purchases.fetchSubscriptionProducts).toHaveBeenCalledWith(['petprep_real_pet_monthly']);
+    fireEvent.press(screen.getByTestId('real-pet-subscribe-petprep_real_pet_monthly:monthly'));
     await flush();
     expect(purchases.purchaseStoreProduct).toHaveBeenCalled();
     expect(screen.queryByTestId('real-pet-subscription')).toBeNull();

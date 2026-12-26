@@ -424,6 +424,24 @@ export async function fetchStoreProducts(productIds: readonly string[]): Promise
   return Purchases.getProducts([...productIds], Purchases.PRODUCT_CATEGORY.NON_SUBSCRIPTION);
 }
 
+/**
+ * M6-P05 / M6-A05: auto-renewing SUBSCRIPTION products by id (»Moj pravi ljubljenček»). On
+ * Android the store answers with `<subscription_id>:<base_plan_id>` identifiers (e.g.
+ * `petprep_real_pet_monthly:monthly`) — match them with {@link storeProductMatches}. iOS ignores
+ * the category. Parent only; throws {@link PurchasesUnavailableError} otherwise.
+ */
+export async function fetchSubscriptionProducts(productIds: readonly string[]): Promise<PurchasesStoreProduct[]> {
+  const blocked = await blockedReason();
+  if (blocked !== null) throw new PurchasesUnavailableError(blocked);
+  if (productIds.length === 0) return [];
+  return Purchases.getProducts([...productIds], Purchases.PRODUCT_CATEGORY.SUBSCRIPTION);
+}
+
+/** True when a store product is the given product id — also its Google `id:base_plan` form. */
+export function storeProductMatches(product: Pick<PurchasesStoreProduct, 'identifier'>, productId: string): boolean {
+  return product.identifier === productId || product.identifier.split(':')[0] === productId;
+}
+
 export type StoreProductOutcome =
   /** `transactionId` = the store transaction (the redeem's `Idempotency-Key`); null when the SDK gave none. */
   | { status: 'success'; transactionId: string | null; productId: string }

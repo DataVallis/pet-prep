@@ -11,6 +11,8 @@ export {
   purchasePackage,
   purchaseStoreProduct,
   fetchStoreProducts,
+  fetchSubscriptionProducts,
+  storeProductMatches,
   resetPurchasesIdentity,
   restorePurchases,
   PurchasesUnavailableError,

@@ -158,6 +158,17 @@ describe('gate on', function () {
         expect(RealPetSubscription::where('family_id', $family->id)->count())->toBe(1);
     });
 
+    it('M6-A05: a Google Play purchase (id:base_plan) opens it; a look-alike product does not', function () {
+        [$parent] = rpsFamily();
+
+        expect(rpsEvent($parent, 'INITIAL_PURCHASE', '2027-01-14 09:00:00', ['product_id' => 'petprep_real_pet_monthlyx:monthly', 'store' => 'PLAY_STORE']))->toBe('unknown_product');
+        expect(rpsEvent($parent, 'INITIAL_PURCHASE', '2027-01-14 09:00:00', ['product_id' => 'petprep_real_pet_monthly:monthly', 'store' => 'PLAY_STORE']))->toBe('granted');
+        rpsAs($parent);
+        getJson('/api/parent/real-pets')->assertOk()
+            ->assertJsonPath('access', 'subscribed')
+            ->assertJsonPath('subscription.product_id', 'petprep_real_pet_monthly:monthly');
+    });
+
     it('lapses at the expiry even without an EXPIRATION event', function () {
         [$parent] = rpsFamily();
         rpsEvent($parent, 'INITIAL_PURCHASE', '2026-12-20 09:00:00');

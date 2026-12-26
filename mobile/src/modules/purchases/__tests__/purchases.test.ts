@@ -10,6 +10,7 @@ import { purchaseOutcomeMessage, restoreOutcomeMessage } from '../messages';
 import {
   ensureParentIdentified,
   fetchOfferings,
+  fetchSubscriptionProducts,
   getPurchasesStatus,
   handleCustomerInfo,
   mapPurchaseError,
@@ -19,6 +20,7 @@ import {
   resetPurchasesIdentity,
   resolvePurchasesKey,
   restorePurchases,
+  storeProductMatches,
   type ConfigureOptions,
 } from '../purchases';
 
@@ -418,6 +420,25 @@ describe('restorePurchases', () => {
     await expect(restorePurchases()).resolves.toEqual({ status: 'network' });
     sdk.restorePurchases.mockRejectedValueOnce(makePurchasesError(PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR));
     await expect(restorePurchases()).resolves.toEqual({ status: 'store_problem' });
+  });
+});
+
+describe('subscription products (M6-A05)', () => {
+  beforeEach(async () => {
+    signIn('parent', 7);
+    await ensureParentIdentified(OPTS);
+  });
+
+  it('asks the store for the SUBSCRIPTION category (Android returns nothing for subscriptions otherwise)', async () => {
+    sdk.getProducts.mockResolvedValueOnce([{ identifier: 'petprep_real_pet_monthly:monthly' }]);
+    await expect(fetchSubscriptionProducts(['petprep_real_pet_monthly'])).resolves.toEqual([{ identifier: 'petprep_real_pet_monthly:monthly' }]);
+    expect(sdk.getProducts).toHaveBeenCalledWith(['petprep_real_pet_monthly'], 'SUBSCRIPTION');
+  });
+
+  it("matches Google's id:base_plan identifier to the plain id, never another product", () => {
+    expect(storeProductMatches({ identifier: 'petprep_real_pet_monthly' }, 'petprep_real_pet_monthly')).toBe(true);
+    expect(storeProductMatches({ identifier: 'petprep_real_pet_monthly:monthly' }, 'petprep_real_pet_monthly')).toBe(true);
+    expect(storeProductMatches({ identifier: 'petprep_real_pet_calls_monthly:monthly' }, 'petprep_real_pet_monthly')).toBe(false);
   });
 });
 
