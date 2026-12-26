@@ -118,8 +118,11 @@ Setup (once):
    project roles → **Done**. Open it → **Keys → Add key → Create new key → JSON** (downloads a file).
 3. https://analytics.google.com → the property with the stream `G-CGSBN9N46F` → **Admin →
    Property access management → + → Add users** → the service account's e-mail → role **Viewer**.
-   »This email doesn't match a Google Account« right after creating the account: Analytics does not
-   know it yet (still so after 20 min on 2026-12-26); an older account of the same project is accepted.
+   »This email doesn't match a Google Account« for a new service account is a Google bug (since
+   April 2026; seen 2026-12-26). Way around it: Google's API page for
+   `properties.accessBindings.create` (v1alpha) → **APIs Explorer**, `parent` =
+   `properties/<ID>`, body `{"user": "<e-mail>", "roles": ["predefinedRoles/viewer"]}` →
+   **Execute**, signed in as an Analytics administrator (David does it) → answer 200.
    The numeric property ID is in **Admin → Property details**.
 4. On the Mac (the key never goes into a chat; replace the file name and the ID):
    ```bash
