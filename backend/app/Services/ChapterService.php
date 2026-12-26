@@ -122,6 +122,38 @@ class ChapterService
         return is_int($chapter) || ctype_digit((string) $chapter) ? (int) $chapter : null;
     }
 
+    /**
+     * Chapters a store product pays for: [n] for a chapter product, [2, 3] for the M6-C07e bundle
+     * (`services.revenuecat.chapter_bundles`), [] = not a chapter product.
+     *
+     * @return list<int>
+     */
+    public static function chaptersForProduct(?string $productId): array
+    {
+        if ($productId === null) {
+            return [];
+        }
+        $bundle = config('services.revenuecat.chapter_bundles', [])[$productId] ?? null;
+        if (is_array($bundle)) {
+            return array_values(array_map('intval', $bundle));
+        }
+        $chapter = self::chapterForProduct($productId);
+
+        return $chapter === null ? [] : [$chapter];
+    }
+
+    /** M6-C07e: the store product of the bundle that pays for chapter $chapter and later ones (null = none). */
+    public static function bundleProductFrom(int $chapter): ?string
+    {
+        foreach ((array) config('services.revenuecat.chapter_bundles', []) as $product => $chapters) {
+            if (is_array($chapters) && (int) ($chapters[0] ?? 0) === $chapter) {
+                return (string) $product;
+            }
+        }
+
+        return null;
+    }
+
     /** The store product of a chapter (the first configured one). */
     public static function productFor(int $chapter): ?string
     {
@@ -165,7 +197,11 @@ class ChapterService
      * `opens_at`, `stars` 1–3 once done); null in every other chapter. M6-C04: `holiday` = the
      * chapter-2 holiday rating (HolidayCareService::chapterSummary()).
      *
-     * @return array{chapter: int, weeks_total: int, started_at: string|null, ends_at: string|null, ended: bool, age_frozen: bool, next: array{chapter: int, status: string, product_id: string|null, weeks_total: int}|null, wish: array{wished_at: string}|null, reminders_enabled: bool, vet_checkup: array{status: 'upcoming'|'due'|'done'|'missed', opens_at: string, stars: int|null}|null, holiday: array{status: 'none'|'planned'|'prepared'|'not_prepared', available: bool, starts_on: string|null}|null}
+     * M6-C07e: `next.paid` = the family already owns an unused credit for that chapter (the bundle,
+     * or a purchase not started yet) — the app starts it without a new purchase; `next.bundle_product_id`
+     * = the chapters 2 + 3 bundle, offered with chapter 2 only while chapter 3 is open for the family.
+     *
+     * @return array{chapter: int, weeks_total: int, started_at: string|null, ends_at: string|null, ended: bool, age_frozen: bool, next: array{chapter: int, status: string, product_id: string|null, bundle_product_id: string|null, paid: bool, weeks_total: int}|null, wish: array{wished_at: string}|null, reminders_enabled: bool, vet_checkup: array{status: 'upcoming'|'due'|'done'|'missed', opens_at: string, stars: int|null}|null, holiday: array{status: 'none'|'planned'|'prepared'|'not_prepared', available: bool, starts_on: string|null}|null}
      */
     public function summary(Pet $pet, ?CarbonInterface $now = null): array
     {
@@ -185,6 +221,8 @@ class ChapterService
                 'chapter' => $next,
                 'status' => $this->offerStatus($pet, $now),
                 'product_id' => self::productFor($next),
+                'bundle_product_id' => $this->bundleOffer($pet, $next),
+                'paid' => ChapterCredit::where('family_id', $pet->family_id)->where('chapter', $next)->available()->exists(),
                 'weeks_total' => intdiv(self::CHAPTER_DAYS[$next], 7),
             ],
             'wish' => $pet->chapter_wish_at === null ? null : ['wished_at' => CarbonImmutable::instance($pet->chapter_wish_at)->utc()->toIso8601String()],
@@ -194,6 +232,18 @@ class ChapterService
             // M6-C04: the holiday of chapter 2 — »priprava na dopust« (null for every other chapter).
             'holiday' => $this->holidays->chapterSummary($pet),
         ];
+    }
+
+    /** M6-C07e: the bundle is offered with chapter 2 only where chapter 3 is open for the family too. */
+    private function bundleOffer(Pet $pet, int $next): ?string
+    {
+        $bundle = self::bundleProductFrom($next);
+        if ($bundle === null) {
+            return null;
+        }
+        $family = $pet->relationLoaded('family') ? $pet->family : Family::find($pet->family_id);
+
+        return $this->settings->chapterThreeEnabledForFamily($family) ? $bundle : null;
     }
 
     /**
@@ -273,12 +323,12 @@ class ChapterService
      */
     public function start(Pet $pet, User $parent, string $productId, ?string $idempotencyKey): array
     {
-        $chapter = self::chapterForProduct($productId);
-        if ($chapter === null) {
+        $paysFor = self::chaptersForProduct($productId);
+        if ($paysFor === []) {
             throw new ChapterException('unknown_product', 'This is not a chapter product.');
         }
 
-        return DB::transaction(function () use ($pet, $parent, $productId, $chapter, $idempotencyKey): array {
+        return DB::transaction(function () use ($pet, $parent, $paysFor, $idempotencyKey): array {
             Family::whereKey($pet->family_id)->lockForUpdate()->first(['id']);
             $locked = Pet::whereKey($pet->id)->lockForUpdate()->firstOrFail();
 
@@ -293,18 +343,23 @@ class ChapterService
                 }
             }
 
-            // A second tap with a new key after the chapter already started: nothing to do.
-            if ($locked->chapterNumber() === $chapter && $locked->chapter_revoked_at === null) {
+            // M6-C07e: the chapter this start is for — the pet's next one, which the product must pay
+            // for (a chapter product its own chapter; the bundle 2 or 3). A repeat after the start
+            // (the chapter is already the product's) answers already_started.
+            $current = $locked->chapterNumber();
+            if (in_array($current, $paysFor, true) && $locked->chapter_revoked_at === null && ! in_array($current + 1, $paysFor, true)) {
                 return ['status' => 'already_started', 'pet' => $locked];
             }
+            $chapter = $current + 1;
 
-            $available = fn () => ChapterCredit::where('family_id', $locked->family_id)->where('product_id', $productId)->available();
+            // A paid credit for this chapter — any product that pays for it (chapter or bundle).
+            $available = fn () => ChapterCredit::where('family_id', $locked->family_id)->where('chapter', $chapter)->available();
 
             $now = CarbonImmutable::now()->startOfSecond()->utc();
             // A family that already paid may still start the chapter after the switch went off.
             $paid = $available()->exists();
             $status = $this->offerStatus($locked, $now, ignoreSwitch: $paid);
-            if ($status !== 'available' || $chapter !== $locked->chapterNumber() + 1) {
+            if ($status !== 'available' || ! in_array($chapter, $paysFor, true)) {
                 throw new ChapterException('not_available', 'This chapter cannot be started for this pet now ('.$status.').');
             }
 
@@ -404,23 +459,36 @@ class ChapterService
 
     /**
      * Refund: the credit is revoked; a chapter it started ends at once (`chapter_revoked_at` —
-     * the dog stops ageing, no certificate for that chapter). Core care goes on.
+     * the dog stops ageing, no certificate for that chapter). Core care goes on. M6-C07e: a refund
+     * of the bundle (same transaction) revokes the credit of every chapter it paid for.
      */
     public function revokeForRefund(Family $family, ?string $productId, ?string $transactionId, string $eventId, CarbonInterface $now): ?ChapterCredit
     {
         $query = ChapterCredit::where('family_id', $family->id)->unrevoked();
         if ($transactionId !== null) {
-            $query->where('transaction_id', $transactionId);
+            $query->where('transaction_id', $transactionId)->orderBy('chapter');
         } else {
             $query->when($productId !== null, fn ($q) => $q->where('product_id', $productId))
                 ->orderByRaw('assigned_at IS NOT NULL')
                 ->orderByDesc('purchased_at')
                 ->orderByDesc('id');
         }
-        $peek = $query->first();
-        if ($peek === null) {
-            return null;
+        $peeks = $transactionId !== null ? $query->get() : $query->limit(1)->get();
+        if ($productId !== null && $transactionId === null && ($first = $peeks->first()) !== null && $first->transaction_id !== null) {
+            // A bundle refund without a transaction id: the other chapters of the same purchase too.
+            $peeks = ChapterCredit::where('family_id', $family->id)->unrevoked()->where('transaction_id', $first->transaction_id)->orderBy('chapter')->get();
         }
+
+        $revoked = null;
+        foreach ($peeks as $peek) {
+            $revoked = $this->revokeOne($peek, $eventId, $now) ?? $revoked;
+        }
+
+        return $revoked;
+    }
+
+    private function revokeOne(ChapterCredit $peek, string $eventId, CarbonInterface $now): ?ChapterCredit
+    {
         $pet = $peek->pet_id !== null ? Pet::whereKey($peek->pet_id)->lockForUpdate()->first() : null;
         $credit = ChapterCredit::whereKey($peek->id)->whereNull('revoked_at')->lockForUpdate()->first();
         if ($credit === null) {

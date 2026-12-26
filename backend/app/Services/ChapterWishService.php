@@ -28,6 +28,9 @@ use Illuminate\Support\Facades\Log;
  */
 class ChapterWishService
 {
+    /** M6-C07d: the child hears »Minilo je nekaj let …« if they open the app within this many days of the chapter-3 start. */
+    public const TIME_SKIP_DAYS = 7;
+
     /** First card this long after the chapter's end. */
     public const FIRST_AFTER_DAYS = 7;
 
@@ -44,7 +47,10 @@ class ChapterWishService
      * `wished` = the wish is open (»Starši so dobili tvojo željo«), `none` = nothing to show.
      * No price, ever (the child never sees prices).
      *
-     * @return array{status: 'ask'|'wished'|'none', chapter: int|null, weeks_total: int|null}
+     * M6-C07d (CHAPTERS_SPEC §4.1): `time_skip` = `{started_at}` while a dog's chapter 3 »Starost«
+     * began less than TIME_SKIP_DAYS ago (the app shows »Minilo je nekaj let …« once), else null.
+     *
+     * @return array{status: 'ask'|'wished'|'none', chapter: int|null, weeks_total: int|null, time_skip: array{started_at: string}|null}
      */
     public function childCard(Pet $pet, ?CarbonInterface $now = null): array
     {
@@ -55,7 +61,18 @@ class ChapterWishService
             'weeks_total' => isset(ChapterService::CHAPTER_DAYS[$next]) ? intdiv(ChapterService::CHAPTER_DAYS[$next], 7) : null,
         ];
 
-        return ['status' => $this->childStatus($pet, $now)] + $meta;
+        return ['status' => $this->childStatus($pet, $now)] + $meta + ['time_skip' => $this->timeSkip($pet, $now)];
+    }
+
+    /** M6-C07d: the chapter-3 time skip the child has not been told about for long (null = none). */
+    private function timeSkip(Pet $pet, CarbonImmutable $now): ?array
+    {
+        if ($pet->chapterNumber() !== 3 || ! $pet->isDog() || $pet->chapter_started_at === null || $pet->chapter_revoked_at !== null) {
+            return null;
+        }
+        $started = CarbonImmutable::instance($pet->chapter_started_at)->utc();
+
+        return $started->addDays(self::TIME_SKIP_DAYS)->greaterThan($now) ? ['started_at' => $started->toIso8601String()] : null;
     }
 
     /**

@@ -5,14 +5,14 @@ import { Stethoscope } from 'lucide-react-native';
 
 import { Text } from '@/components/ui/Text';
 import { t } from '@/i18n';
-import type { VetCheckup } from '@/modules/vetCheckup/vetCheckup';
+import { vetText, type VetCheckup } from '@/modules/vetCheckup/vetCheckup';
 import { MIN_TOUCH, alpha, palette } from '@/theme';
 
 export function showVetCheckupNote(checkup: VetCheckup | null): checkup is VetCheckup {
   return checkup !== null && checkup.status === 'due';
 }
 
-export default function VetCheckupNote({ onOpen }: { onOpen: () => void }) {
+export default function VetCheckupNote({ onOpen, chapter = 2 }: { onOpen: () => void; chapter?: number }) {
   return (
     <Pressable
       testID="hud-vet-checkup"
@@ -22,7 +22,7 @@ export default function VetCheckupNote({ onOpen }: { onOpen: () => void }) {
       style={({ pressed }) => [styles.box, pressed && styles.pressed]}
     >
       <Stethoscope color={palette.mint} size={16} />
-      <Text style={styles.text}>{t('extras:vet.card')}</Text>
+      <Text style={styles.text}>{t(vetText({ chapter }, 'card'))}</Text>
     </Pressable>
   );
 }

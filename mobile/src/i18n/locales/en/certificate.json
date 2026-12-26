@@ -84,6 +84,11 @@
     },
     "chapter3": {
       "badge": "PetPrep chapter 3: Old age"
+    },
+    "timeSkip": {
+      "title": "A few years have passed …",
+      "body": "Your dog is older now. It likes shorter, more frequent walks, a soft bed and more calm. It is still your best friend.",
+      "ok": "Got it"
     }
   },
   "date": "{{day}} {{month}} {{year}}",
@@ -134,6 +139,12 @@
       "result": {
         "started": "Chapter 3 has started. The dog is older now — its new look will be ready in a few minutes."
       }
+    },
+    "paidNote": "You have already paid for this chapter with the chapters 2 + 3 bundle.",
+    "startPaid": "Start chapter {{chapter}}",
+    "bundle": {
+      "buy": "Buy chapters 2 + 3 · {{price}}",
+      "note": "Cheaper than buying them separately. You start chapter 3 “Old age” once chapter 2 is finished."
     }
   }
 }

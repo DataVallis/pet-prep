@@ -186,6 +186,7 @@ import { useChildRealPets } from '@/hooks/queries/useRealPetQueries';
 import { useCareGuide } from '@/modules/careGuide/careGuideSeen';
 import BirthdayCard from '@/modules/birthday/BirthdayCard';
 import ChapterWishNote from '@/modules/chapters/ChapterWishNote';
+import TimeSkipNote, { useTimeSkip } from '@/modules/chapters/TimeSkipNote';
 import { useChildChapterWish } from '@/hooks/queries/useChildChapterWish';
 import { useChildHoliday } from '@/hooks/queries/useHoliday';
 import HolidayNote, { showHolidayNote } from '@/modules/holiday/HolidayNote';
@@ -497,6 +498,8 @@ export default function ChildHudScreen() {
   const chapterWish = useChildChapterWish(view !== undefined && !cat && !view.lock.is_locked);
   const [chapterWishSeen, setChapterWishSeen] = useState(false);
   const [chapterWishClosed, setChapterWishClosed] = useState(false);
+  // M6-C07d: »Minilo je nekaj let …« once after chapter 3 starts.
+  const timeSkip = useTimeSkip(view?.pet.id ?? null, chapterWish.data?.time_skip?.started_at ?? null);
   useEffect(() => {
     if (chapterWish.data?.status === 'ask') setChapterWishSeen(true);
   }, [chapterWish.data?.status]);
@@ -1049,6 +1052,17 @@ export default function ChildHudScreen() {
           },
         ]
       : []),
+    ...(timeSkip.show && !cat && !coveredByOverlay
+      ? [
+          {
+            key: 'time-skip',
+            priority: STACK_PRIORITY.takeOutCalm,
+            short: t('certificate:child.timeSkip.title'),
+            icon: Hourglass,
+            node: <TimeSkipNote onDismiss={timeSkip.dismiss} />,
+          },
+        ]
+      : []),
     ...(chapterWishShown && !cat && !coveredByOverlay
       ? [
           {
@@ -1080,6 +1094,7 @@ export default function ChildHudScreen() {
             icon: Stethoscope,
             node: (
               <VetCheckupNote
+                chapter={vetCheckup?.chapter ?? 2}
                 onOpen={() => {
                   // Fresh »just ate« minute: the child may have fed the dog since the last read.
                   void vetQuery.refetch();

@@ -170,6 +170,36 @@
         },
         "right": "That's right. After a vaccination a dog can be a little tired, so it needs peace. Tomorrow it will be full of energy again.",
         "wrong": "After a vaccination a dog can be tired. Today it needs peace, water and rest, play comes tomorrow."
+      },
+      "senior_scale": {
+        "q": "It should jump onto the scale, but jumping is bad for an older dog. What do you do?",
+        "options": {
+          "jump_up": "I tell it to jump up",
+          "lift_gently": "An adult and I lift it gently, or I use a low ramp",
+          "skip": "I say it doesn’t need weighing"
+        },
+        "right": "That’s right. An older dog shouldn’t jump, its joints are sensitive. Its weight shows whether it is healthy.",
+        "wrong": "Jumping hurts an older dog. Lift it gently with an adult or use a low ramp. Weighing is important."
+      },
+      "joints": {
+        "q": "The vet checks its joints and gently moves its legs. What do you do?",
+        "options": {
+          "calm_voice": "I talk to it calmly and stroke it gently",
+          "pull_legs": "I help pull its legs",
+          "scold": "I tell it off if it moves"
+        },
+        "right": "That’s right. Your calm voice relaxes it, and the vet can see better how its joints move.",
+        "wrong": "Only the vet moves its legs, gently. You talk to it calmly and stroke it."
+      },
+      "senior_home": {
+        "q": "You’re home. What does your older dog need now?",
+        "options": {
+          "long_run": "A long run in the park",
+          "soft_bed": "Rest on a soft bed in a quiet corner, with water nearby",
+          "stairs_play": "Playing on the stairs"
+        },
+        "right": "That’s right. An older dog loves resting on a soft bed with water nearby. Stairs and jumping are hard for it.",
+        "wrong": "After the check-up an older dog needs calm: a soft bed, water nearby and rest. Stairs and a long run are too much."
       }
     },
     "send": "Finish the visit",
@@ -186,7 +216,8 @@
     "refused": {
       "pet_away": "Your dog can't go to the vet right now. Try later.",
       "already_done": "This check-up is already done.",
-      "not_due": "The check-up isn't due now."
+      "not_due": "The check-up isn't due now.",
+      "wrong_steps": "Update the app and try again."
     },
     "parent": {
       "title": "Vet visit",
@@ -195,6 +226,23 @@
       "done": "Done: {{count}} of 3 stars.",
       "missed": "Not done.",
       "cardTitle": "Chapter 2 tasks"
+    },
+    "senior": {
+      "card": "Time for your older dog’s regular check-up at the vet. Get it ready!",
+      "intro": "An older dog goes to the vet every two weeks. It will be weighed, and the vet will check its joints, ears and teeth. Help it stay calm.",
+      "resultTitle": "The check-up is done!",
+      "result": {
+        "3": "Your dog is fine. With your help the check-up was completely calm.",
+        "2": "Your dog is fine. With your help it will be even easier next time.",
+        "1": "Your dog is fine. At home, read again how to help an older dog at the vet."
+      },
+      "parent": {
+        "cardTitle": "Chapter 3 tasks",
+        "visits": "{{done}} of {{total}} done (every two weeks).",
+        "upcoming": "Your child can do the next one from {{date}}.",
+        "due": "Your child can do the check-up now.",
+        "lastStars": "Last one: {{count}} of 3 stars."
+      }
     }
   }
 }

@@ -45,3 +45,33 @@ export async function markOfferAnswered(petId: number, chapter: number): Promise
     // best effort
   }
 }
+
+// ──────────────────────────────────────────────────────────────
+//  M6-C07d: the child's »Minilo je nekaj let …« card — once per pet + chapter-3 start on this phone
+// ──────────────────────────────────────────────────────────────
+
+export const TIME_SKIP_SEEN_KEY = 'petprep.chapter_time_skip_seen';
+
+const skipEntry = (petId: number, startedAt: string) => `${petId}:${startedAt}`;
+
+export async function timeSkipSeen(petId: number, startedAt: string): Promise<boolean> {
+  try {
+    const raw = await store.getItemAsync(TIME_SKIP_SEEN_KEY);
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) && parsed.includes(skipEntry(petId, startedAt));
+  } catch {
+    return false;
+  }
+}
+
+export async function markTimeSkipSeen(petId: number, startedAt: string): Promise<void> {
+  try {
+    const raw = await store.getItemAsync(TIME_SKIP_SEEN_KEY);
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    const all = Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === 'string') : [];
+    if (!all.includes(skipEntry(petId, startedAt))) all.push(skipEntry(petId, startedAt));
+    await store.setItemAsync(TIME_SKIP_SEEN_KEY, JSON.stringify(all.slice(-20)));
+  } catch {
+    // best effort
+  }
+}

@@ -44,6 +44,10 @@ export interface ChapterNext {
   status: ChapterOfferStatus;
   /** The store product of the next chapter (null = the server has none configured). */
   product_id: string | null;
+  /** M6-C07e: the chapters 2 + 3 bundle offered with chapter 2 (null = not offered). */
+  bundle_product_id: string | null;
+  /** M6-C07e: the family already owns an unused credit for this chapter (the bundle) — start without buying. */
+  paid: boolean;
   weeks_total: number;
 }
 
@@ -58,7 +62,7 @@ export interface ChapterSummary {
   wish: { wished_at: string } | null;
   /** M6-C03: the parent's switch »Opomniki za nova poglavja« (default on; older servers send nothing). */
   reminders_enabled: boolean;
-  /** M6-C05: the vet check-up of chapter 2 (null in other chapters / older servers). */
+  /** M6-C05: the vet check-up of chapter 2; M6-C07b: chapter 3 (every 14 days). Null in chapter 1 / older servers. */
   vet_checkup: ChapterVetCheckup | null;
   /** M6-C04: the chapter-2 holiday rating »priprava na dopust« (null in other chapters / older servers). */
   holiday: ChapterHoliday | null;
@@ -75,6 +79,9 @@ export interface ChapterVetCheckup {
   status: 'upcoming' | 'due' | 'done' | 'missed';
   opens_at: string;
   stars: number | null;
+  /** M6-C07b: visits done of visits_total (chapter 2: one visit; chapter 3: three). */
+  visits_done: number;
+  visits_total: number;
 }
 
 type Obj = Record<string, unknown>;
@@ -107,6 +114,8 @@ export function readChapterSummary(raw: unknown): ChapterSummary | null {
             chapter: int(n.chapter, 2),
             status: status(n.status),
             product_id: typeof n.product_id === 'string' && n.product_id !== '' ? n.product_id : null,
+            bundle_product_id: typeof n.bundle_product_id === 'string' && n.bundle_product_id !== '' ? n.bundle_product_id : null,
+            paid: n.paid === true,
             weeks_total: int(n.weeks_total, 8),
           },
     wish: typeof obj(c.wish)?.wished_at === 'string' ? { wished_at: obj(c.wish)?.wished_at as string } : null,
@@ -129,7 +138,13 @@ function readVetCheckup(raw: unknown): ChapterVetCheckup | null {
   const statuses = ['upcoming', 'due', 'done', 'missed'] as const;
   const status = statuses.find((s) => s === v?.status);
   if (v === null || status === undefined || typeof v.opens_at !== 'string') return null;
-  return { status, opens_at: v.opens_at, stars: typeof v.stars === 'number' && v.stars >= 1 && v.stars <= 3 ? v.stars : null };
+  return {
+    status,
+    opens_at: v.opens_at,
+    stars: typeof v.stars === 'number' && v.stars >= 1 && v.stars <= 3 ? v.stars : null,
+    visits_done: int(v.visits_done, status === 'done' ? 1 : 0),
+    visits_total: Math.max(1, int(v.visits_total, 1)),
+  };
 }
 
 // ──────────────────────────────────────────────────────────────
@@ -143,6 +158,8 @@ export interface ChildChapterWish {
   status: ChildChapterWishStatus;
   chapter: number | null;
   weeks_total: number | null;
+  /** M6-C07d: chapter 3 began less than a week ago — the child hears »Minilo je nekaj let …« once. */
+  time_skip: { started_at: string } | null;
 }
 
 /** Reader of `GET /api/child/pet/chapter-wish`; anything unexpected reads as `none` (no card). */
@@ -153,6 +170,7 @@ export function readChildChapterWish(raw: unknown): ChildChapterWish {
     status: st === 'ask' || st === 'wished' ? st : 'none',
     chapter: typeof c?.chapter === 'number' ? Math.round(c.chapter) : null,
     weeks_total: typeof c?.weeks_total === 'number' ? Math.round(c.weeks_total) : null,
+    time_skip: typeof obj(c?.time_skip)?.started_at === 'string' ? { started_at: obj(c?.time_skip)?.started_at as string } : null,
   };
 }
 

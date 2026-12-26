@@ -14,6 +14,10 @@
  * M6-C07: after chapter 2 the same card offers chapter 3 »Starost« (own texts, no »Ste že dobili
  * pravega psa?« question — that one belongs to the end of the challenge).
  *
+ * M6-C07e: with chapter 2 the card also offers the chapters 2 + 3 bundle (`next.bundle_product_id`,
+ * only while chapter 3 is open for the family); a chapter the family already paid for (`next.paid` —
+ * the bundle) starts with »Začni poglavje N« and no new purchase.
+ *
  * Shown only while the server says `next.status === 'available'`. Purchase → start with the store
  * transaction as `Idempotency-Key` (409 → retries → »Poskusi znova«). Parent only, light theme;
  * the child never sees a price.
@@ -66,7 +70,8 @@ export default function ChapterOfferCard({
   const decline = useDeclineChapterWish();
   const reminders = useChapterReminders();
   const [remindersFailed, setRemindersFailed] = useState(false);
-  const product = useChapterProduct(next?.product_id ?? null);
+  const product = useChapterProduct(next !== null && !next.paid ? next.product_id : null);
+  const bundle = useChapterProduct(next !== null && !next.paid ? next.bundle_product_id : null);
   const purchase = useChapterPurchase();
   const answeredBefore = answeredFor(next?.chapter ?? 2);
   const [stepState, setStep] = useState<Step>(mode === 'overview' && !answeredFor(2) ? 'question' : 'offer');
@@ -76,7 +81,7 @@ export default function ChapterOfferCard({
   const ct = (key: OfferKey, options?: { price: string }): string =>
     three ? t(`certificate:chapters.chapter3.${key}`, options ?? {}) : t(`certificate:chapters.${key}`, options ?? {});
   const [result, setResult] = useState<Result>(null);
-  const [pendingTx, setPendingTx] = useState<{ tx: string | null } | null>(null);
+  const [pendingTx, setPendingTx] = useState<{ tx: string | null; productId: string } | null>(null);
   const [started, setStarted] = useState(false);
 
   const answer = (realPet: boolean) => {
@@ -94,12 +99,23 @@ export default function ChapterOfferCard({
   if (!started && step !== 'thanks' && next === null) return null;
   if (mode === 'overview' && answeredBefore && wish === null && !started && step !== 'thanks') return null;
 
-  const buy = (retry: boolean) => {
-    if (next === null || next.product_id === null) return;
-    const productId = next.product_id;
+  /**
+   * `buy`: a new store purchase of the chapter (or of the bundle); `retry`: start again with the
+   * purchase already made (after `pending`); `paid`: start with a credit the family already owns.
+   */
+  const buy = (how: 'buy' | 'bundle' | 'retry' | 'paid') => {
+    if (next === null) return;
+    const productId =
+      how === 'retry' ? (pendingTx?.productId ?? null) : how === 'bundle' ? next.bundle_product_id : next.product_id;
+    if (productId === null) return;
     setResult(null);
     purchase.mutate(
-      retry ? { petId, productId, product: null, transactionId: pendingTx?.tx ?? null } : { petId, productId, product: product.data ?? null },
+      how === 'retry'
+        ? { petId, productId, product: null, transactionId: pendingTx?.tx ?? null }
+        : how === 'paid'
+          ? // One key per pet + chapter: a second tap answers »already started«.
+            { petId, productId, product: null, transactionId: `paid-${petId}-${next.chapter}` }
+          : { petId, productId, product: (how === 'bundle' ? bundle.data : product.data) ?? null },
       {
         onSuccess: (r) => {
           if (r.kind === 'purchase') {
@@ -112,7 +128,7 @@ export default function ChapterOfferCard({
             void markOfferAnswered(petId, next.chapter);
             setResult({ kind: 'message', text: ct('result.started'), tone: 'ok' });
           } else if (r.outcome.status === 'pending') {
-            setPendingTx({ tx: r.transactionId });
+            setPendingTx({ tx: r.transactionId, productId });
             setResult({ kind: 'message', text: t('certificate:chapters.result.pending'), tone: 'info' });
           } else {
             setResult({ kind: 'message', text: t('certificate:chapters.result.refused'), tone: 'error' });
@@ -124,6 +140,7 @@ export default function ChapterOfferCard({
   };
 
   const price = product.data?.priceString ?? null;
+  const bundlePrice = bundle.data?.priceString ?? null;
   const busy = purchase.isPending;
 
   return (
@@ -176,10 +193,26 @@ export default function ChapterOfferCard({
           <Text style={styles.weeks}>{t('certificate:chapters.offerWeeks', { weeks: next.weeks_total })}</Text>
           <Text style={styles.body}>{ct('offerBody')}</Text>
           <Text style={styles.muted}>{ct('offerCertificate')}</Text>
-          {pendingTx !== null ? (
+          {next.paid && pendingTx === null ? (
+            <>
+              <Text style={styles.muted} testID={`${testID}-paid-note`}>
+                {t('certificate:chapters.paidNote')}
+              </Text>
+              <Pressable
+                style={({ pressed }) => [styles.primary, busy && styles.disabled, pressed && styles.pressed]}
+                onPress={() => buy('paid')}
+                disabled={busy}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: busy, busy }}
+                testID={`${testID}-start-paid`}
+              >
+                {busy ? <ActivityIndicator color={palette.white} /> : <Text style={styles.primaryText}>{t('certificate:chapters.startPaid', { chapter: next.chapter })}</Text>}
+              </Pressable>
+            </>
+          ) : pendingTx !== null ? (
             <Pressable
               style={({ pressed }) => [styles.primary, busy && styles.disabled, pressed && styles.pressed]}
-              onPress={() => buy(true)}
+              onPress={() => buy('retry')}
               disabled={busy}
               accessibilityRole="button"
               accessibilityState={{ disabled: busy, busy }}
@@ -198,7 +231,7 @@ export default function ChapterOfferCard({
           ) : (
             <Pressable
               style={({ pressed }) => [styles.primary, busy && styles.disabled, pressed && styles.pressed]}
-              onPress={() => buy(false)}
+              onPress={() => buy('buy')}
               disabled={busy}
               accessibilityRole="button"
               accessibilityState={{ disabled: busy, busy }}
@@ -206,6 +239,19 @@ export default function ChapterOfferCard({
             >
               {busy ? <ActivityIndicator color={palette.white} /> : <Text style={styles.primaryText}>{ct('buy', { price })}</Text>}
             </Pressable>
+          )}
+          {!next.paid && pendingTx === null && bundlePrice !== null && !busy && (
+            <>
+              <Pressable
+                style={({ pressed }) => [styles.secondary, pressed && styles.pressed]}
+                onPress={() => buy('bundle')}
+                accessibilityRole="button"
+                testID={`${testID}-bundle`}
+              >
+                <Text style={styles.secondaryText}>{t('certificate:chapters.bundle.buy', { price: bundlePrice })}</Text>
+              </Pressable>
+              <Text style={styles.muted}>{t('certificate:chapters.bundle.note')}</Text>
+            </>
           )}
           {mode === 'overview' && !busy && pendingTx === null && (
             <Pressable

@@ -11,6 +11,7 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property int $pet_id
  * @property int $chapter
+ * @property int $visit 1-based (chapter 3: three visits, M6-C07b)
  * @property int|null $child_user_id
  * @property list<string> $packed
  * @property array<string, string> $answers
@@ -21,13 +22,14 @@ use Illuminate\Support\Carbon;
 class PetVetCheckup extends Model
 {
     /** @var list<string> */
-    protected $fillable = ['pet_id', 'chapter', 'child_user_id', 'packed', 'answers', 'points', 'stars', 'completed_at'];
+    protected $fillable = ['pet_id', 'chapter', 'visit', 'child_user_id', 'packed', 'answers', 'points', 'stars', 'completed_at'];
 
     /** @return array<string, string> */
     protected function casts(): array
     {
         return [
             'chapter' => 'integer',
+            'visit' => 'integer',
             'packed' => 'array',
             'answers' => 'array',
             'points' => 'integer',
