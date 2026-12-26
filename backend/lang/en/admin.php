@@ -392,6 +392,10 @@ return [
                 'label' => 'AI assistant for the real pet (parent)',
                 'help' => 'In »My real pet« the parent asks the AI assistant: an answer with how urgent it is, no diagnosis and no doses. Works only together with the »My real pet« switch and after the parent agrees. Every question costs money (ceiling for all families in ASSISTANT_DAILY_USD and ASSISTANT_MONTHLY_USD).',
             ],
+            'story_closing' => [
+                'label' => 'Closing screen »Your story« (parent and child)',
+                'help' => 'After a chapter the parent opens the pet\'s story (pictures, certificates, walks) and chooses what comes next: a real pet, more practice, enough for now, or finishing the story. Finishing is final: the pet moves to the memories. Creates no new pictures. Switching it off does not hide memories that already exist.',
+            ],
         ],
         'partner_inquiries_section' => 'Partner inquiries',
         'partner_inquiries_description' => 'The inquiry form on petprep.si/partners. Off: the server answers 503 and stores nothing (the website shows that the form is unavailable). On by default.',
@@ -1064,6 +1068,7 @@ return [
         'last_activity' => 'Last care action',
         'created' => 'Joined',
         'internal' => 'Test',
+        'in_memories' => 'in the memories',
         'inactive' => 'inactive',
         'child_profile' => 'Child profile (no e-mail)',
         'overview' => 'Overview',

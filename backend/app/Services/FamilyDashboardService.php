@@ -74,6 +74,7 @@ class FamilyDashboardService
         private readonly SocialisationService $socialisation,
         private readonly CareTaskService $careTasks,
         private readonly AppSettingsService $settings,
+        private readonly StoryService $stories,
     ) {}
 
     private const CHILD_ACTIONS = [
@@ -187,8 +188,9 @@ class FamilyDashboardService
                 'is_me' => $p->id === $viewer->id,
             ])->values()->all(),
             'children' => $children->map(function (User $child) use ($caretakers, $pets, $actionCounts, $steps, $contracts, $devices, $board, $certificates) {
-                $petIds = $caretakers->where('user_id', $child->id)->pluck('pet_id');
-                $current = $pets->whereIn('id', $petIds)->sortByDesc(fn (Pet $p) => [(int) $p->is_active, $p->id])->first();
+                // Same order as User::currentPet(): active, else the pet the child joined last.
+                $joined = $caretakers->where('user_id', $child->id)->pluck('id', 'pet_id');
+                $current = $pets->whereIn('id', $joined->keys())->sortByDesc(fn (Pet $p) => [(int) $p->is_active, $joined[$p->id]])->first();
                 $counts = $this->countsByType($actionCounts->get($child->id, collect()));
                 $stepRow = $steps->get($child->id);
                 $certificate = $current === null ? null
@@ -371,6 +373,9 @@ class FamilyDashboardService
                     // M6-N01: what a real dog of this size would have cost since the pet arrived
                     // (estimate). Null = switched off, a cat, an unborn pet. Never in the child state.
                     'costs' => $showCosts ? PetCostPayload::for($pet)?->toArray() : null,
+                    // M6-C08 »Vajina zgodba«: can the closing screen open (`auto_open` = by itself, once,
+                    // after the last chapter), the chosen path; `finished` = the pet is in the memories.
+                    'story' => $this->stories->brief($pet),
                 ], $this->scores->petSummary($board, $pet));
             })->values()->all(),
         ];
@@ -392,7 +397,7 @@ class FamilyDashboardService
         $pet = Pet::where('family_id', $family->id)
             ->whereIn('id', $caretakers->pluck('pet_id'))
             ->get()
-            ->sortByDesc(fn (Pet $p) => [(int) $p->is_active, $p->id])
+            ->sortByDesc(fn (Pet $p) => [(int) $p->is_active, $caretakers->firstWhere('pet_id', $p->id)?->id])
             ->first();
         $pet?->setRelation('family', $family);
         // The report covers the child's (current) pet: its days are that pet's

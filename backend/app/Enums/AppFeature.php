@@ -18,6 +18,8 @@ enum AppFeature: string
     case LifecycleEmails = 'lifecycle_emails';
     /** M6-A01: the parent's AI assistant chat in »Moj pravi ljubljenček« (also needs the `real_pet` switch). */
     case RealPetAssistant = 'real_pet_assistant';
+    /** M6-C08: the closing screen »Vajina zgodba« (memories already chosen stay readable when off). */
+    case StoryClosing = 'story_closing';
 
     public function label(): string
     {

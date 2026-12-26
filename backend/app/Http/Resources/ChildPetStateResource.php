@@ -28,6 +28,7 @@ use App\Services\Results\WaterStatus;
 use App\Services\ScratchingPayload;
 use App\Services\SleepPayload;
 use App\Services\SocialisationPayload;
+use App\Services\StoryService;
 use App\Services\TrainingPayload;
 use App\Services\TrainingService;
 use App\Services\VetRecoveryService;
@@ -460,6 +461,9 @@ class ChildPetStateResource extends JsonResource
             'wishes' => app(WishService::class)->stateBlock($pet, $actor, $now),
             // M6-V01 recovery after an illness (vet lesson, vet's task, medicine); null when none is running.
             'recovery' => app(VetRecoveryService::class)->payloadFor($pet, $actor, $now, $tz),
+            // M6-C08 »Vajina zgodba«: the story can be opened, the pet is in the memories (then the app shows
+            // them instead of the lock), how many memories this child has, no phone reminders any more.
+            'story' => app(StoryService::class)->childBlock($pet, $actor, $now),
         ];
     }
 }

@@ -188,7 +188,7 @@ class ChapterService
      * The parent's chapter card of one pet (GET /api/parent/pets/{pet}/chapters).
      *
      * `next.status`: available | not_finished | not_puppy | not_dog | not_challenge | legacy |
-     * game_over | refunded | last_chapter | no_stage_data (chapter 3: the breed has no senior stage
+     * game_over | story_finished (M6-C08) | refunded | last_chapter | no_stage_data (chapter 3: the breed has no senior stage
      * data) | unavailable (switch off for this family — chapter 3 has its own switch).
      *
      * M6-C03: `wish` = the open wish of a child for the next chapter (`{wished_at}`, null when none —
@@ -274,6 +274,8 @@ class ChapterService
             ! $pet->isDog() => 'not_dog',
             $pet->plan !== PetPlan::Challenge || $pet->born_at === null => 'not_challenge',
             $pet->isLegacyProfile() => 'legacy',
+            // M6-C08: the story is finished — no next chapter with this pet (older apps read »unavailable«).
+            $pet->isInMemories() => 'story_finished',
             $pet->is_game_over || ! $pet->is_active => 'game_over',
             ! $this->arrivedAsPuppy($pet) => 'not_puppy',
             // M6-C07: chapter 3 jumps to the breed's senior stage (§4.1) — it needs that stage's data.
@@ -452,6 +454,10 @@ class ChapterService
                 'chapter_wish_child_id' => null,
                 'chapter_reminder_next_at' => null,
                 'chapter_reminder_declines' => 0,
+                // M6-C08: a new chapter — the story goes on, the closing screen starts over after it.
+                'story_path' => null,
+                'story_path_at' => null,
+                'story_opened_at' => null,
             ])->save();
 
             // M6-C07: the senior stage starts at once (the time skip), so its media — a new reference

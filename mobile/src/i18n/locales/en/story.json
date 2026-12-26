@@ -1,0 +1,111 @@
+{
+  "title": "Your story",
+  "titleMany": "Your story",
+  "back": "Back",
+  "loading": "Loading the story …",
+  "error": "Couldn't load the story. Check your connection and try again.",
+  "retry": "Try again",
+  "unavailable": "The story isn't available right now. You can open it once the chapter is over.",
+  "view": {
+    "days_one": "{{count}} day together",
+    "days_other": "{{count}} days together",
+    "walks_one": "{{count}} walk completed",
+    "walks_other": "{{count}} walks completed",
+    "games_one": "{{count}} feather wand game",
+    "games_other": "{{count}} feather wand games",
+    "since": "Together since {{from}}",
+    "period": "Together from {{from}} to {{to}}",
+    "chapters": "Finished chapters",
+    "chapter1": "Chapter 1: the 12-week challenge",
+    "chapter2": "Chapter 2: “Teenager”",
+    "chapter3": "Chapter 3: “Old age”",
+    "certificateOf": "Certificate: {{name}}",
+    "openCertificate": "Open",
+    "openCertificateA11y": "Open the certificate: {{name}}",
+    "openError": "Couldn't open the certificate. Try again.",
+    "certificateToCreate": "You can create the certificate in the child's details.",
+    "album": "All pictures and videos"
+  },
+  "paths": {
+    "title": "What would you like to do next?",
+    "shared": "Several children care for this pet ({{names}}). Your choice applies to all of them.",
+    "changeable": "You can change the first three choices later in the child's details.",
+    "chosen": "Your choice",
+    "real_pet": {
+      "title": "We got a real pet",
+      "body": "The virtual pet stays in the app and your child can visit it. We won't send reminders any more."
+    },
+    "keep_practising": {
+      "title": "We keep practising",
+      "body": "Everything stays as it is, reminders too. You can start the next chapter or a new challenge with a sibling."
+    },
+    "enough": {
+      "title": "Enough for now",
+      "body": "The pet stays in the app and your child can visit it. We won't send reminders any more."
+    },
+    "finished": {
+      "title": "Finish the story",
+      "body": "The pet moves to “Memories”. Pictures, videos and certificates stay. This choice can't be changed."
+    }
+  },
+  "done": {
+    "real_pet": "Congratulations on your new family member!",
+    "openRealPet": "Open “My real pet”",
+    "keep_practising": "Great, keep practising.",
+    "nextChapter": "See the next chapter",
+    "addChild": "Add a child",
+    "onePet": "A child can have one pet at a time. If you'd like your child to start with a new one, finish this story first.",
+    "enough": "Saved. When you want to continue, change your choice here."
+  },
+  "finish": {
+    "title": "Finish the story?",
+    "talk": "We suggest talking to your child first. Tell them that the story is complete and that the pictures and videos stay in “Memories”.",
+    "talkMany": "We suggest talking to your children first. Tell them that the story is complete and that the pictures and videos stay in “Memories”.",
+    "leavesHome": "The pet won't be on the home screen any more, and caring for it ends.",
+    "keeps": "Pictures, videos and certificates stay in “Memories”.",
+    "final": "This decision can't be changed.",
+    "shared": "The story ends for all the children: {{names}}.",
+    "unstarted_one": "Chapter {{chapters}} is paid but hasn't started. You won't be able to start it with this pet any more.",
+    "unstarted_other": "Chapters {{chapters}} are paid but haven't started. You won't be able to start them with this pet any more.",
+    "understand": "I understand that this decision can't be changed.",
+    "confirm": "Finish the story",
+    "cancel": "Not yet"
+  },
+  "errors": {
+    "offline": "No connection. Your choice wasn't saved, try again.",
+    "not_available": "The story can't be finished right now. Refresh the overview and try again.",
+    "story_finished": "This story is already finished.",
+    "server": "Couldn't save your choice. Try again."
+  },
+  "entry": {
+    "title": "Your story",
+    "body": "The chapter is over. Look back at the story from the beginning until today and choose what comes next.",
+    "button": "Finish the story",
+    "chosen": "Your choice: {{path}}. You can change it.",
+    "openButton": "Open the story"
+  },
+  "memories": {
+    "title": "Memories",
+    "finished": "The story is finished",
+    "finishedBody": "Pictures, videos and certificates stay in “Memories”.",
+    "open": "Open memories",
+    "openA11y": "Open memories: {{pet}}",
+    "newPet": "New pet for: {{name}}"
+  },
+  "child": {
+    "memories": "Memories",
+    "entry": "Your story",
+    "entryHint": "Pictures and videos from the beginning until today",
+    "memoriesHint": "Stories that are finished",
+    "finishedTitle": "The story is finished. Well done!",
+    "finishedBody": "You can find the pictures and videos of your dog in Memories.",
+    "all": "All memories",
+    "empty": "There are no stories here yet.",
+    "error": "Couldn't load the story. Check the internet and try again.",
+    "retry": "Try again",
+    "openStory": "Open the story: {{pet}}",
+    "openError": "Couldn't open the certificate. Try again.",
+    "certificateToCreate": "A parent will get your certificate ready.",
+    "close": "Close"
+  }
+}

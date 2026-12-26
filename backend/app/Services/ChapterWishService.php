@@ -86,7 +86,8 @@ class ChapterWishService
         if ($pet->chapter_wish_at !== null) {
             return 'wished';
         }
-        if ($pet->chapter_reminders_off) {
+        // M6-C08 (§4a.4 rule 4): the parent chose a path on the closing screen — no more wishes.
+        if ($pet->chapter_reminders_off || $pet->story_path !== null) {
             return 'none';
         }
         $due = $this->dueAt($pet);

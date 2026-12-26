@@ -19,7 +19,8 @@ use Illuminate\Support\Facades\DB;
  * M6-T01 a new 12-week challenge: the family's unused trial, else a new purchase,
  * PAYMENTS_SPEC P7; old builds without the trial still get the free plan) or joining another
  * active pet of the family. The game-over pet is never revived (P7) and stays in
- * the family history.
+ * the family history. M6-C08: the same start serves a child whose story was finished
+ * (»Zaključimo zgodbo«) — that pet stays in the memories.
  *
  * No new PIN: the child is already signed in on their devices. The new pet is
  * created unborn for this child (the child signs a new contract on the next
@@ -70,9 +71,10 @@ class PetRestartService
                 throw new FamilyException('child_has_active_pet', 'This child already looks after a pet.', 409);
             }
             $previous = $child->currentPet();
-            if ($previous === null || ! $previous->is_game_over) {
+            // M6-C08: also after »Zaključimo zgodbo« — the old pet stays in the memories.
+            if ($previous === null || (! $previous->is_game_over && ! $previous->isInMemories())) {
                 // A child who never had a pet is paired with a PIN (it carries the first device).
-                throw new FamilyException('no_game_over', 'A new pet is only for a child whose pet went to the shelter.', 409);
+                throw new FamilyException('no_game_over', 'A new pet is only for a child whose pet went to the shelter or whose story is finished.', 409);
             }
 
             $childFeatures = array_values(array_map('strval', (array) ($child->client_features ?? [])));

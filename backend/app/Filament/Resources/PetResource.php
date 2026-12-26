@@ -254,7 +254,10 @@ class PetResource extends Resource
                 Forms\Components\Section::make('Simulation State')
                     ->schema([
                         Forms\Components\Toggle::make('is_active')
-                            ->label('Active'),
+                            ->label('Active')
+                            // M6-C08: a finished story is final — the DB refuses to activate the pet again.
+                            ->disabled(fn (?Pet $record): bool => $record?->isInMemories() ?? false)
+                            ->helperText(fn (?Pet $record): ?string => $record?->isInMemories() ? __('admin.families.in_memories') : null),
                         Forms\Components\Toggle::make('is_game_over')
                             ->label('Game Over'),
                         Forms\Components\Select::make('escalation_level')

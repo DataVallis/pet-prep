@@ -201,6 +201,7 @@ import type { Situation } from '@/modules/situations/situations';
 import BirthdayHat from '@/modules/birthday/BirthdayHat';
 import { showBirthdayHat } from '@/modules/birthday/birthday';
 import { useBirthdayCard } from '@/modules/birthday/birthdaySeen';
+import ChildMemoriesScreen from '@/screens/ChildMemoriesScreen';
 import ChildSettingsSheet from '@/components/ChildSettingsSheet';
 import WishesSheet from '@/modules/wishes/WishesSheet';
 import { TreatChip, treatErrorText } from '@/modules/wishes/TreatChip';
@@ -352,6 +353,7 @@ function useSessionSync(view: ChildPetView | undefined): void {
       until: view.lock.until ?? view.pet.illness_until,
       timezone: view.timezone,
       challengeFinished: view.certificate !== null,
+      inMemories: view.story.inMemories,
     });
     // For the lock overlay after a relaunch, before this state loads (hotfix 2026-10-06);
     // per child — on a shared phone each child's pet may run on its own clock (QA #891 m6).
@@ -583,6 +585,8 @@ export default function ChildHudScreen() {
   // M6-P03 »Moj pravi ljubljenček«: the real pets of the family (row only while on and a pet exists).
   const [isRealPetVisible, setRealPetVisible] = useState(false);
   const childRealPets = useChildRealPets();
+  // M6-C08 »Vajina zgodba« / »Spomini«: an in-screen layer like the album.
+  const [isMemoriesVisible, setMemoriesVisible] = useState(false);
   const realPetsOn = childRealPets.data?.enabled === true && childRealPets.data.pets.length > 0;
   /** One opener for both entries: the settings row `hud-wishes-open` and the header gift (David 2026-11-29). */
   const openWishes = useCallback(() => setWishesVisible(true), []);
@@ -980,6 +984,8 @@ export default function ChildHudScreen() {
   const mealsShown = mealWindows.length > 0 && !locked && !coveredByOverlay;
   // M5-R09c: the »Moja pasma« layer covers the HUD like the album (video paused, hidden from TalkBack).
   const showGuide = facts.guideOpen && !locked;
+  const storyOpenable = view.story.available || view.story.memoriesCount > 0;
+  const showMemories = isMemoriesVisible && !locked && storyOpenable;
   const factChip = facts.showChip && !coveredByOverlay && !locked;
   const breedLabel = breedName(pet.breed_type, pet.species);
   const petImage = pet.media.referenceImageUrl ?? pet.reference_image_url ?? pet.media.fallbackImageUrl;
@@ -1206,7 +1212,7 @@ export default function ChildHudScreen() {
     </>
   );
   // Android: TalkBack must not reach the HUD under the album / training game (iOS: accessibilityViewIsModal).
-  const hiddenUnderAlbum = showAlbum || showTraining || showPlay || showCatGame || showGuide || preparingNow || messGameShown || showSlipper
+  const hiddenUnderAlbum = showAlbum || showTraining || showPlay || showCatGame || showGuide || showMemories || preparingNow || messGameShown || showSlipper
     ? ({ importantForAccessibility: 'no-hide-descendants', accessibilityElementsHidden: true } as const)
     : ({ importantForAccessibility: 'auto', accessibilityElementsHidden: false } as const);
 
@@ -1225,7 +1231,7 @@ export default function ChildHudScreen() {
           // Vet visit / hard stop: the sick / sleeping video keeps playing under the
           // translucent grey lock (PRODUCT_SPEC §7). Paused under the opaque game-over /
           // inactive screen, the walk tracker, the album (one player at a time) and in the background.
-          active={!opaqueLock && !isWalkModalVisible && !showAlbum && !showTraining && !showPlay && !showCatGame && !showGuide && !preparingNow && !messGameShown && !showSlipper}
+          active={!opaqueLock && !isWalkModalVisible && !showAlbum && !showTraining && !showPlay && !showCatGame && !showGuide && !showMemories && !preparingNow && !messGameShown && !showSlipper}
           onMediaExpired={onMediaExpired}
           // The vet veil darkens when a substitute (sleeping / idle) stands in for `sick`.
           onVideoStateChange={setHudVideoState}
@@ -1740,6 +1746,15 @@ export default function ChildHudScreen() {
         realPet={
           realPetsOn ? { label: t('realPet:child.entry'), hint: t('realPet:child.entryHint'), onOpen: () => setRealPetVisible(true) } : undefined
         }
+        story={
+          storyOpenable
+            ? {
+                label: view.story.available ? t('story:child.entry') : t('story:child.memories'),
+                hint: view.story.available ? t('story:child.entryHint') : t('story:child.memoriesHint'),
+                onOpen: () => setMemoriesVisible(true),
+              }
+            : undefined
+        }
         exit={{ label: childExit.shared ? PARENTAL_GATE_STRINGS.backToParent : HUD_STRINGS.logout, onPress: handleLogout }}
         timeZone={view.timezone}
         wsStatus={wsStatus}
@@ -1800,6 +1815,9 @@ export default function ChildHudScreen() {
         onClose={facts.closeSheet}
         onMore={facts.openGuide}
       />
+      {showMemories && (
+        <ChildMemoriesScreen onClose={() => setMemoriesVisible(false)} timeZone={view.timezone} mode={mediaModeOf(view)} />
+      )}
       {showAlbum && (
         <PetAlbum
           media={pet.media}

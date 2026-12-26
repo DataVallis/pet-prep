@@ -118,6 +118,8 @@ function firstAwakeMinute(quiet: QuietTimes, date: string, start: string, end: s
 /** Locks that stop every reminder (an ill pet only until the vet visit ends). */
 function remindersAllowedFrom(view: ChildPetView): number | null {
   if (view.pet.born_at === null || view.pet.is_game_over || !view.pet.is_active || view.pet.awaiting_contract) return null;
+  // M6-C08: the parent chose »real pet« / »enough for now« — the pet waits without reminders.
+  if (view.story.remindersOff) return null;
   if (!view.lock.is_locked) return 0;
   if (view.lock.reason === 'ill' && view.lock.until !== null) {
     const until = Date.parse(view.lock.until);

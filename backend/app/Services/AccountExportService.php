@@ -512,6 +512,10 @@ class AccountExportService
                 'chapter_reminder_next_at' => $this->iso($pet->chapter_reminder_next_at),
                 'chapter_reminder_declines' => (int) $pet->chapter_reminder_declines,
                 'chapter_reminders_off' => (bool) $pet->chapter_reminders_off,
+                // M6-C08: the closing screen »Vajina zgodba« — the chosen path (`finished` = in the memories).
+                'story_path' => $pet->story_path?->value,
+                'story_path_at' => $this->iso($pet->story_path_at),
+                'story_opened_at' => $this->iso($pet->story_opened_at),
                 'metrics' => $pet->displayMetrics(),
                 'daily_step_count' => (int) $pet->daily_step_count,
                 // M5-R06-05: the Maine Coon's matted coat (null = not matted).

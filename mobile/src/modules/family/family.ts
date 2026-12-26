@@ -31,6 +31,7 @@ import { t, tSpecies } from '@/i18n';
 import { strings } from '@/i18n/strings';
 import { breedName, isSpecies } from '@/modules/species/species';
 import { readCertificate, type ParentCertificate } from '@/modules/certificate/certificate';
+import { readPetStory, type PetStoryBrief } from '@/modules/story/story';
 import { readPetState } from '@/modules/petMood/readPetState';
 import type { PetState } from '@/types';
 
@@ -41,7 +42,9 @@ export type FamilyPetRaw = NonNullable<ParentDashboardResponse['family']>['pets'
  * One pet of the family after normalisation: the schema's loose `timeline` and
  * union-typed `traffic_light` replaced by real types (M2-05).
  */
-export type FamilyPet = Omit<FamilyPetRaw, 'timeline' | 'traffic_light' | 'care_score' | 'today' | 'behaviour' | 'training' | 'plan' | 'play_today' | 'pet_state' | 'upgrade'> & {
+export type FamilyPet = Omit<FamilyPetRaw, 'timeline' | 'traffic_light' | 'care_score' | 'today' | 'behaviour' | 'training' | 'plan' | 'play_today' | 'pet_state' | 'upgrade' | 'story'> & {
+  /** M6-C08 »Vajina zgodba«: can the story be opened, the chosen path; `unavailable` from an older server. */
+  story: PetStoryBrief;
   /** M6-U01: a free pet — can it be upgraded to the 12-week challenge; null for a challenge pet / older server. */
   upgrade: PetUpgrade | null;
   /** The server's pet state (mood label, 2026-11-05); null from an older server. */
@@ -200,6 +203,7 @@ export function normalizePet(raw: FamilyPetRaw): FamilyPet {
     plan: readPetPlan(p.plan),
     upgrade: readPetUpgrade(p.upgrade),
     pet_state: readPetState(p.pet_state),
+    story: readPetStory(p.story),
   };
 }
 
@@ -231,10 +235,11 @@ export function nicknameOf(childId: number | null, family: FamilyOverview | null
 }
 
 /** What the parent should know about a pet's state, most important first (null = playing normally). */
-export type PetStatus = 'game_over' | 'awaiting_contract' | 'inactive' | 'hard_stopped' | 'ill';
+export type PetStatus = 'game_over' | 'in_memories' | 'awaiting_contract' | 'inactive' | 'hard_stopped' | 'ill';
 
 export function petStatus(pet: FamilyPet): PetStatus | null {
   if (pet.is_game_over) return 'game_over';
+  if (pet.story.status === 'finished') return 'in_memories';
   if (pet.awaiting_contract) return 'awaiting_contract';
   if (!pet.is_active) return 'inactive';
   if (pet.is_hard_stopped) return 'hard_stopped';

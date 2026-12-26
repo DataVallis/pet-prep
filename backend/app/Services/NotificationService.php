@@ -108,6 +108,7 @@ class NotificationService
         $sendAfter = null;
         $suppressed = match (true) {
             $recipients === [] => 'no_recipients',
+            $type->isReminder() && app(StoryService::class)->remindersStopped($pet) => 'story_ended',
             $this->isDuplicate($pet, $type, $now, $metric) => 'duplicate',
             default => null,
         };
@@ -544,6 +545,12 @@ class NotificationService
         // M6-C03: nor the chapter wish (a chapter can follow an illness; game over is checked below).
         if (! $type->isLockNews() && $type !== PushType::WishCreated && $type !== PushType::CommandLearned && $type !== PushType::ChapterWish && $this->petLocked($pet)) {
             $this->markSuppressed($notification, 'pet_locked');
+
+            return;
+        }
+        // M6-C08: the parent chose »pravi ljubljenček« / »dovolj« on the closing screen meanwhile.
+        if ($type->isReminder() && app(StoryService::class)->remindersStopped($pet)) {
+            $this->markSuppressed($notification, 'story_ended');
 
             return;
         }

@@ -336,13 +336,16 @@ class AuthController extends Controller
 
     /**
      * The pet shown with the session (M2-01): a child's active caretaker
-     * pet; for a parent the family's oldest active pet (legacy single-pet
+     * pet, or (M6-C08) the pet in their memories when the story is finished and no new pet has
+     * started — `in_memories: true`, otherwise the app would sign the child out; for a parent the family's oldest active pet (legacy single-pet
      * field — the family is in GET /api/parent/dashboard).
      */
     private function sessionPet(User $user): ?Pet
     {
         if ($user->isChild()) {
-            return $user->activePet();
+            $pet = $user->currentPet();
+
+            return $pet !== null && ($pet->is_active || $pet->isInMemories()) ? $pet : null;
         }
 
         $familyId = $user->family?->id;
@@ -377,6 +380,10 @@ class AuthController extends Controller
     {
         if ($pet !== null && $awaiting !== null) {
             $pet->setAttribute('awaiting_contract', $awaiting);
+        }
+        if ($pet?->isInMemories()) {
+            // M6-C08: the app opens the memories at once instead of the »game isn't on« lock.
+            $pet->setAttribute('in_memories', true);
         }
 
         return $pet;

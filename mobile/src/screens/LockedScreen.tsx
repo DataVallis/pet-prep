@@ -7,6 +7,7 @@ import { HolidayLockText } from '@/modules/holiday/HolidayLockText';
 import { VetLessonEntry } from '@/modules/recovery/VetLessonEntry';
 import { deviceTimeZone, lockClockWithFallback } from '@/modules/childPet/familyTime';
 import { useAppStore, type LockDetails, type LockState } from '@/store/appStore';
+import ChildMemoriesScreen from '@/screens/ChildMemoriesScreen';
 import type { VideoState } from '@/modules/petMedia/petMedia';
 import { alpha, fonts, palette } from '@/theme';
 import { t } from '@/i18n';
@@ -88,6 +89,11 @@ export default function LockedScreen() {
   const { title, body } = lockedCopy(lockState, details);
   const veil = lockVeil(lockState, hudVideoState);
   const translucent = veil !== 'opaque';
+
+  // M6-C08: a finished story is no lock — the child gets the memories, not »the game isn't on«.
+  if (lockState === 'inactive' && details.inMemories === true) {
+    return <ChildMemoriesScreen timeZone={details.timezone} />;
+  }
 
   return (
     <View

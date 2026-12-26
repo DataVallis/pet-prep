@@ -18,6 +18,8 @@
  *   is unread (the gear in the header carries the same dot).
  * - above the version line the realtime line »Povezava s strežnikom: v živo / povezujem … /
  *   samodejno osveževanje« (David 2026-11-28 — the header »V ŽIVO« pill read like »the dog is alive«).
+ * - **Vajina zgodba / Spomini** (M6-C08): the story of the pet once its chapter is over and the
+ *   finished stories (`ChildMemoriesScreen`, an in-screen layer).
  * A row closes the sheet first. The album is an in-screen layer and opens at once; the care
  * guide and the exit open a `Modal` (care guide sheet, parental gate), so they run once this
  * sheet is gone (iOS `onDismiss`, else after the slide-out) — iOS can't present a modal while
@@ -29,7 +31,7 @@
 import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
-import { BookOpen, ChevronLeft, ChevronRight, CircleQuestionMark, Gift, Globe, Home, Images, LogOut, X } from 'lucide-react-native';
+import { BookOpen, ChevronLeft, ChevronRight, CircleQuestionMark, Gift, Globe, Home, Images, LogOut, Sparkles, X } from 'lucide-react-native';
 
 import LanguageList from '@/components/language/LanguageList';
 import MediaDisplaySwitch from '@/components/MediaDisplaySwitch';
@@ -62,6 +64,8 @@ interface ChildSettingsSheetProps {
   wishes?: { label: string; hint: string; onOpen: () => void };
   /** »Moj pravi ljubljenček« row (M6-P03) — only while the family's real-pet area is on and has a pet. Opens a Modal. */
   realPet?: { label: string; hint: string; onOpen: () => void };
+  /** »Vajina zgodba« / »Spomini« row (M6-C08) — only once a chapter is over or a story is finished. In-screen layer. */
+  story?: { label: string; hint: string; onOpen: () => void };
   /** The exit row at the bottom (»Odjava« / »Nazaj k staršu«). */
   exit?: { label: string; onPress: () => void };
   /** The family's IANA zone (`view.timezone`) for the update time in the version line. */
@@ -83,6 +87,7 @@ export default function ChildSettingsSheet({
   facts,
   wishes,
   realPet,
+  story,
   exit,
   timeZone = null,
   wsStatus,
@@ -212,7 +217,7 @@ export default function ChildSettingsSheet({
                 </Text>
               )}
 
-              {(album || careGuide || facts || wishes || realPet) && (
+              {(album || careGuide || facts || wishes || realPet || story) && (
                 <View style={styles.rows}>
                   {album && (
                     <SettingsRow
@@ -223,6 +228,18 @@ export default function ChildSettingsSheet({
                         album.onOpen();
                       }}
                       testID="hud-album-open"
+                    />
+                  )}
+                  {story && (
+                    <SettingsRow
+                      icon={<Sparkles color={palette.mint} size={18} />}
+                      label={story.label}
+                      hint={story.hint}
+                      onPress={() => {
+                        onClose();
+                        story.onOpen();
+                      }}
+                      testID="hud-story-open"
                     />
                   )}
                   {careGuide && (

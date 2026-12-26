@@ -19,6 +19,8 @@ export type ChapterOfferStatus =
   | 'not_challenge'
   | 'legacy'
   | 'game_over'
+  /** M6-C08: the story is finished — no next chapter with this pet. */
+  | 'story_finished'
   | 'refunded'
   | 'last_chapter'
   /** M6-C07: chapter 3 jumps to the senior stage — the breed has no senior stage data. */
@@ -33,6 +35,7 @@ const STATUSES: readonly ChapterOfferStatus[] = [
   'not_challenge',
   'legacy',
   'game_over',
+  'story_finished',
   'refunded',
   'last_chapter',
   'no_stage_data',

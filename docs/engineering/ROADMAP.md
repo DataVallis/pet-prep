@@ -355,10 +355,10 @@ Legenda: `[ ]` odprto · `[~]` v delu · `[x]` končano · **(D)** = čaka na Da
   - [x] ~~M6-C07c Konec »Slovo«~~ — **odpade** (David 25. 12. 2026: poglavje 3 se vedno konča z »Mirno starostjo«, brez slovesa in bolezni). M6-C07f (25. 12.): izbira konca iz M6-C07a odstranjena iz strežnika in aplikacije (stolpca `pets.chapter_ending*` izbrisana, `PUT …/chapters/ending` in admin zastavica »Slovo« ne obstajata več).
   - [x] M6-C07d Otrokov trenutek »Minilo je nekaj let …« ob začetku poglavja 3 *(26. 12. 2026: kartica v otrokovem zaslonu prvi teden poglavja 3, enkrat na napravo, brez novega posnetka)*
   - [x] M6-C07e Paket 2 + 3 (29,99 €) *(26. 12. 2026: izdelek `petprep_chapters_2_3` = dva kredita, nakup ob ponudbi poglavja 2, poglavje 3 se začne brez novega nakupa, vračilo prekliče oba; izdelek narejen v obeh trgovinah in RevenueCat 26. 12. 2026, Apple ga pošlje z naslednjo verzijo — HANDOFF §1b.36)*
-- [ ] M6-C08 **Zaključek zgodbe — zaslon »Vajina zgodba«** (David 26. 12. 2026: »ja daj to v načrt«; *načrt*, CHAPTERS_SPEC §4a; brez novih AI medijev; za lastnim stikalom, privzeto izklopljeno)
-  - [ ] M6-C08a Strežnik: povzetek zgodbe (album, certifikati, sprehodi, trajanje), izbira poti, »Spomini« s slikami in videi (dokončno, brez vrnitve — David 26. 12. 2026); po izbiri poti 1, 3 ali 4 brez opomnikov
-  - [ ] M6-C08b Aplikacija: zaslon za starša in otroka, štiri poti, pogovor z otrokom in potrditev pri »Zaključimo zgodbo«, »Spomini«, besedila v vseh jezikih
-  - [ ] M6-C08c Sam se odpre po poglavju 3; po poglavju 1 in 2 gumb »Zaključi zgodbo« v podrobnostih otroka (predlog Claude)
+- [x] M6-C08 *(26. 12. 2026, na telefonu še ni preverjeno)* **Zaključek zgodbe — zaslon »Vajina zgodba«** (David 26. 12. 2026: »ja daj to v načrt«; CHAPTERS_SPEC §4a; brez novih AI medijev; za lastnim stikalom, privzeto izklopljeno)
+  - [x] M6-C08a Strežnik: povzetek zgodbe (album, certifikati, sprehodi, trajanje), izbira poti, »Spomini« s slikami in videi (dokončno, brez vrnitve — David 26. 12. 2026); po izbiri poti 1, 3 ali 4 brez opomnikov
+  - [x] M6-C08b Aplikacija: zaslon za starša in otroka, štiri poti, pogovor z otrokom in potrditev pri »Zaključimo zgodbo«, »Spomini«, besedila v vseh jezikih
+  - [x] M6-C08c Sam se odpre po poglavju 3; po poglavju 1 in 2 gumb »Zaključi zgodbo« v podrobnostih otroka (predlog Claude)
 - [x] M6-C09 *(26. 12. 2026, strežnik; pride s produkcijskim deployem, na telefonu še ni preverjeno)* **Po koncu izziva / poglavja ljubljenček ne zboli in ne gre v zavetišče** (David 26. 12. 2026): `ChapterService::careFinished`; ostane samo mehki opomnik, brez nujnega alarma in maila o zavetišču
 
 ## M6-S — Prodaja prek spletne strani (David, 11. 11. 2026; spec `docs/business/WEBSITE_SALES_SPEC.md`)

@@ -93,7 +93,7 @@ Poglavje 3 nima bolezni. Spodnji osnutek ostaja samo kot zapis prvotne zamisli i
 - Game over v poglavju 3 zaradi zanemarjanja ostane kot v drugih poglavjih (pes gre »k drugi družini«, nikoli smrt).
 
 ### 4.4 Konec poglavja — vedno »Mirna starost« (David 25. 12. 2026)
-Poglavje 3 se konča samo na en način: **»Mirna starost«** — pes je star, a pomirjen; poglavje se konča s certifikatom in pes živi naprej. Brez bolezni, brez smrti. Starš konca ne izbira (kartica izbire konca iz M6-C07a je odstranjena 25. 12.). Kako gre družina naprej, izbere na zaslonu »Vajina zgodba« (§4a, *načrt*).
+Poglavje 3 se konča samo na en način: **»Mirna starost«** — pes je star, a pomirjen; poglavje se konča s certifikatom in pes živi naprej. Brez bolezni, brez smrti. Starš konca ne izbira (kartica izbire konca iz M6-C07a je odstranjena 25. 12.). Kako gre družina naprej, izbere na zaslonu »Vajina zgodba« (§4a).
 
 Prvotni osnutek druge možnosti (»Slovo«) se **ne gradi**; ostaja samo kot zapis:
 - ~~**B — »Slovo«:** pes v zadnjem tednu postaja šibkejši; veterinar se z družino pogovori; zadnji dan otrok preživi s psom (miren posnetek ob postelji, brez trpljenja, brez posega); nato **spominska stran** (fotografije iz vseh poglavij, ime, kaj se je otrok naučil). Varovala:
@@ -106,9 +106,9 @@ Prvotni osnutek druge možnosti (»Slovo«) se **ne gradi**; ostaja samo kot zap
 ### 4.5 Certifikat »Skrb za starejšega ljubljenčka«
 - Care Score poglavja ≥ 70. Kartice: Care Score, ljubljenček, trajanje (6 tednov).
 
-## 4a. Zaključek zgodbe — zaslon »Vajina zgodba« (*načrt*, M6-C08)
+## 4a. Zaključek zgodbe — zaslon »Vajina zgodba« (M6-C08, zgrajeno 26. 12. 2026, izklopljeno)
 
-> **David 26. 12. 2026:** zaslon gre v načrt (»ja daj to v načrt ja«), z dodano četrto možnostjo (»da zaključijo«). Pomen četrte je isti dan potrdil: »ostane spomin.. nič ga ne vračamo... starš se z otrokom pogovori in ga dajo v spomin in konec«, slike in videi ostanejo na ogled. Vse, kar je spodaj označeno s *(predlog)*, David še ni potrdil. Zaslon še ni zgrajen; zaščita po koncu (§4a.4, pravilo 3) je zgrajena.
+> **David 26. 12. 2026:** zaslon gre v načrt (»ja daj to v načrt ja«), z dodano četrto možnostjo (»da zaključijo«). Pomen četrte je isti dan potrdil: »ostane spomin.. nič ga ne vračamo... starš se z otrokom pogovori in ga dajo v spomin in konec«, slike in videi ostanejo na ogled. Vse, kar je spodaj označeno s *(predlog)*, David še ni potrdil, zgrajeno pa je tako, kot piše. Zaslon je zgrajen za stikalom »Zaključni zaslon »Vajina zgodba««, privzeto izklopljeno; na telefonu še ni preverjen.
 
 **Zakaj:** poglavje ima certifikat, po njem pa nalog preprosto zmanjka. Družina mora začutiti, da je nekaj dokončala, starš pa jasno izbrati, kako naprej.
 
@@ -144,7 +144,16 @@ Razlika med 3 in 4: pri 3 je ljubljenček še vedno tu, pri 4 je zgodba dokončn
 7. Vsa besedila v vseh jezikih aplikacije, tudi v različici za enega starša ali več otrok (naslov »Vajina zgodba« predpostavlja otroka in ljubljenčka).
 
 ### 4a.5 Gradnja
-Strežnik in aplikacija, za lastnim stikalom, privzeto izklopljeno; naloge M6-C08a–c v ROADMAP. Novega izdelka v trgovinah ne potrebuje. Cena za drugega ljubljenčka (29,99 €) je samo ideja in ni del te naloge (BUSINESS_MODEL §7, B11).
+Zgrajeno 26. 12. 2026 (M6-C08a–c), za lastnim stikalom `story_closing`, privzeto izklopljeno. Podrobnosti gradnje:
+- **Pot 2, drugi ljubljenček:** otrok ima lahko naenkrat samo enega aktivnega ljubljenčka. Naslednje poglavje in izziv za brata ali sestro gresta takoj; drug ljubljenček za istega otroka šele, ko se sedanja zgodba zaključi (pot 4). Zaslon to pove.
+- **Opomniki pri poteh 1 in 3:** ustavijo se potisna obvestila, ki od koga zahtevajo dejanje, in lokalni opomniki za obroke; novice (certifikat, rojstni dan) še pridejo. Če na skupnem ljubljenčku kateremu otroku izziv še teče ali se začne novo poglavje, opomniki spet delujejo.
+- **Vračilo poglavja:** zgodbo je mogoče zaključiti, vrnjeno poglavje v njej ni prikazano, zaslon se ne odpre sam.
+- **Izklop stikala:** po poteh 1 in 3 se opomniki spet vklopijo, ker starš izbire takrat ne more spremeniti.
+- **Pot 4 in stikalo:** že zaključene zgodbe in »Spomini« ostanejo vidni tudi, če se stikalo izklopi. Vrnitev ljubljenčka zavrne tudi baza.
+- **Otrok v »Spominih«** nima zaklenjenega zaslona, ampak vidi slike, videe in svoj certifikat (PDF odpre starš); ko starš začne novega ljubljenčka, se vrne običajen zaslon, »Spomini« ostanejo v nastavitvah.
+- **Sprehodi** so dnevi z doseženim ciljem hoje; pri muci so to končane igre s peresom.
+
+ Novega izdelka v trgovinah ne potrebuje. Cena za drugega ljubljenčka (29,99 €) je samo ideja in ni del te naloge (BUSINESS_MODEL §7, B11).
 
 ## 5. Mediji in strošek
 

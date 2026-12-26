@@ -303,6 +303,21 @@ describe('M1-16 lock derivation', () => {
     expect(useAppStore.getState().lockState).toBe('none');
   });
 
+  it('setLockState: a reason that arrives after the lock itself is kept (M6-C08 memories, challenge finished)', () => {
+    useAppStore.setState(useAppStore.getInitialState(), true);
+    const base = { until: null, timezone: 'Europe/Ljubljana' };
+    const { setLockState } = useAppStore.getState();
+    setLockState('inactive', { ...base, inMemories: false });
+    setLockState('inactive', { ...base, inMemories: true });
+    expect(useAppStore.getState().lockDetails.inMemories).toBe(true);
+    setLockState('game_over', { ...base, challengeFinished: false });
+    setLockState('game_over', { ...base, challengeFinished: true });
+    expect(useAppStore.getState().lockDetails.challengeFinished).toBe(true);
+    const before = useAppStore.getState().lockDetails;
+    setLockState('game_over', { ...base, challengeFinished: true });
+    expect(useAppStore.getState().lockDetails).toBe(before); // nothing changed
+  });
+
   it('setAwaitingContract routes to / away from the contract step', () => {
     useAppStore.setState(useAppStore.getInitialState(), true);
     useAppStore.getState().setAwaitingContract(true); // no pet → no-op

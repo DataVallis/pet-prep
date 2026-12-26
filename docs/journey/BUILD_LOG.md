@@ -8,6 +8,17 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-26 — Zgodba dobi konec
+
+**Kaj:** zgrajen je zaključni zaslon »Vajina zgodba«. Po koncu poglavja družina vidi slike svojega ljubljenčka skozi obdobja, certifikate, sprehode in skupne dni, starš pa izbere eno od štirih poti: pravi ljubljenček, še vadimo, zaenkrat je dovolj ali zaključimo zgodbo. Zaključena zgodba gre med »Spomine«, kjer slike in videi ostanejo. V treh jezikih, za stikalom in še izklopljeno.
+**Zakaj je pomembno:** do zdaj je po certifikatu nalog preprosto zmanjkalo. Zdaj ima zgodba pravi konec, brez slovesa in brez krivde, odločitev pa sprejme starš skupaj z otrokom.
+- 👩 Starši: »Ko je izziv končan, se skupaj ozrete nazaj in mirno odločite, kako naprej.«
+- 🧒 Otroci: »Zgodba je zaključena. Bravo! Slike in videe najdeš med Spomini.«
+- 💼 Investitorji: naraven prehod iz izziva v »Moj pravi ljubljenček« ali v novo poglavje, brez vsiljenih ponudb.
+- 🛠 Tehnično: brez novih AI slik; zaslon bere samo to, kar že imamo.
+
+---
+
 ## 2026-12-26 — Vse cene na enem mestu
 
 **Kaj:** cenik na petprep.si v 15 jezikih zdaj poleg 12-tedenskega izziva (49,99 €) pokaže tudi, kar prihaja: poglavji 2 in 3 (19,99 € in 14,99 €, skupaj 29,99 €) ter »Moj pravi ljubljenček« (5,99 € ali 10,99 € na mesec). Vse je označeno »prihaja«, ker še ni v prodaji.

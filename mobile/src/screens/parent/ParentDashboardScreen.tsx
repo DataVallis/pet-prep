@@ -14,7 +14,7 @@
  * once-only acquisition card and the H7 fake door row »Dobili smo pravo žival« (v pripravi).
  */
 
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/Text';
@@ -63,6 +63,8 @@ import RealPetRow from '@/components/parent/RealPetRow';
 import RealPetScreen from '@/screens/parent/RealPetScreen';
 import { useRealPets } from '@/hooks/queries/useRealPetQueries';
 import Phase2InterestScreen from '@/screens/parent/Phase2InterestScreen';
+import StoryScreen from '@/screens/parent/StoryScreen';
+import { storyStopsOffers } from '@/modules/story/story';
 import { readPhase2Interest } from '@/modules/validation/phase2';
 import { useDashboardOpenedSignal } from '@/modules/validation/useDashboardOpenedSignal';
 import { useParentAccount } from '@/hooks/queries/useValidationQueries';
@@ -101,6 +103,8 @@ type Overlay =
   | { kind: 'phase2' }
   /** M6-P03 »Moj pravi ljubljenček« (admin switch on for the family). */
   | { kind: 'realPet'; prefill?: RealPetPrefill }
+  /** M6-C08 »Vajina zgodba« / the memories of a pet; `auto` = opened by itself after the last chapter. */
+  | { kind: 'story'; petId: number; auto?: boolean; backToChildId?: number }
   /** M5-R09d »Vodnik po pasmi« (dashboard card or »O pasmi« in a child's detail → back there). */
   | { kind: 'breedGuide'; petId: number; backToChildId?: number };
 
@@ -195,8 +199,21 @@ export default function ParentDashboardScreen() {
     setActiveTab('dashboard');
     setOverlay({ kind: 'child', childId: child.id, logWalk: true });
   };
+  const pushTargetOpen = useAppStore((s) => s.pushTarget !== null);
   const closeOverlay = () => setOverlay({ kind: 'none' });
   const openChallenge = (backToChildId?: number, focusPetId?: number) => setOverlay({ kind: 'challenge', backToChildId, focusPetId });
+
+  const openStory = (petId: number, backToChildId?: number) => setOverlay({ kind: 'story', petId, backToChildId });
+  // M6-C08 (§4a.1): after the last chapter the story opens by itself — once (the server remembers
+  // it; the ref covers a failed report within this session), never over another screen.
+  const autoOpened = useRef(false);
+  const autoStoryPetId = family?.pets.find((p) => p.story.autoOpen)?.id ?? null;
+  const overlayKind = overlay.kind;
+  useEffect(() => {
+    if (autoStoryPetId === null || autoOpened.current || overlayKind !== 'none' || activeTab !== 'dashboard' || pushTargetOpen) return;
+    autoOpened.current = true;
+    setOverlay({ kind: 'story', petId: autoStoryPetId, auto: true });
+  }, [autoStoryPetId, overlayKind, activeTab, pushTargetOpen]);
 
   // The child shown in the detail left the family list (removed / other parent's change)
   // → back to the overview instead of a stale or empty screen.
@@ -308,6 +325,23 @@ export default function ParentDashboardScreen() {
       return <RealPetScreen onBack={closeOverlay} prefill={overlay.prefill ?? null} />;
     }
 
+    const storyPet = overlay.kind === 'story' ? family?.pets.find((p) => p.id === overlay.petId) : undefined;
+    if (overlay.kind === 'story' && family && storyPet) {
+      const backTo = overlay.backToChildId;
+      return (
+        <StoryScreen
+          pet={storyPet}
+          family={family}
+          autoOpened={overlay.auto === true}
+          onBack={() => setOverlay(backTo !== undefined ? { kind: 'child', childId: backTo } : { kind: 'none' })}
+          onOpenRealPet={realPetOn ? () => setOverlay({ kind: 'realPet', prefill: realPetPrefill(family, storyPet.id) }) : undefined}
+          onOpenChild={(childId) => setOverlay({ kind: 'child', childId })}
+          onAddChild={openAddChild}
+          onNewPet={openRestart}
+        />
+      );
+    }
+
     if (overlay.kind === 'phase2') {
       return <Phase2InterestScreen state={phase2} accountEmail={user?.email ?? null} onBack={closeOverlay} />;
     }
@@ -334,6 +368,7 @@ export default function ParentDashboardScreen() {
           onUpgradeChallenge={(petId) => openChallenge(detailChild.id, petId)}
           focusLogWalk={overlay.logWalk === true}
           onOpenBreedGuide={(petId) => setOverlay({ kind: 'breedGuide', petId, backToChildId: detailChild.id })}
+          onOpenStory={(petId) => openStory(petId, detailChild.id)}
         />
       );
     }
@@ -393,7 +428,11 @@ export default function ParentDashboardScreen() {
           {/* M6-C06 (CHAPTERS_SPEC §2.3): the challenge ended → »Ste že dobili pravega psa?« / chapter 2. */}
           {family && (
             <ChapterOfferCards
-              kids={children}
+              // M6-C08 (§4a.4 rule 4): no repeated offers once the parent chose »real pet« / »enough«.
+              kids={children.filter((c) => {
+                const pet = petOfChild(c, family);
+                return pet === null || !storyStopsOffers(pet.story);
+              })}
               petName={(petId) => family.pets.find((p) => p.id === petId)?.name ?? ''}
               onRealPet={realPetOn ? (petId) => setOverlay({ kind: 'realPet', prefill: realPetPrefill(family, petId) }) : phase2 !== null && phase2Mode !== 'hidden' ? openPhase2 : undefined}
             />
@@ -439,6 +478,7 @@ export default function ParentDashboardScreen() {
                 onLogWalk={openLogWalk}
                 onChildPin={openChildPin}
                 onRestart={openRestart}
+                onOpenStory={(petId) => openStory(petId)}
                 onOpenChallenge={() => openChallenge()}
                 onUpgradeChallenge={(petId) => openChallenge(undefined, petId)}
               />

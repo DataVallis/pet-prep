@@ -99,6 +99,8 @@ interface ChildOverviewCardProps {
   onOpenChallenge?: () => void;
   /** M6-U01: »Začni 12-tedenski izziv z [ime]« on an upgradeable free pet — opens the paywall for it. */
   onUpgradeChallenge?: (petId: number) => void;
+  /** M6-C08: opens the memories of the child's finished pet. */
+  onOpenStory?: (petId: number) => void;
   /** M5-T12: opens the child's page at »Vpiši sprehod« (the "no pushes today" hint). */
   onLogWalk?: (child: FamilyChild) => void;
 }
@@ -120,7 +122,7 @@ function WeekBars({ days }: { days: DayRow[] }) {
   );
 }
 
-export default function ChildOverviewCard({ child, pet, timezone, onOpen, onChildPin, onRestart, onOpenChallenge, onUpgradeChallenge, onLogWalk }: ChildOverviewCardProps) {
+export default function ChildOverviewCard({ child, pet, timezone, onOpen, onChildPin, onRestart, onOpenChallenge, onUpgradeChallenge, onLogWalk, onOpenStory }: ChildOverviewCardProps) {
   const id = child.id;
   const status = pet ? petStatus(pet) : null;
   /** Mood label (David 2026-11-05): only while no lock / payment status line is shown. */
@@ -136,6 +138,55 @@ export default function ChildOverviewCard({ child, pet, timezone, onOpen, onChil
   const playToday = pet ? playTodayLine(pet.play_today) : null;
   const phoneZone = usePhoneZone();
   const zoneNote = pet ? petZoneNote(timezone, phoneZone, Date.now(), currentLanguage()) : null;
+
+  // M6-C08: the story is finished — a calm card (memories, a new pet) instead of a light and routines.
+  if (pet !== null && pet.story.status === 'finished') {
+    return (
+      <Card testID={`child-card-${id}`}>
+        <View style={styles.header}>
+          <PetThumbnail media={normalizePetMedia(pet.media)} size={42} species={species} testID={`child-pet-thumb-${id}`} />
+          <View style={styles.flex}>
+            <Text style={styles.name}>{child.name}</Text>
+            <Text style={styles.muted}>{petLabel(pet)}</Text>
+          </View>
+        </View>
+        <Text style={styles.behaviourLine} testID={`child-story-finished-${id}`}>
+          {t('story:memories.finished')}. {t('story:memories.finishedBody')}
+        </Text>
+        {onOpenStory && (
+          <Pressable
+            style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]}
+            onPress={() => onOpenStory(pet.id)}
+            accessibilityRole="button"
+            testID={`child-story-open-${id}`}
+          >
+            <Text style={styles.secondaryText}>{t('story:memories.open')}</Text>
+          </Pressable>
+        )}
+        {onRestart && (
+          <Pressable
+            style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]}
+            onPress={() => onRestart(child)}
+            accessibilityRole="button"
+            testID={`child-restart-button-${id}`}
+          >
+            <PawPrint color={C.accent} size={15} />
+            <Text style={styles.secondaryText}>{S.restartButton(child.name)}</Text>
+          </Pressable>
+        )}
+        <Pressable
+          style={({ pressed }) => [styles.detailsButton, pressed && styles.pressed]}
+          onPress={() => onOpen(child)}
+          accessibilityRole="button"
+          accessibilityLabel={S.detailsA11y(child.name)}
+          testID={`child-details-${id}`}
+        >
+          <Text style={styles.detailsText}>{S.details}</Text>
+          <ChevronRight color={C.accent} size={16} />
+        </Pressable>
+      </Card>
+    );
+  }
 
   return (
     <Card testID={`child-card-${id}`}>

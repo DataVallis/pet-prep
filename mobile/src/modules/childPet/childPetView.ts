@@ -40,6 +40,7 @@ import {
 import { readChildTraining, readPetTraining, type ChildTraining } from '@/modules/training/training';
 import { broadcastSocialisation, readChildSocialisation, type ChildSocialisation } from '@/modules/socialisation/socialisation';
 import { readChildWishesState, type ChildWishesState } from '@/modules/wishes/wishes';
+import { readChildStory, type ChildStoryState } from '@/modules/story/story';
 import { readChildRecovery, type ChildRecovery } from '@/modules/recovery/recovery';
 import { broadcastCareTasks, nextHeatChangeMs, readChildCareTasks, readWalkHeat, type ChildCareTask, type WalkHeat } from '@/modules/careTasks/careTasks';
 import { broadcastPlay, readChildPlay, type ChildPlay } from '@/modules/play/play';
@@ -253,6 +254,8 @@ export interface ChildPetView {
   careTasks: ChildCareTask[];
   /** M6-V01 / V02: recovery after an illness (lesson, vet's task, medicine); null when none runs or an older server. */
   recovery: ChildRecovery | null;
+  /** M6-C08 »Vajina zgodba« / »Spomini«; everything off from an older server. */
+  story: ChildStoryState;
   /** M6-W04: owned items + treats (`state.wishes`); null = older server → no »Želje«, no »Priboljšek«. */
   wishes: ChildWishesState | null;
   /** M5-R14 today's summer midday heat window (flat-faced breeds); null otherwise / older server. */
@@ -475,6 +478,8 @@ export function normalizeChildState(raw: ChildPetState, lastEmittedMs = 0, recei
     careTasks: readChildCareTasks((raw as { care_tasks?: unknown }).care_tasks),
     // M6-V02: Scramble types it as a string → always through the reader; older servers → null.
     recovery: readChildRecovery((raw as { recovery?: unknown }).recovery),
+    // M6-C08: Scramble types it as a string → always through the reader.
+    story: readChildStory((raw as { story?: unknown }).story),
     walkHeat: readWalkHeat((raw as { walk_heat?: unknown }).walk_heat),
     // M6-W04: older servers send no `wishes` → null.
     wishes: readChildWishesState((raw as { wishes?: unknown }).wishes),

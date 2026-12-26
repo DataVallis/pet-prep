@@ -540,7 +540,8 @@
         "game_over": "Igra končana — muca je bila odvzeta",
         "awaiting_contract": "Muca čaka na podpis pogodbe",
         "inactive": "Muca ni aktivna",
-        "ill": "Muca je pri veterinarju"
+        "ill": "Muca je pri veterinarju",
+        "in_memories": "Zgodba je zaključena, muca je med spomini"
       },
       "children": {
         "deleteErrors": {
@@ -666,6 +667,11 @@
       "parent": {
         "bundleA11y": "Kupi paket »Dobrodošlica« (košara, skledi in plišasta miška) za {{pet}} za {{price}}",
         "bundleContents": "Paket za {{pet}}: košara, skledi in plišasta miška"
+      }
+    },
+    "story": {
+      "child": {
+        "finishedBody": "Slike in videe svoje muce najdeš med Spomini."
       }
     }
   },

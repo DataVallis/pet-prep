@@ -75,7 +75,7 @@ V aplikaciji sta **dva ločena dela**, ne preklop:
 - »Dobili smo pravega psa« → odpre se Faza 2; virtualni ljubljenček ostane kot spomin.
 - »Še ne« / »še nismo pripravljeni« → ponudi se poglavje 2, da otrok vadi naprej.
 
-**Na koncu zgodbe** (*načrt*, David 26. 12. 2026) zaslon »Vajina zgodba« ponudi štiri poti: pravi ljubljenček, še vadimo, zaenkrat je dovolj, zaključimo zgodbo — [`CHAPTERS_SPEC.md`](../product/CHAPTERS_SPEC.md) §4a.
+**Na koncu zgodbe** (zgrajeno 26. 12. 2026, za stikalom, izklopljeno) zaslon »Vajina zgodba« ponudi štiri poti: pravi ljubljenček, še vadimo, zaenkrat je dovolj, zaključimo zgodbo — [`CHAPTERS_SPEC.md`](../product/CHAPTERS_SPEC.md) §4a.
 
 **Fazo 2 se da kupiti samostojno, kadarkoli** (David 5. 12. 2026), tudi brez 12-tedenskega izziva — torej tudi za družine, ki psa že imajo.
 
