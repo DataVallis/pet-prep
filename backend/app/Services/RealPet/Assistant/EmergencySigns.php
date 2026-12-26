@@ -59,7 +59,9 @@ class EmergencySigns
             'bloated_belly' => '/'.self::near('(napihnjen|\bnapet|\btrd[aio]?\b)', 'trebuh', 25).'|'.self::near('(skusa|sili|hoce|poskusa)', '(bruha(ti|nje)|(iz)?bljuva)', 20).'|'.self::near('(bruha|bljuva|davi se)', 'nic ne (pride|gre)', 40)
                 .'|\bbloat|'.self::near('(swollen|\bhard\b)', '(belly|stomach|abdomen)', 25).'|\bretching|dry heav|(trying|tries|wants) to (vomit|throw up|be sick)'
                 .'|'.self::near('(aufgeblaht|geschwollen|\bhart)', 'bauch', 25).'|magendrehung|\bwurgt\b|will (sich )?(erbrechen|ubergeben)/',
-            'cannot_pee' => '/'.self::near('(stranisc|\bpesk|litter|katzenklo|katzentoilette)', '(\bni nic|nic ne (pride|naredi)|\bnothing\b|\bnichts\b)', 40).'|\b(ne|ni)\s+(\w+\s+){0,3}(po)?(lula|urinira)|napenja\s+(\w+\s+){0,2}(stranisc|pesk|lulanj)'
+            // »Koliko časa zdrži, da ne lula?«, »Kako ga naučim, da ne lula v stanovanju?« are about house
+            // training: that phrase alone is skipped, the rest of the text is still searched.
+            'cannot_pee' => '/\b(koliko|kako)\b[^.!?,]{0,30}\b(zdrzi|nauc|navad|odvad|prepreci)[^.!?]{0,25}\bda ne (po)?(lula|urinira)\w*(*SKIP)(*FAIL)|'.self::near('(stranisc|\bpesk|litter|katzenklo|katzentoilette)', '(\bni nic|nic ne (pride|naredi)|\bnothing\b|\bnichts\b)', 40).'|\b(ne|ni)\s+(\w+\s+){0,3}(po)?(lula|urinira)|napenja\s+(\w+\s+){0,2}(stranisc|pesk|lulanj)'
                 ."|{$cannot}\\s+(\\w+\\s+){0,2}(pee\\b(?! train)|peed\\b|peeing\\b|urinat)|\\bno (urine|pee)\\b|strain\\w*\\s+(\\w+\\s+){0,3}(pee|urinate|litter)"
                 .'|(kein\w*|nicht)\s+(\w+\s+){0,2}(urin|pinkel|gepinkelt)|pinkelt\s+(\w+\s+){0,2}nicht/',
             'injury' => '/povozi|'.self::near('(zbil\w*|zadel\w*)', '\bavto', 20).'|\bpad(el|la|li)\b[^.!?]{0,25}(okna|balkona|nadstropj|terase)|kacji|'.self::near(self::SNAKE, self::BITE, 30)

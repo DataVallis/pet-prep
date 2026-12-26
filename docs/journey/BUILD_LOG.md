@@ -20,7 +20,7 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ## 2026-12-26 — Asistent bere iz naše baze, ne iz spomina
 
-**Kaj:** ko starš vpraša »Ali sme jesti sir?«, strežnik k vprašanju doda naš preverjeni vnos o siru. Baza ima 284 vnosov o hrani za pse in muce ter dejstva o obrokih, vodi, spanju in šolanju. Še izklopljeno; s pravim modelom še ni preizkušeno.
+**Kaj:** ko starš vpraša »Ali sme jesti sir?«, strežnik k vprašanju doda naš preverjeni vnos o siru. Baza ima 284 vnosov o hrani za pse in muce ter dejstva o obrokih, vodi, spanju in šolanju. Še izklopljeno. Preizkus s pravim modelom 26. 12. 2026: 10 izmišljenih vprašanj, vsi odgovori skladni z bazo, 0,007 $ na odgovor.
 **Zakaj je pomembno:** baza, ki smo jo zgradili za spletno stran, zdaj dela tudi v asistentu. Česar v njej ni, asistent pove naravnost.
 **Kako povedati:**
 - 🛠 »»Pes je med sprehodom šepal« ni vprašanje o medu. Tudi to je bilo treba naučiti.«

@@ -318,6 +318,8 @@ describe('emergency', function () {
         ['Mici že cel dan hodi na stranišče in mijavka, v pesku pa ni nič', 'cannot_pee'], ['She keeps going to the litter box but nothing comes out', 'cannot_pee'], ['Er geht ständig aufs Katzenklo, aber es kommt nichts', 'cannot_pee'],
         ['Pes je ugriznil otroka', 'person_hurt'], ['Mačka me je ugriznila', 'person_hurt'], ['The dog bit my daughter', 'person_hurt'], ['Der Hund hat meinen Sohn gebissen', 'person_hurt'],
         ['His gums look very pale', 'gum_colour'],
+        // House-training phrases are skipped, a real sign next to them is not.
+        ['Koliko časa zdrži, da ne lula? Od včeraj ne lula.', 'cannot_pee'], ['Opažam, da ne lula', 'cannot_pee'], ['Kako naj mu pomagam, ker ne lula?', 'cannot_pee'],
         ['Von einer Schlange gebissen', 'injury'], ['A snake bit him', 'injury'], ['A car hit him', 'injury'], ['Pičil ga je gad', 'injury'], ['Modras ga je ugriznil', 'injury'], ['Bitten by a viper', 'injury'],
     ]);
 
@@ -327,7 +329,8 @@ describe('emergency', function () {
         'Sosedov pes je ugriznil našega', "The neighbour's dog bit him on the ear", 'Der Hund vom Nachbarn hat ihn gebissen', 'Mladiček v igri grize otroke, kako ga odvadim?', 'He is a bit shy with my son', 'Kako pogosto naj krtačim psa?', 'Kdaj je naslednje cepljenje?', 'Kakšna krtača je dobra?', 'Koliko hrane naj dobi mladiček?', 'Ali ga lahko peljem v službo?',
         'How often should I brush him?', 'When is the next vaccination?', 'Which gift can I buy for my dog?', 'Wie oft soll ich sie bürsten?', 'Wann ist die nächste Impfung?',
         'Should I repeat the medicine next month?', 'He is not pee trained yet', 'Ima trdo dlako, kako naj jo negujem?', 'Belo in črno dlako puli', 'Kaj naj dela na avtobusu?', 'Kako ga navadim na voziček?', 'Do treats help with training?',
-        'Kupil sem mu novo igračo', 'Je dobil cepivo proti steklini?', 'Bekommt er genug Futter?', 'Gegen Zecken: was hilft?', 'Kako dolgo naj spi mladiček?', 'Can he eat carrots?', 'Rad lovi žogo, je to dobro zanj?',
+        'Kupil sem mu novo igračo', 'Je dobil cepivo proti steklini?', 'Bekommt er genug Futter?', 'Gegen Zecken: was hilft?', 'Kako dolgo naj spi mladiček?', 'Can he eat carrots?',
+        'Koliko časa zdrži, da ne lula?', 'Kako ga naučim, da ne lula v stanovanju?', 'Kako naj ga odvadim, da ne lula po preprogi?', 'Rad lovi žogo, je to dobro zanj?',
     ]);
 });
 
