@@ -195,5 +195,5 @@ Strežnik in aplikacija, za lastnim stikalom, privzeto izklopljeno; naloge M6-C0
 2. Viri za puberteto, najstniške ukaze, skrb za starejšega psa → `docs/research/dog-data`, pravila pasem.
 3. ~~Strokovni pregled (§7)~~ — ni več pogoj (David 25. 12. 2026: poglavje 3 brez bolezni in slovesa).
 4. API pogodba (backend + mobile hkrati), ROADMAP naloge, FEATURES vrstice.
-5. Spletna stran: poglavja so na strani cen označena kot *v načrtu*, cene niso objavljene, dokler niso dokončne.
+5. Spletna stran: cene poglavij 2 (19,99 €), 3 (14,99 €) in paketa 2 + 3 (29,99 €) so od 26. 12. 2026 na strani cen z oznako *prihaja* in opombo, da še niso v prodaji (M6-S25). Ko gredo v prodajo, se oznaka in opomba odstranita.
 6. **Pes, ki ni prišel kot mladiček** (neodvisni pregled 5. 12. 2026): poglavje 2 govori o najstniku, zato ga strežnik (M6-C01) ponudi samo psu, čigar starost ob prihodu spada v obdobje »mladiček« (`next.status = not_puppy` sicer). **Potrdil David 7. 12. 2026** (»samo mladiček … ja«; novi ljubljenčki itak začnejo kot mladiček — TRIAL_SPEC).
