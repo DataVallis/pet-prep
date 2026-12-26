@@ -1917,7 +1917,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * The check-up card; `checkup: null` when the pet has none (not a dog in chapter 2).
+         * The check-up card; `checkup: null` when the pet has none (not a dog in chapter 2 or 3). `chapter` 3 = the senior check every 14 days (M6-C07b), `visit` of `visits_total`.
          *     `status`: upcoming | due | done | missed. `just_ate_until` = the dog ate less than an hour
          *     ago — the visit is refused until then
          * @description GET /api/child/pet/vet-checkup
@@ -1925,7 +1925,7 @@ export interface paths {
         get: operations["childVetCheckup.show"];
         put?: never;
         /**
-         * The visit (first answers count). 422 `not_due` | `already_done` | `pet_away` | `just_ate`
+         * The visit (first answers count). 422 `not_due` | `already_done` | `pet_away` | `wrong_steps` (answers of another chapter's steps) | `just_ate`
          *     (with `wait_until`)
          * @description POST /api/child/pet/vet-checkup
          */
@@ -3551,15 +3551,21 @@ export interface components {
             packed: ("leash" | "ball" | "booklet" | "blanket" | "treat" | "food_bowl")[];
             answers: {
                 /** @enum {string} */
-                waiting: "let_run" | "sit_close" | "meet_dogs";
+                waiting?: "let_run" | "sit_close" | "meet_dogs";
                 /** @enum {string} */
-                scale: "push_on" | "skip" | "treat_lure";
+                scale?: "push_on" | "skip" | "treat_lure";
                 /** @enum {string} */
-                ears_teeth: "calm_voice" | "hold_down" | "scold";
+                ears_teeth?: "calm_voice" | "hold_down" | "scold";
                 /** @enum {string} */
-                vaccine: "look_away" | "stroke_treat" | "leave_room";
+                vaccine?: "look_away" | "stroke_treat" | "leave_room";
                 /** @enum {string} */
-                home: "long_run" | "bath" | "rest_water";
+                home?: "long_run" | "bath" | "rest_water";
+                /** @enum {string} */
+                senior_scale?: "jump_up" | "lift_gently" | "skip";
+                /** @enum {string} */
+                joints?: "calm_voice" | "pull_legs" | "scold";
+                /** @enum {string} */
+                senior_home?: "long_run" | "soft_bed" | "stairs_play";
             };
         };
         /**
@@ -6505,6 +6511,8 @@ export interface operations {
                             /** @enum {string} */
                             status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
                             product_id: string | null;
+                            bundle_product_id: string | null;
+                            paid: boolean;
                             weeks_total: number;
                         } | null;
                         wish: {
@@ -6514,9 +6522,11 @@ export interface operations {
                         /** @description M6-C05: the vet check-up of chapter 2 (null for every other chapter). */
                         vet_checkup: {
                             /** @enum {string|null} */
-                            status: "upcoming" | "due" | "missed" | "done" | null;
+                            status: "missed" | "upcoming" | "done" | "due" | null;
                             opens_at: string;
                             stars: number | null;
+                            visits_done: number;
+                            visits_total: number;
                         } | null;
                         /** @description M6-C04: the holiday of chapter 2 — »priprava na dopust« (null for every other chapter). */
                         holiday: {
@@ -6579,6 +6589,8 @@ export interface operations {
                                 /** @enum {string} */
                                 status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
                                 product_id: string | null;
+                                bundle_product_id: string | null;
+                                paid: boolean;
                                 weeks_total: number;
                             } | null;
                             wish: {
@@ -6588,9 +6600,11 @@ export interface operations {
                             /** @description M6-C05: the vet check-up of chapter 2 (null for every other chapter). */
                             vet_checkup: {
                                 /** @enum {string|null} */
-                                status: "upcoming" | "due" | "missed" | "done" | null;
+                                status: "missed" | "upcoming" | "done" | "due" | null;
                                 opens_at: string;
                                 stars: number | null;
+                                visits_done: number;
+                                visits_total: number;
                             } | null;
                             /** @description M6-C04: the holiday of chapter 2 — »priprava na dopust« (null for every other chapter). */
                             holiday: {
@@ -6649,6 +6663,8 @@ export interface operations {
                             /** @enum {string} */
                             status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
                             product_id: string | null;
+                            bundle_product_id: string | null;
+                            paid: boolean;
                             weeks_total: number;
                         } | null;
                         wish: {
@@ -6658,9 +6674,11 @@ export interface operations {
                         /** @description M6-C05: the vet check-up of chapter 2 (null for every other chapter). */
                         vet_checkup: {
                             /** @enum {string|null} */
-                            status: "upcoming" | "due" | "missed" | "done" | null;
+                            status: "missed" | "upcoming" | "done" | "due" | null;
                             opens_at: string;
                             stars: number | null;
+                            visits_done: number;
+                            visits_total: number;
                         } | null;
                         /** @description M6-C04: the holiday of chapter 2 — »priprava na dopust« (null for every other chapter). */
                         holiday: {
@@ -6720,6 +6738,8 @@ export interface operations {
                             /** @enum {string} */
                             status: "last_chapter" | "unavailable" | "refunded" | "not_dog" | "not_challenge" | "legacy" | "game_over" | "not_puppy" | "no_stage_data" | "not_finished" | "available";
                             product_id: string | null;
+                            bundle_product_id: string | null;
+                            paid: boolean;
                             weeks_total: number;
                         } | null;
                         wish: {
@@ -6729,9 +6749,11 @@ export interface operations {
                         /** @description M6-C05: the vet check-up of chapter 2 (null for every other chapter). */
                         vet_checkup: {
                             /** @enum {string|null} */
-                            status: "upcoming" | "due" | "missed" | "done" | null;
+                            status: "missed" | "upcoming" | "done" | "due" | null;
                             opens_at: string;
                             stars: number | null;
+                            visits_done: number;
+                            visits_total: number;
                         } | null;
                         /** @description M6-C04: the holiday of chapter 2 — »priprava na dopust« (null for every other chapter). */
                         holiday: {
@@ -6905,6 +6927,10 @@ export interface operations {
                         status: "ask" | "wished" | "none";
                         chapter: number | null;
                         weeks_total: number | null;
+                        /** @description M6-C07d: the chapter-3 time skip (»Minilo je nekaj let …«), shown once by the app. */
+                        time_skip: {
+                            started_at: string;
+                        } | null;
                     };
                 };
             };
@@ -37002,7 +37028,10 @@ export interface operations {
                     "application/json": {
                         checkup: {
                             /** @enum {string|null} */
-                            status: "upcoming" | "due" | "missed" | "done" | null;
+                            status: "missed" | "upcoming" | "done" | "due" | null;
+                            chapter: number;
+                            visit: number;
+                            visits_total: number;
                             opens_at: string;
                             just_ate_until: null;
                             stars: number | null;
@@ -37052,7 +37081,10 @@ export interface operations {
                         points: number;
                         checkup: {
                             /** @enum {string|null} */
-                            status: "upcoming" | "due" | "missed" | "done" | null;
+                            status: "missed" | "upcoming" | "done" | "due" | null;
+                            chapter: number;
+                            visit: number;
+                            visits_total: number;
                             opens_at: string;
                             just_ate_until: null;
                             stars: number | null;

@@ -84,6 +84,11 @@
     },
     "chapter3": {
       "badge": "PetPrep Kapitel 3: Alter"
+    },
+    "timeSkip": {
+      "title": "Ein paar Jahre sind vergangen …",
+      "body": "Dein Hund ist jetzt älter. Er mag kürzere, häufigere Spaziergänge, ein weiches Bett und mehr Ruhe. Er ist immer noch dein bester Freund.",
+      "ok": "Verstanden"
     }
   },
   "date": "{{day}}. {{month}} {{year}}",
@@ -134,6 +139,12 @@
       "result": {
         "started": "Kapitel 3 hat begonnen. Der Hund ist jetzt älter – sein neues Aussehen ist in ein paar Minuten bereit."
       }
+    },
+    "paidNote": "Dieses Kapitel haben Sie mit dem Paket Kapitel 2 + 3 bereits bezahlt.",
+    "startPaid": "Kapitel {{chapter}} starten",
+    "bundle": {
+      "buy": "Kapitel 2 + 3 kaufen · {{price}}",
+      "note": "Günstiger als einzeln. Kapitel 3 „Alter“ starten Sie, wenn Kapitel 2 abgeschlossen ist."
     }
   }
 }

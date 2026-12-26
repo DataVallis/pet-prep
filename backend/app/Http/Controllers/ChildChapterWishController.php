@@ -11,7 +11,7 @@ use Illuminate\Http\JsonResponse;
 
 /**
  * M6-C03 (CHAPTERS_SPEC §2a): the child's card »Tvoj kuža je pripravljen na novo dogodivščino«
- * and the wish for the next chapter. No price is ever sent to the child; no push to the child.
+ * and the wish for the next chapter; M6-C07d `time_skip` for the chapter-3 moment. No price is ever sent to the child; no push to the child.
  */
 class ChildChapterWishController extends Controller
 {
@@ -36,6 +36,12 @@ class ChildChapterWishController extends Controller
             'chapter' => $card['chapter'],
             /** @var int|null */
             'weeks_total' => $card['weeks_total'],
+            /**
+             * M6-C07d: the chapter-3 time skip (»Minilo je nekaj let …«), shown once by the app.
+             *
+             * @var array{started_at: string}|null
+             */
+            'time_skip' => $card['time_skip'],
         ]);
     }
 

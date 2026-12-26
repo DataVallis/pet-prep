@@ -211,4 +211,38 @@ describe('M6-C07 chapter 3 »Starost«', () => {
     expect(screen.queryByTestId('chapter-offer-not-yet')).toBeNull();
     expect(screen.getByText('Kupi poglavje 3 · 14,99 €')).toBeTruthy();
   });
+
+  it('M6-C07e: chapter 2 with the 2 + 3 bundle; the bundle purchase starts chapter 2', async () => {
+    getPetChapters.mockResolvedValue({ ...AVAILABLE, next: { ...AVAILABLE.next, bundle_product_id: 'petprep_chapters_2_3', paid: false } });
+    getProducts.mockResolvedValue([
+      { identifier: 'petprep_chapter_2', priceString: '19,99 €' },
+      { identifier: 'petprep_chapters_2_3', priceString: '29,99 €' },
+    ]);
+    purchaseStoreProduct.mockResolvedValue({ productIdentifier: 'petprep_chapters_2_3', customerInfo: {}, transaction: { transactionIdentifier: 'tx-b' } });
+    startChapter.mockResolvedValue({ status: 'started', chapter: { ...AVAILABLE, chapter: 2, next: null } });
+    renderWithQuery(<ChapterOfferCard petId={7} petName="Bafo" mode="detail" />);
+    await flush();
+    expect(screen.getByText('Kupi poglavje 2 · 19,99 €')).toBeTruthy();
+    fireEvent.press(screen.getByText('Kupi poglavji 2 in 3 · 29,99 €'));
+    await flush();
+    expect(startChapter).toHaveBeenCalledWith(7, 'petprep_chapters_2_3', 'tx-b', expect.anything());
+  });
+
+  it('M6-C07e: a chapter the family already paid for starts without a purchase', async () => {
+    getPetChapters.mockResolvedValue({
+      ...AVAILABLE,
+      chapter: 2,
+      weeks_total: 8,
+      next: { chapter: 3, status: 'available', product_id: 'petprep_chapter_3', bundle_product_id: null, paid: true, weeks_total: 6 },
+    });
+    startChapter.mockResolvedValue({ status: 'started', chapter: { ...AVAILABLE, chapter: 3, next: null } });
+    renderWithQuery(<ChapterOfferCard petId={7} petName="Bafo" mode="detail" />);
+    await flush();
+    expect(screen.getByTestId('chapter-offer-paid-note')).toHaveTextContent('To poglavje ste že plačali s paketom poglavij 2 in 3.');
+    expect(screen.queryByTestId('chapter-offer-buy')).toBeNull();
+    fireEvent.press(screen.getByText('Začni poglavje 3'));
+    await flush();
+    expect(purchaseStoreProduct).not.toHaveBeenCalled();
+    expect(startChapter).toHaveBeenCalledWith(7, 'petprep_chapter_3', 'paid-7-3', expect.anything());
+  });
 });

@@ -162,3 +162,59 @@ it('rates the chapter-2 holiday on the parent chapter card (M6-C04)', function (
     [, , $first] = vcFamily(1);
     expect(app(ChapterService::class)->summary($first)['holiday'])->toBeNull();
 });
+
+/*
+| M6-C07b (CHAPTERS_SPEC §4.2): in chapter 3 »Starost« the older dog goes to a regular check every
+| 14 days — visits open on days 1, 15 and 29 (2027-03-20, 04-03, 04-17 10:00 UTC); the chapter ends
+| 2027-05-01 10:00. Senior steps, no vaccination.
+*/
+
+const VC_SENIOR_RIGHT = ['waiting' => 'sit_close', 'senior_scale' => 'lift_gently', 'joints' => 'calm_voice', 'ears_teeth' => 'calm_voice', 'senior_home' => 'soft_bed'];
+
+function vcSeniorFamily(): array
+{
+    [$parent, $child, $pet] = vcFamily(1);
+    DB::table('pets')->where('id', $pet->id)->update(['chapter' => 3, 'chapter_started_at' => '2027-03-20 10:00:00']);
+
+    return [$parent, $child, $pet->fresh()];
+}
+
+it('takes the older dog to the vet every 14 days in chapter 3, with senior steps', function () {
+    [, $child, $pet] = vcSeniorFamily();
+    vcAt('2027-03-20 10:00:00');
+    vcAs($child);
+    getJson('/api/child/pet/vet-checkup')->assertOk()
+        ->assertJsonPath('checkup.status', 'due')
+        ->assertJsonPath('checkup.chapter', 3)
+        ->assertJsonPath('checkup.visit', 1)
+        ->assertJsonPath('checkup.visits_total', 3)
+        ->assertJsonPath('checkup.steps.1.key', 'senior_scale')
+        ->assertJsonPath('checkup.steps.4.right', 'soft_bed');
+    // An app that answers the chapter-2 steps (vaccination) is refused.
+    vcVisit()->assertStatus(422)->assertJsonPath('reason', 'wrong_steps');
+    vcVisit(VC_SENIOR_RIGHT)->assertOk()->assertJsonPath('points', 6)
+        ->assertJsonPath('checkup.status', 'upcoming')
+        ->assertJsonPath('checkup.visit', 2)
+        ->assertJsonPath('checkup.opens_at', '2027-04-03T10:00:00+00:00')
+        ->assertJsonPath('checkup.stars', 3);
+    vcVisit(VC_SENIOR_RIGHT)->assertStatus(422)->assertJsonPath('reason', 'already_done');
+
+    // Visit 2 is skipped; visit 3 opens on day 29.
+    vcAt('2027-04-17 10:00:00');
+    getJson('/api/child/pet/vet-checkup')->assertOk()->assertJsonPath('checkup.status', 'due')->assertJsonPath('checkup.visit', 3);
+    vcVisit(['senior_scale' => 'jump_up', 'senior_home' => 'long_run'] + VC_SENIOR_RIGHT)->assertOk()
+        ->assertJsonPath('points', 4)->assertJsonPath('checkup.status', 'done')->assertJsonPath('checkup.stars', 2);
+
+    expect(app(ChapterService::class)->summary($pet->fresh())['vet_checkup'])
+        ->toMatchArray(['status' => 'done', 'stars' => 2, 'visits_done' => 2, 'visits_total' => 3])
+        ->and(PetVetCheckup::where('pet_id', $pet->id)->orderBy('visit')->pluck('visit')->all())->toBe([1, 3]);
+});
+
+it('misses the open senior visit when chapter 3 ends without it', function () {
+    [, $child, $pet] = vcSeniorFamily();
+    vcAt('2027-05-01 10:00:00');
+    vcAs($child);
+    getJson('/api/child/pet/vet-checkup')->assertOk()->assertJsonPath('checkup.status', 'missed');
+    vcVisit(VC_SENIOR_RIGHT)->assertStatus(422)->assertJsonPath('reason', 'not_due');
+    expect(app(ChapterService::class)->summary($pet->fresh())['vet_checkup'])->toMatchArray(['status' => 'missed', 'visits_done' => 0]);
+});

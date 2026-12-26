@@ -47,6 +47,7 @@ const DOG_ONLY: Readonly<Record<string, string>> = {
   // M6-C06: chapter 2 »Najstnik« is offered only for a dog (server `next.status = not_dog`; cats get their own spec first, CHAPTERS_SPEC §1).
   'certificate:chapters': 'M6-C06 chapter 2 offer — dogs only until the cat chapters are specified',
   'certificate:parent.chapter2': 'M6-C06 chapter 2 certificate texts — dogs only',
+  'certificate:child.timeSkip': 'M6-C07d chapter 3 »Starost« moment — dogs only (server sends `time_skip: null` for a cat)',
   'extras:vet': 'M6-C05 vet check-up of chapter 2 »Najstnik« — dogs only (server sends `checkup: null` for a cat)',
   'extras:costs': 'M6-N01 cost counter — the source has no figure for cats, the server sends null',
   'child:walk': 'walk / steps — a cat plays with the feather wand instead (CAT_SPEC Q1)',

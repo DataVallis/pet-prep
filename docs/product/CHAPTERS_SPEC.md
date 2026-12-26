@@ -78,10 +78,12 @@ Poglavje 3 je čustveno najmočnejše, zato je mirno: **David 25. 12. 2026: pogl
 - Ob začetku poglavja 3 aplikacija pokaže kratek prehod »Minilo je nekaj let …« in ljubljenček preskoči na starost faze **starejši** po pasmi (npr. mešanček 108 mesecev, PRODUCT_SPEC §4). Prave tedne preskoka ne štejemo nikamor.
 - Nova referenčna slika istega psa v fazi starejši (image-to-image iz zadnje slike, kot pri prehodu faz danes), nato posnetki stanj faze.
 - *Izvedba M6-C07a (20. 12. 2026):* pes skoči na prvi mesec faze »starejši« po pasmi (nikoli mlajši, kot je); nova starost velja že ves dan nakupa, dnevi pred nakupom obdržijo staro starost; mediji faze starejši se postavijo v vrsto ob nakupu. Pasma brez podatkov o fazi starejši poglavja 3 ne dobi (`no_stage_data`).
+- *Izvedba M6-C07d (26. 12. 2026):* otrok prvih 7 dni poglavja 3 na svojem zaslonu vidi kartico »Minilo je nekaj let …« (enkrat na napravo, gumb »Razumem«). Brez lastnega posnetka — prikaže se nova podoba psa, ko je pripravljena.
 
 ### 4.2 Skrb za starejšega psa
 - Spremenjene potrebe iz virov za fazo starejši (že v pravilih pasem: obroki, gibanje — krajši, pogostejši sprehodi, nižji cilj korakov).
 - Nove naloge: mehkejša postelja / rampa (**brezplačno, del poglavja** — O6, David 5. 12. 2026; ne v Željah), pogostejši odhod ven, mirna igra, pregled pri veterinarju vsakih 14 dni (namesto enkrat).
+- *Izvedba M6-C07b (26. 12. 2026):* trije pregledi (od 1., 15. in 29. dne poglavja; zamujen pregled se ne nadomesti), vsak 1–3 zvezdice; koraki za starejšega psa: čakalnica (sedi ob meni), tehtnica (nežno dvigni — ne skakanje), sklepi (mirno govori, medtem ko veterinar preveri tačke), ušesa in zobje, doma (mehka postelja, ne dolgo tekanje ali stopnice). Vir: AAHA Senior Care Guidelines (pregled starejšega psa vsaj dvakrat na leto = v igri vsakih 14 dni). Brez bolezni in zdravil. Vidna rampa / postelja kot predmet čaka na slike predmetov (strošek, David).
 
 ### 4.3 Bolezen — *odpade (David 25. 12. 2026)*
 Poglavje 3 nima bolezni. Spodnji osnutek ostaja samo kot zapis prvotne zamisli in se ne gradi.
@@ -118,7 +120,7 @@ Prvotni osnutek druge možnosti (»Slovo«) se **ne gradi**; ostaja samo kot zap
 |---|---|---|---|
 | Poglavje 2 | **19,99 €** | ≈ 13,93 € | David je predlagal ~19,99 €; krajše in cenejše od poglavja 1 |
 | Poglavje 3 | **14,99 €** | ≈ 10,44 € | krajše; nižja cena, da tema slovesa ne deluje kot zaslužek na žalosti |
-| Paket 2 + 3 | 29,99 € (namesto 34,98 €) | ≈ 20,90 € | kupljeno ob certifikatu poglavja 1 |
+| Paket 2 + 3 | 29,99 € (namesto 34,98 €) | ≈ 20,90 € | kupljeno ob certifikatu poglavja 1 (*M6-C07e, 26. 12. 2026:* izdelek `petprep_chapters_2_3` = kredit za poglavje 2 in 3; ponudi se ob poglavju 2, ko je stikalo »Poglavje 3« vklopljeno; poglavje 3 se potem začne brez novega nakupa; vračilo prekliče obe poglavji) |
 | Naročniki Faze 2 | popust 30 % ali eno poglavje brezplačno | — | BUSINESS_MODEL §3a: Faza 2 lahko vključi popust, poglavja Faze 2 ne vključujejo |
 
 ## 7. Varnost otroka in pregled vsebine

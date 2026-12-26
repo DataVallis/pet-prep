@@ -17,7 +17,7 @@ class ChildVetCheckupController extends Controller
     public function __construct(private readonly VetCheckupService $checkups) {}
 
     /**
-     * The check-up card; `checkup: null` when the pet has none (not a dog in chapter 2).
+     * The check-up card; `checkup: null` when the pet has none (not a dog in chapter 2 or 3). `chapter` 3 = the senior check every 14 days (M6-C07b), `visit` of `visits_total`.
      * `status`: upcoming | due | done | missed. `just_ate_until` = the dog ate less than an hour
      * ago — the visit is refused until then.
      *
@@ -29,7 +29,7 @@ class ChildVetCheckupController extends Controller
     }
 
     /**
-     * The visit (first answers count). 422 `not_due` | `already_done` | `pet_away` | `just_ate`
+     * The visit (first answers count). 422 `not_due` | `already_done` | `pet_away` | `wrong_steps` (answers of another chapter's steps) | `just_ate`
      * (with `wait_until`).
      *
      * POST /api/child/pet/vet-checkup

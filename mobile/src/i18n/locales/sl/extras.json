@@ -174,6 +174,36 @@
         },
         "right": "Tako je. Po cepljenju je kuža lahko malo utrujen, zato potrebuje mir. Jutri bo spet poln energije.",
         "wrong": "Po cepljenju je kuža lahko utrujen. Danes potrebuje mir, vodo in počitek, igra pride jutri."
+      },
+      "senior_scale": {
+        "q": "Na tehtnico bi moral skočiti, a starejšemu kužku skoki škodijo. Kaj narediš?",
+        "options": {
+          "jump_up": "Rečem mu, naj skoči gor",
+          "lift_gently": "Z odraslim ga nežno dvigneva ali uporabim nizko klančino",
+          "skip": "Rečem, naj ga ne tehtajo"
+        },
+        "right": "Tako je. Starejši kuža naj ne skače, njegovi sklepi so občutljivi. Teža pa pove, ali je zdrav.",
+        "wrong": "Starejšemu kužku skoki škodijo. Z odraslim ga nežno dvigni ali uporabi nizko klančino. Tehtanje je pomembno."
+      },
+      "joints": {
+        "q": "Veterinar mu pregleda sklepe in nežno premika tačke. Kaj narediš?",
+        "options": {
+          "calm_voice": "Mirno mu govorim in ga nežno božam",
+          "pull_legs": "Pomagam vleči tačke",
+          "scold": "Okregam ga, če se premakne"
+        },
+        "right": "Tako je. Ob tvojem mirnem glasu je kuža sproščen in veterinar lažje vidi, kako se mu gibljejo sklepi.",
+        "wrong": "Tačke nežno premika samo veterinar. Ti mu mirno govori in ga božaj."
+      },
+      "senior_home": {
+        "q": "Doma sta. Kaj starejši kuža zdaj potrebuje?",
+        "options": {
+          "long_run": "Dolg tek v parku",
+          "soft_bed": "Počitek na mehki postelji v mirnem kotičku, voda je blizu",
+          "stairs_play": "Igro na stopnicah"
+        },
+        "right": "Tako je. Starejši kuža rad počiva na mehki postelji, voda naj bo blizu. Stopnice in skoki so zanj težki.",
+        "wrong": "Starejši kuža po pregledu potrebuje mir: mehko posteljo, vodo blizu in počitek. Stopnice in dolg tek so zanj prenaporni."
       }
     },
     "send": "Končaj obisk",
@@ -192,7 +222,8 @@
     "refused": {
       "pet_away": "Kuža zdaj ne more k veterinarju. Poskusi pozneje.",
       "already_done": "Ta pregled je že opravljen.",
-      "not_due": "Pregled zdaj ni na vrsti."
+      "not_due": "Pregled zdaj ni na vrsti.",
+      "wrong_steps": "Posodobi aplikacijo in poskusi znova."
     },
     "parent": {
       "title": "Obisk pri veterinarju",
@@ -201,6 +232,23 @@
       "done": "Opravljen: {{count}} od 3 zvezdic.",
       "missed": "Ni bil opravljen.",
       "cardTitle": "Naloge poglavja 2"
+    },
+    "senior": {
+      "card": "Čas je za redni pregled starejšega kužka pri veterinarju. Pripravi ga!",
+      "intro": "Starejši kuža gre k veterinarju vsaka dva tedna. Stehtali ga bodo, veterinar mu bo pregledal sklepe, ušesa in zobe. Pripravi ga, da bo obisk miren.",
+      "resultTitle": "Pregled je končan!",
+      "result": {
+        "3": "Kuža je dobro. S tvojo pomočjo je bil pregled čisto miren.",
+        "2": "Kuža je dobro. Naslednjič bo s tvojo pomočjo še lažje.",
+        "1": "Kuža je dobro. Doma še enkrat preberi, kako starejšemu kužku pomagaš pri veterinarju."
+      },
+      "parent": {
+        "cardTitle": "Naloge poglavja 3",
+        "visits": "Opravljeni {{done}} od {{total}} (vsaka dva tedna).",
+        "upcoming": "Naslednjega lahko otrok opravi od {{date}} naprej.",
+        "due": "Otrok lahko pregled opravi zdaj.",
+        "lastStars": "Zadnji: {{count}} od 3 zvezdic."
+      }
     }
   }
 }

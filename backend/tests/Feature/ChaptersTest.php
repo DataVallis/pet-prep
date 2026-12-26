@@ -35,6 +35,7 @@ use App\Services\Push\ExpoPushClient;
 use App\Services\Push\PushCopy;
 use App\Services\TrainingPayload;
 use App\Services\TrainingService;
+use App\Services\VetCheckupService;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -556,7 +557,7 @@ describe('M6-C03 — the child\'s wish for the next chapter', function () {
         expect(chapChildCard($child)['status'])->toBe('none');
         chapAt(CHAP_WISH_DUE);
         $card = chapChildCard($child);
-        expect($card)->toBe(['status' => 'ask', 'chapter' => 2, 'weeks_total' => 8]);
+        expect($card)->toBe(['status' => 'ask', 'chapter' => 2, 'weeks_total' => 8, 'time_skip' => null]);
     });
 
     it('sends ONE parent push and shows the open wish to the parent; a repeat sends nothing more', function () {
@@ -671,7 +672,7 @@ describe('M6-C03 — the child\'s wish for the next chapter', function () {
         postJson("/api/parent/pets/{$pet->id}/chapters/start", ['product_id' => 'petprep_chapter_2'], ['Idempotency-Key' => 'tx-ch2'])
             ->assertOk()->assertJsonPath('chapter.wish', null);
         expect($pet->fresh()->chapter_wish_at)->toBeNull()
-            ->and(chapChildCard($child))->toBe(['status' => 'none', 'chapter' => 3, 'weeks_total' => 6]);
+            ->and(chapChildCard($child))->toBe(['status' => 'none', 'chapter' => 3, 'weeks_total' => 6, 'time_skip' => null]);
 
         app('auth')->forgetGuards();
         actingAsRole(User::factory()->parent()->create());
@@ -792,7 +793,7 @@ describe('M6-C07 — chapter 3 »Starost«', function () {
         expect(app(ChapterService::class)->offerStatus($pet))->toBe('last_chapter')
             ->and(app(ChapterService::class)->summary($pet)['next'])->toBeNull();
         chapAt('2027-06-01 10:00:00');
-        expect(chapChildCard($child))->toBe(['status' => 'none', 'chapter' => null, 'weeks_total' => null]);
+        expect(chapChildCard($child))->toBe(['status' => 'none', 'chapter' => null, 'weeks_total' => null, 'time_skip' => null]);
     });
 
     it('ends after 42 days with a certificate on Care Score alone and renders its own PDF', function () {
@@ -849,5 +850,123 @@ describe('M6-C07 — chapter 3 »Starost«', function () {
             ->toBe(['mode' => ChaptersMode::TestFamilies, 'test_parent_ids' => [$tester->id]])
             ->and(AppSettingChange::where('key', AppSettingsService::CHAPTER_THREE_KEY)->count())->toBe(1);
         $this->get('/admin/feature-switches')->assertOk()->assertSee('Chapter 3');
+    });
+    it('tells the child about the time skip for a week after chapter 3 starts (M6-C07d)', function () {
+        [, $child] = chapStartChapterThree();
+        chapAt('2027-03-21 09:00:00');
+        expect(chapChildCard($child)['time_skip'])->toBe(['started_at' => '2027-03-20T10:00:00+00:00']);
+        chapAt('2027-03-27 10:00:01');
+        expect(chapChildCard($child)['time_skip'])->toBeNull();
+    });
+});
+
+describe('M6-C07e — the chapters 2 + 3 bundle', function () {
+    it('gives two credits, starts chapter 2 and later chapter 3 without a new purchase', function () {
+        config(['services.revenuecat.chapter_products' => ['petprep_chapter_2' => 2, 'petprep_chapter_3' => 3], 'services.revenuecat.chapter_bundles' => ['petprep_chapters_2_3' => [2, 3]]]);
+        chapSwitch();
+        [$parent, $child, $pet] = chapFinishChapterOne();
+        $chapters = app(ChapterService::class);
+        // Offered with chapter 2 only while chapter 3 is open for the family.
+        expect($chapters->summary($pet)['next']['bundle_product_id'])->toBeNull();
+        chapThreeSwitch();
+        expect($chapters->summary($pet->fresh())['next'])->toMatchArray(['chapter' => 2, 'bundle_product_id' => 'petprep_chapters_2_3', 'paid' => false]);
+
+        chapAt('2027-01-10 10:00:00');
+        chapBuy($parent, 'tx-bundle', 'petprep_chapters_2_3');
+        chapBuy($parent, 'tx-bundle', 'petprep_chapters_2_3'); // the same transaction resent
+        expect(ChapterCredit::where('transaction_id', 'tx-bundle')->orderBy('chapter')->pluck('chapter')->all())->toBe([2, 3])
+            ->and($chapters->summary($pet->fresh())['next']['paid'])->toBeTrue();
+
+        actingAsRole($parent);
+        postJson("/api/parent/pets/{$pet->id}/chapters/start", ['product_id' => 'petprep_chapters_2_3'], ['Idempotency-Key' => 'tx-bundle'])
+            ->assertOk()->assertJsonPath('status', 'started')->assertJsonPath('chapter.chapter', 2);
+        postJson("/api/parent/pets/{$pet->id}/chapters/start", ['product_id' => 'petprep_chapters_2_3'], ['Idempotency-Key' => 'tx-bundle'])
+            ->assertOk()->assertJsonPath('status', 'already_started');
+        expect(ChapterCredit::where('chapter', 2)->value('pet_id'))->toBe($pet->id)
+            ->and(ChapterCredit::where('chapter', 3)->value('assigned_at'))->toBeNull();
+
+        // Chapter 2 finished with its certificate.
+        chapPlant($pet, $child, 100, '2027-01-11');
+        foreach (TrainingCommand::teen() as $command) {
+            PetTrainingSkill::create(['pet_id' => $pet->id, 'command' => $command->value, 'progress' => 100, 'sessions_completed' => 5, 'learned_at' => now()]);
+        }
+        chapAt('2027-03-07 10:00:00');
+        app(ChallengeCertificateService::class)->processCompletions();
+        DB::table('pets')->where('id', $pet->id)->update(['life_stage' => 'young']);
+        expect($chapters->summary($pet->fresh())['next'])->toMatchArray(['chapter' => 3, 'status' => 'available', 'paid' => true, 'bundle_product_id' => null]);
+
+        chapAt(CHAP3_START);
+        app('auth')->forgetGuards();
+        actingAsRole($parent);
+        postJson("/api/parent/pets/{$pet->id}/chapters/start", ['product_id' => 'petprep_chapter_3'], ['Idempotency-Key' => "paid-{$pet->id}-3"])
+            ->assertOk()->assertJsonPath('status', 'started')->assertJsonPath('chapter.chapter', 3);
+        expect(ChapterCredit::where('chapter', 3)->value('pet_id'))->toBe($pet->id)
+            ->and(ChapterCredit::count())->toBe(2);
+
+        // A refund of the bundle revokes both credits and ends the running chapter.
+        chapAt('2027-03-25 10:00:00');
+        app('auth')->forgetGuards();
+        postJson('/api/webhooks/revenuecat', ['event' => [
+            'id' => (string) Str::uuid(), 'type' => 'CANCELLATION', 'app_user_id' => (string) $parent->id, 'aliases' => [],
+            'product_id' => 'petprep_chapters_2_3', 'store' => 'APP_STORE', 'environment' => 'PRODUCTION', 'transaction_id' => 'tx-bundle',
+            'purchased_at_ms' => Carbon::now()->getTimestampMs(), 'expiration_at_ms' => null, 'event_timestamp_ms' => Carbon::now()->getTimestampMs(),
+        ]], ['Authorization' => 'Bearer '.CHAP_RC_SECRET])->assertOk();
+        expect(ChapterCredit::whereNotNull('revoked_at')->count())->toBe(2)
+            ->and($pet->fresh()->chapter_revoked_at)->not->toBeNull()
+            // A refunded chapter ends at once: no more senior vet visits.
+            ->and(app(VetCheckupService::class)->status($pet->fresh()))->toBeNull();
+    });
+
+    it('revokes the whole bundle on a refund without a transaction id, chapter 3 unused', function () {
+        config(['services.revenuecat.chapter_products' => ['petprep_chapter_2' => 2, 'petprep_chapter_3' => 3], 'services.revenuecat.chapter_bundles' => ['petprep_chapters_2_3' => [2, 3]]]);
+        chapSwitch();
+        chapThreeSwitch();
+        [$parent, , $pet] = chapFinishChapterOne();
+        chapAt('2027-01-10 10:00:00');
+        chapBuy($parent, 'tx-b2', 'petprep_chapters_2_3');
+        app(ChapterService::class)->start($pet->fresh(), $parent, 'petprep_chapters_2_3', 'tx-b2');
+
+        app(ChapterService::class)->revokeForRefund($parent->family, 'petprep_chapters_2_3', null, 'evt-refund', now());
+
+        expect(ChapterCredit::whereNull('revoked_at')->count())->toBe(0)
+            ->and($pet->fresh()->chapter_revoked_at)->not->toBeNull();
+    });
+
+    it('revokes a bundle credit that a TRANSFER moved to another family', function () {
+        config(['services.revenuecat.chapter_products' => ['petprep_chapter_2' => 2, 'petprep_chapter_3' => 3], 'services.revenuecat.chapter_bundles' => ['petprep_chapters_2_3' => [2, 3]]]);
+        chapSwitch();
+        chapThreeSwitch();
+        [$parent, , $pet] = chapFinishChapterOne();
+        [$other] = chapFinishChapterOne();
+        chapAt('2027-01-10 10:00:00');
+        chapBuy($parent, 'tx-b3', 'petprep_chapters_2_3');
+        $chapters = app(ChapterService::class);
+        $chapters->start($pet->fresh(), $parent, 'petprep_chapters_2_3', 'tx-b3');
+        // The unused chapter-3 credit moves with a restore on another account.
+        expect($chapters->transferUnassigned($parent->family, $other->family, now()))->toBe(1);
+
+        $chapters->revokeForRefund($parent->family, 'petprep_chapters_2_3', 'tx-b3', 'evt-refund-3', now());
+
+        expect(ChapterCredit::where('transaction_id', 'tx-b3')->whereNull('revoked_at')->count())->toBe(0);
+    });
+
+    it('does not offer the bundle to a family that already holds an unused chapter-3 credit', function () {
+        config(['services.revenuecat.chapter_products' => ['petprep_chapter_2' => 2, 'petprep_chapter_3' => 3], 'services.revenuecat.chapter_bundles' => ['petprep_chapters_2_3' => [2, 3]]]);
+        chapSwitch();
+        chapThreeSwitch();
+        [$parent, , $pet] = chapFinishChapterOne();
+        chapAt('2027-01-10 10:00:00');
+        chapBuy($parent, 'tx-c3', 'petprep_chapter_3');
+
+        expect(app(ChapterService::class)->summary($pet->fresh())['next']['bundle_product_id'])->toBeNull();
+    });
+
+    it('maps products to the chapters they pay for', function () {
+        config(['services.revenuecat.chapter_products' => ['petprep_chapter_2' => 2, 'petprep_chapter_3' => 3], 'services.revenuecat.chapter_bundles' => ['petprep_chapters_2_3' => [2, 3]]]);
+        expect(ChapterService::chaptersForProduct('petprep_chapters_2_3'))->toBe([2, 3])
+            ->and(ChapterService::chaptersForProduct('petprep_chapter_3'))->toBe([3])
+            ->and(ChapterService::chaptersForProduct('nope'))->toBe([])
+            ->and(ChapterService::bundleProductFrom(2))->toBe('petprep_chapters_2_3')
+            ->and(ChapterService::bundleProductFrom(3))->toBeNull();
     });
 });

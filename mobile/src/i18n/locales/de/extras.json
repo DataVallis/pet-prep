@@ -170,6 +170,36 @@
         },
         "right": "Genau. Nach einer Impfung kann ein Hund etwas müde sein, darum braucht er Ruhe. Morgen ist er wieder voller Energie.",
         "wrong": "Nach einer Impfung kann ein Hund müde sein. Heute braucht er Ruhe, Wasser und eine Pause, gespielt wird morgen."
+      },
+      "senior_scale": {
+        "q": "Er soll auf die Waage springen, aber Springen schadet einem älteren Hund. Was machst du?",
+        "options": {
+          "jump_up": "Ich sage ihm, er soll hochspringen",
+          "lift_gently": "Ich hebe ihn mit einem Erwachsenen sanft hoch oder nehme eine niedrige Rampe",
+          "skip": "Ich sage, er muss nicht gewogen werden"
+        },
+        "right": "Genau. Ein älterer Hund sollte nicht springen, seine Gelenke sind empfindlich. Das Gewicht zeigt, ob er gesund ist.",
+        "wrong": "Springen schadet einem älteren Hund. Heb ihn mit einem Erwachsenen sanft hoch oder nimm eine niedrige Rampe. Das Wiegen ist wichtig."
+      },
+      "joints": {
+        "q": "Der Tierarzt untersucht seine Gelenke und bewegt sanft seine Beine. Was machst du?",
+        "options": {
+          "calm_voice": "Ich rede ruhig mit ihm und streichle ihn sanft",
+          "pull_legs": "Ich helfe, an seinen Beinen zu ziehen",
+          "scold": "Ich schimpfe, wenn er sich bewegt"
+        },
+        "right": "Genau. Deine ruhige Stimme entspannt ihn, und der Tierarzt sieht besser, wie sich seine Gelenke bewegen.",
+        "wrong": "Die Beine bewegt nur der Tierarzt, ganz sanft. Du redest ruhig mit ihm und streichelst ihn."
+      },
+      "senior_home": {
+        "q": "Ihr seid zu Hause. Was braucht dein älterer Hund jetzt?",
+        "options": {
+          "long_run": "Einen langen Lauf im Park",
+          "soft_bed": "Ruhe auf einem weichen Bett in einer stillen Ecke, Wasser in der Nähe",
+          "stairs_play": "Spielen auf der Treppe"
+        },
+        "right": "Genau. Ein älterer Hund ruht gern auf einem weichen Bett, das Wasser in der Nähe. Treppen und Springen sind schwer für ihn.",
+        "wrong": "Nach der Kontrolle braucht ein älterer Hund Ruhe: ein weiches Bett, Wasser in der Nähe und Schlaf. Treppen und ein langer Lauf sind zu viel."
       }
     },
     "send": "Besuch beenden",
@@ -186,7 +216,8 @@
     "refused": {
       "pet_away": "Dein Hund kann gerade nicht zum Tierarzt. Versuche es später.",
       "already_done": "Dieser Check-up ist schon erledigt.",
-      "not_due": "Der Check-up ist gerade nicht dran."
+      "not_due": "Der Check-up ist gerade nicht dran.",
+      "wrong_steps": "Aktualisiere die App und versuche es erneut."
     },
     "parent": {
       "title": "Tierarztbesuch",
@@ -195,6 +226,23 @@
       "done": "Erledigt: {{count}} von 3 Sternen.",
       "missed": "Nicht erledigt.",
       "cardTitle": "Aufgaben in Kapitel 2"
+    },
+    "senior": {
+      "card": "Zeit für die Kontrolle deines älteren Hundes beim Tierarzt. Mach ihn bereit!",
+      "intro": "Ein älterer Hund geht alle zwei Wochen zum Tierarzt. Er wird gewogen, und der Tierarzt untersucht Gelenke, Ohren und Zähne. Hilf ihm, ruhig zu bleiben.",
+      "resultTitle": "Die Kontrolle ist vorbei!",
+      "result": {
+        "3": "Deinem Hund geht es gut. Mit deiner Hilfe war die Kontrolle ganz ruhig.",
+        "2": "Deinem Hund geht es gut. Mit deiner Hilfe wird es nächstes Mal noch leichter.",
+        "1": "Deinem Hund geht es gut. Lies zu Hause noch einmal, wie du einem älteren Hund beim Tierarzt hilfst."
+      },
+      "parent": {
+        "cardTitle": "Aufgaben in Kapitel 3",
+        "visits": "{{done}} von {{total}} erledigt (alle zwei Wochen).",
+        "upcoming": "Ihr Kind kann die nächste ab {{date}} machen.",
+        "due": "Ihr Kind kann die Kontrolle jetzt machen.",
+        "lastStars": "Zuletzt: {{count}} von 3 Sternen."
+      }
     }
   }
 }

@@ -76,7 +76,10 @@ describe('vetCheckup helpers', () => {
 
   it('the parent summary carries the check-up', () => {
     const summary = readChapterSummary({ chapter: 2, vet_checkup: { status: 'done', opens_at: RAW.opens_at, stars: 2 } });
-    expect(summary?.vet_checkup).toEqual({ status: 'done', opens_at: RAW.opens_at, stars: 2 });
+    expect(summary?.vet_checkup).toEqual({ status: 'done', opens_at: RAW.opens_at, stars: 2, visits_done: 1, visits_total: 1 });
+    // M6-C07b: chapter 3 — three visits.
+    const senior = readChapterSummary({ chapter: 3, vet_checkup: { status: 'upcoming', opens_at: RAW.opens_at, stars: 3, visits_done: 1, visits_total: 3 } });
+    expect(senior?.vet_checkup).toMatchObject({ visits_done: 1, visits_total: 3 });
     expect(readChapterSummary({ chapter: 1 })?.vet_checkup).toBeNull();
   });
 });
@@ -134,5 +137,35 @@ describe('VetCheckupOverlay', () => {
     });
     await flush();
     expect(screen.getByTestId('vet-error')).toHaveTextContent('Kuža zdaj ne more k veterinarju. Poskusi pozneje.');
+  });
+
+  it('M6-C07b: the senior check of chapter 3 has its own texts and no vaccination', () => {
+    const senior = readVetCheckup({
+      checkup: {
+        ...RAW,
+        chapter: 3,
+        visit: 2,
+        visits_total: 3,
+        steps: [
+          { key: 'waiting', options: ['let_run', 'sit_close', 'meet_dogs'], right: 'sit_close' },
+          { key: 'senior_scale', options: ['jump_up', 'lift_gently', 'skip'], right: 'lift_gently' },
+          { key: 'joints', options: ['calm_voice', 'pull_legs', 'scold'], right: 'calm_voice' },
+          { key: 'ears_teeth', options: ['calm_voice', 'hold_down', 'scold'], right: 'calm_voice' },
+          { key: 'senior_home', options: ['long_run', 'soft_bed', 'stairs_play'], right: 'soft_bed' },
+        ],
+      },
+    }) as VetCheckup;
+    expect(senior).toMatchObject({ chapter: 3, visit: 2, visits_total: 3 });
+    expect(checkup).toMatchObject({ chapter: 2, visit: 1, visits_total: 1 });
+    renderWithQuery(<VetCheckupOverlay checkup={senior} onClose={jest.fn()} />);
+    expect(screen.getByText(/Starejši kuža gre k veterinarju vsaka dva tedna/)).toBeTruthy();
+    fireEvent.press(screen.getByTestId('vet-bag-leash'));
+    fireEvent.press(screen.getByTestId('vet-pack'));
+    fireEvent.press(screen.getByTestId('vet-next'));
+    fireEvent.press(screen.getByTestId('vet-go'));
+    fireEvent.press(screen.getByTestId('vet-waiting-sit_close'));
+    fireEvent.press(screen.getByTestId('vet-next'));
+    expect(screen.getByText(/a starejšemu kužku skoki škodijo/)).toBeTruthy();
+    expect(screen.getByTestId('vet-senior_scale-lift_gently')).toBeTruthy();
   });
 });

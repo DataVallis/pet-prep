@@ -12,7 +12,7 @@ import { Text } from '@/components/ui/Text';
 import { readVetCheckupRefusal, useCompleteVetCheckup } from '@/hooks/queries/useVetCheckup';
 import { t, tSpecies } from '@/i18n';
 import { CatOverlayFrame, PrimaryButton, styles as gameStyles } from '@/modules/catCare/CatGameParts';
-import { bagIsRight, minutesToWait, scoreOf, type VetCheckup } from '@/modules/vetCheckup/vetCheckup';
+import { bagIsRight, minutesToWait, scoreOf, vetText, type VetCheckup } from '@/modules/vetCheckup/vetCheckup';
 import { MIN_TOUCH, alpha, palette, radius } from '@/theme';
 
 type Phase = { kind: 'bag' } | { kind: 'time' } | { kind: 'step'; index: number } | { kind: 'send' };
@@ -41,13 +41,13 @@ export default function VetCheckupOverlay({ checkup, onClose }: { checkup: VetCh
       const stars = complete.data?.stars ?? scoreOf(checkup, firstPacked ?? packed, answers).stars;
       return (
         <View style={gameStyles.centered} testID="vet-done">
-          <Text style={gameStyles.resultTitle}>{t('extras:vet.resultTitle')}</Text>
+          <Text style={gameStyles.resultTitle}>{t(vetText(checkup, 'resultTitle'))}</Text>
           <View style={styles.stars} accessible accessibilityLabel={t('extras:vet.stars', { count: stars })} testID="vet-stars">
             {[1, 2, 3].map((n) => (
               <Star key={n} size={28} color={palette.mint} fill={n <= stars ? palette.mint : 'transparent'} />
             ))}
           </View>
-          <Text style={gameStyles.bodyCenter}>{tSpecies(`extras:vet.result.${stars}`, 'dog')}</Text>
+          <Text style={gameStyles.bodyCenter}>{tSpecies(vetText(checkup, `result.${Math.min(3, Math.max(1, stars)) as 1 | 2 | 3}`), 'dog')}</Text>
           <PrimaryButton label={t('extras:vet.close')} onPress={onClose} testID="vet-close-done" />
         </View>
       );
@@ -59,7 +59,7 @@ export default function VetCheckupOverlay({ checkup, onClose }: { checkup: VetCh
       const toggle = (key: string) => setPacked((p) => (p.includes(key) ? p.filter((k) => k !== key) : [...p, key]));
       return (
         <ScrollView contentContainerStyle={gameStyles.content}>
-          <Text style={gameStyles.body}>{t('extras:vet.intro')}</Text>
+          <Text style={gameStyles.body}>{t(vetText(checkup, 'intro'))}</Text>
           <Text style={gameStyles.bodyStrong}>{t('extras:vet.bagTitle')}</Text>
           {checkup.bag_options.map((key) => (
             <Option

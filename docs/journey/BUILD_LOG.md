@@ -8,6 +8,16 @@ Legenda publik: 📣 omrežja · 💼 investitorji · 🤝 partnerji (trgovine, 
 
 ---
 
+## 2026-12-26 — Poglavje 3 »Starost« je celo
+
+**Kaj:** zadnji trije kosi poglavja 3: otrok starejšega psa trikrat pelje k veterinarju (vsaka dva tedna, koraki prilagojeni starejšemu psu — nežno dvigni na tehtnico, mirno govori med pregledom sklepov, doma mehka postelja), ob začetku poglavja vidi kartico »Minilo je nekaj let …«, starš pa lahko že ob poglavju 2 kupi paket 2 + 3 za 29,99 € namesto 34,98 €. Vse je za stikalom in izklopljeno, dokler David ne vklopi.
+**Zakaj je pomembno:** poglavje 3 nima bolezni ne slovesa — pokaže, da tudi star pes potrebuje redno, mirno skrb. Paket znižuje ceno za družine, ki ostanejo dlje.
+- 👩 Starši: »Ko kuža ostari, ga otrok redno pelje na pregled in se nauči, da star pes potrebuje mir.«
+- 💼 Investitorji: paket 2 + 3 = 29,99 € na družino po prvem izzivu (neto ≈ 20,90 € v SI).
+- 🛠 Tehnično: en nakup v trgovini = dva kredita za poglavji, vračilo prekliče oba; brez novih AI posnetkov.
+
+---
+
 ## 2026-12-26 — Asistent bere iz naše baze, ne iz spomina
 
 **Kaj:** ko starš vpraša »Ali sme jesti sir?«, strežnik k vprašanju doda naš preverjeni vnos o siru. Baza ima 284 vnosov o hrani za pse in muce ter dejstva o obrokih, vodi, spanju in šolanju. Še izklopljeno; s pravim modelom še ni preizkušeno.

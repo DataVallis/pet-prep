@@ -71,11 +71,18 @@ return [
         'challenge_products' => array_values(array_filter(array_map('trim', explode(',', (string) env('REVENUECAT_CHALLENGE_PRODUCTS', 'petprep_challenge_12w'))))),
         // Chapters (CHAPTERS_SPEC §6, David 2026-12-05: chapter 2 »Najstnik« 19,99 €, chapter 3 »Starost«
         // 14,99 € — M6-C07): `product_id:chapter` pairs, comma-separated. A purchase = one chapter credit
-        // (ChapterService), started by the parent. The 2 + 3 bundle (29,99 €) is not built yet.
+        // (ChapterService), started by the parent.
         'chapter_products' => collect(explode(',', (string) env('REVENUECAT_CHAPTER_PRODUCTS', 'petprep_chapter_2:2,petprep_chapter_3:3')))
             ->map(fn (string $pair): array => array_map('trim', explode(':', $pair, 2)))
             ->filter(fn (array $p): bool => count($p) === 2 && $p[0] !== '' && ctype_digit($p[1]))
             ->mapWithKeys(fn (array $p): array => [$p[0] => (int) $p[1]])
+            ->all(),
+        // M6-C07e (CHAPTERS_SPEC §6, O3): the chapters 2 + 3 bundle (29,99 €) — `product_id:2+3` pairs,
+        // comma-separated. A purchase = one chapter credit per listed chapter (same transaction).
+        'chapter_bundles' => collect(explode(',', (string) env('REVENUECAT_CHAPTER_BUNDLES', 'petprep_chapters_2_3:2+3')))
+            ->map(fn (string $pair): array => array_map('trim', explode(':', $pair, 2)))
+            ->filter(fn (array $p): bool => count($p) === 2 && $p[0] !== '' && preg_match('/^\d+(\+\d+)+$/', $p[1]) === 1)
+            ->mapWithKeys(fn (array $p): array => [$p[0] => array_map('intval', explode('+', $p[1]))])
             ->all(),
         // M6-P05 »Moj pravi ljubljenček« (PHASE2_SPEC §6 P7): the store SUBSCRIPTION products,
         // comma-separated: monthly assistant, monthly assistant + calls (created in the stores

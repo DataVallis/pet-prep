@@ -22,7 +22,7 @@ const SUMMARY = {
 describe('readChapterSummary / offerableNext', () => {
   it('reads the server summary and offers an available next chapter', () => {
     const s = readChapterSummary(SUMMARY);
-    expect(s).toEqual({ chapter: 1, weeks_total: 12, ended: true, age_frozen: true, next: { chapter: 2, status: 'available', product_id: 'petprep_chapter_2', weeks_total: 8 }, wish: null, reminders_enabled: true, vet_checkup: null, holiday: null });
+    expect(s).toEqual({ chapter: 1, weeks_total: 12, ended: true, age_frozen: true, next: { chapter: 2, status: 'available', product_id: 'petprep_chapter_2', bundle_product_id: null, paid: false, weeks_total: 8 }, wish: null, reminders_enabled: true, vet_checkup: null, holiday: null });
     expect(offerableNext(s)?.product_id).toBe('petprep_chapter_2');
   });
 
@@ -103,8 +103,9 @@ describe('M6-C03 readers', () => {
   });
 
   it('child card: unknown / missing → none', () => {
-    expect(readChildChapterWish({ status: 'ask', chapter: 2, weeks_total: 8 })).toEqual({ status: 'ask', chapter: 2, weeks_total: 8 });
-    expect(readChildChapterWish({ status: 'later' })).toEqual({ status: 'none', chapter: null, weeks_total: null });
+    expect(readChildChapterWish({ status: 'ask', chapter: 2, weeks_total: 8 })).toEqual({ status: 'ask', chapter: 2, weeks_total: 8, time_skip: null });
+    expect(readChildChapterWish({ status: 'later' })).toEqual({ status: 'none', chapter: null, weeks_total: null, time_skip: null });
+    expect(readChildChapterWish({ status: 'none', time_skip: { started_at: '2027-03-20T10:00:00+00:00' } }).time_skip).toEqual({ started_at: '2027-03-20T10:00:00+00:00' });
     expect(readChildChapterWish(null).status).toBe('none');
   });
 });

@@ -1,5 +1,6 @@
 /**
- * The parent's card »Naloge poglavja 2« in the child detail (parent only, light theme):
+ * The parent's card »Naloge poglavja 2 / 3« in the child detail (parent only, light theme):
+ *  - M6-C07b (CHAPTERS_SPEC §4.2) chapter 3: the senior check every 14 days (»opravljena 2 od 3«);
  *  - M6-C05 (CHAPTERS_SPEC §3.4) the vet check-up — when the child can do it, or how it went (1–3 stars);
  *  - M6-C04 (§3.3) the holiday — »priprava na dopust«: not yet announced (with the hint to announce
  *    one, week 5 suggested), announced, prepared by the child or not.
@@ -28,15 +29,29 @@ export default function ChapterTasksCard({ petId, testID = 'chapter-tasks' }: { 
   const vet = summary?.vet_checkup ?? null;
   const holiday = summary?.holiday ?? null;
   if (vet === null && holiday === null) return null;
+  const senior = summary?.chapter === 3;
 
   const vetLine =
     vet === null
       ? null
-      : vet.status === 'upcoming'
-      ? t('extras:vet.parent.upcoming', { date: formatDay(localDay(vet.opens_at)) })
-      : vet.status === 'done'
-        ? t('extras:vet.parent.done', { count: vet.stars ?? 1 })
-        : t(vet.status === 'due' ? 'extras:vet.parent.due' : 'extras:vet.parent.missed');
+      : senior
+        ? [
+            t('extras:vet.senior.parent.visits', { done: vet.visits_done, total: vet.visits_total }),
+            vet.status === 'upcoming'
+              ? t('extras:vet.senior.parent.upcoming', { date: formatDay(localDay(vet.opens_at)) })
+              : vet.status === 'due'
+                ? t('extras:vet.senior.parent.due')
+                : vet.stars !== null
+                  ? t('extras:vet.senior.parent.lastStars', { count: vet.stars })
+                  : null,
+          ]
+            .filter((x): x is string => x !== null)
+            .join(' ')
+        : vet.status === 'upcoming'
+          ? t('extras:vet.parent.upcoming', { date: formatDay(localDay(vet.opens_at)) })
+          : vet.status === 'done'
+            ? t('extras:vet.parent.done', { count: vet.stars ?? 1 })
+            : t(vet.status === 'due' ? 'extras:vet.parent.due' : 'extras:vet.parent.missed');
   const holidayLine =
     holiday === null || (holiday.status === 'none' && !holiday.available)
       ? null
@@ -54,7 +69,7 @@ export default function ChapterTasksCard({ petId, testID = 'chapter-tasks' }: { 
           <Stethoscope color={C.text} size={20} />
         </View>
         <Text style={[styles.title, styles.flex]} accessibilityRole="header">
-          {t('extras:vet.parent.cardTitle')}
+          {t(senior ? 'extras:vet.senior.parent.cardTitle' : 'extras:vet.parent.cardTitle')}
         </Text>
       </View>
       {vetLine !== null && vet !== null && (

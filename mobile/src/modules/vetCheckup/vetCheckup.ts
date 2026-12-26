@@ -3,7 +3,18 @@
  * right time (never within an hour after a meal) and keep the dog calm at each step, then at home.
  * The first answers count (1 point for the bag + 1 per step → 1–3 stars); wrong ones only teach.
  * Unreadable / older server → null = nothing shown.
+ *
+ * M6-C07b (§4.2): in chapter 3 »Starost« the older dog goes every 14 days (three visits) — senior
+ * steps (weighing gently, joints, ears and teeth, a soft bed at home), no vaccination. The server sends
+ * the steps; the app only picks the senior texts (`extras:vet.senior.*`) via `vetText`.
  */
+
+/** The i18n key of a chapter-dependent vet text: chapter 3 has its own copy (`extras:vet.senior.*`). */
+export type VetTextKey = 'card' | 'intro' | 'resultTitle' | 'result.1' | 'result.2' | 'result.3';
+
+export function vetText<K extends VetTextKey>(checkup: { chapter: number }, key: K): `extras:vet.senior.${K}` | `extras:vet.${K}` {
+  return checkup.chapter === 3 ? `extras:vet.senior.${key}` : `extras:vet.${key}`;
+}
 
 export type VetCheckupStatus = 'upcoming' | 'due' | 'done' | 'missed';
 
@@ -15,6 +26,11 @@ export interface VetCheckupStep {
 
 export interface VetCheckup {
   status: VetCheckupStatus;
+  /** 2 = teen check with vaccination; 3 = M6-C07b senior check every 14 days (own texts). */
+  chapter: number;
+  /** The open (or next) visit and how many the chapter has. */
+  visit: number;
+  visits_total: number;
   opens_at: string;
   just_ate_until: string | null;
   stars: number | null;
@@ -43,8 +59,12 @@ export function readVetCheckup(raw: unknown): VetCheckup | null {
   const bagOptions = keys(c.bag_options);
   const bag = keys(c.bag).filter((k) => bagOptions.includes(k));
   if (status === 'due' && (steps.length === 0 || bag.length === 0)) return null;
+  const num = (v: unknown, fallback: number): number => (typeof v === 'number' && Number.isInteger(v) && v >= 1 ? v : fallback);
   return {
     status,
+    chapter: num(c.chapter, 2),
+    visit: num(c.visit, 1),
+    visits_total: num(c.visits_total, 1),
     opens_at: c.opens_at,
     just_ate_until: typeof c.just_ate_until === 'string' ? c.just_ate_until : null,
     stars: typeof c.stars === 'number' && c.stars >= 1 && c.stars <= 3 ? c.stars : null,

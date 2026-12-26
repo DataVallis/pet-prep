@@ -84,6 +84,11 @@
     },
     "chapter3": {
       "badge": "PetPrep poglavje 3: Starost"
+    },
+    "timeSkip": {
+      "title": "Minilo je nekaj let …",
+      "body": "Tvoj kuža je zdaj starejši. Rad ima krajše in pogostejše sprehode, mehko posteljo in več miru. Še vedno je tvoj najboljši prijatelj.",
+      "ok": "Razumem"
     }
   },
   "date": "{{day}}. {{month}} {{year}}",
@@ -134,6 +139,12 @@
       "result": {
         "started": "Poglavje 3 se je začelo. Kuža je zdaj starejši — njegova nova podoba bo pripravljena v nekaj minutah."
       }
+    },
+    "paidNote": "To poglavje ste že plačali s paketom poglavij 2 in 3.",
+    "startPaid": "Začni poglavje {{chapter}}",
+    "bundle": {
+      "buy": "Kupi poglavji 2 in 3 · {{price}}",
+      "note": "Ceneje kot posebej. Poglavje 3 »Starost« začnete, ko je poglavje 2 končano."
     }
   }
 }

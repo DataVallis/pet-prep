@@ -446,7 +446,7 @@ class AccountExportService
         // M6-N03 holidays with a sitter: when, who prepared the care and how.
         $holidays = $byPet('pet_holidays', ['starts_on', 'ends_on', 'status', 'sitter', 'packed', 'prepared_by', 'prepared_at'], 'starts_on');
         // M6-C05 vet check-ups of chapter 2: who did it, what was packed, the answers and the stars.
-        $vetCheckups = $byPet('pet_vet_checkups', ['chapter', 'child_user_id', 'packed', 'answers', 'points', 'stars', 'completed_at'], 'completed_at');
+        $vetCheckups = $byPet('pet_vet_checkups', ['chapter', 'visit', 'child_user_id', 'packed', 'answers', 'points', 'stars', 'completed_at'], 'completed_at');
         // M6-N02 surprise situations: which one, when, the picked option (its index in config/situations.php) and whether it was right.
         $situations = $byPet('pet_situations', ['user_id', 'situation_key', 'shown_at', 'answered_at', 'choice', 'correct'], 'shown_at');
         // M6-V01 recovery after an illness: the recovery, every lesson attempt summary and every dose (who gave it).
@@ -691,6 +691,7 @@ class AccountExportService
                 ])->values()->all(),
                 'vet_checkups' => $rows($vetCheckups)->map(fn ($r) => [
                     'chapter' => (int) $r->chapter,
+                    'visit' => (int) $r->visit,
                     'child_id' => $r->child_user_id,
                     'packed' => json_decode($r->packed, true),
                     'answers' => json_decode($r->answers, true),
