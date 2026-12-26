@@ -199,4 +199,13 @@ return [
         'revision' => '2026-10-15',
     ],
 
+    /*
+    | Google Analytics 4 of petprep.si, read-only, for the admin MCP (M5-13, docs/engineering/ADMIN_MCP.md).
+    | `credentials` = base64 of the JSON key of a service account with the Viewer role. Empty → the tools say so.
+    */
+    'google_analytics' => [
+        'property_id' => env('GOOGLE_ANALYTICS_PROPERTY_ID'),
+        'credentials' => env('GOOGLE_ANALYTICS_CREDENTIALS'),
+    ],
+
 ];
