@@ -156,7 +156,7 @@ class SocialSignInService
             // Mirror of families.timezone (legacy column, M2-01 bridge).
             'timezone' => $timezone,
             'terms_accepted_at' => now(),
-            'terms_version' => (string) config('legal.terms_version', '2026-12-24'),
+            'terms_version' => (string) config('legal.terms_version', '2026-12-26'),
             ...NewsConsentService::columns($newsConsent),
         ]);
         if ($acquisition !== null) {
