@@ -224,6 +224,10 @@ All decisions (who / what / why / PR): `docs/product/DECISIONS.md` (newest on to
 
 *Last ~7 days, condensed. Full entries (files, tests, QA details): archive, block »Archived 2026-11-21«.*
 
+### 2026-12-25 (thread session, opus, `claude/project-thread-t652ka`, website: 20 colouring pages, not 12)
+- David noticed the kids card »Colouring pages« still said 12 pages; there are 20 since M6-S13. Fixed in all 15 languages (`src/content/kids.ts`), new test `src/lib/kidsCopy.test.ts` compares the text with the real list (website #826, merged).
+- Not verified: the live site; it changes with the next daily website deploy. No debt, no next step.
+
 ### 2026-12-25 (thread session, opus, `claude/project-thread-cahue7`, M6-A03 answers of the AI assistant tested with the real model)
 - David approved up to 10 $; 30 invented questions (sl / en / de) in two rounds cost 0.15 $: 0.005 $ per answer, at most 0.0085 $ (the plan assumed 0.01 €). Urgency was right or higher in all 30, no dose, no human medicine. Judged by Claude, not by a vet.
 - Fixed with tests: the fixed rule missed a bloated belly and a blocked cat in plain words; a good warning »paracetamol, ibuprofen or aspirin are toxic« was replaced by the generic text; a pet that bit a person now gets »doctor first« (`person_hurt`, no vet label). Prompt: no amount of poison is harmless, no certainty about an unseen pet, a hurt person needs a doctor. The second round ran with the new prompt; the 16 questions of the first round were not repeated with it.
