@@ -302,6 +302,41 @@ it('a child who joined later brings the reminders back', function () {
     expect(app(StoryService::class)->remindersStopped($pet->fresh()))->toBeFalse();
 });
 
+it('switching the feature off brings the reminders of paths 1 and 3 back, not those of a finished story', function () {
+    storySwitch();
+    [$parent, , $pet] = storyFamily();
+    app(StoryService::class)->choose($pet, $parent, StoryPath::Enough, false);
+    expect(app(StoryService::class)->remindersStopped($pet->fresh()))->toBeTrue();
+    storySwitch(FeatureMode::Off);
+    expect(app(StoryService::class)->remindersStopped($pet->fresh()))->toBeFalse();
+
+    storySwitch();
+    app(StoryService::class)->choose($pet->fresh(), $parent, StoryPath::Finished, true);
+    storySwitch(FeatureMode::Off);
+    expect(app(StoryService::class)->remindersStopped($pet->fresh()))->toBeTrue();
+});
+
+it('shows the pet the child joined last when none is active', function () {
+    storySwitch();
+    [$parent, $child, $pet] = storyFamily();
+    $sibling = User::factory()->child()->create(['parent_id' => $parent->id]);
+    $older = Pet::factory()->create(['family_id' => $pet->family_id, 'user_id' => $sibling->id, 'is_active' => true]);
+    PetCaretaker::where('pet_id', $older->id)->delete();
+    // The sibling's pet has the lower id than this child's own pet.
+    DB::table('pets')->where('id', $older->id)->update(['id' => 1]);
+    app(StoryService::class)->choose($pet, $parent, StoryPath::Finished, true);
+    expect($child->fresh()->currentPet()->id)->toBe($pet->id);
+    PetCaretaker::forceCreate(['pet_id' => 1, 'user_id' => $child->id, 'requires_contract' => false]);
+    Pet::findOrFail(1)->forceFill(['is_active' => false, 'is_game_over' => true])->save();
+
+    expect($child->fresh()->currentPet()->id)->toBe(1);
+});
+
+it('the database refuses a choice time without a path', function () {
+    [, , $pet] = storyFamily();
+    expect(fn () => DB::transaction(fn () => DB::table('pets')->where('id', $pet->id)->update(['story_path_at' => now()])))->toThrow(QueryException::class);
+});
+
 it('is part of the parent account export', function () {
     storySwitch();
     [$parent, , $pet] = storyFamily();

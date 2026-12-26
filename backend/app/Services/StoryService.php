@@ -117,8 +117,13 @@ class StoryService
         if ($pet->story_path === null || ! $pet->story_path->stopsReminders()) {
             return false; // almost every pet: no query below
         }
+        if ($pet->isInMemories()) {
+            return true;
+        }
+        // Switched off: the parent can't change the path any more, so the reminders come back.
+        $family = $pet->relationLoaded('family') ? $pet->family : Family::find($pet->family_id);
 
-        return $pet->isInMemories() || $this->chapters->careFinished($pet, $now);
+        return $this->settings->appFeatureEnabled(AppFeature::StoryClosing, $family) && $this->chapters->careFinished($pet, $now);
     }
 
     /**

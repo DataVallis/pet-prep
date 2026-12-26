@@ -355,7 +355,10 @@ export const useAppStore = create<AppStore>((set, get) => ({
     set((state) =>
       state.lockState === lockState &&
       state.lockDetails.until === details.until &&
-      state.lockDetails.timezone === details.timezone
+      state.lockDetails.timezone === details.timezone &&
+      // M6-C08: the broadcast sets the lock first, the refetched state says why (memories / challenge over).
+      (state.lockDetails.challengeFinished ?? false) === (details.challengeFinished ?? false) &&
+      (state.lockDetails.inMemories ?? false) === (details.inMemories ?? false)
         ? {}
         : { lockState, lockDetails: details },
     ),

@@ -19,7 +19,7 @@ return new class extends Migration
     public function up(): void
     {
         DB::statement('ALTER TABLE pets ADD COLUMN story_path varchar(20) NULL, ADD COLUMN story_path_at timestamp(0) NULL, ADD COLUMN story_opened_at timestamp(0) NULL');
-        DB::statement("ALTER TABLE pets ADD CONSTRAINT pets_story_path_check CHECK (story_path IN ('real_pet', 'keep_practising', 'enough', 'finished') AND story_path_at IS NOT NULL OR story_path IS NULL AND story_path_at IS NULL)");
+        DB::statement("ALTER TABLE pets ADD CONSTRAINT pets_story_path_check CHECK (story_path IS NOT NULL AND story_path IN ('real_pet', 'keep_practising', 'enough', 'finished') AND story_path_at IS NOT NULL OR story_path IS NULL AND story_path_at IS NULL)");
         DB::statement("ALTER TABLE pets ADD CONSTRAINT pets_story_finished_check CHECK (story_path IS DISTINCT FROM 'finished' OR NOT is_active)");
     }
 

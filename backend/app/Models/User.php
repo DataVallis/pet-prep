@@ -254,14 +254,15 @@ class User extends Authenticatable implements FilamentUser
 
     /**
      * The pet the child API works on (M1-07): the active pet, otherwise the
-     * most recent one (a game-over pet is inactive but must still be shown
-     * with its lock). Null when the child has never been paired.
+     * one the child started caring for last (a game-over pet is inactive but must still be shown
+     * with its lock; a child who joined a sibling's older pet after their own went to the memories
+     * (M6-C08) sees that pet). Null when the child has never been paired.
      */
     public function currentPet(): ?Pet
     {
         return $this->caredPets()
             ->orderByDesc('pets.is_active')
-            ->orderByDesc('pets.id')
+            ->orderByDesc('pet_caretakers.id')
             ->first();
     }
 
